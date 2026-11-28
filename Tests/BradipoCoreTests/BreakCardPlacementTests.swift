@@ -16,6 +16,12 @@ final class BreakCardPlacementTests {
         BreakCardPlacement(displayID: display, visibleFrame: screen, cardSize: size, defaults: defaults)
     }
 
+    /// A card that says a phrase, where the card that names the break is the 200 by 60 one above.
+    private func phraseCard(_ cardSize: CGSize, on screen: CGRect) -> BreakCardPlacement {
+        BreakCardPlacement(displayID: "built-in", visibleFrame: screen, cardSize: cardSize, titleCardSize: size,
+                           defaults: defaults)
+    }
+
     @Test func cardPositionFollowsItsDisplayAcrossBreaksAndScreenChanges() {
         let screen = CGRect(x: -1000, y: 80, width: 1000, height: 660)
 
@@ -118,5 +124,98 @@ final class BreakCardPlacementTests {
         // Pull past the opposite corner: the card stays upright and its contents stay readable.
         let small = card.resize(large, from: .bottomLeft, by: CGVector(dx: 3000, dy: 3000))
         #expect(small == CGRect(x: 700, y: -45, width: 150, height: 45))
+    }
+
+    @Test func aCardMovedWhileItNamedTheBreakShowsAPhraseAtItsNaturalSize() {
+        let screen = CGRect(x: 0, y: 0, width: 1000, height: 600)
+        // Dragged a quarter of the way across and halfway up, without a resize.
+        #expect(placement("built-in", on: screen).move(to: CGPoint(x: 200, y: 270)) == CGPoint(x: 200, y: 270))
+
+        // The move saved the title card's width. A phrase's card isn't squeezed into those 200 points, and
+        // it's as far across the room it has to move in as the title card was.
+        #expect(phraseCard(CGSize(width: 500, height: 60), on: screen).savedFrame
+            == CGRect(x: 125, y: 270, width: 500, height: 60))
+        // Nor does a shorter phrase float in them.
+        #expect(phraseCard(CGSize(width: 150, height: 60), on: screen).savedFrame
+            == CGRect(x: 212.5, y: 270, width: 150, height: 60))
+    }
+
+    @Test func aCardMovedWhileItShowedAPhraseNamesTheBreakAtItsNaturalSize() {
+        let screen = CGRect(x: 0, y: 0, width: 1000, height: 600)
+        let phrase = phraseCard(CGSize(width: 500, height: 60), on: screen)
+        #expect(phrase.move(to: CGPoint(x: 125, y: 270)) == CGPoint(x: 125, y: 270))
+
+        // The phrase's 500 points of width weren't what was saved, so the title card doesn't float in them.
+        #expect(placement("built-in", on: screen).savedFrame == CGRect(x: 200, y: 270, width: 200, height: 60))
+        #expect(phraseCard(CGSize(width: 150, height: 60), on: screen).savedFrame
+            == CGRect(x: 212.5, y: 270, width: 150, height: 60))
+    }
+
+    @Test func aCardEnlargedWhileItNamedTheBreakShowsPhrasesAtTheSameScale() {
+        let screen = CGRect(x: 0, y: 0, width: 1000, height: 600)
+        let title = placement("built-in", on: screen)
+        // Dragging the top right corner makes the 200 by 60 card twice as big.
+        let enlarged = title.resize(title.savedFrame, from: .topRight, by: CGVector(dx: 200, dy: 60))
+        #expect(enlarged.size == CGSize(width: 400, height: 120))
+
+        // A phrase's card is twice its own size then, rather than fitted into the title card's 400 points,
+        // which would draw a long phrase smaller than the break's name.
+        #expect(phraseCard(CGSize(width: 300, height: 60), on: screen).savedFrame.size == CGSize(width: 600, height: 120))
+        #expect(phraseCard(CGSize(width: 150, height: 60), on: screen).savedFrame.size == CGSize(width: 300, height: 120))
+    }
+
+    @Test func aResizeOfACardThatShowsAPhraseIsReadBackAsItWasMade() {
+        let screen = CGRect(x: 0, y: 0, width: 1000, height: 600)
+        let phrase = phraseCard(CGSize(width: 300, height: 60), on: screen)
+        let resized = phrase.resize(phrase.savedFrame, from: .topRight, by: CGVector(dx: 150, dy: 40))
+        #expect(resized == CGRect(x: 350, y: 22, width: 450, height: 100))
+
+        // The next break with a phrase this long gets the frame the drag left.
+        #expect(phraseCard(CGSize(width: 300, height: 60), on: screen).savedFrame == resized)
+        // What's saved is that size for the title card: one and a half times its 200 points across, as the
+        // phrase's card is one and a half times its 300, and 100 points high.
+        #expect(placement("built-in", on: screen).savedFrame.size == CGSize(width: 300, height: 100))
+    }
+
+    @Test func aPlacementSavedBeforeCardsShowedPhrasesReadsAsItDid() {
+        let screen = CGRect(x: 0, y: 0, width: 1000, height: 600)
+        // Earlier versions saved the size of the card, which always named the break.
+        defaults.set([0.25, 0.5, 300.0, 90.0], forKey: "breakCardPosition.built-in")
+        let asBefore = CGRect(x: 175, y: 255, width: 300, height: 90)
+        #expect(placement("built-in", on: screen).savedFrame == asBefore)
+        // The app now measures the title card for every break. Without a phrase, it's the card itself.
+        #expect(phraseCard(size, on: screen).savedFrame == asBefore)
+        // That card was one and a half times its natural size, so a phrase's card is too.
+        #expect(phraseCard(CGSize(width: 400, height: 60), on: screen).savedFrame.size == CGSize(width: 600, height: 90))
+    }
+
+    @Test func aCardThatShowsAPhraseStaysReadableAndOnTheScreen() {
+        let screen = CGRect(x: 0, y: 0, width: 1000, height: 600)
+        // The title card shrunk as far as it goes, to three quarters of its size.
+        defaults.set([0.5, 0.5, 150.0, 45.0], forKey: "breakCardPosition.built-in")
+        #expect(phraseCard(CGSize(width: 400, height: 60), on: screen).savedFrame.size == CGSize(width: 300, height: 45))
+
+        // The title card three times as wide. A phrase's card would be 1200 points wide at that scale, on a
+        // screen of 1000.
+        defaults.set([0.5, 0.5, 600.0, 60.0], forKey: "breakCardPosition.built-in")
+        #expect(phraseCard(CGSize(width: 400, height: 60), on: screen).savedFrame
+            == CGRect(x: 0, y: 270, width: 1000, height: 60))
+    }
+
+    @Test func aPhraseCardDraggedBackToItsDefaultPlaceLeavesNothingToReset() {
+        let screen = CGRect(x: 0, y: 0, width: 1000, height: 600)
+        func canReset() -> Bool {
+            BreakCardPlacement.canReset(in: defaults, visibleFrames: ["built-in": screen]) { size }
+        }
+        // Moved while it named the break, which saved the title card's 200 points of width.
+        _ = placement("built-in", on: screen).move(to: CGPoint(x: 100, y: 300))
+        #expect(canReset())
+
+        // 200 points don't scale to a width of 230 exactly, so this card reads a width a rounding error off
+        // its own. Dragged back to where a card starts out, it's the default card all the same.
+        let phrase = phraseCard(CGSize(width: 230, height: 60), on: screen)
+        #expect(phrase.move(to: CGPoint(x: 385, y: 22)) == CGPoint(x: 385, y: 22))
+        #expect(!canReset())
+        #expect(phrase.savedFrame == CGRect(x: 385, y: 22, width: 230, height: 60))
     }
 }

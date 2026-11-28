@@ -35,6 +35,13 @@ struct SettingRow: View {
             SavedToggle(setting: setting, key: DefaultsKey.showBreakBanner, apply: host.apply)
         case .bannerPlacement:
             BannerReset(host: host)
+        case .shortBreakPhrases:
+            DependentRow(on: DefaultsKey.showBreakBanner) { PhrasesEditor(setting: setting, kind: .short) }
+        case .longBreakPhrases:
+            // Like the other long-break rows, it doesn't matter while there are no long breaks either.
+            DependentRow(on: DefaultsKey.showBreakBanner) {
+                DependentRow(on: DefaultsKey.longBreaksEnabled) { PhrasesEditor(setting: setting, kind: .long) }
+            }
         case .accentColor:
             AccentPicker()
         case .glowIntensity:
@@ -464,6 +471,51 @@ private struct BannerReset: View {
 
     private func refresh() {
         canReset = host.canResetBanners()
+    }
+}
+
+/// The phrases the banner can show for a kind of break, typed one on each line.
+/// A break reads them as it starts, so there's nothing to apply.
+private struct PhrasesEditor: View {
+    let setting: Setting
+    let kind: BreakKind
+    @AppStorage private var saved: String
+    @Environment(\.isEnabled) private var isEnabled
+
+    init(setting: Setting, kind: BreakKind) {
+        self.setting = setting
+        self.kind = kind
+        _saved = AppStorage(wrappedValue: "", kind.phrasesKey)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            RowLabel(setting)
+            TextEditor(text: $saved)
+                .font(.body)
+                .accessibilityLabel(setting.title)
+                // An empty editor shows what the banner says without a phrase, as a field's placeholder does.
+                .overlay(alignment: .topLeading) {
+                    if saved.isEmpty {
+                        Text(kind.title)
+                            .foregroundStyle(.tertiary)
+                            // The editor starts its lines this far in.
+                            .padding(.leading, 5)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                }
+                // Unlike a text field, the editor doesn't dim what it shows while it's greyed out.
+                .opacity(isEnabled ? 1 : 0.4)
+                // The editor draws a plain rectangle that starts its text at the top edge, so it gets the
+                // rounded border of a text field. Four lines show before it scrolls.
+                .scrollContentBackground(.hidden)
+                .padding(.horizontal, 3)
+                .padding(.vertical, 5)
+                .frame(height: 74)
+                .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+                .overlay { RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(.separator) }
+        }
     }
 }
 

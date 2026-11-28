@@ -10,6 +10,10 @@ enum DefaultsKey {
     static let longBreakSeconds = "longBreakSeconds"
     static let shortBreaksBeforeLongBreak = "shortBreaksBeforeLongBreak"
     static let showBreakBanner = "showBreakBanner"
+    /// The phrases the banner can show for a kind of break, as typed: one on each line. Empty until some are
+    /// typed, which leaves the banner saying which kind of break it is.
+    static let shortBreakPhrases = "shortBreakPhrases"
+    static let longBreakPhrases = "longBreakPhrases"
     static let showBreaksInScreenSharing = "showBreaksInScreenSharing"
     static let breakStartSound = "breakStartSoundEnabled"
     static let breakEndSound = "breakEndSoundEnabled"

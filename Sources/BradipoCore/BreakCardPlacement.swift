@@ -25,12 +25,30 @@ public struct BreakCardPlacement {
     private let key: String
     private let visibleFrame: CGRect
     private let defaultSize: CGSize
+    /// How many times wider and taller this card is than the one that names the kind of break. A saved size is
+    /// that card's, as it was before the card could say a phrase. So a card that says more or less than the
+    /// name keeps the scale it was dragged to, and one that was only moved stays as wide as its words need.
+    private let titleScale: CGSize
 
-    public init(displayID: String, visibleFrame: CGRect, cardSize: CGSize, defaults: UserDefaults = .standard) {
+    /// - Parameters:
+    ///   - cardSize: The card's natural size with what it says during this break.
+    ///   - titleCardSize: The natural size it would have if it named the kind of break instead. Nil for a card
+    ///     that does name it.
+    public init(displayID: String, visibleFrame: CGRect, cardSize: CGSize, titleCardSize: CGSize? = nil,
+                defaults: UserDefaults = .standard) {
         self.defaults = defaults
         key = Self.keyPrefix + displayID
         self.visibleFrame = visibleFrame
         defaultSize = cardSize
+        let title = titleCardSize ?? cardSize
+        // Equal sizes divide to exactly 1, which leaves a saved size as it is.
+        titleScale = CGSize(width: Self.ratio(of: cardSize.width, to: title.width),
+                            height: Self.ratio(of: cardSize.height, to: title.height))
+    }
+
+    /// A card without a width or a height has no scale to keep.
+    private static func ratio(of length: CGFloat, to titleLength: CGFloat) -> CGFloat {
+        length > 0 && titleLength > 0 ? length / titleLength : 1
     }
 
     public static func resetAll(in defaults: UserDefaults = .standard) {
@@ -39,9 +57,11 @@ public struct BreakCardPlacement {
         }
     }
 
+    /// Whether a saved placement differs from the default one. The card that names the kind of break says so
+    /// for every card, because saved sizes are its own.
     public static func canReset(in defaults: UserDefaults = .standard, visibleFrames: [String: CGRect],
-                                cardSize: () -> CGSize) -> Bool {
-        lazy var size = cardSize()
+                                titleCardSize: () -> CGSize) -> Bool {
+        lazy var size = titleCardSize()
         for (key, value) in defaults.dictionaryRepresentation() where key.hasPrefix(keyPrefix) {
             guard let values = value as? [Double], hasStoredFrame(values) else { continue }
             let displayID = String(key.dropFirst(keyPrefix.count))
@@ -65,7 +85,8 @@ public struct BreakCardPlacement {
 
     private func frame(from values: [Double]) -> CGRect {
         let hasSavedFrame = Self.hasStoredFrame(values)
-        let requested = hasSavedFrame ? CGSize(width: values[2], height: values[3]) : defaultSize
+        let requested = hasSavedFrame
+            ? CGSize(width: values[2] * titleScale.width, height: values[3] * titleScale.height) : defaultSize
         let size = constrainedSize(requested, maximum: visibleFrame.size)
         let travel = originRange(for: size)
         if hasSavedFrame, (0...1).contains(values[0]), (0...1).contains(values[1]) {
@@ -78,9 +99,9 @@ public struct BreakCardPlacement {
 
     private func isDefault(_ frame: CGRect) -> Bool {
         let original = defaultFrame
-        // Restoring a normalized origin can introduce a small rounding error.
-        return frame.size == original.size && abs(frame.minX - original.minX) < 0.000001
-            && abs(frame.minY - original.minY) < 0.000001
+        // Restoring a normalized origin, or a size saved for the title card, can introduce a small rounding error.
+        return abs(frame.width - original.width) < 0.000001 && abs(frame.height - original.height) < 0.000001
+            && abs(frame.minX - original.minX) < 0.000001 && abs(frame.minY - original.minY) < 0.000001
     }
 
     public func move(to origin: CGPoint) -> CGPoint {
@@ -126,7 +147,8 @@ public struct BreakCardPlacement {
         let travel = originRange(for: frame.size)
         let x = travel.width > 0 ? (frame.minX - travel.minX) / travel.width : 0.5
         let y = travel.height > 0 ? (frame.minY - travel.minY) / travel.height : 0
-        defaults.set([min(1, max(0, x)), min(1, max(0, y)), frame.width, frame.height], forKey: key)
+        defaults.set([min(1, max(0, x)), min(1, max(0, y)),
+                      frame.width / titleScale.width, frame.height / titleScale.height], forKey: key)
         return frame
     }
 }
