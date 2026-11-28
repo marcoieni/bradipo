@@ -105,3 +105,9 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(SettingsSearch.results(for: "microphone").settings.map(\.place.setting) == [.deferDuringMeetings, .ignoredApps])
     #expect(SettingsSearch.results(for: "camera").settings.map(\.place.setting) == [.deferDuringMeetings])
 }
+
+@Test func searchFindsTheWorkingHoursAsASchedule() {
+    #expect(SettingsSearch.results(for: "schedule").settings.map(\.place.setting)
+        == [.workingHoursOnly, .workingHours, .workingDays])
+    #expect(SettingsSearch.results(for: "weekends").settings.map(\.place.setting) == [.workingDays])
+}
