@@ -36,11 +36,14 @@ bradipo requires macOS 27.2.1 or later. To install the latest release, run this 
 
 ```sh
 curl -fL https://github.com/marcoieni/bradipo/releases/latest/download/bradipo.tar.gz -o "$TMPDIR/bradipo.tar.gz" &&
+  rm -rf "$TMPDIR/bradipo.app" &&
+  tar -xzf "$TMPDIR/bradipo.tar.gz" -C "$TMPDIR" &&
+  codesign --verify --strict "$TMPDIR/bradipo.app" &&
   rm -rf /Applications/bradipo.app &&
-  tar -xzf "$TMPDIR/bradipo.tar.gz" -C /Applications
+  mv "$TMPDIR/bradipo.app" /Applications
 ```
 
-Then open bradipo from Applications. To update, choose **Check for Updates…** in the General section of Settings, or quit bradipo and run the command again.
+Then open bradipo from Applications. To update, choose **Check for Updates…** in the General section of Settings, or quit bradipo and run the command again. If the download is incomplete or the app in it is damaged, the command leaves your installed copy in place.
 
 Releases aren't notarized by Apple, so macOS blocks copies downloaded with a browser until you allow them. Files downloaded with `curl` or **Check for Updates…** aren't quarantined, so macOS skips that check. Install and update this way only if you trust this repository.
 
@@ -96,7 +99,7 @@ git tag v0.2.0
 git push origin v0.2.0
 ```
 
-The release workflow runs the tests, builds bradipo with the tag's version, and publishes `bradipo-0.2.0.dmg` and `bradipo.tar.gz` on a GitHub release for the tag. The archive is for the Terminal command in [Install](#install) and **Check for Updates…**, so its name stays the same in every release. You don't need to edit `Resources/Info.plist`; its version only applies to local builds. To package a local build the same way, run `./scripts/build-app.sh 0.2.0`, then `./scripts/package-dmg.sh` and `./scripts/package-tarball.sh`.
+The release workflow runs the tests, builds bradipo with the tag's version, checks the signature and version of the app in the archive, and publishes `bradipo-0.2.0.dmg` and `bradipo.tar.gz` on a GitHub release for the tag. The archive is for the Terminal command in [Install](#install) and **Check for Updates…**, so its name stays the same in every release. You don't need to edit `Resources/Info.plist`; its version only applies to local builds. To package and check a local build the same way, run `./scripts/build-app.sh 0.2.0`, then `./scripts/package-dmg.sh`, `./scripts/package-tarball.sh`, and `./scripts/verify-archive.sh 0.2.0`.
 
 The cask lives in [marcoieni/homebrew-tap](https://github.com/marcoieni/homebrew-tap). After publishing, the **Update the Homebrew cask** job commits the new version and the checksum of the disk image there. It pushes with the `HOMEBREW_TAP_DEPLOY_KEY` secret, the private half of a deploy key with write access to the tap. If that job fails, re-run only the failed job.
 
