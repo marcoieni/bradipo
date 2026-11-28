@@ -26,6 +26,9 @@ enum DefaultsKey {
     static let workingHoursEnd = "workingHoursEnd"
     /// The raw value of `DaysOfWeek`.
     static let workingDays = "workingDays"
+    /// The `Date` at which a timed pause ends. Absent while there's none, as it is while reminders are paused
+    /// indefinitely, which a relaunch resumes.
+    static let pauseEnd = "pauseEnd"
 }
 
 /// What the timer makes of a saved number, which a preference edited by hand can put out of range.

@@ -2,17 +2,17 @@ import BradipoCore
 import Foundation
 import Testing
 
-private func calendar(in timeZone: String) -> Calendar {
+func calendar(in timeZone: String) -> Calendar {
     var calendar = Calendar(identifier: .gregorian)
     calendar.timeZone = TimeZone(identifier: timeZone)!
     return calendar
 }
 
 /// In 2026, Rome's clocks go forward an hour on Sunday 29 March at 2:00, and back on Sunday 25 October at 3:00.
-private let rome = calendar(in: "Europe/Rome")
+let rome = calendar(in: "Europe/Rome")
 
 /// A moment written with its offset from UTC, which tells apart the two 2:30s on the night the clocks go back.
-private func moment(_ text: String) -> Date {
+func moment(_ text: String) -> Date {
     try! Date(text, strategy: .iso8601)
 }
 

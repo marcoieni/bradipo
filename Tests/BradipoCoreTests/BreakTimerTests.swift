@@ -1,4 +1,5 @@
 import BradipoCore
+import Foundation
 import Testing
 
 @Test func countdownWidthFollowsTheStartingDurationOfEachInterval() {
@@ -82,7 +83,7 @@ import Testing
     #expect(timer.remainingSeconds == 109)
     timer.startBreak(at: 112)
 
-    // The menu's pause action is ignored during a break, so the rest still ends on schedule.
+    // The timer ignores a pause during a break, so the rest still ends on schedule.
     timer.setManuallyPaused(true, at: 173)
     timer.tick(at: 201, activity: .active)
     #expect(timer.phase == .resting)
@@ -644,4 +645,174 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     timer.setManuallyPaused(false, at: 300)
     timer.tick(at: 301, activity: .active)
     #expect(timer.remainingSeconds == 19)
+}
+
+@Test func aTimedPauseEndsWhenTheWallClockReachesItsEnd() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 5, activity: .active)
+    // An hour's pause from 14:00.
+    timer.setManuallyPaused(true, until: moment("2026-11-30T15:00:00+01:00"), at: 5)
+    // The wall clock decides, not the timer's own timestamps, which stand still while the Mac sleeps: they've
+    // moved on 10 seconds when the clock reads 14:59:59. A sleep also reports time away, which resets the
+    // interval and has its own test below.
+    timer.resumeIfPauseEnded(by: moment("2026-11-30T14:59:59+01:00"), at: 15)
+    timer.tick(at: 15, activity: .active)
+    #expect(timer.pauseReason == .manual)
+    // Nothing needs to tick. The app wakes when the pause ends.
+    #expect(timer.timeUntilNextTick == nil)
+
+    timer.resumeIfPauseEnded(by: moment("2026-11-30T15:00:00+01:00"), at: 16)
+    timer.tick(at: 16, activity: .active)
+    #expect(timer.pauseReason == nil)
+    // As after resuming by hand, the countdown goes on from the 15 seconds it was paused at.
+    #expect(timer.remainingSeconds == 15)
+    timer.tick(at: 17, activity: .active)
+    #expect(timer.remainingSeconds == 14)
+}
+
+@Test func aTimedPauseFollowsTheWallClockWhenItIsSet() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.setManuallyPaused(true, until: moment("2026-11-30T15:00:00+01:00"), at: 0)
+    // Two hours of the timer's own timestamps go by, but the clock was set back and reads 14:30.
+    timer.resumeIfPauseEnded(by: moment("2026-11-30T14:30:00+01:00"), at: 7200)
+    #expect(timer.pauseReason == .manual)
+    // A second later the clock is set forward, past the end.
+    timer.resumeIfPauseEnded(by: moment("2026-11-30T15:10:00+01:00"), at: 7201)
+    #expect(timer.pauseReason == nil)
+}
+
+@Test func aPauseUntilAMomentThatHasPassedEndsAtOnce() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 5, activity: .active)
+    // The end, 14:00, has passed when the pause is set at 14:00:30, as when a launch restores a saved pause
+    // that ended while bradipo wasn't running.
+    timer.setManuallyPaused(true, until: moment("2026-11-30T14:00:00+01:00"), at: 5)
+    timer.resumeIfPauseEnded(by: moment("2026-11-30T14:00:30+01:00"), at: 5)
+    #expect(timer.pauseReason == nil)
+    // The countdown didn't lose its place.
+    timer.tick(at: 6, activity: .active)
+    #expect(timer.remainingSeconds == 14)
+}
+
+@Test func aTimedPauseThatEndedWhileTheMacSleptIsOverOnWake() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 5, activity: .active)
+    timer.setManuallyPaused(true, until: moment("2026-11-30T15:00:00+01:00"), at: 5)
+    timer.tick(at: 6, activity: .unavailable)
+    // The Mac wakes at 15:30. The first tick finds the pause over, and the time away has reset the interval.
+    timer.resumeIfPauseEnded(by: moment("2026-11-30T15:30:00+01:00"), at: 8)
+    timer.tick(at: 8, activity: .active)
+    #expect(timer.pauseReason == nil)
+    #expect(timer.remainingSeconds == 20)
+}
+
+@Test func resumingByHandEndsATimedPauseEarly() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.setManuallyPaused(true, until: moment("2026-11-30T15:00:00+01:00"), at: 0)
+    timer.setManuallyPaused(false, at: 10)
+    #expect(timer.pauseReason == nil)
+    #expect(timer.pauseEnd == nil)
+
+    // A pause until resumed that follows isn't ended by the first one's end.
+    timer.setManuallyPaused(true, at: 20)
+    timer.resumeIfPauseEnded(by: moment("2026-11-30T15:00:00+01:00"), at: 30)
+    #expect(timer.pauseReason == .manual)
+}
+
+@Test func pausingAgainChangesWhenThePauseEnds() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 5, activity: .active)
+    timer.setManuallyPaused(true, until: moment("2026-11-30T15:00:00+01:00"), at: 5)
+    // At 14:30 the pause is put off to 16:00, so it outlasts its first end.
+    timer.setManuallyPaused(true, until: moment("2026-11-30T16:00:00+01:00"), at: 10)
+    timer.resumeIfPauseEnded(by: moment("2026-11-30T15:00:00+01:00"), at: 20)
+    #expect(timer.pauseReason == .manual)
+
+    // Then it's changed to last until resumed, so 16:00 doesn't end it either.
+    timer.setManuallyPaused(true, at: 30)
+    timer.resumeIfPauseEnded(by: moment("2026-11-30T16:00:00+01:00"), at: 40)
+    #expect(timer.pauseReason == .manual)
+
+    // And back to a timed one, which ends.
+    timer.setManuallyPaused(true, until: moment("2026-11-30T17:00:00+01:00"), at: 50)
+    timer.resumeIfPauseEnded(by: moment("2026-11-30T17:00:00+01:00"), at: 60)
+    // The countdown goes on from the 15 seconds it was first paused at.
+    timer.tick(at: 61, activity: .active)
+    #expect(timer.pauseReason == nil)
+    #expect(timer.remainingSeconds == 14)
+}
+
+@Test func restartingTheTimerEndsATimedPause() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 5, activity: .active)
+    timer.setManuallyPaused(true, until: moment("2026-11-30T15:00:00+01:00"), at: 5)
+    timer.restart(at: 10)
+    #expect(timer.pauseReason == nil)
+    // The app wakes for an end and saves it for the next launch, so none is left behind.
+    #expect(timer.pauseEnd == nil)
+    #expect(timer.remainingSeconds == 20)
+}
+
+@Test func aTimedPauseThatEndsOutsideWorkingHoursLeavesTheCountdownWaiting() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 15, activity: .active)
+    // Paused at 16:00 until 18:00, with working hours that end at 17:00.
+    timer.setManuallyPaused(true, until: moment("2026-11-30T18:00:00+01:00"), at: 15)
+    timer.resumeIfPauseEnded(by: moment("2026-11-30T17:00:00+01:00"), at: 100)
+    timer.tick(at: 100, activity: .active, withinWorkingHours: false)
+    // The pause shows rather than the hours, as it does for one that lasts until resumed.
+    #expect(timer.pauseReason == .manual)
+
+    // From 18:00 it's the hours that hold the countdown, at its full length, and no break comes due.
+    timer.resumeIfPauseEnded(by: moment("2026-11-30T18:00:00+01:00"), at: 200)
+    #expect(!timer.isBreakDue(at: 200, withinWorkingHours: false))
+    timer.tick(at: 200, activity: .active, withinWorkingHours: false)
+    #expect(timer.pauseReason == .outsideWorkingHours)
+    #expect(timer.remainingSeconds == 20)
+    #expect(timer.tick(at: 3800, activity: .active, withinWorkingHours: false) == nil)
+}
+
+@Test func aTimedPauseThatLastsTheNightEndsWithAFreshWorkInterval() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 15, activity: .active)
+    // Paused on Monday at 16:00 until Tuesday at 10:00, with working hours from 9:00 to 17:00.
+    timer.setManuallyPaused(true, until: moment("2026-12-01T10:00:00+01:00"), at: 15)
+    timer.resumeIfPauseEnded(by: moment("2026-11-30T17:00:00+01:00"), at: 100)
+    timer.tick(at: 100, activity: .active, withinWorkingHours: false)
+    // The hours begin again an hour before the pause ends, which doesn't end it.
+    timer.resumeIfPauseEnded(by: moment("2026-12-01T09:00:00+01:00"), at: 200)
+    timer.tick(at: 200, activity: .active)
+    #expect(timer.pauseReason == .manual)
+
+    timer.resumeIfPauseEnded(by: moment("2026-12-01T10:00:00+01:00"), at: 300)
+    timer.tick(at: 300, activity: .active)
+    #expect(timer.pauseReason == nil)
+    // The end of the hours reset the 5 seconds that were left on Monday.
+    #expect(timer.remainingSeconds == 20)
+    #expect(timer.tick(at: 320, activity: .active) == .started)
+}
+
+@Test func aBreakThatWasDueBeforeATimedPauseStartsAsThePauseEnds() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    // A meeting holds the due break, and then reminders are paused until 15:00.
+    timer.tick(at: 20, activity: .meeting)
+    timer.setManuallyPaused(true, until: moment("2026-11-30T15:00:00+01:00"), at: 21)
+    #expect(!timer.isBreakDue(at: 30))
+
+    // The pause ends before the app asks whether a break is due, so the tick that ends it gets a fresh
+    // meeting check and can start the break.
+    timer.resumeIfPauseEnded(by: moment("2026-11-30T15:00:00+01:00"), at: 40)
+    #expect(timer.isBreakDue(at: 40))
+    #expect(timer.tick(at: 40, activity: .active) == .started)
+}
+
+@Test func aTimedPauseCannotStartDuringABreak() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.startBreak(at: 0)
+    // The timer ignores a pause during a break, which is why the app ends one before it pauses. The ignored
+    // pause leaves no end behind for the app to wake for or save.
+    timer.setManuallyPaused(true, until: moment("2026-11-30T15:00:00+01:00"), at: 2)
+    #expect(timer.pauseEnd == nil)
+    #expect(timer.tick(at: 5, activity: .active) == .finished)
+    #expect(timer.pauseReason == nil)
 }
