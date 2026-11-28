@@ -485,14 +485,16 @@ private struct BreakCard: View {
                     .frame(width: 42, height: 42)
                     .background(cream, in: Circle())
             }
-            Text(verbatim: countdown.phrase)
-                .font(.system(size: 16, weight: .semibold, design: .rounded))
-                .foregroundStyle(cream)
-                // A phrase can be any length. Left alone, the banner would grow to the display's width and then
-                // shrink its text to fit, so a phrase wider than this ends in an ellipsis. About 60 Latin letters
-                // fit, and fewer of wider characters.
-                .lineLimit(1)
-                .frame(maxWidth: 480)
+            // A phrase can be any length. Left alone, the banner would grow to the display's width and then
+            // shrink its text to fit. So a phrase wider than this goes on to a second line, which the banner
+            // is tall enough for, and ends in an ellipsis if it's longer still. A line takes about 60 Latin
+            // letters, and fewer of wider characters.
+            WidthLimit(width: 480) {
+                Text(verbatim: countdown.phrase)
+                    .font(.system(size: 16, weight: .semibold, design: .rounded))
+                    .foregroundStyle(cream)
+                    .lineLimit(2)
+            }
             Rectangle()
                 .fill(accent.divider.opacity(0.40))
                 .frame(width: 1, height: 18)
@@ -504,5 +506,24 @@ private struct BreakCard: View {
         .padding(.trailing, 20)
         .frame(height: 58)
         .fixedSize()
+    }
+}
+
+/// Offers its view no more than a width, also when the view is asked for the size it would like best. Text
+/// that's asked for that measures itself as one line, however long. A phrase would then get the width of its
+/// two lines with the height of one, which is room for one line only.
+private struct WidthLimit: Layout {
+    let width: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        subviews.first?.sizeThatFits(limited(proposal)) ?? .zero
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin, proposal: limited(proposal))
+    }
+
+    private func limited(_ proposal: ProposedViewSize) -> ProposedViewSize {
+        ProposedViewSize(width: min(proposal.width ?? width, width), height: proposal.height)
     }
 }
