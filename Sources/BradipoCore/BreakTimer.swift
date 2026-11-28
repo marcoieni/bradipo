@@ -179,6 +179,14 @@ public struct BreakTimer: Sendable {
         lastTick = now
     }
 
+    /// The end of a pause that lasts `minutes` from `date`, rounded up to the whole minute, so that reminders resume
+    /// as the clock shows the time the menu names: an hour from 14:00:45 ends at 15:01.
+    public static func endOfPause(lasting minutes: Int, from date: Date, in calendar: Calendar) -> Date {
+        let end = date.addingTimeInterval(TimeInterval(minutes * 60))
+        guard let minute = calendar.dateInterval(of: .minute, for: end), minute.start != end else { return end }
+        return minute.end
+    }
+
     /// Resumes reminders if they're paused until a moment that the wall clock, which reads `date`, has reached.
     /// Call it before a tick, which then goes on as it would after resuming by hand.
     public mutating func resumeIfPauseEnded(by date: Date, at now: TimeInterval) {
