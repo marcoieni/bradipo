@@ -58,23 +58,29 @@ final class ActivityMonitor {
         for observer in observers { observer.center.removeObserver(observer.token) }
     }
 
-    /// Pass `fresh` when the result decides whether a break starts, or is about to show in the menu.
-    func sample(detectMeetings: Bool, fresh: Bool) -> ActivityState {
+    /// Time away is checked every time, since it resets the countdown. Unless `readDevices` is set, the sample doesn't
+    /// check whether the camera or microphone is in use, and reports no meeting. Either way, it keeps a listener on
+    /// every audio device, which reports the device starting or stopping, until `detectMeetings` is turned off.
+    func sample(detectMeetings: Bool, readDevices: Bool) -> ActivityState {
         if detectMeetings && microphone == nil {
             microphone = MicrophoneMonitor(ignoredApps: ignoredMicrophoneApps) { [weak self] in self?.onChange?() }
+            // Setting up the camera session can take a second, which the first read would otherwise wait for.
+            _ = cameras
         } else if !detectMeetings {
             microphone = nil
         }
+        microphone?.observe()
         meetingCause = nil
         if systemAsleep || screensAsleep || sessionInactive || screenLocked || screenSaverRunning {
             return .unavailable
         }
-        guard let microphone else { return .active }
-        // The camera check is cheap, so let it skip the Core Audio reads behind the microphone check.
+        guard let microphone, readDevices else { return .active }
+        // The camera check is cheap once its session is set up, so let it skip the Core Audio reads behind the
+        // microphone check.
         // There's no public way to learn which app uses the camera, so ignoring an app can't cover it.
         if cameras.devices.contains(where: \.isInUseByAnotherApplication) {
             meetingCause = .camera
-        } else if let recorder = microphone.recorder(fresh: fresh) {
+        } else if let recorder = microphone.recorder() {
             meetingCause = .microphone(recorder.app)
         }
         return meetingCause == nil ? .active : .meeting

@@ -120,7 +120,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         startupPeek?.stop()
         startupPeek = nil
         // The tick follows a restart, so it can't start a break.
-        let state = activity.sample(detectMeetings: deferBreaksDuringMeetings, fresh: false)
+        let state = activity.sample(detectMeetings: deferBreaksDuringMeetings, readDevices: false)
         let start = now
         let date = Date()
         clock.restart(at: start)
@@ -183,9 +183,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
-        // Between break decisions the meeting check can reuse a recent result, which could leave a break action enabled
-        // during a meeting that just started.
-        update(fresh: true)
+        // The tick reads the camera and microphone because `isOpeningOrTrackingMenu` is set. While the menu is closed,
+        // ticks that can't start a break leave them unread, which could leave a break action enabled during a call.
+        tick()
     }
 
     /// A click can't reach the menu bar behind the lock screen or a screen saver, so it clears a dropped unlock or `didstop`.
@@ -227,13 +227,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.popUp(positioning: nil, at: position.pointValue, in: nil)
     }
 
+    /// Reads the camera and microphone only if the tick could start a break or the menu is open, since a call turns its
+    /// break actions off. Other ticks leave them unread: a meeting only holds a break that's due, and changes nothing
+    /// during a break. An ignored app can keep the microphone running all day, and a read then scans every audio
+    /// process, about 5 ms, unless the camera is on or the call it last found is still recording.
     @objc private func tick() {
-        update(fresh: false)
-    }
-
-    /// Ticks with a fresh meeting check if `fresh` is set or the tick could start a break.
-    private func update(fresh: Bool) {
-        // Use one timestamp, so the tick that starts a break is the one whose sample was fresh.
+        // Use one timestamp, so the tick that starts a break is the one whose sample read the camera and microphone.
         let time = now
         // The tick and the render read the wall clock once as well, so they agree on which side of a working-hours
         // boundary they're on. A render that read it again just after a start could schedule its wake for the end.
@@ -242,7 +241,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         clock.resumeIfPauseEnded(by: date, at: time)
         let within = withinWorkingHours(at: date)
         let isBreakDue = clock.isBreakDue(at: time, withinWorkingHours: within)
-        let state = activity.sample(detectMeetings: deferBreaksDuringMeetings, fresh: fresh || isBreakDue)
+        let state = activity.sample(detectMeetings: deferBreaksDuringMeetings,
+                                    readDevices: isBreakDue || isOpeningOrTrackingMenu)
         let transition = clock.tick(at: time, activity: state, withinWorkingHours: within)
         render(at: date)
         if let sound = breakSounds.first(where: { $0.transition == transition })?.sound, defaults.bool(forKey: sound.isOnKey) {
@@ -377,7 +377,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func startBreak(_ sender: NSMenuItem) {
         let time = now
         let date = Date()
-        clock.tick(at: time, activity: activity.sample(detectMeetings: deferBreaksDuringMeetings, fresh: true),
+        clock.tick(at: time, activity: activity.sample(detectMeetings: deferBreaksDuringMeetings, readDevices: true),
                    withinWorkingHours: withinWorkingHours(at: date))
         if sender === takeLongBreak {
             clock.startLongBreak(at: time)
