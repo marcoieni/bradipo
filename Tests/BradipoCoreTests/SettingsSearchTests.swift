@@ -111,3 +111,10 @@ private func highlights(of query: String, in title: String) -> [String]? {
         == [.workingHoursOnly, .workingHours, .workingDays])
     #expect(SettingsSearch.results(for: "weekends").settings.map(\.place.setting) == [.workingDays])
 }
+
+@Test func searchFindsTheBannerPhrasesAsItsText() {
+    // The phrases are what the banner says, but their titles name the breaks rather than the banner.
+    #expect(SettingsSearch.results(for: "banner text").settings.map(\.place.setting)
+        == [.shortBreakPhrases, .longBreakPhrases])
+    #expect(SettingsSearch.results(for: "message").settings.map(\.place.setting) == [.shortBreakPhrases, .longBreakPhrases])
+}

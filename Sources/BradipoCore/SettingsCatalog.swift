@@ -18,7 +18,9 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
         switch self {
         case .rhythm: [[.workInterval, .shortBreakLength], [.longBreaks, .longBreakLength, .longBreakFrequency]]
         case .workingHours: [[.workingHoursOnly, .workingHours, .workingDays]]
-        case .breakScreen: [[.showBanner, .bannerPlacement], [.accentColor, .glowIntensity], [.screenSharing]]
+        case .breakScreen:
+            [[.showBanner, .bannerPlacement], [.shortBreakPhrases, .longBreakPhrases], [.accentColor, .glowIntensity],
+             [.screenSharing]]
         case .sounds: [[.startSound, .endSound]]
         case .meetings: [[.deferDuringMeetings], [.ignoredApps]]
         case .general: [[.launchAtLogin], [.version, .updates, .sourceCode]]
@@ -30,7 +32,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
 public enum Setting: CaseIterable, Hashable, Sendable {
     case workInterval, shortBreakLength, longBreaks, longBreakLength, longBreakFrequency
     case workingHoursOnly, workingHours, workingDays
-    case showBanner, bannerPlacement, accentColor, glowIntensity, screenSharing
+    case showBanner, bannerPlacement, shortBreakPhrases, longBreakPhrases, accentColor, glowIntensity, screenSharing
     case startSound, endSound
     case deferDuringMeetings, ignoredApps
     case launchAtLogin, version, updates, sourceCode
@@ -47,6 +49,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .workingDays: "Days"
         case .showBanner: "Show the break banner"
         case .bannerPlacement: "Banner size and position"
+        case .shortBreakPhrases: "Short break phrases"
+        case .longBreakPhrases: "Long break phrases"
         case .accentColor: "Accent color"
         case .glowIntensity: "Border glow intensity"
         case .screenSharing: "Show breaks in screen sharing"
@@ -71,6 +75,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .workingHours: ["Schedule", "Start", "End", "Time"]
         case .workingDays: ["Schedule", "Weekdays", "Weekends"]
         case .bannerPlacement: ["Reset on All Displays"]
+        case .shortBreakPhrases, .longBreakPhrases: ["Banner text", "Message"]
         case .accentColor: ["Restore Default Green"]
         case .startSound: ["Play Sound When Breaks Start"]
         case .endSound: ["Play Sound When Breaks End"]
@@ -90,6 +95,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .workingHoursOnly: "Outside them, no break comes due, and the countdown waits at its full length."
         case .showBanner: "Without it, a break shows only the border glow."
         case .bannerPlacement: "Drag the banner during a break to move or resize it."
+        case .shortBreakPhrases: "One per line. Each short break shows one of them at random in the banner."
+        case .longBreakPhrases: "One per line. Each long break shows one of them at random in the banner."
         case .accentColor: "Colors the border glow and the banner."
         case .glowIntensity: "Previews on every display while you drag. At 0% the border disappears."
         case .screenSharing: "Also in recordings and screenshots. Some capture apps might show breaks anyway."

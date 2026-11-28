@@ -16,6 +16,7 @@ final class BreakOverlay: NSObject {
     }
     let intensity = BorderGlowIntensity()
     private var countdown: BreakCountdown?
+    private var phrases = BreakPhrases()
     private let onEndBreak: () -> Void
 
     init(onEndBreak: @escaping () -> Void) {
@@ -36,7 +37,9 @@ final class BreakOverlay: NSObject {
             refreshBannerCursor()
             return
         }
-        countdown = BreakCountdown(timer: timer)
+        let kind = timer.breakKind
+        let saved = UserDefaults.standard.string(forKey: kind.phrasesKey)
+        countdown = BreakCountdown(timer: timer, phrase: phrases.next(for: kind, saved: saved, default: kind.title))
         updatePanels(animated: !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)
     }
 
@@ -73,9 +76,7 @@ final class BreakOverlay: NSObject {
 
     func canResetBanners(timer: BreakTimer) -> Bool {
         let frames = NSScreen.screens.reduce(into: [String: CGRect]()) { $0[$1.bannerDisplayID] = $1.visibleFrame }
-        return BreakCardPlacement.canReset(visibleFrames: frames) {
-            makeCard(countdown: countdown ?? BreakCountdown(timer: timer)).fittingSize
-        }
+        return BreakCardPlacement.canReset(visibleFrames: frames) { titleCardSize(timer: timer) }
     }
 
     func resetBanners() {
@@ -147,6 +148,12 @@ final class BreakOverlay: NSObject {
         }
     }
 
+    /// The natural size of the banner that names the break the timer is in or has next. A saved size is that
+    /// banner's, whatever phrase a break shows.
+    private func titleCardSize(timer: BreakTimer) -> CGSize {
+        makeCard(countdown: BreakCountdown(timer: timer, phrase: timer.breakKind.title)).fittingSize
+    }
+
     private func makeCard(countdown: BreakCountdown) -> CardHostingView {
         CardHostingView(rootView: BreakCard(countdown: countdown, onEndBreak: onEndBreak))
     }
@@ -154,7 +161,8 @@ final class BreakOverlay: NSObject {
     private func makeBanner(on screen: NSScreen, countdown: BreakCountdown) -> ReminderPanel {
         let card = makeCard(countdown: countdown)
         let size = card.fittingSize
-        let placement = BreakCardPlacement(displayID: screen.bannerDisplayID, visibleFrame: screen.visibleFrame, cardSize: size)
+        let placement = BreakCardPlacement(displayID: screen.bannerDisplayID, visibleFrame: screen.visibleFrame,
+                                           cardSize: size, titleCardSize: titleCardSize(timer: countdown.timer))
         card.placement = placement
         card.sizingOptions = []
         card.rootView.naturalSize = size
@@ -404,7 +412,13 @@ private final class CardHostingView: NSHostingView<BreakCard> {
 @Observable @MainActor
 private final class BreakCountdown {
     var timer: BreakTimer
-    init(timer: BreakTimer) { self.timer = timer }
+    /// What the banner says. A break keeps the phrase it starts with, which every display shows.
+    let phrase: String
+
+    init(timer: BreakTimer, phrase: String) {
+        self.timer = timer
+        self.phrase = phrase
+    }
 }
 
 private struct ScreenGlow: View {
@@ -452,7 +466,13 @@ private struct BreakCard: View {
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { onEndBreak() }
         .accessibilityLabel("End \(countdown.timer.breakKind.title.lowercased())")
-        .accessibilityValue("\(countdown.timer.remainingSeconds) seconds remaining")
+        .accessibilityValue(spokenValue)
+    }
+
+    /// VoiceOver names the banner for the break it ends, so it also reads a phrase that says something else.
+    private var spokenValue: String {
+        let remaining = "\(countdown.timer.remainingSeconds) seconds remaining"
+        return countdown.phrase == countdown.timer.breakKind.title ? remaining : "\(countdown.phrase), \(remaining)"
     }
 
     private var label: some View {
@@ -465,9 +485,16 @@ private struct BreakCard: View {
                     .frame(width: 42, height: 42)
                     .background(cream, in: Circle())
             }
-            Text(verbatim: countdown.timer.breakKind.title)
-                .font(.system(size: 16, weight: .semibold, design: .rounded))
-                .foregroundStyle(cream)
+            // A phrase can be any length. Left alone, the banner would grow to the display's width and then
+            // shrink its text to fit. So a phrase wider than this goes on to a second line, which the banner
+            // is tall enough for, and ends in an ellipsis if it's longer still. A line takes about 60 Latin
+            // letters, and fewer of wider characters.
+            WidthLimit(width: 480) {
+                Text(verbatim: countdown.phrase)
+                    .font(.system(size: 16, weight: .semibold, design: .rounded))
+                    .foregroundStyle(cream)
+                    .lineLimit(2)
+            }
             Rectangle()
                 .fill(accent.divider.opacity(0.40))
                 .frame(width: 1, height: 18)
@@ -479,5 +506,24 @@ private struct BreakCard: View {
         .padding(.trailing, 20)
         .frame(height: 58)
         .fixedSize()
+    }
+}
+
+/// Offers its view no more than a width, also when the view is asked for the size it would like best. Text
+/// that's asked for that measures itself as one line, however long. A phrase would then get the width of its
+/// two lines with the height of one, which is room for one line only.
+private struct WidthLimit: Layout {
+    let width: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        subviews.first?.sizeThatFits(limited(proposal)) ?? .zero
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin, proposal: limited(proposal))
+    }
+
+    private func limited(_ proposal: ProposedViewSize) -> ProposedViewSize {
+        ProposedViewSize(width: min(proposal.width ?? width, width), height: proposal.height)
     }
 }

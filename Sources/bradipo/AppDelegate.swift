@@ -496,6 +496,8 @@ private extension UserDefaults {
 
 extension BreakKind {
     var title: String { self == .short ? "Short break" : "Long break" }
+    /// Where Settings saves the phrases the banner shows for this kind of break.
+    var phrasesKey: String { self == .short ? DefaultsKey.shortBreakPhrases : DefaultsKey.longBreakPhrases }
 }
 
 extension NSAttributedString {
