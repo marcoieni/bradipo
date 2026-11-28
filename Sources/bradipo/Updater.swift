@@ -40,7 +40,8 @@ final class Updater {
             throw UpdateError.notReplaceable
         }
         guard await ask("bradipo \(release.version) is available",
-                        "You have version \(current). Relaunching restarts the timer and resumes paused reminders.",
+                        "You have version \(current). Relaunching restarts the timer and resumes reminders paused "
+                            + "indefinitely. A timed pause continues.",
                         buttons: "Install and Relaunch", "Cancel") else { return }
 
         progress = "Installing bradipo \(release.version)…"

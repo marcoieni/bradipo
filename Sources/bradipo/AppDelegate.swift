@@ -10,7 +10,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let pauseStatus = NSMenuItem()
     private let takeBreak = NSMenuItem()
     private let takeLongBreak = NSMenuItem(title: "Take a Long Break", action: #selector(startBreak), keyEquivalent: "")
-    private let pause = NSMenuItem()
+    private let resume = NSMenuItem(title: "Resume Reminders", action: #selector(resumeReminders), keyEquivalent: "")
+    /// Its submenu chooses when the pause ends. It stays in the menu while reminders are paused, to choose another end.
+    private let pause = NSMenuItem(title: "Pause Reminders", action: nil, keyEquivalent: "")
     /// Both are off until turned on in Settings. They mark only the changes `BreakTimer.tick` reports, so starting or
     /// stopping a break from the menu or banner, or time away ending one, plays nothing.
     private let breakSounds: [(transition: BreakTransition, sound: BreakSound)] = [(.started, .start), (.finished, .end)]
@@ -53,7 +55,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         workingHours?.contains(date, in: calendar) ?? true
     }
     private let calendar = Calendar.autoupdatingCurrent
-    private var clock: BreakTimer
+    private var clock: BreakTimer {
+        // Whatever sets or ends a timed pause, its end is saved for the next launch.
+        didSet {
+            if clock.pauseEnd != oldValue.pauseEnd { defaults.set(clock.pauseEnd, forKey: DefaultsKey.pauseEnd) }
+        }
+    }
     private var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
 
     override init() {
@@ -117,10 +124,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let start = now
         let date = Date()
         clock.restart(at: start)
+        // A timed pause goes on after a relaunch, such as an update's or a restart of the Mac. One that ended
+        // meanwhile ends here.
+        if let end = defaults.object(forKey: DefaultsKey.pauseEnd) as? Date {
+            clock.setManuallyPaused(true, until: end, at: start)
+            clock.resumeIfPauseEnded(by: date, at: start)
+        }
         clock.tick(at: start, activity: state, withinWorkingHours: withinWorkingHours(at: date))
         activity.onChange = { [weak self] in self?.tick() }
-        // Working hours follow the wall clock, which can be set or change time zone while the Mac stays awake.
-        // A new day can change when reminders are back from "tomorrow" to today.
+        // Working hours and timed pauses follow the wall clock, which can be set or change time zone while the Mac
+        // stays awake. A new day can change when reminders are back from "tomorrow" to today.
         for name in [Notification.Name.NSSystemClockDidChange, .NSSystemTimeZoneDidChange, .NSCalendarDayChanged] {
             NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
                 MainActor.assumeIsolated { self?.tick() }
@@ -141,8 +154,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         pauseStatus.isEnabled = false
         menu.addItem(pauseStatus)
 
-        pause.target = self
-        pause.action = #selector(togglePause)
+        resume.target = self
+        menu.addItem(resume)
+        let ends = NSMenu()
+        let lengths = [("For 30 Minutes", 30), ("For 1 Hour", 60), ("For 2 Hours", 120), ("For 4 Hours", 240)]
+        for (title, minutes) in lengths {
+            let item = ends.addItem(withTitle: title, action: #selector(pauseForMinutes), keyEquivalent: "")
+            item.target = self
+            item.tag = minutes
+        }
+        ends.addItem(withTitle: "Until…", action: #selector(choosePauseEnd), keyEquivalent: "").target = self
+        ends.addItem(.separator())
+        ends.addItem(withTitle: "Indefinitely", action: #selector(pauseIndefinitely), keyEquivalent: "").target = self
+        pause.submenu = ends
         menu.addItem(pause)
         takeBreak.target = self
         menu.addItem(takeBreak)
@@ -214,6 +238,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // The tick and the render read the wall clock once as well, so they agree on which side of a working-hours
         // boundary they're on. A render that read it again just after a start could schedule its wake for the end.
         let date = Date()
+        // A timed pause that's over ends first, so the tick goes on as it does after resuming from the menu.
+        clock.resumeIfPauseEnded(by: date, at: time)
         let within = withinWorkingHours(at: date)
         let isBreakDue = clock.isBreakDue(at: time, withinWorkingHours: within)
         let state = activity.sample(detectMeetings: deferBreaksDuringMeetings, fresh: fresh || isBreakDue)
@@ -231,7 +257,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // Outside working hours nothing else ticks, and a countdown that's held within them resets as they end.
         let boundary = clock.timeUntilNextTick == nil ? workingHours?.nextBoundary(after: date, in: calendar) : nil
         let reason: String? = switch clock.pauseReason {
-        case .manual: "Reminders paused"
+        case .manual: pauseDescription(until: clock.pauseEnd, from: date)
         case .outsideWorkingHours: outsideWorkingHoursDescription(back: boundary, from: date)
         case .meeting: "\(clock.breakKind.title) due · \(meetingDescription)"
         case .unavailable: "Paused · Mac is away"
@@ -262,7 +288,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             button.toolTip = "bradipo · \(description)"
             button.setAccessibilityLabel("bradipo, \(description), \(time)")
         }
-        pauseStatus.isHidden = reason == nil || paused
+        pauseStatus.isHidden = reason == nil
         pauseStatus.title = reason ?? ""
         takeBreak.title = resting ? "Stop \(clock.breakKind.title.lowercased())" : "Take a \(clock.breakKind.title.capitalized)"
         takeBreak.subtitle = breakActionSubtitle
@@ -271,8 +297,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // While a long break is next, the break action already offers it.
         takeLongBreak.isHidden = resting || !clock.longBreaksEnabled || clock.breakKind == .long
         takeLongBreak.isEnabled = clock.canStartBreak
+        resume.isHidden = !paused
         pause.isEnabled = !resting
-        pause.title = paused ? "Resume Reminders" : "Pause Reminders"
         if resting {
             overlay.show(timer: clock)
         } else {
@@ -280,7 +306,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
 
         timer?.invalidate()
-        guard let delay = clock.timeUntilNextTick ?? boundary?.timeIntervalSinceNow else {
+        // While reminders are paused by hand, the wake is for whichever comes first: a working-hours boundary or the
+        // pause's end. A sleeping Mac holds the timer back, and waking ticks, which ends a pause that's over.
+        let wake = [boundary, clock.pauseEnd].compactMap(\.self).min()
+        guard let delay = clock.timeUntilNextTick ?? wake?.timeIntervalSinceNow else {
             timer = nil
             return
         }
@@ -302,20 +331,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     /// Says when reminders are back at `start`, seen from `date`: "at 9:00" for the same day, "tomorrow at 9:00",
-    /// or "Monday at 9:00" later on.
+    /// "Monday at 9:00" later that week, or "7 December at 9:00" a week or more away.
     private func outsideWorkingHoursDescription(back start: Date?, from date: Date) -> String {
         guard let start else { return "Outside working hours" }
-        // Tomorrow begins as today ends. Counting days between their starts goes wrong when a day starts late, such as
-        // at 1:00 after a skipped midnight, and adding a day to `date` can land in a skipped hour on the day after.
-        let tomorrow = calendar.dateInterval(of: .day, for: date)?.end
-        let day = if calendar.isDate(start, inSameDayAs: date) {
-            ""
-        } else if let tomorrow, calendar.isDate(start, inSameDayAs: tomorrow) {
-            "tomorrow "
-        } else {
-            "\(start.formatted(.dateTime.weekday(.wide))) "
-        }
+        let day = dayName(of: start, from: date).map { "\($0) " } ?? ""
         return "Outside working hours · Back \(day)at \(start.formatted(date: .omitted, time: .shortened))"
+    }
+
+    /// Says when a timed pause ends, seen from `date`: "until 15:30" for the same day, "until tomorrow at 9:00",
+    /// "until Monday at 9:00" later that week, or "until 7 December at 9:00" a week or more away.
+    private func pauseDescription(until end: Date?, from date: Date) -> String {
+        guard let end else { return "Reminders paused" }
+        let day = dayName(of: end, from: date).map { "\($0) at " } ?? ""
+        return "Reminders paused until \(day)\(end.formatted(date: .omitted, time: .shortened))"
+    }
+
+    /// The day of `moment` as a line names it before the time, seen from `date`. Nil for the same day.
+    private func dayName(of moment: Date, from date: Date) -> String? {
+        switch RelativeDay(of: moment, from: date, in: calendar) {
+        case .today: nil
+        case .tomorrow: "tomorrow"
+        case .weekday: moment.formatted(.dateTime.weekday(.wide))
+        case .date(withYear: false): moment.formatted(.dateTime.day().month(.wide))
+        case .date(withYear: true): moment.formatted(.dateTime.day().month(.wide).year())
+        }
     }
 
     private var breakActionSubtitle: String? {
@@ -368,9 +407,69 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         settings.presentFromMenuBar()
     }
 
-    @objc private func togglePause() {
-        clock.setManuallyPaused(!clock.isManuallyPaused, at: now)
+    @objc private func resumeReminders() {
+        clock.setManuallyPaused(false, at: now)
         tick()
+    }
+
+    @objc private func pauseForMinutes(_ sender: NSMenuItem) {
+        let end = Date().addingTimeInterval(TimeInterval(sender.tag * 60))
+        // Up to the whole minute, so reminders resume as the clock shows the time the menu names.
+        pause(until: calendar.dateInterval(of: .minute, for: end)?.end ?? end)
+    }
+
+    @objc private func pauseIndefinitely() {
+        pause(until: nil)
+    }
+
+    /// Pauses until `end` on the wall clock, or until resumed if it's nil.
+    private func pause(until end: Date?) {
+        let time = now
+        // A break can start while the submenu or the chooser is open, and the timer ignores a pause during one.
+        // Ending the break first honours the choice.
+        clock.endBreak(at: time)
+        clock.setManuallyPaused(true, until: end, at: time)
+        tick()
+    }
+
+    @objc private func choosePauseEnd() {
+        // As for Settings, the status menu restores focus to the previous app as it closes.
+        menu.cancelTrackingWithoutAnimation()
+        perform(#selector(askForPauseEnd), with: nil, afterDelay: 0, inModes: [.default])
+    }
+
+    @objc private func askForPauseEnd() {
+        let date = Date()
+        let picker = NSDatePicker()
+        picker.datePickerStyle = .textFieldAndStepper
+        picker.datePickerElements = [.yearMonthDay, .hourMinute]
+        // The picker keeps the seconds it starts with, so whole minutes make the pause end as the clock shows the
+        // chosen time. It starts at the next full hour, and the next minute is the first that's still to come.
+        picker.minDate = calendar.dateInterval(of: .minute, for: date)?.end
+        picker.dateValue = calendar.dateInterval(of: .hour, for: date)?.end ?? date
+        picker.sizeToFit()
+        let alert = NSAlert()
+        alert.messageText = "Pause reminders until"
+        alert.accessoryView = picker
+        alert.addButton(withTitle: "Pause")
+        alert.addButton(withTitle: "Cancel")
+        alert.window.initialFirstResponder = picker
+        // The alert centers a view that's narrower than it is, under text that starts at the leading edge.
+        // As wide as the row of buttons, the picker lines up with them.
+        alert.layout()
+        if let buttons = alert.buttons.first?.superview {
+            picker.frame.size.width = buttons.frame.width
+            alert.layout()
+        }
+        NSApp.activate()
+        guard alert.runModal() == .alertFirstButtonReturn else { return }
+        // The chosen moment can go by while the alert is open. Pausing until then would end at once, and take
+        // a pause that's already running with it.
+        guard Date() < picker.dateValue else {
+            NSSound.beep()
+            return
+        }
+        pause(until: picker.dateValue)
     }
 
     /// Settings saves a change before asking for it to be applied.

@@ -36,6 +36,12 @@ public struct BreakTimer: Sendable {
         activeBreak?.kind ?? (shortBreaksRemaining == 0 ? .long : .short)
     }
     public private(set) var isManuallyPaused = false
+    /// The moment at which a pause by hand ends on its own. Nil while reminders aren't paused by hand, and while
+    /// they're paused until someone resumes them.
+    ///
+    /// It's a moment on the wall clock, unlike the timestamps the timer runs on, which stand still while the Mac
+    /// sleeps: an hour's pause ends an hour later however much of it the Mac slept through.
+    public private(set) var pauseEnd: Date?
     public private(set) var workDuration: TimeInterval
     /// The short break length, including preferences saved before long breaks were introduced.
     public private(set) var breakDuration: TimeInterval
@@ -69,7 +75,8 @@ public struct BreakTimer: Sendable {
         case .meeting: 0.25
         case nil: timeUntilNextDisplayedSecond
         // Resuming from the menu ticks, and notifications report the end of each away state. The app also wakes
-        // as working hours begin or end, and the end resets a countdown that's paused by hand.
+        // as working hours begin or end, and the end resets a countdown that's paused by hand. It wakes as well
+        // when a pause reaches its end.
         case .manual, .outsideWorkingHours, .unavailable: nil
         }
     }
@@ -152,6 +159,7 @@ public struct BreakTimer: Sendable {
     public mutating func restart(at now: TimeInterval) {
         remaining = activeBreak?.duration ?? workDuration
         isManuallyPaused = false
+        pauseEnd = nil
         lastTick = now
     }
 
@@ -161,10 +169,22 @@ public struct BreakTimer: Sendable {
         restart(at: now)
     }
 
-    public mutating func setManuallyPaused(_ paused: Bool, at now: TimeInterval) {
-        guard phase == .working, paused != isManuallyPaused else { return }
+    /// A pause lasts until `end`, or until it's resumed if there's none. Pausing while already paused only changes
+    /// when the pause ends.
+    public mutating func setManuallyPaused(_ paused: Bool, until end: Date? = nil, at now: TimeInterval) {
+        guard phase == .working else { return }
+        pauseEnd = paused ? end : nil
+        guard paused != isManuallyPaused else { return }
         isManuallyPaused = paused
         lastTick = now
+    }
+
+    /// Resumes reminders if they're paused until a moment that the wall clock, which reads `date`, has reached.
+    /// Call it before a tick, which then goes on as it would after resuming by hand.
+    public mutating func resumeIfPauseEnded(by date: Date, at now: TimeInterval) {
+        // Not `date >= end`: `Date`'s `>=` is new in macOS 27.2, and CI tests on an older macOS.
+        guard let end = pauseEnd, !(date < end) else { return }
+        setManuallyPaused(false, at: now)
     }
 
     public mutating func startBreak(at now: TimeInterval) {
