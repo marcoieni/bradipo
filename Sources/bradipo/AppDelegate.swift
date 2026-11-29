@@ -334,9 +334,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let isBreakDue = clock.isBreakDue(at: time, withinWorkingHours: within)
         let state = activity.sample(detectMeetings: deferBreaksDuringMeetings,
                                     readDevices: isBreakDue || isOpeningOrTrackingMenu)
+        // The break that the tick starts or finishes. Once a break finishes, `breakKind` is the next one.
+        let kind = clock.breakKind
         let transition = clock.tick(at: time, activity: state, withinWorkingHours: within)
         render(at: date)
-        if transition == .started { announceBreak() }
+        if let transition { announce(transition, of: kind) }
         if let sound = breakSounds.first(where: { $0.transition == transition })?.sound, defaults.bool(forKey: sound.isOnKey) {
             BreakSound.play(sound.fileName(saved: defaults.string(forKey: sound.fileNameKey)))
         }
@@ -460,11 +462,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     /// The banner never takes VoiceOver's focus and the sounds are off by default, so this is how VoiceOver tells
-    /// someone that a break has begun. It follows the render that shows the break, which picks the banner's
-    /// phrase. Like the sounds, it's left out for a break started from the menu, whose item VoiceOver has just read.
-    private func announceBreak() {
-        var text = clock.breakKind.title
-        if let phrase = overlay.bannerPhrase, phrase != text { text += ". \(phrase)" }
+    /// someone that a break has begun or run its full length. It follows the render, which picks the phrase of a break
+    /// that begins. Like the sounds, it marks only the changes `BreakTimer.tick` reports. A break started by hand isn't
+    /// announced as it begins: from the menu, VoiceOver has just read the item that started it. One stopped by hand or
+    /// ended by time away isn't announced as it ends.
+    private func announce(_ transition: BreakTransition, of kind: BreakKind) {
+        var text = kind.title
+        switch transition {
+        case .started: if let phrase = overlay.bannerPhrase, phrase != text { text += ". \(phrase)" }
+        case .finished: text += " over"
+        }
         NSAccessibility.post(element: NSApplication.shared, notification: .announcementRequested, userInfo: [
             .announcement: text,
             .priority: NSAccessibilityPriorityLevel.high.rawValue,
