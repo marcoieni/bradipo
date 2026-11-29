@@ -102,8 +102,11 @@ public struct BreakTimer: Sendable {
     /// last tick counts as that tick. It's 1 between breaks.
     public func fractionOfBreakLeft(at now: TimeInterval) -> Double {
         guard let duration = activeBreak?.duration else { return 1 }
-        return min(1, max(0, (remaining - max(0, now - lastTick)) / duration))
+        return min(1, max(0, breakLeft(at: now) / duration))
     }
+    /// What's left of the running break at `now`, which is 0 or less once it has run out. A moment before the last
+    /// tick counts as that tick.
+    private func breakLeft(at now: TimeInterval) -> TimeInterval { remaining - max(0, now - lastTick) }
     /// How long the banner waits between drawings of its tide, so that the edge moves about a pixel each time across a
     /// banner `pixels` wide, but no more often than 30 times a second. On a Retina display and a banner 341 points
     /// wide, that's 30 times a second for a 20-second break and about twice a second for a 5-minute one. Between
@@ -296,7 +299,8 @@ public struct BreakTimer: Sendable {
         case .resting:
             remaining -= elapsed
             guard remaining <= 0 || activity == .unavailable else { return nil }
-            endBreak(at: now)
+            activeBreak = nil
+            restart(at: now)
             return activity == .unavailable ? nil : .finished
         }
     }
@@ -310,8 +314,13 @@ public struct BreakTimer: Sendable {
         lastTick = now
     }
 
+    /// Ends the break, and a fresh work interval starts at its full length. A break that has run out by `now` is left
+    /// for the next tick to finish, as it would have been without the stop, such as for a click that lands just before
+    /// that tick. Does nothing between breaks.
+    ///
+    /// Like snoozing, it reports no transition, as stopping a break plays no sound.
     public mutating func endBreak(at now: TimeInterval) {
-        guard phase == .resting else { return }
+        guard phase == .resting, breakLeft(at: now) > 0 else { return }
         activeBreak = nil
         restart(at: now)
     }
@@ -339,7 +348,7 @@ public struct BreakTimer: Sendable {
     public mutating func snoozeBreak(for length: TimeInterval? = nil, at now: TimeInterval) {
         // Not a number isn't at least a second either.
         precondition(length.map { $0 >= 1 } ?? true)
-        guard canSnooze, let snoozed = activeBreak, remaining - max(0, now - lastTick) > 0 else { return }
+        guard canSnooze, let snoozed = activeBreak, breakLeft(at: now) > 0 else { return }
         let snooze = snoozeLength(for: length ?? snoozeDuration)
         activeBreak = nil
         // Starting the break counted it, so this undoes that. A long break started a new cycle, so the count goes back

@@ -51,6 +51,25 @@ private extension BreakTimer {
     #expect(timer.event { $0.endBreak(at: 22) } == .ended(.short))
 }
 
+@Test func aBreakStoppedJustBeforeItRunsOutEndsOnlyOnce() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 20, now: 0)
+    timer.tick(at: 20, activity: .active)
+    timer.tick(at: 39, activity: .active)
+    #expect(timer.event { $0.endBreak(at: 39.95) } == .ended(.short))
+    // The tick that would have finished the break finds none running.
+    #expect(timer.event { $0.tick(at: 40, activity: .active) } == nil)
+}
+
+@Test func aStopThatTheTimerTurnsDownEndsNothing() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 20, now: 0)
+    timer.tick(at: 20, activity: .active)
+    timer.tick(at: 39, activity: .active)
+    // The break has run out by the time of the click, so the timer leaves it for the next tick to finish. The click
+    // ends nothing, so the break ends only once.
+    #expect(timer.event { $0.endBreak(at: 40) } == nil)
+    #expect(timer.event { $0.tick(at: 40, activity: .active) } == .ended(.short))
+}
+
 @Test func aSnoozedBreakEndsAndStartsAgainAfterTheSnooze() {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, snoozeDuration: 10, now: 0)
     timer.tick(at: 20, activity: .active)
