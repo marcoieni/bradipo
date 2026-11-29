@@ -561,7 +561,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         picker.dateValue = calendar.dateInterval(of: .hour, for: date)?.end ?? date
         picker.sizeToFit()
         picker.setAccessibilityLabel(prompt)
-        // VoiceOver reaches the stepper on its own, and AppKit leaves it unlabeled.
+        // VoiceOver stops on the stepper as well, and the picker's label doesn't reach it. AppKit makes the stepper
+        // as it sizes the picker, so it isn't there to label any sooner.
         for case let stepper as NSStepperCell in picker.cell?.accessibilityChildren() ?? [] {
             stepper.setAccessibilityLabel(prompt)
         }
