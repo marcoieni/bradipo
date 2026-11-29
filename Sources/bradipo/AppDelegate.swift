@@ -199,11 +199,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 """)
             return
         }
-        // A pause or a break can be over before the tick that ends it, which may fire up to 0.1 s late. The menu
-        // ticks before it opens, so that it offers what goes on now, such as restarting the work interval rather
-        // than a break that's over. A sound this plays is for a change the timer reached on its own, which that
-        // tick would play anyway.
-        tick()
+        // An eligible break request takes its own sample. Ticking first could start a scheduled short break
+        // just as a link asks for a long one. Account for a timed pause that ended before its timer fired.
+        clock.resumeIfPauseEnded(by: date, at: now)
+        let requestsBreak = command == .takeBreak || command == .takeLongBreak
+        if !requestsBreak || command.action(for: clock) == nil {
+            // As when opening the menu, let an overdue transition finish before choosing the action.
+            tick()
+        }
         switch command.action(for: clock) {
         case .pause(let end): pause(until: end)
         case .resume: resumeReminders()
@@ -483,15 +486,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// Starts the next break, or a long one if `long` is set, unless the timer turns it down after a fresh look at the
     /// Mac, such as during a meeting or while reminders are paused. A long break needs long breaks to be on.
     private func startBreak(long: Bool) {
+        // The break's own tick finishes it on schedule, and rendering here would reschedule that tick from stale time.
+        guard clock.phase == .working else { return }
         let time = now
         let date = Date()
-        clock.tick(at: time, activity: activity.sample(detectMeetings: deferBreaksDuringMeetings, readDevices: true),
-                   withinWorkingHours: withinWorkingHours(at: date))
-        if long {
-            clock.startLongBreak(at: time)
-        } else {
-            clock.startBreak(at: time)
-        }
+        clock.startBreak(long ? .long : nil, at: time,
+                         activity: activity.sample(detectMeetings: deferBreaksDuringMeetings, readDevices: true),
+                         withinWorkingHours: withinWorkingHours(at: date))
         render(at: date)
     }
 
