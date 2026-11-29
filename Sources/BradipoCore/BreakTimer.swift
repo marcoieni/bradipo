@@ -42,8 +42,8 @@ public struct BreakTimer: Sendable {
     /// The moment at which a pause by hand ends on its own. Nil while reminders aren't paused by hand, and while
     /// they're paused until someone resumes them.
     ///
-    /// It's a moment on the wall clock, unlike the timestamps the timer runs on, which stand still while the Mac
-    /// sleeps: an hour's pause ends an hour later however much of it the Mac slept through.
+    /// It's a moment on the wall clock, unlike the `now` timestamps that the work and break countdowns run on, which
+    /// stand still while the Mac sleeps: an hour's pause ends an hour later however much of it the Mac slept through.
     public private(set) var pauseEnd: Date?
     public private(set) var workDuration: TimeInterval
     /// The short break length, including preferences saved before long breaks were introduced.
@@ -53,7 +53,8 @@ public struct BreakTimer: Sendable {
     /// While off, every break is short and none count toward a long break, so turning
     /// long breaks back on starts a new cycle. A long break already in progress keeps running.
     public private(set) var longBreaksEnabled: Bool
-    /// Excludes a short break already in progress. A long break starts a new cycle.
+    /// Excludes a short break already in progress. A long break starts a new cycle, and so does time away that counts
+    /// as one (see `tick`).
     public var shortBreaksRemaining: Int { max(0, shortBreaksBeforeLongBreak - shortBreaksTaken) }
     public var remainingSeconds: Int { Int(ceil(remaining)) }
     public var formattedRemainingTime: String {
@@ -108,11 +109,13 @@ public struct BreakTimer: Sendable {
     }
 
     /// Whether a tick at `now` would start a break unless a meeting holds it, so the activity sampled for that tick
-    /// decides the break. A break that a meeting holds stays due.
-    public func isBreakDue(at now: TimeInterval, withinWorkingHours: Bool = true) -> Bool {
+    /// decides the break. A break that a meeting holds stays due. `continuousTime` is as for `tick`.
+    public func isBreakDue(at now: TimeInterval, withinWorkingHours: Bool = true,
+                           continuousTime: TimeInterval? = nil) -> Bool {
         // A trial tick on a copy can't drift from what `tick` does.
         var trial = self
-        return trial.tick(at: now, activity: .active, withinWorkingHours: withinWorkingHours) == .started
+        return trial.tick(at: now, activity: .active, withinWorkingHours: withinWorkingHours,
+                          continuousTime: continuousTime) == .started
     }
 
     private var shortBreaksTaken = 0
@@ -122,6 +125,8 @@ public struct BreakTimer: Sendable {
     private var lastTick: TimeInterval
     private var activity: ActivityState = .active
     private var outsideWorkingHours = false
+    /// When time away began, on the clock that `tick` measures it on. Nil while the Mac isn't away.
+    private var awaySince: TimeInterval?
 
     public init(workDuration: TimeInterval, breakDuration: TimeInterval,
                 longBreakDuration: TimeInterval = Self.defaultLongBreakDuration,
@@ -141,20 +146,39 @@ public struct BreakTimer: Sendable {
     ///
     /// Outside working hours no break comes due, and the work interval waits at its full length, so a fresh one
     /// starts when they begin. A break that's running when they end still finishes.
+    ///
+    /// Time away restarts the work interval, and ends a break that's running without finishing it. If the long break
+    /// is next when the Mac is back, and the time away lasted at least the long break's length, it counts as the
+    /// long break and starts a new cycle. Time away is measured on `continuousTime`, a clock that, unlike `now`'s,
+    /// keeps counting while the Mac sleeps, or on `now` without it. Pass `continuousTime` on every call or on none:
+    /// time away that starts on one clock and ends on the other would be measured wrongly.
     @discardableResult
     public mutating func tick(at now: TimeInterval, activity newActivity: ActivityState,
-                              withinWorkingHours: Bool = true) -> BreakTransition? {
-        tick(at: now, activity: newActivity, withinWorkingHours: withinWorkingHours, starting: breakKind)
+                              withinWorkingHours: Bool = true,
+                              continuousTime: TimeInterval? = nil) -> BreakTransition? {
+        tick(at: now, activity: newActivity, withinWorkingHours: withinWorkingHours, continuousTime: continuousTime,
+             starting: nil)
     }
 
     /// Starts a break of `kind` if the work interval runs out, so a break taken by hand can win over the scheduled one.
+    /// Without a `kind`, it starts the scheduled one.
     private mutating func tick(at now: TimeInterval, activity newActivity: ActivityState, withinWorkingHours: Bool,
-                               starting kind: BreakKind) -> BreakTransition? {
+                               continuousTime: TimeInterval?, starting kind: BreakKind?) -> BreakTransition? {
         let wasPaused = pauseReason != nil
         let elapsed = max(0, now - lastTick)
         lastTick = max(lastTick, now)
         activity = newActivity
         outsideWorkingHours = !withinWorkingHours
+        let awayClock = continuousTime ?? now
+        if activity == .unavailable {
+            // Each notification while away ticks again, such as a sleep after a lock, so time away starts at the first.
+            awaySince = awaySince ?? awayClock
+        } else if let start = awaySince {
+            awaySince = nil
+            // The kind is the one next on return: time away that begins during the last short break of a cycle ends
+            // it, which makes the long break next. While long breaks are off, the next break is never long.
+            if breakKind == .long && awayClock - start >= longBreakDuration { shortBreaksTaken = 0 }
+        }
 
         switch phase {
         case .working:
@@ -162,7 +186,7 @@ public struct BreakTimer: Sendable {
                 remaining = workDuration
             } else if pauseReason == nil {
                 if !wasPaused { remaining = max(0, remaining - elapsed) }
-                if remaining == 0 { start(kind, at: now) }
+                if remaining == 0 { start(kind ?? breakKind, at: now) }
             }
             return phase == .resting ? .started : nil
         case .resting:
@@ -217,20 +241,21 @@ public struct BreakTimer: Sendable {
     /// sample reaches the deadline or ends the meeting that held a break. A meeting, time away or a pause by hand
     /// still keeps the break from starting, and a long break doesn't start while long breaks are off.
     ///
-    /// Unlike a tick, it reports no transition, as a break started by hand plays no sound.
+    /// Unlike a tick, it reports no transition, as a break started by hand plays no sound. `continuousTime` is as
+    /// for `tick`.
     public mutating func startBreak(_ kind: BreakKind? = nil, at now: TimeInterval, activity newActivity: ActivityState,
-                                    withinWorkingHours: Bool = true) {
+                                    withinWorkingHours: Bool = true, continuousTime: TimeInterval? = nil) {
         // Ticking here could end the break without reporting the finish that the regular tick plays a sound for.
         guard phase == .working else { return }
         if kind == .long && !longBreaksEnabled {
             // The sample still counts, so at the deadline the scheduled break starts as it would on any tick.
-            tick(at: now, activity: newActivity, withinWorkingHours: withinWorkingHours)
+            tick(at: now, activity: newActivity, withinWorkingHours: withinWorkingHours, continuousTime: continuousTime)
             return
         }
-        let kind = kind ?? breakKind
         // Unless the sample's own tick started it, start it now. Either way it's the kind asked for.
-        if tick(at: now, activity: newActivity, withinWorkingHours: withinWorkingHours, starting: kind) != .started {
-            start(kind, at: now)
+        if tick(at: now, activity: newActivity, withinWorkingHours: withinWorkingHours, continuousTime: continuousTime,
+                starting: kind) != .started {
+            start(kind ?? breakKind, at: now)
         }
     }
 
