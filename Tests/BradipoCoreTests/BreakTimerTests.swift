@@ -1092,6 +1092,47 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     #expect(timer.isBreakDue(at: 40))
 }
 
+@Test func aPauseByHandMinutesAfterTheLastTickKeepsTheWorkDoneSinceThen() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 0, activity: .active)
+    // With the sloth in the countdown's place, the app can sleep until the break is due, so nothing ticks in the 5
+    // minutes before reminders are paused, such as while the chooser for the pause's end is open.
+    timer.setManuallyPaused(true, at: 5 * 60)
+    // The countdown stops at the 15 minutes left then, not at the 20 that the last tick left it at.
+    #expect(timer.remainingSeconds == 15 * 60)
+    // The app ticks after pausing, which the pause holds the countdown through.
+    timer.tick(at: 5 * 60, activity: .active)
+    #expect(timer.remainingSeconds == 15 * 60)
+
+    // Resumed an hour later, the countdown goes on from those 15 minutes, so the break isn't 5 minutes late.
+    timer.setManuallyPaused(false, at: 65 * 60)
+    timer.tick(at: 65 * 60, activity: .active)
+    #expect(timer.remainingSeconds == 15 * 60)
+    #expect(!timer.isBreakDue(at: 80 * 60 - 1))
+    #expect(timer.tick(at: 80 * 60, activity: .active) == .started)
+}
+
+@Test func aPauseByHandLeavesACountdownThatsHeldAtItsFullLength() {
+    // Outside working hours the countdown waits at its full length, so the 5 minutes since the last tick weren't work
+    // toward the break.
+    var outsideWorkingHours = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    outsideWorkingHours.tick(at: 0, activity: .active, withinWorkingHours: false)
+    outsideWorkingHours.setManuallyPaused(true, at: 5 * 60)
+    #expect(outsideWorkingHours.remainingSeconds == 20 * 60)
+    // The hours begin while reminders are paused, which doesn't start the countdown over, so resuming finds it where
+    // the pause held it.
+    outsideWorkingHours.tick(at: 10 * 60, activity: .active)
+    outsideWorkingHours.setManuallyPaused(false, at: 15 * 60)
+    outsideWorkingHours.tick(at: 15 * 60, activity: .active)
+    #expect(outsideWorkingHours.remainingSeconds == 20 * 60)
+
+    // Time away holds it at its full length too.
+    var away = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    away.tick(at: 0, activity: .unavailable)
+    away.setManuallyPaused(true, at: 5 * 60)
+    #expect(away.remainingSeconds == 20 * 60)
+}
+
 @Test func firstTickAfterTimeAwayHasNoBreakDue() {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 5, activity: .unavailable)
@@ -1118,9 +1159,8 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     #expect(timer.tick(at: 600, activity: .active, withinWorkingHours: false) == nil)
     #expect(timer.phase == .working)
     #expect(timer.remainingSeconds == 20)
-    // Nothing needs to tick before the hours begin, which the app wakes for.
-    #expect(timeUntilNextTick(of: timer, countdown: .always, at: moment("2026-11-30T17:00:00+01:00"),
-                              boundary: moment("2026-12-01T09:00:00+01:00")) == 16 * 3600 as TimeInterval)
+    // Nothing needs to tick. The app wakes when the hours begin.
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == nil)
 }
 
 @Test func aFreshWorkIntervalStartsWhenWorkingHoursBegin() {
@@ -1146,9 +1186,7 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     #expect(timer.tick(at: 25, activity: .active, withinWorkingHours: false) == .finished)
     #expect(timer.pauseReason == .outsideWorkingHours)
     #expect(timer.remainingSeconds == 20)
-    // Once the break is over, nothing needs to tick before the hours begin again, which the app wakes for.
-    #expect(timeUntilNextTick(of: timer, countdown: .always, at: moment("2026-11-30T17:00:00+01:00"),
-                              boundary: moment("2026-12-01T09:00:00+01:00")) == 16 * 3600 as TimeInterval)
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == nil)
 }
 
 @Test func aBreakThatAMeetingHoldsAsWorkingHoursEndIsDropped() {

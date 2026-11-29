@@ -391,15 +391,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
-    /// `date` is the moment the tick before it read the clock.
+    /// `date` is the moment the tick before it read the clock, which it reads after `now`, the clock the countdown
+    /// runs on. The next tick is timed from `date`, and timed from an earlier moment, it could come just before what
+    /// it's for and find nothing changed.
     private func render(at date: Date) {
         let time = clock.formattedRemainingTime
         let resting = clock.phase == .resting
-        // Outside working hours nothing else ticks, and a countdown that's held within them, or that has the sloth in
-        // its place, resets as they end. One that ticks every second notices on its own. Where blocks touch or
-        // overlap, the tick at a boundary between them finds the hours still on, so it changes nothing. Outside them,
-        // the next boundary is always where they begin, so it says when reminders are back. Finding it goes through
-        // two weeks of working hours, so it's lazy: neither the text nor the timer needs it every second.
+        // Finding the next working-hours boundary goes through two weeks of them, so it's lazy: neither the text nor
+        // the timer needs it every second. `StatusText` and `BreakTimer.timeUntilNextTick` say when they read it.
         lazy var boundary = workingHours?.nextBoundary(after: date, in: calendar)
         let text = StatusText(for: clock, menuBarCountdown: menuBarCountdown, meetingCause: activity.meetingCause,
                               nextWorkingHoursBoundary: boundary, at: date, in: calendar)
@@ -468,11 +467,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             timer = nil
             return
         }
-        let next = Timer(timeInterval: delay, target: self, selector: #selector(tick), userInfo: nil, repeats: false)
+        // The delay counts from the tick's reading of the clock, so the time it took to sample and render doesn't make
+        // a deadline late, such as a pause's end, a working-hours boundary or a break coming due.
+        let next = Timer(fireAt: date.addingTimeInterval(delay), interval: 0, target: self, selector: #selector(tick),
+                         userInfo: nil, repeats: false)
         // Give macOS some room to coalesce wake-ups, but not the 10% of the interval that Apple suggests for a
         // repeating timer: with the sloth in the countdown's place, a wake can be 20 minutes away, for a break that
         // must still start on time. Ticks often fire the full 0.1 s late: the countdown reschedules from the remaining
-        // time, so its lag doesn't build up, but a break that a meeting holds rechecks up to 0.1 s further apart.
+        // time, so its lag doesn't build up, but a break that a meeting holds rechecks every 1 to 1.1 s.
         next.tolerance = 0.1
         RunLoop.main.add(next, forMode: .common)
         timer = next

@@ -56,8 +56,10 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
 }
 
 @Test func nearBreaksTheAppSleepsUntilTheCountdownComesIn() {
-    // 14 minutes from now, a minute is left.
-    #expect(timeUntilNextTick(of: workInterval(left: 15 * 60), countdown: .nearBreaks) == 14 * 60 as TimeInterval)
+    // With 60.25 seconds left, the sloth stands in for a countdown that would read 1:01. A quarter of a second from
+    // now, a minute is left. A wake timed from the 61 whole seconds it would read would come three quarters of a
+    // second later, with the countdown missing from the menu bar until then.
+    #expect(timeUntilNextTick(of: workInterval(left: 60.25), countdown: .nearBreaks) == 0.25)
 }
 
 @Test func nearBreaksTheCountdownComesInOnTheTickThatWakesForIt() {

@@ -112,7 +112,8 @@ public struct BreakTimer: Sendable {
     /// VoiceOver reads, which it can read at any moment. Otherwise, with the sloth in its place, a tick every second
     /// would only wake the Mac, so the app wakes for what changes instead: the break coming due, the countdown that
     /// `nearBreaks` brings in a minute before it, and the next working-hours boundary, as the end of the hours starts
-    /// the countdown over.
+    /// the countdown over. Other readers of the status item's label, such as Hover Text or Speak items under the
+    /// pointer, then get the time left as of the last wake.
     ///
     /// - Parameters:
     ///   - date: The moment the wall clock read for the tick, which working hours and a timed pause go by.
@@ -311,10 +312,16 @@ public struct BreakTimer: Sendable {
 
     /// A pause lasts until `end`, or until it's resumed if there's none. Pausing while already paused only changes
     /// when the pause ends.
+    ///
+    /// A countdown that runs stops where it is at `now`, so the time since the last tick counts toward it first: with
+    /// the sloth in the countdown's place, that can be minutes, such as while the chooser for the pause's end is open.
+    /// One that's held already, by a meeting or an app in front with its break due, by time away or outside working
+    /// hours, stays where it is.
     public mutating func setManuallyPaused(_ paused: Bool, until end: Date? = nil, at now: TimeInterval) {
         guard phase == .working else { return }
         pauseEnd = paused ? end : nil
         guard paused != isManuallyPaused else { return }
+        if paused && pauseReason == nil { remaining = max(0, remaining - max(0, now - lastTick)) }
         isManuallyPaused = paused
         lastTick = now
     }
