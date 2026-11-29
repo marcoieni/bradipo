@@ -13,6 +13,8 @@ struct SettingsView: View {
     /// The setting a search result points at, marked in its form for a moment.
     @ViewState private var marked: Setting?
     @ViewState private var unmark: Task<Void, Never>?
+    /// Where the form is scrolled. Scrolling to its first box instead would leave the space above it out of sight.
+    @ViewState private var formScroll = ScrollPosition(edge: .top)
     @FocusState private var listHasKeyboard: Bool
 
     var body: some View {
@@ -72,12 +74,18 @@ struct SettingsView: View {
                     }
                 }
                 .formStyle(.grouped)
+                .scrollPosition($formScroll)
                 // A long section can have the row scrolled out of sight. A grouped form scrolls to its boxes,
                 // which the groups identify, but not to the rows inside them.
                 .onChange(of: marked) {
                     if let marked, let box = section.groups.first(where: { $0.contains(marked) }) {
                         form.scrollTo(box, anchor: .top)
                     }
+                }
+                // The sections share one form, which would open another as far down as the last was scrolled.
+                // It opens at its top instead, unless a search result marks one of its settings to scroll to.
+                .onChange(of: section) {
+                    if navigation.selection.setting == nil { formScroll.scrollTo(edge: .top) }
                 }
             }
             .navigationTitle(section.title)
