@@ -60,6 +60,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let slothIcon = NSImage(named: "Sloth.png").map {
         (plain: $0.menuBarIcon(opacity: 1), dimmed: $0.menuBarIcon(opacity: 0.3))
     }
+    /// What the status item last showed. Nil until the first render, so that it replaces all that the launch and the
+    /// startup peek put on the button. After it, only `show` sets what it holds.
+    private var shownLook: StatusItemLook?
 
     private let defaults = UserDefaults.standard
     private var deferBreaksDuringMeetings: Bool { defaults.bool(forKey: DefaultsKey.deferBreaksDuringMeetings) }
@@ -145,6 +148,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             button.action = #selector(statusItemClicked(_:))
             button.sendAction(on: [.leftMouseDown, .rightMouseDown])
             button.title = clock.formattedRemainingTime
+            // Between changes to what's drawn, the mask keeps the symbol's frame on the button as the button resizes.
+            // Where on the button it goes changes only with the countdown's text or the sloth, which sets it again.
             stateSymbol.autoresizingMask = [.width, .height]
             stateSymbol.setAccessibilityElement(false)
             stateSymbol.isHidden = true
@@ -396,7 +401,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// runs on. The next tick is timed from `date`, and timed from an earlier moment, it could come just before what
     /// it's for and find nothing changed.
     private func render(at date: Date) {
-        let time = clock.formattedRemainingTime
         let resting = clock.phase == .resting
         // Finding the next working-hours boundary goes through two weeks of them, so it's lazy: neither the text nor
         // the timer needs it every second. `StatusText` and `BreakTimer.timeUntilNextTick` say when they read it.
@@ -404,39 +408,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let text = StatusText(for: clock, menuBarCountdown: menuBarCountdown, meetingCause: activity.meetingCause,
                               nextWorkingHoursBoundary: boundary, at: date, in: calendar)
         let paused = clock.isManuallyPaused
-        let symbol: (name: String, size: CGFloat)? = switch clock.pauseReason {
-        case .manual: ("pause.fill", NSFont.systemFontSize)
+        let symbol: StatusItemLook.Symbol? = switch clock.pauseReason {
+        case .manual: .init(name: "pause.fill", size: NSFont.systemFontSize)
         // At the text's size the moon would be wider than the pause symbol and cover the digits beside the colon.
-        case .outsideWorkingHours: ("moon.fill", 9)
+        case .outsideWorkingHours: .init(name: "moon.fill", size: 9)
         case .meeting, .appInFront, .unavailable, nil: nil
         }
-        let icon = menuBarCountdown.isShown(for: clock) ? nil : slothIcon
-        if let button = statusItem.button {
-            if let icon {
-                button.title = ""
-                button.image = symbol == nil ? icon.plain : icon.dimmed
-                button.imagePosition = .imageOnly
-                stateSymbol.frame = button.bounds
-            } else {
-                button.image = nil
-                button.imagePosition = .noImage
-                button.title = time
-                if symbol != nil {
-                    // The colon would show through the symbol, such as between the pause symbol's bars.
-                    let title = button.attributedTitle.withForegroundColor(.tertiaryLabelColor)
-                    title.addAttribute(.foregroundColor, value: NSColor.clear, range: (time as NSString).range(of: ":"))
-                    button.attributedTitle = title
-                }
-                // The title is monospaced, so in m:ss the colon sits half a character left of center.
-                let halfCharacter = button.attributedTitle.size().width / CGFloat(time.count) / 2
-                stateSymbol.frame = button.bounds.offsetBy(dx: time.count == 4 ? -halfCharacter : 0, dy: 0)
-            }
-            stateSymbol.symbolConfiguration = symbol.map { .init(pointSize: $0.size, weight: .bold) }
-            stateSymbol.image = symbol.flatMap { NSImage(systemSymbolName: $0.name, accessibilityDescription: nil) }
-            stateSymbol.isHidden = symbol == nil
-            button.toolTip = text.toolTip
-            button.setAccessibilityLabel(text.accessibilityLabel)
-        }
+        // `menuBarCountdown` already always shows the countdown without the sloth. Checking here too keeps the button
+        // from going blank if that changes.
+        let countdown = menuBarCountdown.isShown(for: clock) || slothIcon == nil ? clock.formattedRemainingTime : nil
+        show(StatusItemLook(face: .init(countdown: countdown, symbol: symbol), toolTip: text.toolTip,
+                            accessibilityLabel: text.accessibilityLabel))
         statusLine.isHidden = text.statusLine == nil
         statusLine.title = text.statusLine ?? ""
         takeBreak.title = text.breakActionTitle
@@ -479,6 +461,48 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         next.tolerance = 0.1
         RunLoop.main.add(next, forMode: .common)
         timer = next
+    }
+
+    /// Puts `look` on the status item, leaving alone what's already there. Setting a title or an image to the one the
+    /// button has costs as much as a change, a few milliseconds, and a render can come every second with nothing new
+    /// to draw, such as while a call holds a break, or while the sloth stands in for a countdown whose seconds only the
+    /// accessibility label reads.
+    private func show(_ look: StatusItemLook) {
+        guard let button = statusItem.button else { return }
+        let shown = shownLook
+        shownLook = look
+        let face = look.face
+        if face != shown?.face {
+            if let time = face.countdown {
+                button.image = nil
+                button.imagePosition = .noImage
+                button.title = time
+                if face.symbol != nil {
+                    // The colon would show through the symbol, such as between the pause symbol's bars. The dimmed
+                    // digits follow the menu bar's appearance as it changes, without being set again.
+                    let title = button.attributedTitle.withForegroundColor(.tertiaryLabelColor)
+                    title.addAttribute(.foregroundColor, value: NSColor.clear, range: (time as NSString).range(of: ":"))
+                    button.attributedTitle = title
+                }
+                // The title is monospaced, so in m:ss the colon sits half a character left of center.
+                let halfCharacter = button.attributedTitle.size().width / CGFloat(time.count) / 2
+                stateSymbol.frame = button.bounds.offsetBy(dx: time.count == 4 ? -halfCharacter : 0, dy: 0)
+            } else {
+                button.title = ""
+                button.image = face.symbol == nil ? slothIcon?.plain : slothIcon?.dimmed
+                button.imagePosition = .imageOnly
+                stateSymbol.frame = button.bounds
+            }
+            stateSymbol.symbolConfiguration = face.symbol.map { .init(pointSize: $0.size, weight: .bold) }
+            stateSymbol.image = face.symbol.flatMap {
+                NSImage(systemSymbolName: $0.name, accessibilityDescription: nil)
+            }
+            stateSymbol.isHidden = face.symbol == nil
+        }
+        if look.toolTip != shown?.toolTip { button.toolTip = look.toolTip }
+        if look.accessibilityLabel != shown?.accessibilityLabel {
+            button.setAccessibilityLabel(look.accessibilityLabel)
+        }
     }
 
     /// The banner never takes VoiceOver's focus and the sounds are off by default, so this is how VoiceOver tells
@@ -715,6 +739,27 @@ private extension NSImage {
             draw(in: bounds, from: .zero, operation: .sourceOver, fraction: opacity)
             return true
         }
+    }
+}
+
+/// What the status item shows, which a render compares with what it last showed, part by part.
+private struct StatusItemLook {
+    var face: Face
+    var toolTip: String
+    /// It reads the seconds left, so it can change every second while the face stays the same.
+    var accessibilityLabel: String
+
+    /// What's drawn on the status item.
+    struct Face: Equatable {
+        /// The time left, or nil while the sloth stands in for it. The sloth is dimmed behind a symbol.
+        var countdown: String?
+        /// Drawn over the countdown's colon, or over the sloth.
+        var symbol: Symbol?
+    }
+
+    struct Symbol: Equatable {
+        var name: String
+        var size: CGFloat
     }
 }
 
