@@ -619,8 +619,8 @@ private struct WorkingWeek: View {
 /// A time of day in minutes after midnight. The picker shows it on a day in GMT, which never changes its clocks,
 /// so it can't land on a time that the local clocks skip today.
 ///
-/// It's AppKit's picker, set up as SwiftUI's `DatePicker` sets up the one it wraps. SwiftUI labels only the date field,
-/// and doesn't give access to the stepper beside it, which VoiceOver also stops on.
+/// It's AppKit's picker, set up like the one SwiftUI's `DatePicker` wraps. SwiftUI labels only the date field, and
+/// doesn't give access to the stepper beside it, which VoiceOver also stops on.
 private struct TimeOfDayPicker: NSViewRepresentable {
     private static let calendar = {
         var calendar = Calendar(identifier: .gregorian)
@@ -637,7 +637,6 @@ private struct TimeOfDayPicker: NSViewRepresentable {
     func makeNSView(context: Context) -> NSDatePicker {
         let picker = NSDatePicker()
         picker.datePickerElements = .hourMinute
-        picker.presentsCalendarOverlay = true
         picker.timeZone = .gmt
         // As wide as its time, rather than as wide as the row lets it be.
         picker.setContentHuggingPriority(.defaultHigh, for: .horizontal)
@@ -650,12 +649,9 @@ private struct TimeOfDayPicker: NSViewRepresentable {
 
     func updateNSView(_ picker: NSDatePicker, context: Context) {
         context.coordinator.parent = self
-        // The window's language and region, which also bring the 12- or 24-hour clock.
+        // The person's language and region, as SwiftUI gives its own picker, which also bring the 12- or 24-hour clock.
         let locale = context.environment.locale
-        var calendar = context.environment.calendar
-        calendar.timeZone = .gmt
         if picker.locale != locale { picker.locale = locale }
-        if picker.calendar != calendar { picker.calendar = calendar }
         picker.isEnabled = context.environment.isEnabled
         let date = Date(timeIntervalSinceReferenceDate: TimeInterval(minutes * 60))
         if picker.dateValue != date { picker.dateValue = date }
