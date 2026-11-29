@@ -3,14 +3,29 @@ import CoreGraphics
 import Foundation
 import Testing
 
-final class BreakCardPlacementTests {
-    private let suite = "bradipo-tests-" + UUID().uuidString
-    private let defaults: UserDefaults
+/// Placements kept in memory. A suite of `UserDefaults` leaves an empty preferences file behind for every test,
+/// even once its domain is removed.
+private final class MemoryStore: BreakCardPlacement.Store {
+    private var values: [String: Any] = [:]
+
+    func array(forKey defaultName: String) -> [Any]? { values[defaultName] as? [Any] }
+    func set(_ value: Any?, forKey defaultName: String) {
+        // `UserDefaults` crashes the app on a value that isn't a property list, such as a `CGSize`.
+        if let value {
+            #expect(PropertyListSerialization.propertyList(value, isValidFor: .binary),
+                    "\(type(of: value)) for \(defaultName) isn't a property list")
+        }
+        // Bridge the value through Foundation, as `UserDefaults` does, so a saved `[CGFloat]` reads back as the
+        // `[Double]` a placement reads.
+        values[defaultName] = value.map { $0 as AnyObject }
+    }
+    func removeObject(forKey defaultName: String) { values[defaultName] = nil }
+    func dictionaryRepresentation() -> [String: Any] { values }
+}
+
+struct BreakCardPlacementTests {
+    private let defaults = MemoryStore()
     private let size = CGSize(width: 200, height: 60)
-
-    init() { defaults = UserDefaults(suiteName: suite)! }
-
-    deinit { defaults.removePersistentDomain(forName: suite) }
 
     private func placement(_ display: String, on screen: CGRect) -> BreakCardPlacement {
         BreakCardPlacement(displayID: display, visibleFrame: screen, cardSize: size, defaults: defaults)
@@ -58,7 +73,7 @@ final class BreakCardPlacementTests {
         #expect(card.savedFrame == original)
         #expect(reconnected.savedFrame == original)
         #expect(!BreakCardPlacement.canReset(in: defaults, visibleFrames: ["built-in": screen]) { size })
-        #expect(defaults.integer(forKey: "workSeconds") == 900)
+        #expect(defaults.dictionaryRepresentation()["workSeconds"] as? Int == 900)
     }
 
     @Test func resetIsAvailableOnlyWhilePositionOrSizeDiffers() {
