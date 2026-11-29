@@ -305,8 +305,12 @@ public struct BreakTimer: Sendable {
         }
     }
 
-    /// During a snooze, the work interval starts over at its full length, and the snoozed break is still next.
+    /// Between breaks, the work interval starts over at its full length, and a pause by hand ends. During a snooze,
+    /// the snooze ends too, and the snoozed break is still next. During a break, the break starts over at its full
+    /// length. A break that has run out by `now` is left for the next tick to finish, as it would have been without
+    /// the restart, such as for a click that lands just before that tick.
     public mutating func restart(at now: TimeInterval) {
+        guard phase == .working || breakLeft(at: now) > 0 else { return }
         remaining = activeBreak?.duration ?? workDuration
         isSnoozed = false
         isManuallyPaused = false

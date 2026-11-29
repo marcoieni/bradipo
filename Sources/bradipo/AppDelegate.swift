@@ -595,6 +595,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         render(at: date)
     }
 
+    /// The timer turns a restart down for a break that has run out, which the tick then finishes as usual.
     @objc private func restartTimer() {
         clock.restart(at: now)
         tick()
