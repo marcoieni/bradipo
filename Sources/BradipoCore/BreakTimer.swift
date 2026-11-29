@@ -70,9 +70,10 @@ public struct BreakTimer: Sendable {
     public var timeUntilNextDisplayedSecond: TimeInterval { remaining - Double(remainingSeconds - 1) }
     public var timeUntilNextTick: TimeInterval? {
         switch pauseReason {
-        // A headset playing output can stay running when its input stops,
-        // so a due break needs to recheck even without a device notification.
-        case .meeting: 0.25
+        // A call can end without a device notification, so a due break rechecks every second. An ignored app, such as
+        // dictation or Discord, can keep the microphone running after the meeting app stops recording, a headset's
+        // output can keep it running after its input stops, and nothing observes the camera.
+        case .meeting: 1
         case nil: timeUntilNextDisplayedSecond
         // Resuming from the menu ticks, and notifications report the end of each away state. The app also wakes
         // as working hours begin or end, and the end resets a countdown that's paused by hand. It wakes as well
@@ -177,6 +178,14 @@ public struct BreakTimer: Sendable {
         guard paused != isManuallyPaused else { return }
         isManuallyPaused = paused
         lastTick = now
+    }
+
+    /// The end of a pause that lasts `minutes` from `date`, rounded up to the whole minute, so that reminders resume
+    /// as the clock shows the time the menu names: an hour from 14:00:45 ends at 15:01.
+    public static func endOfPause(lasting minutes: Int, from date: Date, in calendar: Calendar) -> Date {
+        let end = date.addingTimeInterval(TimeInterval(minutes * 60))
+        guard let minute = calendar.dateInterval(of: .minute, for: end), minute.start != end else { return end }
+        return minute.end
     }
 
     /// Resumes reminders if they're paused until a moment that the wall clock, which reads `date`, has reached.

@@ -1,5 +1,6 @@
 import AppKit
 import BradipoCore
+import os
 import SwiftUI
 
 @MainActor
@@ -9,7 +10,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var isOpeningOrTrackingMenu = false
     private let pauseStatus = NSMenuItem()
     private let takeBreak = NSMenuItem()
-    private let takeLongBreak = NSMenuItem(title: "Take a Long Break", action: #selector(startBreak), keyEquivalent: "")
+    private let takeLongBreak = NSMenuItem(title: "Take a Long Break", action: #selector(startBreak(_:)),
+                                           keyEquivalent: "")
     private let resume = NSMenuItem(title: "Resume Reminders", action: #selector(resumeReminders), keyEquivalent: "")
     /// Its submenu chooses when the pause ends. It stays in the menu while reminders are paused, to choose another end.
     private let pause = NSMenuItem(title: "Pause Reminders", action: nil, keyEquivalent: "")
@@ -28,6 +30,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let activity = ActivityMonitor()
     private var timer: Timer?
     private var startupPeek: SlothPeek?
+    /// Links that arrive before the countdown starts, which would undo what they ask for: it restarts the timer and
+    /// restores the saved pause. They're read once it has started, so that a length counts from then and a moment is
+    /// checked against the clock then. Nil from then on.
+    private var linksBeforeCountdown: [URL]? = []
+    /// The app that was active last, other than bradipo, which gets the keyboard back after a link.
+    private var previousApp: NSRunningApplication?
+    /// A link can come from a web page, which could open it again and again, so one that's turned away is noted here
+    /// rather than in an alert.
+    private let linkLog = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.marcoieni.bradipo", category: "links")
     /// Drawn over the countdown's colon while reminders are paused or it's outside working hours. It's a subview
     /// because AppKit places an `.imageOverlaps` button image without the status item's padding, so it lands left of
     /// the digits, and a wide image shifts the digits instead.
@@ -80,6 +91,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                            now: ProcessInfo.processInfo.systemUptime)
         super.init()
         activity.ignoredMicrophoneApps = Set(ignoredApps.keys)
+        // Before the app runs, so that a link that launches bradipo knows the app it came from. Launchers such as
+        // Raycast, and menu-bar apps such as bradipo, are accessory apps: the keyboard belongs to the regular app
+        // the person was in.
+        let workspace = NSWorkspace.shared
+        previousApp = workspace.frontmostApplication.flatMap { $0.activationPolicy == .regular ? $0 : nil }
+        workspace.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil,
+                                                 queue: .main) { [weak self] notification in
+            let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+            MainActor.assumeIsolated {
+                if let app, app.activationPolicy == .regular { self?.previousApp = app }
+            }
+        }
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -96,7 +119,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             stateSymbol.setAccessibilityElement(false)
             stateSymbol.isHidden = true
             button.addSubview(stateSymbol)
-            if let peek = SlothPeek(button: button) {
+            // A link that launches bradipo skips the peek, so that what it asks for shows at once.
+            if linksBeforeCountdown == [], let peek = SlothPeek(button: button) {
                 startupPeek = peek
                 button.toolTip = "bradipo · Starting work interval"
                 button.setAccessibilityLabel("bradipo, starting work interval, \(button.title)")
@@ -116,11 +140,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     private func startCountdown() {
+        // It adds observers that mustn't be added twice.
+        guard let links = linksBeforeCountdown else { return }
+        linksBeforeCountdown = nil
         timer?.invalidate()
         startupPeek?.stop()
         startupPeek = nil
         // The tick follows a restart, so it can't start a break.
-        let state = activity.sample(detectMeetings: deferBreaksDuringMeetings, fresh: false)
+        let state = activity.sample(detectMeetings: deferBreaksDuringMeetings, readDevices: false)
         let start = now
         let date = Date()
         clock.restart(at: start)
@@ -140,10 +167,72 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             }
         }
         render(at: date)
+        links.forEach(run)
+        // A link during the peek brings bradipo to the front, as one does later. One that launches bradipo doesn't.
+        if !links.isEmpty { returnKeyboard() }
+    }
+
+    /// Runs the commands of `bradipo://` links, which other apps open, such as a hotkey in Raycast or a shortcut.
+    func application(_ application: NSApplication, open urls: [URL]) {
+        if linksBeforeCountdown == nil {
+            urls.forEach(run)
+            returnKeyboard()
+        } else {
+            linksBeforeCountdown?.append(contentsOf: urls)
+            // The peek ends early, as when the menu opens, so the links take effect at once.
+            if startupPeek != nil { startCountdown() }
+        }
+    }
+
+    /// Does what the menu item for the link's command does, and only if the menu offers it at the moment: one that
+    /// the menu greys out or hides does nothing. Unlike a click, a link doesn't tell the activity monitor that someone
+    /// is at the Mac, as a script can open one while nobody is.
+    private func run(_ url: URL) {
+        let date = Date()
+        let command: RemoteCommand
+        do {
+            command = try RemoteCommand(url, now: date, calendar: calendar)
+        } catch {
+            NSSound.beep()
+            linkLog.notice("""
+                Ignored \(url.absoluteString, privacy: .private): \(String(describing: error), privacy: .public)
+                """)
+            return
+        }
+        // A pause or a break can be over before the tick that ends it, which may fire up to 0.1 s late. The menu
+        // ticks before it opens, so that it offers what goes on now, such as restarting the work interval rather
+        // than a break that's over. A sound this plays is for a change the timer reached on its own, which that
+        // tick would play anyway.
+        tick()
+        switch command.action(for: clock) {
+        case .pause(let end): pause(until: end)
+        case .resume: resumeReminders()
+        case .takeBreak: startBreak(long: false)
+        case .takeLongBreak: startBreak(long: true)
+        case .stopBreak: endBreak()
+        case .restartTimer: restartTimer()
+        case .openSettings: presentSettings()
+        case nil: break
+        }
+    }
+
+    /// Unless it's run with `-g`, `open` brings bradipo to the front before it hands over a link. With nothing to type
+    /// into, bradipo would only take the keyboard from the app in use, so the app that was active before gets it
+    /// back. A window that takes the keyboard, such as Settings that the link opened or that's in use, keeps it.
+    /// `NSApp.hide` isn't an option: it would hide a break on screen too.
+    private func returnKeyboard() {
+        guard NSApp.isActive, !showsKeyWindow, let previousApp, !previousApp.isTerminated else { return }
+        NSApp.yieldActivation(to: previousApp)
+        previousApp.activate(from: .current, options: [])
+    }
+
+    /// The break overlay's panels can't become key, so they don't count.
+    private var showsKeyWindow: Bool {
+        NSApp.windows.contains { $0.isVisible && $0.canBecomeKey }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        if flag, sender.windows.contains(where: { $0.isVisible && $0.canBecomeKey }) { return true }
+        if flag, showsKeyWindow { return true }
         if let button = statusItem.button { openMenu(button) }
         return false
     }
@@ -183,9 +272,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
-        // Between break decisions the meeting check can reuse a recent result, which could leave a break action enabled
-        // during a meeting that just started.
-        update(fresh: true)
+        // The tick reads the camera and microphone because `isOpeningOrTrackingMenu` is set. While the menu is closed,
+        // ticks that can't start a break leave them unread, which could leave a break action enabled during a call.
+        tick()
     }
 
     /// A click can't reach the menu bar behind the lock screen or a screen saver, so it clears a dropped unlock or `didstop`.
@@ -227,13 +316,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.popUp(positioning: nil, at: position.pointValue, in: nil)
     }
 
+    /// Reads the camera and microphone only if the tick could start a break or the menu is open, since a call turns its
+    /// break actions off. Other ticks leave them unread: a meeting only holds a break that's due, and changes nothing
+    /// during a break. An ignored app can keep the microphone running all day, and a read then scans every audio
+    /// process, about 5 ms, unless the camera is on or the call it last found is still recording.
     @objc private func tick() {
-        update(fresh: false)
-    }
-
-    /// Ticks with a fresh meeting check if `fresh` is set or the tick could start a break.
-    private func update(fresh: Bool) {
-        // Use one timestamp, so the tick that starts a break is the one whose sample was fresh.
+        // Use one timestamp, so the tick that starts a break is the one whose sample read the camera and microphone.
         let time = now
         // The tick and the render read the wall clock once as well, so they agree on which side of a working-hours
         // boundary they're on. A render that read it again just after a start could schedule its wake for the end.
@@ -242,9 +330,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         clock.resumeIfPauseEnded(by: date, at: time)
         let within = withinWorkingHours(at: date)
         let isBreakDue = clock.isBreakDue(at: time, withinWorkingHours: within)
-        let state = activity.sample(detectMeetings: deferBreaksDuringMeetings, fresh: fresh || isBreakDue)
+        let state = activity.sample(detectMeetings: deferBreaksDuringMeetings,
+                                    readDevices: isBreakDue || isOpeningOrTrackingMenu)
         let transition = clock.tick(at: time, activity: state, withinWorkingHours: within)
         render(at: date)
+        if transition == .started { announceBreak() }
         if let sound = breakSounds.first(where: { $0.transition == transition })?.sound, defaults.bool(forKey: sound.isOnKey) {
             BreakSound.play(sound.fileName(saved: defaults.string(forKey: sound.fileNameKey)))
         }
@@ -292,7 +382,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         pauseStatus.title = reason ?? ""
         takeBreak.title = resting ? "Stop \(clock.breakKind.title.lowercased())" : "Take a \(clock.breakKind.title.capitalized)"
         takeBreak.subtitle = breakActionSubtitle
-        takeBreak.action = resting ? #selector(endBreak) : #selector(startBreak)
+        takeBreak.action = resting ? #selector(endBreak) : #selector(startBreak(_:))
         takeBreak.isEnabled = resting || clock.canStartBreak
         // While a long break is next, the break action already offers it.
         takeLongBreak.isHidden = resting || !clock.longBreaksEnabled || clock.breakKind == .long
@@ -374,12 +464,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         "\(count) short \(count == 1 ? "break" : "breaks")"
     }
 
+    /// The banner never takes VoiceOver's focus and the sounds are off by default, so this is how VoiceOver tells
+    /// someone that a break has begun. It follows the render that shows the break, which picks the banner's
+    /// phrase. Like the sounds, it's left out for a break started from the menu, whose item VoiceOver has just read.
+    private func announceBreak() {
+        var text = clock.breakKind.title
+        if let phrase = overlay.bannerPhrase, phrase != text { text += ". \(phrase)" }
+        NSAccessibility.post(element: NSApplication.shared, notification: .announcementRequested, userInfo: [
+            .announcement: text,
+            .priority: NSAccessibilityPriorityLevel.high.rawValue,
+        ])
+    }
+
     @objc private func startBreak(_ sender: NSMenuItem) {
+        startBreak(long: sender === takeLongBreak)
+    }
+
+    /// Starts the next break, or a long one if `long` is set, unless the timer turns it down after a fresh look at the
+    /// Mac, such as during a meeting or while reminders are paused. A long break needs long breaks to be on.
+    private func startBreak(long: Bool) {
         let time = now
         let date = Date()
-        clock.tick(at: time, activity: activity.sample(detectMeetings: deferBreaksDuringMeetings, fresh: true),
+        clock.tick(at: time, activity: activity.sample(detectMeetings: deferBreaksDuringMeetings, readDevices: true),
                    withinWorkingHours: withinWorkingHours(at: date))
-        if sender === takeLongBreak {
+        if long {
             clock.startLongBreak(at: time)
         } else {
             clock.startBreak(at: time)
@@ -413,9 +521,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc private func pauseForMinutes(_ sender: NSMenuItem) {
-        let end = Date().addingTimeInterval(TimeInterval(sender.tag * 60))
-        // Up to the whole minute, so reminders resume as the clock shows the time the menu names.
-        pause(until: calendar.dateInterval(of: .minute, for: end)?.end ?? end)
+        pause(until: BreakTimer.endOfPause(lasting: sender.tag, from: Date(), in: calendar))
     }
 
     @objc private func pauseIndefinitely() {
@@ -424,6 +530,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     /// Pauses until `end` on the wall clock, or until resumed if it's nil.
     private func pause(until end: Date?) {
+        // The moment can go by while the chooser is open, or while a link waits for its tick. Pausing until then
+        // would end at once, and take a pause that's already running with it.
+        if let end, !(Date() < end) {
+            NSSound.beep()
+            return
+        }
         let time = now
         // A break can start while the submenu or the chooser is open, and the timer ignores a pause during one.
         // Ending the break first honours the choice.
@@ -463,12 +575,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         NSApp.activate()
         guard alert.runModal() == .alertFirstButtonReturn else { return }
-        // The chosen moment can go by while the alert is open. Pausing until then would end at once, and take
-        // a pause that's already running with it.
-        guard Date() < picker.dateValue else {
-            NSSound.beep()
-            return
-        }
         pause(until: picker.dateValue)
     }
 

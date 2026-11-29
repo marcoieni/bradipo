@@ -385,9 +385,10 @@ private struct WorkingHoursTimes: View {
 
     var body: some View {
         LabeledContent {
-            TimeOfDayPicker(title: "Start", minutes: $start)
+            // VoiceOver can read a picker's label without its row's.
+            TimeOfDayPicker(title: "\(Setting.workingHours.title), start", minutes: $start)
             Text("to")
-            TimeOfDayPicker(title: "End", minutes: $end)
+            TimeOfDayPicker(title: "\(Setting.workingHours.title), end", minutes: $end)
         } label: {
             RowLabel(.workingHours, detail: detail)
         }

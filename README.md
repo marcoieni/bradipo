@@ -4,9 +4,9 @@
 
 bradipo is a menu-bar break reminder for macOS. A monospaced countdown keeps its place in the bar. Every 20 minutes, a soft green glow frames each display and a sleeping sloth reminds you to take a break. By default, you get three 20-second short breaks, then one 5-minute long break, and the cycle repeats. You can keep typing or clicking elsewhere on the screen. Drag the center of the sloth card to move it. Drag an edge to change its width or height, or a corner to change both. Bradipo remembers its size and position on each display for future breaks. Click the center to end the break early and start a fresh work interval.
 
-At launch, the sloth peeks up from the menu bar for 1.5 seconds before your first work interval starts. With Reduce Motion enabled, the countdown appears immediately.
+At launch, the sloth peeks up from the menu bar for 1.5 seconds before your first work interval starts. With Reduce Motion enabled, or when a [link](#control-bradipo-from-other-apps) opens bradipo, the countdown appears immediately.
 
-Click the countdown to pause reminders, start the next short or long break early, or restart the timer. While reminders are paused, the countdown dims behind a pause symbol. The break action shows how many short breaks remain before the next long break. While a short break is next, **Take a Long Break** starts a long break now and begins a new cycle. During a break, **Restart Timer** resets the break to its full length. **Stop short break** or **Stop long break** ends it early and starts a fresh work interval. The banner identifies which kind of break is running, until you give it [phrases of your own](#settings). Ending a break early still counts it toward the cycle. Time away keeps your place in the cycle. Relaunching bradipo starts a new cycle with your saved settings.
+Click the countdown to pause reminders, start the next short or long break early, or restart the timer. While reminders are paused, the countdown dims behind a pause symbol. The break action shows how many short breaks remain before the next long break. While a short break is next, **Take a Long Break** starts a long break now and begins a new cycle. During a break, **Restart Timer** resets the break to its full length. **Stop short break** or **Stop long break** ends it early and starts a fresh work interval. The banner identifies which kind of break is running, until you give it [phrases of your own](#settings). VoiceOver announces each break as it begins, with the banner's phrase if it shows one, but not a break you start yourself. Ending a break early still counts it toward the cycle. Time away keeps your place in the cycle. Relaunching bradipo starts a new cycle with your saved settings.
 
 Under **Pause Reminders**, choose how long the pause lasts: **For 30 Minutes**, **For 1 Hour**, **For 2 Hours**, **For 4 Hours**, **Until…** to set a date and time, or **Indefinitely**. A timed pause ends by the clock, even if the Mac sleeps through part of it. A length is rounded up to the whole minute, so **For 1 Hour** at 14:00:45 pauses until 15:01. While it lasts, the menu and the countdown's tooltip say when reminders resume, for example **Reminders paused until 15:30** or **Reminders paused until tomorrow at 9:00**. To end a pause early, choose **Resume Reminders**. To change when it ends, choose again under **Pause Reminders**. When a pause ends, the countdown goes on from where it stopped, unless time away, the end of working hours, a change to the work interval, or a relaunch reset it meanwhile. **Restart Timer** also ends a pause. A timed pause continues after you relaunch bradipo or restart the Mac, while reminders paused indefinitely resume.
 
@@ -29,6 +29,48 @@ Choose **Settings…** in the menu to open the settings window, and pick a secti
 - Some apps, such as Discord, OBS, or a dictation tool, can keep the microphone on for hours, so breaks never come. **Ignored apps**, below **Defer breaks during meetings**, lists the apps using the microphone when you open the section. Turn one on to ignore it. Ignored apps stay listed, turned on, even when they aren't running. Turn one off to stop ignoring it. While **Defer breaks during meetings** is off, **Ignored apps** is greyed out. Ignoring an app only covers the microphone: macOS doesn't tell other apps which app uses the camera, so an ignored app with the camera on still holds breaks. Apps that record through a helper, such as Discord or Chrome, are listed under the app's name. Some record through a shared macOS service instead, such as Safari through `com.apple.WebKit.GPU`. Ignoring that service ignores every app that records through it.
 - The countdown keeps running when you aren't typing or moving the pointer, for example while you read or watch a video.
 - Locking the screen, putting the Mac or its display to sleep, or switching user sessions starts a fresh interval when you return, as does the screen saver, which macOS can start while you read.
+
+### Control bradipo from other apps
+
+Other apps can run the actions in bradipo's menu by opening a `bradipo://` link. That way you can give them keyboard shortcuts in Raycast or Shortcuts, or run them from a script. If bradipo isn't running, the link opens it first.
+
+| Link | Menu action |
+| --- | --- |
+| `bradipo://pause` | **Pause Reminders > Indefinitely** |
+| `bradipo://pause?minutes=30` | **Pause Reminders > For 30 Minutes**, for 1 to 10080 minutes |
+| `bradipo://pause?until=17:30` | **Pause Reminders > Until…** |
+| `bradipo://resume` | **Resume Reminders** |
+| `bradipo://toggle-pause` | **Resume Reminders** while you've paused reminders, **Pause Reminders** otherwise. It takes `minutes` or `until` too. |
+| `bradipo://take-break` | **Take a Short Break** or **Take a Long Break**, whichever is next |
+| `bradipo://take-long-break` | **Take a Long Break** |
+| `bradipo://stop-break` | **Stop short break** or **Stop long break** |
+| `bradipo://restart-timer` | **Restart Timer** |
+| `bradipo://settings` | **Settings…** |
+
+`minutes` is a whole number from 1 to 10080, which is a week. As in the menu, the pause is rounded up to the whole minute. `until` is a time such as `9:00` or `17:30`, for the next time the clock shows it: later today, or tomorrow if it has already gone by. It can also be a date and time, such as `2026-12-01T09:00`, or one with its offset from UTC, such as `2026-12-01T09:00+01:00` or `2026-12-01T08:00Z`. Seconds are optional, and a date and time can have a fraction of a second, as in `2026-12-01T08:00:00.000Z` from JavaScript's `toISOString()`. The moment must be in the future. A link that bradipo can't read beeps and does nothing. An action that the menu doesn't offer at the moment does nothing either, such as pausing during a break or taking a break while reminders are paused.
+
+To try a link in Terminal, run:
+
+```sh
+open -g "bradipo://pause?minutes=30"
+```
+
+`-g` opens the link in the background, so the app you're using keeps the keyboard. Without it, bradipo comes to the front and tries to give the keyboard back to that app, unless its Settings window is open. `bradipo://settings` opens Settings in front of your other windows, and without `-g` it also takes the keyboard. The quotes stop the shell from reading `?` as a wildcard.
+
+- **Raycast.** Create a Quicklink with a bradipo link, or a Script Command that opens one, such as:
+
+  ```sh
+  #!/bin/sh
+  # @raycast.schemaVersion 1
+  # @raycast.title Pause bradipo for 30 Minutes
+  # @raycast.mode silent
+  open -g "bradipo://pause?minutes=30"
+  ```
+
+  Save the script as a file such as `pause-bradipo.sh` in a folder you've added to Raycast's Script Commands, and make it executable with `chmod +x pause-bradipo.sh`, or Raycast won't list it. Then give the Quicklink or the Script Command a hotkey in Raycast's settings.
+- **Shortcuts.** Make a shortcut with the **Open URLs** action and a bradipo link. In the shortcut's details, click **Add Keyboard Shortcut** and press the keys you want.
+
+Links can only run these actions. They can't change settings or quit bradipo, and they don't send anything back. Web pages can open them too, but browsers usually ask you first, unless you've let the site open such links without asking.
 
 ### Install
 
