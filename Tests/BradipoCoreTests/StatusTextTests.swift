@@ -382,27 +382,67 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
     #expect(text(timer).breakActionSubtitle == "1 short break until the long break")
 }
 
-@Test func aCycleOfOneShortBreakSaysItsTaken() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 1, now: 0)
-    timer.startBreak(at: 0, activity: .active)
-    #expect(text(timer).breakActionSubtitle == "Short break taken")
-    // It still says so once the long break is next.
-    timer.endBreak(at: 5)
-    #expect(text(timer).breakActionTitle == "Take a Long Break")
-    #expect(text(timer).breakActionSubtitle == "Short break taken")
-}
-
-@Test func aCycleOfSeveralShortBreaksSaysAllAreTaken() {
+@Test func duringTheLastShortBreakOfACycleTheBreakActionSaysTheLongBreakIsNext() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 3, now: 0)
     timer.startBreak(at: 0, activity: .active)
     timer.endBreak(at: 5)
     timer.startBreak(at: 10, activity: .active)
     timer.endBreak(at: 15)
     timer.startBreak(at: 20, activity: .active)
-    #expect(text(timer).breakActionSubtitle == "All 3 short breaks taken")
+    #expect(text(timer).breakActionTitle == "Stop Short Break")
+    #expect(text(timer).breakActionSubtitle == "Long break next")
+}
+
+@Test func onceTheLongBreakIsNextTheBreakActionSaysItStartsANewCycle() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 3, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.endBreak(at: 5)
+    timer.startBreak(at: 10, activity: .active)
+    timer.endBreak(at: 15)
+    timer.startBreak(at: 20, activity: .active)
     timer.endBreak(at: 25)
     #expect(text(timer).breakActionTitle == "Take a Long Break")
-    #expect(text(timer).breakActionSubtitle == "All 3 short breaks taken")
+    #expect(text(timer).breakActionSubtitle == "Starts a new cycle")
+}
+
+@Test func aSnoozedLongBreakTakenEarlyStartsANewCycleWithoutClaimingShortBreaksWereTaken() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 3, now: 0)
+    // No short break of the cycle has come yet when the long break is taken and then snoozed, which keeps it next.
+    timer.startBreak(.long, at: 0, activity: .active)
+    timer.snoozeBreak(at: 1)
+    #expect(text(timer).breakActionTitle == "Take a Long Break")
+    #expect(text(timer).breakActionSubtitle == "Starts a new cycle")
+    // Restarting the timer ends the snooze, and the long break stays next.
+    timer.restart(at: 2)
+    #expect(text(timer).breakActionTitle == "Take a Long Break")
+    #expect(text(timer).breakActionSubtitle == "Starts a new cycle")
+}
+
+@Test func lowerTheCycleWhileTheLongBreakIsNextAndTheBreakActionStillSaysItStartsANewCycle() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 3, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.endBreak(at: 5)
+    timer.startBreak(at: 10, activity: .active)
+    timer.endBreak(at: 15)
+    timer.startBreak(at: 20, activity: .active)
+    timer.endBreak(at: 25)
+    // Three short breaks were taken, more than the one the cycle holds now.
+    timer.configure(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 1, at: 30)
+    #expect(text(timer).breakActionTitle == "Take a Long Break")
+    #expect(text(timer).breakActionSubtitle == "Starts a new cycle")
+}
+
+@Test func raiseTheCycleAfterSnoozingALongBreakTakenEarlyAndTheBreakActionCountsWhatsToCome() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 3, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    timer.snoozeBreak(at: 1)
+    // The snooze put back the count the long break ended its cycle with, 3, so a cycle of 4 has one short break left.
+    timer.configure(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 4, at: 2)
+    #expect(text(timer).breakActionTitle == "Take a Short Break")
+    #expect(text(timer).breakActionSubtitle == "1 short break until the long break")
+    // That one short break is the first of this cycle to be taken, so it mustn't claim all 4 are.
+    timer.startBreak(at: 3, activity: .active)
+    #expect(text(timer).breakActionSubtitle == "Long break next")
 }
 
 @Test func duringALongBreakTheBreakActionCountsTheNextCycle() {
