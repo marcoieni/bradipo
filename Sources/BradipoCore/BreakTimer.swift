@@ -149,7 +149,12 @@ public struct BreakTimer: Sendable {
     }
 
     private var shortBreaksTaken = 0
-    private var activeBreak: (kind: BreakKind, duration: TimeInterval)?
+    /// The break that's running. A long break keeps in `cycleEnd` the short breaks taken that it ends a cycle with:
+    /// `shortBreaksBeforeLongBreak` as it starts, even for a long break taken early, or more if the count had gone
+    /// past a lowered `shortBreaksBeforeLongBreak`. Snoozing it puts that count back. A long break loses it once long
+    /// breaks are turned off, as turning them on again starts a new cycle, so snoozing it then leaves every short
+    /// break of that cycle to come. A short break has none: snoozing one takes it off the count as it is then.
+    private var activeBreak: (kind: BreakKind, duration: TimeInterval, cycleEnd: Int?)?
     private func length(of kind: BreakKind) -> TimeInterval { kind == .long ? longBreakDuration : breakDuration }
     private var remaining: TimeInterval
     private var lastTick: TimeInterval
@@ -252,7 +257,9 @@ public struct BreakTimer: Sendable {
     /// Does nothing between breaks, or while snoozes are off.
     ///
     /// The break isn't counted toward the cycle, so it's the same kind of break that comes next, also a long one that
-    /// was taken while a short one was next. While long breaks are off, the break that comes is short.
+    /// was taken while a short one was next, unless a change to `shortBreaksBeforeLongBreak` during the break or the
+    /// snooze makes the other kind due. While long breaks are off, the break that comes is short. Turning them on
+    /// again, during the break or the snooze, starts a new cycle, so a short break comes then too.
     ///
     /// The countdown to it is the work countdown, so it's held as that is: by a pause, by a meeting or an app in front
     /// once it runs out, and it starts over at the full work interval after time away or at the end of working hours,
@@ -264,12 +271,13 @@ public struct BreakTimer: Sendable {
     /// either, but no snooze starts: the work countdown is at its full length, which is what a click that lands just
     /// as the hours begin, before the tick that would find them, gets too.
     public mutating func snoozeBreak(at now: TimeInterval) {
-        guard canSnooze, let kind = activeBreak?.kind, remaining - max(0, now - lastTick) > 0 else { return }
+        guard canSnooze, let snoozed = activeBreak, remaining - max(0, now - lastTick) > 0 else { return }
         activeBreak = nil
-        // Starting the break counted it, so this undoes that. A long break started a new cycle, so it's next again
-        // with every short break of that cycle taken.
+        // Starting the break counted it, so this undoes that. A long break started a new cycle, so the count goes back
+        // to where the long break ended the one before, and raising `shortBreaksBeforeLongBreak` since then can make a
+        // short break next. If long breaks were turned off during it, the count stays at 0: that started a new cycle.
         if longBreaksEnabled {
-            shortBreaksTaken = kind == .long ? shortBreaksBeforeLongBreak : max(0, shortBreaksTaken - 1)
+            shortBreaksTaken = snoozed.cycleEnd ?? max(0, shortBreaksTaken - 1)
         }
         remaining = snoozeLength ?? workDuration
         lastTick = now
@@ -329,7 +337,7 @@ public struct BreakTimer: Sendable {
     private mutating func start(_ kind: BreakKind, at now: TimeInterval) {
         guard canStartBreak else { return }
         let duration = length(of: kind)
-        activeBreak = (kind, duration)
+        activeBreak = (kind, duration, kind == .long ? max(shortBreaksTaken, shortBreaksBeforeLongBreak) : nil)
         shortBreaksTaken = kind == .short && longBreaksEnabled ? shortBreaksTaken + 1 : 0
         remaining = duration
         lastTick = now
@@ -363,7 +371,12 @@ public struct BreakTimer: Sendable {
         self.longBreakDuration = longDuration
         self.shortBreaksBeforeLongBreak = shortCount
         self.longBreaksEnabled = longBreaksEnabled ?? self.longBreaksEnabled
-        if !self.longBreaksEnabled { shortBreaksTaken = 0 }
+        if !self.longBreaksEnabled {
+            shortBreaksTaken = 0
+            // Turning them on again starts a new cycle, so snoozing a long break that's running mustn't bring back the
+            // one it ended.
+            activeBreak?.cycleEnd = nil
+        }
         // A snooze that's running keeps its length, as a break does.
         self.snoozesEnabled = snoozesEnabled ?? self.snoozesEnabled
         self.snoozeDuration = snoozeDuration
