@@ -37,10 +37,22 @@ final class SettingsWindow: NSWindow {
     }
 
     /// A field still being edited saves what it shows, as when the keyboard leaves it. Otherwise the edit
-    /// would stay open in the hidden window and be saved only when Settings opens again.
+    /// would stay open in the hidden window and be saved only when Settings opens again. The Colors panel closes
+    /// too, which would otherwise stay on screen by itself and pass for a window in use.
     override func close() {
         makeFirstResponder(nil)
+        NSColorPanel.closeIfCreated()
         super.close()
+    }
+}
+
+extension NSColorPanel {
+    /// Closes the Colors panel for Settings or the accent color's well going away. AppKit then only disconnects the
+    /// well and leaves the panel, which the whole app shares, open and changing nothing. Settings holds bradipo's only
+    /// color well, so the panel is always the well's. It also closes while it's hidden because bradipo isn't in front,
+    /// since it would come back as bradipo activates. It isn't created for someone who never opened it.
+    static func closeIfCreated() {
+        if sharedColorPanelExists { shared.close() }
     }
 }
 
