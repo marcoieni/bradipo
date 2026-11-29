@@ -125,8 +125,8 @@ private struct RowLabel: View {
 }
 
 private extension View {
-    /// Text of a row in `style`, or in a greyed-out row as dim as the row's controls. They dim themselves, but a form
-    /// leaves the text beside them undimmed.
+    /// Text of a row in `style`, or in a greyed-out row as dim as a greyed-out control's text. Controls dim
+    /// themselves, but a form leaves the text beside them undimmed.
     func rowTextStyle(_ style: HierarchicalShapeStyle) -> some View {
         modifier(RowTextStyle(style: style))
     }
