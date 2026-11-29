@@ -23,8 +23,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         ignoredApps: Binding { @MainActor [weak self] in self?.ignoredApps ?? [:] } set: { @MainActor [weak self] in
             self?.ignoredApps = $0
         },
-        apply: { [weak self] in self?.applySettings() },
-        canResetBanners: { [weak self] in self.map { $0.overlay.canResetBanners(timer: $0.clock) } ?? false }
+        apply: { [weak self] in self?.applySettings() }
     ))
     private lazy var overlay = BreakOverlay { [weak self] in self?.endBreak() }
     private let activity = ActivityMonitor()

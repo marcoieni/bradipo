@@ -471,7 +471,7 @@ private struct BannerReset: View {
     }
 
     private func refresh() {
-        canReset = host.canResetBanners()
+        canReset = host.overlay.canResetBanners()
     }
 }
 

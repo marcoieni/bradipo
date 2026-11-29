@@ -76,9 +76,9 @@ final class BreakOverlay: NSObject {
         CATransaction.flush()
     }
 
-    func canResetBanners(timer: BreakTimer) -> Bool {
+    func canResetBanners() -> Bool {
         let frames = NSScreen.screens.reduce(into: [String: CGRect]()) { $0[$1.bannerDisplayID] = $1.visibleFrame }
-        return BreakCardPlacement.canReset(visibleFrames: frames) { titleCardSize(timer: timer) }
+        return BreakCardPlacement.canReset(visibleFrames: frames) { titleCardSize }
     }
 
     func resetBanners() {
@@ -150,11 +150,15 @@ final class BreakOverlay: NSObject {
         }
     }
 
-    /// The natural size of the banner that names the break the timer is in or has next. A saved size is that
-    /// banner's, whatever phrase a break shows.
-    private func titleCardSize(timer: BreakTimer) -> CGSize {
-        makeCard(countdown: BreakCountdown(timer: timer, phrase: timer.breakKind.title)).fittingSize
-    }
+    /// The natural size of the banner that names a short break, with a countdown of four characters such as 0:20.
+    /// A saved size is that banner's, whatever a break shows. It's one banner for every break, because the banner of a
+    /// long break, or of a break of 10 minutes or more, has another width. Measuring the banner of the break at hand
+    /// would give those breaks another scale. Nothing it shows changes, so it's measured once.
+    private lazy var titleCardSize: CGSize = {
+        // Between breaks, the countdown shows the length of the next one: a short break of 20 seconds here.
+        let timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
+        return makeCard(countdown: BreakCountdown(timer: timer, phrase: BreakKind.short.title)).fittingSize
+    }()
 
     private func makeCard(countdown: BreakCountdown) -> CardHostingView {
         CardHostingView(rootView: BreakCard(countdown: countdown, onEndBreak: onEndBreak))
@@ -164,7 +168,7 @@ final class BreakOverlay: NSObject {
         let card = makeCard(countdown: countdown)
         let size = card.fittingSize
         let placement = BreakCardPlacement(displayID: screen.bannerDisplayID, visibleFrame: screen.visibleFrame,
-                                           cardSize: size, titleCardSize: titleCardSize(timer: countdown.timer))
+                                           cardSize: size, titleCardSize: titleCardSize)
         card.placement = placement
         card.sizingOptions = []
         card.rootView.naturalSize = size
@@ -368,9 +372,21 @@ private final class CardHostingView: NSHostingView<BreakCard> {
     override func mouseDown(with event: NSEvent) {
         guard let window else { return }
         let point = event.locationInWindow
-        grab = Grab(pointer: window.convertPoint(toScreen: point), frame: window.frame,
+        grab = Grab(pointer: window.convertPoint(toScreen: point), frame: dragStart(in: window),
                     handle: resizeHandle(at: convert(point, from: nil)))
         isDragging = false
+    }
+
+    /// Where a drag starts: the saved frame, which the window shows rounded to whole points, so that a length the drag
+    /// leaves alone stays as saved. AppKit can round the origin down and the far edge up, so each edge is compared. If
+    /// the saved frame has changed since, for example by a drag on another display with the same ID, it's the window's.
+    private func dragStart(in window: NSWindow) -> CGRect {
+        let shown = window.frame
+        guard let saved = placement?.savedFrame,
+              abs(saved.minX - shown.minX) < 1, abs(saved.maxX - shown.maxX) < 1,
+              abs(saved.minY - shown.minY) < 1, abs(saved.maxY - shown.maxY) < 1
+        else { return shown }
+        return saved
     }
 
     override func mouseDragged(with event: NSEvent) {
