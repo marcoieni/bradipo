@@ -126,9 +126,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var continuousTime: TimeInterval { Double(clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)) / 1_000_000_000 }
 
     override init() {
-        // A build run outside its app saves its defaults under its own name.
-        defaults.migrateWorkingHours(savedIn: Bundle.main.bundleIdentifier ?? ProcessInfo.processInfo.processName,
-                                     to: DefaultsKey.workingHours)
         defaults.register(defaults: [
             DefaultsKey.workSeconds: 20 * 60, DefaultsKey.breakSeconds: 20,
             DefaultsKey.longBreaksEnabled: true, DefaultsKey.longBreakSeconds: Int(BreakTimer.defaultLongBreakDuration),

@@ -25,18 +25,3 @@ import Testing
     // Midnight at the end of the day is a time of the next day.
     #expect(ScheduleLimits.timeOfDay(24 * 60) == 23 * 60 + 59)
 }
-
-@Test func savedWorkingDaysKeepOnlyTheDaysOfTheWeek() {
-    #expect(ScheduleLimits.workingDays(DaysOfWeek.mondayToFriday.rawValue) == .mondayToFriday)
-    #expect(ScheduleLimits.workingDays(DaysOfWeek([.saturday, .sunday]).rawValue) == [.saturday, .sunday])
-    // The bit after Saturday's names no day.
-    #expect(ScheduleLimits.workingDays(DaysOfWeek.monday.rawValue | 1 << 7) == .monday)
-    // -1 has every bit set, Sunday's to Saturday's among them.
-    #expect(ScheduleLimits.workingDays(-1) == .everyDay)
-}
-
-@Test func withoutAWorkingDayTheDefaultDaysComeBack() {
-    #expect(ScheduleLimits.workingDays(0) == .mondayToFriday)
-    // Bits that name no day leave no day either.
-    #expect(ScheduleLimits.workingDays(1 << 7) == .mondayToFriday)
-}

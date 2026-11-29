@@ -21,7 +21,6 @@ public struct DaysOfWeek: OptionSet, Sendable {
     public static let friday = Self(weekday: 6)
     public static let saturday = Self(weekday: 7)
     public static let mondayToFriday: Self = [.monday, .tuesday, .wednesday, .thursday, .friday]
-    public static let everyDay: Self = [.mondayToFriday, .saturday, .sunday]
 }
 
 /// The hours of each day of the week during which breaks come due, in blocks from one time of day to another.
@@ -74,15 +73,6 @@ public struct WorkingHours: Equatable, Sendable {
         for weekday in 1...7 where days.contains(DaysOfWeek(weekday: weekday)) {
             self[weekday: weekday] = [Block(start: start, end: end)]
         }
-    }
-
-    /// The hours that bradipo saved before each day had blocks of its own: one block from `start` to `end`, in
-    /// minutes after midnight, on each of the `days`, saved as the raw value of `DaysOfWeek`. Nil stands for a value
-    /// that was never saved, which meant 9:00, 17:00 or Monday to Friday. Values edited by hand are read as they
-    /// were then.
-    public init(migratingStart start: Int?, end: Int?, days: Int?) {
-        self.init(start: ScheduleLimits.timeOfDay(start ?? 9 * 60), end: ScheduleLimits.timeOfDay(end ?? 17 * 60),
-                  days: ScheduleLimits.workingDays(days ?? DaysOfWeek.mondayToFriday.rawValue))
     }
 
     /// The blocks of the day with this `Calendar` weekday number, in the order they were added.
@@ -175,32 +165,6 @@ extension WorkingHours: RawRepresentable {
             }
         }
         if blockCount == 0 { self = .default }
-    }
-}
-
-extension UserDefaults {
-    /// Moves the hours that bradipo saved before each day had blocks of its own into `key` as the raw value of
-    /// `WorkingHours`, and removes the old keys: `workingHoursStart` and `workingHoursEnd`, in minutes after
-    /// midnight, and `workingDays`, the raw value of `DaysOfWeek`. Without old hours nothing is saved. Hours already
-    /// saved under `key` stay as they are, and so do the old keys then, which only a version from before the blocks
-    /// reads.
-    ///
-    /// `domain` is where these defaults save their values, such as the app's bundle identifier for `standard`.
-    /// That's the only place either the new hours or the old ones are looked for, because `object(forKey:)` also
-    /// finds a default registered for a key, which would look saved, and one that a launch argument such as
-    /// `-workingHoursStart 480` sets for that launch only. So it doesn't matter whether the defaults are registered
-    /// yet.
-    public func migrateWorkingHours(savedIn domain: String, to key: String) {
-        let saved = persistentDomain(forName: domain) ?? [:]
-        let old = ["workingHoursStart", "workingHoursEnd", "workingDays"]
-        guard saved[key] == nil, old.contains(where: { saved[$0] != nil }) else { return }
-        // Read as `integer(forKey:)` read them then, so that a value edited by hand means what it meant: a number,
-        // or text that's a whole number, as `defaults write` saves one without `-int`. Anything else was 0.
-        let numbers = old.map { name in
-            saved[name].map { ($0 as? NSNumber)?.intValue ?? ($0 as? String).flatMap { Int($0) } ?? 0 }
-        }
-        set(WorkingHours(migratingStart: numbers[0], end: numbers[1], days: numbers[2]).rawValue, forKey: key)
-        old.forEach(removeObject(forKey:))
     }
 }
 
