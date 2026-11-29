@@ -193,10 +193,16 @@ public struct BreakTimer: Sendable {
         lastTick = now
     }
 
-    /// The end of a pause that lasts `minutes` from `date`, rounded up to the whole minute, so that reminders resume
-    /// as the clock shows the time the menu names: an hour from 14:00:45 ends at 15:01.
+    /// The end of a pause that lasts `minutes` from `date`, rounded up to the whole minute as `endOfPause(until:in:)`
+    /// does: an hour from 14:00:45 ends at 15:01.
     public static func endOfPause(lasting minutes: Int, from date: Date, in calendar: Calendar) -> Date {
-        let end = date.addingTimeInterval(TimeInterval(minutes * 60))
+        endOfPause(until: date.addingTimeInterval(TimeInterval(minutes * 60)), in: calendar)
+    }
+
+    /// The end of a pause until `end`, rounded up to the whole minute, so that reminders resume as the clock shows
+    /// the time the menu names, which has no seconds: a pause until 9:30:59 ends at 9:31. A moment on a whole minute
+    /// stays as it is.
+    public static func endOfPause(until end: Date, in calendar: Calendar) -> Date {
         guard let minute = calendar.dateInterval(of: .minute, for: end), minute.start != end else { return end }
         return minute.end
     }

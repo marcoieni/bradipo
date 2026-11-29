@@ -99,18 +99,42 @@ private func rejection(_ link: String, at now: Date = mondayAfternoon) -> Remote
     // JavaScript's `toISOString()` always writes milliseconds, so a script can pass its result on as it is.
     #expect(try command("bradipo://pause?until=2026-12-01T08:00:00.000Z")
         == .pause(until: moment("2026-12-01T09:00:00+01:00")))
+    // A fraction past a whole minute takes the pause on to the next one.
     #expect(try command("bradipo://pause?until=2026-12-01T08:00:00.500Z")
-        == .pause(until: moment("2026-12-01T09:00:00+01:00").addingTimeInterval(0.5)))
+        == .pause(until: moment("2026-12-01T09:01:00+01:00")))
     #expect(try command("bradipo://pause?until=2026-12-01T09:00:00.25")
-        == .pause(until: moment("2026-12-01T09:00:00+01:00").addingTimeInterval(0.25)))
+        == .pause(until: moment("2026-12-01T09:01:00+01:00")))
 }
 
-@Test func aFractionJustBeforeTheClocksGoBackStaysInSummerTime() throws {
+@Test func untilIsRoundedUpToTheWholeMinuteAsInTheMenu() throws {
+    // The menu names no seconds. At 9:30:02, a pause until 9:30:59 would last 57 seconds under a line that says
+    // reminders are paused until 9:30, which looks to have gone by already.
+    let afterHalfPastNine = moment("2026-11-30T09:30:02+01:00")
+    #expect(try command("bradipo://pause?until=09:30:59", at: afterHalfPastNine)
+        == .pause(until: moment("2026-11-30T09:31:00+01:00")))
+    #expect(try command("bradipo://toggle-pause?until=09:30:59", at: afterHalfPastNine)
+        == .togglePause(until: moment("2026-11-30T09:31:00+01:00")))
+    // What JavaScript's `toISOString()` writes for a moment that a script works out, which seldom falls on a whole
+    // minute.
+    #expect(try command("bradipo://pause?until=2026-12-01T08:17:42.123Z")
+        == .pause(until: moment("2026-12-01T09:18:00+01:00")))
+}
+
+@Test func untilOnAWholeMinuteStaysAsItIs() throws {
+    // It isn't moved on to the next minute, though it writes its seconds.
+    #expect(try command("bradipo://pause?until=17:30:00") == .pause(until: moment("2026-11-30T17:30:00+01:00")))
+}
+
+@Test func aFractionJustBeforeTheClocksGoBackEndsThePauseAsTheyDo() throws {
     // Rome's clocks go back from 3:00 to 2:00 on Sunday 25 October 2026. A fraction this close to a whole second
-    // rounds onto 3:00 summer time, which mustn't move the moment into the hour the clocks repeat.
+    // rounds onto 3:00 summer time, which is when they go back.
     let saturday = moment("2026-10-24T12:00:00+02:00")
+    #expect(try command("bradipo://pause?until=2026-10-25T02:59:59.99999999+02:00", at: saturday)
+        == .pause(until: moment("2026-10-25T03:00:00+02:00")))
+    // Without an offset, 2:59:59 is the one the clock shows first, in summer time, so it ends the pause then too. It
+    // mustn't round onto the clock's 3:00, which comes an hour later, after the hour the clocks repeat.
     #expect(try command("bradipo://pause?until=2026-10-25T02:59:59.99999999", at: saturday)
-        == command("bradipo://pause?until=2026-10-25T02:59:59.99999999+02:00", at: saturday))
+        == .pause(until: moment("2026-10-25T03:00:00+02:00")))
 }
 
 @Test func aPlusInTheOffsetCanBeTypedAsItIs() throws {
@@ -143,9 +167,24 @@ private func rejection(_ link: String, at now: Date = mondayAfternoon) -> Remote
         == .pause(until: moment("2026-03-29T03:00:00+02:00")))
 }
 
+@Test func aFractionCountsOnlyForATimeTheClocksShowAsTheyGoForward() throws {
+    // Rome's clocks go from 2:00 to 3:00 on Sunday 29 March 2026, so 2:30:15 never shows. A fraction past the jump
+    // would round the pause up to 3:01.
+    let saturdayNight = moment("2026-03-28T22:00:00+01:00")
+    #expect(try command("bradipo://pause?until=2026-03-29T02:30:15.123", at: saturdayNight)
+        == .pause(until: moment("2026-03-29T03:00:00+02:00")))
+    // As the clocks jump, they show the seconds written here, :00, though not 2:30, so the fraction is still left out.
+    #expect(try command("bradipo://pause?until=2026-03-29T02:30:00.001", at: saturdayNight)
+        == .pause(until: moment("2026-03-29T03:00:00+02:00")))
+    // The clock does show 3:00:00 as it jumps, so its fraction counts.
+    #expect(try command("bradipo://pause?until=2026-03-29T03:00:00.5", at: saturdayNight)
+        == .pause(until: moment("2026-03-29T03:01:00+02:00")))
+}
+
 @Test func aTimeAloneIsLaterToday() throws {
     #expect(try command("bradipo://pause?until=14:01") == .pause(until: moment("2026-11-30T14:01:00+01:00")))
-    #expect(try command("bradipo://pause?until=17:30:15") == .pause(until: moment("2026-11-30T17:30:15+01:00")))
+    // Its seconds round up to the whole minute.
+    #expect(try command("bradipo://pause?until=17:30:15") == .pause(until: moment("2026-11-30T17:31:00+01:00")))
 }
 
 @Test func aTimeAloneThatHasGoneByTodayIsTomorrow() throws {
@@ -185,6 +224,15 @@ private func rejection(_ link: String, at now: Date = mondayAfternoon) -> Remote
     #expect(rejection("bradipo://pause?until=2026-11-30T13:59+01:00") == .momentHasPassed)
     #expect(rejection("bradipo://pause?until=2026-11-30T14:00:00+01:00") == .momentHasPassed)
     #expect(rejection("bradipo://pause?until=2026-11-30T14:00") == .momentHasPassed)
+}
+
+@Test func whetherUntilHasGoneByGoesByTheMomentAsItIsWritten() throws {
+    // At 14:00:30, 14:00:15 has gone by, though rounded up to 14:01 it would be still to come.
+    let halfAMinutePastTwo = moment("2026-11-30T14:00:30+01:00")
+    #expect(rejection("bradipo://pause?until=2026-11-30T14:00:15+01:00", at: halfAMinutePastTwo) == .momentHasPassed)
+    // Likewise, a time alone that has gone by today is tomorrow's, which is then rounded up.
+    #expect(try command("bradipo://pause?until=14:00:15", at: halfAMinutePastTwo)
+        == .pause(until: moment("2026-12-01T14:01:00+01:00")))
 }
 
 @Test func untilMustBeInAFormatTheLinkCanUse() {

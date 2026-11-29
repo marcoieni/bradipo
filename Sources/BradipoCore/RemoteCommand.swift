@@ -54,15 +54,19 @@ public enum RemoteCommand: Equatable, Sendable {
     /// Reads a link such as `bradipo://pause?minutes=30`, at `now` on the wall clock. The scheme and the command can
     /// be in any case, and the link can end in a slash.
     ///
-    /// `pause` and `toggle-pause` can say when the pause ends, either with `minutes`, a length rounded up to the whole
-    /// minute as in the menu, or with `until`, which takes one of:
+    /// `pause` and `toggle-pause` can say when the pause ends, either with `minutes`, a length, or with `until`, which
+    /// takes one of:
     /// - a date and time with its offset from UTC, as in `2026-12-01T09:00:00+01:00` or `2026-12-01T08:00Z`;
     /// - a date and time on the clock of `calendar`'s time zone, as in `2026-12-01T09:00`;
     /// - a time alone, as in `9:00` or `17:30`, for the next time the clock shows it, which is later today or tomorrow.
     ///
     /// The seconds are optional in each, and a date and time can have a fraction of a second, as in the
-    /// `2026-12-01T08:00:00.000Z` of JavaScript's `toISOString()`. A time the clocks skip, as they go forward, ends the
-    /// pause when they jump past it, and a time they show twice, as they go back, ends it the first time.
+    /// `2026-12-01T08:00:00.000Z` of JavaScript's `toISOString()`. The moment must be still to come. A time the clocks
+    /// skip, as they go forward, ends the pause when they jump past it, and a time they show twice, as they go back,
+    /// ends it the first time.
+    ///
+    /// Either way, the end is rounded up to the whole minute as in the menu, which names no seconds: `minutes=30` at
+    /// 14:00:45 ends the pause at 14:31, and `until=9:30:59` ends it at 9:31.
     public init(_ url: URL, now: Date, calendar: Calendar) throws(ParseError) {
         guard url.scheme?.lowercased() == "bradipo" else { throw .notABradipoLink }
         // A command, then only an optional slash and the parameters: no user, password, port, path or fragment.
@@ -136,8 +140,10 @@ public enum RemoteCommand: Equatable, Sendable {
             return BreakTimer.endOfPause(lasting: minutes, from: now, in: calendar)
         case (nil, let text?):
             guard let end = moment(text, now: now, calendar: calendar) else { throw .invalidMoment }
+            // Rounding comes after the check, so a moment that has gone by, such as 14:00:15 at 14:00:30, isn't taken
+            // for one still to come because it rounds up to 14:01.
             guard now < end else { throw .momentHasPassed }
-            return end
+            return BreakTimer.endOfPause(until: end, in: calendar)
         case (_?, _?):
             throw .conflictingParameters
         }
@@ -177,10 +183,15 @@ public enum RemoteCommand: Equatable, Sendable {
         guard let date = gregorian.date(from: DateComponents(year: year, month: month, day: day)),
               gregorian.component(.year, from: date) == year, gregorian.component(.month, from: date) == month,
               gregorian.component(.day, from: date) == day else { return nil }
-        // The fraction comes after the clock's whole second is found. Added before, it could round up onto a change
-        // of the clocks, such as 3:00 as they go back, and land the moment in the hour they repeat.
+        // The fraction is added to the moment the clock shows the whole second. Added to the second itself, it could
+        // round up onto 3:00 as the clocks go back, which the clock shows an hour later, after the hour they repeat. A
+        // time the clocks skip ends the pause as they jump, and a fraction past the jump would round it up to the
+        // minute after, so the fraction only counts when the clock shows the time as it's written.
+        guard let start = gregorian.firstMoment(showing: seconds, onDayOf: date) else { return nil }
+        let written = DateComponents(hour: Int(match.hour), minute: Int(match.minute), second: Int(match.second ?? "0"))
+        guard gregorian.date(start, matchesComponents: written) else { return start }
         let fraction = match.fraction.flatMap { Double("0" + $0) } ?? 0
-        return gregorian.firstMoment(showing: seconds, onDayOf: date)?.addingTimeInterval(fraction)
+        return start.addingTimeInterval(fraction)
     }
 
     private static func secondsAfterMidnight(hour: Substring, minute: Substring, second: Substring?) -> Int? {

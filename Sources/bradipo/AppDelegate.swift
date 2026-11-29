@@ -548,8 +548,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let picker = NSDatePicker()
         picker.datePickerStyle = .textFieldAndStepper
         picker.datePickerElements = [.yearMonthDay, .hourMinute]
-        // The picker keeps the seconds it starts with, so whole minutes make the pause end as the clock shows the
-        // chosen time. It starts at the next full hour, and the next minute is the first that's still to come.
+        // The picker starts at the next full hour, and the next minute is the first that's still to come.
         picker.minDate = calendar.dateInterval(of: .minute, for: date)?.end
         picker.dateValue = calendar.dateInterval(of: .hour, for: date)?.end ?? date
         picker.sizeToFit()
@@ -568,7 +567,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         NSApp.activate()
         guard alert.runModal() == .alertFirstButtonReturn else { return }
-        pause(until: picker.dateValue)
+        // The picker shows no seconds, though its value can have some, so the pause ends at the minute it shows, which
+        // the menu then names.
+        pause(until: calendar.dateInterval(of: .minute, for: picker.dateValue)?.start ?? picker.dateValue)
     }
 
     /// Settings saves a change before asking for it to be applied.
