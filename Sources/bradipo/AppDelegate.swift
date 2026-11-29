@@ -551,6 +551,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func askForPauseEnd() {
         let date = Date()
+        let prompt = "Pause reminders until"
         let picker = NSDatePicker()
         picker.datePickerStyle = .textFieldAndStepper
         picker.datePickerElements = [.yearMonthDay, .hourMinute]
@@ -559,8 +560,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         picker.minDate = calendar.dateInterval(of: .minute, for: date)?.end
         picker.dateValue = calendar.dateInterval(of: .hour, for: date)?.end ?? date
         picker.sizeToFit()
+        picker.setAccessibilityLabel(prompt)
+        // VoiceOver stops on the stepper as well, and the picker's label doesn't reach it. AppKit makes the stepper
+        // as it sizes the picker, so it isn't there to label any sooner.
+        for case let stepper as NSStepperCell in picker.cell?.accessibilityChildren() ?? [] {
+            stepper.setAccessibilityLabel(prompt)
+        }
         let alert = NSAlert()
-        alert.messageText = "Pause reminders until"
+        alert.messageText = prompt
         alert.accessoryView = picker
         alert.addButton(withTitle: "Pause")
         alert.addButton(withTitle: "Cancel")
