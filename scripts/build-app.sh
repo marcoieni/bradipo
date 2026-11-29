@@ -17,7 +17,11 @@ if [ -e .git ]; then
 fi
 swift build -c release --product bradipo
 bin_dir=$(swift build -c release --show-bin-path)
-contents=".build/bradipo.app/Contents"
+app=.build/bradipo.app
+contents="$app/Contents"
+# Start from an empty bundle, so that files left by an earlier build aren't
+# signed into this one.
+rm -rf "$app"
 mkdir -p "$contents/MacOS" "$contents/Resources"
 # The symbol table is more than half of the executable, and the app doesn't
 # need it to run. -N removes all of it: dyld binds through the chained fixups
@@ -35,5 +39,5 @@ if [ -n "$version" ]; then
     plutil -replace CFBundleVersion -string "$version" "$contents/Info.plist"
 fi
 cp Resources/Sloth.png Resources/bradipo.icns "$contents/Resources/"
-codesign --force --sign - .build/bradipo.app
-echo "Built .build/bradipo.app"
+codesign --force --sign - "$app"
+echo "Built $app"
