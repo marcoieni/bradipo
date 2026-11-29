@@ -10,8 +10,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var isOpeningOrTrackingMenu = false
     private let statusLine = NSMenuItem()
     private let takeBreak = NSMenuItem()
-    /// Shown during a break while snoozes are on.
-    private let snooze = NSMenuItem(title: "", action: #selector(snoozeBreak), keyEquivalent: "")
+    /// Shown during a break.
+    private let snooze = NSMenuItem(title: "", action: #selector(snoozeBreak(_:)), keyEquivalent: "")
     private let takeLongBreak = NSMenuItem(title: "Take a Long Break", action: #selector(startBreak(_:)),
                                            keyEquivalent: "")
     private let resume = NSMenuItem(title: "Resume Reminders", action: #selector(resumeReminders), keyEquivalent: "")
@@ -31,7 +31,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         apply: { [weak self] in self?.applySettings() }
     ))
     private lazy var overlay = BreakOverlay(onEndBreak: { [weak self] in self?.endBreak() },
-                                            onSnoozeBreak: { [weak self] in self?.snoozeBreak() })
+                                            onSnoozeBreak: { [weak self] in self?.snoozeBreak(for: $0) })
     private let activity = ActivityMonitor()
     private var timer: Timer?
     private var startupPeek: SlothPeek?
@@ -106,7 +106,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if let event = BreakEvent(from: oldValue, to: clock) { runScript(for: event) }
         }
     }
-    private var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
+    private var now: TimeInterval { BreakTimer.now }
     /// What the timer measures time away on. Unlike `now`, it keeps counting while the Mac sleeps, such as through
     /// lunch with the lid closed, and unlike the wall clock, setting the time doesn't move it.
     private var continuousTime: TimeInterval { Double(clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)) / 1_000_000_000 }
@@ -126,7 +126,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             DefaultsKey.longBreakPhrases: BreakPhrases.initialText(for: .long),
             DefaultsKey.workingHours: WorkingHours.default.rawValue,
         ])
-        clock = BreakTimer(savedIn: defaults, now: ProcessInfo.processInfo.systemUptime)
+        clock = BreakTimer(savedIn: defaults, now: BreakTimer.now)
         super.init()
         activity.ignoredMicrophoneApps = Set(ignoredApps.keys)
         activity.appsHoldingBreaks = Set(appsHoldingBreaks.keys)
@@ -243,7 +243,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .takeBreak: startBreak(long: false)
         case .takeLongBreak: startBreak(long: true)
         case .stopBreak: endBreak()
-        case .snoozeBreak: snoozeBreak()
+        case .snoozeBreak: snoozeBreak(for: nil)
         case .restartTimer: restartTimer()
         case .openSettings: presentSettings()
         case nil: break
@@ -523,9 +523,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         tick()
     }
 
-    /// The timer turns a snooze down for a break that has run out, which the tick then finishes as usual.
-    @objc private func snoozeBreak() {
-        clock.snoozeBreak(at: now)
+    @objc private func snoozeBreak(_ sender: NSMenuItem) {
+        snoozeBreak(for: nil)
+    }
+
+    /// Snoozes the break for `length`, as the banner's menu asks, or for the snooze length set. The timer turns a
+    /// snooze down for a break that has run out, which the tick then finishes as usual.
+    private func snoozeBreak(for length: TimeInterval?) {
+        clock.snoozeBreak(for: length, at: now)
         tick()
     }
 
@@ -633,7 +638,7 @@ private extension UserDefaults {
 }
 
 private extension BreakTimer {
-    /// A timer that runs with the lengths, the cycle and the snoozes saved in Settings.
+    /// A timer that runs with the lengths and the cycle saved in Settings.
     init(savedIn defaults: UserDefaults, now: TimeInterval) {
         // A timer can't be made without these two. Configuring it with the same two leaves its countdown alone, and
         // applies every setting the way a change in Settings does, so a setting added there applies from launch too.
@@ -642,16 +647,22 @@ private extension BreakTimer {
         configure(savedIn: defaults, at: now)
     }
 
-    /// Applies the lengths, the cycle and the snoozes saved in Settings.
+    /// Applies the lengths and the cycle saved in Settings.
     mutating func configure(savedIn defaults: UserDefaults, at now: TimeInterval) {
         configure(workDuration: defaults.duration(forKey: DefaultsKey.workSeconds),
                   breakDuration: defaults.duration(forKey: DefaultsKey.breakSeconds),
                   longBreakDuration: defaults.duration(forKey: DefaultsKey.longBreakSeconds),
                   shortBreaksBeforeLongBreak: defaults.shortBreaks,
                   longBreaksEnabled: defaults.bool(forKey: DefaultsKey.longBreaksEnabled),
-                  snoozesEnabled: defaults.bool(forKey: DefaultsKey.snoozeBreaks),
                   snoozeDuration: defaults.duration(forKey: DefaultsKey.snoozeSeconds), at: now)
     }
+}
+
+extension BreakTimer {
+    /// The moment it is on the clock the app ticks its timer by: the Mac's uptime, which stands still while the Mac
+    /// sleeps and can't be set, unlike the clock on the wall. The banner reads it too, for how far its break has run
+    /// since the last tick.
+    static var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
 }
 
 extension BreakKind {

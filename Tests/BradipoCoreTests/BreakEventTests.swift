@@ -52,14 +52,14 @@ private extension BreakTimer {
 }
 
 @Test func aSnoozedBreakEndsAndStartsAgainAfterTheSnooze() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, snoozesEnabled: true, snoozeDuration: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, snoozeDuration: 10, now: 0)
     timer.tick(at: 20, activity: .active)
     #expect(timer.event { $0.snoozeBreak(at: 22) } == .ended(.short))
     #expect(timer.event { $0.tick(at: 32, activity: .active) } == .started(.short))
 }
 
 @Test func aSnoozeThatTheTimerTurnsDownEndsNothing() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, snoozesEnabled: true, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 20, activity: .active)
     // The break has run out by the time of the click, so the timer leaves it for the next tick to finish.
     #expect(timer.event { $0.snoozeBreak(at: 25) } == nil)

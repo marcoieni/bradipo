@@ -20,7 +20,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
         switch self {
         case .rhythm:
             [[.workInterval, .shortBreakLength], [.longBreaks, .longBreakLength, .longBreakFrequency],
-             [.snoozeBreaks, .snoozeLength]]
+             [.snoozeLength]]
         case .workingHours: [[.workingHoursOnly], [.workingHours]]
         case .breakScreen:
             [[.showBanner, .bannerPlacement], [.shortBreakPhrases, .longBreakPhrases], [.accentColor, .glowIntensity],
@@ -36,7 +36,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
 
 /// A row of the settings window. The window takes each row's words and its place from here.
 public enum Setting: CaseIterable, Hashable, Sendable {
-    case workInterval, shortBreakLength, longBreaks, longBreakLength, longBreakFrequency, snoozeBreaks, snoozeLength
+    case workInterval, shortBreakLength, longBreaks, longBreakLength, longBreakFrequency, snoozeLength
     case workingHoursOnly, workingHours
     case showBanner, bannerPlacement, shortBreakPhrases, longBreakPhrases, accentColor, glowIntensity, screenSharing
     case startSound, endSound
@@ -52,7 +52,6 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .longBreaks: "Long breaks"
         case .longBreakLength: "Long break length"
         case .longBreakFrequency: "Short breaks before a long break"
-        case .snoozeBreaks: "Snooze breaks"
         case .snoozeLength: "Snooze length"
         case .workingHoursOnly: "Remind only during working hours"
         case .workingHours: "Days and hours"
@@ -85,7 +84,6 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         switch self {
         case .workInterval, .shortBreakLength, .longBreakLength: ["Custom"]
         case .longBreakFrequency: ["Long break after", "Long break frequency"]
-        case .snoozeBreaks: ["Postpone", "Delay", "Later"]
         case .snoozeLength: ["Postpone", "Delay", "Later", "Custom"]
         case .workingHoursOnly: ["Schedule"]
         // The rows are named after the days, each with its blocks of hours, and the days without any say Day off.
@@ -117,8 +115,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     public var detail: String? {
         switch self {
         case .longBreaks: "Turn off to take only short breaks."
-        case .snoozeBreaks:
-            "Snoozing a break from the menu doesn't count it. A break of the same kind comes after the snooze length."
+        case .snoozeLength:
+            "Snoozing a break doesn't count it. A break of the same kind comes after the snooze length."
         case .workingHoursOnly: "Outside them, no break comes due, and the countdown waits at its full length."
         case .showBanner: "Without it, a break shows only the border glow."
         case .bannerPlacement: "Drag the banner during a break to move or resize it."

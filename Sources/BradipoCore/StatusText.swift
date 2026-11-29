@@ -27,7 +27,7 @@ public struct StatusText: Sendable {
     /// long break". Nil while long breaks are off.
     public let breakActionSubtitle: String?
     /// "Snooze Short Break" or "Snooze Long Break", for the item that snoozes the break that's running. The menu shows
-    /// it only during a break while snoozes are on.
+    /// it only during a break.
     public let snoozeActionTitle: String
     /// When a break of the kind that's snoozed comes, such as "Back in 2 min". Outside working hours it waits for
     /// them, which the subtitle says instead.

@@ -343,4 +343,29 @@ struct BreakCardPlacementTests {
         #expect(!canReset())
         #expect(phrase.savedFrame == CGRect(x: 385, y: 22, width: 230, height: 60))
     }
+
+    @Test func theSnoozeMenuOpensBelowItsButtonWhereTheDisplayHasRoom() {
+        // The display's visible part starts 40 points up, above a Dock.
+        let card = placement("built-in", on: CGRect(x: 0, y: 40, width: 1000, height: 660))
+        let button = CGRect(x: 400, y: 340, width: 158, height: 34)
+        // A gap of 6 points below the button, which is where the menu's top goes.
+        #expect(card.menuTop(by: button, menuHeight: 154) == 334)
+    }
+
+    @Test func theSnoozeMenuOpensAboveItsButtonAtTheBottomOfTheDisplay() {
+        let card = placement("built-in", on: CGRect(x: 0, y: 40, width: 1000, height: 660))
+        // Where a card starts out: 22 points up the visible display, with its buttons 12 points up the card.
+        let button = CGRect(x: 400, y: 74, width: 158, height: 34)
+        // Below, the menu would end 86 points under the screen. Above, its bottom is 6 points over the button's
+        // top at 108, so its own top is 154 points higher.
+        #expect(card.menuTop(by: button, menuHeight: 154) == 268)
+    }
+
+    @Test func theSnoozeMenuOpensBelowItsButtonWhenItFitsToThePoint() {
+        let card = placement("built-in", on: CGRect(x: 0, y: 40, width: 1000, height: 660))
+        // 200 less the gap of 6 and the menu's 154 is the display's 40 exactly.
+        #expect(card.menuTop(by: CGRect(x: 400, y: 200, width: 158, height: 34), menuHeight: 154) == 194)
+        // A point lower, the menu would end under the visible display, so it goes above the button.
+        #expect(card.menuTop(by: CGRect(x: 400, y: 199, width: 158, height: 34), menuHeight: 154) == 393)
+    }
 }
