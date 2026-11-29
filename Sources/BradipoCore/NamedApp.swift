@@ -2,7 +2,7 @@ import Foundation
 
 /// An app or another program, named the way the person knows it: Discord rather than the Discord Helper process that
 /// records for it. Settings lists the ones recording from the microphone, to ignore, and the open ones, to hold
-/// breaks while they're in front.
+/// breaks while they're in front, and either list can add one chosen on disk.
 public struct NamedApp: Hashable, Sendable {
     /// A bundle identifier, or a path for a program without one. Choosing an app in Settings saves it with the name.
     public let id: String
@@ -22,6 +22,18 @@ public struct NamedApp: Hashable, Sendable {
         self.init(id: id, name: name)
     }
 
+    /// Identifies an app bundle as an open app is identified, and names it as Finder does. It's the app that a
+    /// recording helper belongs to, or one chosen on disk in Settings, which has to match the app once it's open or
+    /// recording.
+    /// - Parameter lookUpApp: Reads the bundle identifier and display name of the app bundle at a path.
+    public init?(appBundlePath: String,
+                 lookUpApp: (String) -> (identifier: String?, name: String) = lookUpApp(at:)) {
+        let app = lookUpApp(appBundlePath)
+        // Finder can be set to show every file extension.
+        let name = Self.hasAppExtension(app.name) ? String(app.name.dropLast(4)) : app.name
+        self.init(bundleIdentifier: app.identifier, path: appBundlePath, name: name)
+    }
+
     /// Names the program behind an audio process.
     ///
     /// Inside an app bundle, the outermost app names it, so every helper of an app shares the app's identity.
@@ -32,10 +44,9 @@ public struct NamedApp: Hashable, Sendable {
     ///   - bundleID: The bundle ID Core Audio reports for the process, which is empty for a program without one.
     ///   - lookUpApp: Reads the bundle identifier and display name of the app bundle at a path.
     public init?(executablePath: String?, bundleID: String?,
-                 lookUpApp: (String) -> (identifier: String?, name: String)) {
+                 lookUpApp: (String) -> (identifier: String?, name: String) = lookUpApp(at:)) {
         if let executablePath, let appPath = Self.appBundlePath(containing: executablePath) {
-            let app = lookUpApp(appPath)
-            self.init(bundleIdentifier: app.identifier, path: appPath, name: app.name)
+            self.init(appBundlePath: appPath, lookUpApp: lookUpApp)
             return
         }
         let executableName = executablePath.flatMap { $0.split(separator: "/").last.map(String.init) }
@@ -52,9 +63,25 @@ public struct NamedApp: Hashable, Sendable {
     public static func appBundlePath(containing executablePath: String) -> String? {
         // The last component is the executable itself, which the bundle has to contain.
         let directories = executablePath.split(separator: "/", omittingEmptySubsequences: false).dropLast()
-        // macOS treats the extension as case-insensitive.
-        guard let app = directories.firstIndex(where: { $0.lowercased().hasSuffix(".app") }) else { return nil }
+        guard let app = directories.firstIndex(where: hasAppExtension) else { return nil }
         return directories[...app].joined(separator: "/")
+    }
+
+    /// The app that the microphone list credits with what an app bundle records: the outermost app around it, as
+    /// Xcode is around Simulator, or else the bundle itself. Ignoring an app chosen on disk has to ignore that one.
+    public static func outermostAppBundlePath(of path: String) -> String {
+        // The bundle's own name ends its path, as an executable's does, so only an app around it is found.
+        appBundlePath(containing: path) ?? path
+    }
+
+    /// Reads the bundle identifier of the app bundle at a path, and its name as Finder shows it.
+    public static func lookUpApp(at path: String) -> (identifier: String?, name: String) {
+        (Bundle(path: path)?.bundleIdentifier, FileManager.default.displayName(atPath: path))
+    }
+
+    /// Whether a file name ends in .app, which macOS treats as case-insensitive.
+    private static func hasAppExtension(_ name: some StringProtocol) -> Bool {
+        name.lowercased().hasSuffix(".app")
     }
 }
 

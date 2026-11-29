@@ -1,4 +1,5 @@
 import BradipoCore
+import Foundation
 import Testing
 
 @Test func helperAppsBelongToTheOutermostApp() {
@@ -49,6 +50,68 @@ import Testing
         ("", "Recorder")
     }
     #expect(app == NamedApp(id: "/Applications/Recorder.app", name: "Recorder"))
+}
+
+@Test func appChosenOnDiskIsNamedWithoutItsExtension() {
+    // Finder can be set to show every file extension, and the name it gives an app then ends in .app.
+    let app = NamedApp(appBundlePath: "/Applications/DuckStation.app") { _ in
+        ("com.github.stenzek.duckstation", "DuckStation.app")
+    }
+    #expect(app == NamedApp(id: "com.github.stenzek.duckstation", name: "DuckStation"))
+}
+
+@Test func appExtensionIsDroppedFromTheNameWhateverItsCase() {
+    // macOS opens Game.APP as an app too.
+    let app = NamedApp(appBundlePath: "/Applications/Game.APP") { _ in ("com.example.game", "Game.APP") }
+    #expect(app?.name == "Game")
+}
+
+@Test func appWhoseNameEndsInAppKeepsItsName() {
+    // Only the extension, with its dot, is dropped.
+    let app = NamedApp(appBundlePath: "/Applications/WhatsApp.app") { _ in ("net.whatsapp.WhatsApp", "WhatsApp") }
+    #expect(app?.name == "WhatsApp")
+}
+
+@Test func helperIsNamedAfterItsAppWithoutTheExtension() {
+    // The microphone list names a helper's app as Settings names an app chosen on disk, so the two agree.
+    let app = NamedApp(
+        executablePath: "/Applications/Discord.app/Contents/Frameworks/Discord Helper.app/Contents/MacOS/Discord Helper",
+        bundleID: "com.hnc.Discord.helper"
+    ) { _ in ("com.hnc.Discord", "Discord.app") }
+    #expect(app == NamedApp(id: "com.hnc.Discord", name: "Discord"))
+}
+
+@Test func appChosenToIgnoreInsideAnotherIsTheAppItsRecordingsAreCreditedTo() {
+    let xcode = "/Applications/Xcode.app"
+    let simulator = "/Applications/Xcode.app/Contents/Developer/Applications/Simulator.app"
+    // Each bundle has its own identifier, so the two only agree if both look up the same one.
+    let apps = [xcode: ("com.apple.dt.Xcode", "Xcode"), simulator: ("com.apple.iphonesimulator", "Simulator")]
+    let lookUpApp = { (path: String) -> (identifier: String?, name: String) in apps[path] ?? (nil, path) }
+    let chosen = NamedApp(appBundlePath: NamedApp.outermostAppBundlePath(of: simulator), lookUpApp: lookUpApp)
+    let recording = NamedApp(executablePath: "\(simulator)/Contents/MacOS/Simulator",
+                             bundleID: "com.apple.iphonesimulator", lookUpApp: lookUpApp)
+    // Otherwise Simulator would be listed and turned on, but what it records would still hold breaks.
+    #expect(chosen == recording)
+    // The list shows the app that's ignored.
+    #expect(chosen == NamedApp(id: "com.apple.dt.Xcode", name: "Xcode"))
+}
+
+@Test func appChosenToIgnoreOutsideAnotherIsItself() {
+    #expect(NamedApp.outermostAppBundlePath(of: "/Applications/Discord.app") == "/Applications/Discord.app")
+}
+
+@Test func appBundleOnDiskIsIdentifiedByItsInfoPlistAndNamedWithoutItsExtension() throws {
+    // A folder of its own, so that no other test or run shares it, and Foundation, which keeps the bundles it has
+    // read by path, reads this one afresh.
+    let folder = URL.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let bundle = folder.appending(path: "Fixture.app", directoryHint: .isDirectory)
+    let contents = bundle.appending(path: "Contents", directoryHint: .isDirectory)
+    try FileManager.default.createDirectory(at: contents, withIntermediateDirectories: true)
+    try PropertyListEncoder().encode(["CFBundleIdentifier": "com.example.fixture"])
+        .write(to: contents.appending(path: "Info.plist"))
+    // Finder names it Fixture.app when it's set to show every file extension, and Fixture otherwise.
+    #expect(NamedApp(appBundlePath: bundle.path) == NamedApp(id: "com.example.fixture", name: "Fixture"))
 }
 
 @Test func daemonIsIdentifiedByItsBundleIDAndNamedAfterItsExecutable() {
