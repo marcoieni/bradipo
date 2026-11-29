@@ -141,6 +141,12 @@ public struct BreakTimer: Sendable {
     @discardableResult
     public mutating func tick(at now: TimeInterval, activity newActivity: ActivityState,
                               withinWorkingHours: Bool = true) -> BreakTransition? {
+        tick(at: now, activity: newActivity, withinWorkingHours: withinWorkingHours, starting: breakKind)
+    }
+
+    /// Starts a break of `kind` if the work interval runs out, so a break taken by hand can win over the scheduled one.
+    private mutating func tick(at now: TimeInterval, activity newActivity: ActivityState, withinWorkingHours: Bool,
+                               starting kind: BreakKind) -> BreakTransition? {
         let wasPaused = pauseReason != nil
         let elapsed = max(0, now - lastTick)
         lastTick = max(lastTick, now)
@@ -153,7 +159,7 @@ public struct BreakTimer: Sendable {
                 remaining = workDuration
             } else if pauseReason == nil {
                 if !wasPaused { remaining = max(0, remaining - elapsed) }
-                if remaining == 0 { startBreak(at: now) }
+                if remaining == 0 { start(kind, at: now) }
             }
             return phase == .resting ? .started : nil
         case .resting:
@@ -212,6 +218,28 @@ public struct BreakTimer: Sendable {
     public mutating func startLongBreak(at now: TimeInterval) {
         guard longBreaksEnabled else { return }
         start(.long, at: now)
+    }
+
+    /// Starts a break by hand, of `kind` or else the scheduled one, and does nothing during a break. Otherwise the
+    /// activity and working hours sampled for it apply first, as on a tick, and the kind asked for wins even if that
+    /// sample reaches the deadline or ends the meeting that held a break. A meeting, time away or a pause by hand
+    /// still keeps the break from starting, and a long break doesn't start while long breaks are off.
+    ///
+    /// Unlike a tick, it reports no transition, as a break started by hand plays no sound.
+    public mutating func startBreak(_ kind: BreakKind? = nil, at now: TimeInterval, activity newActivity: ActivityState,
+                                    withinWorkingHours: Bool = true) {
+        // Ticking here could end the break without reporting the finish that the regular tick plays a sound for.
+        guard phase == .working else { return }
+        if kind == .long && !longBreaksEnabled {
+            // The sample still counts, so at the deadline the scheduled break starts as it would on any tick.
+            tick(at: now, activity: newActivity, withinWorkingHours: withinWorkingHours)
+            return
+        }
+        let kind = kind ?? breakKind
+        // Unless the sample's own tick started it, start it now. Either way it's the kind asked for.
+        if tick(at: now, activity: newActivity, withinWorkingHours: withinWorkingHours, starting: kind) != .started {
+            start(kind, at: now)
+        }
     }
 
     private mutating func start(_ kind: BreakKind, at now: TimeInterval) {

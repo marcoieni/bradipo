@@ -322,6 +322,155 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     #expect(timer.remainingSeconds == 40)
 }
 
+@Test func aLongBreakTakenJustAsTheWorkIntervalRunsOutIsLongAndStartsANewCycle() {
+    var timer = BreakTimer(workDuration: 10, breakDuration: 5, longBreakDuration: 90,
+                           shortBreaksBeforeLongBreak: 2, now: 0)
+    // One short break comes and goes, so a new cycle shows as the count going back up.
+    timer.tick(at: 10, activity: .active)
+    timer.tick(at: 15, activity: .active)
+    #expect(timer.shortBreaksRemaining == 1)
+
+    // The request comes exactly at the next deadline. Ticking with its sample and then asking for a long break,
+    // as the menu used to, started the scheduled short break on the tick and dropped the request.
+    timer.startBreak(.long, at: 25, activity: .active)
+    #expect(timer.phase == .resting)
+    #expect(timer.breakKind == .long)
+    #expect(timer.remainingSeconds == 90)
+    #expect(timer.shortBreaksRemaining == 2)
+}
+
+@Test func aBreakTakenJustAsTheWorkIntervalRunsOutIsTheScheduledOneCountedOnce() {
+    var timer = BreakTimer(workDuration: 10, breakDuration: 5, longBreakDuration: 90,
+                           shortBreaksBeforeLongBreak: 2, now: 0)
+    timer.startBreak(at: 10, activity: .active)
+    #expect(timer.phase == .resting)
+    #expect(timer.breakKind == .short)
+    #expect(timer.remainingSeconds == 5)
+    // The tick for the sample starts the break, and the request doesn't start or count another.
+    #expect(timer.shortBreaksRemaining == 1)
+}
+
+@Test func aBreakTakenWhileALongOneIsNextIsLongAndStartsANewCycle() {
+    var timer = BreakTimer(workDuration: 10, breakDuration: 5, longBreakDuration: 90,
+                           shortBreaksBeforeLongBreak: 2, now: 0)
+    // Both short breaks of the cycle come and go, so the long break is next.
+    timer.tick(at: 10, activity: .active)
+    timer.tick(at: 15, activity: .active)
+    timer.tick(at: 25, activity: .active)
+    timer.tick(at: 30, activity: .active)
+    #expect(timer.breakKind == .long)
+    #expect(timer.shortBreaksRemaining == 0)
+
+    // A request without a kind takes the scheduled one, which isn't always short.
+    timer.startBreak(at: 33, activity: .active)
+    #expect(timer.phase == .resting)
+    #expect(timer.breakKind == .long)
+    #expect(timer.remainingSeconds == 90)
+    #expect(timer.shortBreaksRemaining == 2)
+}
+
+@Test func aMeetingThatJustStartedKeepsABreakTakenByHandFromStarting() {
+    var timer = BreakTimer(workDuration: 10, breakDuration: 5, longBreakDuration: 90,
+                           shortBreaksBeforeLongBreak: 2, now: 0)
+    // A call starts after the menu opened, and the fresh sample for the request finds it.
+    timer.startBreak(.long, at: 4, activity: .meeting)
+    #expect(timer.phase == .working)
+    // As on any tick, the call doesn't stop the countdown before the deadline.
+    #expect(timer.pauseReason == nil)
+    #expect(timer.remainingSeconds == 6)
+
+    // At the deadline the call holds the break, as it would on a tick.
+    timer.startBreak(.long, at: 10, activity: .meeting)
+    #expect(timer.phase == .working)
+    #expect(timer.pauseReason == .meeting)
+
+    // The request isn't remembered: when the call ends, the held break is the scheduled short one.
+    #expect(timer.tick(at: 11, activity: .active) == .started)
+    #expect(timer.breakKind == .short)
+    #expect(timer.remainingSeconds == 5)
+}
+
+@Test func aLongBreakTakenWhileRemindersArePausedDoesNotStart() {
+    var timer = BreakTimer(workDuration: 10, breakDuration: 5, longBreakDuration: 90,
+                           shortBreaksBeforeLongBreak: 2, now: 0)
+    // One short break comes and goes, so a long break that slipped through would put the count back up to 2.
+    timer.tick(at: 10, activity: .active)
+    timer.tick(at: 15, activity: .active)
+    #expect(timer.shortBreaksRemaining == 1)
+    timer.tick(at: 20, activity: .active)
+    timer.setManuallyPaused(true, at: 20)
+
+    // The request comes when the interval would have run out without the pause, and its sample finds no meeting,
+    // but the pause still keeps the break from starting.
+    timer.startBreak(.long, at: 25, activity: .active)
+    #expect(timer.phase == .working)
+    #expect(timer.pauseReason == .manual)
+    #expect(timer.shortBreaksRemaining == 1)
+    // The countdown stays where the pause held it, at the 5 seconds left at 20 s.
+    #expect(timer.remainingSeconds == 5)
+}
+
+@Test func aLongBreakTakenJustAsAMeetingReleasesTheHeldBreakIsLong() {
+    var timer = BreakTimer(workDuration: 10, breakDuration: 5, longBreakDuration: 90,
+                           shortBreaksBeforeLongBreak: 2, now: 0)
+    timer.tick(at: 10, activity: .meeting)
+    #expect(timer.pauseReason == .meeting)
+
+    // The call ends just before the request, so the request's own sample releases the held short break. The long
+    // break asked for starts in its place.
+    timer.startBreak(.long, at: 30, activity: .active)
+    #expect(timer.phase == .resting)
+    #expect(timer.breakKind == .long)
+    #expect(timer.remainingSeconds == 90)
+}
+
+@Test func aLongBreakTakenDuringAShortOneLeavesItToFinishOnSchedule() {
+    var timer = BreakTimer(workDuration: 10, breakDuration: 5, longBreakDuration: 90,
+                           shortBreaksBeforeLongBreak: 2, now: 0)
+    timer.tick(at: 10, activity: .active)
+    timer.tick(at: 12, activity: .active)
+    // The request can arrive just after the short break started on its own.
+    timer.startBreak(.long, at: 13, activity: .active)
+    #expect(timer.phase == .resting)
+    #expect(timer.breakKind == .short)
+    // The request doesn't tick the break either, so the 3 seconds left at 12 s are still on the countdown.
+    #expect(timer.remainingSeconds == 3)
+
+    // Nor does a request as the break runs out end it, so the regular tick reports the finish and its sound can play.
+    timer.startBreak(.long, at: 15, activity: .active)
+    #expect(timer.phase == .resting)
+    #expect(timer.tick(at: 15, activity: .active) == .finished)
+}
+
+@Test func aLongBreakTakenWhileLongBreaksAreOffLeavesTheScheduledBreak() {
+    var timer = BreakTimer(workDuration: 10, breakDuration: 5, longBreakDuration: 90,
+                           shortBreaksBeforeLongBreak: 2, longBreaksEnabled: false, now: 0)
+    // The request is ignored, as `startLongBreak` ignores it, but its sample still runs the countdown.
+    timer.startBreak(.long, at: 4, activity: .active)
+    #expect(timer.phase == .working)
+    #expect(timer.remainingSeconds == 6)
+
+    // At the deadline the scheduled short break starts, as it would on any tick.
+    timer.startBreak(.long, at: 10, activity: .active)
+    #expect(timer.phase == .resting)
+    #expect(timer.breakKind == .short)
+    #expect(timer.remainingSeconds == 5)
+}
+
+@Test func aLongBreakCanStillBeTakenOutsideWorkingHours() {
+    var timer = BreakTimer(workDuration: 10, breakDuration: 5, longBreakDuration: 90,
+                           shortBreaksBeforeLongBreak: 2, now: 0)
+    // Working hours only keep breaks from coming due, so one asked for by hand still starts.
+    timer.startBreak(.long, at: 4, activity: .active, withinWorkingHours: false)
+    #expect(timer.phase == .resting)
+    #expect(timer.breakKind == .long)
+    #expect(timer.remainingSeconds == 90)
+
+    // The request's sample still applies, so once the break ends, the countdown waits for working hours.
+    timer.endBreak(at: 5)
+    #expect(timer.pauseReason == .outsideWorkingHours)
+}
+
 @Test func editingTheFrequencyRecountsTheShortBreaksStillToCome() {
     var timer = BreakTimer(workDuration: 60, breakDuration: 10, shortBreaksBeforeLongBreak: 3, now: 0)
     timer.startBreak(at: 1)
