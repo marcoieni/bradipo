@@ -767,28 +767,34 @@ private struct Tide: View {
     let countdown: BreakCountdown
     let tint: Color
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.displayScale) private var displayScale
 
     var body: some View {
-        if reduceMotion {
-            fill
-        } else {
-            // The edge takes the whole break to cross the banner, so 30 times a second moves it smoothly.
-            TimelineView(.animation(minimumInterval: 1.0 / 30)) { _ in fill }
+        GeometryReader { area in
+            if reduceMotion {
+                fill(area.size)
+            } else {
+                // The edge takes the whole break to cross the banner. Drawing it about once for each pixel it moves,
+                // but no more than 30 times a second, moves it smoothly. Measured, SwiftUI woke the app for every frame
+                // of the display while the next drawing was less than about a quarter of a second away. So the app
+                // sleeps between drawings only when they're further apart, as for a 5-minute break on a 341-point
+                // banner on a Retina display.
+                let interval = countdown.timer.tideRedrawInterval(bannerWidthInPixels: area.size.width * displayScale)
+                TimelineView(.animation(minimumInterval: interval)) { _ in fill(area.size) }
+            }
         }
     }
 
-    /// As much of the banner as is left of the break at the moment it's drawn.
-    private var fill: some View {
+    /// As much of a banner of `size` as is left of the break at the moment it's drawn.
+    private func fill(_ size: CGSize) -> some View {
         let left = countdown.timer.fractionOfBreakLeft(at: BreakTimer.now)
-        return GeometryReader { area in
-            let width = max(area.size.width, 1)
-            // The tide ends in a soft edge, 22 points wide on a banner of its natural height.
-            let edge = min(1, 22 * area.size.height / 58 / width)
-            LinearGradient(stops: [.init(color: tint, location: 0), .init(color: tint, location: 1 - edge),
-                                   .init(color: tint.opacity(0), location: 1)],
-                           startPoint: .leading, endPoint: .trailing)
-                .offset(x: -(1 - left) * width)
-        }
+        let width = max(size.width, 1)
+        // The tide ends in a soft edge, 22 points wide on a banner of its natural height.
+        let edge = min(1, 22 * size.height / 58 / width)
+        return LinearGradient(stops: [.init(color: tint, location: 0), .init(color: tint, location: 1 - edge),
+                                      .init(color: tint.opacity(0), location: 1)],
+                              startPoint: .leading, endPoint: .trailing)
+            .offset(x: -(1 - left) * width)
     }
 }
 
