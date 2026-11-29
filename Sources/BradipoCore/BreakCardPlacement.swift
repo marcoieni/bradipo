@@ -34,15 +34,14 @@ public struct BreakCardPlacement {
     private let key: String
     private let visibleFrame: CGRect
     private let defaultSize: CGSize
-    /// How many times wider and taller this card is than the one that names the kind of break. A saved size is
-    /// that card's, as it was before the card could say a phrase. So a card that says more or less than the
-    /// name keeps the scale it was dragged to, and one that was only moved stays as wide as its words need.
+    /// How many times wider and taller this card is than the title card. So a card that says something else keeps
+    /// the scale it was dragged to, and one that was only moved stays as wide as its words need.
     private let titleScale: CGSize
 
     /// - Parameters:
     ///   - cardSize: The card's natural size with what it says during this break.
-    ///   - titleCardSize: The natural size it would have if it named the kind of break instead. Nil for a card
-    ///     that does name it.
+    ///   - titleCardSize: The natural size of the title card: the card that saved sizes belong to, which the caller
+    ///     measures the same way for every break. Nil for that card itself.
     public init(displayID: String, visibleFrame: CGRect, cardSize: CGSize, titleCardSize: CGSize? = nil,
                 defaults: any Store = UserDefaults.standard) {
         self.defaults = defaults
@@ -66,8 +65,8 @@ public struct BreakCardPlacement {
         }
     }
 
-    /// Whether a saved placement differs from the default one. The card that names the kind of break says so
-    /// for every card, because saved sizes are its own.
+    /// Whether a saved placement differs from the default one. The title card says so for every card, because saved
+    /// sizes are its own.
     public static func canReset(in defaults: any Store = UserDefaults.standard, visibleFrames: [String: CGRect],
                                 titleCardSize: () -> CGSize) -> Bool {
         lazy var size = titleCardSize()
@@ -90,6 +89,12 @@ public struct BreakCardPlacement {
         values.count == 4 && values[2...].allSatisfy { $0.isFinite && $0 > 0 }
     }
 
+    /// Where a saved placement puts the card, as fractions of the room it has to move in. Nil if it's not valid.
+    private static func storedPlace(_ values: [Double]) -> CGPoint? {
+        guard hasStoredFrame(values), (0...1).contains(values[0]), (0...1).contains(values[1]) else { return nil }
+        return CGPoint(x: values[0], y: values[1])
+    }
+
     private var defaultFrame: CGRect { frame(from: []) }
 
     private func frame(from values: [Double]) -> CGRect {
@@ -98,8 +103,8 @@ public struct BreakCardPlacement {
             ? CGSize(width: values[2] * titleScale.width, height: values[3] * titleScale.height) : defaultSize
         let size = constrainedSize(requested, maximum: visibleFrame.size)
         let travel = originRange(for: size)
-        if hasSavedFrame, (0...1).contains(values[0]), (0...1).contains(values[1]) {
-            return CGRect(x: travel.minX + travel.width * values[0], y: travel.minY + travel.height * values[1],
+        if let place = Self.storedPlace(values) {
+            return CGRect(x: travel.minX + travel.width * place.x, y: travel.minY + travel.height * place.y,
                           width: size.width, height: size.height)
         }
         return CGRect(x: travel.midX.rounded(), y: min(travel.minY + 22, travel.maxY),
@@ -121,6 +126,8 @@ public struct BreakCardPlacement {
         return save(CGRect(x: x, y: y, width: size.width, height: size.height)).origin
     }
 
+    /// - Parameter frame: Where the card was when the drag started, as `savedFrame` gives it, rather than its window's
+    ///   frame, which AppKit rounds to whole points. A length the drag doesn't change then stays exactly as saved.
     public func resize(_ frame: CGRect, from handle: ResizeHandle, by delta: CGVector) -> CGRect {
         let direction = handle.direction
         let movesLeft = direction.dx < 0
@@ -148,16 +155,27 @@ public struct BreakCardPlacement {
                                                         height: visibleFrame.height - size.height))
     }
 
+    /// Saves where `frame` is and its size for the title card. Along an axis where `frame` is exactly as long as the
+    /// saved placement shows the card, the saved length stays: a card fitted to the screen shows less than its scale
+    /// asks for. Along an axis with less than a point of room to move in, the saved place stays.
     private func save(_ frame: CGRect) -> CGRect {
         if isDefault(frame) {
             defaults.removeObject(forKey: key)
             return defaultFrame
         }
+        let stored = defaults.array(forKey: key) as? [Double] ?? []
+        let shown = self.frame(from: stored).size
+        let length = Self.hasStoredFrame(stored) ? CGSize(width: stored[2], height: stored[3])
+            : CGSize(width: defaultSize.width / titleScale.width, height: defaultSize.height / titleScale.height)
+        // Without a saved place, that's where a card starts out: centered, at the bottom.
+        let place = Self.storedPlace(stored) ?? CGPoint(x: 0.5, y: 0)
         let travel = originRange(for: frame.size)
-        let x = travel.width > 0 ? (frame.minX - travel.minX) / travel.width : 0.5
-        let y = travel.height > 0 ? (frame.minY - travel.minY) / travel.height : 0
+        // Less than a point of room is no more than rounding errors, which would make any fraction of it.
+        let x = travel.width >= 1 ? (frame.minX - travel.minX) / travel.width : place.x
+        let y = travel.height >= 1 ? (frame.minY - travel.minY) / travel.height : place.y
         defaults.set([min(1, max(0, x)), min(1, max(0, y)),
-                      frame.width / titleScale.width, frame.height / titleScale.height], forKey: key)
+                      frame.width == shown.width ? length.width : frame.width / titleScale.width,
+                      frame.height == shown.height ? length.height : frame.height / titleScale.height], forKey: key)
         return frame
     }
 }
