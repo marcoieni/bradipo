@@ -587,7 +587,7 @@ private final class BreakCountdown {
 }
 
 private struct ScreenGlow: View {
-    @AppStorage(BreakAccent.defaultsKey) private var accent = BreakAccent.green
+    @AppStorage(DefaultsKey.accentColor) private var accent = BreakAccent.green
     let intensity: BorderGlowIntensity
 
     var body: some View {
@@ -613,7 +613,7 @@ private struct BreakCard: View {
     /// The coordinate space that buttons are measured in: the whole card's, whatever scale the label is drawn at.
     /// It's read where the buttons are measured, which isn't on the main actor.
     private nonisolated static let space = "card"
-    @AppStorage(BreakAccent.defaultsKey) private var accent = BreakAccent.green
+    @AppStorage(DefaultsKey.accentColor) private var accent = BreakAccent.green
     private let cream = Color(red: 0.97, green: 0.96, blue: 0.89)
     private let shape = RoundedRectangle(cornerRadius: 29)
 

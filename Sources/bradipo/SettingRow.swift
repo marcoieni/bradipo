@@ -64,9 +64,16 @@ struct SettingRow: View {
                 SavedToggle(setting: setting, key: DefaultsKey.cameraHoldsBreaks, apply: host.apply)
             }
         case .ignoredApps:
-            IgnoredApps(ignored: host.ignoredApps)
+            // The apps using the microphone now, then the ignored ones. While nothing can be ignored, the greyed-out
+            // list doesn't read the microphone.
+            DependentRow(on: DefaultsKey.deferBreaksDuringMeetings) {
+                AppList(setting: setting, chosen: host.ignoredApps, candidatesFirst: true,
+                        candidateDetail: "Using the microphone", emptyText: "No apps are using the microphone",
+                        readCandidates: MicrophoneMonitor.recordingApps)
+            }
         case .appsHoldingBreaks:
-            AppsHoldingBreaks(holding: host.appsHoldingBreaks)
+            // The apps that hold breaks, then the other open apps.
+            AppList(setting: setting, chosen: host.appsHoldingBreaks, readCandidates: ActivityMonitor.openApps)
         case .launchAtLogin:
             LoginToggle(login: host.login)
         case .menuBarCountdown:
@@ -705,7 +712,7 @@ private struct PhrasesEditor: View {
 }
 
 private struct AccentPicker: View {
-    @AppStorage(BreakAccent.defaultsKey) private var accent = BreakAccent.green
+    @AppStorage(DefaultsKey.accentColor) private var accent = BreakAccent.green
 
     var body: some View {
         LabeledContent {
@@ -742,59 +749,45 @@ private struct GlowSlider: View {
     }
 }
 
-/// The apps using the microphone now and the ignored ones, each with a switch that ignores it.
-private struct IgnoredApps: View {
-    @Binding var ignored: [String: String]
-    @AppStorage(DefaultsKey.deferBreaksDuringMeetings) private var defersBreaks = false
+/// The chosen apps and the ones to choose from, each with a switch that chooses it. A greyed-out list reads no apps to
+/// choose from, as none of them could be chosen, so it doesn't say there are none either.
+private struct AppList: View {
+    let setting: Setting
+    /// The chosen apps, as names by identifier.
+    @Binding var chosen: [String: String]
+    /// Lists the apps to choose from before the chosen ones, rather than after them.
+    var candidatesFirst = false
+    /// The line under each app to choose from.
+    var candidateDetail: String?
+    /// Shown in place of the apps while there are none.
+    var emptyText: String?
+    /// Reads the apps to choose from. It isn't called while the list is greyed out.
+    let readCandidates: @MainActor () -> [NamedApp]
+    @Environment(\.isEnabled) private var isEnabled
     @ViewState private var apps = AppChoices(candidates: [], chosen: [])
 
     var body: some View {
-        rows.disabled(!defersBreaks)
-    }
-
-    @ViewBuilder private var rows: some View {
-        RowLabel(.ignoredApps)
+        RowLabel(setting)
             .frame(maxWidth: .infinity, alignment: .leading)
             .onAppear(perform: refresh)
             .onReceive(windowFocus) { _ in refresh() }
-            .onChange(of: defersBreaks) { refresh() }
-        ForEach(apps.candidates + apps.chosen, id: \.self) { app in
-            AppToggle(app: app, detail: apps.candidates.contains(app) ? "Using the microphone" : nil,
-                      chosen: $ignored, onChange: refresh)
+            .onChange(of: isEnabled) { refresh() }
+        ForEach(candidatesFirst ? apps.candidates + apps.chosen : apps.chosen + apps.candidates, id: \.self) { app in
+            AppToggle(app: app, detail: apps.candidates.contains(app) ? candidateDetail : nil, chosen: $chosen,
+                      onChange: refresh)
         }
-        if defersBreaks && apps.candidates.isEmpty && apps.chosen.isEmpty {
-            Text("No apps are using the microphone")
+        if let emptyText, isEnabled && apps.candidates.isEmpty && apps.chosen.isEmpty {
+            Text(emptyText)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
-    /// Reading every audio client is costly, so the list is read when it's shown rather than kept current,
-    /// and not at all while nothing can be ignored.
+    /// Reading the apps to choose from can be costly, as reading every audio client is, so they're read when the list
+    /// is shown rather than kept current. Someone who opens an app to list it comes back to the window afterwards, so
+    /// they're read then too.
     private func refresh() {
-        apps = AppChoices(candidates: defersBreaks ? MicrophoneMonitor.recordingApps() : [], saved: ignored)
-    }
-}
-
-/// The apps that hold breaks and the other open apps, each with a switch that has it hold them.
-private struct AppsHoldingBreaks: View {
-    @Binding var holding: [String: String]
-    @ViewState private var apps = AppChoices(candidates: [], chosen: [])
-
-    var body: some View {
-        RowLabel(.appsHoldingBreaks)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .onAppear(perform: refresh)
-            .onReceive(windowFocus) { _ in refresh() }
-        ForEach(apps.chosen + apps.candidates, id: \.self) { app in
-            AppToggle(app: app, detail: nil, chosen: $holding, onChange: refresh)
-        }
-    }
-
-    /// Someone who opens an app to list it comes back to the window afterwards, so the list is read then and when
-    /// it's shown, rather than kept current.
-    private func refresh() {
-        apps = AppChoices(candidates: ActivityMonitor.openApps(), saved: holding)
+        apps = AppChoices(candidates: isEnabled ? readCandidates() : [], saved: chosen)
     }
 }
 
