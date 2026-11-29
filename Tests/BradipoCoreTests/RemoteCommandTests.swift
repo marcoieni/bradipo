@@ -393,27 +393,15 @@ private var paused: BreakTimer {
     #expect(RemoteCommand.openSettings.action(for: resting) == .openSettings)
 }
 
-private var snoozable: BreakTimer {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, now: 0)
-    timer.startBreak(at: 0, activity: .active)
-    return timer
-}
-
 @Test func snoozeBreakSnoozesARunningBreak() {
-    #expect(RemoteCommand.snoozeBreak.action(for: snoozable) == .snoozeBreak)
+    #expect(RemoteCommand.snoozeBreak.action(for: resting) == .snoozeBreak)
 }
 
 @Test func snoozeBreakWhileWorkingDoesNothing() {
     // There's no break to snooze, and the menu doesn't offer to.
-    let working = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, now: 0)
     #expect(RemoteCommand.snoozeBreak.action(for: working) == nil)
     // A snooze that's running is no break either.
-    var snoozed = snoozable
+    var snoozed = resting
     snoozed.snoozeBreak(at: 1)
     #expect(RemoteCommand.snoozeBreak.action(for: snoozed) == nil)
-}
-
-@Test func snoozeBreakWithSnoozesOffDoesNothing() {
-    // The menu hides it while Snooze breaks is off in Settings, which it is in `resting`.
-    #expect(RemoteCommand.snoozeBreak.action(for: resting) == nil)
 }

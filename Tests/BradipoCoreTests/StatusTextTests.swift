@@ -296,7 +296,7 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
 }
 
 @Test func duringASnoozeTheMenusFirstLineSaysWhenTheSnoozedBreakComes() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 2 * 60,
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60,
                            now: 0)
     timer.startBreak(at: 0, activity: .active)
     timer.snoozeBreak(at: 1)
@@ -402,7 +402,7 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
 }
 
 @Test func duringASnoozeTheTooltipAndVoiceOverSayTheShortBreakIsSnoozed() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 2 * 60,
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60,
                            now: 0)
     timer.startBreak(at: 0, activity: .active)
     timer.snoozeBreak(at: 1)
@@ -413,7 +413,7 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
 }
 
 @Test func duringASnoozeTheTooltipAndVoiceOverSayTheLongBreakIsSnoozed() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 2 * 60,
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60,
                            now: 0)
     timer.startBreak(.long, at: 0, activity: .active)
     timer.snoozeBreak(at: 0)
@@ -422,7 +422,7 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
 }
 
 @Test func aPauseDuringASnoozeIsWhatTheTooltipAndVoiceOverSay() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, now: 0)
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.startBreak(at: 0, activity: .active)
     timer.snoozeBreak(at: 1)
     timer.setManuallyPaused(true, until: moment("2026-11-30T15:30:00+01:00"), at: 1)
@@ -432,7 +432,7 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
 }
 
 @Test func aMeetingThatHoldsTheBreakASnoozeEndsInIsWhatTheTooltipSays() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 2 * 60,
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60,
                            now: 0)
     timer.startBreak(at: 0, activity: .active)
     timer.snoozeBreak(at: 1)
@@ -442,7 +442,7 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
 }
 
 @Test func anAppInFrontThatHoldsTheBreakASnoozeEndsInIsWhatTheTooltipSays() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 2 * 60,
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60,
                            now: 0)
     timer.startBreak(at: 0, activity: .active)
     timer.snoozeBreak(at: 1)
@@ -452,19 +452,19 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
 }
 
 @Test func duringAShortBreakTheSnoozeActionSnoozesIt() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, now: 0)
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.startBreak(at: 0, activity: .active)
     #expect(text(timer).snoozeActionTitle == "Snooze Short Break")
 }
 
 @Test func duringALongBreakTheSnoozeActionSnoozesIt() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, now: 0)
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.startBreak(.long, at: 0, activity: .active)
     #expect(text(timer).snoozeActionTitle == "Snooze Long Break")
 }
 
 @Test func theSnoozeActionSaysWhenTheBreakComes() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 2 * 60,
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60,
                            now: 0)
     timer.startBreak(at: 0, activity: .active)
     #expect(text(timer).snoozeActionSubtitle == "Back in 2 min")
@@ -472,14 +472,14 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
 
 @Test func theSnoozeActionSaysTheBreakComesNoLaterThanTheWorkInterval() {
     // A snooze lasts no longer than the work interval, so a 10-minute snooze of a 5-minute interval lasts 5 minutes.
-    var timer = BreakTimer(workDuration: 5 * 60, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 10 * 60,
+    var timer = BreakTimer(workDuration: 5 * 60, breakDuration: 20, snoozeDuration: 10 * 60,
                            now: 0)
     timer.startBreak(at: 0, activity: .active)
     #expect(text(timer).snoozeActionSubtitle == "Back in 5 min")
 }
 
 @Test func outsideWorkingHoursTheSnoozeActionSaysTheBreakWaitsForThem() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, now: 0)
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.startBreak(at: 0, activity: .active)
     // Working hours end during the break, so a snoozed break would come only a full work interval after they begin.
     timer.tick(at: 5, activity: .active, withinWorkingHours: false)

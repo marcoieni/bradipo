@@ -108,7 +108,7 @@ public enum RemoteCommand: Equatable, Sendable {
         case .takeBreak: return working && !timer.isManuallyPaused ? .takeBreak : nil
         case .takeLongBreak: return working && !timer.isManuallyPaused && timer.longBreaksEnabled ? .takeLongBreak : nil
         case .stopBreak: return working ? nil : .stopBreak
-        // The menu shows it only during a break while snoozes are on.
+        // The menu shows it only during a break.
         case .snoozeBreak: return timer.canSnooze ? .snoozeBreak : nil
         case .restartTimer: return .restartTimer
         case .openSettings: return .openSettings

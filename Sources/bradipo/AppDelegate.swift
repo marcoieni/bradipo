@@ -10,7 +10,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var isOpeningOrTrackingMenu = false
     private let statusLine = NSMenuItem()
     private let takeBreak = NSMenuItem()
-    /// Shown during a break while snoozes are on.
+    /// Shown during a break.
     private let snooze = NSMenuItem(title: "", action: #selector(snoozeBreak), keyEquivalent: "")
     private let takeLongBreak = NSMenuItem(title: "Take a Long Break", action: #selector(startBreak(_:)),
                                            keyEquivalent: "")
@@ -633,7 +633,7 @@ private extension UserDefaults {
 }
 
 private extension BreakTimer {
-    /// A timer that runs with the lengths, the cycle and the snoozes saved in Settings.
+    /// A timer that runs with the lengths and the cycle saved in Settings.
     init(savedIn defaults: UserDefaults, now: TimeInterval) {
         // A timer can't be made without these two. Configuring it with the same two leaves its countdown alone, and
         // applies every setting the way a change in Settings does, so a setting added there applies from launch too.
@@ -642,14 +642,13 @@ private extension BreakTimer {
         configure(savedIn: defaults, at: now)
     }
 
-    /// Applies the lengths, the cycle and the snoozes saved in Settings.
+    /// Applies the lengths and the cycle saved in Settings.
     mutating func configure(savedIn defaults: UserDefaults, at now: TimeInterval) {
         configure(workDuration: defaults.duration(forKey: DefaultsKey.workSeconds),
                   breakDuration: defaults.duration(forKey: DefaultsKey.breakSeconds),
                   longBreakDuration: defaults.duration(forKey: DefaultsKey.longBreakSeconds),
                   shortBreaksBeforeLongBreak: defaults.shortBreaks,
                   longBreaksEnabled: defaults.bool(forKey: DefaultsKey.longBreaksEnabled),
-                  snoozesEnabled: defaults.bool(forKey: DefaultsKey.snoozeBreaks),
                   snoozeDuration: defaults.duration(forKey: DefaultsKey.snoozeSeconds), at: now)
     }
 }

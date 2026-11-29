@@ -177,7 +177,7 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(SettingsSearch.results(for: "hook").settings.map(\.place.setting) == [.startScript, .endScript])
 }
 
-@Test func searchFindsTheSnoozeSettingsByOtherWordsForPuttingABreakOff() {
+@Test func searchFindsTheSnoozeSettingByOtherWordsForPuttingABreakOff() {
     // Someone looking for a way to put a break off might not think of the word "snooze".
-    #expect(SettingsSearch.results(for: "postpone").settings.map(\.place.setting) == [.snoozeBreaks, .snoozeLength])
+    #expect(SettingsSearch.results(for: "postpone").settings.map(\.place.setting) == [.snoozeLength])
 }

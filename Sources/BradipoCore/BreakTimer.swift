@@ -62,8 +62,6 @@ public struct BreakTimer: Sendable {
     /// Excludes a short break already in progress. A long break starts a new cycle, and so does time away that counts
     /// as one (see `tick`).
     public var shortBreaksRemaining: Int { max(0, shortBreaksBeforeLongBreak - shortBreaksTaken) }
-    /// While off, a break can't be snoozed. A snooze already running still ends in a break.
-    public private(set) var snoozesEnabled: Bool
     /// The snooze length as set, which `snoozeLength` keeps within the work interval.
     public private(set) var snoozeDuration: TimeInterval
     /// How long a break that's snoozed now stays away: the snooze length, but no longer than the work interval, so the
@@ -76,8 +74,8 @@ public struct BreakTimer: Sendable {
     /// Whether the work countdown is running down to a break of the kind that was snoozed, which is next. A countdown
     /// that starts over, as after time away, ends the snooze, and so does a break that starts.
     public private(set) var isSnoozed = false
-    /// Whether the menu offers to snooze: during a break, while snoozes are on.
-    public var canSnooze: Bool { phase == .resting && snoozesEnabled }
+    /// Whether the menu offers to snooze, which it does during a break.
+    public var canSnooze: Bool { phase == .resting }
     public var remainingSeconds: Int { Int(ceil(remaining)) }
     public var formattedRemainingTime: String {
         Self.formatted(seconds: remainingSeconds, duration: activeBreak?.duration ?? workDuration)
@@ -166,8 +164,8 @@ public struct BreakTimer: Sendable {
     public init(workDuration: TimeInterval, breakDuration: TimeInterval,
                 longBreakDuration: TimeInterval = Self.defaultLongBreakDuration,
                 shortBreaksBeforeLongBreak: Int = Self.defaultShortBreaksBeforeLongBreak,
-                longBreaksEnabled: Bool = true, snoozesEnabled: Bool = false,
-                snoozeDuration: TimeInterval = Self.defaultSnoozeDuration, now: TimeInterval) {
+                longBreaksEnabled: Bool = true, snoozeDuration: TimeInterval = Self.defaultSnoozeDuration,
+                now: TimeInterval) {
         precondition(workDuration >= 1 && breakDuration >= 1 && longBreakDuration >= 1 && shortBreaksBeforeLongBreak >= 1
             && snoozeDuration >= 1)
         self.workDuration = workDuration
@@ -175,7 +173,6 @@ public struct BreakTimer: Sendable {
         self.longBreakDuration = longBreakDuration
         self.shortBreaksBeforeLongBreak = shortBreaksBeforeLongBreak
         self.longBreaksEnabled = longBreaksEnabled
-        self.snoozesEnabled = snoozesEnabled
         self.snoozeDuration = snoozeDuration
         remaining = workDuration
         lastTick = now
@@ -254,7 +251,7 @@ public struct BreakTimer: Sendable {
     /// Ends the break, and once `snoozeLength` has gone by, a break of the same kind starts at its full length. It's a
     /// new break, so the banner can pick another phrase for it. A break that has run out by `now` is left for the next
     /// tick to finish, as it would have been without the snooze, such as for a click that lands just before that tick.
-    /// Does nothing between breaks, or while snoozes are off.
+    /// Does nothing between breaks.
     ///
     /// The break isn't counted toward the cycle, so it's the same kind of break that comes next, also a long one that
     /// was taken while a short one was next, unless a change to `shortBreaksBeforeLongBreak` during the break or the
@@ -353,8 +350,7 @@ public struct BreakTimer: Sendable {
     public mutating func configure(
         workDuration: TimeInterval, breakDuration: TimeInterval,
         longBreakDuration: TimeInterval? = nil, shortBreaksBeforeLongBreak: Int? = nil,
-        longBreaksEnabled: Bool? = nil, snoozesEnabled: Bool? = nil, snoozeDuration: TimeInterval? = nil,
-        at now: TimeInterval
+        longBreaksEnabled: Bool? = nil, snoozeDuration: TimeInterval? = nil, at now: TimeInterval
     ) {
         let longDuration = longBreakDuration ?? self.longBreakDuration
         let shortCount = shortBreaksBeforeLongBreak ?? self.shortBreaksBeforeLongBreak
@@ -378,7 +374,6 @@ public struct BreakTimer: Sendable {
             activeBreak?.cycleEnd = nil
         }
         // A snooze that's running keeps its length, as a break does.
-        self.snoozesEnabled = snoozesEnabled ?? self.snoozesEnabled
         self.snoozeDuration = snoozeDuration
     }
 }
