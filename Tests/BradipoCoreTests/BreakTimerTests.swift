@@ -511,7 +511,7 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     #expect(timer.remainingSeconds == 20)
 }
 
-// The app checks for meetings more carefully on the ticks for which this is true.
+// While the menu is closed, the app reads the camera and microphone only on the ticks for which this is true.
 @Test func breakIsDueAtTheEndOfTheWorkInterval() {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 10, activity: .active)
@@ -529,10 +529,116 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     #expect(timer.isBreakDue(at: 3600))
 }
 
+@Test func aBreakThatAMeetingHoldsRechecksEverySecond() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 20, activity: .meeting)
+    #expect(timer.pauseReason == .meeting)
+    // A call can end without a device notification (see `timeUntilNextTick`), so only this poll then starts the held
+    // break, within about a second.
+    #expect(timer.timeUntilNextTick == 1)
+    // It keeps polling for as long as the call goes on. Check it's still held: a break that had just started would
+    // also tick after a second.
+    timer.tick(at: 21, activity: .meeting)
+    #expect(timer.pauseReason == .meeting)
+    #expect(timer.timeUntilNextTick == 1)
+}
+
+/// What the app shows after a tick, apart from whether the menu can start a break.
+private struct Shown: Equatable {
+    let transition: BreakTransition?
+    let phase: BreakPhase
+    let breakKind: BreakKind
+    let shortBreaksRemaining: Int
+    let remainingSeconds: Int
+    let pauseReason: PauseReason?
+    let timeUntilNextTick: TimeInterval?
+
+    init(_ timer: BreakTimer, after transition: BreakTransition?) {
+        self.transition = transition
+        phase = timer.phase
+        breakKind = timer.breakKind
+        shortBreaksRemaining = timer.shortBreaksRemaining
+        remainingSeconds = timer.remainingSeconds
+        pauseReason = timer.pauseReason
+        timeUntilNextTick = timer.timeUntilNextTick
+    }
+}
+
+/// Ticks a copy of `timer` at `now` with `activity`, then a second later with `next`, by default `.active` as
+/// `isBreakDue` does, so that a stored meeting that changed the next tick's outcome would fail. `timer` stays as it
+/// was for the next comparison.
+private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: ActivityState,
+                   then next: ActivityState = .active, withinWorkingHours: Bool = true) -> [Shown] {
+    var timer = timer
+    let first = timer.tick(at: now, activity: activity, withinWorkingHours: withinWorkingHours)
+    let afterFirst = Shown(timer, after: first)
+    let second = timer.tick(at: now + 1, activity: next, withinWorkingHours: withinWorkingHours)
+    return [afterFirst, Shown(timer, after: second)]
+}
+
+// While the menu is closed and the Mac isn't away, the app reports `.active` on ticks that can't start a break,
+// without reading the camera and microphone. That's only right if a meeting would change nothing those ticks show,
+// or the tick after them.
+@Test func aMeetingChangesNothingShownOnATickThatCannotStartABreak() {
+    // Half a second before the deadline, the countdown runs on. If the call then ends, the next tick starts the break.
+    var almostDue = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    almostDue.tick(at: 5, activity: .active)
+    #expect(!almostDue.isBreakDue(at: 19.5))
+    let callEnds = shown(ticking: almostDue, at: 19.5, activity: .meeting)
+    #expect(callEnds == shown(ticking: almostDue, at: 19.5, activity: .active))
+    #expect(callEnds[1].transition == .started)
+    // If the call goes on past the deadline, the next tick holds the break at zero.
+    let callGoesOn = shown(ticking: almostDue, at: 19.5, activity: .meeting, then: .meeting)
+    #expect(callGoesOn == shown(ticking: almostDue, at: 19.5, activity: .active, then: .meeting))
+    #expect(callGoesOn[1].pauseReason == .meeting)
+
+    // Partway through a work interval, the countdown runs on during a call.
+    var working = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    working.tick(at: 5, activity: .active)
+    #expect(!working.isBreakDue(at: 10.25))
+    #expect(shown(ticking: working, at: 10.25, activity: .meeting)
+        == shown(ticking: working, at: 10.25, activity: .active))
+
+    // A break finishes on schedule, including on the tick that ends it, and counts toward the cycle.
+    var resting = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    resting.tick(at: 20, activity: .active)
+    #expect(resting.phase == .resting)
+    #expect(!resting.isBreakDue(at: 22))
+    #expect(shown(ticking: resting, at: 22, activity: .meeting) == shown(ticking: resting, at: 22, activity: .active))
+    #expect(!resting.isBreakDue(at: 25))
+    #expect(shown(ticking: resting, at: 25, activity: .meeting) == shown(ticking: resting, at: 25, activity: .active))
+
+    // Outside working hours, long after the old deadline, the countdown waits at the full interval.
+    var outside = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    outside.tick(at: 5, activity: .active, withinWorkingHours: false)
+    #expect(!outside.isBreakDue(at: 30, withinWorkingHours: false))
+    #expect(shown(ticking: outside, at: 30, activity: .meeting, withinWorkingHours: false)
+        == shown(ticking: outside, at: 30, activity: .active, withinWorkingHours: false))
+
+    // Pausing by hand takes over from a meeting that holds a due break, and the break stays held at zero.
+    var paused = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    paused.tick(at: 20, activity: .meeting)
+    paused.setManuallyPaused(true, at: 25)
+    #expect(paused.pauseReason == .manual)
+    #expect(!paused.isBreakDue(at: 30))
+    var afterMeeting = paused, afterActive = paused
+    let meetingTick = afterMeeting.tick(at: 30, activity: .meeting)
+    let activeTick = afterActive.tick(at: 30, activity: .active)
+    #expect(Shown(afterMeeting, after: meetingTick) == Shown(afterActive, after: activeTick))
+    // While reminders are paused by hand, the pause hides what the tick stored. Resuming is where a stored meeting
+    // could still count, as whether the tick after resuming starts out paused, so both copies resume first.
+    afterMeeting.setManuallyPaused(false, at: 30.5)
+    afterActive.setManuallyPaused(false, at: 30.5)
+    let resumedAfterMeeting = afterMeeting.tick(at: 31, activity: .active)
+    let resumedAfterActive = afterActive.tick(at: 31, activity: .active)
+    #expect(resumedAfterMeeting == .started)
+    #expect(Shown(afterMeeting, after: resumedAfterMeeting) == Shown(afterActive, after: resumedAfterActive))
+}
+
 @Test func meetingBeforeTheDeadlineDoesNotDelayTheDueBreak() {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     // A call that began mid-interval doesn't pause the countdown, so the break is due on time.
-    // The tick at the deadline then needs a fresh meeting check, not this earlier reading.
+    // The tick at the deadline then reads the camera and microphone again, rather than going by this earlier reading.
     timer.tick(at: 10, activity: .meeting)
     #expect(!timer.isBreakDue(at: 19.5))
     #expect(timer.isBreakDue(at: 20))
@@ -799,8 +905,8 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     timer.setManuallyPaused(true, until: moment("2026-11-30T15:00:00+01:00"), at: 21)
     #expect(!timer.isBreakDue(at: 30))
 
-    // The pause ends before the app asks whether a break is due, so the tick that ends it gets a fresh
-    // meeting check and can start the break.
+    // The pause ends before the app asks whether a break is due, so the tick that ends it reads the camera and
+    // microphone and can start the break.
     timer.resumeIfPauseEnded(by: moment("2026-11-30T15:00:00+01:00"), at: 40)
     #expect(timer.isBreakDue(at: 40))
     #expect(timer.tick(at: 40, activity: .active) == .started)
