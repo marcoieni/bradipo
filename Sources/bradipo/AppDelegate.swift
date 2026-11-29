@@ -524,7 +524,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// holds up its start, and its input is already in its pipe.
     private func runShortcut(for event: BreakEvent) {
         guard let identifier = defaults.string(forKey: event.shortcutKey), !identifier.isEmpty else { return }
-        let name = defaults.string(forKey: event.shortcutNameKey) ?? ""
+        // As in Settings, a shortcut saved without its name goes by its identifier.
+        let saved = defaults.string(forKey: event.shortcutNameKey) ?? ""
+        let name = saved.isEmpty ? identifier : saved
         do {
             try BreakShortcut.run(identifier: identifier, for: event) { failure in
                 guard let failure else { return }

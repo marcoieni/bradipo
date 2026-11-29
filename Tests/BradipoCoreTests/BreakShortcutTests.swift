@@ -156,9 +156,9 @@ final class BreakShortcutCommandTests {
     @Test func theListIsInTheOrderOfTheNames() throws {
         // The command lists the shortcuts as the Shortcuts app arranges them, newest first unless they're dragged
         // around, which is no order to look for one in a menu. The stand-in only answers the arguments that list
-        // the shortcuts with their identifiers.
+        // the shortcuts with their identifiers, checked one by one so that one argument can't pass for two.
         let listed = try listToTheEnd("""
-            [ "$*" = 'list --show-identifiers' ] || exit 64
+            [ $# -eq 2 ] && [ "$1" = list ] && [ "$2" = --show-identifiers ] || exit 64
             printf 'Start Focus (1)\nlog break (2)\nPause Music (3)\n'
             """)
         #expect(try listed.get().map(\.name) == ["log break", "Pause Music", "Start Focus"])
