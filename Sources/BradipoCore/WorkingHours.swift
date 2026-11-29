@@ -24,57 +24,183 @@ public struct DaysOfWeek: OptionSet, Sendable {
     public static let everyDay: Self = [.mondayToFriday, .saturday, .sunday]
 }
 
-/// The same hours on each of the chosen days, during which breaks come due.
+/// The hours of each day of the week during which breaks come due, in blocks from one time of day to another.
+/// A day without blocks is a day off.
 ///
-/// Hours that end at or before they start run past midnight, and the day they start on decides whether they apply:
-/// 22:00 to 6:00 on Fridays covers Friday night, not Thursday night. Equal times cover 24 hours.
+/// A block that ends at or before it starts runs past midnight, and the day it starts on decides whether it applies:
+/// 22:00 to 6:00 on Fridays covers Friday night, not Thursday night. Equal times cover 24 hours. Blocks that overlap
+/// or touch, on the same day or across midnight, act as one.
 ///
-/// The times are on the wall clock, so the hours are an hour shorter or longer when the clocks change during them.
+/// The times are on the wall clock, so a block is an hour shorter or longer when the clocks change during it.
 /// A time the clocks skip takes effect when they jump past it, even when they jump into the next day, and a time
-/// they repeat takes effect the first time. When the clocks skip both times at once, there are no hours that day.
-public struct WorkingHours: Sendable {
-    /// Minutes after midnight.
-    public var start: Int
-    /// Minutes after midnight.
-    public var end: Int
-    public var days: DaysOfWeek
+/// they repeat takes effect the first time. When the clocks skip both times at once, the block doesn't happen that day.
+public struct WorkingHours: Equatable, Sendable {
+    public struct Block: Equatable, Sendable {
+        /// Minutes after midnight.
+        public var start: Int
+        /// Minutes after midnight.
+        public var end: Int
 
-    public init(start: Int, end: Int, days: DaysOfWeek) {
-        precondition((0..<24 * 60).contains(start) && (0..<24 * 60).contains(end))
-        self.start = start
-        self.end = end
-        self.days = days
-    }
+        public init(start: Int, end: Int) {
+            precondition((0..<24 * 60).contains(start) && (0..<24 * 60).contains(end))
+            self.start = start
+            self.end = end
+        }
 
-    public func contains(_ date: Date, in calendar: Calendar) -> Bool {
-        // Hours end by the next day, so only those that start on the date's day or the day before can contain it.
-        let today = calendar.startOfDay(for: date)
-        return [-1, 0].contains { offset in
-            calendar.date(byAdding: .day, value: offset, to: today)
-                .flatMap { interval(startingOn: $0, in: calendar) }?.contains(date) == true
+        /// The block as it happens when it starts on the day of `day`, unless the clocks skip it.
+        fileprivate func interval(startingOn day: Date, in calendar: Calendar) -> Range<Date>? {
+            guard let endDay = end > start ? day : calendar.date(byAdding: .day, value: 1, to: day),
+                  let from = calendar.firstMoment(showing: start * 60, onDayOf: day),
+                  let to = calendar.firstMoment(showing: end * 60, onDayOf: endDay), from < to else { return nil }
+            return from..<to
         }
     }
 
-    /// The first moment after `date` at which the hours begin or end, or nil if there are none in the next two weeks.
-    /// Where one day's hours end as the next day's begin, that moment is still a boundary, though nothing changes there.
+    /// Monday to Friday, from 9:00 to 17:00.
+    public static let `default` = Self(start: 9 * 60, end: 17 * 60, days: .mondayToFriday)
+
+    /// Each day's blocks, from Sunday to Saturday.
+    private var week = [[Block]](repeating: [], count: 7)
+
+    /// The blocks of each day, by its `Calendar` weekday number. The days left out are days off.
+    public init(_ blocks: [Int: [Block]] = [:]) {
+        for (weekday, blocks) in blocks {
+            self[weekday: weekday] = blocks
+        }
+    }
+
+    /// The same block on each of the chosen days.
+    public init(start: Int, end: Int, days: DaysOfWeek) {
+        for weekday in 1...7 where days.contains(DaysOfWeek(weekday: weekday)) {
+            self[weekday: weekday] = [Block(start: start, end: end)]
+        }
+    }
+
+    /// The hours that bradipo saved before each day had blocks of its own: one block from `start` to `end`, in
+    /// minutes after midnight, on each of the `days`, saved as the raw value of `DaysOfWeek`. Nil stands for a value
+    /// that was never saved, which meant 9:00, 17:00 or Monday to Friday. Values edited by hand are read as they
+    /// were then.
+    public init(migratingStart start: Int?, end: Int?, days: Int?) {
+        self.init(start: ScheduleLimits.timeOfDay(start ?? 9 * 60), end: ScheduleLimits.timeOfDay(end ?? 17 * 60),
+                  days: ScheduleLimits.workingDays(days ?? DaysOfWeek.mondayToFriday.rawValue))
+    }
+
+    /// The blocks of the day with this `Calendar` weekday number, in the order they were added.
+    public subscript(weekday weekday: Int) -> [Block] {
+        get { week[weekday - 1] }
+        set { week[weekday - 1] = newValue }
+    }
+
+    /// How many blocks there are in the whole week.
+    private var blockCount: Int {
+        week.reduce(0) { $0 + $1.count }
+    }
+
+    /// Whether a block can be removed, which it can't when it's the week's last: hours without blocks read back as
+    /// the default, Monday to Friday from 9:00 to 17:00, which would silently replace the person's own, and without a
+    /// block reminders would never come back.
+    public var canRemoveBlock: Bool {
+        blockCount > 1
+    }
+
+    /// Adds a block after a day's last one: an hour long, starting an hour after that one ends, so 14:00 to 15:00
+    /// follows 9:00 to 13:00. Past midnight the times go round the clock. A day off gets 9:00 to 17:00.
+    public mutating func addBlock(on weekday: Int) {
+        let block = self[weekday: weekday].last.map {
+            Block(start: ($0.end + 60) % (24 * 60), end: ($0.end + 2 * 60) % (24 * 60))
+        }
+        self[weekday: weekday].append(block ?? Block(start: 9 * 60, end: 17 * 60))
+    }
+
+    /// Removes the block at `index` among a day's blocks. Nothing is removed when there's no block there, as when the
+    /// hours changed since Settings showed them, or when `canRemoveBlock` is false.
+    public mutating func removeBlock(at index: Int, on weekday: Int) {
+        guard canRemoveBlock, self[weekday: weekday].indices.contains(index) else { return }
+        self[weekday: weekday].remove(at: index)
+    }
+
+    public func contains(_ date: Date, in calendar: Calendar) -> Bool {
+        // Blocks end by the next day, so only those that start on the date's day or the day before can contain it.
+        let today = calendar.startOfDay(for: date)
+        return [-1, 0].contains { offset in
+            calendar.date(byAdding: .day, value: offset, to: today)
+                .map { intervals(startingOn: $0, in: calendar).contains { $0.contains(date) } } == true
+        }
+    }
+
+    /// The first moment after `date` at which a block begins or ends, or nil if there are none in the next two weeks.
+    ///
+    /// Where blocks touch or overlap, such as 9:00 to 13:00 and 13:00 to 17:00, or one day's hours that end as the
+    /// next day's begin, a block's start or end is still a boundary, though nothing changes there. Outside working
+    /// hours, the next boundary is always the moment they begin, since a block that has begun and not yet ended
+    /// would contain `date`.
     public func nextBoundary(after date: Date, in calendar: Calendar) -> Date? {
         let today = calendar.startOfDay(for: date)
-        // The hours that began yesterday can still be going on. A single chosen day can have no hours one week,
-        // when a clock change swallows them, so the search reaches the week after.
+        // The blocks that began yesterday can still be going on. A week with a single block can have none one week,
+        // when a clock change swallows it, so the search reaches the week after.
         return (-1...14).compactMap { calendar.date(byAdding: .day, value: $0, to: today) }
-            .compactMap { interval(startingOn: $0, in: calendar) }
+            .flatMap { intervals(startingOn: $0, in: calendar) }
             .flatMap { [$0.lowerBound, $0.upperBound] }
             .filter { $0 > date }
             .min()
     }
 
-    /// The hours that start on the day of `day`, if it's one of the chosen days.
-    private func interval(startingOn day: Date, in calendar: Calendar) -> Range<Date>? {
-        guard days.contains(DaysOfWeek(weekday: calendar.component(.weekday, from: day))),
-              let endDay = end > start ? day : calendar.date(byAdding: .day, value: 1, to: day),
-              let from = calendar.firstMoment(showing: start * 60, onDayOf: day),
-              let to = calendar.firstMoment(showing: end * 60, onDayOf: endDay), from < to else { return nil }
-        return from..<to
+    /// The blocks that start on the day of `day`, as they happen that day.
+    private func intervals(startingOn day: Date, in calendar: Calendar) -> [Range<Date>] {
+        self[weekday: calendar.component(.weekday, from: day)].compactMap { $0.interval(startingOn: day, in: calendar) }
+    }
+}
+
+extension WorkingHours: RawRepresentable {
+    /// The text that Settings saves: a JSON array of the seven days from Sunday, each an array of its blocks, which
+    /// are each a start and an end in minutes after midnight. Monday to Friday from 9:00 to 17:00 is
+    /// `[[],[[540,1020]],[[540,1020]],[[540,1020]],[[540,1020]],[[540,1020]],[]]`.
+    public var rawValue: String {
+        let days = week.map { blocks in "[" + blocks.map { "[\($0.start),\($0.end)]" }.joined(separator: ",") + "]" }
+        return "[" + days.joined(separator: ",") + "]"
+    }
+
+    /// Reads the text that `rawValue` gives, which a preference edited by hand can garble. A time out of range is
+    /// read as the nearest one from 0:00 to 23:59. What isn't a block is left out, as are the days after the
+    /// seventh, and a day that isn't a list of blocks is a day off. Without a block, reminders would never come back,
+    /// so a week without any is the default.
+    public init(rawValue: String) {
+        self.init()
+        let days = (try? JSONSerialization.jsonObject(with: Data(rawValue.utf8))) as? [Any] ?? []
+        for (index, day) in days.prefix(7).enumerated() {
+            week[index] = (day as? [Any] ?? []).compactMap { block in
+                // A number with a fraction, or one too large for an `Int`, makes the cast fail too.
+                guard let times = block as? [Int], times.count == 2 else { return nil }
+                return Block(start: ScheduleLimits.timeOfDay(times[0]), end: ScheduleLimits.timeOfDay(times[1]))
+            }
+        }
+        if blockCount == 0 { self = .default }
+    }
+}
+
+extension UserDefaults {
+    /// Moves the hours that bradipo saved before each day had blocks of its own into `key` as the raw value of
+    /// `WorkingHours`, and removes the old keys: `workingHoursStart` and `workingHoursEnd`, in minutes after
+    /// midnight, and `workingDays`, the raw value of `DaysOfWeek`. Without old hours nothing is saved. Hours already
+    /// saved under `key` stay as they are, and so do the old keys then, which only a version from before the blocks
+    /// reads.
+    ///
+    /// `domain` is where these defaults save their values, such as the app's bundle identifier for `standard`.
+    /// That's the only place either the new hours or the old ones are looked for, because `object(forKey:)` also
+    /// finds a default registered for a key, which would look saved, and one that a launch argument such as
+    /// `-workingHoursStart 480` sets for that launch only. So it doesn't matter whether the defaults are registered
+    /// yet.
+    public func migrateWorkingHours(savedIn domain: String, to key: String) {
+        let saved = persistentDomain(forName: domain) ?? [:]
+        let old = ["workingHoursStart", "workingHoursEnd", "workingDays"]
+        guard saved[key] == nil, old.contains(where: { saved[$0] != nil }) else { return }
+        // Read as `integer(forKey:)` read them then, so that a value edited by hand means what it meant: a number,
+        // or text that's a whole number, as `defaults write` saves one without `-int`. Anything else was 0.
+        let numbers = old.map { name in
+            saved[name].map { ($0 as? NSNumber)?.intValue ?? ($0 as? String).flatMap { Int($0) } ?? 0 }
+        }
+        set(WorkingHours(migratingStart: numbers[0], end: numbers[1], days: numbers[2]).rawValue, forKey: key)
+        old.forEach(removeObject(forKey:))
     }
 }
 
