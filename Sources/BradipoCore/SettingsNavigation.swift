@@ -7,20 +7,18 @@ public struct SettingsNavigation: Sendable {
     public private(set) var selection = SettingsSearch.Place(section: .rhythm)
     /// The section last chosen, which a search that's given up goes back to.
     private var home = SettingsSection.rhythm
+    /// What the query finds. Nil while there's no search.
+    private var results: (sections: [SettingsSearch.Hit], settings: [SettingsSearch.Hit])?
     public var query = "" {
         didSet {
             // The search field reports its text again a moment after typing stops, which mustn't undo a choice.
             guard query != oldValue else { return }
+            results = query.allSatisfy(\.isWhitespace) ? nil : SettingsSearch.results(for: query)
             selection = results == nil ? .init(section: home) : places.first ?? selection
         }
     }
 
     public init() {}
-
-    /// Nil while there's no search.
-    private var results: (sections: [SettingsSearch.Hit], settings: [SettingsSearch.Hit])? {
-        query.allSatisfy(\.isWhitespace) ? nil : SettingsSearch.results(for: query)
-    }
 
     /// The sections the sidebar lists: all of them, or during a search the ones whose own titles match.
     public var sections: [SettingsSearch.Hit] {
