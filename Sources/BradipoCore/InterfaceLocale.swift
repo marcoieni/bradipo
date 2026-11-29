@@ -13,8 +13,8 @@ extension Locale {
 
     /// `current` in the language of `localization`. Dates keep the region's order of day and month where that
     /// language has a form for the region, such as "15. January" for English in Germany, and take the language's own
-    /// order where it has none, as English in Japan does. The clock and the first day of the week are always the
-    /// person's own, whether they come from the region, from the person's language, or from System Settings.
+    /// order where it has none, as English in Japan does. The 12- or 24-hour clock is always the person's own,
+    /// whether it comes from the region, from the person's language, or from System Settings.
     public static func interface(current: Locale, localization: String) -> Locale {
         var language = Language.Components(identifier: localization)
         // Someone who reads that language already keeps their own variant of it, such as "9:00 am" in Australian
@@ -27,9 +27,8 @@ extension Locale {
         var components = Components(locale: current)
         components.languageComponents = language
         // English in Canada has a 12-hour clock where French there has a 24-hour one, and a locale without a region,
-        // such as "de", would get the conventions of English in the US.
+        // such as "de", would get the 12-hour clock of English in the US.
         components.hourCycle = current.hourCycle
-        components.firstDayOfWeek = current.firstDayOfWeek
         return Locale(components: components)
     }
 }

@@ -10,7 +10,7 @@ Click the countdown to pause reminders, start the next short or long break early
 
 Under **Pause Reminders**, choose how long the pause lasts: **For 30 Minutes**, **For 1 Hour**, **For 2 Hours**, **For 4 Hours**, **Until…** to set a date and time, or **Indefinitely**. A timed pause ends by the clock, even if the Mac sleeps through part of it. A length is rounded up to the whole minute, so **For 1 Hour** at 14:00:45 pauses until 15:01. While it lasts, the menu and the countdown's tooltip say when reminders resume, for example **Reminders paused until 15:30** or **Reminders paused until tomorrow at 9:00**. To end a pause early, choose **Resume Reminders**. To change when it ends, choose again under **Pause Reminders**. When a pause ends, the countdown goes on from where it stopped, unless time away, the end of working hours, a change to the work interval, or a relaunch reset it meanwhile. **Restart Timer** also ends a pause. A timed pause continues after you relaunch bradipo or restart the Mac, while reminders paused indefinitely resume.
 
-bradipo's own text is in English, including the names of days and months in the menu, the countdown's tooltip and Settings, and the time left that VoiceOver reads. Times, dates and weeks still follow your Mac's settings: the 12- or 24-hour clock, your region's order of day and month where English has one, and the first day of the week.
+bradipo's own text is in English, including the names of days and months in the menu and the countdown's tooltip, the days in Settings, and the time left that VoiceOver reads. Times, dates and weeks still follow your Mac's settings: the 12- or 24-hour clock, your region's order of day and month where English has one, and the first day of the week.
 
 <br clear="right">
 

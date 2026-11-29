@@ -41,8 +41,8 @@ public struct DayAndTime: Sendable {
     /// The time on the clock, such as "9:00" or "9:00 AM".
     public let time: String
 
-    /// Days and times are in the time zone and the calendar of `calendar`, and in the language and conventions of
-    /// `locale`.
+    /// Days and times are in the time zone and the calendar of `calendar`. `locale` sets the language and conventions
+    /// of the weekday, the date and the time, while "tomorrow" is bradipo's own English.
     public init(of moment: Date, from date: Date, in calendar: Calendar, locale: Locale = .interface) {
         let format = Date.FormatStyle(locale: locale, calendar: calendar, timeZone: calendar.timeZone)
         day = switch RelativeDay(of: moment, from: date, in: calendar) {

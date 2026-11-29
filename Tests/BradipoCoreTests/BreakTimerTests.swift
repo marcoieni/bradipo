@@ -829,7 +829,17 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     #expect(timer.spokenRemainingTime(locale: locale) == "5 minutes remaining")
     timer.tick(at: 14, activity: .active)
     #expect(timer.spokenRemainingTime(locale: locale) == "4 minutes, 47 seconds remaining")
+    // The units follow the locale they're given, which is why the app passes the interface locale rather than the
+    // person's own.
+    #expect(timer.spokenRemainingTime(locale: Locale(identifier: "de_DE")) == "4 Minuten und 47 Sekunden remaining")
     // Half a second left shows as 0:01, and it's one second, not "1 seconds".
     timer.tick(at: 300.5, activity: .active)
     #expect(timer.spokenRemainingTime(locale: locale) == "1 second remaining")
+}
+
+@Test func voiceOverReadsTheLongestLengthInMinutes() {
+    // Lengths go up to 99:59, which the countdown shows in minutes and seconds. With hours, VoiceOver would read
+    // "1 hour, 39 minutes, 59 seconds" for it.
+    let timer = BreakTimer(workDuration: 99 * 60 + 59, breakDuration: 20, now: 0)
+    #expect(timer.spokenRemainingTime(locale: Locale(identifier: "en_US")) == "99 minutes, 59 seconds remaining")
 }

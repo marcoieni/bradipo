@@ -432,8 +432,9 @@ private struct WorkingDays: View {
     private var weekdays: [Int] { (0..<7).map { (calendar.firstWeekday - 1 + $0) % 7 + 1 } }
 
     var body: some View {
+        let days = ScheduleLimits.workingDays(saved)
         // The calendar names the days in the person's language, which could put "lun" among English words.
-        let days = ScheduleLimits.workingDays(saved), names = calendar.weekdayNames()
+        let names = calendar.weekdayNames()
         LabeledContent {
             HStack(spacing: 12) {
                 ForEach(weekdays, id: \.self) { weekday in
