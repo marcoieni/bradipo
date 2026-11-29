@@ -1,6 +1,6 @@
 /// The UserDefaults keys that the app and its settings window share. `AppDelegate` registers a default for each
-/// setting that starts out on, with a number, with phrases, or with working hours. The others start out off or
-/// empty, like the `false` that `@AppStorage` falls back to.
+/// setting that starts out on, with a number, with phrases, or with working hours, unless its key says what its
+/// absence leaves. The others start out off or empty, like the `false` that `@AppStorage` falls back to.
 enum DefaultsKey {
     static let workSeconds = "workSeconds"
     static let breakSeconds = "breakSeconds"
@@ -13,6 +13,11 @@ enum DefaultsKey {
     /// they're `BreakPhrases.initialText(for:)`. Saved empty, they leave the banner saying which kind of break it is.
     static let shortBreakPhrases = "shortBreakPhrases"
     static let longBreakPhrases = "longBreakPhrases"
+    /// The raw value of `BreakAccent`. Absent until a color is chosen, which leaves the accent green.
+    static let accentColor = "accentColor"
+    /// How strong the border glow is, from 0 to 1. Absent until the slider moves, which leaves `BorderGlowIntensity`
+    /// at its default.
+    static let borderGlowIntensity = "borderGlowStrength"
     static let showBreaksInScreenSharing = "showBreaksInScreenSharing"
     static let breakStartSound = "breakStartSoundEnabled"
     static let breakEndSound = "breakEndSoundEnabled"

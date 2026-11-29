@@ -3,14 +3,13 @@ import Observation
 
 @Observable @MainActor
 final class BorderGlowIntensity {
-    private static let defaultsKey = "borderGlowStrength"
-
     var value: Double {
-        didSet { UserDefaults.standard.set(value, forKey: Self.defaultsKey) }
+        didSet { UserDefaults.standard.set(value, forKey: DefaultsKey.borderGlowIntensity) }
     }
 
     init() {
-        if let saved = UserDefaults.standard.object(forKey: Self.defaultsKey) as? Double, saved.isFinite {
+        let saved = UserDefaults.standard.object(forKey: DefaultsKey.borderGlowIntensity) as? Double
+        if let saved, saved.isFinite {
             value = min(1, max(0, saved))
         } else {
             // 0.26 draws the original glow (opacity 0.52, 22 pt line, 12 pt blur).

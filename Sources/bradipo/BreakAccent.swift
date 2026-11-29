@@ -1,7 +1,6 @@
 import SwiftUI
 
 struct BreakAccent: RawRepresentable, Equatable {
-    static let defaultsKey = "accentColor"
     static let green = Self(rawValue: 0x85C7AD)
     let rawValue: Int
 

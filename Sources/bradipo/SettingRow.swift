@@ -712,7 +712,7 @@ private struct PhrasesEditor: View {
 }
 
 private struct AccentPicker: View {
-    @AppStorage(BreakAccent.defaultsKey) private var accent = BreakAccent.green
+    @AppStorage(DefaultsKey.accentColor) private var accent = BreakAccent.green
 
     var body: some View {
         LabeledContent {
