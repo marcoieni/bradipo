@@ -113,13 +113,31 @@ private struct RowLabel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title)
+                .rowTextStyle(.primary)
             if let detail {
                 Text(detail)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .rowTextStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
+    }
+}
+
+private extension View {
+    /// Text of a row in `style`, or in a greyed-out row as dim as the row's controls. They dim themselves, but a form
+    /// leaves the text beside them at full contrast.
+    func rowTextStyle(_ style: HierarchicalShapeStyle) -> some View {
+        modifier(RowTextStyle(style: style))
+    }
+}
+
+private struct RowTextStyle: ViewModifier {
+    let style: HierarchicalShapeStyle
+    @Environment(\.isEnabled) private var isEnabled
+
+    func body(content: Content) -> some View {
+        content.foregroundStyle(isEnabled ? style : .tertiary)
     }
 }
 
@@ -423,7 +441,7 @@ private struct WorkingWeek: View {
         }
         .help("Add hours")
         if blocks.isEmpty {
-            Text("Day off").foregroundStyle(.secondary)
+            Text("Day off").rowTextStyle(.secondary)
             add
         } else {
             // Columns keep the remove buttons in line, as only the last block has an add button beside it, and put
@@ -436,7 +454,7 @@ private struct WorkingWeek: View {
                     let name = "\(day), block \(index + 1)"
                     GridRow {
                         TimeOfDayPicker(title: "\(name), start", minutes: time(\.start, of: index, on: weekday))
-                        Text("to")
+                        Text("to").rowTextStyle(.secondary)
                         TimeOfDayPicker(title: "\(name), end", minutes: time(\.end, of: index, on: weekday))
                         Button("Remove \(day) block \(index + 1)", systemImage: "minus.circle") {
                             remove(index, on: weekday)
@@ -449,7 +467,7 @@ private struct WorkingWeek: View {
                         GridRow {
                             Text(detail)
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .rowTextStyle(.secondary)
                                 .gridCellColumns(3)
                         }
                     }
@@ -641,6 +659,8 @@ private struct IgnoredApps: View {
                     RowLabel(title: app.name, detail: apps.recording.contains(app) ? "Using the microphone" : nil)
                 } icon: {
                     Image(nsImage: app.icon).resizable().frame(width: 18, height: 18)
+                        // Like the phrases editor, an image doesn't dim while it's greyed out.
+                        .opacity(defersBreaks ? 1 : 0.4)
                 }
             }
         }
