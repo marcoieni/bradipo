@@ -368,6 +368,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         button.highlight(true)
         defer { button.highlight(false) }
         menu.popUp(positioning: nil, at: position.pointValue, in: nil)
+        // The menu kept the pointer's events from the banners while it was open.
+        overlay.refreshBannerCursor()
     }
 
     /// Reads the camera and microphone only if the tick could start a break or the menu is open, since a call turns its
