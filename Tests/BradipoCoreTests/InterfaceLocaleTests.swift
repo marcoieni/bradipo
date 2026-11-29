@@ -95,7 +95,10 @@ private func whenFriday(from date: Date, in locale: Locale) -> DayAndTime {
     #expect(whenFriday(from: tenDaysBefore, in: locale).day == "January 15")
 }
 
-@Test func aClockThatComesFromTheLanguageCarriesOver() {
+// On macOS 27.0, which CI runs, this time comes out as "9:00 PM". bradipo needs macOS 27.2.1, where it's "21:00".
+@Test(.enabled(if: ProcessInfo.processInfo.isOperatingSystemAtLeast(
+    OperatingSystemVersion(majorVersion: 27, minorVersion: 2, patchVersion: 1))))
+func aClockThatComesFromTheLanguageCarriesOver() {
     // French in Canada has a 24-hour clock, where English there has "9:00 PM".
     #expect(DayAndTime(of: fridayEvening, from: wednesdayEvening, in: rome, locale: interface("fr_CA")).time == "21:00")
 }
