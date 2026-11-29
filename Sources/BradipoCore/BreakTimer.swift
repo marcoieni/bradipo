@@ -209,17 +209,6 @@ public struct BreakTimer: Sendable {
         setManuallyPaused(false, at: now)
     }
 
-    public mutating func startBreak(at now: TimeInterval) {
-        start(breakKind, at: now)
-    }
-
-    /// Starts a long break even while a short one is next, which starts a new cycle.
-    /// Does nothing while long breaks are off.
-    public mutating func startLongBreak(at now: TimeInterval) {
-        guard longBreaksEnabled else { return }
-        start(.long, at: now)
-    }
-
     /// Starts a break by hand, of `kind` or else the scheduled one, and does nothing during a break. Otherwise the
     /// activity and working hours sampled for it apply first, as on a tick, and the kind asked for wins even if that
     /// sample reaches the deadline or ends the meeting that held a break. A meeting, time away or a pause by hand
