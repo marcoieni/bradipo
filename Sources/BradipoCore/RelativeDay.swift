@@ -31,3 +31,28 @@ public enum RelativeDay: Equatable, Sendable {
         }
     }
 }
+
+/// The words that say when a moment comes, seen from an earlier one, such as "tomorrow" and "9:00" for a line that
+/// reads "Back tomorrow at 9:00".
+public struct DayAndTime: Sendable {
+    /// Nil later the same day, where the time alone says when. Otherwise "tomorrow", a weekday such as "Monday", or a
+    /// date such as "7 December", with its year when that isn't the year of the earlier moment.
+    public let day: String?
+    /// The time on the clock, such as "9:00" or "9:00 AM".
+    public let time: String
+
+    /// Days and times are in the time zone and the calendar of `calendar`. `locale` sets the language and conventions
+    /// of the weekday, the date and the time, while "tomorrow" is bradipo's own English.
+    public init(of moment: Date, from date: Date, in calendar: Calendar, locale: Locale = .interface) {
+        let format = Date.FormatStyle(locale: locale, calendar: calendar, timeZone: calendar.timeZone)
+        day = switch RelativeDay(of: moment, from: date, in: calendar) {
+        case .today: nil
+        case .tomorrow: "tomorrow"
+        case .weekday: moment.formatted(format.weekday(.wide))
+        case .date(withYear: false): moment.formatted(format.day().month(.wide))
+        case .date(withYear: true): moment.formatted(format.day().month(.wide).year())
+        }
+        time = moment.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: locale, calendar: calendar,
+                                                 timeZone: calendar.timeZone))
+    }
+}

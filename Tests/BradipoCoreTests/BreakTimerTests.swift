@@ -922,3 +922,30 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     #expect(timer.tick(at: 5, activity: .active) == .finished)
     #expect(timer.pauseReason == nil)
 }
+
+@Test func voiceOverReadsTheTimeLeftInWords() {
+    // German in Germany, where the units would otherwise read "4 Minuten und 47 Sekunden".
+    let locale = Locale.interface(current: Locale(identifier: "de_DE"), localization: "en")
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 5 * 60, now: 0)
+    timer.tick(at: 1, activity: .active)
+    // The countdown in the menu bar shows 19:59, which read out could pass for a time of day.
+    #expect(timer.spokenRemainingTime(locale: locale) == "19 minutes, 59 seconds remaining")
+    timer.startBreak(at: 1)
+    // A whole number of minutes leaves out the seconds.
+    #expect(timer.spokenRemainingTime(locale: locale) == "5 minutes remaining")
+    timer.tick(at: 14, activity: .active)
+    #expect(timer.spokenRemainingTime(locale: locale) == "4 minutes, 47 seconds remaining")
+    // The units follow the locale they're given, which is why the app passes the interface locale rather than the
+    // person's own.
+    #expect(timer.spokenRemainingTime(locale: Locale(identifier: "de_DE")) == "4 Minuten und 47 Sekunden remaining")
+    // Half a second left shows as 0:01, and it's one second, not "1 seconds".
+    timer.tick(at: 300.5, activity: .active)
+    #expect(timer.spokenRemainingTime(locale: locale) == "1 second remaining")
+}
+
+@Test func voiceOverReadsTheLongestLengthInMinutes() {
+    // Lengths go up to 99:59, which the countdown shows in minutes and seconds. With hours, VoiceOver would read
+    // "1 hour, 39 minutes, 59 seconds" for it.
+    let timer = BreakTimer(workDuration: 99 * 60 + 59, breakDuration: 20, now: 0)
+    #expect(timer.spokenRemainingTime(locale: Locale(identifier: "en_US")) == "99 minutes, 59 seconds remaining")
+}

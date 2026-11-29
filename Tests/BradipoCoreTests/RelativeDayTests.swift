@@ -86,3 +86,48 @@ private let mondayAfternoon = moment("2026-11-30T14:00:00+01:00")
     #expect(RelativeDay(of: moment("2027-03-27T09:00:00-02:00"), from: fridayNight, in: nuuk) == .tomorrow)
     #expect(RelativeDay(of: moment("2027-03-28T09:00:00-01:00"), from: fridayNight, in: nuuk) == .weekday)
 }
+
+/// English as written in Britain, which orders day and month and keeps the clock as the README's examples do.
+private let british = Locale(identifier: "en_GB")
+
+@Test func aMomentLaterTheSameDayGoesByItsTimeAlone() {
+    let when = DayAndTime(of: moment("2026-11-30T15:30:00+01:00"), from: mondayAfternoon, in: rome, locale: british)
+    #expect(when.day == nil)
+    #expect(when.time == "15:30")
+}
+
+@Test func aLaterDayGoesByTheWordsForHowFarItIs() {
+    #expect(DayAndTime(of: moment("2026-12-01T09:00:00+01:00"), from: mondayAfternoon, in: rome, locale: british).day
+        == "tomorrow")
+    #expect(DayAndTime(of: moment("2026-12-02T09:00:00+01:00"), from: mondayAfternoon, in: rome, locale: british).day
+        == "Wednesday")
+    #expect(DayAndTime(of: moment("2026-12-07T09:00:00+01:00"), from: mondayAfternoon, in: rome, locale: british).day
+        == "7 December")
+    #expect(DayAndTime(of: moment("2027-01-01T09:00:00+01:00"), from: mondayAfternoon, in: rome, locale: british).day
+        == "1 January 2027")
+}
+
+@Test func theWordsForWhenFollowTheCalendarsTimeZone() {
+    // Midnight in Rome is 8:00 in Tokyo. From 23:30 on Monday in Rome, which is 7:30 on Tuesday in Tokyo, it's
+    // tomorrow in Rome and later the same day in Tokyo. A test machine in Rome's time zone would get Rome's words
+    // right whatever zone they followed, so it takes Tokyo to tell.
+    let mondayNight = moment("2026-11-30T23:30:00+01:00")
+    let midnight = moment("2026-12-01T00:00:00+01:00")
+    let inRome = DayAndTime(of: midnight, from: mondayNight, in: rome, locale: british)
+    #expect(inRome.day == "tomorrow")
+    #expect(inRome.time == "0:00")
+    let inTokyo = DayAndTime(of: midnight, from: mondayNight, in: calendar(in: "Asia/Tokyo"), locale: british)
+    #expect(inTokyo.day == nil)
+    #expect(inTokyo.time == "8:00")
+    // 23:30 on Wednesday in Rome is already Thursday in Tokyo.
+    #expect(DayAndTime(of: moment("2026-12-02T23:30:00+01:00"), from: mondayAfternoon, in: calendar(in: "Asia/Tokyo"),
+                       locale: british).day == "Thursday")
+}
+
+@Test func theWordsForWhenFollowTheCalendarsYears() {
+    // The Buddhist calendar counts 543 years more than the Gregorian one.
+    var buddhist = Calendar(identifier: .buddhist)
+    buddhist.timeZone = rome.timeZone
+    #expect(DayAndTime(of: moment("2027-01-01T09:00:00+01:00"), from: mondayAfternoon, in: buddhist, locale: british)
+        .day == "1 January 2570 BE")
+}

@@ -122,7 +122,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if linksBeforeCountdown == [], let peek = SlothPeek(button: button) {
                 startupPeek = peek
                 button.toolTip = "bradipo · Starting work interval"
-                button.setAccessibilityLabel("bradipo, starting work interval, \(button.title)")
+                button.setAccessibilityLabel("bradipo, starting work interval, \(clock.spokenRemainingTime())")
                 let frames = Timer(timeInterval: 1.0 / 30, target: self, selector: #selector(animateStartup),
                                    userInfo: nil, repeats: true)
                 timer = frames
@@ -375,7 +375,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             stateSymbol.frame = button.bounds.offsetBy(dx: time.count == 4 ? -halfCharacter : 0, dy: 0)
             let description = reason ?? (resting ? clock.breakKind.title : "Work interval")
             button.toolTip = "bradipo · \(description)"
-            button.setAccessibilityLabel("bradipo, \(description), \(time)")
+            // While something holds the countdown, its reason is what matters. The time it holds would read as how
+            // long that lasts, as in "until 15:30, 12 minutes remaining", and outside working hours or during a meeting
+            // it's only the full interval or zero.
+            button.setAccessibilityLabel(reason == nil ? "bradipo, \(description), \(clock.spokenRemainingTime())"
+                                                       : "bradipo, \(description)")
         }
         pauseStatus.isHidden = reason == nil
         pauseStatus.title = reason ?? ""
@@ -423,27 +427,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// "Monday at 9:00" later that week, or "7 December at 9:00" a week or more away.
     private func outsideWorkingHoursDescription(back start: Date?, from date: Date) -> String {
         guard let start else { return "Outside working hours" }
-        let day = dayName(of: start, from: date).map { "\($0) " } ?? ""
-        return "Outside working hours · Back \(day)at \(start.formatted(date: .omitted, time: .shortened))"
+        let when = DayAndTime(of: start, from: date, in: calendar)
+        return "Outside working hours · Back \(when.day.map { "\($0) " } ?? "")at \(when.time)"
     }
 
     /// Says when a timed pause ends, seen from `date`: "until 15:30" for the same day, "until tomorrow at 9:00",
     /// "until Monday at 9:00" later that week, or "until 7 December at 9:00" a week or more away.
     private func pauseDescription(until end: Date?, from date: Date) -> String {
         guard let end else { return "Reminders paused" }
-        let day = dayName(of: end, from: date).map { "\($0) at " } ?? ""
-        return "Reminders paused until \(day)\(end.formatted(date: .omitted, time: .shortened))"
-    }
-
-    /// The day of `moment` as a line names it before the time, seen from `date`. Nil for the same day.
-    private func dayName(of moment: Date, from date: Date) -> String? {
-        switch RelativeDay(of: moment, from: date, in: calendar) {
-        case .today: nil
-        case .tomorrow: "tomorrow"
-        case .weekday: moment.formatted(.dateTime.weekday(.wide))
-        case .date(withYear: false): moment.formatted(.dateTime.day().month(.wide))
-        case .date(withYear: true): moment.formatted(.dateTime.day().month(.wide).year())
-        }
+        let when = DayAndTime(of: end, from: date, in: calendar)
+        return "Reminders paused until \(when.day.map { "\($0) at " } ?? "")\(when.time)"
     }
 
     private var breakActionSubtitle: String? {

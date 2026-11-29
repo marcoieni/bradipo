@@ -434,14 +434,16 @@ private struct WorkingDays: View {
 
     var body: some View {
         let days = ScheduleLimits.workingDays(saved)
+        // The calendar names the days in the person's language, which could put "lun" among English words.
+        let names = calendar.weekdayNames()
         LabeledContent {
             HStack(spacing: 12) {
                 ForEach(weekdays, id: \.self) { weekday in
                     let day = DaysOfWeek(weekday: weekday)
-                    Toggle(calendar.shortStandaloneWeekdaySymbols[weekday - 1], isOn: Binding { days.contains(day) } set: {
+                    Toggle(names.short[weekday - 1], isOn: Binding { days.contains(day) } set: {
                         saved = ($0 ? days.union(day) : days.subtracting(day)).rawValue
                     })
-                    .accessibilityLabel(calendar.standaloneWeekdaySymbols[weekday - 1])
+                    .accessibilityLabel(names.full[weekday - 1])
                     // Without a day, reminders would never come back.
                     .disabled(days == day)
                 }
