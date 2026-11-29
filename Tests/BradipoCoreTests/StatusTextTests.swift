@@ -57,10 +57,10 @@ private var shortBreakHeldByAMeeting: BreakTimer {
 
 @Test func aPauseThatEndsPartWayThroughAMinuteSaysTheSecond() {
     // A link can end a pause at 15:30:59, which "until 15:30" would make seem over from 15:30 on.
-    let end = moment("2026-11-30T15:30:59+01:00")
-    #expect(text(paused(until: end)).pauseStatus == "Reminders paused until 15:30:59")
-    #expect(text(paused(until: end)).toolTip == "bradipo · Reminders paused until 15:30:59")
-    #expect(text(paused(until: end)).accessibilityLabel == "bradipo, Reminders paused until 15:30:59")
+    let status = text(paused(until: moment("2026-11-30T15:30:59+01:00")))
+    #expect(status.pauseStatus == "Reminders paused until 15:30:59")
+    #expect(status.toolTip == "bradipo · Reminders paused until 15:30:59")
+    #expect(status.accessibilityLabel == "bradipo, Reminders paused until 15:30:59")
     // With a day, the seconds follow "at" just the same.
     #expect(text(paused(until: moment("2026-12-01T09:00:30+01:00"))).pauseStatus
         == "Reminders paused until tomorrow at 9:00:30")

@@ -97,8 +97,8 @@ private let british = Locale(identifier: "en_GB")
 }
 
 @Test func aMomentJustPastAWholeMinuteHasItsSeconds() {
-    // Half a second past 15:30, as a link with ".500" can ask for. "15:30" would be half a second early: the clock
-    // shows 15:30:00 when the pause ends.
+    // Half a second past 15:30, as a link with ".500" can ask for, isn't on the whole minute, so it has its seconds:
+    // the clock shows 15:30:00 as the pause ends.
     let halfASecondIn = moment("2026-11-30T15:30:00+01:00").addingTimeInterval(0.5)
     #expect(DayAndTime(of: halfASecondIn, from: mondayAfternoon, in: rome, locale: british).time == "15:30:00")
 }
