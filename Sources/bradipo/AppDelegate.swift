@@ -203,7 +203,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // ticks before it opens, so that it offers what goes on now, such as restarting the work interval rather
         // than a break that's over. A sound this plays is for a change the timer reached on its own, which that
         // tick would play anyway.
-        update(fresh: false)
+        tick()
         switch command.action(for: clock) {
         case .pause(let end): pause(until: end)
         case .resume: resumeReminders()
