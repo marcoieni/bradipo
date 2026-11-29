@@ -106,12 +106,30 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
     #expect(timeUntilNextTick(of: timer, countdown: .never) == 1)
 }
 
-@Test func neverABreakThatAnAppInFrontHoldsRechecksEverySecond() {
+@Test func aBreakThatAnAppInFrontHoldsSleepsUntilWorkingHoursEnd() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.tick(at: 20 * 60, activity: .appInFront("Factorio"))
     #expect(timer.pauseReason == .appInFront("Factorio"))
-    // The game can quit unreported, so only this recheck then starts the held break, with the sloth in the
-    // countdown's place too.
+    // Another app coming to the front ticks, and so does the game quitting, so without working hours nothing comes
+    // due, whatever the menu bar shows.
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == nil)
+    #expect(timeUntilNextTick(of: timer, countdown: .never) == nil)
+    // The countdown waits at zero, so neither the open menu nor VoiceOver needs a tick before then.
+    #expect(timeUntilNextTick(of: timer, countdown: .never, menuIsOpen: true, voiceOverIsRunning: true) == nil)
+    // With the hours ending at 17:00, the app wakes then, as that starts the countdown over.
+    #expect(timeUntilNextTick(of: timer, countdown: .never, boundary: moment("2026-11-30T17:00:00+01:00"))
+        == 3 * 3600 as TimeInterval)
+}
+
+@Test func neverABreakThatAnAppInFrontHeldRechecksEverySecondOnceAMeetingHoldsIt() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 20 * 60, activity: .appInFront("Factorio"))
+    // The game quits, or another app comes to the front, during a call. The break is due, so the tick for it reads the
+    // camera and microphone, and finds the call holding the break in the game's place.
+    #expect(timer.isBreakDue(at: 20 * 60 + 30))
+    #expect(timer.tick(at: 20 * 60 + 30, activity: .meeting) == nil)
+    #expect(timer.pauseReason == .meeting)
+    // The call can end unreported, so the app rechecks every second from then on.
     #expect(timeUntilNextTick(of: timer, countdown: .never) == 1)
 }
 
@@ -173,10 +191,15 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
     #expect(noCall.canStartBreak)
     #expect(timeUntilNextTick(of: noCall, countdown: .never, menuIsOpen: true, at: evening, boundary: tuesdayMorning)
         == 1)
-    // So it does while an app that holds breaks is in front, as macOS doesn't report every quit.
+    // While an observed app holds breaks, the menu waits for it to quit or leave the front.
     var gaming = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     gaming.tick(at: 0, activity: .appInFront("Factorio"), withinWorkingHours: false)
     #expect(gaming.pauseReason == .outsideWorkingHours)
+    #expect(!gaming.canStartBreak)
+    #expect(timeUntilNextTick(of: gaming, countdown: .never, menuIsOpen: true, at: evening, boundary: tuesdayMorning)
+        == 16 * 3600 as TimeInterval)
+    // The quit triggers a tick. If a call is still in progress, the open menu resumes checking for its end.
+    gaming.tick(at: 1, activity: .meeting, withinWorkingHours: false)
     #expect(!gaming.canStartBreak)
     #expect(timeUntilNextTick(of: gaming, countdown: .never, menuIsOpen: true, at: evening, boundary: tuesdayMorning)
         == 1)
