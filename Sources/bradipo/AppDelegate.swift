@@ -21,9 +21,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let resume = NSMenuItem(title: "Resume Reminders", action: #selector(resumeReminders), keyEquivalent: "")
     /// Its submenu chooses when the pause ends. It stays in the menu while reminders are paused, to choose another end.
     private let pause = NSMenuItem(title: "Pause Reminders", action: nil, keyEquivalent: "")
-    /// Both are off until turned on in Settings. They mark only the changes `BreakTimer.tick` reports, so starting or
-    /// stopping a break from the menu or banner, or time away ending one, plays nothing.
-    private let breakSounds: [(transition: BreakTransition, sound: BreakSound)] = [(.started, .start), (.finished, .end)]
     private lazy var settings = SettingsWindow(host: SettingsHost(
         overlay: overlay, login: LoginItem(), updater: Updater(),
         ignoredApps: Binding { @MainActor [weak self] in self?.ignoredApps ?? [:] } set: { @MainActor [weak self] in
@@ -46,13 +43,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// restores the saved pause. They're read once it has started, so that a length counts from then and a moment is
     /// checked against the clock then. Nil from then on.
     private var linksBeforeCountdown: [URL]? = []
-    /// A link can come from a web page, which could open it again and again, so one that's turned away is noted here
-    /// rather than in an alert.
-    private let linkLog = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.marcoieni.bradipo", category: "links")
-    /// A break can start or end while nobody is at the Mac to read an alert, so a script that can't be run is noted
-    /// here, without a beep. Its row in Settings says when its file is missing or isn't executable.
-    private let scriptLog = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.marcoieni.bradipo",
-                                   category: "scripts")
     /// Starts the scripts off the main thread, one after the other, so they start in the order of their events.
     private let scriptQueue = DispatchQueue(label: "com.marcoieni.bradipo.scripts")
     /// Drawn over the countdown's colon, or over the sloth in the countdown's place, while reminders are paused or it's
@@ -244,7 +234,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             command = try RemoteCommand(url, now: date, calendar: calendar)
         } catch {
             NSSound.beep()
-            linkLog.notice("""
+            Logger.links.notice("""
                 Ignored \(url.absoluteString, privacy: .private): \(String(describing: error), privacy: .public)
                 """)
             return
@@ -403,9 +393,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let transition = clock.tick(at: time, activity: state, withinWorkingHours: within,
                                     continuousTime: continuousTime)
         render(at: date)
-        if let transition { announce(transition, of: kind) }
-        if let sound = breakSounds.first(where: { $0.transition == transition })?.sound, defaults.bool(forKey: sound.isOnKey) {
-            BreakSound.play(sound.fileName(saved: defaults.string(forKey: sound.fileNameKey)))
+        if let transition {
+            announce(transition, of: kind)
+            // Both sounds are off until turned on in Settings. They mark only the changes `BreakTimer.tick` reports,
+            // so starting or stopping a break from the menu or banner, or time away ending one, plays nothing.
+            let sound: BreakSound = switch transition {
+            case .started: .start
+            case .finished: .end
+            }
+            if defaults.bool(forKey: sound.isOnKey) {
+                BreakSound.play(sound.fileName(saved: defaults.string(forKey: sound.fileNameKey)))
+            }
         }
     }
 
@@ -543,12 +541,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// Unlike the sounds and the announcement, it marks every start and end. Quitting bradipo during a break ends
     /// nothing, so the end script doesn't run then.
     private func runScript(for event: BreakEvent) {
-        guard let path = defaults.string(forKey: event.scriptKey), !path.isEmpty else { return }
-        scriptQueue.async { [scriptLog] in
+        guard let path = defaults.string(forKey: event.keys.script), !path.isEmpty else { return }
+        scriptQueue.async {
             do {
                 try BreakScript.run(atPath: path, for: event)
             } catch {
-                scriptLog.error("""
+                Logger.scripts.error("""
                     Couldn't run \(path, privacy: .private): \(error.localizedDescription, privacy: .public)
                     """)
             }
@@ -560,9 +558,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// keeps the shortcuts in the order of their events: the `shortcuts` command comes with macOS, so no slow disk
     /// holds up its start, and its input is already in its pipe.
     private func runShortcut(for event: BreakEvent) {
-        guard let identifier = defaults.string(forKey: event.shortcutKey), !identifier.isEmpty else { return }
+        guard let identifier = defaults.string(forKey: event.keys.shortcut), !identifier.isEmpty else { return }
         // As in Settings, a shortcut saved without its name goes by its identifier.
-        let saved = defaults.string(forKey: event.shortcutNameKey) ?? ""
+        let saved = defaults.string(forKey: event.keys.shortcutName) ?? ""
         let name = saved.isEmpty ? identifier : saved
         do {
             try BreakShortcut.run(identifier: identifier, for: event) { failure in
@@ -638,13 +636,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// lose its highlight.
     private func listSnoozeLengths() {
         snoozeLengths.removeAllItems()
-        for length in clock.snoozeChoices {
-            let item = snoozeLengths.addItem(withTitle: DurationDraft.title(Int(length)),
-                                             action: #selector(snoozeBreakForLength(_:)), keyEquivalent: "")
-            item.target = self
-            item.tag = Int(length)
-            item.state = length == clock.snoozeLength ? .on : .off
-        }
+        snoozeLengths.addSnoozeLengths(of: clock, action: #selector(snoozeBreakForLength(_:)), target: self)
     }
 
     /// On macOS 27.2, bradipo's request to take the keyboard from the app in front is granted when it's made right
@@ -785,36 +777,32 @@ extension BreakKind {
 }
 
 private extension BreakEvent {
-    /// Where Settings saves the path of the file that runs for this event.
-    var scriptKey: String {
+    /// Where Settings saves what runs for this event: the path of the file that runs, the identifier of the shortcut
+    /// that runs, and the name of that shortcut.
+    var keys: (script: String, shortcut: String, shortcutName: String) {
         switch self {
-        case .started: DefaultsKey.breakStartScript
-        case .ended: DefaultsKey.breakEndScript
-        }
-    }
-
-    /// Where Settings saves the identifier of the shortcut that runs for this event.
-    var shortcutKey: String {
-        switch self {
-        case .started: DefaultsKey.breakStartShortcut
-        case .ended: DefaultsKey.breakEndShortcut
-        }
-    }
-
-    /// Where Settings saves the name of that shortcut.
-    var shortcutNameKey: String {
-        switch self {
-        case .started: DefaultsKey.breakStartShortcutName
-        case .ended: DefaultsKey.breakEndShortcutName
+        case .started:
+            (DefaultsKey.breakStartScript, DefaultsKey.breakStartShortcut, DefaultsKey.breakStartShortcutName)
+        case .ended:
+            (DefaultsKey.breakEndScript, DefaultsKey.breakEndShortcut, DefaultsKey.breakEndShortcutName)
         }
     }
 }
 
 extension Logger {
+    private static let subsystem = Bundle.main.bundleIdentifier ?? "com.marcoieni.bradipo"
+
+    /// A link can come from a web page, which could open it again and again, so one that's turned away is noted here
+    /// rather than in an alert.
+    static let links = Logger(subsystem: subsystem, category: "links")
+
+    /// A break can start or end while nobody is at the Mac to read an alert, so a script that can't be run is noted
+    /// here, without a beep. Its row in Settings says when its file is missing or isn't executable.
+    static let scripts = Logger(subsystem: subsystem, category: "scripts")
+
     /// A shortcut that fails to run is noted here, for the same reason as a script, and its row in Settings says when
     /// it has been deleted. A list of the shortcuts that fails shows nowhere in Settings, so it's noted here too.
-    static let shortcuts = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.marcoieni.bradipo",
-                                  category: "shortcuts")
+    static let shortcuts = Logger(subsystem: subsystem, category: "shortcuts")
 }
 
 extension NSAttributedString {
@@ -881,6 +869,19 @@ private extension NSMenu {
         let menu = NSMenu()
         menu.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = items
         return menu
+    }
+}
+
+extension NSMenu {
+    /// Adds an item for each length that `timer` offers to snooze its break for, as the menu and the arrow on the
+    /// banner list them. Each item holds its length in seconds as its tag, and the snooze length set is checked.
+    func addSnoozeLengths(of timer: BreakTimer, action: Selector, target: AnyObject) {
+        for length in timer.snoozeChoices {
+            let item = addItem(withTitle: DurationDraft.title(Int(length)), action: action, keyEquivalent: "")
+            item.target = target
+            item.tag = Int(length)
+            item.state = length == timer.snoozeLength ? .on : .off
+        }
     }
 }
 
