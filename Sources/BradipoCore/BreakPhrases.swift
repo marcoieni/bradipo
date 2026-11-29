@@ -1,9 +1,10 @@
 import Foundation
 
-/// What the break banner says. Settings keeps a list of phrases for each kind of break, and each break shows one
-/// of its kind's phrases, picked at random.
+/// What the break banner says. Settings keeps a list of phrases for each kind of break, and each break's banner
+/// shows one of its kind's phrases, picked at random.
 public struct BreakPhrases: Sendable {
-    /// The phrase that the last break of each kind showed, which the next one of that kind doesn't pick again.
+    /// The phrase that the last banner of each kind of break showed, which the next break of that kind doesn't pick
+    /// again.
     private var last: [BreakKind: String] = [:]
 
     public init() {}
@@ -36,13 +37,19 @@ public struct BreakPhrases: Sendable {
         return phrases.joined(separator: "\n")
     }
 
-    /// The phrase for a break that's starting: any of its kind's phrases but the one that the last break of that
+    /// The phrase for a break that's starting: any of its kind's phrases but the one that the last banner of that
     /// kind showed, so none comes twice in a row and two take turns. If there's no other phrase, it's the first.
-    /// The text is read each time, so the phrases can change between breaks.
-    public mutating func next(for kind: BreakKind, saved: String?, default fallback: String) -> String {
+    /// The text is read each time, so the phrases can change between breaks. The break keeps the phrase, but with
+    /// the banner turned off, nobody sees it, so it takes its turn only once `markShown(_:for:)` says a banner
+    /// shows it.
+    public func pick(for kind: BreakKind, saved: String?, default fallback: String) -> String {
         let phrases = Self.list(saved, default: fallback)
-        let phrase = phrases.filter { $0 != last[kind] }.randomElement() ?? phrases[0]
+        return phrases.filter { $0 != last[kind] }.randomElement() ?? phrases[0]
+    }
+
+    /// Makes a phrase that a banner shows the one that the next break of its kind doesn't pick. A banner that's
+    /// turned off and back on during a break shows the same phrase again, which changes nothing.
+    public mutating func markShown(_ phrase: String, for kind: BreakKind) {
         last[kind] = phrase
-        return phrase
     }
 }
