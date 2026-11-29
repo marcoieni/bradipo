@@ -275,7 +275,7 @@ public struct BreakTimer: Sendable {
         activeBreak = nil
         // Starting the break counted it, so this undoes that. A long break started a new cycle, so the count goes back
         // to where the long break ended the one before, and raising `shortBreaksBeforeLongBreak` since then can make a
-        // short break next.
+        // short break next. If long breaks were turned off during it, the count stays at 0: that started a new cycle.
         if longBreaksEnabled {
             shortBreaksTaken = snoozed.cycleEnd ?? max(0, shortBreaksTaken - 1)
         }
