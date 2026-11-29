@@ -603,11 +603,18 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     var timer = BreakTimer(workDuration: 10, breakDuration: 2, longBreakDuration: 5,
                            shortBreaksBeforeLongBreak: 1, now: 0)
     var reported: [Int: BreakTransition] = [:]
+    var kinds: [Int: BreakKind] = [:]
     for second in 1...27 {
-        reported[second] = timer.tick(at: Double(second), activity: .active)
+        let kind = timer.breakKind
+        if let transition = timer.tick(at: Double(second), activity: .active) {
+            reported[second] = transition
+            kinds[second] = kind
+        }
         if second == 22 { #expect(timer.breakKind == .long) }
     }
     #expect(reported == [10: .started, 12: .finished, 22: .started, 27: .finished])
+    // The kind just before a tick names the break it starts or finishes, which VoiceOver announces.
+    #expect(kinds == [10: .short, 12: .short, 22: .long, 27: .long])
 
     // A tick long overdue, say after the Mac was busy, starts the full break but doesn't also finish it.
     #expect(timer.tick(at: 100, activity: .active) == .started)
