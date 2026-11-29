@@ -900,6 +900,9 @@ private struct AccentPicker: View {
                 if let color = BreakAccent(color: NSColor(color)) { accent = color }
             }, supportsOpacity: false)
             .labelsHidden()
+            // Choosing another section takes the well out of the window. Closing Settings leaves it there, so the
+            // window closes the panel itself.
+            .onDisappear(perform: NSColorPanel.closeIfCreated)
         } label: {
             RowLabel(.accentColor)
         }
