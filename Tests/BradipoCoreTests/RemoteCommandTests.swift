@@ -284,7 +284,7 @@ private var working: BreakTimer { BreakTimer(workDuration: 20 * 60, breakDuratio
 
 private var resting: BreakTimer {
     var timer = working
-    timer.startBreak(at: 0)
+    timer.startBreak(at: 0, activity: .active)
     return timer
 }
 
