@@ -1,4 +1,5 @@
 import Foundation
+import os
 
 /// Runs the shortcut that Settings chooses for a break that starts or ends, and lists the shortcuts to choose from.
 /// Both go through the `shortcuts` command that comes with macOS, which runs a shortcut in the background, without
@@ -42,9 +43,10 @@ public enum BreakShortcut {
 
     /// The shortcuts in the Shortcuts app, in the order of their names. It waits for `shortcuts list`, which can be
     /// slow to answer, so call it off the main thread. A command that hasn't finished after `timeout` seconds is
-    /// stopped, and the list fails.
+    /// killed, and the list fails.
     ///
-    /// - Throws: A `Failure` with what the command said, or else what `Process` reports for a launch that fails.
+    /// - Throws: A `Failure` with what the command said or that it took too long, or else what `Process` reports for a
+    ///   launch that fails.
     public static func list(tool: URL = tool, timeout: TimeInterval = 10) throws -> [Shortcut] {
         let process = Process()
         process.executableURL = tool
@@ -56,11 +58,23 @@ public enum BreakShortcut {
         process.standardError = errors
         try process.run()
         // Settings starts no list while one is under way, so a command that never answered would keep it from listing
-        // the shortcuts again until bradipo relaunches. Stopped, it fails the list, and the next one tries again.
-        let stop = DispatchWorkItem { process.terminate() }
+        // the shortcuts again until bradipo relaunches. Killed, it fails the list, and the next one tries again. It's
+        // SIGKILL, as a command can ignore SIGTERM and go on, or exit with success on it, having listed nothing.
+        let timedOut = OSAllocatedUnfairLock(initialState: false)
+        let stop = DispatchWorkItem {
+            timedOut.withLock { $0 = true }
+            if process.isRunning { kill(process.processIdentifier, SIGKILL) }
+        }
         DispatchQueue.global().asyncAfter(deadline: .now() + timeout, execute: stop)
         let (listed, failure) = finish(process, output: output, errors: errors)
         stop.cancel()
+        // However the command ended, what it listed by then may be short of the shortcuts, and Settings would take
+        // the ones left out for deleted.
+        if timedOut.withLock({ $0 }) {
+            // `String(format:)` has no locale, so the number reads as in the rest of the log's English, such as 0.5.
+            let seconds = String(format: "%g", timeout)
+            throw Failure(errorDescription: "shortcuts didn't list the shortcuts within \(seconds) seconds.")
+        }
         if let failure { throw failure }
         return shortcuts(listedIn: String(decoding: listed, as: UTF8.self))
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
@@ -126,8 +140,18 @@ public enum BreakShortcut {
     private static func start(of handle: FileHandle) -> Data {
         let limit = 4096
         var kept = Data()
-        while let chunk = try? handle.read(upToCount: 65536), !chunk.isEmpty {
-            kept.append(chunk.prefix(max(0, limit - kept.count)))
+        var isAtEnd = false
+        while !isAtEnd {
+            // Each chunk read is autoreleased, and a thread such as the one that `run` waits on empties its pool only
+            // as it ends. A pool for each read frees the chunk once it's been looked at, rather than holding all that
+            // a shortcut says until it finishes.
+            autoreleasepool {
+                guard let chunk = try? handle.read(upToCount: 65536), !chunk.isEmpty else {
+                    isAtEnd = true
+                    return
+                }
+                kept.append(chunk.prefix(max(0, limit - kept.count)))
+            }
         }
         return kept
     }
@@ -137,7 +161,7 @@ public enum BreakShortcut {
         guard process.terminationReason != .exit || process.terminationStatus != 0 else { return nil }
         let said = String(decoding: said, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
         guard said.isEmpty else { return Failure(errorDescription: said) }
-        // For a command that a signal stopped, such as a list that took too long, the status is the signal's number.
+        // For a command that a signal stopped, such as one that crashed, the status is the signal's number.
         let status = process.terminationStatus
         return Failure(errorDescription: process.terminationReason == .uncaughtSignal
             ? "shortcuts was stopped by signal \(status)." : "shortcuts exited with status \(status).")

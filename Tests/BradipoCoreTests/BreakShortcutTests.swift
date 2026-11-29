@@ -74,10 +74,10 @@ final class BreakShortcutCommandTests {
     ///
     /// - Returns: What went wrong, or nil.
     /// - Throws: If the run hasn't finished after 20 seconds, which fails the test.
-    private func runToTheEnd(_ commands: String, for event: BreakEvent = .started(.short)) throws
-        -> BreakShortcut.Failure? {
+    private func runToTheEnd(_ commands: String, identifier: String = "6A3F0C1E",
+                             for event: BreakEvent = .started(.short)) throws -> BreakShortcut.Failure? {
         let ending = Handover<BreakShortcut.Failure?>()
-        try BreakShortcut.run(identifier: "6A3F0C1E", for: event, tool: tool(commands)) { ending.finish($0) }
+        try BreakShortcut.run(identifier: identifier, for: event, tool: tool(commands)) { ending.finish($0) }
         return try #require(ending.wait(seconds: 20))
     }
 
@@ -96,16 +96,18 @@ final class BreakShortcutCommandTests {
     }
 
     @Test func aShortcutRunsByItsIdentifierWithTheEventAsItsInput() throws {
-        // The stand-in writes down its arguments and then what it reads, which is the shortcut's input. The `--`
-        // before the identifier keeps one that starts with a hyphen from being taken for an option.
+        // The stand-in writes down each of its arguments on a line of its own, so that one argument can't pass for
+        // two, and then what it reads, which is the shortcut's input. The identifier starts with a hyphen, as an
+        // option does, which is why `--` comes before it as an argument of its own: it tells the command that no
+        // options follow.
         let record = folder.appending(path: "record").path
         let failure = try runToTheEnd("""
-            echo "$*" > '\(record)'
+            printf '%s\\n' "$@" > '\(record)'
             cat >> '\(record)'
-            """, for: .ended(.long))
+            """, identifier: "-6A3F0C1E", for: .ended(.long))
         #expect(failure == nil)
         #expect(try String(contentsOfFile: record, encoding: .utf8)
-            == #"run -- 6A3F0C1E"# + "\n" + #"{"event":"break-end","break":"long"}"#)
+            == "run\n--\n-6A3F0C1E\n" + #"{"event":"break-end","break":"long"}"#)
     }
 
     @Test func runningAShortcutDoesNotWaitForIt() throws {
@@ -188,12 +190,30 @@ final class BreakShortcutCommandTests {
 
     @Test func aListThatDoesNotAnswerIsStopped() throws {
         // Settings starts no list while one is under way, so a command that never answered would keep it from ever
-        // listing the shortcuts again. With `exec`, the stand-in itself is what waits, so stopping it ends the wait.
-        let listed = try listToTheEnd("exec sleep 60", timeout: 0.5)
-        // It's stopped with SIGTERM, which is signal 15, and says nothing, so that's all that the failure can say.
-        #expect(throws: BreakShortcut.Failure(errorDescription: "shortcuts was stopped by signal 15.")) {
-            try listed.get()
-        }
+        // listing the shortcuts again. The stand-in ignores SIGTERM, so only a signal that it can't ignore stops it.
+        // It waits in short sleeps, as a long one would go on after the stand-in is killed and hold its pipes open,
+        // which the list reads to their end. It gives up after some 30 seconds, so a regression doesn't leave it
+        // running, but the test has failed by then.
+        let listed = try listToTheEnd("""
+            trap '' TERM
+            i=0
+            while [ $i -lt 300 ]; do sleep 0.1; i=$((i + 1)); done
+            """, timeout: 0.5)
+        let tookTooLong = "shortcuts didn't list the shortcuts within 0.5 seconds."
+        #expect(throws: BreakShortcut.Failure(errorDescription: tookTooLong)) { try listed.get() }
+    }
+
+    @Test func aListThatTimesOutFailsHoweverTheCommandEnds() throws {
+        // The stand-in exits with success when told to stop with SIGTERM, having listed nothing. Taken for a list,
+        // that would have Settings say the chosen shortcut is missing. It waits in short sleeps, which end soon after
+        // it's killed, and gives up after some 30 seconds, so a regression doesn't leave it running.
+        let listed = try listToTheEnd("""
+            trap 'exit 0' TERM
+            i=0
+            while [ $i -lt 300 ]; do sleep 0.1; i=$((i + 1)); done
+            """, timeout: 0.5)
+        let tookTooLong = "shortcuts didn't list the shortcuts within 0.5 seconds."
+        #expect(throws: BreakShortcut.Failure(errorDescription: tookTooLong)) { try listed.get() }
     }
 
     @Test func aListThatFailsThrowsWhatTheCommandSaid() {

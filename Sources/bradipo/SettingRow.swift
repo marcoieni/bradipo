@@ -406,53 +406,48 @@ private struct ShortcutRow: View {
 /// to the window lists the shortcuts once rather than once for each row.
 @MainActor @Observable
 private final class ShortcutLibrary {
-    /// Where the list of the shortcuts has got to.
-    private enum Listing {
-        case idle
-        /// A list is about to start. A refresh joins it rather than start another, which is how the two rows, which
-        /// refresh together, list the shortcuts once.
-        case starting
-        /// The command has started, so it may miss a change made in the Shortcuts app from then on, such as a rename.
-        /// A refresh then has the shortcuts listed `again` once the command has finished. Dropped, it would leave a
-        /// list from before the change until the window next comes back.
-        case running(again: Bool)
-    }
-
     /// Nil until a list arrives, and after one fails, as then nothing says which shortcuts exist.
     private(set) var shortcuts: [BreakShortcut.Shortcut]?
-    @ObservationIgnored private var listing = Listing.idle
+    /// How many refreshes have been asked for, which the list under way compares with how many it has covered.
+    @ObservationIgnored private var refreshes = 0
+    /// A list is under way, which a refresh leaves to cover it rather than start another.
+    @ObservationIgnored private var isListing = false
 
     /// Lists the shortcuts again off the main thread, so that a `shortcuts` command that's slow to answer can't hang
     /// Settings.
+    ///
+    /// The two rows refresh together, and one list covers both. A refresh that comes while the command runs has the
+    /// shortcuts listed once more after it, as the command may have missed a change made in the Shortcuts app since it
+    /// started, such as a rename. Dropped, the refresh would leave a list from before the change until the window next
+    /// comes back.
     func refresh() {
-        switch listing {
-        case .idle: break
-        case .starting: return
-        case .running:
-            listing = .running(again: true)
-            return
-        }
-        listing = .starting
+        refreshes += 1
+        guard !isListing else { return }
+        isListing = true
         Task {
-            // The refreshes that came with this one, in the same turn of the main thread, have joined it by now.
-            listing = .running(again: false)
-            // On a dispatch queue rather than in a detached task, for the reason that `ScriptRow` looks at its file
-            // there: a command that doesn't answer keeps its thread.
-            let result = await withCheckedContinuation { answer in
-                DispatchQueue.global(qos: .userInitiated).async {
-                    answer.resume(returning: Result { try BreakShortcut.list() })
+            var covered = 0
+            while covered != refreshes {
+                // The task starts after the turn of the main thread that refreshed, so the refreshes made in that same
+                // turn, such as the other row's, are counted by now, and this list covers them.
+                covered = refreshes
+                // On a dispatch queue rather than in a detached task, for the reason that `ScriptRow` looks at its
+                // file there: a command that doesn't answer keeps its thread.
+                let result = await withCheckedContinuation { answer in
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        answer.resume(returning: Result { try BreakShortcut.list() })
+                    }
+                }
+                switch result {
+                case .success(let listed):
+                    shortcuts = listed
+                case .failure(let error):
+                    shortcuts = nil
+                    Logger.shortcuts.error("""
+                        Couldn't list the shortcuts: \(error.localizedDescription, privacy: .public)
+                        """)
                 }
             }
-            let again = if case .running(again: true) = listing { true } else { false }
-            listing = .idle
-            switch result {
-            case .success(let listed):
-                shortcuts = listed
-            case .failure(let error):
-                shortcuts = nil
-                Logger.shortcuts.error("Couldn't list the shortcuts: \(error.localizedDescription, privacy: .public)")
-            }
-            if again { refresh() }
+            isListing = false
         }
     }
 }

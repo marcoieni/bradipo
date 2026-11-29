@@ -99,7 +99,7 @@ bradipo saves which shortcut you chose rather than its name, so it goes on runni
 log show --last 1h --predicate 'subsystem == "com.marcoieni.bradipo" && category == "shortcuts"'
 ```
 
-Each line names the shortcut as `<private>` and gives what Shortcuts said went wrong, such as `Error: The operation couldn’t be completed. Couldn’t find shortcut` for one that's been deleted. What Shortcuts said is noted as it is, so it can include details from the shortcut, such as its name.
+A line about a shortcut that failed names it as `<private>` and gives what Shortcuts said went wrong, such as `Error: The operation couldn’t be completed. Couldn’t find shortcut` for one that's been deleted. What Shortcuts said is noted as it is, so it can include details from the shortcut, such as its name. If the pop-up menu lists none of your shortcuts though you have some, a line that starts with `Couldn't list the shortcuts` says why.
 
 A shortcut with an action that runs a script, such as **Run Shell Script**, fails until you turn on **Allow Running Scripts** in the Advanced settings of the Shortcuts app. The log then says that your Shortcuts security settings don't allow you to run scripting actions.
 
