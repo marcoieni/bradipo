@@ -15,8 +15,9 @@ commit=
 if [ -e .git ]; then
     commit=$(git rev-parse --verify 'HEAD^{commit}')
 fi
-swift build -c release --product bradipo
-bin_dir=$(swift build -c release --show-bin-path)
+# bradipo is idle nearly all the time, so optimize for size, not speed.
+swift build -c release -Xswiftc -Osize --product bradipo
+bin_dir=$(swift build -c release -Xswiftc -Osize --show-bin-path)
 app=.build/bradipo.app
 contents="$app/Contents"
 # Start from an empty bundle, so that files left by an earlier build aren't
