@@ -118,9 +118,9 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(SettingsSearch.results(for: "webcam").settings.map(\.place.setting) == [.cameraHoldsBreaks])
 }
 
-@Test func searchFindsTheCameraSwitchByTheMicrophoneOnlyItLeaves() {
+@Test func searchFindsTheCameraSwitchByMicOnly() {
     // Turning the switch off leaves only the microphone holding breaks, which is how someone may look for it.
-    // "mic" is inside the keyword's "Microphone", and Defer breaks during meetings has no keyword with "only".
+    // "mic" starts the keyword's "Microphone", and the other settings with Microphone have no "only".
     #expect(SettingsSearch.results(for: "mic only").settings.map(\.place.setting) == [.cameraHoldsBreaks])
 }
 
