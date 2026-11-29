@@ -25,7 +25,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
              [.screenSharing]]
         case .sounds: [[.startSound, .endSound]]
         case .meetings: [[.deferDuringMeetings, .cameraHoldsBreaks], [.ignoredApps]]
-        case .general: [[.launchAtLogin], [.version, .updates, .sourceCode]]
+        case .general: [[.launchAtLogin], [.menuBarCountdown], [.version, .updates, .sourceCode]]
         }
     }
 }
@@ -37,7 +37,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     case showBanner, bannerPlacement, shortBreakPhrases, longBreakPhrases, accentColor, glowIntensity, screenSharing
     case startSound, endSound
     case deferDuringMeetings, cameraHoldsBreaks, ignoredApps
-    case launchAtLogin, version, updates, sourceCode
+    case launchAtLogin, menuBarCountdown, version, updates, sourceCode
 
     public var title: String {
         switch self {
@@ -63,6 +63,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .cameraHoldsBreaks: "Camera holds breaks"
         case .ignoredApps: "Ignored apps"
         case .launchAtLogin: "Launch at login"
+        case .menuBarCountdown: "Show the countdown in the menu bar"
         case .version: "Version"
         case .updates: "Updates"
         case .sourceCode: "Source code"
@@ -91,6 +92,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         // What keeps the camera on all day, another name for the camera, and what turning the switch off leaves.
         case .cameraHoldsBreaks: ["Desk View", "Virtual camera", "Webcam", "Microphone only"]
         case .ignoredApps: ["Microphone"]
+        case .menuBarCountdown: MenuBarCountdown.allCases.map(\.title) + ["Icon", "Sloth", "Hide"]
         case .version: ["About bradipo"]
         case .updates: ["Check for Updates"]
         case .sourceCode: ["About bradipo", "GitHub", "Commit"]
@@ -117,6 +119,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .deferDuringMeetings: "A break that comes due waits while another app uses the microphone."
         case .cameraHoldsBreaks: "Turn off to let only the microphone hold breaks."
         case .ignoredApps: "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera."
+        case .menuBarCountdown: "Without it, the sloth takes its place. Near a break means the minute before it."
         case .updates: "bradipo never checks on its own."
         default: nil
         }
