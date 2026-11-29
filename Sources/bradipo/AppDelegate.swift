@@ -350,13 +350,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let resting = clock.phase == .resting
         // Outside working hours nothing else ticks, and a countdown that's held within them resets as they end.
         let boundary = clock.timeUntilNextTick == nil ? workingHours?.nextBoundary(after: date, in: calendar) : nil
-        let reason: String? = switch clock.pauseReason {
-        case .manual: pauseDescription(until: clock.pauseEnd, from: date)
-        case .outsideWorkingHours: outsideWorkingHoursDescription(back: boundary, from: date)
-        case .meeting: "\(clock.breakKind.title) due · \(meetingDescription)"
-        case .unavailable: "Paused · Mac is away"
-        case nil: nil
-        }
+        let text = StatusText(for: clock, meetingCause: activity.meetingCause, nextWorkingHoursBoundary: boundary,
+                              at: date, in: calendar)
         let paused = clock.isManuallyPaused
         let symbol: (name: String, size: CGFloat)? = switch clock.pauseReason {
         case .manual: ("pause.fill", NSFont.systemFontSize)
@@ -378,18 +373,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             // The title is monospaced, so in m:ss the colon sits half a character left of center.
             let halfCharacter = button.attributedTitle.size().width / CGFloat(time.count) / 2
             stateSymbol.frame = button.bounds.offsetBy(dx: time.count == 4 ? -halfCharacter : 0, dy: 0)
-            let description = reason ?? (resting ? clock.breakKind.title : "Work interval")
-            button.toolTip = "bradipo · \(description)"
-            // While something holds the countdown, its reason is what matters. The time it holds would read as how
-            // long that lasts, as in "until 15:30, 12 minutes remaining", and outside working hours or during a meeting
-            // it's only the full interval or zero.
-            button.setAccessibilityLabel(reason == nil ? "bradipo, \(description), \(clock.spokenRemainingTime())"
-                                                       : "bradipo, \(description)")
+            button.toolTip = text.toolTip
+            button.setAccessibilityLabel(text.accessibilityLabel)
         }
-        pauseStatus.isHidden = reason == nil
-        pauseStatus.title = reason ?? ""
-        takeBreak.title = resting ? "Stop \(clock.breakKind.title.capitalized)" : "Take a \(clock.breakKind.title.capitalized)"
-        takeBreak.subtitle = breakActionSubtitle
+        pauseStatus.isHidden = text.pauseStatus == nil
+        pauseStatus.title = text.pauseStatus ?? ""
+        takeBreak.title = text.breakActionTitle
+        takeBreak.subtitle = text.breakActionSubtitle
         takeBreak.action = resting ? #selector(endBreak) : #selector(startBreak(_:))
         takeBreak.isEnabled = resting || clock.canStartBreak
         // While a long break is next, the break action already offers it.
@@ -418,47 +408,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         next.tolerance = 0.1
         RunLoop.main.add(next, forMode: .common)
         timer = next
-    }
-
-    private var meetingDescription: String {
-        switch activity.meetingCause {
-        case .camera: "Camera in use"
-        case .microphone(let app?): "\(app.name) is using the mic"
-        case .microphone(nil), nil: "Mic in use"
-        }
-    }
-
-    /// Says when reminders are back at `start`, seen from `date`: "at 9:00" for the same day, "tomorrow at 9:00",
-    /// "Monday at 9:00" later that week, or "7 December at 9:00" a week or more away.
-    private func outsideWorkingHoursDescription(back start: Date?, from date: Date) -> String {
-        guard let start else { return "Outside working hours" }
-        let when = DayAndTime(of: start, from: date, in: calendar)
-        return "Outside working hours · Back \(when.day.map { "\($0) " } ?? "")at \(when.time)"
-    }
-
-    /// Says when a timed pause ends, seen from `date`: "until 15:30" for the same day, "until tomorrow at 9:00",
-    /// "until Monday at 9:00" later that week, or "until 7 December at 9:00" a week or more away.
-    private func pauseDescription(until end: Date?, from date: Date) -> String {
-        guard let end else { return "Reminders paused" }
-        let when = DayAndTime(of: end, from: date, in: calendar)
-        return "Reminders paused until \(when.day.map { "\($0) at " } ?? "")\(when.time)"
-    }
-
-    private var breakActionSubtitle: String? {
-        guard clock.longBreaksEnabled else { return nil }
-        let remaining = clock.shortBreaksRemaining
-        if clock.phase == .resting && clock.breakKind == .long {
-            return "Next cycle · \(shortBreakCountLabel(remaining))"
-        }
-        if remaining == 0 {
-            let total = clock.shortBreaksBeforeLongBreak
-            return total == 1 ? "Short break taken" : "All \(shortBreakCountLabel(total)) taken"
-        }
-        return "\(shortBreakCountLabel(remaining)) until the long break"
-    }
-
-    private func shortBreakCountLabel(_ count: Int) -> String {
-        "\(count) short \(count == 1 ? "break" : "breaks")"
     }
 
     /// The banner never takes VoiceOver's focus and the sounds are off by default, so this is how VoiceOver tells
@@ -601,7 +550,6 @@ private extension UserDefaults {
 }
 
 extension BreakKind {
-    var title: String { self == .short ? "Short break" : "Long break" }
     /// Where Settings saves the phrases the banner shows for this kind of break.
     var phrasesKey: String { self == .short ? DefaultsKey.shortBreakPhrases : DefaultsKey.longBreakPhrases }
 }
