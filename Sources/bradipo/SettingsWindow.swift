@@ -9,6 +9,8 @@ struct SettingsHost {
     let updater: Updater
     /// The apps whose microphone use doesn't hold breaks, as names by identifier.
     let ignoredApps: Binding<[String: String]>
+    /// The apps that hold a due break while they're in front, as names by identifier.
+    let appsHoldingBreaks: Binding<[String: String]>
     /// Call after saving a change, so the timer and a break on screen pick it up.
     let apply: () -> Void
 }

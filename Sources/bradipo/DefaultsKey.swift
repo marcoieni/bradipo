@@ -24,6 +24,8 @@ enum DefaultsKey {
     static let deferBreaksDuringMeetings = "pauseDuringMeetings"
     static let cameraHoldsBreaks = "cameraHoldsBreaks"
     static let ignoredMeetingApps = "ignoredMeetingApps"
+    /// The apps that hold a due break while they're in front, as names by identifier.
+    static let appsHoldingBreaks = "appsHoldingBreaks"
     static let workingHoursOnly = "workingHoursOnly"
     /// The raw value of `WorkingHours`.
     static let workingHours = "workingHours"

@@ -25,6 +25,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         ignoredApps: Binding { @MainActor [weak self] in self?.ignoredApps ?? [:] } set: { @MainActor [weak self] in
             self?.ignoredApps = $0
         },
+        appsHoldingBreaks: Binding { @MainActor [weak self] in self?.appsHoldingBreaks ?? [:] } set: {
+            @MainActor [weak self] in self?.appsHoldingBreaks = $0
+        },
         apply: { [weak self] in self?.applySettings() }
     ))
     private lazy var overlay = BreakOverlay(onEndBreak: { [weak self] in self?.endBreak() },
@@ -36,8 +39,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// restores the saved pause. They're read once it has started, so that a length counts from then and a moment is
     /// checked against the clock then. Nil from then on.
     private var linksBeforeCountdown: [URL]? = []
-    /// The app that was active last, other than bradipo, which gets the keyboard back after a link.
-    private var previousApp: NSRunningApplication?
     /// A link can come from a web page, which could open it again and again, so one that's turned away is noted here
     /// rather than in an alert.
     private let linkLog = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.marcoieni.bradipo", category: "links")
@@ -65,10 +66,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
     /// Names by identifier, so Settings can list ignored apps that aren't running.
     private var ignoredApps: [String: String] {
-        get { defaults.dictionary(forKey: DefaultsKey.ignoredMeetingApps)?.compactMapValues { $0 as? String } ?? [:] }
+        get { defaults.appNames(forKey: DefaultsKey.ignoredMeetingApps) }
         set {
             defaults.set(newValue, forKey: DefaultsKey.ignoredMeetingApps)
             activity.ignoredMicrophoneApps = Set(newValue.keys)
+            tick()
+        }
+    }
+    /// Names by identifier, so Settings can list the apps that hold breaks while they aren't open.
+    private var appsHoldingBreaks: [String: String] {
+        get { defaults.appNames(forKey: DefaultsKey.appsHoldingBreaks) }
+        set {
+            defaults.set(newValue, forKey: DefaultsKey.appsHoldingBreaks)
+            activity.appsHoldingBreaks = Set(newValue.keys)
             tick()
         }
     }
@@ -110,18 +120,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         clock = BreakTimer(savedIn: defaults, now: ProcessInfo.processInfo.systemUptime)
         super.init()
         activity.ignoredMicrophoneApps = Set(ignoredApps.keys)
-        // Before the app runs, so that a link that launches bradipo knows the app it came from. Launchers such as
-        // Raycast, and menu-bar apps such as bradipo, are accessory apps: the keyboard belongs to the regular app
-        // the person was in.
-        let workspace = NSWorkspace.shared
-        previousApp = workspace.frontmostApplication.flatMap { $0.activationPolicy == .regular ? $0 : nil }
-        workspace.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil,
-                                                 queue: .main) { [weak self] notification in
-            let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
-            MainActor.assumeIsolated {
-                if let app, app.activationPolicy == .regular { self?.previousApp = app }
-            }
-        }
+        activity.appsHoldingBreaks = Set(appsHoldingBreaks.keys)
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -247,9 +246,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// back. A window that takes the keyboard, such as Settings that the link opened or that's in use, keeps it.
     /// `NSApp.hide` isn't an option: it would hide a break on screen too.
     private func returnKeyboard() {
-        guard NSApp.isActive, !showsKeyWindow, let previousApp, !previousApp.isTerminated else { return }
-        NSApp.yieldActivation(to: previousApp)
-        previousApp.activate(from: .current, options: [])
+        guard NSApp.isActive, !showsKeyWindow, let app = activity.appInFront, !app.isTerminated else { return }
+        NSApp.yieldActivation(to: app)
+        app.activate(from: .current, options: [])
     }
 
     /// The break overlay's panels can't become key, so they don't count.
@@ -300,8 +299,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
-        // The tick reads the camera and microphone because `isOpeningOrTrackingMenu` is set. While the menu is closed,
-        // ticks that can't start a break leave them unread, which could leave a break action enabled during a call.
+        // The tick reads the camera and microphone because `isOpeningOrTrackingMenu` is set, unless time away or an
+        // app in front settles the sample first. While the menu is closed, ticks that can't start a break leave them
+        // unread, which could leave a break action enabled during a call.
         tick()
     }
 
@@ -388,7 +388,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .manual: ("pause.fill", NSFont.systemFontSize)
         // At the text's size the moon would be wider than the pause symbol and cover the digits beside the colon.
         case .outsideWorkingHours: ("moon.fill", 9)
-        case .meeting, .unavailable, nil: nil
+        case .meeting, .appInFront, .unavailable, nil: nil
         }
         let icon = menuBarCountdown.isShown(for: clock) ? nil : slothIcon
         if let button = statusItem.button {
@@ -592,6 +592,11 @@ private extension UserDefaults {
 
     var shortBreaks: Int {
         ScheduleLimits.shortBreaks(integer(forKey: DefaultsKey.shortBreaksBeforeLongBreak))
+    }
+
+    /// The apps chosen in a list in Settings, as names by identifier.
+    func appNames(forKey key: String) -> [String: String] {
+        dictionary(forKey: key)?.compactMapValues { $0 as? String } ?? [:]
     }
 }
 

@@ -66,6 +66,8 @@ struct SettingRow: View {
             }
         case .ignoredApps:
             IgnoredApps(ignored: host.ignoredApps)
+        case .appsHoldingBreaks:
+            AppsHoldingBreaks(holding: host.appsHoldingBreaks)
         case .launchAtLogin:
             LoginToggle(login: host.login)
         case .menuBarCountdown:
@@ -652,7 +654,7 @@ private struct GlowSlider: View {
 private struct IgnoredApps: View {
     @Binding var ignored: [String: String]
     @AppStorage(DefaultsKey.deferBreaksDuringMeetings) private var defersBreaks = false
-    @ViewState private var apps = IgnoredAppsSections(recording: [], ignored: [])
+    @ViewState private var apps = AppChoices(candidates: [], chosen: [])
 
     var body: some View {
         rows.disabled(!defersBreaks)
@@ -664,19 +666,11 @@ private struct IgnoredApps: View {
             .onAppear(perform: refresh)
             .onReceive(windowFocus) { _ in refresh() }
             .onChange(of: defersBreaks) { refresh() }
-        ForEach(apps.recording + apps.ignored, id: \.self) { app in
-            Toggle(isOn: Binding { ignored[app.id] != nil } set: { isIgnored in
-                ignored[app.id] = isIgnored ? app.name : nil
-                refresh()
-            }) {
-                Label {
-                    RowLabel(title: app.name, detail: apps.recording.contains(app) ? "Using the microphone" : nil)
-                } icon: {
-                    Image(nsImage: app.icon).resizable().frame(width: 18, height: 18).dimmedWhenDisabled()
-                }
-            }
+        ForEach(apps.candidates + apps.chosen, id: \.self) { app in
+            AppToggle(app: app, detail: apps.candidates.contains(app) ? "Using the microphone" : nil,
+                      chosen: $ignored, onChange: refresh)
         }
-        if defersBreaks && apps.recording.isEmpty && apps.ignored.isEmpty {
+        if defersBreaks && apps.candidates.isEmpty && apps.chosen.isEmpty {
             Text("No apps are using the microphone")
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -686,12 +680,63 @@ private struct IgnoredApps: View {
     /// Reading every audio client is costly, so the list is read when it's shown rather than kept current,
     /// and not at all while nothing can be ignored.
     private func refresh() {
-        let saved = ignored.map { RecordingApp(id: $0.key, name: $0.value) }
-        apps = IgnoredAppsSections(recording: defersBreaks ? MicrophoneMonitor.recordingApps() : [], ignored: saved)
+        apps = AppChoices(candidates: defersBreaks ? MicrophoneMonitor.recordingApps() : [], saved: ignored)
     }
 }
 
-private extension RecordingApp {
+/// The apps that hold breaks and the other open apps, each with a switch that has it hold them.
+private struct AppsHoldingBreaks: View {
+    @Binding var holding: [String: String]
+    @ViewState private var apps = AppChoices(candidates: [], chosen: [])
+
+    var body: some View {
+        RowLabel(.appsHoldingBreaks)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .onAppear(perform: refresh)
+            .onReceive(windowFocus) { _ in refresh() }
+        ForEach(apps.chosen + apps.candidates, id: \.self) { app in
+            AppToggle(app: app, detail: nil, chosen: $holding, onChange: refresh)
+        }
+    }
+
+    /// Someone who opens an app to list it comes back to the window afterwards, so the list is read then and when
+    /// it's shown, rather than kept current.
+    private func refresh() {
+        apps = AppChoices(candidates: ActivityMonitor.openApps(), saved: holding)
+    }
+}
+
+/// A switch that chooses an app, beside the app's icon and name. Choosing the app saves its name under its identifier.
+private struct AppToggle: View {
+    let app: NamedApp
+    let detail: String?
+    /// The chosen apps, as names by identifier.
+    @Binding var chosen: [String: String]
+    /// Called after a change, for the list to move the app between the chosen apps and the ones to choose from.
+    let onChange: () -> Void
+
+    var body: some View {
+        Toggle(isOn: Binding { chosen[app.id] != nil } set: { isChosen in
+            chosen[app.id] = isChosen ? app.name : nil
+            onChange()
+        }) {
+            Label {
+                RowLabel(title: app.name, detail: detail)
+            } icon: {
+                Image(nsImage: app.icon).resizable().frame(width: 18, height: 18).dimmedWhenDisabled()
+            }
+        }
+    }
+}
+
+private extension AppChoices {
+    /// - Parameter saved: The chosen apps as Settings saves them, as names by identifier.
+    init(candidates: [NamedApp], saved: [String: String]) {
+        self.init(candidates: candidates, chosen: saved.map { NamedApp(id: $0.key, name: $0.value) })
+    }
+}
+
+private extension NamedApp {
     var icon: NSImage {
         // An app that isn't installed, or a daemon without an app, gets the generic program icon.
         let path = id.hasPrefix("/") ? id : NSWorkspace.shared.urlForApplication(withBundleIdentifier: id)?.path

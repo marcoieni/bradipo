@@ -3,11 +3,16 @@ import Foundation
 public enum ActivityState: Equatable, Sendable {
     case active
     case meeting
+    /// The app of this name is in front, and it's one that holds breaks, as chosen in Settings. Like a meeting, it
+    /// holds a break that's due and leaves the countdown and a break that's running alone.
+    case appInFront(String)
     case unavailable
 }
 
 public enum PauseReason: Equatable, Sendable {
     case manual, outsideWorkingHours, meeting, unavailable
+    /// The app of this name is in front and holds a break that's due.
+    case appInFront(String)
 }
 
 public enum BreakPhase: Equatable, Sendable {
@@ -105,6 +110,9 @@ public struct BreakTimer: Sendable {
         // dictation or Discord, can keep the microphone running after the meeting app stops recording, a headset's
         // output can keep it running after its input stops, and nothing observes the camera.
         case .meeting: 1
+        // macOS reports another app coming to the front, but not every quit: it posts no notification for an app that
+        // has given up its Dock icon by the time it quits. So a due break rechecks every second, as during a meeting.
+        case .appInFront: 1
         case nil: timeUntilNextDisplayedSecond
         // Resuming from the menu ticks, and notifications report the end of each away state. The app also wakes
         // as working hours begin or end, and the end resets a countdown that's paused by hand. It wakes as well
@@ -119,6 +127,7 @@ public struct BreakTimer: Sendable {
         return switch activity {
         case .active: nil
         case .meeting: remaining == 0 ? .meeting : nil
+        case .appInFront(let name): remaining == 0 ? .appInFront(name) : nil
         case .unavailable: .unavailable
         }
     }
@@ -128,8 +137,9 @@ public struct BreakTimer: Sendable {
         phase == .working && !isManuallyPaused && activity == .active
     }
 
-    /// Whether a tick at `now` would start a break unless a meeting holds it, so the activity sampled for that tick
-    /// decides the break. A break that a meeting holds stays due. `continuousTime` is as for `tick`.
+    /// Whether a tick at `now` would start a break unless a meeting or an app in front holds it, so the activity
+    /// sampled for that tick decides the break. A break that one of them holds stays due. `continuousTime` is as for
+    /// `tick`.
     public func isBreakDue(at now: TimeInterval, withinWorkingHours: Bool = true,
                            continuousTime: TimeInterval? = nil) -> Bool {
         // A trial tick on a copy can't drift from what `tick` does.
@@ -244,10 +254,11 @@ public struct BreakTimer: Sendable {
     /// The break isn't counted toward the cycle, so it's the same kind of break that comes next, also a long one that
     /// was taken while a short one was next. While long breaks are off, the break that comes is short.
     ///
-    /// The countdown to it is the work countdown, so it's held as that is: by a pause, by a meeting once it runs out,
-    /// and it starts over at the full work interval after time away or at the end of working hours, with that kind of
-    /// break still next. A snoozed long break is next like any other, so time away that counts as the long break (see
-    /// `tick`) starts a new cycle instead. Like stopping a break, it reports no transition, as a snooze plays no sound.
+    /// The countdown to it is the work countdown, so it's held as that is: by a pause, by a meeting or an app in front
+    /// once it runs out, and it starts over at the full work interval after time away or at the end of working hours,
+    /// with that kind of break still next. A snoozed long break is next like any other, so time away that counts as
+    /// the long break (see `tick`) starts a new cycle instead. Like stopping a break, it reports no transition, as a
+    /// snooze plays no sound.
     ///
     /// Outside working hours, as the last tick found them, there's no `snoozeLength`. The break isn't counted then
     /// either, but no snooze starts: the work countdown is at its full length, which is what a click that lands just
@@ -293,8 +304,9 @@ public struct BreakTimer: Sendable {
 
     /// Starts a break by hand, of `kind` or else the scheduled one, and does nothing during a break. Otherwise the
     /// activity and working hours sampled for it apply first, as on a tick, and the kind asked for wins even if that
-    /// sample reaches the deadline or ends the meeting that held a break. A meeting, time away or a pause by hand
-    /// still keeps the break from starting, and a long break doesn't start while long breaks are off.
+    /// sample reaches the deadline or ends the meeting that held a break. A meeting, an app in front that holds
+    /// breaks, time away or a pause by hand still keeps the break from starting, and a long break doesn't start while
+    /// long breaks are off.
     ///
     /// Unlike a tick, it reports no transition, as a break started by hand plays no sound. `continuousTime` is as
     /// for `tick`.

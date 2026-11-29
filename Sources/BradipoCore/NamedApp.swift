@@ -1,15 +1,25 @@
 import Foundation
 
-/// A program recording from the microphone, named the way the person knows it:
-/// Discord rather than the Discord Helper process that does the recording.
-public struct RecordingApp: Hashable, Sendable {
-    /// A bundle identifier, or a path for a program without one. Ignoring an app saves it with the name.
+/// An app or another program, named the way the person knows it: Discord rather than the Discord Helper process that
+/// records for it. Settings lists the ones recording from the microphone, to ignore, and the open ones, to hold
+/// breaks while they're in front.
+public struct NamedApp: Hashable, Sendable {
+    /// A bundle identifier, or a path for a program without one. Choosing an app in Settings saves it with the name.
     public let id: String
     public let name: String
 
     public init(id: String, name: String) {
         self.id = id
         self.name = name
+    }
+
+    /// Identifies an app by its bundle identifier, or by its path when it has none, as for a game that's a bare
+    /// executable. Nil for an app with neither, which Settings can't save.
+    /// - Parameter path: Where the app is: its bundle, or its executable for a program outside a bundle.
+    public init?(bundleIdentifier: String?, path: String?, name: String) {
+        // Foundation reports an empty identifier for some bundles without one, which would merge all such apps.
+        guard let id = [bundleIdentifier, path].compactMap(\.self).first(where: { !$0.isEmpty }) else { return nil }
+        self.init(id: id, name: name)
     }
 
     /// Names the program behind an audio process.
@@ -25,9 +35,7 @@ public struct RecordingApp: Hashable, Sendable {
                  lookUpApp: (String) -> (identifier: String?, name: String)) {
         if let executablePath, let appPath = Self.appBundlePath(containing: executablePath) {
             let app = lookUpApp(appPath)
-            // Foundation reports an empty identifier for some bundles without one, which would merge them all.
-            let identifier = app.identifier.flatMap { $0.isEmpty ? nil : $0 }
-            self.init(id: identifier ?? appPath, name: app.name)
+            self.init(bundleIdentifier: app.identifier, path: appPath, name: app.name)
             return
         }
         let executableName = executablePath.flatMap { $0.split(separator: "/").last.map(String.init) }
@@ -54,25 +62,26 @@ public struct RecordingApp: Hashable, Sendable {
 public enum MeetingCause: Equatable, Sendable {
     case camera
     /// Nil if the recording process has neither a readable path nor a bundle ID, for example because it ended.
-    case microphone(RecordingApp?)
+    case microphone(NamedApp?)
 }
 
-/// The two lists for choosing which apps' microphone use doesn't count as a meeting.
-public struct IgnoredAppsSections: Equatable, Sendable {
-    /// Apps using the microphone that aren't ignored, each listed once.
-    public let recording: [RecordingApp]
-    /// Every ignored app, whether it's running or not.
-    public let ignored: [RecordingApp]
+/// The two lists for choosing apps in Settings: the apps to choose from, and the chosen ones. They're the apps using
+/// the microphone and the ignored ones, or the open apps and the ones that hold breaks.
+public struct AppChoices: Equatable, Sendable {
+    /// Apps to choose from that aren't chosen, each listed once.
+    public let candidates: [NamedApp]
+    /// Every chosen app, whether it's running or not.
+    public let chosen: [NamedApp]
 
-    public init(recording: [RecordingApp], ignored: [RecordingApp]) {
-        let ignoredIDs = Set(ignored.map(\.id))
+    public init(candidates: [NamedApp], chosen: [NamedApp]) {
+        let chosenIDs = Set(chosen.map(\.id))
         var listed = Set<String>()
-        // An app can record through several helper processes.
-        self.recording = Self.sorted(recording.filter { !ignoredIDs.contains($0.id) && listed.insert($0.id).inserted })
-        self.ignored = Self.sorted(ignored)
+        // An app can record through several helper processes, or be open more than once, such as two copies of a game.
+        self.candidates = Self.sorted(candidates.filter { !chosenIDs.contains($0.id) && listed.insert($0.id).inserted })
+        self.chosen = Self.sorted(chosen)
     }
 
-    private static func sorted(_ apps: [RecordingApp]) -> [RecordingApp] {
+    private static func sorted(_ apps: [NamedApp]) -> [NamedApp] {
         apps.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 }

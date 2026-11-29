@@ -45,7 +45,7 @@ final class MicrophoneMonitor {
     struct Recorder {
         let process: AudioHardwareProcess
         /// Nil if the process has neither a readable path nor a bundle ID, for example because it ended.
-        let app: RecordingApp?
+        let app: NamedApp?
     }
 
     /// Identifiers of apps whose recording doesn't count. A change applies from the next `recorder` read.
@@ -111,7 +111,7 @@ final class MicrophoneMonitor {
            !devices.contains(where: isRunningMicrophone) { return nil }
         guard let processes = try? AudioHardwareSystem.shared.processes else { return nil }
         for process in processes where Self.usesRunningMicrophone(process) {
-            let app = RecordingApp(process)
+            let app = NamedApp(process)
             if let app, ignoredApps.contains(app.id) { continue }
             cachedRecorder = Recorder(process: process, app: app)
             break
@@ -120,9 +120,9 @@ final class MicrophoneMonitor {
     }
 
     /// Every app recording from a running microphone, ignored or not, with an entry for each recording process.
-    static func recordingApps() -> [RecordingApp] {
+    static func recordingApps() -> [NamedApp] {
         let processes = (try? AudioHardwareSystem.shared.processes) ?? []
-        return processes.filter(usesRunningMicrophone).compactMap(RecordingApp.init)
+        return processes.filter(usesRunningMicrophone).compactMap(NamedApp.init)
     }
 
     private func isRunningMicrophone(_ device: AudioHardwareDevice) -> Bool {
@@ -146,7 +146,7 @@ final class MicrophoneMonitor {
     }
 }
 
-extension RecordingApp {
+extension NamedApp {
     /// Names the app behind an audio process. Core Audio often lists a helper, such as Discord Helper for Discord.
     init?(_ process: AudioHardwareProcess) {
         self.init(executablePath: (try? process.pid).flatMap(Self.executablePath), bundleID: try? process.bundleID) { path in

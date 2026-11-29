@@ -17,8 +17,8 @@ public struct StatusText: Sendable {
     /// What VoiceOver reads for the countdown, such as "bradipo, Work interval, 4 minutes, 47 seconds remaining".
     ///
     /// While something holds the countdown, its reason is what matters. The time it holds would read as how long that
-    /// lasts, as in "until 15:30, 12 minutes remaining", and outside working hours or during a meeting it's only the
-    /// full interval or zero.
+    /// lasts, as in "until 15:30, 12 minutes remaining", and outside working hours, during a meeting or while an app
+    /// in front holds a break it's only the full interval or zero.
     public let accessibilityLabel: String
     /// "Take a Short Break" or "Take a Long Break", whichever is next, or "Stop Short Break" or "Stop Long Break"
     /// during one.
@@ -50,6 +50,7 @@ public struct StatusText: Sendable {
         case .outsideWorkingHours: Self.outsideWorkingHoursDescription(back: nextWorkingHoursBoundary, from: date,
                                                                        in: calendar, locale: locale)
         case .meeting: "\(timer.breakKind.title) due · \(Self.meetingDescription(meetingCause))"
+        case .appInFront(let name): "\(timer.breakKind.title) due · \(name) is in front"
         case .unavailable: "Paused · Mac is away"
         case nil: nil
         }

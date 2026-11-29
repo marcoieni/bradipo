@@ -37,6 +37,11 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
     #expect(heldByAMeeting.pauseReason == .meeting)
     #expect(MenuBarCountdown.always.isShown(for: heldByAMeeting))
 
+    var heldByAnAppInFront = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    heldByAnAppInFront.tick(at: 20 * 60, activity: .appInFront("Factorio"))
+    #expect(heldByAnAppInFront.pauseReason == .appInFront("Factorio"))
+    #expect(MenuBarCountdown.always.isShown(for: heldByAnAppInFront))
+
     var resting = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     resting.startBreak(at: 60, activity: .active)
     #expect(resting.phase == .resting)
@@ -79,6 +84,15 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
     // The break hasn't started, which would show the countdown too.
     #expect(timer.pauseReason == .meeting)
     // The countdown waits at zero, and the break starts as the meeting ends.
+    #expect(MenuBarCountdown.nearBreaks.isShown(for: timer))
+}
+
+@Test func nearBreaksABreakThatAnAppInFrontHoldsKeepsTheCountdown() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 20 * 60, activity: .appInFront("Factorio"))
+    // The break hasn't started, which would show the countdown too.
+    #expect(timer.pauseReason == .appInFront("Factorio"))
+    // The countdown waits at zero, and the break starts as soon as no app that holds breaks is in front.
     #expect(MenuBarCountdown.nearBreaks.isShown(for: timer))
 }
 

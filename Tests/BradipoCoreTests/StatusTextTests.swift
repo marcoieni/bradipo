@@ -39,6 +39,13 @@ private var shortBreakHeldByAMeeting: BreakTimer {
     return timer
 }
 
+/// A short break that's due at the end of a 20-minute work interval, which a game in front holds.
+private var shortBreakHeldByAnAppInFront: BreakTimer {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 20 * 60, activity: .appInFront("Factorio"))
+    return timer
+}
+
 @Test func aPauseUntilResumedSaysOnlyThatRemindersArePaused() {
     // Working hours end meanwhile, but the pause is what holds the countdown.
     #expect(text(paused(until: nil), boundary: moment("2026-11-30T17:00:00+01:00")).statusLine == "Reminders paused")
@@ -122,7 +129,7 @@ private var shortBreakHeldByAMeeting: BreakTimer {
 }
 
 @Test func aBreakThatAnAppOnTheMicrophoneHoldsNamesTheApp() {
-    let discord = RecordingApp(id: "com.hnc.Discord", name: "Discord")
+    let discord = NamedApp(id: "com.hnc.Discord", name: "Discord")
     #expect(text(shortBreakHeldByAMeeting, meeting: .microphone(discord)).statusLine
         == "Short break due · Discord is using the mic")
 }
@@ -141,6 +148,20 @@ private var shortBreakHeldByAMeeting: BreakTimer {
     timer.tick(at: 20, activity: .active)
     timer.tick(at: 20 + 20 * 60, activity: .meeting)
     #expect(text(timer, meeting: .camera).statusLine == "Long break due · Camera in use")
+}
+
+@Test func aBreakThatAnAppInFrontHoldsNamesTheApp() {
+    #expect(text(shortBreakHeldByAnAppInFront).statusLine == "Short break due · Factorio is in front")
+}
+
+@Test func anAppInFrontHoldsNothingBeforeABreakIsDue() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 60, activity: .appInFront("Factorio"))
+    // The countdown runs on, so the menu has nothing to explain, and the menu bar already says the time left.
+    #expect(text(timer, countdown: .always).statusLine == nil)
+    #expect(text(timer).toolTip == "bradipo · Work interval")
+    // With the sloth in the countdown's place, the line says the time left, as it does while any other app is in front.
+    #expect(text(timer, countdown: .never).statusLine == "Work interval · 19:00 left")
 }
 
 @Test func timeAwaySaysTheMacIsAway() {
@@ -203,11 +224,18 @@ private var shortBreakHeldByAMeeting: BreakTimer {
 }
 
 @Test func duringAMeetingTheTooltipAndVoiceOverSayOnlyWhatHoldsTheBreak() {
-    let discord = RecordingApp(id: "com.hnc.Discord", name: "Discord")
+    let discord = NamedApp(id: "com.hnc.Discord", name: "Discord")
     let held = text(shortBreakHeldByAMeeting, meeting: .microphone(discord))
     #expect(held.toolTip == "bradipo · Short break due · Discord is using the mic")
     // The countdown holds at zero, which isn't how long the meeting lasts.
     #expect(held.accessibilityLabel == "bradipo, Short break due · Discord is using the mic")
+}
+
+@Test func whileAnAppInFrontHoldsABreakTheTooltipAndVoiceOverSayOnlyWhatHoldsIt() {
+    let held = text(shortBreakHeldByAnAppInFront)
+    #expect(held.toolTip == "bradipo · Short break due · Factorio is in front")
+    // The countdown holds at zero, which isn't how long the app stays in front.
+    #expect(held.accessibilityLabel == "bradipo, Short break due · Factorio is in front")
 }
 
 @Test func whileTheMacIsAwayTheTooltipAndVoiceOverSaySo() {
@@ -263,6 +291,8 @@ private var shortBreakHeldByAMeeting: BreakTimer {
     // A break that's due has no time left to say.
     #expect(text(shortBreakHeldByAMeeting, countdown: .never, meeting: .camera).statusLine
         == "Short break due · Camera in use")
+    #expect(text(shortBreakHeldByAnAppInFront, countdown: .never).statusLine
+        == "Short break due · Factorio is in front")
 }
 
 @Test func duringASnoozeTheMenusFirstLineSaysWhenTheSnoozedBreakComes() {
@@ -409,6 +439,16 @@ private var shortBreakHeldByAMeeting: BreakTimer {
     // The snooze runs out during a call, which holds the short break it ends in.
     timer.tick(at: 121, activity: .meeting)
     #expect(text(timer, meeting: .camera).toolTip == "bradipo · Short break due · Camera in use")
+}
+
+@Test func anAppInFrontThatHoldsTheBreakASnoozeEndsInIsWhatTheTooltipSays() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 2 * 60,
+                           now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.snoozeBreak(at: 1)
+    // The snooze runs out with a game in front, which holds the short break it ends in.
+    timer.tick(at: 121, activity: .appInFront("Factorio"))
+    #expect(text(timer).toolTip == "bradipo · Short break due · Factorio is in front")
 }
 
 @Test func duringAShortBreakTheSnoozeActionSnoozesIt() {
