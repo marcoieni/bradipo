@@ -47,44 +47,51 @@ public enum BreakShortcut {
     /// - Throws: A `Failure` with what the command said or that it took too long, or else what `Process` reports for a
     ///   launch that fails.
     public static func list(tool: URL = tool, timeout: TimeInterval = 10) throws -> [Shortcut] {
-        let process = Process()
-        process.executableURL = tool
-        process.arguments = ["list", "--show-identifiers"]
-        let output = Pipe()
-        let errors = Pipe()
-        process.standardInput = FileHandle.nullDevice
-        process.standardOutput = output
-        process.standardError = errors
-        let exited = exitSignal(of: process)
-        try process.run()
-        // Waited for on a thread of its own, so that this one can stop waiting at the deadline. A dispatch queue's
-        // thread could be long in coming: the queues start no more threads while some dozens of theirs wait, or while
-        // as many as there are processors are busy, which happens sooner on a machine with few of them.
-        nonisolated(unsafe) var finished: (output: Data, failure: Failure?) = (Data(), nil)
-        let done = DispatchSemaphore(value: 0)
-        Thread {
-            // Written before `done` signals, and read only after it has.
-            finished = finish(process, output: output, errors: errors, exited: exited)
-            done.signal()
-        }.start()
-        if done.wait(timeout: .now() + timeout) == .timedOut {
-            // Settings starts no list while one is under way, so a command that never answered would keep it from
-            // listing the shortcuts again until bradipo relaunches. Killed, it fails the list, and the next one tries
-            // again. It's SIGKILL, as a command can ignore SIGTERM and go on, or exit with success on it, having listed
-            // nothing.
-            if process.isRunning { kill(process.processIdentifier, SIGKILL) }
-            // The list ends only once its command has, as it does when the command answers in time, so that Settings
-            // never has two running.
-            done.wait()
-            // However the command ended, what it listed by then may be short of the shortcuts, and Settings would take
-            // the ones left out for deleted.
-            // `String(format:)` has no locale, so the number reads as in the rest of the log's English, such as 0.5.
-            let seconds = String(format: "%g", timeout)
-            throw Failure(errorDescription: "shortcuts didn't list the shortcuts within \(seconds) seconds.")
+        // Handing the pipes to the process autoreleases them on the thread that lists, as freeing the process can,
+        // which keeps their files open until the thread empties its pool. A thread that lists again and again, such as
+        // a dispatch queue's running block after block, can go long without emptying it, so the list has a pool of its
+        // own, emptied as it returns.
+        try autoreleasepool {
+            let process = Process()
+            process.executableURL = tool
+            process.arguments = ["list", "--show-identifiers"]
+            let output = Pipe()
+            let errors = Pipe()
+            process.standardInput = FileHandle.nullDevice
+            process.standardOutput = output
+            process.standardError = errors
+            let exited = exitSignal(of: process)
+            try process.run()
+            // Waited for on a thread of its own, so that this one can stop waiting at the deadline. A dispatch queue's
+            // thread could be long in coming: the queues start no more threads while some dozens of theirs wait, or
+            // while as many as there are processors are busy, which happens sooner on a machine with few of them.
+            nonisolated(unsafe) var finished: (output: Data, failure: Failure?) = (Data(), nil)
+            let done = DispatchSemaphore(value: 0)
+            Thread {
+                // Written before `done` signals, and read only after it has.
+                finished = finish(process, output: output, errors: errors, exited: exited)
+                done.signal()
+            }.start()
+            if done.wait(timeout: .now() + timeout) == .timedOut {
+                // Settings starts no list while one is under way, so a command that never answered would keep it from
+                // listing the shortcuts again until bradipo relaunches. Killed, it fails the list, and the next one
+                // tries again. It's SIGKILL, as a command can ignore SIGTERM and go on, or exit with success on it,
+                // having listed nothing.
+                if process.isRunning { kill(process.processIdentifier, SIGKILL) }
+                // The list ends only once its command has, as it does when the command answers in time, so that
+                // Settings never has two running.
+                done.wait()
+                // However the command ended, what it listed by then may be short of the shortcuts, and Settings would
+                // take the ones left out for deleted.
+                // `String(format:)` has no locale, so the number reads as in the rest of the log's English,
+                // such as 0.5.
+                let seconds = String(format: "%g", timeout)
+                throw Failure(errorDescription: "shortcuts didn't list the shortcuts within \(seconds) seconds.")
+            }
+            if let failure = finished.failure { throw failure }
+            return shortcuts(listedIn: String(decoding: finished.output, as: UTF8.self))
+                .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
         }
-        if let failure = finished.failure { throw failure }
-        return shortcuts(listedIn: String(decoding: finished.output, as: UTF8.self))
-            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 
     /// What a shortcut is given as its input: a JSON dictionary with the event and the kind of break, in the words that
@@ -98,7 +105,8 @@ public enum BreakShortcut {
     /// `input(for:)` as its input, and what it outputs is discarded. Once it has finished, `finished` is called on
     /// another thread, with what went wrong or with nil.
     ///
-    /// - Returns: The running `shortcuts` command. Nothing needs to keep it.
+    /// - Returns: The running `shortcuts` command. Nothing needs to keep it. Don't set its termination handler, which
+    ///   tells `run` when to call `finished`: `finished` says when the command ends.
     /// - Throws: What `Process` reports for a launch that fails.
     @discardableResult
     public static func run(identifier: String, for event: BreakEvent, tool: URL = tool,

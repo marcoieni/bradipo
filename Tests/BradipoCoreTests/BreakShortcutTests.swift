@@ -246,21 +246,19 @@ final class BreakShortcutCommandTests {
 
     @Test func listingAgainAndAgainOnOneThreadKeepsNoFilesOpen() throws {
         // Unless it's given a termination handler, `Process` announces a command's exit on the run loop of the thread
-        // that started it, which keeps the command and its pipes until it runs, or until the thread ends. A dispatch
-        // queue's thread can list again and again without ever running its run loop, and each list that left its two
-        // pipes open there would bring bradipo closer to opening no more files. So the lists here all run on one
-        // thread, which ends only once the files are counted. Each has an autorelease pool of its own, emptied as it
-        // ends, as a dispatch queue's thread empties one after each block: handing the pipes to `Process` autoreleases
-        // them on the thread that lists, which holds them open until its pool is emptied.
+        // that started it, which keeps the command and its pipes until it runs, or until the thread ends. And handing
+        // the pipes to `Process` autoreleases them on the thread that lists, which holds them open until it empties
+        // its autorelease pool. A dispatch queue's thread can list again and again without doing either, and each list
+        // that left its two pipes open there would bring bradipo closer to opening no more files. So the lists here all
+        // run on one thread, which ends only once the files are counted, and which empties no pool between them: only
+        // `list` itself can let go of each one's pipes.
         let tool = tool("echo 'Pause Music (3)'")
         let before = try openFiles()
         let listing = Handover<(listed: Int, after: Int?)>()
         Thread {
             var listed = 0
             for _ in 0..<50 {
-                autoreleasepool {
-                    if (try? BreakShortcut.list(tool: tool))?.count == 1 { listed += 1 }
-                }
+                if (try? BreakShortcut.list(tool: tool))?.count == 1 { listed += 1 }
             }
             listing.finish((listed, try? openFiles()))
         }.start()
