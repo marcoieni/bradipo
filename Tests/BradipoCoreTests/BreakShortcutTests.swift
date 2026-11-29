@@ -233,9 +233,9 @@ final class BreakShortcutCommandTests {
     }
 
     @Test func aListWhoseCommandCannotStartThrowsWhy() throws {
-        // The command starts on another thread, where its failure to start could go unseen, and the list could come
-        // back empty, or wait for a command that never ran. Settings then can't tell which shortcuts exist, so it
-        // mustn't take the failure for an empty list. There's no command at the path, which `Process` reports.
+        // A list whose command never started could come back empty, or wait for the command to finish. Settings then
+        // can't tell which shortcuts exist, so it mustn't take the failure for an empty list. There's no command at
+        // the path, which `Process` reports.
         let missing = folder.appending(path: "shortcuts")
         let listing = Handover<Result<[Shortcut], any Error>>()
         Thread { listing.finish(Result { try BreakShortcut.list(tool: missing) }) }.start()
@@ -245,13 +245,13 @@ final class BreakShortcutCommandTests {
     }
 
     @Test func listingAgainAndAgainOnOneThreadKeepsNoFilesOpen() throws {
-        // `Process` leaves the command it starts, with its pipes, on the run loop of the thread that started it, which
-        // lets go of them only as it runs, or as the thread ends. A dispatch queue's thread can list again and again
-        // without ever running its run loop, and each list that left its two pipes open there would bring bradipo
-        // closer to opening no more files. So the lists here all run on one thread, which ends only once the files
-        // are counted. Each has an autorelease pool of its own, emptied as it ends, as a dispatch queue's thread
-        // empties one after each block: handing the pipes to `Process` autoreleases them on the thread that lists,
-        // which holds them open until its pool is emptied.
+        // Unless it's given a termination handler, `Process` announces a command's exit on the run loop of the thread
+        // that started it, which keeps the command and its pipes until it runs, or until the thread ends. A dispatch
+        // queue's thread can list again and again without ever running its run loop, and each list that left its two
+        // pipes open there would bring bradipo closer to opening no more files. So the lists here all run on one
+        // thread, which ends only once the files are counted. Each has an autorelease pool of its own, emptied as it
+        // ends, as a dispatch queue's thread empties one after each block: handing the pipes to `Process` autoreleases
+        // them on the thread that lists, which holds them open until its pool is emptied.
         let tool = tool("echo 'Pause Music (3)'")
         let before = try openFiles()
         let listing = Handover<(listed: Int, after: Int?)>()

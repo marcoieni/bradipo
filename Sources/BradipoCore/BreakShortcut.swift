@@ -55,20 +55,8 @@ public enum BreakShortcut {
         process.standardInput = FileHandle.nullDevice
         process.standardOutput = output
         process.standardError = errors
-        // Started on a thread of its own, which ends once it has. `Process` leaves the command, with its pipes, on the
-        // run loop of the thread that starts it, which lets go of them only as it runs, or as the thread ends. A
-        // dispatch queue's thread lives on and never runs its run loop, so each list started there would keep its
-        // pipes open. Nor is it started on the thread that waits for it below, as `waitUntilExit` on the thread that
-        // started a command whose exit has already been seen sleeps some 70 milliseconds before it returns.
-        nonisolated(unsafe) var launch: Result<Void, any Error> = .success(())
-        let launched = DispatchSemaphore(value: 0)
-        Thread {
-            // Written before `launched` signals, and read only after it has.
-            launch = Result { try process.run() }
-            launched.signal()
-        }.start()
-        launched.wait()
-        try launch.get()
+        let exited = exitSignal(of: process)
+        try process.run()
         // Waited for on a thread of its own, so that this one can stop waiting at the deadline. A dispatch queue's
         // thread could be long in coming: the queues start no more threads while some dozens of theirs wait, or while
         // as many as there are processors are busy, which happens sooner on a machine with few of them.
@@ -76,7 +64,7 @@ public enum BreakShortcut {
         let done = DispatchSemaphore(value: 0)
         Thread {
             // Written before `done` signals, and read only after it has.
-            finished = finish(process, output: output, errors: errors)
+            finished = finish(process, output: output, errors: errors, exited: exited)
             done.signal()
         }.start()
         if done.wait(timeout: .now() + timeout) == .timedOut {
@@ -130,17 +118,33 @@ public enum BreakShortcut {
         process.standardInput = input
         process.standardOutput = FileHandle.nullDevice
         process.standardError = errors
+        let exited = exitSignal(of: process)
         try process.run()
         // On a thread of its own rather than a dispatch queue's, as it waits for as long as the shortcut runs. The
         // dispatch queues share some dozens of threads, which shortcuts that never finish could otherwise use up.
-        Thread { finished(finish(process, output: nil, errors: errors).failure) }.start()
+        Thread { finished(finish(process, output: nil, errors: errors, exited: exited).failure) }.start()
         return process
     }
 
-    /// Waits for `process`, which has started, to finish, and returns what it printed to `output` and what went wrong.
-    /// The pipes are read as the process prints, `output` on another thread. A process that has filled a pipe waits for
-    /// room to print more, so one that filled `errors` while `output` was read to its end would never finish.
-    private static func finish(_ process: Process, output: Pipe?, errors: Pipe) -> (output: Data, failure: Failure?) {
+    /// Signals once `process`, which hasn't started yet, has exited, by when its status is final.
+    ///
+    /// `Process` calls its termination handler on a queue that starts a thread whenever one is needed. Without one, it
+    /// announces the exit on the run loop of the thread that started the command instead, which keeps the command and
+    /// its pipes until that run loop runs or the thread ends: a dispatch queue's thread does neither, so each command
+    /// started there would keep its pipes open. And `waitUntilExit`, which runs the run loop of the thread that waits,
+    /// can come back some 70 milliseconds after the exit.
+    private static func exitSignal(of process: Process) -> DispatchSemaphore {
+        let exited = DispatchSemaphore(value: 0)
+        process.terminationHandler = { _ in exited.signal() }
+        return exited
+    }
+
+    /// Waits for `process`, which has started, to finish, as `exited` from `exitSignal(of:)` signals, and returns what
+    /// it printed to `output` and what went wrong. The pipes are read as the process prints, `output` on another
+    /// thread. A process that has filled a pipe waits for room to print more, so one that filled `errors` while
+    /// `output` was read to its end would never finish.
+    private static func finish(_ process: Process, output: Pipe?, errors: Pipe,
+                               exited: DispatchSemaphore) -> (output: Data, failure: Failure?) {
         // Written on the other thread before it leaves the group, and read only once the group has been left.
         nonisolated(unsafe) var printed = Data()
         let reading = DispatchGroup()
@@ -154,7 +158,7 @@ public enum BreakShortcut {
         }
         let said = start(of: errors.fileHandleForReading)
         reading.wait()
-        process.waitUntilExit()
+        exited.wait()
         return (printed, failure(of: process, said: said))
     }
 
