@@ -178,14 +178,16 @@ final class BreakOverlay: NSObject {
     /// The natural size of the banner that names a short break, with a countdown of four characters such as 0:20.
     /// A saved size is that banner's, whatever a break shows. It's one banner for every break, because the banner of a
     /// long break, or of a break of 10 minutes or more, has another width. Measuring the banner of the break at hand
-    /// would give those breaks another scale. Nothing it shows changes, so it's measured once.
+    /// would give those breaks another scale. For the same reason, it names the break in English, whatever bradipo's
+    /// language: "Pausa breve" is wider than "Short break", so a banner resized in English would come back smaller in
+    /// Italian. Nothing it shows changes, so it's measured once.
     ///
     /// It's measured without its buttons, which make a banner at least as wide as they are. Sizes saved before the
     /// banner had buttons are that narrower banner's, so they keep the scale they were dragged to.
     private lazy var titleCardSize: CGSize = {
         // Between breaks, the countdown shows the length of the next one: a short break of 20 seconds here.
         let timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
-        let title = BreakCountdown(timer: timer, phrase: BreakKind.short.title())
+        let title = BreakCountdown(timer: timer, phrase: BreakKind.short.title(in: Locale(identifier: "en")))
         return makeCard(countdown: title, showsButtons: false).fittingSize
     }()
 

@@ -653,12 +653,15 @@ private struct ClickOutside: NSViewRepresentable {
 private struct ShortBreakCount: View {
     let apply: () -> Void
     @AppStorage(DefaultsKey.shortBreaksBeforeLongBreak) private var saved = 0
+    @Environment(\.locale) private var locale
 
     var body: some View {
         let count = Binding { ScheduleLimits.shortBreaks(saved) } set: { saved = ScheduleLimits.shortBreaks($0) }
         LabeledContent {
-            // The field takes any count at once, where the stepper needs a click for each step.
-            TextField(Setting.longBreakFrequency.title(), value: count, format: .number)
+            // The field takes any count at once, where the stepper needs a click for each step. Unlike `Text`, a
+            // field reads and writes its value in the locale of its format, not the view's, so the format takes the
+            // view's: the person's own, in which "1.000" can be one thousand.
+            TextField(Setting.longBreakFrequency.title(), value: count, format: .number.locale(locale))
                 .labelsHidden()
                 .multilineTextAlignment(.trailing)
                 .frame(width: 56)
@@ -683,14 +686,15 @@ private struct WorkingWeek: View {
         RowLabel(.workingHours)
             .frame(maxWidth: .infinity, alignment: .leading)
             .onChange(of: week) { apply() }
-        // The calendar names the days in the person's language, which could put "lundi" among English words.
+        // The calendar only orders the days. Their names are in the language of bradipo's text, with a capital where
+        // the language starts a row with one, as in Italian's "Lunedì", but not in a sentence.
         let names = calendar.weekdayNames()
+        let titles = calendar.weekdayNames(context: .listItem)
         ForEach(weekdays, id: \.self) { weekday in
-            let day = names[weekday - 1]
             LabeledContent {
-                blocks(on: weekday, named: day)
+                blocks(on: weekday, named: names[weekday - 1])
             } label: {
-                RowLabel(title: day, detail: nil)
+                RowLabel(title: titles[weekday - 1], detail: nil)
             }
             .labelStyle(.iconOnly)
             .buttonStyle(.borderless)
@@ -808,8 +812,10 @@ private struct TimeOfDayPicker: NSViewRepresentable {
 
     func updateNSView(_ picker: NSDatePicker, context: Context) {
         context.coordinator.parent = self
-        // Follows a locale set on the view, as SwiftUI's own picker does. Without one, AppKit's picker already takes
-        // the person's language, region and 12- or 24-hour clock.
+        // Follows the view's locale, as SwiftUI's own picker does. Settings gives its views the person's own, so a
+        // time has their 12- or 24-hour clock, as in the menu. Without it, AppKit's picker would take
+        // `Locale.current`, bradipo's language in the person's region, which can have another clock (see
+        // `Locale.own`).
         let locale = context.environment.locale
         if picker.locale != locale { picker.locale = locale }
         picker.isEnabled = context.environment.isEnabled

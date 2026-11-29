@@ -1,22 +1,49 @@
 import Foundation
 
 extension Locale {
-    /// The locale for words that bradipo writes into its own English text, such as the names of days and months, or
-    /// a length that VoiceOver reads. Its language also picks the strings table that the text comes from (see
+    /// The key in `UserDefaults` of the identifier of the person's own language and region, which System Settings
+    /// keeps for every app.
+    private static let ownLocaleKey = "AppleLocale"
+
+    /// The locale for bradipo's own text, and for words that it writes into the text, such as the names of days and
+    /// months, or a length that VoiceOver reads. Its language picks the strings table that the text comes from (see
     /// `String(bradipo:locale:)`).
     ///
-    /// `Locale.current` follows the language set in System Settings, so a date formatted with it could make the menu
-    /// read "Back Freitag at 9:00". This is worked out again at each use, so it follows changes to those settings.
+    /// The language is the one that macOS picks for the app among those its Info.plist lists, which are the languages
+    /// of the strings tables: one chosen for bradipo alone in System Settings, or else the first of them among the
+    /// person's languages, or else English. macOS gives `Locale.current` that language too, but the text is in it
+    /// whatever `Locale.current` says, so a date in another language can't make the menu read "Back Freitag at 9:00".
+    /// The person's own language and region come from "AppleLocale", where System Settings keeps them for every app.
+    /// This is worked out again at each use, so it follows changes to those settings.
     public static var interface: Locale {
-        // With no localizations of its own, the app's bundle offers English, whatever languages the person reads.
-        interface(current: .current, localization: Bundle.main.preferredLocalizations.first ?? "en")
+        // Outside the app, as in the tests, the main bundle lists no languages, and English is what it offers.
+        interface(current: .current, own: UserDefaults.standard.string(forKey: ownLocaleKey),
+                  localization: Bundle.main.preferredLocalizations.first ?? "en")
+    }
+
+    /// The person's own locale: their language and region, with the 12- or 24-hour clock that they chose in System
+    /// Settings, if they chose one. It's for the controls that show or take times and numbers, such as the time
+    /// pickers and the count of short breaks in Settings, so that they keep the person's conventions while the text
+    /// around them is in bradipo's language. macOS gives `Locale.current` bradipo's language in the person's region,
+    /// whose conventions can be another language's: someone who reads French in Canada gets "en_CA", whose 12-hour
+    /// clock shows 21:00 as "9:00 PM", and someone who reads Greek in Cyprus gets "en_CY", which groups thousands with
+    /// a comma, so that "1.000", one thousand in Greek, would read as 1. This is worked out again at each use, so it
+    /// follows changes to those settings.
+    public static var own: Locale {
+        own(current: .current, own: UserDefaults.standard.string(forKey: ownLocaleKey))
     }
 
     /// `current` in the language of `localization`. Dates keep the region's order of day and month where that
     /// language has a form for the region, such as "15. January" for English in Germany, and take the language's own
     /// order where it has none, as English in Japan does. The 12- or 24-hour clock is always the person's own,
     /// whether it comes from the region, from the person's language, or from System Settings.
-    public static func interface(current: Locale, localization: String) -> Locale {
+    ///
+    /// `own` is the identifier of the person's own language and region, such as "fr_CA". An app that lists its
+    /// languages, as bradipo does, gets `current` in its own language instead, with the clock that language has in
+    /// the region: "en_CA" has 12 hours, where French in Canada has 24. Without `own`, `current` is taken to be in the
+    /// person's language, as it is outside the app.
+    public static func interface(current: Locale, own: String? = nil, localization: String) -> Locale {
+        let current = Locale.own(current: current, own: own)
         var language = Language.Components(identifier: localization)
         // Someone who reads that language already keeps their own variant of it, such as "9:00 am" in Australian
         // English.
@@ -32,14 +59,39 @@ extension Locale {
         components.hourCycle = current.hourCycle
         return Locale(components: components)
     }
+
+    /// `current` in the language of `own`, as the person's own locale. `own` is the identifier of the person's own
+    /// language and region, such as "fr_CA". Without it, or when it names no language, `current` is taken to be the
+    /// person's own locale. A clock that the person chose in System Settings is in the components of `current`, which
+    /// have no hour cycle otherwise, so it carries over, and without such a choice, the person's language in the
+    /// region brings its own clock.
+    public static func own(current: Locale, own: String?) -> Locale {
+        guard let own else { return current }
+        let language = Components(identifier: own).languageComponents
+        // A blank identifier, or one with only a region, such as "_IT", says nothing of the person's language. A
+        // blank one would make a locale with the 12-hour clock of English in the US, which shows 21:00 as "9:00 PM".
+        guard language.languageCode != nil else { return current }
+        // Where macOS gave the app the person's own language, `current` is their locale already.
+        guard language.languageCode != current.language.languageCode else { return current }
+        var components = Components(locale: current)
+        components.languageComponents = language
+        return Locale(components: components)
+    }
 }
 
 extension Calendar {
     /// The full names of the days of the week, from Sunday, in the language of `locale` rather than this calendar's
-    /// own.
-    public func weekdayNames(in locale: Locale = .interface) -> [String] {
+    /// own. `context` is where they go: a language can write a name that starts a row of a list with a capital, as
+    /// Italian has "Lunedì", but not one in the middle of a sentence, as in "Aggiungi orari per lunedì".
+    public func weekdayNames(in locale: Locale = .interface,
+                             context: Formatter.Context = .middleOfSentence) -> [String] {
         var calendar = self
         calendar.locale = locale
-        return calendar.standaloneWeekdaySymbols
+        let formatter = DateFormatter()
+        // Setting the locale resets the calendar, so the calendar comes after it.
+        formatter.locale = locale
+        formatter.calendar = calendar
+        formatter.formattingContext = context
+        return formatter.standaloneWeekdaySymbols
     }
 }

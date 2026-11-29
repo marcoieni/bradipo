@@ -2,9 +2,11 @@ import BradipoCore
 import Foundation
 import Testing
 
-/// The folder of the strings tables in the sources, which the tests read as they're written.
-private let resources = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-    .deletingLastPathComponent().appending(path: "Sources/BradipoCore/Resources")
+/// The folder of the package, whose files the tests read as they're written.
+private let package = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+    .deletingLastPathComponent()
+/// The folder of the strings tables in the sources.
+private let resources = package.appending(path: "Sources/BradipoCore/Resources")
 
 /// The strings of a language's `Localizable.strings`, by key.
 func strings(in language: String) throws -> [String: String] {
@@ -65,4 +67,185 @@ func pluralStrings(in language: String) throws -> [String: [String: Any]] {
         == "1000 short breaks until the long break")
     // A count still takes its form for one.
     #expect(String(bradipo: "Next cycle · \(number: 1) short breaks", locale: arabic) == "Next cycle · 1 short break")
+}
+
+/// The languages of the strings tables, by their folders, such as "it" for it.lproj.
+private func languages() throws -> [String] {
+    try FileManager.default.contentsOfDirectory(atPath: resources.path).filter { $0.hasSuffix(".lproj") }
+        .map { String($0.dropLast(".lproj".count)) }
+}
+
+/// The languages that bradipo's English is translated into. The tests of the tables check each of them, so a new one
+/// is checked as Italian is.
+private func translations() throws -> [String] {
+    try languages().filter { $0 != "en" }
+}
+
+/// The type of each argument that a format takes, by its position, such as [1: "@", 2: "@"], or nil where a "%" is
+/// neither an argument nor "%%", a percent sign. A position such as "%2$@" puts an argument elsewhere in a sentence.
+/// The code passes text and numbers as "%@", and an `Int` put in as it is would be "%lld", so another "%", such as
+/// "% i" or "%s", would read an argument that the code doesn't pass, or show something else.
+private func arguments(of format: String) -> [Int: String]? {
+    var next = 0
+    var types: [Int: String] = [:]
+    for match in format.matches(of: /%(?:(\d+)\$)?(@|lld|%)?/) {
+        switch (match.1, match.2) {
+        case (nil, "%"):
+            continue
+        case (let given, let type?) where type != "%":
+            let position: Int
+            if let given {
+                position = Int(given) ?? 0
+            } else {
+                next += 1
+                position = next
+            }
+            // An argument that two places take as different types.
+            if types[position, default: String(type)] != type { return nil }
+            types[position] = String(type)
+        default:
+            return nil
+        }
+    }
+    return types
+}
+
+@Test func everyEnglishStringHasATranslationInEachLanguage() throws {
+    // A string left out would show in English among the words of the language, and one that's no longer English is
+    // unused.
+    for language in try translations() {
+        #expect(Set(try strings(in: language).keys) == Set(try strings(in: "en").keys), "\(language)")
+        #expect(Set(try pluralStrings(in: language).keys) == Set(try pluralStrings(in: "en").keys), "\(language)")
+    }
+}
+
+/// Whether `text` has no words: empty, or only spaces and line breaks.
+private func isBlank(_ text: String) -> Bool {
+    text.allSatisfy(\.isWhitespace)
+}
+
+@Test func noTranslationIsBlank() throws {
+    // A blank string passes for the translation of English that takes no arguments, and would leave a menu item, a
+    // button or a line of the menu without words.
+    let english = try strings(in: "en")
+    let englishCounts = try pluralStrings(in: "en")
+    for language in try translations() {
+        for (key, text) in try strings(in: language) where !isBlank(english[key] ?? "") {
+            #expect(!isBlank(text), "\(language): \(key)")
+        }
+        for (key, entry) in try pluralStrings(in: language) {
+            let englishEntry = englishCounts[key] ?? [:]
+            for (name, value) in entry {
+                if let format = value as? String, !isBlank(englishEntry[name] as? String ?? "") {
+                    #expect(!isBlank(format), "\(language): \(key)")
+                }
+                // The forms of the count. One that English doesn't have, such as few, stands in for English's other.
+                guard let forms = value as? [String: String] else { continue }
+                let englishForms = englishEntry[name] as? [String: String] ?? [:]
+                for (form, text) in forms where !form.hasPrefix("NSString")
+                    && !isBlank(englishForms[form] ?? englishForms["other"] ?? "") {
+                    #expect(!isBlank(text), "\(language): \(key): \(form)")
+                }
+            }
+        }
+    }
+}
+
+@Test func eachTranslationTakesTheArgumentsOfItsEnglish() throws {
+    // The code passes the arguments in the order of the English. A translation can put them elsewhere, by their
+    // positions, but one that it left out, took as another type, or looked for at a position past the last, would
+    // show the wrong thing or crash.
+    let english = try strings(in: "en")
+    for language in try translations() {
+        for (key, text) in try strings(in: language) {
+            if let englishArguments = arguments(of: english[key] ?? ""), !englishArguments.isEmpty {
+                #expect(arguments(of: text) == englishArguments, "\(language): \(key)")
+            } else {
+                // Text that takes no arguments is shown as it is, so its "%" is a percent sign, as in "At 0% the
+                // border disappears.", and an argument or "%%" would show as typed.
+                #expect(text.firstMatch(of: /%(?:\d+\$)?(?:@|lld|%)/) == nil, "\(language): \(key)")
+            }
+        }
+    }
+}
+
+@Test func eachTranslatedCountTakesTheArgumentsOfItsEnglish() throws {
+    let english = try pluralStrings(in: "en")
+    for language in try translations() {
+        for (key, entry) in try pluralStrings(in: language) {
+            let format = try #require(entry["NSStringLocalizedFormatKey"] as? String)
+            // The count is the only argument, and the variable puts it in.
+            #expect(format.contains("%#@breaks@"), "\(language): \(key)")
+            #expect(arguments(of: format.replacingOccurrences(of: "%#@breaks@", with: "")) == [:],
+                    "\(language): \(key)")
+            let forms = try #require(entry["breaks"] as? [String: String])
+            let englishForms = try #require(english[key]?["breaks"] as? [String: String])
+            // The rule, and the type that the code passes the count as.
+            #expect(forms["NSStringFormatSpecTypeKey"] == englishForms["NSStringFormatSpecTypeKey"],
+                    "\(language): \(key)")
+            #expect(forms["NSStringFormatValueTypeKey"] == englishForms["NSStringFormatValueTypeKey"],
+                    "\(language): \(key)")
+            // A language has the forms of a count that it needs, which can be others than English's one and other,
+            // such as few and many, but always has other.
+            #expect(forms["other"] != nil, "\(language): \(key)")
+            for (form, text) in forms where !form.hasPrefix("NSString") {
+                #expect(["zero", "one", "two", "few", "many", "other"].contains(form), "\(language): \(key): \(form)")
+                #expect(arguments(of: text) == arguments(of: englishForms[form] ?? englishForms["other"] ?? ""),
+                        "\(language): \(key): \(form)")
+            }
+        }
+    }
+}
+
+@Test func theCountsOfShortBreaksTakeTheirFormInItalian() {
+    // Italian has a form for one, and for any other count, as English does.
+    let italian = Locale(identifier: "it_IT")
+    #expect(String(bradipo: "\(number: 1) short breaks until the long break", locale: italian)
+        == "1 pausa breve prima della pausa lunga")
+    #expect(String(bradipo: "\(number: 3) short breaks until the long break", locale: italian)
+        == "3 pause brevi prima della pausa lunga")
+    #expect(String(bradipo: "Next cycle · \(number: 1) short breaks", locale: italian)
+        == "Prossimo ciclo · 1 pausa breve")
+}
+
+@Test func anItalianReaderElsewhereGetsItalianText() {
+    // Italian in the US, as when bradipo is chosen to be Italian on a Mac set to English in the US. The table goes by
+    // the language alone, whatever the region and the clock.
+    let locale = Locale.interface(current: Locale(identifier: "it_US"), own: "en_US", localization: "it")
+    #expect(String(bradipo: "Restart Timer", locale: locale) == "Riavvia timer")
+    #expect(String(bradipo: "\(number: 3) short breaks until the long break", locale: locale)
+        == "3 pause brevi prima della pausa lunga")
+    #expect(DurationDraft.title(450, in: locale) == "7 min 30 s")
+}
+
+@Test func everySettingHasItsWordsInEachLanguage() throws {
+    // The lookup stops a debug build at text whose key the English table lacks, but only at text that a test looks
+    // up. Settings shows the title of each section and setting, and a detail under some, and finds them by their
+    // keywords too.
+    let english = Locale(identifier: "en")
+    for language in try languages() {
+        let locale = Locale(identifier: language)
+        let table = try strings(in: language)
+        // Each reads as the language's table has its English. One that missed the table would read in English.
+        for section in SettingsSection.allCases {
+            #expect(section.title(in: locale) == table[section.title(in: english)], "\(language): \(section)")
+        }
+        for setting in Setting.allCases {
+            #expect(setting.title(in: locale) == table[setting.title(in: english)], "\(language): \(setting)")
+            #expect(setting.detail(in: locale) == setting.detail(in: english).flatMap { table[$0] },
+                    "\(language): \(setting)")
+            _ = setting.keywords(in: locale)
+        }
+    }
+}
+
+@Test func theAppOffersTheLanguagesOfTheStringsTables() throws {
+    // macOS picks the app's language from those its Info.plist lists, and the text comes from the table for that
+    // language. A language listed without a table would leave its readers with English text and dates in their
+    // language, and a table without its language listed would never be read.
+    let data = try Data(contentsOf: package.appending(path: "Resources/Info.plist"))
+    let info = try #require(try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
+    #expect(Set(try #require(info["CFBundleLocalizations"] as? [String])) == Set(try languages()))
+    // The language of someone who reads none of them.
+    #expect(info["CFBundleDevelopmentRegion"] as? String == "en")
 }

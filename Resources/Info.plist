@@ -4,6 +4,16 @@
 <dict>
     <key>CFBundleIdentifier</key>
     <string>com.marcoieni.bradipo</string>
+    <!-- The languages of bradipo's strings tables in Sources/BradipoCore/Resources, which macOS picks the app's
+         language from, and lists in System Settings for choosing one for bradipo alone. English is for someone who
+         reads none of them. -->
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>en</string>
+        <string>it</string>
+    </array>
     <key>CFBundleName</key>
     <string>bradipo</string>
     <key>CFBundleExecutable</key>

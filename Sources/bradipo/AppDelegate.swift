@@ -721,6 +721,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let picker = NSDatePicker()
         picker.datePickerStyle = .textFieldAndStepper
         picker.datePickerElements = [.yearMonthDay, .hourMinute]
+        // In the person's own locale, as the time pickers in Settings, so that it has the clock that the menu then
+        // says the pause ends by. AppKit's picker would take `Locale.current`, which can have another (see
+        // `Locale.own`).
+        picker.locale = .own
         // The picker keeps the seconds it starts with, so whole minutes make the pause end as the clock shows the
         // chosen time. It starts at the next full hour, and the next minute is the first that's still to come.
         picker.minDate = calendar.dateInterval(of: .minute, for: date)?.end

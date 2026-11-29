@@ -1,4 +1,5 @@
 import BradipoCore
+import Foundation
 import Testing
 
 @Test func eachLineIsAPhrase() {
@@ -175,4 +176,23 @@ private func initialPhrases(for kind: BreakKind) -> [String] {
     #expect(!initialPhrases(for: .long).contains("Close your eyes"))
     #expect(initialPhrases(for: .long).contains("Get a glass of water"))
     #expect(!initialPhrases(for: .short).contains("Get a glass of water"))
+}
+
+@Test(arguments: [BreakKind.short, .long]) func theItalianIdeasAreAsManyAndFitTheBannerToo(kind: BreakKind) {
+    // An Italian reader whose lists have never been edited gets these instead of the English ones.
+    let italian = Locale(identifier: "it_IT")
+    let text = BreakPhrases.initialText(for: kind, in: italian)
+    let phrases = BreakPhrases.list(text, default: kind.title(in: italian))
+    #expect(phrases.joined(separator: "\n") == text)
+    #expect(phrases.count == initialPhrases(for: kind).count)
+    #expect(phrases.filter { $0.count > 60 } == [])
+    #expect(Set(phrases.map { $0.lowercased() }).count == phrases.count)
+    #expect(Set(phrases).isDisjoint(with: initialPhrases(for: kind)))
+}
+
+@Test func theItalianIdeasStartWithTheReadmesExamples() {
+    let italian = Locale(identifier: "it_IT")
+    #expect(BreakPhrases.initialText(for: .short, in: italian).split(separator: "\n").contains("Chiudi gli occhi"))
+    #expect(BreakPhrases.initialText(for: .long, in: italian).split(separator: "\n")
+        .contains("Prendi un bicchiere d’acqua"))
 }

@@ -1,4 +1,5 @@
 import BradipoCore
+import Foundation
 import Testing
 
 /// The titles that match a query, in the order the search returns them.
@@ -204,4 +205,39 @@ private func highlights(of query: String, in title: String) -> [String]? {
 @Test func searchFindsTheSnoozeSettingByOtherWordsForPuttingABreakOff() {
     // Someone looking for a way to put a break off might not think of the word "snooze".
     #expect(SettingsSearch.results(for: "postpone").settings.map(\.place.setting) == [.snoozeLength])
+}
+
+@Test func anItalianSearchFindsAndHighlightsTheItalianTitles() throws {
+    // The window shows the titles in Italian, so someone types Italian words, and the highlight covers them.
+    let italian = Locale(identifier: "it_IT")
+    let snooze = SettingsSearch.results(for: "posticipo", in: italian).settings
+    #expect(snooze.map(\.place.setting) == [.snoozeLength])
+    let title = try #require(snooze.first?.place.title(in: italian))
+    #expect(title == "Durata del posticipo")
+    #expect(snooze.first?.matches.map { String(title[$0]) } == ["posticipo"])
+    #expect(SettingsSearch.results(for: "suoni", in: italian).sections.map(\.place.section) == [.sounds])
+    // The days of the rows are in Italian too, and found without their accents.
+    #expect(SettingsSearch.results(for: "giovedi", in: italian).settings.map(\.place.setting) == [.workingHours])
+    // The English words aren't what the window shows.
+    #expect(SettingsSearch.results(for: "snooze", in: italian).settings.isEmpty)
+}
+
+@Test func aStraightApostropheFindsTheTypographicOneOfAnItalianTitle() throws {
+    // Italian titles have "’", as in "all’inizio", where a keyboard types "'". The highlight covers the title's own.
+    let italian = Locale(identifier: "it_IT")
+    let found = SettingsSearch.results(for: "all'inizio", in: italian).settings
+    #expect(found.map(\.place.setting) == [.startSound, .startScript, .startShortcut])
+    #expect(found.map(\.place.setting)
+        == SettingsSearch.results(for: "all’inizio", in: italian).settings.map(\.place.setting))
+    let title = try #require(found.first?.place.title(in: italian))
+    #expect(found.first?.matches.map { String(title[$0]) } == ["all’inizio"])
+    // A match after an apostrophe still covers its own letters, and a typographic one finds a straight one too.
+    #expect(highlights(of: "inizio", in: "Suono all’inizio") == ["inizio"])
+    #expect(highlights(of: "dall’orario", in: "Fuori dall'orario") == ["dall'orario"])
+}
+
+@Test func anItalianSearchFindsTheSnoozeSettingByTheWordOfTheMenu() {
+    // The menu and the banner say "Posticipa", where the setting is "Durata del posticipo".
+    #expect(SettingsSearch.results(for: "posticipa", in: Locale(identifier: "it_IT")).settings.map(\.place.setting)
+        == [.snoozeLength])
 }
