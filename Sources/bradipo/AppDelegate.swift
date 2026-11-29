@@ -332,7 +332,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     /// A click can't reach the menu bar behind the lock screen or a screen saver, so it clears a dropped unlock or `didstop`.
-    /// A reopen can come from `open -a` while the person is away, so it only opens the menu.
+    /// A reopen can come from `open -a` while the person is away, so it only calls `openMenu`.
     @objc private func statusItemClicked(_ button: NSStatusBarButton) {
         activity.notePersonPresent()
         openMenu(button)
@@ -357,13 +357,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         // popUp positions the menu content. Leave room for its rounded border.
         anchor.y -= 6
-        // Return the click or reopen event to macOS before entering menu tracking.
+        // Return the click or reopen event to macOS before entering menu tracking. While an alert or a file chooser
+        // waits for an answer, such as the one for Until…, the run loop runs only the modal panel mode. Queued in the
+        // default mode alone, the menu would open by itself once the window is answered, even a window that comes up
+        // after the click, and until then the ticks would read the camera and microphone as for an open menu.
         isOpeningOrTrackingMenu = true
-        perform(#selector(trackMenu(at:)), with: NSValue(point: anchor), afterDelay: 0, inModes: [.default])
+        perform(#selector(trackMenu(at:)), with: NSValue(point: anchor), afterDelay: 0,
+                inModes: [.default, .modalPanel])
     }
 
     @objc private func trackMenu(at position: NSValue) {
         defer { isOpeningOrTrackingMenu = false }
+        // Over a window that waits for an answer, an item that acts at once, such as For 30 Minutes, would act while
+        // it waits. So the window comes forward instead, as `presentFromMenuBar` describes. After a click on the
+        // countdown, macOS 27.2 leaves the keyboard with the app in front until the window is clicked.
+        if let waiting = NSApp.modalWindow {
+            waiting.presentFromMenuBar()
+            return
+        }
         guard let button = statusItem.button else { return }
         button.highlight(true)
         defer { button.highlight(false) }
@@ -888,11 +899,14 @@ extension NSMenu {
 }
 
 extension NSWindow {
+    /// Brings the window to the front on the active Space, and asks to activate.
     /// Call on a window that doesn't hide on deactivation: macOS can turn down the
-    /// menu-bar app's request to activate, so the window is ordered front anyway.
-    /// The Settings… menu item asks to activate as its action starts, before
-    /// this runs, as `showSettings()` explains.
+    /// menu-bar app's request to activate, so the window is ordered front anyway,
+    /// and moves to the active Space, since macOS doesn't switch Spaces for an app
+    /// it doesn't activate. The Settings… menu item asks to activate as its action
+    /// starts, before this runs, as `showSettings()` explains.
     @MainActor func presentFromMenuBar() {
+        collectionBehavior.insert(.moveToActiveSpace)
         makeKeyAndOrderFront(nil)
         NSApp.activate()
         orderFrontRegardless()
