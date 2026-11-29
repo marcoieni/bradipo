@@ -17,7 +17,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
     public var groups: [[Setting]] {
         switch self {
         case .rhythm: [[.workInterval, .shortBreakLength], [.longBreaks, .longBreakLength, .longBreakFrequency]]
-        case .workingHours: [[.workingHoursOnly, .workingHours, .workingDays]]
+        case .workingHours: [[.workingHoursOnly], [.workingHours]]
         case .breakScreen:
             [[.showBanner, .bannerPlacement], [.shortBreakPhrases, .longBreakPhrases], [.accentColor, .glowIntensity],
              [.screenSharing]]
@@ -31,7 +31,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
 /// A row of the settings window. The window takes each row's words and its place from here.
 public enum Setting: CaseIterable, Hashable, Sendable {
     case workInterval, shortBreakLength, longBreaks, longBreakLength, longBreakFrequency
-    case workingHoursOnly, workingHours, workingDays
+    case workingHoursOnly, workingHours
     case showBanner, bannerPlacement, shortBreakPhrases, longBreakPhrases, accentColor, glowIntensity, screenSharing
     case startSound, endSound
     case deferDuringMeetings, ignoredApps
@@ -45,8 +45,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .longBreakLength: "Long break length"
         case .longBreakFrequency: "Short breaks before a long break"
         case .workingHoursOnly: "Remind only during working hours"
-        case .workingHours: "Hours"
-        case .workingDays: "Days"
+        case .workingHours: "Days and hours"
         case .showBanner: "Show the break banner"
         case .bannerPlacement: "Banner size and position"
         case .shortBreakPhrases: "Short break phrases"
@@ -72,8 +71,10 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .workInterval, .shortBreakLength, .longBreakLength: ["Custom"]
         case .longBreakFrequency: ["Long break after", "Long break frequency"]
         case .workingHoursOnly: ["Schedule"]
-        case .workingHours: ["Schedule", "Start", "End", "Time"]
-        case .workingDays: ["Schedule", "Weekdays", "Weekends"]
+        // The rows are named after the days, each with its blocks of hours, and the days without any say Day off.
+        case .workingHours:
+            ["Schedule", "Blocks", "Start", "End", "Time", "Weekdays", "Weekends", "Day off", "Monday", "Tuesday",
+             "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
         case .bannerPlacement: ["Reset on All Displays"]
         case .shortBreakPhrases, .longBreakPhrases: ["Banner text", "Message", "Suggestions", "Ideas", "Exercises"]
         case .accentColor: ["Restore Default Green"]

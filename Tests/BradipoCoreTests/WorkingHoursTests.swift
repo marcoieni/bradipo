@@ -16,6 +16,8 @@ func moment(_ text: String) -> Date {
     try! Date(text, strategy: .iso8601)
 }
 
+private typealias Block = WorkingHours.Block
+
 /// 30 November 2026 is a Monday.
 private let nineToFive = WorkingHours(start: 9 * 60, end: 17 * 60, days: .mondayToFriday)
 
@@ -98,10 +100,202 @@ private let nineToFive = WorkingHours(start: 9 * 60, end: 17 * 60, days: .monday
         == moment("2026-12-01T09:00:00+01:00"))
 }
 
-@Test func withoutDaysThereAreNoHours() {
-    let never = WorkingHours(start: 9 * 60, end: 17 * 60, days: [])
+@Test func aWeekWithoutBlocksHasNoHours() {
+    let never = WorkingHours()
     #expect(!never.contains(moment("2026-11-30T10:00:00+01:00"), in: rome))
     #expect(never.nextBoundary(after: moment("2026-11-30T10:00:00+01:00"), in: rome) == nil)
+}
+
+/// Thursday from 8:00 to 13:00 and from 14:30 to 18:00, with a lunch break between.
+private let splitThursday = WorkingHours([
+    5: [Block(start: 8 * 60, end: 13 * 60), Block(start: 14 * 60 + 30, end: 18 * 60)],
+])
+
+@Test func aDayCanHaveTwoBlocksWithAGapBetweenThem() {
+    #expect(splitThursday.contains(moment("2026-12-03T10:00:00+01:00"), in: rome))
+    // The first block ends at 13:00, and the second doesn't start until 14:30.
+    #expect(!splitThursday.contains(moment("2026-12-03T13:00:00+01:00"), in: rome))
+    #expect(!splitThursday.contains(moment("2026-12-03T14:00:00+01:00"), in: rome))
+    #expect(splitThursday.contains(moment("2026-12-03T14:30:00+01:00"), in: rome))
+    #expect(splitThursday.contains(moment("2026-12-03T17:59:00+01:00"), in: rome))
+    #expect(!splitThursday.contains(moment("2026-12-03T18:00:00+01:00"), in: rome))
+}
+
+@Test func theNextBoundaryWalksThroughASplitDay() {
+    #expect(splitThursday.nextBoundary(after: moment("2026-12-03T10:00:00+01:00"), in: rome)
+        == moment("2026-12-03T13:00:00+01:00"))
+    // The menu says reminders are back then.
+    #expect(splitThursday.nextBoundary(after: moment("2026-12-03T13:00:00+01:00"), in: rome)
+        == moment("2026-12-03T14:30:00+01:00"))
+    #expect(splitThursday.nextBoundary(after: moment("2026-12-03T14:30:00+01:00"), in: rome)
+        == moment("2026-12-03T18:00:00+01:00"))
+    // After the second block, the next hours are the first block a week later.
+    #expect(splitThursday.nextBoundary(after: moment("2026-12-03T18:00:00+01:00"), in: rome)
+        == moment("2026-12-10T08:00:00+01:00"))
+}
+
+@Test func eachDayHasItsOwnHours() {
+    // Monday from 9:00 to 17:00, and Tuesday from 13:00 to 20:00.
+    let hours = WorkingHours([
+        2: [Block(start: 9 * 60, end: 17 * 60)],
+        3: [Block(start: 13 * 60, end: 20 * 60)],
+    ])
+    #expect(hours.contains(moment("2026-11-30T10:00:00+01:00"), in: rome))
+    #expect(!hours.contains(moment("2026-11-30T18:00:00+01:00"), in: rome))
+    #expect(!hours.contains(moment("2026-12-01T10:00:00+01:00"), in: rome))
+    #expect(hours.contains(moment("2026-12-01T18:00:00+01:00"), in: rome))
+    #expect(hours.nextBoundary(after: moment("2026-11-30T17:00:00+01:00"), in: rome)
+        == moment("2026-12-01T13:00:00+01:00"))
+}
+
+@Test func aDayWithoutBlocksIsADayOff() {
+    var hours = WorkingHours.default
+    // Wednesday.
+    hours[weekday: 4] = []
+    #expect(!hours.contains(moment("2026-12-02T12:00:00+01:00"), in: rome))
+    // From Tuesday evening, the hours begin again on Thursday.
+    #expect(hours.nextBoundary(after: moment("2026-12-01T17:00:00+01:00"), in: rome)
+        == moment("2026-12-03T09:00:00+01:00"))
+}
+
+@Test func theNextDaysBlocksFollowAnOvernightBlock() {
+    // Friday from 22:00 to 6:00, and Saturday from 10:00 to 14:00.
+    let hours = WorkingHours([
+        6: [Block(start: 22 * 60, end: 6 * 60)],
+        7: [Block(start: 10 * 60, end: 14 * 60)],
+    ])
+    // Early on Saturday is in Friday's block.
+    #expect(hours.contains(moment("2026-12-05T05:00:00+01:00"), in: rome))
+    #expect(!hours.contains(moment("2026-12-05T08:00:00+01:00"), in: rome))
+    #expect(hours.nextBoundary(after: moment("2026-12-05T06:00:00+01:00"), in: rome)
+        == moment("2026-12-05T10:00:00+01:00"))
+    #expect(hours.contains(moment("2026-12-05T11:00:00+01:00"), in: rome))
+    // Saturday's own block doesn't run into the night.
+    #expect(!hours.contains(moment("2026-12-05T23:00:00+01:00"), in: rome))
+}
+
+@Test func blocksOnNextDaysCanOverlapPastMidnight() {
+    // Friday from 22:00 to 6:00, and Saturday from 5:00 to 9:00, so both run from 5:00 to 6:00 on Saturday.
+    let hours = WorkingHours([6: [Block(start: 22 * 60, end: 6 * 60)], 7: [Block(start: 5 * 60, end: 9 * 60)]])
+    #expect(!hours.contains(moment("2026-12-04T21:59:00+01:00"), in: rome))
+    #expect(hours.contains(moment("2026-12-04T22:00:00+01:00"), in: rome))
+    #expect(hours.contains(moment("2026-12-05T04:59:00+01:00"), in: rome))
+    #expect(hours.contains(moment("2026-12-05T05:00:00+01:00"), in: rome))
+    #expect(hours.contains(moment("2026-12-05T05:30:00+01:00"), in: rome))
+    // Once Friday's block ends, Saturday's goes on.
+    #expect(hours.contains(moment("2026-12-05T06:00:00+01:00"), in: rome))
+    #expect(hours.contains(moment("2026-12-05T08:59:00+01:00"), in: rome))
+    #expect(!hours.contains(moment("2026-12-05T09:00:00+01:00"), in: rome))
+}
+
+@Test func outsideTheHoursTheNextBoundaryIsWhereABlockBegins() {
+    // Friday from 8:00 to 13:00, and from 22:00 to 6:00 on Saturday. Thursday is a day off. Outside working hours, the
+    // menu says reminders are back at the next boundary.
+    let fridays = WorkingHours([6: [Block(start: 8 * 60, end: 13 * 60), Block(start: 22 * 60, end: 6 * 60)]])
+    // At 3:00 on Friday, 6:00 comes sooner than 8:00, but Friday's night block ends at 6:00 on Saturday.
+    #expect(!fridays.contains(moment("2026-12-04T03:00:00+01:00"), in: rome))
+    #expect(fridays.nextBoundary(after: moment("2026-12-04T03:00:00+01:00"), in: rome)
+        == moment("2026-12-04T08:00:00+01:00"))
+    // Between the blocks, as during a lunch break.
+    #expect(!fridays.contains(moment("2026-12-04T15:00:00+01:00"), in: rome))
+    #expect(fridays.nextBoundary(after: moment("2026-12-04T15:00:00+01:00"), in: rome)
+        == moment("2026-12-04T22:00:00+01:00"))
+}
+
+@Test func touchingBlocksActAsOne() {
+    // Monday from 9:00 to 13:00 and from 13:00 to 17:00.
+    let hours = WorkingHours([
+        2: [Block(start: 9 * 60, end: 13 * 60), Block(start: 13 * 60, end: 17 * 60)],
+    ])
+    #expect(hours.contains(moment("2026-11-30T12:59:00+01:00"), in: rome))
+    #expect(hours.contains(moment("2026-11-30T13:00:00+01:00"), in: rome))
+    // Nothing changes at 13:00, but it's still the next boundary. The app wakes then to find the hours still on,
+    // so the work interval goes on.
+    #expect(hours.nextBoundary(after: moment("2026-11-30T10:00:00+01:00"), in: rome)
+        == moment("2026-11-30T13:00:00+01:00"))
+    #expect(hours.nextBoundary(after: moment("2026-11-30T13:00:00+01:00"), in: rome)
+        == moment("2026-11-30T17:00:00+01:00"))
+    // Before the hours, the next boundary is where they begin, as the menu says.
+    #expect(hours.nextBoundary(after: moment("2026-11-30T08:00:00+01:00"), in: rome)
+        == moment("2026-11-30T09:00:00+01:00"))
+}
+
+@Test func overlappingBlocksActAsOne() {
+    // Monday from 9:00 to 13:00 and from 12:00 to 17:00.
+    let hours = WorkingHours([
+        2: [Block(start: 9 * 60, end: 13 * 60), Block(start: 12 * 60, end: 17 * 60)],
+    ])
+    #expect(hours.contains(moment("2026-11-30T12:30:00+01:00"), in: rome))
+    // After the first block ends, the second goes on.
+    #expect(hours.contains(moment("2026-11-30T13:00:00+01:00"), in: rome))
+    #expect(!hours.contains(moment("2026-11-30T17:00:00+01:00"), in: rome))
+    // The second block's start and the first one's end are boundaries where nothing changes.
+    #expect(hours.nextBoundary(after: moment("2026-11-30T10:00:00+01:00"), in: rome)
+        == moment("2026-11-30T12:00:00+01:00"))
+    #expect(hours.nextBoundary(after: moment("2026-11-30T12:00:00+01:00"), in: rome)
+        == moment("2026-11-30T13:00:00+01:00"))
+    #expect(hours.nextBoundary(after: moment("2026-11-30T13:00:00+01:00"), in: rome)
+        == moment("2026-11-30T17:00:00+01:00"))
+    // Once they end, the hours are back a week later.
+    #expect(hours.nextBoundary(after: moment("2026-11-30T17:00:00+01:00"), in: rome)
+        == moment("2026-12-07T09:00:00+01:00"))
+}
+
+@Test func addingHoursToADayOffAddsNineToFive() {
+    var hours = WorkingHours.default
+    // Saturday.
+    hours.addBlock(on: 7)
+    #expect(hours[weekday: 7] == [Block(start: 9 * 60, end: 17 * 60)])
+}
+
+@Test func addedHoursStartAnHourAfterTheDaysLastBlockAndLastAnHour() {
+    var hours = WorkingHours([5: [Block(start: 8 * 60, end: 13 * 60)]])
+    hours.addBlock(on: 5)
+    #expect(hours[weekday: 5]
+        == [Block(start: 8 * 60, end: 13 * 60), Block(start: 14 * 60, end: 15 * 60)])
+    // The block just added is now the day's last.
+    hours.addBlock(on: 5)
+    #expect(hours[weekday: 5].last == Block(start: 16 * 60, end: 17 * 60))
+}
+
+@Test func addedHoursFollowTheLastBlockInTheListRatherThanTheLatest() {
+    // The afternoon block was added first. Settings lists the blocks in that order, with the add button beside
+    // the last one, which is the one the new block follows.
+    var hours = WorkingHours([
+        5: [Block(start: 14 * 60, end: 18 * 60), Block(start: 8 * 60, end: 12 * 60)],
+    ])
+    hours.addBlock(on: 5)
+    #expect(hours[weekday: 5].last == Block(start: 13 * 60, end: 14 * 60))
+}
+
+@Test func addedHoursGoRoundTheClockPastMidnight() {
+    var hours = WorkingHours([6: [Block(start: 22 * 60, end: 23 * 60 + 30)]])
+    hours.addBlock(on: 6)
+    // An hour after 23:30, the clock shows 0:30, which is early on the block's own day.
+    #expect(hours[weekday: 6].last == Block(start: 30, end: 90))
+}
+
+@Test func removingABlockKeepsTheDaysOthers() {
+    var hours = WorkingHours([5: [Block(start: 8 * 60, end: 13 * 60), Block(start: 14 * 60, end: 18 * 60)]])
+    hours.removeBlock(at: 0, on: 5)
+    #expect(hours[weekday: 5] == [Block(start: 14 * 60, end: 18 * 60)])
+}
+
+@Test func removingABlockThatIsGoneRemovesNothing() {
+    // Settings removes a block by its place in the day, and the hours can have changed since it showed them. Friday's
+    // block means Thursday's isn't the week's last, so only the missing index keeps it.
+    var hours = WorkingHours([5: [Block(start: 8 * 60, end: 13 * 60)], 6: [Block(start: 9 * 60, end: 17 * 60)]])
+    hours.removeBlock(at: 1, on: 5)
+    #expect(hours[weekday: 5] == [Block(start: 8 * 60, end: 13 * 60)])
+    #expect(hours[weekday: 6] == [Block(start: 9 * 60, end: 17 * 60)])
+}
+
+@Test func theWeeksLastBlockStays() {
+    // Hours without blocks would read back as the default, Monday to Friday from 9:00 to 17:00, in place of these
+    // Saturday ones, and without a block reminders would never come back.
+    var hours = WorkingHours([7: [Block(start: 10 * 60, end: 14 * 60)]])
+    hours.removeBlock(at: 0, on: 7)
+    #expect(hours[weekday: 7] == [Block(start: 10 * 60, end: 14 * 60)])
 }
 
 @Test func hoursAreAnHourShorterWhenTheClocksGoForward() {

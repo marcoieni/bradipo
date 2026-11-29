@@ -34,11 +34,11 @@ extension Locale {
 }
 
 extension Calendar {
-    /// The names of the days of the week, from Sunday, in the language of `locale` rather than this calendar's own:
-    /// short ones, as for a checkbox, and full ones, as VoiceOver reads them.
-    public func weekdayNames(in locale: Locale = .interface) -> (short: [String], full: [String]) {
+    /// The full names of the days of the week, from Sunday, in the language of `locale` rather than this calendar's
+    /// own.
+    public func weekdayNames(in locale: Locale = .interface) -> [String] {
         var calendar = self
         calendar.locale = locale
-        return (calendar.shortStandaloneWeekdaySymbols, calendar.standaloneWeekdaySymbols)
+        return calendar.standaloneWeekdaySymbols
     }
 }

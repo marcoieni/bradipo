@@ -57,9 +57,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// Nil while reminders run at all hours.
     private var workingHours: WorkingHours? {
         guard defaults.bool(forKey: DefaultsKey.workingHoursOnly) else { return nil }
-        return WorkingHours(start: ScheduleLimits.timeOfDay(defaults.integer(forKey: DefaultsKey.workingHoursStart)),
-                            end: ScheduleLimits.timeOfDay(defaults.integer(forKey: DefaultsKey.workingHoursEnd)),
-                            days: ScheduleLimits.workingDays(defaults.integer(forKey: DefaultsKey.workingDays)))
+        return WorkingHours(rawValue: defaults.string(forKey: DefaultsKey.workingHours) ?? "")
     }
     private func withinWorkingHours(at date: Date) -> Bool {
         workingHours?.contains(date, in: calendar) ?? true
@@ -77,6 +75,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var continuousTime: TimeInterval { Double(clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)) / 1_000_000_000 }
 
     override init() {
+        // A build run outside its app saves its defaults under its own name.
+        defaults.migrateWorkingHours(savedIn: Bundle.main.bundleIdentifier ?? ProcessInfo.processInfo.processName,
+                                     to: DefaultsKey.workingHours)
         defaults.register(defaults: [
             DefaultsKey.workSeconds: 20 * 60, DefaultsKey.breakSeconds: 20,
             DefaultsKey.longBreaksEnabled: true, DefaultsKey.longBreakSeconds: Int(BreakTimer.defaultLongBreakDuration),
@@ -84,8 +85,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             DefaultsKey.showBreakBanner: true, DefaultsKey.deferBreaksDuringMeetings: true,
             DefaultsKey.shortBreakPhrases: BreakPhrases.initialText(for: .short),
             DefaultsKey.longBreakPhrases: BreakPhrases.initialText(for: .long),
-            DefaultsKey.workingHoursStart: 9 * 60, DefaultsKey.workingHoursEnd: 17 * 60,
-            DefaultsKey.workingDays: DaysOfWeek.mondayToFriday.rawValue,
+            DefaultsKey.workingHours: WorkingHours.default.rawValue,
         ])
         clock = BreakTimer(workDuration: defaults.duration(forKey: DefaultsKey.workSeconds),
                            breakDuration: defaults.duration(forKey: DefaultsKey.breakSeconds),
@@ -359,6 +359,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let time = clock.formattedRemainingTime
         let resting = clock.phase == .resting
         // Outside working hours nothing else ticks, and a countdown that's held within them resets as they end.
+        // Where blocks touch or overlap, the tick at a boundary between them finds the hours still on, so it changes
+        // nothing. Outside them, the next boundary is always where they begin, so it says when reminders are back.
         let boundary = clock.timeUntilNextTick == nil ? workingHours?.nextBoundary(after: date, in: calendar) : nil
         let text = StatusText(for: clock, meetingCause: activity.meetingCause, nextWorkingHoursBoundary: boundary,
                               at: date, in: calendar)

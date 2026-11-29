@@ -107,9 +107,17 @@ private func highlights(of query: String, in title: String) -> [String]? {
 }
 
 @Test func searchFindsTheWorkingHoursAsASchedule() {
-    #expect(SettingsSearch.results(for: "schedule").settings.map(\.place.setting)
-        == [.workingHoursOnly, .workingHours, .workingDays])
-    #expect(SettingsSearch.results(for: "weekends").settings.map(\.place.setting) == [.workingDays])
+    #expect(SettingsSearch.results(for: "schedule").settings.map(\.place.setting) == [.workingHoursOnly, .workingHours])
+    #expect(SettingsSearch.results(for: "weekends").settings.map(\.place.setting) == [.workingHours])
+}
+
+@Test func searchFindsTheWorkingHoursByWhatTheirRowsSay() {
+    // Each day's row is named after the day, and one without hours says Day off.
+    #expect(SettingsSearch.results(for: "thursday").settings.map(\.place.setting) == [.workingHours])
+    #expect(SettingsSearch.results(for: "day off").settings.map(\.place.setting) == [.workingHours])
+    // The hours of a day come in blocks. A keyword is found by any part of it, so the singular finds them too.
+    #expect(SettingsSearch.results(for: "blocks").settings.map(\.place.setting) == [.workingHours])
+    #expect(SettingsSearch.results(for: "block").settings.map(\.place.setting) == [.workingHours])
 }
 
 @Test func searchFindsTheBannerPhrasesAsItsText() {

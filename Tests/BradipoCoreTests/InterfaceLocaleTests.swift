@@ -34,14 +34,12 @@ private func whenFriday(from date: Date, in locale: Locale) -> DayAndTime {
     #expect(whenFriday(from: newYearsEve, in: locale).day == "15. January 2027")
     // The 24-hour clock, with no leading zero for the hour.
     #expect(whenFriday(from: wednesdayEvening, in: locale).time == "9:00")
-    // The Days row's calendar has the person's own locale, so it names the days in German. Its names start from
-    // Sunday, so Monday's is at index 1.
+    // The calendar of the day rows in Working Hours has the person's own locale, so it names the days in German. Its
+    // names start from Sunday, so Monday's is at index 1.
     var german = rome
     german.locale = Locale(identifier: "de_DE")
-    #expect(german.shortStandaloneWeekdaySymbols[1] == "Mo")
-    #expect(german.weekdayNames(in: locale).short[1] == "Mon")
-    // What VoiceOver calls the checkbox, which in German is "Montag".
-    #expect(german.weekdayNames(in: locale).full[1] == "Monday")
+    #expect(german.standaloneWeekdaySymbols[1] == "Montag")
+    #expect(german.weekdayNames(in: locale)[1] == "Monday")
 }
 
 @Test func anItalianRegionKeepsItsClock() {
@@ -53,8 +51,8 @@ private func whenFriday(from date: Date, in locale: Locale) -> DayAndTime {
     #expect(whenFriday(from: wednesdayEvening, in: locale).time == "9:00")
     var italian = rome
     italian.locale = Locale(identifier: "it_IT")
-    #expect(italian.shortStandaloneWeekdaySymbols[1] == "lun")
-    #expect(italian.weekdayNames(in: locale).short[1] == "Mon")
+    #expect(italian.standaloneWeekdaySymbols[1] == "lunedì")
+    #expect(italian.weekdayNames(in: locale)[1] == "Monday")
 }
 
 @Test func englishInTheUSStaysAsItIs() {
