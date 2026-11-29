@@ -35,8 +35,9 @@ jobs:
           if-no-files-found: error
       - run: ./scripts/package-dmg.sh
       - run: ./scripts/package-tarball.sh
-      # Check for Updates refuses an app whose signature or version is wrong, so
-      # check before publishing.
+      # Check for Updates refuses an app whose signature, version or identifier
+      # is wrong, and the disk image should hold the same app, so check the app
+      # in both files before publishing.
       - run: ./scripts/verify-archive.sh "${GITHUB_REF_NAME#v}"
       - name: Publish the release
         env:

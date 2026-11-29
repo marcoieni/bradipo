@@ -1,10 +1,13 @@
 #!/bin/sh
 # Usage: scripts/verify-archive.sh [MAJOR.MINOR.PATCH]
-# Checks the app in .build/bradipo.tar.gz from scripts/package-tarball.sh
-# before a release publishes it, since Check for Updates refuses an app whose
-# signature isn't valid or whose version isn't the release's. Without an
-# argument, it expects the version in Resources/Info.plist, which
-# scripts/build-app.sh keeps without one.
+# Checks the app in both files a release publishes, before publishing them:
+# .build/bradipo.tar.gz from scripts/package-tarball.sh, which the Terminal
+# command in README.md and Check for Updates install, and
+# .build/bradipo-<version>.dmg from scripts/package-dmg.sh, which Homebrew and
+# Finder users install. Check for Updates refuses an app whose signature isn't
+# valid or whose version or identifier isn't the one it expects, and users of
+# the disk image should get the same app. Without an argument, it expects the
+# version in Resources/Info.plist, which scripts/build-app.sh keeps without one.
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -23,32 +26,79 @@ if [ -z "$commit" ] && [ -e .git ]; then
     commit=$(git rev-parse --verify 'HEAD^{commit}')
 fi
 
-stage=$(mktemp -d)
-trap 'rm -rf "$stage"' EXIT
-tar -xzf .build/bradipo.tar.gz -C "$stage"
-app=$stage/bradipo.app
-info=$app/Contents/Info.plist
+# Checks the app at $1, which came from the file $2.
+check_app() {
+    app=$1 payload=$2
+    if ! codesign --verify --strict "$app"; then
+        echo "The app in $payload doesn't have a valid signature" >&2
+        exit 1
+    fi
+    check_key CFBundleShortVersionString version "$version"
+    # Settings links to this commit, and an app left from another build has another.
+    check_key BradipoGitCommit commit "$commit"
+    # Installed copies only accept an update with their own identifier, so it
+    # must never change.
+    check_key CFBundleIdentifier identifier com.marcoieni.bradipo
+}
 
-if ! codesign --verify --strict "$app"; then
-    echo "The app in .build/bradipo.tar.gz doesn't have a valid signature" >&2
-    exit 1
-fi
-found=$(plutil -extract CFBundleShortVersionString raw -o - "$info" 2>/dev/null) || found=
-if [ "$found" != "$version" ]; then
-    echo "The app in .build/bradipo.tar.gz has version ${found:-(none)}, expected $version" >&2
-    exit 1
-fi
-# Settings links to this commit, and an app left from another build has another.
-found=$(plutil -extract BradipoGitCommit raw -o - "$info" 2>/dev/null) || found=
-if [ "$found" != "$commit" ]; then
-    echo "The app in .build/bradipo.tar.gz has commit ${found:-(none)}, expected ${commit:-(none)}" >&2
-    exit 1
-fi
+# Fails unless the key $1 in the app's Info.plist, called $2 in the message, is $3.
+check_key() {
+    found=$(plutil -extract "$1" raw -o - "$app/Contents/Info.plist" 2>/dev/null) || found=
+    if [ "$found" != "$3" ]; then
+        echo "The app in $payload has $2 ${found:-(none)}, expected ${3:-(none)}" >&2
+        exit 1
+    fi
+}
+
+# hdiutil sometimes fails to attach or detach on GitHub's macOS runners too
+# (actions/runner-images#7522), so give it a few tries.
+retry_hdiutil() {
+    attempt=1
+    until hdiutil "$@" >/dev/null; do
+        [ "$attempt" -lt 3 ] || return 1
+        attempt=$((attempt + 1))
+        sleep 5
+    done
+}
+
+stage=$(mktemp -d)
+volume=$stage/volume
+attached=
+# The disk image is mounted inside the stage. On exit, detach it before
+# removing the stage, and keep the stage if that fails, so rm never reaches
+# into the volume.
+cleanup() {
+    if [ -n "$attached" ] && ! retry_hdiutil detach "$volume"; then
+        echo "Couldn't detach the disk image at $volume, so $stage is left in place" >&2
+        return
+    fi
+    rm -rf "$stage"
+}
+trap cleanup EXIT
+
+tar -xzf .build/bradipo.tar.gz -C "$stage"
+check_app "$stage/bradipo.app" .build/bradipo.tar.gz
 # tar copies a quarantine stored in the archive onto the app it extracts, so
 # the Terminal command would install a quarantined app. package-tarball.sh
 # leaves extended attributes out of the archive, which avoids that.
-if quarantine=$(xattr -p com.apple.quarantine "$app" 2>/dev/null); then
+if quarantine=$(xattr -p com.apple.quarantine "$stage/bradipo.app" 2>/dev/null); then
     echo "The app in .build/bradipo.tar.gz is quarantined: $quarantine" >&2
     exit 1
 fi
-echo "Verified bradipo $version in .build/bradipo.tar.gz"
+
+# Attach read-only, since the check only reads the volume, and hidden from
+# Finder, so a local run doesn't show it.
+dmg=.build/bradipo-$version.dmg
+if ! retry_hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$volume" "$dmg"; then
+    echo "Couldn't attach $dmg" >&2
+    exit 1
+fi
+attached=1
+check_app "$volume/bradipo.app" "$dmg"
+# Installing from the disk image means dragging the app onto this shortcut.
+found=$(readlink "$volume/Applications") || found=
+if [ "$found" != /Applications ]; then
+    echo "The Applications shortcut in $dmg points to ${found:-(nothing)}, expected /Applications" >&2
+    exit 1
+fi
+echo "Verified bradipo $version in .build/bradipo.tar.gz and $dmg"
