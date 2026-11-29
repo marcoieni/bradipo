@@ -618,7 +618,10 @@ private struct WorkingWeek: View {
 
 /// A time of day in minutes after midnight. The picker shows it on a day in GMT, which never changes its clocks,
 /// so it can't land on a time that the local clocks skip today.
-private struct TimeOfDayPicker: View {
+///
+/// It's AppKit's picker, set up as SwiftUI's `DatePicker` sets up the one it wraps. SwiftUI labels only the date field,
+/// and doesn't give access to the stepper beside it, which VoiceOver also stops on.
+private struct TimeOfDayPicker: NSViewRepresentable {
     private static let calendar = {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = .gmt
@@ -627,15 +630,51 @@ private struct TimeOfDayPicker: View {
     let title: String
     @Binding var minutes: Int
 
-    var body: some View {
-        DatePicker(title, selection: Binding {
-            Date(timeIntervalSinceReferenceDate: TimeInterval(minutes * 60))
-        } set: { date in
-            let time = Self.calendar.dateComponents([.hour, .minute], from: date)
-            minutes = (time.hour ?? 0) * 60 + (time.minute ?? 0)
-        }, displayedComponents: .hourAndMinute)
-        .labelsHidden()
-        .environment(\.timeZone, .gmt)
+    func makeCoordinator() -> Coordinator {
+        Coordinator(self)
+    }
+
+    func makeNSView(context: Context) -> NSDatePicker {
+        let picker = NSDatePicker()
+        picker.datePickerElements = .hourMinute
+        picker.presentsCalendarOverlay = true
+        picker.timeZone = .gmt
+        // As wide as its time, rather than as wide as the row lets it be.
+        picker.setContentHuggingPriority(.defaultHigh, for: .horizontal)
+        picker.target = context.coordinator
+        picker.action = #selector(Coordinator.dateChanged(_:))
+        // Makes the stepper, for the label to reach it from the first update.
+        picker.sizeToFit()
+        return picker
+    }
+
+    func updateNSView(_ picker: NSDatePicker, context: Context) {
+        context.coordinator.parent = self
+        // The window's language and region, which also bring the 12- or 24-hour clock.
+        let locale = context.environment.locale
+        var calendar = context.environment.calendar
+        calendar.timeZone = .gmt
+        if picker.locale != locale { picker.locale = locale }
+        if picker.calendar != calendar { picker.calendar = calendar }
+        picker.isEnabled = context.environment.isEnabled
+        let date = Date(timeIntervalSinceReferenceDate: TimeInterval(minutes * 60))
+        if picker.dateValue != date { picker.dateValue = date }
+        // The title can change while the picker stays, so it's labeled on each update.
+        picker.setAccessibilityLabelIncludingStepper(title)
+    }
+
+    @MainActor
+    final class Coordinator: NSObject {
+        var parent: TimeOfDayPicker
+
+        init(_ parent: TimeOfDayPicker) {
+            self.parent = parent
+        }
+
+        @objc func dateChanged(_ picker: NSDatePicker) {
+            let time = TimeOfDayPicker.calendar.dateComponents([.hour, .minute], from: picker.dateValue)
+            parent.minutes = (time.hour ?? 0) * 60 + (time.minute ?? 0)
+        }
     }
 }
 
