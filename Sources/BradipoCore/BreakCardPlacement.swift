@@ -20,8 +20,17 @@ public struct BreakCardPlacement {
         }
     }
 
+    /// Where cards keep their placements. Tests keep theirs in memory, so they leave no preferences file behind.
+    /// A class, because placements made from the same store see each other's saves.
+    public protocol Store: AnyObject {
+        func array(forKey defaultName: String) -> [Any]?
+        func set(_ value: Any?, forKey defaultName: String)
+        func removeObject(forKey defaultName: String)
+        func dictionaryRepresentation() -> [String: Any]
+    }
+
     private static let keyPrefix = "breakCardPosition."
-    private let defaults: UserDefaults
+    private let defaults: any Store
     private let key: String
     private let visibleFrame: CGRect
     private let defaultSize: CGSize
@@ -35,7 +44,7 @@ public struct BreakCardPlacement {
     ///   - titleCardSize: The natural size it would have if it named the kind of break instead. Nil for a card
     ///     that does name it.
     public init(displayID: String, visibleFrame: CGRect, cardSize: CGSize, titleCardSize: CGSize? = nil,
-                defaults: UserDefaults = .standard) {
+                defaults: any Store = UserDefaults.standard) {
         self.defaults = defaults
         key = Self.keyPrefix + displayID
         self.visibleFrame = visibleFrame
@@ -51,7 +60,7 @@ public struct BreakCardPlacement {
         length > 0 && titleLength > 0 ? length / titleLength : 1
     }
 
-    public static func resetAll(in defaults: UserDefaults = .standard) {
+    public static func resetAll(in defaults: any Store = UserDefaults.standard) {
         for key in defaults.dictionaryRepresentation().keys where key.hasPrefix(keyPrefix) {
             defaults.removeObject(forKey: key)
         }
@@ -59,7 +68,7 @@ public struct BreakCardPlacement {
 
     /// Whether a saved placement differs from the default one. The card that names the kind of break says so
     /// for every card, because saved sizes are its own.
-    public static func canReset(in defaults: UserDefaults = .standard, visibleFrames: [String: CGRect],
+    public static func canReset(in defaults: any Store = UserDefaults.standard, visibleFrames: [String: CGRect],
                                 titleCardSize: () -> CGSize) -> Bool {
         lazy var size = titleCardSize()
         for (key, value) in defaults.dictionaryRepresentation() where key.hasPrefix(keyPrefix) {
@@ -152,3 +161,5 @@ public struct BreakCardPlacement {
         return frame
     }
 }
+
+extension UserDefaults: BreakCardPlacement.Store {}
