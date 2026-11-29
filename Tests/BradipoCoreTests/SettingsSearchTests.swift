@@ -138,6 +138,15 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(SettingsSearch.results(for: "block").settings.map(\.place.setting) == [.workingHours])
 }
 
+@Test func searchFindsTheMenuBarCountdownByTheIconThatReplacesIt() {
+    // Someone after an icon in place of the countdown looks for the icon, which the title doesn't mention.
+    #expect(SettingsSearch.results(for: "icon").settings.map(\.place.setting) == [.menuBarCountdown])
+    #expect(SettingsSearch.results(for: "sloth").settings.map(\.place.setting) == [.menuBarCountdown])
+    #expect(SettingsSearch.results(for: "hide").settings.map(\.place.setting) == [.menuBarCountdown])
+    // The pop-up's choices find it too.
+    #expect(SettingsSearch.results(for: "never").settings.map(\.place.setting) == [.menuBarCountdown])
+}
+
 @Test func searchFindsTheBannerPhrasesAsItsText() {
     // The phrases are what the banner says, but their titles name the breaks rather than the banner.
     #expect(SettingsSearch.results(for: "banner text").settings.map(\.place.setting)

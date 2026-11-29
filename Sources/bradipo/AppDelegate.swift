@@ -8,7 +8,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private let menu = NSMenu()
     private var isOpeningOrTrackingMenu = false
-    private let pauseStatus = NSMenuItem()
+    private let statusLine = NSMenuItem()
     private let takeBreak = NSMenuItem()
     /// Shown during a break while snoozes are on.
     private let snooze = NSMenuItem(title: "", action: #selector(snoozeBreak), keyEquivalent: "")
@@ -41,10 +41,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// A link can come from a web page, which could open it again and again, so one that's turned away is noted here
     /// rather than in an alert.
     private let linkLog = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.marcoieni.bradipo", category: "links")
-    /// Drawn over the countdown's colon while reminders are paused or it's outside working hours. It's a subview
-    /// because AppKit places an `.imageOverlaps` button image without the status item's padding, so it lands left of
-    /// the digits, and a wide image shifts the digits instead.
+    /// Drawn over the countdown's colon, or over the sloth in the countdown's place, while reminders are paused or it's
+    /// outside working hours. It's a subview because AppKit places an `.imageOverlaps` button image without the status
+    /// item's padding, so it lands left of the digits, and a wide image shifts the digits instead.
     private let stateSymbol = ClickThroughImageView()
+    /// The sloth as the icon that takes the countdown's place in the menu bar, and dimmed as the countdown is behind
+    /// the state symbol. Nil without the image, as in a build run outside its app.
+    private let slothIcon = NSImage(named: "Sloth.png").map {
+        (plain: $0.menuBarIcon(opacity: 1), dimmed: $0.menuBarIcon(opacity: 0.3))
+    }
 
     private let defaults = UserDefaults.standard
     private var deferBreaksDuringMeetings: Bool { defaults.bool(forKey: DefaultsKey.deferBreaksDuringMeetings) }
@@ -53,6 +58,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func sampleActivity(readDevices: Bool) -> ActivityState {
         activity.sample(detectMeetings: deferBreaksDuringMeetings, includingCamera: cameraHoldsBreaks,
                         readDevices: readDevices)
+    }
+    /// Without the sloth's image the countdown always shows, as an empty status item would leave no way to the menu.
+    private var menuBarCountdown: MenuBarCountdown {
+        slothIcon == nil ? .always : MenuBarCountdown(saved: defaults.string(forKey: DefaultsKey.menuBarCountdown))
     }
     /// Names by identifier, so Settings can list ignored apps that aren't running.
     private var ignoredApps: [String: String] {
@@ -129,8 +138,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             stateSymbol.setAccessibilityElement(false)
             stateSymbol.isHidden = true
             button.addSubview(stateSymbol)
-            // A link that launches bradipo skips the peek, so that what it asks for shows at once.
-            if linksBeforeCountdown == [], let peek = SlothPeek(button: button) {
+            // A link that launches bradipo skips the peek, so that what it asks for shows at once. The peek ends by
+            // making way for the countdown, which is sure to be there only if it always shows: what could put the
+            // sloth there instead, such as a saved pause or working hours, isn't known until the countdown starts.
+            if linksBeforeCountdown == [], menuBarCountdown == .always, let peek = SlothPeek(button: button) {
                 startupPeek = peek
                 button.toolTip = "bradipo · Starting work interval"
                 button.setAccessibilityLabel("bradipo, starting work interval, \(clock.spokenRemainingTime())")
@@ -255,8 +266,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func buildMenu() {
         menu.delegate = self
         menu.autoenablesItems = false
-        pauseStatus.isEnabled = false
-        menu.addItem(pauseStatus)
+        statusLine.isEnabled = false
+        menu.addItem(statusLine)
 
         resume.target = self
         menu.addItem(resume)
@@ -370,8 +381,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // Where blocks touch or overlap, the tick at a boundary between them finds the hours still on, so it changes
         // nothing. Outside them, the next boundary is always where they begin, so it says when reminders are back.
         let boundary = clock.timeUntilNextTick == nil ? workingHours?.nextBoundary(after: date, in: calendar) : nil
-        let text = StatusText(for: clock, meetingCause: activity.meetingCause, nextWorkingHoursBoundary: boundary,
-                              at: date, in: calendar)
+        let text = StatusText(for: clock, menuBarCountdown: menuBarCountdown, meetingCause: activity.meetingCause,
+                              nextWorkingHoursBoundary: boundary, at: date, in: calendar)
         let paused = clock.isManuallyPaused
         let symbol: (name: String, size: CGFloat)? = switch clock.pauseReason {
         case .manual: ("pause.fill", NSFont.systemFontSize)
@@ -379,25 +390,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .outsideWorkingHours: ("moon.fill", 9)
         case .meeting, .unavailable, nil: nil
         }
+        let icon = menuBarCountdown.isShown(for: clock) ? nil : slothIcon
         if let button = statusItem.button {
-            button.title = time
-            if symbol != nil {
-                // The colon would show through the symbol, such as between the pause symbol's bars.
-                let title = button.attributedTitle.withForegroundColor(.tertiaryLabelColor)
-                title.addAttribute(.foregroundColor, value: NSColor.clear, range: (time as NSString).range(of: ":"))
-                button.attributedTitle = title
+            if let icon {
+                button.title = ""
+                button.image = symbol == nil ? icon.plain : icon.dimmed
+                button.imagePosition = .imageOnly
+                stateSymbol.frame = button.bounds
+            } else {
+                button.image = nil
+                button.imagePosition = .noImage
+                button.title = time
+                if symbol != nil {
+                    // The colon would show through the symbol, such as between the pause symbol's bars.
+                    let title = button.attributedTitle.withForegroundColor(.tertiaryLabelColor)
+                    title.addAttribute(.foregroundColor, value: NSColor.clear, range: (time as NSString).range(of: ":"))
+                    button.attributedTitle = title
+                }
+                // The title is monospaced, so in m:ss the colon sits half a character left of center.
+                let halfCharacter = button.attributedTitle.size().width / CGFloat(time.count) / 2
+                stateSymbol.frame = button.bounds.offsetBy(dx: time.count == 4 ? -halfCharacter : 0, dy: 0)
             }
             stateSymbol.symbolConfiguration = symbol.map { .init(pointSize: $0.size, weight: .bold) }
             stateSymbol.image = symbol.flatMap { NSImage(systemSymbolName: $0.name, accessibilityDescription: nil) }
             stateSymbol.isHidden = symbol == nil
-            // The title is monospaced, so in m:ss the colon sits half a character left of center.
-            let halfCharacter = button.attributedTitle.size().width / CGFloat(time.count) / 2
-            stateSymbol.frame = button.bounds.offsetBy(dx: time.count == 4 ? -halfCharacter : 0, dy: 0)
             button.toolTip = text.toolTip
             button.setAccessibilityLabel(text.accessibilityLabel)
         }
-        pauseStatus.isHidden = text.pauseStatus == nil
-        pauseStatus.title = text.pauseStatus ?? ""
+        statusLine.isHidden = text.statusLine == nil
+        statusLine.title = text.statusLine ?? ""
         takeBreak.title = text.breakActionTitle
         takeBreak.subtitle = text.breakActionSubtitle
         takeBreak.action = resting ? #selector(endBreak) : #selector(startBreak(_:))
@@ -606,6 +627,18 @@ extension NSAttributedString {
         let text = NSMutableAttributedString(attributedString: self)
         text.addAttribute(.foregroundColor, value: color, range: NSRange(location: 0, length: text.length))
         return text
+    }
+}
+
+private extension NSImage {
+    /// The image at the height of a menu-bar icon, drawn at `opacity`.
+    func menuBarIcon(opacity: CGFloat) -> NSImage {
+        let height: CGFloat = 18
+        let size = NSSize(width: (height * self.size.width / self.size.height).rounded(), height: height)
+        return NSImage(size: size, flipped: false) { [self] bounds in
+            draw(in: bounds, from: .zero, operation: .sourceOver, fraction: opacity)
+            return true
+        }
     }
 }
 

@@ -68,6 +68,8 @@ struct SettingRow: View {
             IgnoredApps(ignored: host.ignoredApps)
         case .launchAtLogin:
             LoginToggle(login: host.login)
+        case .menuBarCountdown:
+            MenuBarCountdownPicker(apply: host.apply)
         case .version:
             LabeledContent { Text(About.version) } label: { RowLabel(setting) }
         case .updates:
@@ -707,5 +709,23 @@ private struct LoginToggle: View {
         }
         .onAppear(perform: login.refresh)
         .onReceive(windowFocus) { _ in login.refresh() }
+    }
+}
+
+private struct MenuBarCountdownPicker: View {
+    let apply: () -> Void
+    @AppStorage(DefaultsKey.menuBarCountdown) private var saved = MenuBarCountdown.always
+
+    var body: some View {
+        LabeledContent {
+            Picker(Setting.menuBarCountdown.title, selection: $saved) {
+                ForEach(MenuBarCountdown.allCases, id: \.self) { Text($0.title).tag($0) }
+            }
+            .labelsHidden()
+            .fixedSize()
+        } label: {
+            RowLabel(.menuBarCountdown)
+        }
+        .onChange(of: saved) { apply() }
     }
 }

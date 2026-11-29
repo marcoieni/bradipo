@@ -9,11 +9,12 @@ private let mondayAfternoon = moment("2026-11-30T14:00:00+01:00")
 private let british = Locale(identifier: "en_GB")
 
 /// The text for `timer` in Rome at `date`, in British English. `boundary` is the next working-hours boundary, which the
-/// app works out from the hours chosen in Settings.
-private func text(_ timer: BreakTimer, meeting: MeetingCause? = nil, boundary: Date? = nil,
-                  at date: Date = mondayAfternoon) -> StatusText {
-    StatusText(for: timer, meetingCause: meeting, nextWorkingHoursBoundary: boundary, at: date, in: rome,
-               locale: british)
+/// app works out from the hours chosen in Settings. `countdown` is when the menu bar shows the countdown, which is
+/// always unless Settings chooses otherwise.
+private func text(_ timer: BreakTimer, countdown: MenuBarCountdown = .always, meeting: MeetingCause? = nil,
+                  boundary: Date? = nil, at date: Date = mondayAfternoon) -> StatusText {
+    StatusText(for: timer, menuBarCountdown: countdown, meetingCause: meeting, nextWorkingHoursBoundary: boundary,
+               at: date, in: rome, locale: british)
 }
 
 /// The 20-minute work interval that bradipo starts with, paused by hand until `end`, or until it's resumed if that's
@@ -40,97 +41,97 @@ private var shortBreakHeldByAMeeting: BreakTimer {
 
 @Test func aPauseUntilResumedSaysOnlyThatRemindersArePaused() {
     // Working hours end meanwhile, but the pause is what holds the countdown.
-    #expect(text(paused(until: nil), boundary: moment("2026-11-30T17:00:00+01:00")).pauseStatus == "Reminders paused")
+    #expect(text(paused(until: nil), boundary: moment("2026-11-30T17:00:00+01:00")).statusLine == "Reminders paused")
 }
 
 @Test func aPauseThatEndsLaterTheSameDaySaysTheTimeAlone() {
     // Working hours end later, but the pause is what holds the countdown.
     #expect(text(paused(until: moment("2026-11-30T15:30:00+01:00")), boundary: moment("2026-11-30T17:00:00+01:00"))
-        .pauseStatus == "Reminders paused until 15:30")
+        .statusLine == "Reminders paused until 15:30")
 }
 
 @Test func aPauseThatEndsTheNextDaySaysTomorrow() {
     // Working hours end before then, but the pause is what holds the countdown.
     #expect(text(paused(until: moment("2026-12-01T09:00:00+01:00")), boundary: moment("2026-11-30T17:00:00+01:00"))
-        .pauseStatus == "Reminders paused until tomorrow at 9:00")
+        .statusLine == "Reminders paused until tomorrow at 9:00")
 }
 
 @Test func aPauseThatEndsPartWayThroughAMinuteSaysTheSecond() {
     // A link can end a pause at 15:30:59, which "until 15:30" would make seem over from 15:30 on.
     let status = text(paused(until: moment("2026-11-30T15:30:59+01:00")))
-    #expect(status.pauseStatus == "Reminders paused until 15:30:59")
+    #expect(status.statusLine == "Reminders paused until 15:30:59")
     #expect(status.toolTip == "bradipo · Reminders paused until 15:30:59")
     #expect(status.accessibilityLabel == "bradipo, Reminders paused until 15:30:59")
     // With a day, the seconds follow "at" just the same.
-    #expect(text(paused(until: moment("2026-12-01T09:00:30+01:00"))).pauseStatus
+    #expect(text(paused(until: moment("2026-12-01T09:00:30+01:00"))).statusLine
         == "Reminders paused until tomorrow at 9:00:30")
 }
 
 @Test func aPauseThatEndsTwoToSixDaysAheadSaysTheWeekday() {
     // From Friday, Monday is three days ahead.
     #expect(text(paused(until: moment("2026-11-30T09:00:00+01:00")), at: moment("2026-11-27T17:00:00+01:00"))
-        .pauseStatus == "Reminders paused until Monday at 9:00")
+        .statusLine == "Reminders paused until Monday at 9:00")
 }
 
 @Test func aPauseThatEndsAWeekOrMoreAwaySaysTheDate() {
     // On a Monday, "Monday at 9:00" would read as today.
-    #expect(text(paused(until: moment("2026-12-07T09:00:00+01:00"))).pauseStatus
+    #expect(text(paused(until: moment("2026-12-07T09:00:00+01:00"))).statusLine
         == "Reminders paused until 7 December at 9:00")
     // In another year, the date has its year.
     #expect(text(paused(until: moment("2027-01-04T09:00:00+01:00")), at: moment("2026-12-28T14:00:00+01:00"))
-        .pauseStatus == "Reminders paused until 4 January 2027 at 9:00")
+        .statusLine == "Reminders paused until 4 January 2027 at 9:00")
 }
 
 @Test func outsideWorkingHoursWithoutAStartToComeSaysNoMore() {
     // The app finds no boundary when working hours neither begin nor end in the next two weeks.
-    #expect(text(outsideWorkingHours, boundary: nil).pauseStatus == "Outside working hours")
+    #expect(text(outsideWorkingHours, boundary: nil).statusLine == "Outside working hours")
 }
 
 @Test func outsideWorkingHoursThatBeginLaterTheSameDaySaysTheTimeAlone() {
     let mondayMorning = moment("2026-11-30T07:00:00+01:00")
-    #expect(text(outsideWorkingHours, boundary: moment("2026-11-30T09:00:00+01:00"), at: mondayMorning).pauseStatus
+    #expect(text(outsideWorkingHours, boundary: moment("2026-11-30T09:00:00+01:00"), at: mondayMorning).statusLine
         == "Outside working hours · Back at 9:00")
 }
 
 @Test func outsideWorkingHoursThatBeginTheNextDaySaysTomorrow() {
     let mondayEvening = moment("2026-11-30T17:00:00+01:00")
-    #expect(text(outsideWorkingHours, boundary: moment("2026-12-01T09:00:00+01:00"), at: mondayEvening).pauseStatus
+    #expect(text(outsideWorkingHours, boundary: moment("2026-12-01T09:00:00+01:00"), at: mondayEvening).statusLine
         == "Outside working hours · Back tomorrow at 9:00")
 }
 
 @Test func outsideWorkingHoursThatBeginTwoToSixDaysAheadSaysTheWeekday() {
     // From Friday evening, hours from Monday to Friday begin again on Monday.
     let fridayEvening = moment("2026-12-04T17:00:00+01:00")
-    #expect(text(outsideWorkingHours, boundary: moment("2026-12-07T09:00:00+01:00"), at: fridayEvening).pauseStatus
+    #expect(text(outsideWorkingHours, boundary: moment("2026-12-07T09:00:00+01:00"), at: fridayEvening).statusLine
         == "Outside working hours · Back Monday at 9:00")
 }
 
 @Test func outsideWorkingHoursThatBeginAWeekOrMoreAwaySaysTheDate() {
     // Hours on Mondays alone begin again a week after they end.
     let mondayEvening = moment("2026-11-30T17:00:00+01:00")
-    #expect(text(outsideWorkingHours, boundary: moment("2026-12-07T09:00:00+01:00"), at: mondayEvening).pauseStatus
+    #expect(text(outsideWorkingHours, boundary: moment("2026-12-07T09:00:00+01:00"), at: mondayEvening).statusLine
         == "Outside working hours · Back 7 December at 9:00")
     // In another year, the date has its year.
     let mondayEveningInDecember = moment("2026-12-28T17:00:00+01:00")
     #expect(text(outsideWorkingHours, boundary: moment("2027-01-04T09:00:00+01:00"), at: mondayEveningInDecember)
-        .pauseStatus == "Outside working hours · Back 4 January 2027 at 9:00")
+        .statusLine == "Outside working hours · Back 4 January 2027 at 9:00")
 }
 
 @Test func aBreakThatTheCameraHoldsSaysSo() {
-    #expect(text(shortBreakHeldByAMeeting, meeting: .camera).pauseStatus == "Short break due · Camera in use")
+    #expect(text(shortBreakHeldByAMeeting, meeting: .camera).statusLine == "Short break due · Camera in use")
 }
 
 @Test func aBreakThatAnAppOnTheMicrophoneHoldsNamesTheApp() {
     let discord = RecordingApp(id: "com.hnc.Discord", name: "Discord")
-    #expect(text(shortBreakHeldByAMeeting, meeting: .microphone(discord)).pauseStatus
+    #expect(text(shortBreakHeldByAMeeting, meeting: .microphone(discord)).statusLine
         == "Short break due · Discord is using the mic")
 }
 
 @Test func aBreakThatAnUnknownAppOnTheMicrophoneHoldsSaysTheMicIsInUse() {
     // The recording process can end before it's named.
-    #expect(text(shortBreakHeldByAMeeting, meeting: .microphone(nil)).pauseStatus == "Short break due · Mic in use")
+    #expect(text(shortBreakHeldByAMeeting, meeting: .microphone(nil)).statusLine == "Short break due · Mic in use")
     // A meeting with no cause recorded reads the same.
-    #expect(text(shortBreakHeldByAMeeting, meeting: nil).pauseStatus == "Short break due · Mic in use")
+    #expect(text(shortBreakHeldByAMeeting, meeting: nil).statusLine == "Short break due · Mic in use")
 }
 
 @Test func aLongBreakThatAMeetingHoldsSaysItsALongBreak() {
@@ -139,26 +140,27 @@ private var shortBreakHeldByAMeeting: BreakTimer {
     timer.startBreak(at: 0, activity: .active)
     timer.tick(at: 20, activity: .active)
     timer.tick(at: 20 + 20 * 60, activity: .meeting)
-    #expect(text(timer, meeting: .camera).pauseStatus == "Long break due · Camera in use")
+    #expect(text(timer, meeting: .camera).statusLine == "Long break due · Camera in use")
 }
 
 @Test func timeAwaySaysTheMacIsAway() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.tick(at: 60, activity: .unavailable)
-    #expect(text(timer).pauseStatus == "Paused · Mac is away")
+    #expect(text(timer).statusLine == "Paused · Mac is away")
 }
 
-@Test func nothingHoldsARunningCountdown() {
+@Test func whileTheCountdownAlwaysShowsAndNothingHoldsItTheMenuHasNoFirstLine() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.tick(at: 60, activity: .active)
-    #expect(text(timer).pauseStatus == nil)
+    // Nothing holds the countdown, and the menu bar already says the time left.
+    #expect(text(timer, countdown: .always).statusLine == nil)
     // A call before the deadline doesn't hold the countdown, and nor does a pause by hand during a break, which the
     // timer ignores.
     timer.tick(at: 120, activity: .meeting)
-    #expect(text(timer, meeting: .camera).pauseStatus == nil)
+    #expect(text(timer, countdown: .always, meeting: .camera).statusLine == nil)
     timer.startBreak(at: 120, activity: .active)
     timer.setManuallyPaused(true, at: 125)
-    #expect(text(timer).pauseStatus == nil)
+    #expect(text(timer, countdown: .always).statusLine == nil)
 }
 
 @Test func duringTheWorkIntervalTheTooltipAndVoiceOverSayItsTheWorkInterval() {
@@ -213,6 +215,64 @@ private var shortBreakHeldByAMeeting: BreakTimer {
     timer.tick(at: 60, activity: .unavailable)
     #expect(text(timer).toolTip == "bradipo · Paused · Mac is away")
     #expect(text(timer).accessibilityLabel == "bradipo, Paused · Mac is away")
+}
+
+@Test func whileTheSlothCanTakeTheCountdownsPlaceTheMenusFirstLineSaysTheTimeLeft() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 15 * 60 + 13, activity: .active)
+    // The menu bar pads the same time to 04:47.
+    #expect(text(timer, countdown: .never).statusLine == "Work interval · 4:47 left")
+    #expect(text(timer, countdown: .nearBreaks).statusLine == "Work interval · 4:47 left")
+    // As in the menu bar, the minutes go past an hour.
+    let long = BreakTimer(workDuration: 75 * 60 + 30, breakDuration: 20, now: 0)
+    #expect(text(long, countdown: .never).statusLine == "Work interval · 75:30 left")
+}
+
+@Test func duringABreakTheMenusFirstLineSaysTheBreaksTimeLeft() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, longBreakDuration: 5 * 60, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.tick(at: 8, activity: .active)
+    #expect(text(timer, countdown: .never).statusLine == "Short break · 0:12 left")
+    timer.endBreak(at: 8)
+    timer.startBreak(.long, at: 8, activity: .active)
+    #expect(text(timer, countdown: .never).statusLine == "Long break · 5:00 left")
+}
+
+@Test func nearBreaksTheMenuKeepsItsFirstLineWhileTheMenuBarShowsTheCountdown() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    // The menu can be open as the countdown comes into the menu bar at 1:00. A line that left then would move every
+    // item below it up, under a pointer that was about to click one.
+    timer.tick(at: 20 * 60 - 61, activity: .active)
+    #expect(!MenuBarCountdown.nearBreaks.isShown(for: timer))
+    #expect(text(timer, countdown: .nearBreaks).statusLine == "Work interval · 1:01 left")
+    timer.tick(at: 20 * 60 - 60, activity: .active)
+    #expect(MenuBarCountdown.nearBreaks.isShown(for: timer))
+    #expect(text(timer, countdown: .nearBreaks).statusLine == "Work interval · 1:00 left")
+    // It stays through the break, after which the countdown leaves the menu bar again.
+    timer.tick(at: 20 * 60, activity: .active)
+    #expect(text(timer, countdown: .nearBreaks).statusLine == "Short break · 0:20 left")
+}
+
+@Test func whileTheSlothCanTakeTheCountdownsPlaceWhateverHoldsTheCountdownIsStillTheMenusFirstLine() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 8 * 60, activity: .active)
+    timer.setManuallyPaused(true, until: moment("2026-11-30T15:30:00+01:00"), at: 8 * 60)
+    // The 12 minutes the pause holds would read as how long it lasts, so the line doesn't add them.
+    #expect(text(timer, countdown: .never).statusLine == "Reminders paused until 15:30")
+    #expect(text(timer, countdown: .nearBreaks).statusLine == "Reminders paused until 15:30")
+    // A break that's due has no time left to say.
+    #expect(text(shortBreakHeldByAMeeting, countdown: .never, meeting: .camera).statusLine
+        == "Short break due · Camera in use")
+}
+
+@Test func duringASnoozeTheMenusFirstLineSaysWhenTheSnoozedBreakComes() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 2 * 60,
+                           now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.snoozeBreak(at: 1)
+    timer.tick(at: 14, activity: .active)
+    // What's 1:47 away is the break that was snoozed, which "Work interval" wouldn't say.
+    #expect(text(timer, countdown: .never).statusLine == "Short break snoozed · 1:47 left")
 }
 
 @Test func theBreakActionTakesTheShortBreakThatsNext() {

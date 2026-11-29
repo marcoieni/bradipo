@@ -1,0 +1,38 @@
+/// When the menu bar shows the countdown. The rest of the time an icon takes its place, which is narrower and
+/// doesn't tick.
+public enum MenuBarCountdown: String, CaseIterable, Sendable {
+    case always
+    /// During a break, and from a minute before one.
+    case nearBreaks
+    case never
+
+    /// The choice that a saved raw value stands for. Nothing saved is the default, and so is text that isn't a
+    /// choice, as a preference edited by hand can hold.
+    public init(saved: String?) {
+        self = saved.flatMap(Self.init(rawValue:)) ?? .always
+    }
+
+    /// What Settings calls the choice.
+    public var title: String {
+        switch self {
+        case .always: "Always"
+        case .nearBreaks: "Near and during breaks"
+        case .never: "Never"
+        }
+    }
+
+    /// Whether the menu bar shows the countdown of `timer`.
+    public func isShown(for timer: BreakTimer) -> Bool {
+        switch self {
+        case .always: true
+        case .never: false
+        case .nearBreaks:
+            switch timer.pauseReason {
+            // A countdown that stands still isn't on its way to a break, however little it has left.
+            case .manual, .outsideWorkingHours, .unavailable: false
+            // A meeting holds the countdown at zero, with its break due.
+            case .meeting, nil: timer.phase == .resting || timer.remainingSeconds <= 60
+            }
+        }
+    }
+}

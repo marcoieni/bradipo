@@ -1,12 +1,16 @@
 import Foundation
 
 /// The words that go with the countdown in the menu bar, for the state of its timer: the countdown's tooltip and what
-/// VoiceOver reads for it, and, in its menu, the break action, the snooze action and the line that says what holds
-/// the countdown.
+/// VoiceOver reads for it, and, in its menu, the break action, the snooze action and the line at the top.
 public struct StatusText: Sendable {
-    /// What holds the countdown, such as "Reminders paused until 15:30" or "Short break due · Camera in use", for the
-    /// line at the top of the menu. Nil while nothing holds it.
-    public let pauseStatus: String?
+    /// The line at the top of the menu: what holds the countdown, such as "Reminders paused until 15:30" or
+    /// "Short break due · Camera in use", or else the time left, such as "Work interval · 4:47 left" or
+    /// "Short break · 0:12 left", unless the menu bar always shows the countdown. Nil while the menu has no such line.
+    ///
+    /// Whether the time left is there follows the choice, not what the menu bar shows at the moment. With
+    /// `nearBreaks`, the countdown comes and goes while the menu can be open, and a line that went with it would move
+    /// the menu's items under the pointer.
+    public let statusLine: String?
     /// The countdown's tooltip, such as "bradipo · Work interval", "bradipo · Short break snoozed" or
     /// "bradipo · Reminders paused until 15:30".
     public let toolTip: String
@@ -30,6 +34,7 @@ public struct StatusText: Sendable {
     public let snoozeActionSubtitle: String
 
     /// - Parameters:
+    ///   - menuBarCountdown: When the menu bar shows the countdown, as chosen in Settings.
     ///   - meetingCause: What made the last sample a meeting, which the text names while a meeting holds a due break.
     ///   - nextWorkingHoursBoundary: The next moment at which working hours begin or end, if there is one. Outside
     ///     them, it's when reminders are back.
@@ -37,9 +42,10 @@ public struct StatusText: Sendable {
     ///   - calendar: Days and times are in its time zone and its calendar.
     ///   - locale: The language and conventions of the weekday, the date and the time, and of the time left that
     ///     VoiceOver reads.
-    public init(for timer: BreakTimer, meetingCause: MeetingCause?, nextWorkingHoursBoundary: Date?, at date: Date,
-                in calendar: Calendar, locale: Locale = .interface) {
-        pauseStatus = switch timer.pauseReason {
+    public init(for timer: BreakTimer, menuBarCountdown: MenuBarCountdown, meetingCause: MeetingCause?,
+                nextWorkingHoursBoundary: Date?, at date: Date, in calendar: Calendar, locale: Locale = .interface) {
+        // What holds the countdown, if anything does.
+        let pauseStatus: String? = switch timer.pauseReason {
         case .manual: Self.pauseDescription(until: timer.pauseEnd, from: date, in: calendar, locale: locale)
         case .outsideWorkingHours: Self.outsideWorkingHoursDescription(back: nextWorkingHoursBoundary, from: date,
                                                                        in: calendar, locale: locale)
@@ -51,6 +57,13 @@ public struct StatusText: Sendable {
         // down to a snoozed break.
         let interval = timer.isSnoozed ? "\(timer.breakKind.title) snoozed" : "Work interval"
         let description = pauseStatus ?? (timer.phase == .resting ? timer.breakKind.title : interval)
+        if pauseStatus == nil, menuBarCountdown != .always {
+            // The menu bar pads the minutes, as in "04:47", to keep the countdown's width. A line of text has no need.
+            let seconds = timer.remainingSeconds
+            statusLine = String(format: "%@ · %d:%02d left", description, seconds / 60, seconds % 60)
+        } else {
+            statusLine = pauseStatus
+        }
         toolTip = "bradipo · \(description)"
         accessibilityLabel = pauseStatus == nil
             ? "bradipo, \(description), \(timer.spokenRemainingTime(locale: locale))" : "bradipo, \(description)"
