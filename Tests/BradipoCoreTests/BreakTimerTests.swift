@@ -967,6 +967,43 @@ func stoppingABreakThatHasRunOutLeavesItToFinish(stopTime: TimeInterval) {
     #expect(timer.remainingSeconds == 60)
 }
 
+@Test func restartingABreakJustBeforeItRunsOutStartsItOver() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
+    #expect(timer.tick(at: 60, activity: .active) == .started)
+    timer.tick(at: 79, activity: .active)
+    // The click lands just before the break would have run out at 80 s, so the same break starts over at its full
+    // length.
+    timer.restart(at: 79.95)
+    #expect(timer.phase == .resting)
+    #expect(timer.remainingSeconds == 20)
+    // The tick that would have finished it finds the break started over, so no end sound plays and VoiceOver doesn't
+    // say it's over.
+    #expect(timer.tick(at: 80, activity: .active) == nil)
+    #expect(timer.phase == .resting)
+    // The break started over runs its full 20 s from the click, to 99.95 s, and finishes then, once. The ticks keep
+    // clear of 99.95 s itself, where rounding could put the end on either side.
+    #expect(timer.tick(at: 99.9, activity: .active) == nil)
+    #expect(timer.tick(at: 100, activity: .active) == .finished)
+    #expect(timer.phase == .working)
+}
+
+@Test(arguments: [80, 80.05])
+func restartingABreakThatHasRunOutLeavesItToFinish(restartTime: TimeInterval) {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
+    #expect(timer.tick(at: 60, activity: .active) == .started)
+    timer.tick(at: 79, activity: .active)
+    // The click lands as the break runs out at 80 s or just after, before the tick that would have ended it. The
+    // break isn't started over: it's still the one the tick at 79 s left a second of.
+    timer.restart(at: restartTime)
+    #expect(timer.phase == .resting)
+    #expect(timer.remainingSeconds == 1)
+    // It ran its full length, so the tick finishes it: the end sound plays if it's on, and VoiceOver says it's over.
+    // The work interval starts at its full length, as it does for the link, which ticks before it restarts.
+    #expect(timer.tick(at: restartTime, activity: .active) == .finished)
+    #expect(timer.phase == .working)
+    #expect(timer.remainingSeconds == 60)
+}
+
 // While the menu is closed, the app reads the camera and microphone only on the ticks for which this is true.
 @Test func breakIsDueAtTheEndOfTheWorkInterval() {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)

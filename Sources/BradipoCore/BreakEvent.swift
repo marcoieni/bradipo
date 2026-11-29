@@ -8,7 +8,8 @@ public enum BreakEvent: Equatable, Sendable {
     case ended(BreakKind)
 
     /// What one change to a timer amounts to, from the timer before it and after it, or nil if no break started or
-    /// ended. Restarting the timer during a break only resets the break to its full length, so that's neither.
+    /// ended. Restarting the timer during a break resets the break to its full length, or leaves one that has run out
+    /// for the next tick to end, so that's neither.
     ///
     /// Compare the timer around each call that changes it, rather than around several. One call starts or ends at
     /// most one break, and a break only starts while none is running, so the phases tell every start and end. Across

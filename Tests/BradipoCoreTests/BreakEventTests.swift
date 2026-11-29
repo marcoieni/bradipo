@@ -85,6 +85,16 @@ private extension BreakTimer {
     #expect(timer.event { $0.tick(at: 25, activity: .active) } == .ended(.short))
 }
 
+@Test func aRestartThatTheTimerTurnsDownEndsNothing() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 20, now: 0)
+    timer.tick(at: 20, activity: .active)
+    timer.tick(at: 39, activity: .active)
+    // The break has run out by the time of the click, so the timer leaves it for the next tick to finish rather than
+    // starting it over. The break ends then, not a full break later.
+    #expect(timer.event { $0.restart(at: 40) } == nil)
+    #expect(timer.event { $0.tick(at: 40, activity: .active) } == .ended(.short))
+}
+
 @Test func timeAwayEndsABreak() {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 20, activity: .active)
