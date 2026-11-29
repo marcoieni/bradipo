@@ -32,6 +32,7 @@ public enum BreakTransition: Equatable, Sendable {
 public struct BreakTimer: Sendable {
     public static let defaultLongBreakDuration: TimeInterval = 5 * 60
     public static let defaultShortBreaksBeforeLongBreak = 3
+    public static let defaultSnoozeDuration: TimeInterval = 120
 
     public var phase: BreakPhase { activeBreak == nil ? .working : .resting }
     /// The current break while resting, or the next scheduled break while working.
@@ -56,6 +57,22 @@ public struct BreakTimer: Sendable {
     /// Excludes a short break already in progress. A long break starts a new cycle, and so does time away that counts
     /// as one (see `tick`).
     public var shortBreaksRemaining: Int { max(0, shortBreaksBeforeLongBreak - shortBreaksTaken) }
+    /// While off, a break can't be snoozed. A snooze already running still ends in a break.
+    public private(set) var snoozesEnabled: Bool
+    /// The snooze length as set, which `snoozeLength` keeps within the work interval.
+    public private(set) var snoozeDuration: TimeInterval
+    /// How long a break that's snoozed now stays away: the snooze length, but no longer than the work interval, so the
+    /// countdown in the menu bar keeps the width of the work interval's.
+    ///
+    /// Nil outside working hours, as the last tick found them. A break can run then, if it was started by hand or was
+    /// running as they ended. Snoozing it then starts no snooze: the work countdown waits at its full length, as it
+    /// does outside working hours, and a break of its kind comes a full work interval after they begin.
+    public var snoozeLength: TimeInterval? { outsideWorkingHours ? nil : min(snoozeDuration, workDuration) }
+    /// Whether the work countdown is running down to a break of the kind that was snoozed, which is next. A countdown
+    /// that starts over, as after time away, ends the snooze, and so does a break that starts.
+    public private(set) var isSnoozed = false
+    /// Whether the menu offers to snooze: during a break, while snoozes are on.
+    public var canSnooze: Bool { phase == .resting && snoozesEnabled }
     public var remainingSeconds: Int { Int(ceil(remaining)) }
     public var formattedRemainingTime: String {
         Self.formatted(seconds: remainingSeconds, duration: activeBreak?.duration ?? workDuration)
@@ -74,9 +91,12 @@ public struct BreakTimer: Sendable {
     /// The time left as VoiceOver reads it, such as "4 minutes, 47 seconds remaining", with the units in the language
     /// of `locale`. Read out, "4:47" could pass for a time of day.
     public func spokenRemainingTime(locale: Locale = .interface) -> String {
-        let length = Duration.seconds(remainingSeconds).formatted(.units(allowed: [.minutes, .seconds], width: .wide)
-            .locale(locale))
-        return "\(length) remaining"
+        "\(Self.spoken(seconds: remainingSeconds, locale: locale)) remaining"
+    }
+
+    /// A length as VoiceOver reads it, such as "4 minutes, 47 seconds", with the units in the language of `locale`.
+    public static func spoken(seconds: Int, locale: Locale = .interface) -> String {
+        Duration.seconds(seconds).formatted(.units(allowed: [.minutes, .seconds], width: .wide).locale(locale))
     }
     public var timeUntilNextDisplayedSecond: TimeInterval { remaining - Double(remainingSeconds - 1) }
     public var timeUntilNextTick: TimeInterval? {
@@ -131,13 +151,17 @@ public struct BreakTimer: Sendable {
     public init(workDuration: TimeInterval, breakDuration: TimeInterval,
                 longBreakDuration: TimeInterval = Self.defaultLongBreakDuration,
                 shortBreaksBeforeLongBreak: Int = Self.defaultShortBreaksBeforeLongBreak,
-                longBreaksEnabled: Bool = true, now: TimeInterval) {
-        precondition(workDuration >= 1 && breakDuration >= 1 && longBreakDuration >= 1 && shortBreaksBeforeLongBreak >= 1)
+                longBreaksEnabled: Bool = true, snoozesEnabled: Bool = false,
+                snoozeDuration: TimeInterval = Self.defaultSnoozeDuration, now: TimeInterval) {
+        precondition(workDuration >= 1 && breakDuration >= 1 && longBreakDuration >= 1 && shortBreaksBeforeLongBreak >= 1
+            && snoozeDuration >= 1)
         self.workDuration = workDuration
         self.breakDuration = breakDuration
         self.longBreakDuration = longBreakDuration
         self.shortBreaksBeforeLongBreak = shortBreaksBeforeLongBreak
         self.longBreaksEnabled = longBreaksEnabled
+        self.snoozesEnabled = snoozesEnabled
+        self.snoozeDuration = snoozeDuration
         remaining = workDuration
         lastTick = now
     }
@@ -183,7 +207,7 @@ public struct BreakTimer: Sendable {
         switch phase {
         case .working:
             if activity == .unavailable || outsideWorkingHours {
-                remaining = workDuration
+                resetWorkCountdown()
             } else if pauseReason == nil {
                 if !wasPaused { remaining = max(0, remaining - elapsed) }
                 if remaining == 0 { start(kind ?? breakKind, at: now) }
@@ -197,8 +221,10 @@ public struct BreakTimer: Sendable {
         }
     }
 
+    /// During a snooze, the work interval starts over at its full length, and the snoozed break is still next.
     public mutating func restart(at now: TimeInterval) {
         remaining = activeBreak?.duration ?? workDuration
+        isSnoozed = false
         isManuallyPaused = false
         pauseEnd = nil
         lastTick = now
@@ -208,6 +234,35 @@ public struct BreakTimer: Sendable {
         guard phase == .resting else { return }
         activeBreak = nil
         restart(at: now)
+    }
+
+    /// Ends the break, and once `snoozeLength` has gone by, a break of the same kind starts at its full length. It's a
+    /// new break, so the banner can pick another phrase for it. A break that has run out by `now` is left for the next
+    /// tick to finish, as it would have been without the snooze, such as for a click that lands just before that tick.
+    /// Does nothing between breaks, or while snoozes are off.
+    ///
+    /// The break isn't counted toward the cycle, so it's the same kind of break that comes next, also a long one that
+    /// was taken while a short one was next. While long breaks are off, the break that comes is short.
+    ///
+    /// The countdown to it is the work countdown, so it's held as that is: by a pause, by a meeting once it runs out,
+    /// and it starts over at the full work interval after time away or at the end of working hours, with that kind of
+    /// break still next. A snoozed long break is next like any other, so time away that counts as the long break (see
+    /// `tick`) starts a new cycle instead. Like stopping a break, it reports no transition, as a snooze plays no sound.
+    ///
+    /// Outside working hours, as the last tick found them, there's no `snoozeLength`. The break isn't counted then
+    /// either, but no snooze starts: the work countdown is at its full length, which is what a click that lands just
+    /// as the hours begin, before the tick that would find them, gets too.
+    public mutating func snoozeBreak(at now: TimeInterval) {
+        guard canSnooze, let kind = activeBreak?.kind, remaining - max(0, now - lastTick) > 0 else { return }
+        activeBreak = nil
+        // Starting the break counted it, so this undoes that. A long break started a new cycle, so it's next again
+        // with every short break of that cycle taken.
+        if longBreaksEnabled {
+            shortBreaksTaken = kind == .long ? shortBreaksBeforeLongBreak : max(0, shortBreaksTaken - 1)
+        }
+        remaining = snoozeLength ?? workDuration
+        lastTick = now
+        isSnoozed = snoozeLength != nil
     }
 
     /// A pause lasts until `end`, or until it's resumed if there's none. Pausing while already paused only changes
@@ -266,25 +321,39 @@ public struct BreakTimer: Sendable {
         shortBreaksTaken = kind == .short && longBreaksEnabled ? shortBreaksTaken + 1 : 0
         remaining = duration
         lastTick = now
+        isSnoozed = false
+    }
+
+    /// Starts the work interval over at its full length. A snooze that was running ends, and its break stays next.
+    private mutating func resetWorkCountdown() {
+        remaining = workDuration
+        isSnoozed = false
     }
 
     public mutating func configure(
         workDuration: TimeInterval, breakDuration: TimeInterval,
         longBreakDuration: TimeInterval? = nil, shortBreaksBeforeLongBreak: Int? = nil,
-        longBreaksEnabled: Bool? = nil, at now: TimeInterval
+        longBreaksEnabled: Bool? = nil, snoozesEnabled: Bool? = nil, snoozeDuration: TimeInterval? = nil,
+        at now: TimeInterval
     ) {
         let longDuration = longBreakDuration ?? self.longBreakDuration
         let shortCount = shortBreaksBeforeLongBreak ?? self.shortBreaksBeforeLongBreak
-        precondition(workDuration >= 1 && breakDuration >= 1 && longDuration >= 1 && shortCount >= 1)
-        if phase == .working && self.workDuration != workDuration {
-            remaining = workDuration
+        let snoozeDuration = snoozeDuration ?? self.snoozeDuration
+        precondition(workDuration >= 1 && breakDuration >= 1 && longDuration >= 1 && shortCount >= 1
+            && snoozeDuration >= 1)
+        let restartsWork = phase == .working && self.workDuration != workDuration
+        self.workDuration = workDuration
+        if restartsWork {
+            resetWorkCountdown()
             lastTick = now
         }
-        self.workDuration = workDuration
         self.breakDuration = breakDuration
         self.longBreakDuration = longDuration
         self.shortBreaksBeforeLongBreak = shortCount
         self.longBreaksEnabled = longBreaksEnabled ?? self.longBreaksEnabled
         if !self.longBreaksEnabled { shortBreaksTaken = 0 }
+        // A snooze that's running keeps its length, as a break does.
+        self.snoozesEnabled = snoozesEnabled ?? self.snoozesEnabled
+        self.snoozeDuration = snoozeDuration
     }
 }

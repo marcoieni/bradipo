@@ -7,6 +7,8 @@ enum DefaultsKey {
     static let longBreaksEnabled = "longBreaksEnabled"
     static let longBreakSeconds = "longBreakSeconds"
     static let shortBreaksBeforeLongBreak = "shortBreaksBeforeLongBreak"
+    static let snoozeBreaks = "snoozeBreaksEnabled"
+    static let snoozeSeconds = "snoozeSeconds"
     static let showBreakBanner = "showBreakBanner"
     /// The phrases the banner can show for a kind of break, as typed: one on each line. Until the list is edited,
     /// they're `BreakPhrases.initialText(for:)`. Saved empty, they leave the banner saying which kind of break it is.

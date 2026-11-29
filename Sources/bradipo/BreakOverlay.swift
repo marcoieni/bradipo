@@ -20,9 +20,11 @@ final class BreakOverlay: NSObject {
     /// What the banners on screen say, for VoiceOver to announce. Nil while none shows.
     var bannerPhrase: String? { banners.isEmpty ? nil : countdown?.phrase }
     private let onEndBreak: () -> Void
+    private let onSnoozeBreak: () -> Void
 
-    init(onEndBreak: @escaping () -> Void) {
+    init(onEndBreak: @escaping () -> Void, onSnoozeBreak: @escaping () -> Void) {
         self.onEndBreak = onEndBreak
+        self.onSnoozeBreak = onSnoozeBreak
         super.init()
         NotificationCenter.default.addObserver(
             self,
@@ -161,7 +163,7 @@ final class BreakOverlay: NSObject {
     }()
 
     private func makeCard(countdown: BreakCountdown) -> CardHostingView {
-        CardHostingView(rootView: BreakCard(countdown: countdown, onEndBreak: onEndBreak))
+        CardHostingView(rootView: BreakCard(countdown: countdown, onEndBreak: onEndBreak, onSnoozeBreak: onSnoozeBreak))
     }
 
     private func makeBanner(on screen: NSScreen, countdown: BreakCountdown) -> ReminderPanel {
@@ -456,6 +458,7 @@ private struct ScreenGlow: View {
 private struct BreakCard: View {
     let countdown: BreakCountdown
     let onEndBreak: () -> Void
+    let onSnoozeBreak: () -> Void
     var naturalSize: CGSize?
 
     private static let sloth = NSImage(named: "Sloth.png")
@@ -483,6 +486,15 @@ private struct BreakCard: View {
         .accessibilityElement(children: .ignore)
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { onEndBreak() }
+        // A click on the banner ends the break, so only VoiceOver gets a snooze here, as one of its actions.
+        // The menu offers one to everyone.
+        .accessibilityActions {
+            if countdown.timer.canSnooze {
+                // Outside working hours, the next break comes only after they begin.
+                let name = countdown.timer.snoozeLength.map { "Snooze for \(BreakTimer.spoken(seconds: Int($0)))" }
+                Button(name ?? "Snooze until working hours", action: onSnoozeBreak)
+            }
+        }
         .accessibilityLabel("End \(countdown.timer.breakKind.title.lowercased())")
         .accessibilityValue(spokenValue)
     }

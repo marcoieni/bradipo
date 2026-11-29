@@ -25,6 +25,14 @@ struct SettingRow: View {
             }
         case .longBreakFrequency:
             DependentRow(on: DefaultsKey.longBreaksEnabled) { ShortBreakCount(apply: host.apply) }
+        case .snoozeBreaks:
+            SavedToggle(setting: setting, key: DefaultsKey.snoozeBreaks, apply: host.apply)
+        case .snoozeLength:
+            // The switch turns snoozes off, so there's no length of zero.
+            DependentRow(on: DefaultsKey.snoozeBreaks) {
+                DurationPicker(setting: setting, key: DefaultsKey.snoozeSeconds, presets: [20, 60, 120, 300, 600],
+                               apply: host.apply)
+            }
         case .workingHoursOnly:
             SavedToggle(setting: setting, key: DefaultsKey.workingHoursOnly, apply: host.apply)
         case .workingHours:
@@ -229,7 +237,7 @@ private struct DurationPicker: View {
             HStack {
                 if isEditing {
                     HStack(spacing: 4) {
-                        // Three rows have these fields, and VoiceOver can read a field's label without its row's.
+                        // Four rows have these fields, and VoiceOver can read a field's label without its row's.
                         field("\(setting.title), minutes", text: $draft.minutes, focus: .minutes)
                         unit("min")
                         field("\(setting.title), seconds", text: $draft.seconds, focus: .seconds)

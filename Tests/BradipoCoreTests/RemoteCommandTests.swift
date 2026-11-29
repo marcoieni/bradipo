@@ -27,6 +27,7 @@ private func rejection(_ link: String, at now: Date = mondayAfternoon) -> Remote
     #expect(try command("bradipo://take-break") == .takeBreak)
     #expect(try command("bradipo://take-long-break") == .takeLongBreak)
     #expect(try command("bradipo://stop-break") == .stopBreak)
+    #expect(try command("bradipo://snooze-break") == .snoozeBreak)
     #expect(try command("bradipo://restart-timer") == .restartTimer)
     #expect(try command("bradipo://settings") == .openSettings)
 }
@@ -251,6 +252,8 @@ private func rejection(_ link: String, at now: Date = mondayAfternoon) -> Remote
 @Test func commandsWithoutParametersTakeNone() {
     // A take-break link with minutes could be meant as a break of that length, which links can't ask for.
     #expect(rejection("bradipo://take-break?minutes=5") == .unexpectedParameter)
+    // Nor can a link ask for a snooze of its own length.
+    #expect(rejection("bradipo://snooze-break?minutes=5") == .unexpectedParameter)
     #expect(rejection("bradipo://resume?minutes=30") == .unexpectedParameter)
     #expect(rejection("bradipo://settings?section=rhythm") == .unexpectedParameter)
 }
@@ -388,4 +391,29 @@ private var paused: BreakTimer {
 
 @Test func settingsAreAlwaysOffered() {
     #expect(RemoteCommand.openSettings.action(for: resting) == .openSettings)
+}
+
+private var snoozable: BreakTimer {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    return timer
+}
+
+@Test func snoozeBreakSnoozesARunningBreak() {
+    #expect(RemoteCommand.snoozeBreak.action(for: snoozable) == .snoozeBreak)
+}
+
+@Test func snoozeBreakWhileWorkingDoesNothing() {
+    // There's no break to snooze, and the menu doesn't offer to.
+    let working = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, now: 0)
+    #expect(RemoteCommand.snoozeBreak.action(for: working) == nil)
+    // A snooze that's running is no break either.
+    var snoozed = snoozable
+    snoozed.snoozeBreak(at: 1)
+    #expect(RemoteCommand.snoozeBreak.action(for: snoozed) == nil)
+}
+
+@Test func snoozeBreakWithSnoozesOffDoesNothing() {
+    // The menu hides it while Snooze breaks is off in Settings, which it is in `resting`.
+    #expect(RemoteCommand.snoozeBreak.action(for: resting) == nil)
 }
