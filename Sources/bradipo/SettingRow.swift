@@ -492,8 +492,17 @@ private struct PhrasesEditor: View {
     }
 
     var body: some View {
+        let suggestions = BreakPhrases.suggestions(for: kind)
         VStack(alignment: .leading, spacing: 6) {
-            RowLabel(setting)
+            HStack {
+                RowLabel(setting)
+                Spacer()
+                Button("Add Suggestions") { saved = BreakPhrases.adding(suggestions, to: saved) }
+                    .disabled(BreakPhrases.missing(suggestions, in: saved).isEmpty)
+                    // Two rows have this button, and VoiceOver can read its label without its row's.
+                    .accessibilityLabel("Add \(kind.title.lowercased()) suggestions")
+                    .accessibilityHint("Adds ideas for \(kind.title.lowercased())s after your own phrases.")
+            }
             TextEditor(text: $saved)
                 .font(.body)
                 .accessibilityLabel(setting.title)
