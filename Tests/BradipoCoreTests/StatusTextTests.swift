@@ -8,11 +8,12 @@ private let mondayAfternoon = moment("2026-11-30T14:00:00+01:00")
 /// English as written in Britain, which orders day and month and keeps the clock as the README's examples do.
 private let british = Locale(identifier: "en_GB")
 
-/// The text for `timer` in Rome at `date`, in British English. `back` is the next working-hours boundary, which the
+/// The text for `timer` in Rome at `date`, in British English. `boundary` is the next working-hours boundary, which the
 /// app works out from the hours chosen in Settings.
-private func text(_ timer: BreakTimer, meeting: MeetingCause? = nil, back: Date? = nil,
+private func text(_ timer: BreakTimer, meeting: MeetingCause? = nil, boundary: Date? = nil,
                   at date: Date = mondayAfternoon) -> StatusText {
-    StatusText(for: timer, meetingCause: meeting, nextWorkingHoursBoundary: back, at: date, in: rome, locale: british)
+    StatusText(for: timer, meetingCause: meeting, nextWorkingHoursBoundary: boundary, at: date, in: rome,
+               locale: british)
 }
 
 /// The 20-minute work interval that bradipo starts with, paused by hand until `end`, or until it's resumed if that's
@@ -39,18 +40,17 @@ private var shortBreakHeldByAMeeting: BreakTimer {
 
 @Test func aPauseUntilResumedSaysOnlyThatRemindersArePaused() {
     // Working hours end meanwhile, but the pause is what holds the countdown.
-    #expect(text(paused(until: nil), back: moment("2026-11-30T17:00:00+01:00")).pauseStatus == "Reminders paused")
+    #expect(text(paused(until: nil), boundary: moment("2026-11-30T17:00:00+01:00")).pauseStatus == "Reminders paused")
 }
 
 @Test func aPauseThatEndsLaterTheSameDaySaysTheTimeAlone() {
-    // Working hours end at 17:00, but the pause is what holds the countdown.
-    #expect(text(paused(until: moment("2026-11-30T15:30:00+01:00")), back: moment("2026-11-30T17:00:00+01:00"))
-        .pauseStatus == "Reminders paused until 15:30")
+    #expect(text(paused(until: moment("2026-11-30T15:30:00+01:00"))).pauseStatus == "Reminders paused until 15:30")
 }
 
 @Test func aPauseThatEndsTheNextDaySaysTomorrow() {
-    #expect(text(paused(until: moment("2026-12-01T09:00:00+01:00"))).pauseStatus
-        == "Reminders paused until tomorrow at 9:00")
+    // Working hours end before then, but the pause is what holds the countdown.
+    #expect(text(paused(until: moment("2026-12-01T09:00:00+01:00")), boundary: moment("2026-11-30T17:00:00+01:00"))
+        .pauseStatus == "Reminders paused until tomorrow at 9:00")
 }
 
 @Test func aPauseThatEndsTwoToSixDaysAheadSaysTheWeekday() {
@@ -70,36 +70,36 @@ private var shortBreakHeldByAMeeting: BreakTimer {
 
 @Test func outsideWorkingHoursWithoutAStartToComeSaysNoMore() {
     // The app finds no boundary when working hours neither begin nor end in the next two weeks.
-    #expect(text(outsideWorkingHours, back: nil).pauseStatus == "Outside working hours")
+    #expect(text(outsideWorkingHours, boundary: nil).pauseStatus == "Outside working hours")
 }
 
 @Test func outsideWorkingHoursThatBeginLaterTheSameDaySaysTheTimeAlone() {
     let mondayMorning = moment("2026-11-30T07:00:00+01:00")
-    #expect(text(outsideWorkingHours, back: moment("2026-11-30T09:00:00+01:00"), at: mondayMorning).pauseStatus
+    #expect(text(outsideWorkingHours, boundary: moment("2026-11-30T09:00:00+01:00"), at: mondayMorning).pauseStatus
         == "Outside working hours · Back at 9:00")
 }
 
 @Test func outsideWorkingHoursThatBeginTheNextDaySaysTomorrow() {
     let mondayEvening = moment("2026-11-30T17:00:00+01:00")
-    #expect(text(outsideWorkingHours, back: moment("2026-12-01T09:00:00+01:00"), at: mondayEvening).pauseStatus
+    #expect(text(outsideWorkingHours, boundary: moment("2026-12-01T09:00:00+01:00"), at: mondayEvening).pauseStatus
         == "Outside working hours · Back tomorrow at 9:00")
 }
 
 @Test func outsideWorkingHoursThatBeginTwoToSixDaysAheadSaysTheWeekday() {
     // From Friday evening, hours from Monday to Friday begin again on Monday.
     let fridayEvening = moment("2026-12-04T17:00:00+01:00")
-    #expect(text(outsideWorkingHours, back: moment("2026-12-07T09:00:00+01:00"), at: fridayEvening).pauseStatus
+    #expect(text(outsideWorkingHours, boundary: moment("2026-12-07T09:00:00+01:00"), at: fridayEvening).pauseStatus
         == "Outside working hours · Back Monday at 9:00")
 }
 
 @Test func outsideWorkingHoursThatBeginAWeekOrMoreAwaySaysTheDate() {
     // Hours on Mondays alone begin again a week after they end.
     let mondayEvening = moment("2026-11-30T17:00:00+01:00")
-    #expect(text(outsideWorkingHours, back: moment("2026-12-07T09:00:00+01:00"), at: mondayEvening).pauseStatus
+    #expect(text(outsideWorkingHours, boundary: moment("2026-12-07T09:00:00+01:00"), at: mondayEvening).pauseStatus
         == "Outside working hours · Back 7 December at 9:00")
     // In another year, the date has its year.
     let mondayEveningInDecember = moment("2026-12-28T17:00:00+01:00")
-    #expect(text(outsideWorkingHours, back: moment("2027-01-04T09:00:00+01:00"), at: mondayEveningInDecember)
+    #expect(text(outsideWorkingHours, boundary: moment("2027-01-04T09:00:00+01:00"), at: mondayEveningInDecember)
         .pauseStatus == "Outside working hours · Back 4 January 2027 at 9:00")
 }
 
@@ -180,7 +180,7 @@ private var shortBreakHeldByAMeeting: BreakTimer {
 }
 
 @Test func outsideWorkingHoursTheTooltipAndVoiceOverSayOnlyWhenRemindersAreBack() {
-    let back = text(outsideWorkingHours, back: moment("2026-12-07T09:00:00+01:00"),
+    let back = text(outsideWorkingHours, boundary: moment("2026-12-07T09:00:00+01:00"),
                     at: moment("2026-12-04T17:00:00+01:00"))
     #expect(back.toolTip == "bradipo · Outside working hours · Back Monday at 9:00")
     // The countdown waits at the full work interval, which isn't how long until then.
