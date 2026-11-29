@@ -17,6 +17,8 @@ final class BreakOverlay: NSObject {
     let intensity = BorderGlowIntensity()
     private var countdown: BreakCountdown?
     private var phrases = BreakPhrases()
+    /// What the banners on screen say, for VoiceOver to announce. Nil while none shows.
+    var bannerPhrase: String? { banners.isEmpty ? nil : countdown?.phrase }
     private let onEndBreak: () -> Void
 
     init(onEndBreak: @escaping () -> Void) {
