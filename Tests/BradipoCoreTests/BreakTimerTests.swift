@@ -25,6 +25,7 @@ import Testing
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 19, activity: .active)
     #expect(timer.tick(at: 20, activity: .meeting) == nil)
+    #expect(timer.pauseReason == .meeting)
     // The call is still on when a break is asked for by hand, so the request's sample finds it and holds the break too.
     timer.startBreak(at: 20, activity: .meeting)
     #expect(timer.phase == .working)
@@ -47,6 +48,7 @@ import Testing
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 3.75, activity: .active)
     timer.tick(at: 4, activity: .meeting)
+    #expect(!timer.canStartBreak)
     // Dictation is still on when a break is asked for by hand, so the break doesn't start.
     timer.startBreak(at: 4, activity: .meeting)
     timer.tick(at: 9, activity: .meeting)
@@ -234,6 +236,7 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     // A meeting defers the due long break without consuming its slot, even when a break is asked for by hand while the
     // meeting goes on.
     timer.tick(at: 34, activity: .meeting)
+    #expect(timer.pauseReason == .meeting)
     timer.startBreak(at: 35, activity: .meeting)
     #expect(timer.shortBreaksRemaining == 0)
     #expect(timer.phase == .working)
