@@ -130,7 +130,7 @@ final class BreakOverlay: NSObject {
             dismiss(&glows)
         } else if glows.isEmpty {
             glows = NSScreen.screens.map { screen in
-                ReminderPanel(content: NSHostingView(rootView: ScreenGlow(intensity: intensity)),
+                ReminderPanel(content: GlowHostingView(rootView: ScreenGlow(intensity: intensity)),
                               frame: screen.frame, receivesClicks: false)
             }
             added += glows
@@ -592,6 +592,13 @@ private struct ScreenGlow: View {
             .allowsHitTesting(false)
             .accessibilityHidden(true)
     }
+}
+
+/// The glow's panel is left out for VoiceOver, but a hosting view is an element even when all it shows is hidden. It
+/// would take the panel's place among bradipo's windows, as an empty group as large as the screen. A hosting view
+/// ignores `setAccessibilityElement(false)`, so this overrides `isAccessibilityElement()` instead.
+private final class GlowHostingView: NSHostingView<ScreenGlow> {
+    override func isAccessibilityElement() -> Bool { false }
 }
 
 private struct BreakCard: View {
