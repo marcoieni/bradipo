@@ -115,7 +115,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .startSound: "Not when you start the break yourself."
         case .endSound: "Only after a break that runs its full length."
         case .deferDuringMeetings: "A break that comes due waits while another app uses the microphone."
-        case .cameraHoldsBreaks: "Turn off to let breaks start while a virtual camera or Desk View is on."
+        case .cameraHoldsBreaks: "Turn off to let only the microphone hold breaks."
         case .ignoredApps: "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera."
         case .updates: "bradipo never checks on its own."
         default: nil
