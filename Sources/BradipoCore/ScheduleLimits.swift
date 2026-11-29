@@ -14,10 +14,4 @@ public enum ScheduleLimits {
     public static func timeOfDay(_ saved: Int) -> Int {
         min(24 * 60 - 1, max(0, saved))
     }
-
-    /// Without a day, reminders would never come back, so that brings back the default days.
-    public static func workingDays(_ saved: Int) -> DaysOfWeek {
-        let days = DaysOfWeek(rawValue: saved).intersection(.everyDay)
-        return days.isEmpty ? .mondayToFriday : days
-    }
 }
