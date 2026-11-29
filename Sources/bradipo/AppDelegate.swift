@@ -34,6 +34,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                                             onSnoozeBreak: { [weak self] in self?.snoozeBreak(for: $0) })
     private let activity = ActivityMonitor()
     private var timer: Timer?
+    /// Ticks as VoiceOver starts or stops, which decides whether a countdown with the sloth in its place ticks every
+    /// second.
+    private var voiceOverObservation: NSKeyValueObservation?
     private var startupPeek: SlothPeek?
     /// Links that arrive before the countdown starts, which would undo what they ask for: it restarts the timer and
     /// restores the saved pause. They're read once it has started, so that a length counts from then and a moment is
@@ -175,6 +178,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         timer?.invalidate()
         startupPeek?.stop()
         startupPeek = nil
+        // Working hours and timed pauses follow the wall clock, which can be set or change time zone while the Mac
+        // stays awake. A new day can change when reminders are back from "tomorrow" to today. The observers come
+        // before the clock is read below, which times the next tick, so a change just after that reading still ticks.
+        for name in [Notification.Name.NSSystemClockDidChange, .NSSystemTimeZoneDidChange, .NSCalendarDayChanged] {
+            NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.tick() }
+            }
+        }
         // The tick follows a restart, so it can't start a break.
         let state = sampleActivity(readDevices: false)
         let start = now
@@ -189,12 +200,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         clock.tick(at: start, activity: state, withinWorkingHours: withinWorkingHours(at: date),
                    continuousTime: continuousTime)
         activity.onChange = { [weak self] in self?.tick() }
-        // Working hours and timed pauses follow the wall clock, which can be set or change time zone while the Mac
-        // stays awake. A new day can change when reminders are back from "tomorrow" to today.
-        for name in [Notification.Name.NSSystemClockDidChange, .NSSystemTimeZoneDidChange, .NSCalendarDayChanged] {
-            NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated { self?.tick() }
-            }
+        // VoiceOver can read the time left as soon as it starts, which with the sloth in the countdown's place could
+        // otherwise be minutes old.
+        voiceOverObservation = NSWorkspace.shared.observe(\.isVoiceOverEnabled) { [weak self] _, _ in
+            // KVO reports a change on the thread that made it, which needn't be the main one.
+            Task { @MainActor in self?.tick() }
         }
         render(at: date)
         links.forEach(run)
@@ -382,14 +392,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
-    /// `date` is the moment the tick before it read the clock.
+    /// `date` is the moment the tick before it read the clock, which it reads after `now`, the clock the countdown
+    /// runs on. The next tick is timed from `date`, and timed from an earlier moment, it could come just before what
+    /// it's for and find nothing changed.
     private func render(at date: Date) {
         let time = clock.formattedRemainingTime
         let resting = clock.phase == .resting
-        // Outside working hours nothing else ticks, and a countdown that's held within them resets as they end.
-        // Where blocks touch or overlap, the tick at a boundary between them finds the hours still on, so it changes
-        // nothing. Outside them, the next boundary is always where they begin, so it says when reminders are back.
-        let boundary = clock.timeUntilNextTick == nil ? workingHours?.nextBoundary(after: date, in: calendar) : nil
+        // Finding the next working-hours boundary goes through two weeks of them, so it's lazy: neither the text nor
+        // the timer needs it every second. `StatusText` and `BreakTimer.timeUntilNextTick` say when they read it.
+        lazy var boundary = workingHours?.nextBoundary(after: date, in: calendar)
         let text = StatusText(for: clock, menuBarCountdown: menuBarCountdown, meetingCause: activity.meetingCause,
                               nextWorkingHoursBoundary: boundary, at: date, in: calendar)
         let paused = clock.isManuallyPaused
@@ -447,17 +458,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
 
         timer?.invalidate()
-        // While reminders are paused by hand, the wake is for whichever comes first: a working-hours boundary or the
-        // pause's end. A sleeping Mac holds the timer back, and waking ticks, which ends a pause that's over.
-        let wake = [boundary, clock.pauseEnd].compactMap(\.self).min()
-        guard let delay = clock.timeUntilNextTick ?? wake?.timeIntervalSinceNow else {
+        // Opening the menu ticks, and so does VoiceOver starting, so the time left they read is right at once, and
+        // then every second. After the menu closes, its last tick, at most a second later, goes back to the usual
+        // wakes. A sleeping Mac holds the timer back, and waking ticks, which ends a pause that's over.
+        guard let delay = clock.timeUntilNextTick(
+            menuBarCountdown: menuBarCountdown, menuIsOpen: isOpeningOrTrackingMenu,
+            voiceOverIsRunning: NSWorkspace.shared.isVoiceOverEnabled, at: date, nextWorkingHoursBoundary: boundary
+        ) else {
             timer = nil
             return
         }
-        let next = Timer(timeInterval: delay, target: self, selector: #selector(tick), userInfo: nil, repeats: false)
-        // Give macOS room to coalesce wake-ups. Apple suggests a tolerance of at least 10% of a repeating timer's interval,
-        // and these ticks recur at most 1 s apart. Ticks often fire the full 0.1 s late: the countdown reschedules from the
-        // remaining time, so its lag doesn't build up, but pauses recheck up to 0.1 s further apart.
+        // The delay counts from the tick's reading of the clock, so the time it took to sample and render doesn't make
+        // a deadline late, such as a pause's end, a working-hours boundary or a break coming due.
+        let next = Timer(fireAt: date.addingTimeInterval(delay), interval: 0, target: self, selector: #selector(tick),
+                         userInfo: nil, repeats: false)
+        // Give macOS some room to coalesce wake-ups, but not the 10% of the interval that Apple suggests for a
+        // repeating timer: with the sloth in the countdown's place, a wake can be 20 minutes away, for a break that
+        // must still start on time. Ticks often fire the full 0.1 s late: the countdown reschedules from the remaining
+        // time, so its lag doesn't build up, but a break that a meeting holds rechecks every 1 to 1.1 s.
         next.tolerance = 0.1
         RunLoop.main.add(next, forMode: .common)
         timer = next

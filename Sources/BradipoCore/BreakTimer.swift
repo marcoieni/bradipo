@@ -125,20 +125,46 @@ public struct BreakTimer: Sendable {
         Duration.seconds(seconds).formatted(.units(allowed: [.minutes, .seconds], width: .wide).locale(locale))
     }
     public var timeUntilNextDisplayedSecond: TimeInterval { remaining - Double(remainingSeconds - 1) }
-    public var timeUntilNextTick: TimeInterval? {
+    /// How long the app waits before it ticks again after a tick, or nil if nothing comes due before something else
+    /// ticks, such as resuming from the menu.
+    ///
+    /// A countdown that runs ticks with each second it shows, wherever it can be seen or heard: in the menu bar as
+    /// `menuBarCountdown` chooses, on the banner during a break, in the first line of the open menu, and in what
+    /// VoiceOver reads, which it can read at any moment. Otherwise, with the sloth in its place, a tick every second
+    /// would only wake the Mac, so the app wakes for what changes instead: the break coming due, the countdown that
+    /// `nearBreaks` brings in a minute before it, and the next working-hours boundary, as the end of the hours starts
+    /// the countdown over. Other readers of the status item's label, such as Hover Text or Speak items under the
+    /// pointer, then get the time left as of the last wake.
+    ///
+    /// - Parameters:
+    ///   - date: The moment the wall clock read for the tick, which working hours and a timed pause go by.
+    ///   - nextWorkingHoursBoundary: As for `StatusText`. It's only read when the app can wake for it, as finding it
+    ///     goes through two weeks of working hours, and a countdown that ticks every second notices the hours end.
+    public func timeUntilNextTick(menuBarCountdown: MenuBarCountdown, menuIsOpen: Bool, voiceOverIsRunning: Bool,
+                                  at date: Date, nextWorkingHoursBoundary: @autoclosure () -> Date?) -> TimeInterval? {
         switch pauseReason {
         // A call can end without a device notification, so a due break rechecks every second. An ignored app, such as
         // dictation or Discord, can keep the microphone running after the meeting app stops recording, a headset's
         // output can keep it running after its input stops, and nothing observes the camera.
-        case .meeting: 1
+        case .meeting:
+            return 1
         // macOS reports another app coming to the front, but not every quit: it posts no notification for an app that
         // has given up its Dock icon by the time it quits. So a due break rechecks every second, as during a meeting.
-        case .appInFront: 1
-        case nil: timeUntilNextDisplayedSecond
+        case .appInFront:
+            return 1
         // Resuming from the menu ticks, and notifications report the end of each away state. The app also wakes
         // as working hours begin or end, and the end resets a countdown that's paused by hand. It wakes as well
         // when a pause reaches its end.
-        case .manual, .outsideWorkingHours, .unavailable: nil
+        case .manual, .outsideWorkingHours, .unavailable:
+            return [nextWorkingHoursBoundary(), pauseEnd].compactMap { $0?.timeIntervalSince(date) }.min()
+        case nil:
+            if phase == .resting || menuIsOpen || voiceOverIsRunning || menuBarCountdown.isShown(for: self) {
+                return timeUntilNextDisplayedSecond
+            }
+            let countdownComesIn = menuBarCountdown == .nearBreaks
+                ? remaining - TimeInterval(MenuBarCountdown.nearBreaksLead) : nil
+            return [remaining, countdownComesIn, nextWorkingHoursBoundary()?.timeIntervalSince(date)]
+                .compactMap(\.self).min()
         }
     }
     public var pauseReason: PauseReason? {
@@ -310,10 +336,16 @@ public struct BreakTimer: Sendable {
 
     /// A pause lasts until `end`, or until it's resumed if there's none. Pausing while already paused only changes
     /// when the pause ends.
+    ///
+    /// A countdown that runs stops where it is at `now`, so the time since the last tick counts toward it first: with
+    /// the sloth in the countdown's place, that can be minutes, such as while the chooser for the pause's end is open.
+    /// One that's held already, by a meeting or an app in front with its break due, by time away or outside working
+    /// hours, stays where it is.
     public mutating func setManuallyPaused(_ paused: Bool, until end: Date? = nil, at now: TimeInterval) {
         guard phase == .working else { return }
         pauseEnd = paused ? end : nil
         guard paused != isManuallyPaused else { return }
+        if paused && pauseReason == nil { remaining = max(0, remaining - max(0, now - lastTick)) }
         isManuallyPaused = paused
         lastTick = now
     }

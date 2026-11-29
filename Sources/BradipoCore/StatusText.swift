@@ -37,17 +37,19 @@ public struct StatusText: Sendable {
     ///   - menuBarCountdown: When the menu bar shows the countdown, as chosen in Settings.
     ///   - meetingCause: What made the last sample a meeting, which the text names while a meeting holds a due break.
     ///   - nextWorkingHoursBoundary: The next moment at which working hours begin or end, if there is one. Outside
-    ///     them, it's when reminders are back.
+    ///     them, it's when reminders are back. It's only read then, as finding it goes through two weeks of working
+    ///     hours.
     ///   - date: The moment the wall clock reads, from which the text says when a pause ends or reminders are back.
     ///   - calendar: Days and times are in its time zone and its calendar.
     ///   - locale: The language and conventions of the weekday, the date and the time, and of the time left that
     ///     VoiceOver reads.
     public init(for timer: BreakTimer, menuBarCountdown: MenuBarCountdown, meetingCause: MeetingCause?,
-                nextWorkingHoursBoundary: Date?, at date: Date, in calendar: Calendar, locale: Locale = .interface) {
+                nextWorkingHoursBoundary: @autoclosure () -> Date?, at date: Date, in calendar: Calendar,
+                locale: Locale = .interface) {
         // What holds the countdown, if anything does.
         let pauseStatus: String? = switch timer.pauseReason {
         case .manual: Self.pauseDescription(until: timer.pauseEnd, from: date, in: calendar, locale: locale)
-        case .outsideWorkingHours: Self.outsideWorkingHoursDescription(back: nextWorkingHoursBoundary, from: date,
+        case .outsideWorkingHours: Self.outsideWorkingHoursDescription(back: nextWorkingHoursBoundary(), from: date,
                                                                        in: calendar, locale: locale)
         case .meeting: "\(timer.breakKind.title) due · \(Self.meetingDescription(meetingCause))"
         case .appInFront(let name): "\(timer.breakKind.title) due · \(name) is in front"

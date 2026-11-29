@@ -94,6 +94,25 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
     #expect(text(outsideWorkingHours, boundary: nil).statusLine == "Outside working hours")
 }
 
+@Test func onlyTheTextOutsideWorkingHoursLooksForTheNextBoundary() {
+    // Finding the boundary goes through two weeks of working hours, and the app makes the text of a countdown that runs
+    // every second.
+    var lookups = 0
+    func boundary() -> Date? {
+        lookups += 1
+        return moment("2026-11-30T17:00:00+01:00")
+    }
+    let working = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    _ = StatusText(for: working, menuBarCountdown: .never, meetingCause: nil, nextWorkingHoursBoundary: boundary(),
+                   at: mondayAfternoon, in: rome, locale: british)
+    #expect(lookups == 0)
+    // Outside working hours, the boundary is when reminders are back.
+    let outside = StatusText(for: outsideWorkingHours, menuBarCountdown: .never, meetingCause: nil,
+                             nextWorkingHoursBoundary: boundary(), at: mondayAfternoon, in: rome, locale: british)
+    #expect(outside.statusLine == "Outside working hours · Back at 17:00")
+    #expect(lookups == 1)
+}
+
 @Test func outsideWorkingHoursThatBeginLaterTheSameDaySaysTheTimeAlone() {
     let mondayMorning = moment("2026-11-30T07:00:00+01:00")
     #expect(text(outsideWorkingHours, boundary: moment("2026-11-30T09:00:00+01:00"), at: mondayMorning).statusLine

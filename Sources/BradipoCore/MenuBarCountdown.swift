@@ -6,6 +6,10 @@ public enum MenuBarCountdown: String, CaseIterable, Sendable {
     case nearBreaks
     case never
 
+    /// How many seconds before a break `nearBreaks` brings the countdown in, which then reads 1:00. The app wakes for
+    /// that moment rather than ticking every second before it (see `BreakTimer.timeUntilNextTick`).
+    static let nearBreaksLead = 60
+
     /// The choice that a saved raw value stands for. Nothing saved is the default, and so is text that isn't a
     /// choice, as a preference edited by hand can hold.
     public init(saved: String?) {
@@ -31,7 +35,7 @@ public enum MenuBarCountdown: String, CaseIterable, Sendable {
             // A countdown that stands still isn't on its way to a break, however little it has left.
             case .manual, .outsideWorkingHours, .unavailable: false
             // A meeting or an app in front holds the countdown at zero, with its break due.
-            case .meeting, .appInFront, nil: timer.phase == .resting || timer.remainingSeconds <= 60
+            case .meeting, .appInFront, nil: timer.phase == .resting || timer.remainingSeconds <= Self.nearBreaksLead
             }
         }
     }

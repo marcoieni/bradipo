@@ -180,13 +180,13 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
     #expect(timer.isBreakDue(at: 20.25))
     // The game can quit unreported (see `timeUntilNextTick`), so only this recheck then starts the held break, within
     // about a second.
-    #expect(timer.timeUntilNextTick == 1)
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == 1)
     // It keeps rechecking for as long as the game stays in front. Check it's still held: a break that had just started
     // would also tick after a second.
     timer.tick(at: 21, activity: .appInFront("Factorio"))
     #expect(timer.pauseReason == .appInFront("Factorio"))
     #expect(timer.isBreakDue(at: 21.25))
-    #expect(timer.timeUntilNextTick == 1)
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == 1)
 }
 
 @Test func aBreakThatAnAppInFrontHeldGoesOnWaitingForAnotherAppThatHoldsBreaks() {
@@ -237,14 +237,14 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     timer.tick(at: 7, activity: .active)
     timer.setManuallyPaused(manuallyPaused, at: 7)
     timer.tick(at: 8, activity: .unavailable)
-    #expect(timer.timeUntilNextTick == nil)
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == nil)
 
     // Wake is the first sample after a long absence, even if manual pause
     // took precedence over the away message in the menu.
     timer.tick(at: 3608, activity: .active)
     #expect(timer.remainingSeconds == 20)
     // Only the countdown needs a timer. Resuming from the menu ticks on its own.
-    #expect(timer.timeUntilNextTick == (manuallyPaused ? nil : 1))
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == (manuallyPaused ? nil : 1))
     timer.tick(at: 3609, activity: .active)
     #expect(timer.remainingSeconds == (manuallyPaused ? 20 : 19))
 }
@@ -970,12 +970,12 @@ func aNightAwayOutsideWorkingHoursCanCountAsTheLongBreak(withinWorkingHoursOnRet
     #expect(timer.pauseReason == .meeting)
     // A call can end without a device notification (see `timeUntilNextTick`), so only this poll then starts the held
     // break, within about a second.
-    #expect(timer.timeUntilNextTick == 1)
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == 1)
     // It keeps polling for as long as the call goes on. Check it's still held: a break that had just started would
     // also tick after a second.
     timer.tick(at: 21, activity: .meeting)
     #expect(timer.pauseReason == .meeting)
-    #expect(timer.timeUntilNextTick == 1)
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == 1)
 }
 
 /// What the app shows after a tick, apart from whether the menu can start a break.
@@ -986,7 +986,8 @@ private struct Shown: Equatable {
     let shortBreaksRemaining: Int
     let remainingSeconds: Int
     let pauseReason: PauseReason?
-    let timeUntilNextTick: TimeInterval?
+    /// For each choice of when the menu bar shows the countdown.
+    let timesUntilNextTick: [TimeInterval?]
 
     init(_ timer: BreakTimer, after transition: BreakTransition?) {
         self.transition = transition
@@ -995,7 +996,7 @@ private struct Shown: Equatable {
         shortBreaksRemaining = timer.shortBreaksRemaining
         remainingSeconds = timer.remainingSeconds
         pauseReason = timer.pauseReason
-        timeUntilNextTick = timer.timeUntilNextTick
+        timesUntilNextTick = MenuBarCountdown.allCases.map { timeUntilNextTick(of: timer, countdown: $0) }
     }
 }
 
@@ -1091,6 +1092,57 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     #expect(timer.isBreakDue(at: 40))
 }
 
+@Test func aPauseByHandMinutesAfterTheLastTickKeepsTheWorkDoneSinceThen() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 0, activity: .active)
+    // With the sloth in the countdown's place, the app can sleep until the break is due, so nothing ticks in the 5
+    // minutes before reminders are paused, such as while the chooser for the pause's end is open.
+    timer.setManuallyPaused(true, at: 5 * 60)
+    // The countdown stops at the 15 minutes left then, not at the 20 that the last tick left it at.
+    #expect(timer.remainingSeconds == 15 * 60)
+    // The app ticks after pausing, which the pause holds the countdown through.
+    timer.tick(at: 5 * 60, activity: .active)
+    #expect(timer.remainingSeconds == 15 * 60)
+
+    // Resumed an hour later, the countdown goes on from those 15 minutes, so the break isn't 5 minutes late.
+    timer.setManuallyPaused(false, at: 65 * 60)
+    timer.tick(at: 65 * 60, activity: .active)
+    #expect(timer.remainingSeconds == 15 * 60)
+    #expect(!timer.isBreakDue(at: 80 * 60 - 1))
+    #expect(timer.tick(at: 80 * 60, activity: .active) == .started)
+}
+
+@Test func aPauseByHandDuringACallKeepsTheWorkDoneSinceTheLastTick() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    // A call only holds a break that's due, so the countdown runs on through one that starts 20 minutes before.
+    timer.tick(at: 0, activity: .meeting)
+    #expect(timer.pauseReason == nil)
+    // The 5 minutes of the call before the pause count toward the break, as they would on a tick.
+    timer.setManuallyPaused(true, at: 5 * 60)
+    #expect(timer.remainingSeconds == 15 * 60)
+}
+
+@Test func aPauseByHandLeavesACountdownThatsHeldAtItsFullLength() {
+    // Outside working hours the countdown waits at its full length, so the 5 minutes since the last tick weren't work
+    // toward the break.
+    var outsideWorkingHours = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    outsideWorkingHours.tick(at: 0, activity: .active, withinWorkingHours: false)
+    outsideWorkingHours.setManuallyPaused(true, at: 5 * 60)
+    #expect(outsideWorkingHours.remainingSeconds == 20 * 60)
+    // The hours begin while reminders are paused, which doesn't start the countdown over, so resuming finds it where
+    // the pause held it.
+    outsideWorkingHours.tick(at: 10 * 60, activity: .active)
+    outsideWorkingHours.setManuallyPaused(false, at: 15 * 60)
+    outsideWorkingHours.tick(at: 15 * 60, activity: .active)
+    #expect(outsideWorkingHours.remainingSeconds == 20 * 60)
+
+    // Time away holds it at its full length too.
+    var away = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    away.tick(at: 0, activity: .unavailable)
+    away.setManuallyPaused(true, at: 5 * 60)
+    #expect(away.remainingSeconds == 20 * 60)
+}
+
 @Test func firstTickAfterTimeAwayHasNoBreakDue() {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 5, activity: .unavailable)
@@ -1118,7 +1170,7 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     #expect(timer.phase == .working)
     #expect(timer.remainingSeconds == 20)
     // Nothing needs to tick. The app wakes when the hours begin.
-    #expect(timer.timeUntilNextTick == nil)
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == nil)
 }
 
 @Test func aFreshWorkIntervalStartsWhenWorkingHoursBegin() {
@@ -1128,7 +1180,7 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     // The hour outside them doesn't count toward the interval.
     #expect(timer.pauseReason == nil)
     #expect(timer.remainingSeconds == 20)
-    #expect(timer.timeUntilNextTick == 1)
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == 1)
     timer.tick(at: 3601, activity: .active)
     #expect(timer.remainingSeconds == 19)
     #expect(timer.tick(at: 3620, activity: .active) == .started)
@@ -1144,7 +1196,7 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     #expect(timer.tick(at: 25, activity: .active, withinWorkingHours: false) == .finished)
     #expect(timer.pauseReason == .outsideWorkingHours)
     #expect(timer.remainingSeconds == 20)
-    #expect(timer.timeUntilNextTick == nil)
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == nil)
 }
 
 @Test func aBreakThatAMeetingHoldsAsWorkingHoursEndIsDropped() {
@@ -1200,8 +1252,8 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     timer.resumeIfPauseEnded(by: moment("2026-11-30T14:59:59+01:00"), at: 15)
     timer.tick(at: 15, activity: .active)
     #expect(timer.pauseReason == .manual)
-    // Nothing needs to tick. The app wakes when the pause ends.
-    #expect(timer.timeUntilNextTick == nil)
+    // Nothing needs to tick before the pause ends, a second later, which the app wakes for.
+    #expect(timeUntilNextTick(of: timer, countdown: .always, at: moment("2026-11-30T14:59:59+01:00")) == 1)
 
     timer.resumeIfPauseEnded(by: moment("2026-11-30T15:00:00+01:00"), at: 16)
     timer.tick(at: 16, activity: .active)
