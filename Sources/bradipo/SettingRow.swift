@@ -113,13 +113,44 @@ private struct RowLabel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title)
+                .rowTextStyle(.primary)
             if let detail {
                 Text(detail)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .rowTextStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
+    }
+}
+
+private extension View {
+    /// Text of a row in `style`, or in a greyed-out row as dim as a greyed-out control's text. Controls dim
+    /// themselves, but a form leaves the text beside them undimmed.
+    func rowTextStyle(_ style: HierarchicalShapeStyle) -> some View {
+        modifier(RowTextStyle(style: style))
+    }
+
+    /// Fades a view that doesn't dim itself while it's greyed out, such as an image or a text editor.
+    func dimmedWhenDisabled() -> some View {
+        modifier(DimmedWhenDisabled())
+    }
+}
+
+private struct RowTextStyle: ViewModifier {
+    let style: HierarchicalShapeStyle
+    @Environment(\.isEnabled) private var isEnabled
+
+    func body(content: Content) -> some View {
+        content.foregroundStyle(isEnabled ? style : .tertiary)
+    }
+}
+
+private struct DimmedWhenDisabled: ViewModifier {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func body(content: Content) -> some View {
+        content.opacity(isEnabled ? 1 : 0.4)
     }
 }
 
@@ -423,7 +454,7 @@ private struct WorkingWeek: View {
         }
         .help("Add hours")
         if blocks.isEmpty {
-            Text("Day off").foregroundStyle(.secondary)
+            Text("Day off").rowTextStyle(.secondary)
             add
         } else {
             // Columns keep the remove buttons in line, as only the last block has an add button beside it, and put
@@ -436,7 +467,7 @@ private struct WorkingWeek: View {
                     let name = "\(day), block \(index + 1)"
                     GridRow {
                         TimeOfDayPicker(title: "\(name), start", minutes: time(\.start, of: index, on: weekday))
-                        Text("to")
+                        Text("to").rowTextStyle(.secondary)
                         TimeOfDayPicker(title: "\(name), end", minutes: time(\.end, of: index, on: weekday))
                         Button("Remove \(day) block \(index + 1)", systemImage: "minus.circle") {
                             remove(index, on: weekday)
@@ -449,7 +480,7 @@ private struct WorkingWeek: View {
                         GridRow {
                             Text(detail)
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .rowTextStyle(.secondary)
                                 .gridCellColumns(3)
                         }
                     }
@@ -539,7 +570,6 @@ private struct PhrasesEditor: View {
     let setting: Setting
     let kind: BreakKind
     @AppStorage private var saved: String
-    @Environment(\.isEnabled) private var isEnabled
 
     init(setting: Setting, kind: BreakKind) {
         self.setting = setting
@@ -565,7 +595,7 @@ private struct PhrasesEditor: View {
                     }
                 }
                 // Unlike a text field, the editor doesn't dim what it shows while it's greyed out.
-                .opacity(isEnabled ? 1 : 0.4)
+                .dimmedWhenDisabled()
                 // The editor draws a plain rectangle that starts its text at the top edge, so it gets the
                 // rounded border of a text field. Four lines show before it scrolls.
                 .scrollContentBackground(.hidden)
@@ -640,7 +670,7 @@ private struct IgnoredApps: View {
                 Label {
                     RowLabel(title: app.name, detail: apps.recording.contains(app) ? "Using the microphone" : nil)
                 } icon: {
-                    Image(nsImage: app.icon).resizable().frame(width: 18, height: 18)
+                    Image(nsImage: app.icon).resizable().frame(width: 18, height: 18).dimmedWhenDisabled()
                 }
             }
         }
