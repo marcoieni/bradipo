@@ -1,4 +1,5 @@
 import BradipoCore
+import os
 import ServiceManagement
 import SwiftUI
 import UniformTypeIdentifiers
@@ -57,6 +58,11 @@ struct SettingRow: View {
             ScriptRow(setting: setting, key: DefaultsKey.breakStartScript)
         case .endScript:
             ScriptRow(setting: setting, key: DefaultsKey.breakEndScript)
+        case .startShortcut:
+            ShortcutRow(setting: setting, key: DefaultsKey.breakStartShortcut,
+                        nameKey: DefaultsKey.breakStartShortcutName)
+        case .endShortcut:
+            ShortcutRow(setting: setting, key: DefaultsKey.breakEndShortcut, nameKey: DefaultsKey.breakEndShortcutName)
         case .deferDuringMeetings:
             SavedToggle(setting: setting, key: DefaultsKey.deferBreaksDuringMeetings, apply: host.apply)
         case .cameraHoldsBreaks:
@@ -342,6 +348,120 @@ private struct ScriptRow: View {
         }
     }
 }
+
+/// The shortcut that runs for a break that starts or ends, chosen in a pop-up of the shortcuts in the Shortcuts app.
+/// A break reads the identifier when it runs the shortcut, so there's nothing to apply.
+private struct ShortcutRow: View {
+    let setting: Setting
+    /// Empty while no shortcut is chosen, which runs nothing.
+    @AppStorage private var identifier: String
+    /// The chosen shortcut's name when it was last listed. The pop-up shows the shortcut by it until the list arrives,
+    /// and once the shortcut has been deleted.
+    @AppStorage private var name: String
+
+    init(setting: Setting, key: String, nameKey: String) {
+        self.setting = setting
+        _identifier = AppStorage(wrappedValue: "", key)
+        _name = AppStorage(wrappedValue: "", nameKey)
+    }
+
+    var body: some View {
+        let listed = shortcutLibrary.shortcuts
+        let chosen = listed?.first { $0.identifier == identifier }
+        // Only a list can tell that the shortcut is gone.
+        let isMissing = listed != nil && !identifier.isEmpty && chosen == nil
+        LabeledContent {
+            // Two rows have this pop-up, and VoiceOver can read its label without its row's.
+            Picker("\(setting.title), shortcut", selection: Binding { identifier } set: { choose($0, from: listed) }) {
+                Text("None").tag("")
+                // The chosen shortcut while the list is on its way, or once it's gone from the list. By its identifier
+                // if it was chosen without a name, such as by another app, so that the item isn't blank.
+                if !identifier.isEmpty && chosen == nil { Text(name.isEmpty ? identifier : name).tag(identifier) }
+                if let listed, !listed.isEmpty {
+                    Divider()
+                    ForEach(listed, id: \.identifier) { Text($0.name).tag($0.identifier) }
+                }
+            }
+            .labelsHidden()
+            // As wide as the chosen shortcut's name, up to what fits under the title, where the form moves a long
+            // one. A longer name is cut short.
+            .frame(maxWidth: 300)
+            .fixedSize()
+        } label: {
+            RowLabel(setting, detail: isMissing ? "The shortcut is missing." : nil)
+        }
+        .onAppear(perform: shortcutLibrary.refresh)
+        // A shortcut can be made, renamed or deleted in the Shortcuts app while the window is in the background.
+        .onReceive(windowFocus) { _ in shortcutLibrary.refresh() }
+        // A renamed shortcut stays chosen, and the row keeps its new name, to show it by once it's deleted. That's
+        // also as the row appears, as the list that both rows share may have caught up with a rename while the row was
+        // off screen.
+        .onChange(of: chosen?.name, initial: true) {
+            if let listedName = chosen?.name { name = listedName }
+        }
+    }
+
+    /// Picking the shortcut that's already chosen changes nothing. That keeps the name of one that's gone from the
+    /// list, which it would otherwise lose, as the list no longer has it.
+    private func choose(_ chosen: String, from listed: [BreakShortcut.Shortcut]?) {
+        guard chosen != identifier else { return }
+        identifier = chosen
+        name = listed?.first { $0.identifier == chosen }?.name ?? ""
+    }
+}
+
+/// The shortcuts in the Shortcuts app, which both shortcut rows choose from. The rows share them, so that coming back
+/// to the window lists the shortcuts once rather than once for each row.
+@MainActor @Observable
+private final class ShortcutLibrary {
+    /// Nil until a list arrives, and after one fails, as then nothing says which shortcuts exist.
+    private(set) var shortcuts: [BreakShortcut.Shortcut]?
+    /// How many refreshes have been asked for, which the list under way compares with how many it has covered.
+    @ObservationIgnored private var refreshes = 0
+    /// A list is under way, which a refresh leaves to cover it rather than start another.
+    @ObservationIgnored private var isListing = false
+
+    /// Lists the shortcuts again off the main thread, so that a `shortcuts` command that's slow to answer can't hang
+    /// Settings.
+    ///
+    /// The two rows refresh together, and one list covers both. A refresh that comes while the command runs has the
+    /// shortcuts listed once more after it, as the command may have missed a change made in the Shortcuts app since it
+    /// started, such as a rename. Dropped, the refresh would leave a list from before the change until the window next
+    /// comes back.
+    func refresh() {
+        refreshes += 1
+        guard !isListing else { return }
+        isListing = true
+        Task {
+            var covered = 0
+            while covered != refreshes {
+                // The task starts after the turn of the main thread that refreshed, so the refreshes made in that same
+                // turn, such as the other row's, are counted by now, and this list covers them.
+                covered = refreshes
+                // Not in a detached task, for the reason that `ScriptRow` doesn't look at its file in one: a command
+                // that's slow to answer keeps its thread. Nor on a dispatch queue, whose thread could be long in
+                // coming, as `BreakShortcut.list` explains. Only one list runs at a time, so it's one thread at most.
+                let result = await withCheckedContinuation { answer in
+                    let listing = Thread { answer.resume(returning: Result { try BreakShortcut.list() }) }
+                    listing.qualityOfService = .userInitiated
+                    listing.start()
+                }
+                switch result {
+                case .success(let listed):
+                    shortcuts = listed
+                case .failure(let error):
+                    shortcuts = nil
+                    Logger.shortcuts.error("""
+                        Couldn't list the shortcuts: \(error.localizedDescription, privacy: .public)
+                        """)
+                }
+            }
+            isListing = false
+        }
+    }
+}
+
+@MainActor private let shortcutLibrary = ShortcutLibrary()
 
 /// A pop-up of preset lengths, with fields beside it to type any other length.
 private struct DurationPicker: View {

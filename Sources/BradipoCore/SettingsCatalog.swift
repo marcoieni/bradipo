@@ -26,7 +26,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
             [[.showBanner, .bannerPlacement], [.shortBreakPhrases, .longBreakPhrases], [.accentColor, .glowIntensity],
              [.screenSharing]]
         case .sounds: [[.startSound, .endSound]]
-        case .automation: [[.startScript, .endScript]]
+        case .automation: [[.startScript, .endScript], [.startShortcut, .endShortcut]]
         case .meetings: [[.deferDuringMeetings, .cameraHoldsBreaks], [.ignoredApps]]
         case .apps: [[.appsHoldingBreaks]]
         case .general: [[.launchAtLogin], [.menuBarCountdown], [.version, .updates, .sourceCode]]
@@ -40,7 +40,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     case workingHoursOnly, workingHours
     case showBanner, bannerPlacement, shortBreakPhrases, longBreakPhrases, accentColor, glowIntensity, screenSharing
     case startSound, endSound
-    case startScript, endScript
+    case startScript, endScript, startShortcut, endShortcut
     case deferDuringMeetings, cameraHoldsBreaks, ignoredApps
     case appsHoldingBreaks
     case launchAtLogin, menuBarCountdown, version, updates, sourceCode
@@ -66,6 +66,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .endSound: "Play a sound when a break ends"
         case .startScript: "Run a script when a break starts"
         case .endScript: "Run a script when a break ends"
+        case .startShortcut: "Run a shortcut when a break starts"
+        case .endShortcut: "Run a shortcut when a break ends"
         case .deferDuringMeetings: "Defer breaks during meetings"
         case .cameraHoldsBreaks: "Camera holds breaks"
         case .ignoredApps: "Ignored apps"
@@ -97,6 +99,10 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .endSound: ["Play Sound When Breaks End"]
         // What the button says, and other words for a script and for what it's for.
         case .startScript, .endScript: ["Choose", "Shell", "Command", "Program", "Executable", "Hook"]
+        // The app that the shortcuts come from, what it was called before, and the app it took over from. A keyword
+        // matches anywhere in it, so none holds a common word: "Workflow", the app's first name, would list the
+        // shortcuts for "work", and "Shortcuts app" for "app".
+        case .startShortcut, .endShortcut: ["Shortcuts", "Siri Shortcuts", "Automator"]
         case .deferDuringMeetings: ["Microphone", "Camera"]
         // What keeps the camera on all day, another name for the camera, and what turning the switch off leaves.
         case .cameraHoldsBreaks: ["Desk View", "Virtual camera", "Webcam", "Microphone only"]
@@ -127,8 +133,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .screenSharing: "Also in recordings and screenshots. Some capture apps might show breaks anyway."
         case .startSound: "Not when you start the break yourself."
         case .endSound: "Only after a break that runs its full length."
-        case .startScript: "Also when you start the break yourself."
-        case .endScript: "Also when you stop or snooze the break, or time away ends it."
+        // A shortcut runs for the same breaks as a script.
+        case .startScript, .startShortcut: "Also when you start the break yourself."
+        case .endScript, .endShortcut: "Also when you stop or snooze the break, or time away ends it."
         case .deferDuringMeetings: "A break that comes due waits while another app uses the microphone."
         case .cameraHoldsBreaks: "Turn off to let only the microphone hold breaks."
         case .ignoredApps: "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera."

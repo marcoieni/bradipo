@@ -111,9 +111,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         didSet {
             // Whatever sets or ends a timed pause, its end is saved for the next launch.
             if clock.pauseEnd != oldValue.pauseEnd { defaults.set(clock.pauseEnd, forKey: DefaultsKey.pauseEnd) }
-            // Whatever starts or ends a break, its script runs: a tick, the menu, the banner, a link or time away.
-            // Every call that changes the timer comes through here on its own, which is what `BreakEvent` compares.
-            if let event = BreakEvent(from: oldValue, to: clock) { runScript(for: event) }
+            // Whatever starts or ends a break, its script and its shortcut run: a tick, the menu, the banner, a link
+            // or time away. Every call that changes the timer comes through here on its own, which is what
+            // `BreakEvent` compares.
+            if let event = BreakEvent(from: oldValue, to: clock) {
+                runScript(for: event)
+                runShortcut(for: event)
+            }
         }
     }
     private var now: TimeInterval { BreakTimer.now }
@@ -554,6 +558,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
+    /// Runs the shortcut chosen in Settings for a break that starts or ends, if there's one, and doesn't wait for it.
+    /// It marks the same starts and ends as the script. Unlike a script, it starts right here on the main thread, which
+    /// keeps the shortcuts in the order of their events: the `shortcuts` command comes with macOS, so no slow disk
+    /// holds up its start, and its input is already in its pipe.
+    private func runShortcut(for event: BreakEvent) {
+        guard let identifier = defaults.string(forKey: event.shortcutKey), !identifier.isEmpty else { return }
+        // As in Settings, a shortcut saved without its name goes by its identifier.
+        let saved = defaults.string(forKey: event.shortcutNameKey) ?? ""
+        let name = saved.isEmpty ? identifier : saved
+        do {
+            try BreakShortcut.run(identifier: identifier, for: event) { failure in
+                guard let failure else { return }
+                Logger.shortcuts.error("""
+                    \(name, privacy: .private) failed: \(failure.localizedDescription, privacy: .public)
+                    """)
+            }
+        } catch {
+            Logger.shortcuts.error("""
+                Couldn't run \(name, privacy: .private): \(error.localizedDescription, privacy: .public)
+                """)
+        }
+    }
+
     @objc private func startBreak(_ sender: NSMenuItem) {
         startBreak(long: sender === takeLongBreak)
     }
@@ -767,6 +794,29 @@ private extension BreakEvent {
         case .ended: DefaultsKey.breakEndScript
         }
     }
+
+    /// Where Settings saves the identifier of the shortcut that runs for this event.
+    var shortcutKey: String {
+        switch self {
+        case .started: DefaultsKey.breakStartShortcut
+        case .ended: DefaultsKey.breakEndShortcut
+        }
+    }
+
+    /// Where Settings saves the name of that shortcut.
+    var shortcutNameKey: String {
+        switch self {
+        case .started: DefaultsKey.breakStartShortcutName
+        case .ended: DefaultsKey.breakEndShortcutName
+        }
+    }
+}
+
+extension Logger {
+    /// A shortcut that fails to run is noted here, for the same reason as a script, and its row in Settings says when
+    /// it has been deleted. A list of the shortcuts that fails shows nowhere in Settings, so it's noted here too.
+    static let shortcuts = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.marcoieni.bradipo",
+                                  category: "shortcuts")
 }
 
 extension NSAttributedString {

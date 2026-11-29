@@ -22,3 +22,15 @@ public enum BreakEvent: Equatable, Sendable {
         }
     }
 }
+
+extension BreakEvent {
+    /// The words that a script or a shortcut is told the event in: `break-start` or `break-end`, and the kind of break,
+    /// `short` or `long`. People's scripts and shortcuts compare against them, so they can't change.
+    var words: (event: String, kind: String) {
+        let (event, kind) = switch self {
+        case .started(let kind): ("break-start", kind)
+        case .ended(let kind): ("break-end", kind)
+        }
+        return (event, kind == .short ? "short" : "long")
+    }
+}

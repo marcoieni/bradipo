@@ -177,6 +177,25 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(SettingsSearch.results(for: "hook").settings.map(\.place.setting) == [.startScript, .endScript])
 }
 
+@Test func searchFindsTheShortcutsByTheirAppAndItsOtherNames() {
+    // The titles say "shortcut", which "shortcuts", the app's name, doesn't match. Someone might also know the app as
+    // Siri Shortcuts, or look for what took over from Automator.
+    #expect(SettingsSearch.results(for: "shortcuts").settings.map(\.place.setting) == [.startShortcut, .endShortcut])
+    #expect(SettingsSearch.results(for: "siri").settings.map(\.place.setting) == [.startShortcut, .endShortcut])
+    #expect(SettingsSearch.results(for: "automator").settings.map(\.place.setting) == [.startShortcut, .endShortcut])
+}
+
+@Test func searchDoesNotFindTheShortcutsByCommonWordsInsideTheirKeywords() {
+    // A keyword matches anywhere in it, so keywords such as "Workflow" or "Shortcuts app" would list the shortcuts
+    // among the settings for working hours or for apps.
+    let work = SettingsSearch.results(for: "work").settings.map(\.place.setting)
+    #expect(!work.contains(.startShortcut))
+    #expect(!work.contains(.endShortcut))
+    let app = SettingsSearch.results(for: "app").settings.map(\.place.setting)
+    #expect(!app.contains(.startShortcut))
+    #expect(!app.contains(.endShortcut))
+}
+
 @Test func searchFindsTheSnoozeSettingByOtherWordsForPuttingABreakOff() {
     // Someone looking for a way to put a break off might not think of the word "snooze".
     #expect(SettingsSearch.results(for: "postpone").settings.map(\.place.setting) == [.snoozeLength])

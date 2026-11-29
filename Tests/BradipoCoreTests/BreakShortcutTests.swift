@@ -1,0 +1,274 @@
+import BradipoCore
+import Foundation
+import Testing
+
+private typealias Shortcut = BreakShortcut.Shortcut
+
+@Test func aShortcutIsToldItsEventAndTheKindOfBreak() {
+    // People's shortcuts read these keys and values, so they're spelled out here rather than taken from the code.
+    // They're the words that a script is told, so one vocabulary serves both. Each event comes with each kind of
+    // break, so that code that called every start long and every end short would fail.
+    #expect(BreakShortcut.input(for: .started(.short)) == #"{"event":"break-start","break":"short"}"#)
+    #expect(BreakShortcut.input(for: .started(.long)) == #"{"event":"break-start","break":"long"}"#)
+    #expect(BreakShortcut.input(for: .ended(.short)) == #"{"event":"break-end","break":"short"}"#)
+    #expect(BreakShortcut.input(for: .ended(.long)) == #"{"event":"break-end","break":"long"}"#)
+}
+
+@Test func aListedLineGivesTheShortcutsNameAndIdentifier() {
+    // As `shortcuts list --show-identifiers` prints it.
+    #expect(BreakShortcut.shortcuts(listedIn: "Pause Music (6A3F0C1E-8B52-4D7A-9E1F-2C3B4A5D6E7F)\n")
+        == [Shortcut(name: "Pause Music", identifier: "6A3F0C1E-8B52-4D7A-9E1F-2C3B4A5D6E7F")])
+}
+
+@Test func aNameCanHaveParenthesesOfItsOwn() {
+    // Only the last parentheses on the line hold the identifier.
+    #expect(BreakShortcut.shortcuts(listedIn: "Focus (Work) (6A3F0C1E-8B52-4D7A-9E1F-2C3B4A5D6E7F)\n")
+        == [Shortcut(name: "Focus (Work)", identifier: "6A3F0C1E-8B52-4D7A-9E1F-2C3B4A5D6E7F")])
+}
+
+@Test func aLineWithoutAnIdentifierIsLeftOut() {
+    // Such a line would come from a format that isn't understood, and there would be no identifier to run.
+    #expect(BreakShortcut.shortcuts(listedIn: "Pause Music\n").isEmpty)
+}
+
+/// What another thread hands a test, which waits for it with a deadline. A time limit can't stop a thread that's stuck
+/// in a read or a wait, so a test that waited without one for a command that never finishes would hold up the run
+/// rather than fail.
+private final class Handover<Value: Sendable>: @unchecked Sendable {
+    private let done = DispatchSemaphore(value: 0)
+    /// Set once, before `done` signals, and read only after it has.
+    private var value: Value?
+
+    func finish(_ value: Value) {
+        self.value = value
+        done.signal()
+    }
+
+    /// The value, or nil if it didn't come in time.
+    func wait(seconds: Double) -> Value? {
+        done.wait(timeout: .now() + seconds) == .success ? value : nil
+    }
+}
+
+/// How many files this process has open, which `/dev/fd` lists.
+private func openFiles() throws -> Int {
+    try FileManager.default.contentsOfDirectory(atPath: "/dev/fd").count
+}
+
+/// Runs `BreakShortcut` against a stand-in for the `shortcuts` command: a shell script that each test writes.
+@Suite(.timeLimit(.minutes(1)))
+final class BreakShortcutCommandTests {
+    private let files = FileManager.default
+    private let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+
+    init() throws {
+        try files.createDirectory(at: folder, withIntermediateDirectories: true)
+    }
+
+    deinit { try? files.removeItem(at: folder) }
+
+    /// A stand-in for `shortcuts` that runs `commands`.
+    private func tool(_ commands: String) -> URL {
+        let tool = folder.appending(path: "shortcuts")
+        #expect(files.createFile(atPath: tool.path, contents: Data("#!/bin/sh\n\(commands)\n".utf8),
+                                 attributes: [.posixPermissions: 0o755]))
+        return tool
+    }
+
+    /// Runs a shortcut through a stand-in for `shortcuts` that runs `commands`, and waits until it has finished.
+    ///
+    /// - Returns: What went wrong, or nil.
+    /// - Throws: If the run hasn't finished after 20 seconds, which fails the test.
+    private func runToTheEnd(_ commands: String, identifier: String = "6A3F0C1E",
+                             for event: BreakEvent = .started(.short)) throws -> BreakShortcut.Failure? {
+        let ending = Handover<BreakShortcut.Failure?>()
+        try BreakShortcut.run(identifier: identifier, for: event, tool: tool(commands)) { ending.finish($0) }
+        return try #require(ending.wait(seconds: 20))
+    }
+
+    /// Lists the shortcuts through a stand-in for `shortcuts` that runs `commands`, on another thread, and waits until
+    /// the list has finished. The command gets `timeout` seconds, by default more than the test waits, so that a list
+    /// that doesn't finish fails the test, rather than has its command stopped into a failure that the test could take
+    /// for the one it expects.
+    ///
+    /// - Returns: The shortcuts, or what the list threw.
+    /// - Throws: If the list hasn't finished after 20 seconds, which fails the test.
+    private func listToTheEnd(_ commands: String, timeout: TimeInterval = 60) throws -> Result<[Shortcut], any Error> {
+        let tool = tool(commands)
+        let listing = Handover<Result<[Shortcut], any Error>>()
+        // On a thread of its own rather than a dispatch queue's: with the tests running side by side on a machine with
+        // few processors, the queue can have no thread to spare for longer than the test waits.
+        Thread { listing.finish(Result { try BreakShortcut.list(tool: tool, timeout: timeout) }) }.start()
+        return try #require(listing.wait(seconds: 20))
+    }
+
+    @Test func aShortcutRunsByItsIdentifierWithTheEventAsItsInput() throws {
+        // The stand-in writes down each of its arguments on a line of its own, so that one argument can't pass for
+        // two, and then what it reads, which is the shortcut's input. The identifier starts with a hyphen, as an
+        // option does, which is why `--` comes before it as an argument of its own: it tells the command that no
+        // options follow.
+        let record = folder.appending(path: "record").path
+        let failure = try runToTheEnd("""
+            printf '%s\\n' "$@" > '\(record)'
+            cat >> '\(record)'
+            """, identifier: "-6A3F0C1E", for: .ended(.long))
+        #expect(failure == nil)
+        #expect(try String(contentsOfFile: record, encoding: .utf8)
+            == "run\n--\n-6A3F0C1E\n" + #"{"event":"break-end","break":"long"}"#)
+    }
+
+    @Test func runningAShortcutDoesNotWaitForIt() throws {
+        // The command would take a minute, so it can only still be running if the call came back without waiting.
+        let process = try BreakShortcut.run(identifier: "6A3F0C1E", for: .started(.short),
+                                            tool: tool("exec sleep 60")) { _ in }
+        #expect(process.isRunning)
+        process.terminate()
+    }
+
+    @Test func aShortcutThatFailsReportsWhatTheCommandSaid() throws {
+        // What `shortcuts run` says for a shortcut that has been deleted. It's what the log notes.
+        let failure = try runToTheEnd("""
+            echo 'Error: The operation couldn’t be completed. Couldn’t find shortcut' >&2
+            exit 1
+            """)
+        #expect(failure?.errorDescription == "Error: The operation couldn’t be completed. Couldn’t find shortcut")
+    }
+
+    @Test func aFailureThatTheCommandDoesNotExplainGivesItsStatus() throws {
+        // An empty line in the log would say nothing about why the shortcut didn't run.
+        let failure = try runToTheEnd("exit 3")
+        #expect(failure?.errorDescription == "shortcuts exited with status 3.")
+    }
+
+    @Test func aCommandThatASignalStoppedSaysSo() throws {
+        // The status is then the signal's number, which as an exit status would read as a failure that the command
+        // reported itself.
+        let failure = try runToTheEnd("kill -KILL $$")
+        #expect(failure?.errorDescription == "shortcuts was stopped by signal 9.")
+    }
+
+    @Test func aShortcutThatSaysMoreThanAPipeHoldsStillFinishes() throws {
+        // Some 200 KB of errors, more than a pipe holds. Were they read only once the command had exited, it would
+        // wait forever for room in the pipe to say the rest, and so never exit.
+        let failure = try runToTheEnd("""
+            yes 'Error: Something went wrong' | head -c 200000 >&2
+            exit 1
+            """)
+        let said = try #require(failure?.errorDescription)
+        // The log notes what was said first, and only the first 4 KB of it.
+        #expect(said.hasPrefix("Error: Something went wrong\nError: Something went wrong\n"))
+        #expect(said.utf8.count <= 4096)
+    }
+
+    @Test func theListIsInTheOrderOfTheNames() throws {
+        // The command lists the shortcuts as the Shortcuts app arranges them, newest first unless they're dragged
+        // around, which is no order to look for one in a menu. The stand-in only answers the arguments that list
+        // the shortcuts with their identifiers, checked one by one so that one argument can't pass for two.
+        let listed = try listToTheEnd("""
+            [ $# -eq 2 ] && [ "$1" = list ] && [ "$2" = --show-identifiers ] || exit 64
+            printf 'Start Focus (1)\nlog break (2)\nPause Music (3)\n'
+            """)
+        #expect(try listed.get().map(\.name) == ["log break", "Pause Music", "Start Focus"])
+    }
+
+    @Test func aLongListDoesNotHoldUpTheCommand() throws {
+        // Some 140 KB of names, more than a pipe holds. A list that waited for the command to exit before reading what
+        // it printed would wait forever, as the command would wait for room in the pipe to print the rest.
+        let listed = try listToTheEnd("""
+            i=0
+            while [ $i -lt 2000 ]; do
+                echo "A shortcut with a name long enough to fill the pipe sooner, number $i (6A3F0C1E-$i)"
+                i=$((i + 1))
+            done
+            """)
+        #expect(try listed.get().count == 2000)
+    }
+
+    @Test func aListThatSaysMoreThanAPipeHoldsStillFinishes() throws {
+        // Some 200 KB of errors, more than a pipe holds. A list that read them only once it had read all that the
+        // command printed, which ends only as it exits, would wait forever, as the command would wait for room in the
+        // pipe to say the rest.
+        let listed = try listToTheEnd("""
+            yes 'Error: Something went wrong' | head -c 200000 >&2
+            exit 1
+            """)
+        #expect(throws: BreakShortcut.Failure.self) { try listed.get() }
+    }
+
+    @Test func aListThatDoesNotAnswerIsStopped() throws {
+        // Settings starts no list while one is under way, so a command that never answered would keep it from ever
+        // listing the shortcuts again. The stand-in ignores SIGTERM, so only a signal that it can't ignore stops it.
+        // It waits in short sleeps, as a long one would go on after the stand-in is killed and hold its pipes open,
+        // which the list reads to their end. It gives up after some 30 seconds, so a regression doesn't leave it
+        // running, but the test has failed by then.
+        let listed = try listToTheEnd("""
+            trap '' TERM
+            i=0
+            while [ $i -lt 300 ]; do sleep 0.1; i=$((i + 1)); done
+            """, timeout: 0.5)
+        let tookTooLong = "shortcuts didn't list the shortcuts within 0.5 seconds."
+        #expect(throws: BreakShortcut.Failure(errorDescription: tookTooLong)) { try listed.get() }
+    }
+
+    @Test func aListThatTimesOutFailsHoweverTheCommandEnds() throws {
+        // The stand-in exits with success when told to stop with SIGTERM, having listed nothing. Taken for a list,
+        // that would have Settings say the chosen shortcut is missing. It waits in short sleeps, which end soon after
+        // it's killed, and gives up after some 30 seconds, so a regression doesn't leave it running.
+        let listed = try listToTheEnd("""
+            trap 'exit 0' TERM
+            i=0
+            while [ $i -lt 300 ]; do sleep 0.1; i=$((i + 1)); done
+            """, timeout: 0.5)
+        let tookTooLong = "shortcuts didn't list the shortcuts within 0.5 seconds."
+        #expect(throws: BreakShortcut.Failure(errorDescription: tookTooLong)) { try listed.get() }
+    }
+
+    @Test func aListThatFailsThrowsWhatTheCommandSaid() throws {
+        // Settings then can't tell which shortcuts exist, so it mustn't take the failure for an empty list.
+        let listed = try listToTheEnd("""
+            echo 'Error: Shortcuts is unavailable' >&2
+            exit 1
+            """)
+        #expect(throws: BreakShortcut.Failure(errorDescription: "Error: Shortcuts is unavailable")) { try listed.get() }
+    }
+
+    @Test func aListWhoseCommandCannotStartThrowsWhy() throws {
+        // A list whose command never started could come back empty, or wait for the command to finish. Settings then
+        // can't tell which shortcuts exist, so it mustn't take the failure for an empty list. There's no command at
+        // the path, which `Process` reports.
+        let missing = folder.appending(path: "shortcuts")
+        let listing = Handover<Result<[Shortcut], any Error>>()
+        Thread { listing.finish(Result { try BreakShortcut.list(tool: missing) }) }.start()
+        let listed = try #require(listing.wait(seconds: 20))
+        let error = #expect(throws: CocoaError.self) { try listed.get() }
+        #expect(error?.code == .fileNoSuchFile)
+    }
+
+    @Test func listingAgainAndAgainOnOneThreadKeepsNoFilesOpen() throws {
+        // Unless it's given a termination handler, `Process` announces a command's exit on the run loop of the thread
+        // that started it, which keeps the command and its pipes until it runs, or until the thread ends. A dispatch
+        // queue's thread can list again and again without ever running its run loop, and each list that left its two
+        // pipes open there would bring bradipo closer to opening no more files. So the lists here all run on one
+        // thread, which ends only once the files are counted. Each has an autorelease pool of its own, emptied as it
+        // ends, as a dispatch queue's thread empties one after each block: handing the pipes to `Process` autoreleases
+        // them on the thread that lists, which holds them open until its pool is emptied.
+        let tool = tool("echo 'Pause Music (3)'")
+        let before = try openFiles()
+        let listing = Handover<(listed: Int, after: Int?)>()
+        Thread {
+            var listed = 0
+            for _ in 0..<50 {
+                autoreleasepool {
+                    if (try? BreakShortcut.list(tool: tool))?.count == 1 { listed += 1 }
+                }
+            }
+            listing.finish((listed, try? openFiles()))
+        }.start()
+        let (listed, after) = try #require(listing.wait(seconds: 20))
+        // A list whose command never started would have no pipes to keep, and could pass for one that kept none.
+        #expect(listed == 50)
+        // Kept open, the pipes would add 100 files. The tests that run meanwhile open a few of their own, which may
+        // still be open as the files are counted.
+        #expect(try #require(after) - before < 30)
+    }
+}
