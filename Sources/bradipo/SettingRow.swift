@@ -431,12 +431,13 @@ private final class ShortcutLibrary {
                 // The task starts after the turn of the main thread that refreshed, so the refreshes made in that same
                 // turn, such as the other row's, are counted by now, and this list covers them.
                 covered = refreshes
-                // On a dispatch queue rather than in a detached task, for the reason that `ScriptRow` looks at its
-                // file there: a command that doesn't answer keeps its thread.
+                // Not in a detached task, for the reason that `ScriptRow` doesn't look at its file in one: a command
+                // that's slow to answer keeps its thread. Nor on a dispatch queue, whose thread could be long in
+                // coming, as `BreakShortcut.list` explains. Only one list runs at a time, so it's one thread at most.
                 let result = await withCheckedContinuation { answer in
-                    DispatchQueue.global(qos: .userInitiated).async {
-                        answer.resume(returning: Result { try BreakShortcut.list() })
-                    }
+                    let listing = Thread { answer.resume(returning: Result { try BreakShortcut.list() }) }
+                    listing.qualityOfService = .userInitiated
+                    listing.start()
                 }
                 switch result {
                 case .success(let listed):

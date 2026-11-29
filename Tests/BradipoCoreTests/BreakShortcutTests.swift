@@ -50,6 +50,11 @@ private final class Handover<Value: Sendable>: @unchecked Sendable {
     }
 }
 
+/// How many files this process has open, which `/dev/fd` lists.
+private func openFiles() throws -> Int {
+    try FileManager.default.contentsOfDirectory(atPath: "/dev/fd").count
+}
+
 /// Runs `BreakShortcut` against a stand-in for the `shortcuts` command: a shell script that each test writes.
 @Suite(.timeLimit(.minutes(1)))
 final class BreakShortcutCommandTests {
@@ -225,5 +230,33 @@ final class BreakShortcutCommandTests {
             exit 1
             """)
         #expect(throws: BreakShortcut.Failure(errorDescription: "Error: Shortcuts is unavailable")) { try listed.get() }
+    }
+
+    @Test func listingAgainAndAgainOnOneThreadKeepsNoFilesOpen() throws {
+        // `Process` leaves the command it starts, with its pipes, on the run loop of the thread that started it, which
+        // lets go of them only as it runs, or as the thread ends. A dispatch queue's thread can list again and again
+        // without ever running its run loop, and each list that left its two pipes open there would bring bradipo
+        // closer to opening no more files. So the lists here all run on one thread, which ends only once the files
+        // are counted. Each has an autorelease pool of its own, emptied as it ends, as a dispatch queue's thread
+        // empties one after each block: what's autoreleased while listing holds on to the pipes too.
+        let tool = tool("echo 'Pause Music (3)'")
+        let before = try openFiles()
+        let listing = Handover<(listed: Int, after: Int?)>()
+        Thread {
+            var listed = 0
+            for _ in 0..<50 {
+                autoreleasepool {
+                    if (try? BreakShortcut.list(tool: tool))?.count == 1 { listed += 1 }
+                }
+            }
+            listing.finish((listed, try? openFiles()))
+        }.start()
+        // Longer than the other tests wait, as each list takes a tenth of a second or so, and longer on a busy machine.
+        let (listed, after) = try #require(listing.wait(seconds: 40))
+        // A list whose command never started would have no pipes to keep, and could pass for one that kept none.
+        #expect(listed == 50)
+        // Kept open, the pipes would add 100 files. The tests that run meanwhile open a few of their own, which may
+        // still be open as the files are counted.
+        #expect(try #require(after) - before < 30)
     }
 }
