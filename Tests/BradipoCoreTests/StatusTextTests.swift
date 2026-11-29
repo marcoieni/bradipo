@@ -60,6 +60,8 @@ private var shortBreakHeldByAMeeting: BreakTimer {
     let end = moment("2026-11-30T15:30:59+01:00")
     #expect(text(paused(until: end)).pauseStatus == "Reminders paused until 15:30:59")
     #expect(text(paused(until: end)).toolTip == "bradipo · Reminders paused until 15:30:59")
+    #expect(text(paused(until: end)).accessibilityLabel == "bradipo, Reminders paused until 15:30:59")
+    // With a day, the seconds follow "at" just the same.
     #expect(text(paused(until: moment("2026-12-01T09:00:30+01:00"))).pauseStatus
         == "Reminders paused until tomorrow at 9:00:30")
 }

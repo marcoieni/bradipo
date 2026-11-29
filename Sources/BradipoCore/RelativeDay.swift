@@ -45,17 +45,20 @@ public struct DayAndTime: Sendable {
     /// Days and times are in the time zone and the calendar of `calendar`. `locale` sets the language and conventions
     /// of the weekday, the date and the time, while "tomorrow" is bradipo's own English.
     public init(of moment: Date, from date: Date, in calendar: Calendar, locale: Locale = .interface) {
+        // The formatter can round a fraction of a second up into the next second, and even the next day, as it shows
+        // 23:59:59.9999999 as 0:00:00. The clock shows the start of the moment's second as the moment comes.
+        let secondStart = calendar.dateInterval(of: .second, for: moment)?.start ?? moment
         let format = Date.FormatStyle(locale: locale, calendar: calendar, timeZone: calendar.timeZone)
         day = switch RelativeDay(of: moment, from: date, in: calendar) {
         case .today: nil
         case .tomorrow: "tomorrow"
-        case .weekday: moment.formatted(format.weekday(.wide))
-        case .date(withYear: false): moment.formatted(format.day().month(.wide))
-        case .date(withYear: true): moment.formatted(format.day().month(.wide).year())
+        case .weekday: secondStart.formatted(format.weekday(.wide))
+        case .date(withYear: false): secondStart.formatted(format.day().month(.wide))
+        case .date(withYear: true): secondStart.formatted(format.day().month(.wide).year())
         }
         // "9:30" for 9:30:59 would read as gone by as soon as the clock shows 9:30.
         let onTheMinute = calendar.dateInterval(of: .minute, for: moment)?.start == moment
-        time = moment.formatted(Date.FormatStyle(date: .omitted, time: onTheMinute ? .shortened : .standard,
-                                                 locale: locale, calendar: calendar, timeZone: calendar.timeZone))
+        time = secondStart.formatted(Date.FormatStyle(date: .omitted, time: onTheMinute ? .shortened : .standard,
+                                                      locale: locale, calendar: calendar, timeZone: calendar.timeZone))
     }
 }
