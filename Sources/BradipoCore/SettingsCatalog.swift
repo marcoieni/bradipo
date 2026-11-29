@@ -116,7 +116,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         switch self {
         case .longBreaks: "Turn off to take only short breaks."
         case .snoozeLength:
-            "Snoozing a break from the menu doesn't count it. A break of the same kind comes after the snooze length."
+            "Snoozing a break doesn't count it. A break of the same kind comes after the snooze length."
         case .workingHoursOnly: "Outside them, no break comes due, and the countdown waits at its full length."
         case .showBanner: "Without it, a break shows only the border glow."
         case .bannerPlacement: "Drag the banner during a break to move or resize it."

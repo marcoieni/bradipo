@@ -144,6 +144,16 @@ public struct BreakCardPlacement {
                            width: size.width, height: size.height))
     }
 
+    /// Where the top of the menu of snooze lengths goes, which opens along the card's snooze button: just below the
+    /// button, or just above it where the display has no room for the menu below. A card starts out at the bottom
+    /// of its display, and a menu that AppKit moved up to fit there would cover the card.
+    /// - Parameter button: Where the button is on screen.
+    public func menuTop(by button: CGRect, menuHeight: CGFloat) -> CGFloat {
+        let gap: CGFloat = 6
+        let below = button.minY - gap
+        return below - menuHeight >= visibleFrame.minY ? below : button.maxY + gap + menuHeight
+    }
+
     private func constrainedSize(_ size: CGSize, maximum: CGSize) -> CGSize {
         // Keep the label readable when shrinking and the entire card reachable when enlarging.
         CGSize(width: min(maximum.width, max(defaultSize.width * 0.75, size.width)),

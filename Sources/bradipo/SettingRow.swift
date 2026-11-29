@@ -26,8 +26,8 @@ struct SettingRow: View {
         case .longBreakFrequency:
             DependentRow(on: DefaultsKey.longBreaksEnabled) { ShortBreakCount(apply: host.apply) }
         case .snoozeLength:
-            DurationPicker(setting: setting, key: DefaultsKey.snoozeSeconds, presets: [20, 60, 120, 300, 600],
-                           apply: host.apply)
+            DurationPicker(setting: setting, key: DefaultsKey.snoozeSeconds,
+                           presets: BreakTimer.snoozePresets.map { Int($0) }, apply: host.apply)
         case .workingHoursOnly:
             SavedToggle(setting: setting, key: DefaultsKey.workingHoursOnly, apply: host.apply)
         case .workingHours:

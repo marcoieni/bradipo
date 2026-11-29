@@ -36,4 +36,11 @@ struct BreakAccent: RawRepresentable, Equatable {
     var countdown: Color {
         self == .green ? Color(red: 0.80, green: 0.87, blue: 0.71) : glow.mix(with: .white, by: 0.75)
     }
+
+    /// The lighter shade that drains from the banner as a break runs. Over the background of a dark accent, which
+    /// is nearly black, the accent itself wouldn't show, so another accent than the green is lightened first, as it
+    /// is for the divider.
+    var tide: Color {
+        (self == .green ? glow : divider).opacity(0.26)
+    }
 }

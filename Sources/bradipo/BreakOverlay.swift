@@ -20,9 +20,12 @@ final class BreakOverlay: NSObject {
     /// What the banners on screen say, for VoiceOver to announce. Nil while none shows.
     var bannerPhrase: String? { banners.isEmpty ? nil : countdown?.phrase }
     private let onEndBreak: () -> Void
-    private let onSnoozeBreak: () -> Void
+    /// Snoozes the break for a length, or for the snooze length set if it's given none.
+    private let onSnoozeBreak: (TimeInterval?) -> Void
+    /// The menu of snooze lengths while it's open, so that it closes with the banner it opened from.
+    private var snoozeMenu: NSMenu?
 
-    init(onEndBreak: @escaping () -> Void, onSnoozeBreak: @escaping () -> Void) {
+    init(onEndBreak: @escaping () -> Void, onSnoozeBreak: @escaping (TimeInterval?) -> Void) {
         self.onEndBreak = onEndBreak
         self.onSnoozeBreak = onSnoozeBreak
         super.init()
@@ -36,7 +39,17 @@ final class BreakOverlay: NSObject {
 
     func show(timer: BreakTimer) {
         if let countdown {
+            // The snooze button names its length, with an arrow beside it if there are others, and a banner is
+            // measured once, as wide as its buttons need. Both can change during a break: working hours begin or end,
+            // or Settings changes the snooze length or the work interval. The banners are made again then, so that
+            // none is too narrow for what it shows.
+            let changesSnoozeButton = countdown.timer.snoozeLength != timer.snoozeLength
+                || countdown.timer.hasSnoozeChoice != timer.hasSnoozeChoice
             countdown.timer = timer
+            if changesSnoozeButton {
+                dismissBanners()
+                updatePanels()
+            }
             // Another app can change the cursor without moving the pointer.
             refreshBannerCursor()
             return
@@ -96,8 +109,14 @@ final class BreakOverlay: NSObject {
 
     @objc private func displaysChanged() {
         dismiss(&glows)
-        dismiss(&banners)
+        dismissBanners()
         updatePanels()
+    }
+
+    /// Closes the menu of snooze lengths too, which opens from a banner.
+    private func dismissBanners() {
+        snoozeMenu?.cancelTrackingWithoutAnimation()
+        dismiss(&banners)
     }
 
     private func dismiss(_ panels: inout [ReminderPanel]) {
@@ -123,7 +142,7 @@ final class BreakOverlay: NSObject {
                 added += banners
             }
         } else {
-            dismiss(&banners)
+            dismissBanners()
         }
         guard !added.isEmpty else { return }
         // AppKit lists visible windows front to back on the active Space.
@@ -156,14 +175,63 @@ final class BreakOverlay: NSObject {
     /// A saved size is that banner's, whatever a break shows. It's one banner for every break, because the banner of a
     /// long break, or of a break of 10 minutes or more, has another width. Measuring the banner of the break at hand
     /// would give those breaks another scale. Nothing it shows changes, so it's measured once.
+    ///
+    /// It's measured without its buttons, which make a banner at least as wide as they are. Sizes saved before the
+    /// banner had buttons are that narrower banner's, so they keep the scale they were dragged to.
     private lazy var titleCardSize: CGSize = {
         // Between breaks, the countdown shows the length of the next one: a short break of 20 seconds here.
         let timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
-        return makeCard(countdown: BreakCountdown(timer: timer, phrase: BreakKind.short.title)).fittingSize
+        let title = BreakCountdown(timer: timer, phrase: BreakKind.short.title)
+        return makeCard(countdown: title, showsButtons: false).fittingSize
     }()
 
-    private func makeCard(countdown: BreakCountdown) -> CardHostingView {
-        CardHostingView(rootView: BreakCard(countdown: countdown, onEndBreak: onEndBreak, onSnoozeBreak: onSnoozeBreak))
+    private func makeCard(countdown: BreakCountdown, showsButtons: Bool = true) -> CardHostingView {
+        let card = CardHostingView(rootView: BreakCard(countdown: countdown, pointer: CardPointer(),
+                                                       showsButtons: showsButtons, onEndBreak: onEndBreak,
+                                                       onSnoozeBreak: onSnoozeBreak))
+        card.onClick = { [weak self, weak card] button in
+            if let card { self?.clicked(button, on: card) }
+        }
+        return card
+    }
+
+    private func clicked(_ button: BreakCardPointer.Button, on card: CardHostingView) {
+        switch button {
+        case .stop: onEndBreak()
+        case .snooze: onSnoozeBreak(nil)
+        // Return the click to macOS before entering menu tracking.
+        case .snoozeFor: perform(#selector(chooseSnoozeLength(on:)), with: card, afterDelay: 0, inModes: [.default])
+        }
+    }
+
+    /// Opens the menu of lengths to snooze this break for, along the snooze button of the banner whose arrow was
+    /// clicked. The snooze length set is checked: the snooze button uses that one, and Settings changes it.
+    @objc private func chooseSnoozeLength(on banner: NSView) {
+        // The break can have ended since the click, or the banner can have gone, as when a display is unplugged.
+        guard let timer = countdown?.timer, timer.canSnooze, snoozeMenu == nil,
+              let card = banner as? CardHostingView, card.window?.isVisible == true,
+              let button = card.snoozeButtonOnScreen, let placement = card.placement
+        else { return }
+        let menu = NSMenu()
+        menu.addItem(.sectionHeader(title: "Snooze for"))
+        for length in timer.snoozeChoices {
+            let item = menu.addItem(withTitle: DurationDraft.title(Int(length)), action: #selector(snooze(for:)),
+                                    keyEquivalent: "")
+            item.target = self
+            item.tag = Int(length)
+            item.state = length == timer.snoozeLength ? .on : .off
+        }
+        let top = placement.menuTop(by: button, menuHeight: menu.size.height)
+        snoozeMenu = menu
+        // Returns once the menu closes. Ticks go on meanwhile, so the break can end with the menu open.
+        menu.popUp(positioning: nil, at: NSPoint(x: button.minX, y: top), in: nil)
+        snoozeMenu = nil
+        // The menu takes the pointer's events while it's open, so the banners haven't seen where it went.
+        for panel in banners { (panel.contentView as? CardHostingView)?.pointerMoved() }
+    }
+
+    @objc private func snooze(for item: NSMenuItem) {
+        onSnoozeBreak(TimeInterval(item.tag))
     }
 
     private func makeBanner(on screen: NSScreen, countdown: BreakCountdown) -> ReminderPanel {
@@ -239,6 +307,8 @@ private final class CardHostingView: NSHostingView<BreakCard> {
     }
 
     var placement: BreakCardPlacement?
+    /// Runs a button that was clicked.
+    var onClick: ((BreakCardPointer.Button) -> Void)?
     private var grab: Grab?
     private var isDragging = false
     private var refreshPending = false
@@ -250,9 +320,37 @@ private final class CardHostingView: NSHostingView<BreakCard> {
 
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 
-    // Route every click on the banner, label and resize border alike, to this view.
+    // Route every click on the banner, buttons, label and resize border alike, to this view. A press on a button can
+    // then still turn into a drag that moves the banner.
     override func hitTest(_ point: NSPoint) -> NSView? {
         bounds.contains(convert(point, from: superview)) ? self : nil
+    }
+
+    /// A point of this view as the card measures it, which is from its top-left corner, as SwiftUI does.
+    private func cardPoint(_ point: NSPoint) -> CGPoint {
+        isFlipped ? point : CGPoint(x: point.x, y: bounds.height - point.y)
+    }
+
+    /// Where the snooze button is on screen, with its arrow, for the menu that opens along it.
+    var snoozeButtonOnScreen: NSRect? {
+        let frames = rootView.pointer.frames
+        guard let window, let snooze = frames[.snooze] else { return nil }
+        let drawn = frames[.snoozeFor].map(snooze.union) ?? snooze
+        let frame = isFlipped ? drawn : NSRect(x: drawn.minX, y: bounds.height - drawn.maxY,
+                                               width: drawn.width, height: drawn.height)
+        return window.convertToScreen(convert(frame, to: nil))
+    }
+
+    /// Tells the card what the pointer did, and leaves the card alone if that changes nothing it draws: setting
+    /// what it already has would still redraw it.
+    @discardableResult
+    private func updatePointer<Result>(_ change: (inout BreakCardPointer, [BreakCardPointer.Button: CGRect]) -> Result)
+        -> Result {
+        let pointer = rootView.pointer
+        var state = pointer.state
+        let result = change(&state, pointer.frames)
+        if state != pointer.state { pointer.state = state }
+        return result
     }
 
     private func resizeHandle(at point: NSPoint) -> ResizeHandle? {
@@ -264,8 +362,8 @@ private final class CardHostingView: NSHostingView<BreakCard> {
 
         // Leave a straight section of each edge available even on the smallest banner.
         // The corner zones and the 8 pt edge bands cover BreakCard's 29 pt rounded corners, so every
-        // point in bounds is either the card or a resize handle. The open-hand cursor and the click
-        // that ends a break in mouseUp rely on that.
+        // point in bounds is either the card or a resize handle. The cursors rely on that: off a handle,
+        // it's the open hand, or the arrow on a button.
         let cornerReach = min(20, bounds.width / 3, bounds.height / 3)
         if min(left, right) < cornerReach, min(top, bottom) < cornerReach {
             if left < right { return top < bottom ? .topLeft : .bottomLeft }
@@ -332,12 +430,18 @@ private final class CardHostingView: NSHostingView<BreakCard> {
         }
     }
 
-    private func refreshCursor() {
-        refreshPending = false
+    /// Where the pointer is in this view, if it's on the banner with nothing in front of the banner there.
+    private var pointerOnBanner: NSPoint? {
         let pointer = NSEvent.mouseLocation
         guard let window, window.isVisible, window.frame.contains(pointer),
               NSWindow.windowNumber(at: pointer, belowWindowWithWindowNumber: 0) == window.windowNumber
-        else {
+        else { return nil }
+        return convert(window.convertPoint(fromScreen: pointer), from: nil)
+    }
+
+    private func refreshCursor() {
+        refreshPending = false
+        guard let local = pointerOnBanner else {
             releaseCursor()
             return
         }
@@ -346,37 +450,55 @@ private final class CardHostingView: NSHostingView<BreakCard> {
             Self.allowBackgroundCursor?(true)
             Self.cursorOwner = self
         }
-        let local = convert(window.convertPoint(fromScreen: pointer), from: nil)
         if let grab, isDragging {
             (grab.handle.map(resizeCursor) ?? .closedHand).set()
         } else if let handle = resizeHandle(at: local) {
             resizeCursor(for: handle).set()
+        } else if rootView.pointer.state.isOver,
+                  BreakCardPointer.button(at: cardPoint(local), in: rootView.pointer.frames) != nil {
+            NSCursor.arrow.set()
         } else {
             NSCursor.openHand.set()
         }
     }
 
+    /// Tells the card where the pointer is now. It's for the pointer's own events, and for a menu that kept them
+    /// from the banner while it was open. A banner that only appears isn't told, so one that comes up under a
+    /// pointer at rest shows its phrase until the pointer moves.
+    func pointerMoved() {
+        let point = pointerOnBanner.map(cardPoint)
+        updatePointer { state, frames in state.moved(to: point, over: frames) }
+    }
+
     override func mouseEntered(with event: NSEvent) {
         super.mouseEntered(with: event)
+        pointerMoved()
         scheduleCursorUpdate()
     }
 
     override func mouseMoved(with event: NSEvent) {
         super.mouseMoved(with: event)
+        pointerMoved()
         scheduleCursorUpdate()
     }
 
     override func mouseExited(with event: NSEvent) {
         super.mouseExited(with: event)
-        if event.trackingArea === hoverArea { releaseCursor() }
+        guard event.trackingArea === hoverArea else { return }
+        releaseCursor()
+        pointerMoved()
     }
 
     override func mouseDown(with event: NSEvent) {
         guard let window else { return }
         let point = event.locationInWindow
-        grab = Grab(pointer: window.convertPoint(toScreen: point), frame: dragStart(in: window),
-                    handle: resizeHandle(at: convert(point, from: nil)))
+        let local = convert(point, from: nil)
+        let handle = resizeHandle(at: local)
+        grab = Grab(pointer: window.convertPoint(toScreen: point), frame: dragStart(in: window), handle: handle)
         isDragging = false
+        updatePointer { state, frames in
+            state.pressBegan(at: cardPoint(local), onResizeHandle: handle != nil, over: frames)
+        }
     }
 
     /// Where a drag starts: the saved frame, which the window shows rounded to whole points, so that a length the drag
@@ -400,7 +522,10 @@ private final class CardHostingView: NSHostingView<BreakCard> {
         let pointer = window.convertPoint(toScreen: point)
         let delta = CGVector(dx: pointer.x - grab.pointer.x, dy: pointer.y - grab.pointer.y)
         guard isDragging || hypot(delta.dx, delta.dy) >= 4 else { return }
-        isDragging = true
+        if !isDragging {
+            isDragging = true
+            updatePointer { state, _ in state.dragBegan() }
+        }
         if let handle = grab.handle {
             window.setFrame(placement.resize(grab.frame, from: handle, by: delta), display: true)
         } else {
@@ -409,24 +534,41 @@ private final class CardHostingView: NSHostingView<BreakCard> {
         scheduleCursorUpdate()
     }
 
+    /// Ends the press where the pointer let go, or with no place if the banner went away under it. Returns the
+    /// button that was clicked, if any.
+    ///
     /// Also for a break that ends while its banner is held. No mouse-up follows then, and the drag has
     /// already saved the banner's new place.
-    func endDrag() {
-        guard grab != nil else { return }
+    @discardableResult
+    func endDrag(at point: NSPoint? = nil) -> BreakCardPointer.Button? {
+        guard grab != nil else { return nil }
         grab = nil
-        if isDragging { NotificationCenter.default.post(name: .bannerPlacementChanged, object: nil) }
+        let place = point.flatMap { bounds.contains($0) ? cardPoint($0) : nil }
+        let clicked = updatePointer { state, frames in state.pressEnded(at: place, over: frames) }
+        guard isDragging else { return clicked }
+        isDragging = false
+        NotificationCenter.default.post(name: .bannerPlacementChanged, object: nil)
+        return clicked
     }
 
     override func mouseUp(with event: NSEvent) {
-        guard let grab else { return }
+        guard grab != nil else { return }
         updateDrag(at: event.locationInWindow)
-        endDrag()
-        if !isDragging, grab.handle == nil, window?.isVisible == true, bounds.contains(convert(event.locationInWindow, from: nil)) {
-            rootView.onEndBreak()
-        } else {
-            scheduleCursorUpdate()
-        }
+        // Only a button clicks. Anywhere else, the banner is something to hold and move, so a stray click on it
+        // doesn't end the break.
+        let clicked = endDrag(at: convert(event.locationInWindow, from: nil))
+        scheduleCursorUpdate()
+        if let clicked, window?.isVisible == true { onClick?(clicked) }
     }
+}
+
+/// What the pointer is doing on one display's banner. The banner's view tracks it, and its card draws it.
+@Observable @MainActor
+private final class CardPointer {
+    var state = BreakCardPointer()
+    /// Where the card draws each button, measured from its top-left corner. Only the banner's view reads them: for
+    /// the button at the pointer, and for where the snooze button's menu opens. So a change redraws nothing.
+    @ObservationIgnored var frames: [BreakCardPointer.Button: CGRect] = [:]
 }
 
 @Observable @MainActor
@@ -457,16 +599,23 @@ private struct ScreenGlow: View {
 
 private struct BreakCard: View {
     let countdown: BreakCountdown
+    let pointer: CardPointer
+    /// Off for the card that's only measured, as the title card. See `BreakOverlay.titleCardSize`.
+    var showsButtons = true
     let onEndBreak: () -> Void
-    let onSnoozeBreak: () -> Void
+    let onSnoozeBreak: (TimeInterval?) -> Void
     var naturalSize: CGSize?
 
     private static let sloth = NSImage(named: "Sloth.png")
+    /// The coordinate space that buttons are measured in: the whole card's, whatever scale the label is drawn at.
+    /// It's read where the buttons are measured, which isn't on the main actor.
+    private nonisolated static let space = "card"
     @AppStorage(BreakAccent.defaultsKey) private var accent = BreakAccent.green
     private let cream = Color(red: 0.97, green: 0.96, blue: 0.89)
+    private let shape = RoundedRectangle(cornerRadius: 29)
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 29)
+        let timer = countdown.timer
         Group {
             if let naturalSize {
                 GeometryReader { area in
@@ -477,25 +626,36 @@ private struct BreakCard: View {
                 label
             }
         }
+        .background {
+            Tide(countdown: countdown, tint: accent.tide)
+                .clipShape(shape)
+                .allowsHitTesting(false)
+        }
         .background(accent.background, in: shape)
         .overlay { shape.strokeBorder(cream.opacity(0.24), lineWidth: 1) }
         // Give the window server a hit target even at the transparent-looking corners.
         .background(Color.black.opacity(0.01))
         .contentShape(Rectangle())
-        .help("Drag an edge or corner to resize. Drag the center to move, or click it to end this break.")
+        .coordinateSpace(.named(Self.space))
+        .help("Drag an edge or corner to resize. Drag the center to move.")
         .accessibilityElement(children: .ignore)
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { onEndBreak() }
-        // A click on the banner ends the break, so only VoiceOver gets a snooze here, as one of its actions.
-        // The menu offers one to everyone.
+        // VoiceOver reads the banner as one button that ends the break, so its other buttons are actions of that one.
         .accessibilityActions {
-            if countdown.timer.canSnooze {
-                // Outside working hours, the next break comes only after they begin.
-                let name = countdown.timer.snoozeLength.map { "Snooze for \(BreakTimer.spoken(seconds: Int($0)))" }
-                Button(name ?? "Snooze until working hours", action: onSnoozeBreak)
+            if timer.canSnooze {
+                if let length = timer.snoozeLength {
+                    Button("Snooze for \(BreakTimer.spoken(seconds: Int(length)))") { onSnoozeBreak(nil) }
+                    ForEach(timer.snoozeChoices.filter { $0 != length }, id: \.self) { other in
+                        Button("Snooze for \(BreakTimer.spoken(seconds: Int(other)))") { onSnoozeBreak(other) }
+                    }
+                } else {
+                    // Outside working hours, the next break comes only after they begin.
+                    Button("Snooze until working hours") { onSnoozeBreak(nil) }
+                }
             }
         }
-        .accessibilityLabel("End \(countdown.timer.breakKind.title.lowercased())")
+        .accessibilityLabel("End \(timer.breakKind.title.lowercased())")
         .accessibilityValue(spokenValue)
     }
 
@@ -515,16 +675,24 @@ private struct BreakCard: View {
                     .frame(width: 42, height: 42)
                     .background(cream, in: Circle())
             }
-            // A phrase can be any length. Left alone, the banner would grow to the display's width and then
-            // shrink its text to fit. So a phrase wider than this goes on to a second line, which the banner
-            // is tall enough for, and ends in an ellipsis if it's longer still. A line takes about 60 Latin
-            // letters, and fewer of wider characters.
-            WidthLimit(width: 480) {
-                Text(verbatim: countdown.phrase)
-                    .font(.system(size: 16, weight: .semibold, design: .rounded))
-                    .foregroundStyle(cream)
-                    .lineLimit(2)
+            // The buttons take the phrase's place once the pointer has moved onto the banner. The banner is as wide
+            // as the wider of the two needs, so that it's the same size with either. They fade in place: the banner's
+            // view finds the button at the pointer by where each is drawn, which mustn't move meanwhile.
+            ZStack(alignment: .leading) {
+                // A phrase can be any length. Left alone, the banner would grow to the display's width and then
+                // shrink its text to fit. So a phrase wider than this goes on to a second line, which the banner
+                // is tall enough for, and ends in an ellipsis if it's longer still. A line takes about 60 Latin
+                // letters, and fewer of wider characters.
+                WidthLimit(width: 480) {
+                    Text(verbatim: countdown.phrase)
+                        .font(.system(size: 16, weight: .semibold, design: .rounded))
+                        .foregroundStyle(cream)
+                        .lineLimit(2)
+                }
+                .opacity(pointer.state.isOver ? 0 : 1)
+                if showsButtons { buttons.opacity(pointer.state.isOver ? 1 : 0) }
             }
+            .animation(.easeOut(duration: 0.18), value: pointer.state.isOver)
             Rectangle()
                 .fill(accent.divider.opacity(0.40))
                 .frame(width: 1, height: 18)
@@ -536,6 +704,88 @@ private struct BreakCard: View {
         .padding(.trailing, 20)
         .frame(height: 58)
         .fixedSize()
+    }
+
+    private var buttons: some View {
+        HStack(spacing: 6) {
+            HStack(spacing: 0) {
+                button(.snooze) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "zzz").font(.system(size: 11, weight: .bold))
+                        // Outside working hours, a snoozed break waits for them, however long that is.
+                        Text(verbatim: countdown.timer.snoozeLength.map { "Snooze \(DurationDraft.title(Int($0)))" }
+                            ?? "Snooze")
+                    }
+                    .padding(.horizontal, 13)
+                }
+                // The arrow's menu is for another length than the button's own, so it needs one to offer.
+                if countdown.timer.hasSnoozeChoice {
+                    Rectangle().fill(cream.opacity(0.17)).frame(width: 1, height: 34)
+                    button(.snoozeFor) {
+                        Image(systemName: "chevron.down").font(.system(size: 10, weight: .bold))
+                            .padding(.leading, 8)
+                            .padding(.trailing, 10)
+                    }
+                    .help("Snooze for another length")
+                }
+            }
+            .background(cream.opacity(0.11))
+            .clipShape(Capsule())
+            button(.stop) { Text(verbatim: "Stop").padding(.horizontal, 13) }
+                .clipShape(Capsule())
+                .overlay { Capsule().strokeBorder(cream.opacity(0.26), lineWidth: 1) }
+        }
+        .font(.system(size: 13, weight: .semibold, design: .rounded))
+        .foregroundStyle(cream)
+    }
+
+    /// Draws a button and says where it is. The banner's view takes every click, so that a press can also move the
+    /// banner, and finds the button at one by these frames.
+    private func button(_ button: BreakCardPointer.Button, @ViewBuilder label: () -> some View) -> some View {
+        label()
+            .frame(height: 34)
+            .background(cream.opacity(pointer.state.pressed == button ? 0.24
+                                          : pointer.state.hovered == button ? 0.1 : 0))
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.space)) } action: {
+                pointer.frames[button] = $0
+            }
+            .onDisappear { pointer.frames[button] = nil }
+    }
+}
+
+/// A lighter shade over as much of the banner as is left of the break, from the left, so the banner drains as the break
+/// runs.
+///
+/// It isn't an animation. Each time it's drawn, it works out how much of the break is left by now and covers that much
+/// of the banner as wide as it is then. So it's right at once on a banner that's resized and for a break that starts
+/// over, and it runs on when a tick comes late. With Reduce Motion, it's drawn only as the countdown changes, and
+/// steps along with it.
+private struct Tide: View {
+    let countdown: BreakCountdown
+    let tint: Color
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        if reduceMotion {
+            fill
+        } else {
+            // The edge takes the whole break to cross the banner, so 30 times a second moves it smoothly.
+            TimelineView(.animation(minimumInterval: 1.0 / 30)) { _ in fill }
+        }
+    }
+
+    /// As much of the banner as is left of the break at the moment it's drawn.
+    private var fill: some View {
+        let left = countdown.timer.fractionOfBreakLeft(at: BreakTimer.now)
+        return GeometryReader { area in
+            let width = max(area.size.width, 1)
+            // The tide ends in a soft edge, 22 points wide on a banner of its natural height.
+            let edge = min(1, 22 * area.size.height / 58 / width)
+            LinearGradient(stops: [.init(color: tint, location: 0), .init(color: tint, location: 1 - edge),
+                                   .init(color: tint.opacity(0), location: 1)],
+                           startPoint: .leading, endPoint: .trailing)
+                .offset(x: -(1 - left) * width)
+        }
     }
 }
 

@@ -1984,3 +1984,171 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     #expect(timer.remainingSeconds == 60)
     #expect(timer.shortBreaksRemaining == 1)
 }
+
+@Test func aBreakCanBeSnoozedForALengthChosenThatOnce() {
+    var timer = BreakTimer(workDuration: 600, breakDuration: 10, snoozeDuration: 120, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    // The banner's menu asks for 20 seconds rather than the 2 minutes set.
+    timer.snoozeBreak(for: 20, at: 1)
+    #expect(timer.isSnoozed)
+    #expect(timer.remainingSeconds == 20)
+    #expect(timer.tick(at: 20.999, activity: .active) == nil)
+    #expect(timer.tick(at: 21, activity: .active) == .started)
+
+    // The length set is still the one for a snooze that names none.
+    timer.snoozeBreak(at: 22)
+    #expect(timer.remainingSeconds == 120)
+}
+
+@Test func aSnoozeOfAChosenLengthLastsNoLongerThanTheWorkIntervalEither() {
+    var timer = BreakTimer(workDuration: 300, breakDuration: 10, snoozeDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.snoozeBreak(for: 600, at: 1)
+    // As for the length set, 10:00 would be a character wider than the countdown of a 5-minute work interval.
+    #expect(timer.formattedRemainingTime == "5:00")
+    // Stopping the break would show 5:00 as well, but this is a snooze: the short break comes back, uncounted.
+    #expect(timer.isSnoozed)
+    #expect(timer.shortBreaksRemaining == 3)
+    #expect(timer.tick(at: 300.999, activity: .active) == nil)
+    #expect(timer.tick(at: 301, activity: .active) == .started)
+    #expect(timer.breakKind == .short)
+}
+
+@Test func aBreakSnoozedForAChosenLengthOutsideWorkingHoursWaitsForThemToBegin() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, snoozeDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.tick(at: 5, activity: .active, withinWorkingHours: false)
+    // The banner offers no lengths now, but a click on one can land just after the hours end.
+    timer.snoozeBreak(for: 30, at: 6)
+    #expect(timer.phase == .working)
+    #expect(!timer.isSnoozed)
+    #expect(timer.remainingSeconds == 60)
+    // Stopping the break would leave all of that too, with the break counted: two short breaks to go, not three.
+    #expect(timer.shortBreaksRemaining == 3)
+}
+
+@Test func theBannerOffersThePresetSnoozeLengths() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 120, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    #expect(timer.snoozeChoices == [20, 60, 120, 300, 600])
+}
+
+@Test func aSnoozeLengthThatIsNoPresetIsOfferedAmongThem() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 90, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    // The banner's own snooze button uses the length set, so the menu lists it too, in its place by length.
+    #expect(timer.snoozeChoices == [20, 60, 90, 120, 300, 600])
+}
+
+@Test func presetsLongerThanTheWorkIntervalAreNotOffered() {
+    var timer = BreakTimer(workDuration: 7 * 60, breakDuration: 20, snoozeDuration: 120, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    // A snooze of 10 minutes would last the 7 of the work interval. Listing it as 7 min would offer a length that's
+    // neither a preset nor the one set.
+    #expect(timer.snoozeChoices == [20, 60, 120, 300])
+}
+
+@Test func aSnoozeLengthSetLongerThanTheWorkIntervalIsOfferedAsLongAsItLasts() {
+    var timer = BreakTimer(workDuration: 7 * 60, breakDuration: 20, snoozeDuration: 10 * 60, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    // The snooze button says 7 min then, so that's the length the menu checks.
+    #expect(timer.snoozeLength == 420)
+    #expect(timer.snoozeChoices == [20, 60, 120, 300, 420])
+}
+
+@Test func aSnoozeLengthThatLastsAsLongAsAPresetIsOfferedOnce() {
+    var timer = BreakTimer(workDuration: 5 * 60, breakDuration: 20, snoozeDuration: 10 * 60, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    // The 10 minutes set last the 5 of the work interval, which is a preset too.
+    #expect(timer.snoozeChoices == [20, 60, 120, 300])
+}
+
+@Test func outsideWorkingHoursNoSnoozeLengthIsOffered() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.tick(at: 5, activity: .active, withinWorkingHours: false)
+    // A snoozed break waits for working hours then, however long it's snoozed for.
+    #expect(timer.snoozeChoices == [])
+    #expect(!timer.hasSnoozeChoice)
+}
+
+@Test func thereIsAChoiceOfSnoozeLengthsOnlyWithMoreThanOne() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 120, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    #expect(timer.hasSnoozeChoice)
+
+    // A work interval of 20 seconds holds the 2 minutes set to 20 seconds, and fits no longer preset. The banner's
+    // snooze button already snoozes for those 20 seconds, so its arrow would have nothing else to offer.
+    timer.configure(workDuration: 20, breakDuration: 20, at: 1)
+    #expect(timer.snoozeChoices == [20])
+    #expect(!timer.hasSnoozeChoice)
+}
+
+@Test func aBreakDrainsFromFull() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
+    // Between breaks there's no break to have drained.
+    #expect(timer.fractionOfBreakLeft(at: 0) == 1)
+    timer.tick(at: 30, activity: .active)
+    #expect(timer.fractionOfBreakLeft(at: 30) == 1)
+
+    timer.startBreak(at: 30, activity: .active)
+    #expect(timer.fractionOfBreakLeft(at: 30) == 1)
+    timer.tick(at: 35, activity: .active)
+    #expect(timer.fractionOfBreakLeft(at: 35) == 0.75)
+    timer.tick(at: 49, activity: .active)
+    #expect(timer.fractionOfBreakLeft(at: 49) == 0.05)
+}
+
+@Test func aBreakGoesOnDrainingBetweenTicks() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.tick(at: 5, activity: .active)
+    // The banner draws its tide many times between the ticks that move the countdown, by the clock they go by.
+    #expect(timer.fractionOfBreakLeft(at: 5) == 0.75)
+    #expect(timer.fractionOfBreakLeft(at: 6) == 0.7)
+    // A tick can come late, after the break has run out. There's nothing left then, rather than less than nothing.
+    #expect(timer.fractionOfBreakLeft(at: 20) == 0)
+    #expect(timer.fractionOfBreakLeft(at: 35) == 0)
+}
+
+@Test func aMomentBeforeTheLastTickCountsAsTheTick() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.tick(at: 5, activity: .active)
+    // The timer knows the break only as of its last tick, so it doesn't make up how full it was before.
+    #expect(timer.fractionOfBreakLeft(at: 4) == 0.75)
+}
+
+@Test func betweenBreaksNothingDrainsBetweenTicksEither() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
+    timer.tick(at: 30, activity: .active)
+    // The banner that's only measured has no break running, however long ago its timer was ticked.
+    #expect(timer.fractionOfBreakLeft(at: 40) == 1)
+}
+
+@Test func aLongBreakDrainsOverItsOwnLength() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 20, longBreakDuration: 100, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    timer.tick(at: 25, activity: .active)
+    #expect(timer.fractionOfBreakLeft(at: 25) == 0.75)
+}
+
+@Test func aBreakKeepsDrainingOverTheLengthItStartedWith() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.tick(at: 5, activity: .active)
+    // A break that's running keeps its length when Settings changes it, so 15 of its 20 seconds are left, not 15 of 60.
+    timer.configure(workDuration: 60, breakDuration: 60, at: 5)
+    #expect(timer.fractionOfBreakLeft(at: 5) == 0.75)
+}
+
+@Test func restartingABreakFillsItAgain() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.tick(at: 15, activity: .active)
+    #expect(timer.fractionOfBreakLeft(at: 15) == 0.25)
+    timer.restart(at: 15)
+    #expect(timer.fractionOfBreakLeft(at: 15) == 1)
+    // The break drains from full again, from the moment of the restart.
+    #expect(timer.fractionOfBreakLeft(at: 20) == 0.75)
+}
