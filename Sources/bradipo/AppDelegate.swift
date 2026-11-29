@@ -91,14 +91,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             DefaultsKey.longBreakPhrases: BreakPhrases.initialText(for: .long),
             DefaultsKey.workingHours: WorkingHours.default.rawValue,
         ])
-        clock = BreakTimer(workDuration: defaults.duration(forKey: DefaultsKey.workSeconds),
-                           breakDuration: defaults.duration(forKey: DefaultsKey.breakSeconds),
-                           longBreakDuration: defaults.duration(forKey: DefaultsKey.longBreakSeconds),
-                           shortBreaksBeforeLongBreak: defaults.shortBreaks,
-                           longBreaksEnabled: defaults.bool(forKey: DefaultsKey.longBreaksEnabled),
-                           snoozesEnabled: defaults.bool(forKey: DefaultsKey.snoozeBreaks),
-                           snoozeDuration: defaults.duration(forKey: DefaultsKey.snoozeSeconds),
-                           now: ProcessInfo.processInfo.systemUptime)
+        clock = BreakTimer(savedIn: defaults, now: ProcessInfo.processInfo.systemUptime)
         super.init()
         activity.ignoredMicrophoneApps = Set(ignoredApps.keys)
         // Before the app runs, so that a link that launches bradipo knows the app it came from. Launchers such as
@@ -560,13 +553,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// Settings saves a change before asking for it to be applied.
     private func applySettings() {
         overlay.applySettings()
-        clock.configure(workDuration: defaults.duration(forKey: DefaultsKey.workSeconds),
-                        breakDuration: defaults.duration(forKey: DefaultsKey.breakSeconds),
-                        longBreakDuration: defaults.duration(forKey: DefaultsKey.longBreakSeconds),
-                        shortBreaksBeforeLongBreak: defaults.shortBreaks,
-                        longBreaksEnabled: defaults.bool(forKey: DefaultsKey.longBreaksEnabled),
-                        snoozesEnabled: defaults.bool(forKey: DefaultsKey.snoozeBreaks),
-                        snoozeDuration: defaults.duration(forKey: DefaultsKey.snoozeSeconds), at: now)
+        clock.configure(savedIn: defaults, at: now)
         tick()
     }
 }
@@ -578,6 +565,28 @@ private extension UserDefaults {
 
     var shortBreaks: Int {
         ScheduleLimits.shortBreaks(integer(forKey: DefaultsKey.shortBreaksBeforeLongBreak))
+    }
+}
+
+private extension BreakTimer {
+    /// A timer that runs with the lengths, the cycle and the snoozes saved in Settings.
+    init(savedIn defaults: UserDefaults, now: TimeInterval) {
+        // A timer can't be made without these two. Configuring it with the same two leaves its countdown alone, and
+        // applies every setting the way a change in Settings does, so a setting added there applies from launch too.
+        self.init(workDuration: defaults.duration(forKey: DefaultsKey.workSeconds),
+                  breakDuration: defaults.duration(forKey: DefaultsKey.breakSeconds), now: now)
+        configure(savedIn: defaults, at: now)
+    }
+
+    /// Applies the lengths, the cycle and the snoozes saved in Settings.
+    mutating func configure(savedIn defaults: UserDefaults, at now: TimeInterval) {
+        configure(workDuration: defaults.duration(forKey: DefaultsKey.workSeconds),
+                  breakDuration: defaults.duration(forKey: DefaultsKey.breakSeconds),
+                  longBreakDuration: defaults.duration(forKey: DefaultsKey.longBreakSeconds),
+                  shortBreaksBeforeLongBreak: defaults.shortBreaks,
+                  longBreaksEnabled: defaults.bool(forKey: DefaultsKey.longBreaksEnabled),
+                  snoozesEnabled: defaults.bool(forKey: DefaultsKey.snoozeBreaks),
+                  snoozeDuration: defaults.duration(forKey: DefaultsKey.snoozeSeconds), at: now)
     }
 }
 
