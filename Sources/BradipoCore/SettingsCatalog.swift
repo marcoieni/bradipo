@@ -69,8 +69,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         }
     }
 
-    /// Other words that find the setting in a search: what its control says, and what the menu called it
-    /// before the settings moved to a window.
+    /// Words besides the title that find the setting in a search: what its control says, what the menu called it
+    /// before the settings moved to a window, and related terms such as Desk View.
     public var keywords: [String] {
         switch self {
         case .workInterval, .shortBreakLength, .longBreakLength: ["Custom"]
