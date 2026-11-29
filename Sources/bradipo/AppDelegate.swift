@@ -245,6 +245,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let state = activity.sample(detectMeetings: deferBreaksDuringMeetings, fresh: fresh || isBreakDue)
         let transition = clock.tick(at: time, activity: state, withinWorkingHours: within)
         render(at: date)
+        if transition == .started { announceBreak() }
         if let sound = breakSounds.first(where: { $0.transition == transition })?.sound, defaults.bool(forKey: sound.isOnKey) {
             BreakSound.play(sound.fileName(saved: defaults.string(forKey: sound.fileNameKey)))
         }
@@ -372,6 +373,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func shortBreakCountLabel(_ count: Int) -> String {
         "\(count) short \(count == 1 ? "break" : "breaks")"
+    }
+
+    /// The banner never takes VoiceOver's focus and the sounds are off by default, so this is how VoiceOver tells
+    /// someone that a break has begun. It follows the render that shows the break, which picks the banner's
+    /// phrase. Like the sounds, it's left out for a break started from the menu, whose item VoiceOver has just read.
+    private func announceBreak() {
+        var text = clock.breakKind.title
+        if let phrase = overlay.bannerPhrase, phrase != text { text += ". \(phrase)" }
+        NSAccessibility.post(element: NSApplication.shared, notification: .announcementRequested, userInfo: [
+            .announcement: text,
+            .priority: NSAccessibilityPriorityLevel.high.rawValue,
+        ])
     }
 
     @objc private func startBreak(_ sender: NSMenuItem) {
