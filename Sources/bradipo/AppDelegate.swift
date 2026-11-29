@@ -552,9 +552,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         tick()
     }
 
+    /// On macOS 27.2, bradipo's request to take the keyboard from the app in front is granted when it's made right
+    /// away, as the action for a clicked menu item starts, and turned down when it's made later, such as after the
+    /// menu returns or after building a window. So the action asks at once, and Settings is built and shown once the
+    /// menu has returned, which clears the countdown's highlight. Choosing the item with the keyboard in the open menu
+    /// still isn't granted, and Settings then comes up in front without the keyboard.
     @objc private func showSettings() {
-        // The status menu restores focus to the previous app as it closes.
-        menu.cancelTrackingWithoutAnimation()
+        NSApp.activate()
         perform(#selector(presentSettings), with: nil, afterDelay: 0, inModes: [.default])
     }
 
@@ -592,8 +596,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc private func choosePauseEnd() {
-        // As for Settings, the status menu restores focus to the previous app as it closes.
-        menu.cancelTrackingWithoutAnimation()
+        // As for Settings, bradipo asks for the keyboard as the action starts, and builds and shows the alert once the
+        // menu has returned, so that the countdown isn't left highlighted behind it. A choice made with the keyboard
+        // in the open menu still isn't granted.
+        NSApp.activate()
         perform(#selector(askForPauseEnd), with: nil, afterDelay: 0, inModes: [.default])
     }
 
@@ -627,7 +633,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             picker.frame.size.width = buttons.frame.width
             alert.layout()
         }
-        NSApp.activate()
         guard alert.runModal() == .alertFirstButtonReturn else { return }
         pause(until: picker.dateValue)
     }
@@ -745,9 +750,10 @@ private extension NSMenu {
 }
 
 extension NSWindow {
-    /// Call after the status menu returns focus, on a window that doesn't hide on
-    /// deactivation: the menu-bar app can still be inactive after it requests
-    /// activation, so the window is ordered front anyway.
+    /// Call on a window that doesn't hide on deactivation: macOS can turn down the
+    /// menu-bar app's request to activate, so the window is ordered front anyway.
+    /// The Settings… menu item asks to activate as its action starts, before
+    /// this runs, as `showSettings()` explains.
     @MainActor func presentFromMenuBar() {
         makeKeyAndOrderFront(nil)
         NSApp.activate()
