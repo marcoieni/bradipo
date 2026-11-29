@@ -88,8 +88,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .startSound: ["Play Sound When Breaks Start"]
         case .endSound: ["Play Sound When Breaks End"]
         case .deferDuringMeetings: ["Microphone", "Camera"]
-        // What keeps the camera on all day, and another name for the camera.
-        case .cameraHoldsBreaks: ["Desk View", "Virtual camera", "Webcam"]
+        // What keeps the camera on all day, another name for the camera, and what turning the switch off leaves.
+        case .cameraHoldsBreaks: ["Desk View", "Virtual camera", "Webcam", "Microphone only"]
         case .ignoredApps: ["Microphone"]
         case .version: ["About bradipo"]
         case .updates: ["Check for Updates"]
