@@ -72,29 +72,32 @@ public struct WorkingHours: Sendable {
     private func interval(startingOn day: Date, in calendar: Calendar) -> Range<Date>? {
         guard days.contains(DaysOfWeek(weekday: calendar.component(.weekday, from: day))),
               let endDay = end > start ? day : calendar.date(byAdding: .day, value: 1, to: day),
-              let from = Self.moment(start, on: day, in: calendar),
-              let to = Self.moment(end, on: endDay, in: calendar), from < to else { return nil }
+              let from = calendar.firstMoment(showing: start * 60, onDayOf: day),
+              let to = calendar.firstMoment(showing: end * 60, onDayOf: endDay), from < to else { return nil }
         return from..<to
     }
+}
 
-    /// The first moment of that day at which the clock shows the time or later. When the clocks jump from before
-    /// the time into the next day, as in Nuuk from 22:59:59 to 0:00, it's the jump, which is the next day's first moment.
+extension Calendar {
+    /// The first moment of the day of `day` at which the clock shows the time, `seconds` after midnight, or later.
+    /// When the clocks jump from before the time into the next day, as in Nuuk from 22:59:59 to 0:00, it's the jump,
+    /// which is the next day's first moment.
     ///
     /// `Calendar.date(bySettingHour:…)` can't stand in: for a time the clocks skip, it can answer with a moment on
     /// a later day, such as the Monday after Lord Howe Island's clocks jump from 2:00 to 2:30 on a Sunday.
-    private static func moment(_ minutes: Int, on day: Date, in calendar: Calendar) -> Date? {
-        guard let dayInterval = calendar.dateInterval(of: .day, for: day) else { return nil }
-        let target = TimeInterval(minutes * 60)
+    func firstMoment(showing seconds: Int, onDayOf day: Date) -> Date? {
+        guard let dayInterval = dateInterval(of: .day, for: day) else { return nil }
+        let target = TimeInterval(seconds)
         var from = dayInterval.start
         while from < dayInterval.end {
             // Until the clocks change, the clock moves on with time, so it shows the time that long after `from`.
             // When it already shows a later time, the clocks jumped past the time at `from`. Despite its name,
             // `nextDaylightSavingTimeTransition` reports any change of offset, such as a time zone's new standard time.
-            let clock = calendar.dateComponents([.hour, .minute, .second], from: from)
+            let clock = dateComponents([.hour, .minute, .second], from: from)
             let shown = TimeInterval((clock.hour ?? 0) * 3600 + (clock.minute ?? 0) * 60 + (clock.second ?? 0))
             let moment = from.addingTimeInterval(max(0, target - shown))
             // Not `change <= moment`: `Date`'s `<=` is new in macOS 27.2, and CI tests on an older macOS.
-            guard let change = calendar.timeZone.nextDaylightSavingTimeTransition(after: from), !(change > moment) else {
+            guard let change = timeZone.nextDaylightSavingTimeTransition(after: from), !(change > moment) else {
                 return min(moment, dayInterval.end)
             }
             from = change
