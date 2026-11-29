@@ -8,7 +8,7 @@ final class ActivityMonitor {
     var onChange: (() -> Void)?
     /// What made the last sample a meeting.
     private(set) var meetingCause: MeetingCause?
-    /// Identifiers of apps whose microphone use isn't a meeting. Their camera use still is.
+    /// Identifiers of apps whose microphone use isn't a meeting. Ignoring them doesn't cover the camera.
     var ignoredMicrophoneApps: Set<String> = [] {
         didSet { microphone?.ignoredApps = ignoredMicrophoneApps }
     }
@@ -55,14 +55,15 @@ final class ActivityMonitor {
     /// Time away is checked every time, since it resets the countdown. Unless `readDevices` is set, the sample doesn't
     /// check whether the camera or microphone is in use, and reports no meeting. Either way, it keeps a listener on
     /// every audio device, which reports the device starting or stopping, until `detectMeetings` is turned off.
-    func sample(detectMeetings: Bool, readDevices: Bool) -> ActivityState {
+    /// Without `includingCamera`, it leaves the camera out and doesn't set up the camera's session.
+    func sample(detectMeetings: Bool, includingCamera: Bool, readDevices: Bool) -> ActivityState {
         if detectMeetings && microphone == nil {
             microphone = MicrophoneMonitor(ignoredApps: ignoredMicrophoneApps) { [weak self] in self?.onChange?() }
-            // Setting up the camera session can take a second, which the first read would otherwise wait for.
-            _ = cameras
         } else if !detectMeetings {
             microphone = nil
         }
+        // Setting up the camera session can take a second, which the first read would otherwise wait for.
+        if detectMeetings && includingCamera { _ = cameras }
         microphone?.observe()
         meetingCause = nil
         if systemAsleep || screensAsleep || sessionInactive || screenLocked || screenSaverRunning {
@@ -72,7 +73,7 @@ final class ActivityMonitor {
         // The camera check is cheap once its session is set up, so let it skip the Core Audio reads behind the
         // microphone check.
         // There's no public way to learn which app uses the camera, so ignoring an app can't cover it.
-        if cameras.devices.contains(where: \.isInUseByAnotherApplication) {
+        if includingCamera && cameras.devices.contains(where: \.isInUseByAnotherApplication) {
             meetingCause = .camera
         } else if let recorder = microphone.recorder() {
             meetingCause = .microphone(recorder.app)

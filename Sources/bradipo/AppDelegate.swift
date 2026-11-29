@@ -48,6 +48,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private let defaults = UserDefaults.standard
     private var deferBreaksDuringMeetings: Bool { defaults.bool(forKey: DefaultsKey.deferBreaksDuringMeetings) }
+    private var cameraHoldsBreaks: Bool { defaults.bool(forKey: DefaultsKey.cameraHoldsBreaks) }
     /// Names by identifier, so Settings can list ignored apps that aren't running.
     private var ignoredApps: [String: String] {
         get { defaults.dictionary(forKey: DefaultsKey.ignoredMeetingApps)?.compactMapValues { $0 as? String } ?? [:] }
@@ -86,7 +87,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             DefaultsKey.longBreaksEnabled: true, DefaultsKey.longBreakSeconds: Int(BreakTimer.defaultLongBreakDuration),
             DefaultsKey.shortBreaksBeforeLongBreak: BreakTimer.defaultShortBreaksBeforeLongBreak,
             DefaultsKey.snoozeSeconds: Int(BreakTimer.defaultSnoozeDuration),
-            DefaultsKey.showBreakBanner: true, DefaultsKey.deferBreaksDuringMeetings: true,
+            DefaultsKey.showBreakBanner: true,
+            DefaultsKey.deferBreaksDuringMeetings: true, DefaultsKey.cameraHoldsBreaks: true,
             DefaultsKey.shortBreakPhrases: BreakPhrases.initialText(for: .short),
             DefaultsKey.longBreakPhrases: BreakPhrases.initialText(for: .long),
             DefaultsKey.workingHours: WorkingHours.default.rawValue,
@@ -157,7 +159,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         startupPeek?.stop()
         startupPeek = nil
         // The tick follows a restart, so it can't start a break.
-        let state = activity.sample(detectMeetings: deferBreaksDuringMeetings, readDevices: false)
+        let state = activity.sample(detectMeetings: deferBreaksDuringMeetings, includingCamera: cameraHoldsBreaks,
+                                    readDevices: false)
         let start = now
         let date = Date()
         clock.restart(at: start)
@@ -336,7 +339,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// Reads the camera and microphone only if the tick could start a break or the menu is open, since a call turns its
     /// break actions off. Other ticks leave them unread: a meeting only holds a break that's due, and changes nothing
     /// during a break. An ignored app can keep the microphone running all day, and a read then scans every audio
-    /// process, about 5 ms, unless the camera is on or the call it last found is still recording.
+    /// process, about 5 ms, unless the camera holds breaks and is on, or the call it last found is still recording.
     @objc private func tick() {
         // Use one timestamp, so the tick that starts a break is the one whose sample read the camera and microphone.
         let time = now
@@ -349,7 +352,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         clock.resumeIfPauseEnded(by: date, at: time)
         let within = withinWorkingHours(at: date)
         let isBreakDue = clock.isBreakDue(at: time, withinWorkingHours: within, continuousTime: continuousTime)
-        let state = activity.sample(detectMeetings: deferBreaksDuringMeetings,
+        let state = activity.sample(detectMeetings: deferBreaksDuringMeetings, includingCamera: cameraHoldsBreaks,
                                     readDevices: isBreakDue || isOpeningOrTrackingMenu)
         // The break that the tick starts or finishes. Once a break finishes, `breakKind` is the next one. The tick that
         // ends time away can start a new cycle, but it never starts or finishes a break.
@@ -463,7 +466,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let time = now
         let date = Date()
         clock.startBreak(long ? .long : nil, at: time,
-                         activity: activity.sample(detectMeetings: deferBreaksDuringMeetings, readDevices: true),
+                         activity: activity.sample(detectMeetings: deferBreaksDuringMeetings,
+                                                   includingCamera: cameraHoldsBreaks, readDevices: true),
                          withinWorkingHours: withinWorkingHours(at: date), continuousTime: continuousTime)
         render(at: date)
     }

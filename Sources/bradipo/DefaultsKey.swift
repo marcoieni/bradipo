@@ -22,6 +22,7 @@ enum DefaultsKey {
     static let breakStartSoundName = "breakStartSoundName"
     static let breakEndSoundName = "breakEndSoundName"
     static let deferBreaksDuringMeetings = "pauseDuringMeetings"
+    static let cameraHoldsBreaks = "cameraHoldsBreaks"
     static let ignoredMeetingApps = "ignoredMeetingApps"
     static let workingHoursOnly = "workingHoursOnly"
     /// The raw value of `WorkingHours`.

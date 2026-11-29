@@ -60,6 +60,10 @@ struct SettingRow: View {
             SoundRow(setting: setting, sound: .end)
         case .deferDuringMeetings:
             SavedToggle(setting: setting, key: DefaultsKey.deferBreaksDuringMeetings, apply: host.apply)
+        case .cameraHoldsBreaks:
+            DependentRow(on: DefaultsKey.deferBreaksDuringMeetings) {
+                SavedToggle(setting: setting, key: DefaultsKey.cameraHoldsBreaks, apply: host.apply)
+            }
         case .ignoredApps:
             IgnoredApps(ignored: host.ignoredApps)
         case .launchAtLogin:
