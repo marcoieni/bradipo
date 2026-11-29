@@ -96,6 +96,22 @@ private let british = Locale(identifier: "en_GB")
     #expect(when.time == "15:30")
 }
 
+@Test func aMomentJustPastAWholeMinuteHasItsSeconds() {
+    // Half a second past 15:30, as a link with ".500" can ask for, isn't on the whole minute, so it has its seconds:
+    // the clock shows 15:30:00 as the pause ends.
+    let halfASecondIn = moment("2026-11-30T15:30:00+01:00").addingTimeInterval(0.5)
+    #expect(DayAndTime(of: halfASecondIn, from: mondayAfternoon, in: rome, locale: british).time == "15:30:00")
+}
+
+@Test func aMomentAFractionShortOfMidnightKeepsItsDayAndItsSecond() {
+    // A link's fraction of a second can have any number of digits. 23:59:59.9999999 is still 7 December, but
+    // formatted as it is, it rounds up to "8 December" at "0:00:00".
+    let when = DayAndTime(of: moment("2026-12-07T23:59:59.9999999+01:00"), from: mondayAfternoon, in: rome,
+                          locale: british)
+    #expect(when.day == "7 December")
+    #expect(when.time == "23:59:59")
+}
+
 @Test func aLaterDayGoesByTheWordsForHowFarItIs() {
     #expect(DayAndTime(of: moment("2026-12-01T09:00:00+01:00"), from: mondayAfternoon, in: rome, locale: british).day
         == "tomorrow")

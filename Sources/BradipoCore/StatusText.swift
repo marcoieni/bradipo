@@ -69,7 +69,8 @@ public struct StatusText: Sendable {
 
     /// Says when a timed pause ends, seen from `date`: "until 15:30" for the same day, "until tomorrow at 9:00",
     /// "until Monday at 9:00" two to six days ahead, or "until 7 December at 9:00" a week or more away, with its year
-    /// when that isn't the year of `date`.
+    /// when that isn't the year of `date`. An end that isn't on a whole minute, as a link can set, names its second
+    /// too, as in "until 15:30:59".
     private static func pauseDescription(until end: Date?, from date: Date, in calendar: Calendar,
                                          locale: Locale) -> String {
         guard let end else { return "Reminders paused" }
