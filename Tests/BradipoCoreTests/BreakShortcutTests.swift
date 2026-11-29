@@ -157,11 +157,11 @@ final class BreakShortcutCommandTests {
         // The command lists the shortcuts as the Shortcuts app arranges them, newest first unless they're dragged
         // around, which is no order to look for one in a menu. The stand-in only answers the arguments that list
         // the shortcuts with their identifiers.
-        let tool = tool("""
+        let listed = try listToTheEnd("""
             [ "$*" = 'list --show-identifiers' ] || exit 64
             printf 'Start Focus (1)\nlog break (2)\nPause Music (3)\n'
             """)
-        #expect(try BreakShortcut.list(tool: tool).map(\.name) == ["log break", "Pause Music", "Start Focus"])
+        #expect(try listed.get().map(\.name) == ["log break", "Pause Music", "Start Focus"])
     }
 
     @Test func aLongListDoesNotHoldUpTheCommand() throws {
@@ -216,14 +216,12 @@ final class BreakShortcutCommandTests {
         #expect(throws: BreakShortcut.Failure(errorDescription: tookTooLong)) { try listed.get() }
     }
 
-    @Test func aListThatFailsThrowsWhatTheCommandSaid() {
+    @Test func aListThatFailsThrowsWhatTheCommandSaid() throws {
         // Settings then can't tell which shortcuts exist, so it mustn't take the failure for an empty list.
-        let tool = tool("""
+        let listed = try listToTheEnd("""
             echo 'Error: Shortcuts is unavailable' >&2
             exit 1
             """)
-        #expect(throws: BreakShortcut.Failure(errorDescription: "Error: Shortcuts is unavailable")) {
-            try BreakShortcut.list(tool: tool)
-        }
+        #expect(throws: BreakShortcut.Failure(errorDescription: "Error: Shortcuts is unavailable")) { try listed.get() }
     }
 }

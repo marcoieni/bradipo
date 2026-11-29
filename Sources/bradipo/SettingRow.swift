@@ -367,8 +367,9 @@ private struct ShortcutRow: View {
             // Two rows have this pop-up, and VoiceOver can read its label without its row's.
             Picker("\(setting.title), shortcut", selection: Binding { identifier } set: { choose($0, from: listed) }) {
                 Text("None").tag("")
-                // The chosen shortcut while the list is on its way, or once it's gone from the list.
-                if !identifier.isEmpty && chosen == nil { Text(name).tag(identifier) }
+                // The chosen shortcut while the list is on its way, or once it's gone from the list. By its identifier
+                // if it was chosen without a name, such as by another app, so that the item isn't blank.
+                if !identifier.isEmpty && chosen == nil { Text(name.isEmpty ? identifier : name).tag(identifier) }
                 if let listed, !listed.isEmpty {
                     Divider()
                     ForEach(listed, id: \.identifier) { Text($0.name).tag($0.identifier) }

@@ -140,18 +140,11 @@ public enum BreakShortcut {
     private static func start(of handle: FileHandle) -> Data {
         let limit = 4096
         var kept = Data()
-        var isAtEnd = false
-        while !isAtEnd {
-            // Each chunk read is autoreleased, and a thread such as the one that `run` waits on empties its pool only
-            // as it ends. A pool for each read frees the chunk once it's been looked at, rather than holding all that
-            // a shortcut says until it finishes.
-            autoreleasepool {
-                guard let chunk = try? handle.read(upToCount: 65536), !chunk.isEmpty else {
-                    isAtEnd = true
-                    return
-                }
-                kept.append(chunk.prefix(max(0, limit - kept.count)))
-            }
+        // Each chunk read is autoreleased, and a thread such as the one that `run` waits on empties its pool only as it
+        // ends. A pool for each read frees the chunk once it's been looked at, rather than holding all that a shortcut
+        // says until it finishes.
+        while let chunk = autoreleasepool(invoking: { try? handle.read(upToCount: 65536) }), !chunk.isEmpty {
+            kept.append(chunk.prefix(max(0, limit - kept.count)))
         }
         return kept
     }
