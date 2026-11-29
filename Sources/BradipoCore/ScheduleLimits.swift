@@ -1,7 +1,7 @@
 /// What the timer makes of a saved number, which a preference edited by hand can put out of range.
 /// Settings shows the same value the timer runs with.
 public enum ScheduleLimits {
-    /// A work interval or a break length in seconds, from 0:01 to 99:59.
+    /// A work interval, a break length or the snooze length in seconds, from 0:01 to 99:59.
     public static func seconds(_ saved: Int) -> Int {
         min(5999, max(1, saved))
     }

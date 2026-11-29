@@ -1,12 +1,14 @@
 import Foundation
 
 /// The words that go with the countdown in the menu bar, for the state of its timer: the countdown's tooltip and what
-/// VoiceOver reads for it, and, in its menu, the break action and the line that says what holds the countdown.
+/// VoiceOver reads for it, and, in its menu, the break action, the snooze action and the line that says what holds
+/// the countdown.
 public struct StatusText: Sendable {
     /// What holds the countdown, such as "Reminders paused until 15:30" or "Short break due · Camera in use", for the
     /// line at the top of the menu. Nil while nothing holds it.
     public let pauseStatus: String?
-    /// The countdown's tooltip, such as "bradipo · Work interval" or "bradipo · Reminders paused until 15:30".
+    /// The countdown's tooltip, such as "bradipo · Work interval", "bradipo · Short break snoozed" or
+    /// "bradipo · Reminders paused until 15:30".
     public let toolTip: String
     /// What VoiceOver reads for the countdown, such as "bradipo, Work interval, 4 minutes, 47 seconds remaining".
     ///
@@ -20,6 +22,12 @@ public struct StatusText: Sendable {
     /// Where the break action stands in the cycle of short breaks before a long one, such as "2 short breaks until the
     /// long break". Nil while long breaks are off.
     public let breakActionSubtitle: String?
+    /// "Snooze Short Break" or "Snooze Long Break", for the item that snoozes the break that's running. The menu shows
+    /// it only during a break while snoozes are on.
+    public let snoozeActionTitle: String
+    /// When a break of the kind that's snoozed comes, such as "Back in 2 min". Outside working hours it waits for
+    /// them, which the subtitle says instead.
+    public let snoozeActionSubtitle: String
 
     /// - Parameters:
     ///   - meetingCause: What made the last sample a meeting, which the text names while a meeting holds a due break.
@@ -39,14 +47,19 @@ public struct StatusText: Sendable {
         case .unavailable: "Paused · Mac is away"
         case nil: nil
         }
-        // What holds the countdown, or else the break that's running or the work interval.
-        let description = pauseStatus ?? (timer.phase == .resting ? timer.breakKind.title : "Work interval")
+        // What holds the countdown, or else the break that's running, or the work interval, which can be counting
+        // down to a snoozed break.
+        let interval = timer.isSnoozed ? "\(timer.breakKind.title) snoozed" : "Work interval"
+        let description = pauseStatus ?? (timer.phase == .resting ? timer.breakKind.title : interval)
         toolTip = "bradipo · \(description)"
         accessibilityLabel = pauseStatus == nil
             ? "bradipo, \(description), \(timer.spokenRemainingTime(locale: locale))" : "bradipo, \(description)"
         let kind = timer.breakKind.title.capitalized
         breakActionTitle = timer.phase == .resting ? "Stop \(kind)" : "Take a \(kind)"
         breakActionSubtitle = Self.breakActionSubtitle(for: timer)
+        snoozeActionTitle = "Snooze \(kind)"
+        snoozeActionSubtitle = timer.snoozeLength.map { "Back in \(DurationDraft.title(Int($0)))" }
+            ?? "Waits for working hours"
     }
 
     private static func meetingDescription(_ cause: MeetingCause?) -> String {

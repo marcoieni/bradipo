@@ -1280,3 +1280,451 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     let timer = BreakTimer(workDuration: 99 * 60 + 59, breakDuration: 20, now: 0)
     #expect(timer.spokenRemainingTime(locale: Locale(identifier: "en_US")) == "99 minutes, 59 seconds remaining")
 }
+
+@Test func voiceOverReadsALengthInWords() {
+    // The banner's snooze action names the snooze length this way, as in "Snooze for 2 minutes".
+    let locale = Locale(identifier: "en_US")
+    #expect(BreakTimer.spoken(seconds: 120, locale: locale) == "2 minutes")
+    #expect(BreakTimer.spoken(seconds: 20, locale: locale) == "20 seconds")
+}
+
+@Test func aSnoozedLongBreakComesBackAtItsFullLengthWithoutMovingTheCycle() {
+    var timer = BreakTimer(workDuration: 10, breakDuration: 2, longBreakDuration: 8, shortBreaksBeforeLongBreak: 1,
+                           snoozesEnabled: true, snoozeDuration: 5, now: 0)
+    // The cycle's short break runs from 10 s to 12 s, so the break at 22 s is long.
+    #expect(timer.tick(at: 10, activity: .active) == .started)
+    #expect(timer.tick(at: 12, activity: .active) == .finished)
+    #expect(timer.tick(at: 22, activity: .active) == .started)
+    #expect(timer.breakKind == .long)
+
+    timer.snoozeBreak(at: 23)
+    #expect(timer.phase == .working)
+    #expect(timer.isSnoozed)
+    // Stopping the break instead would count it, and the next break would be the new cycle's short one.
+    #expect(timer.breakKind == .long)
+    #expect(timer.remainingSeconds == 5)
+    // The app ticks after a snooze. The tick reports no finish, so no end sound plays.
+    #expect(timer.tick(at: 23, activity: .active) == nil)
+
+    #expect(timer.tick(at: 27.999, activity: .active) == nil)
+    #expect(timer.phase == .working)
+    // It comes back as a break that comes due does, so its start sound plays, and with its full 8 seconds rather
+    // than the 7 that were left when it was snoozed.
+    #expect(timer.tick(at: 28, activity: .active) == .started)
+    #expect(timer.breakKind == .long)
+    #expect(timer.remainingSeconds == 8)
+    #expect(!timer.isSnoozed)
+    #expect(timer.tick(at: 36, activity: .active) == .finished)
+
+    // The long break that came back starts the new cycle, so the next break is that cycle's short one.
+    #expect(timer.tick(at: 46, activity: .active) == .started)
+    #expect(timer.breakKind == .short)
+}
+
+@Test func aLongBreakTakenByHandAndSnoozedComesBackLong() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 90, shortBreaksBeforeLongBreak: 2,
+                           snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    #expect(timer.breakKind == .short)
+    timer.startBreak(.long, at: 5, activity: .active)
+    timer.snoozeBreak(at: 6)
+    // A short break was next before the long one was taken, but it's the long break that was put off.
+    #expect(timer.breakKind == .long)
+    #expect(timer.tick(at: 26, activity: .active) == .started)
+    #expect(timer.breakKind == .long)
+    #expect(timer.remainingSeconds == 90)
+    // Once it runs, it starts a new cycle, as when it was first taken.
+    #expect(timer.shortBreaksRemaining == 2)
+}
+
+@Test func aSnoozedShortBreakLeavesTheShortBreaksAlreadyTakenCounted() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 90, shortBreaksBeforeLongBreak: 2,
+                           snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    // The cycle's first short break runs in full, so it counts.
+    #expect(timer.tick(at: 60, activity: .active) == .started)
+    #expect(timer.tick(at: 70, activity: .active) == .finished)
+    // The second is snoozed. Only its own count is undone, so it's still the one short break left.
+    #expect(timer.tick(at: 130, activity: .active) == .started)
+    timer.snoozeBreak(at: 131)
+    #expect(timer.shortBreaksRemaining == 1)
+
+    #expect(timer.tick(at: 151, activity: .active) == .started)
+    #expect(timer.breakKind == .short)
+    #expect(timer.tick(at: 161, activity: .active) == .finished)
+    // Both short breaks of the cycle have now run, so the long break is next. Had the snooze forgotten the first
+    // one, a third short break would come instead.
+    #expect(timer.tick(at: 221, activity: .active) == .started)
+    #expect(timer.breakKind == .long)
+}
+
+@Test func aSnoozedShortBreakIsNotCounted() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 90, shortBreaksBeforeLongBreak: 2,
+                           snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    #expect(timer.shortBreaksRemaining == 1)
+    timer.snoozeBreak(at: 1)
+    // Both short breaks of the cycle are still to come, the snoozed one first.
+    #expect(timer.shortBreaksRemaining == 2)
+    #expect(timer.breakKind == .short)
+
+    #expect(timer.tick(at: 21, activity: .active) == .started)
+    #expect(timer.breakKind == .short)
+    #expect(timer.remainingSeconds == 10)
+    #expect(timer.tick(at: 31, activity: .active) == .finished)
+    // If the snoozed break had counted as well as the one that came back, this would be the long break.
+    #expect(timer.tick(at: 91, activity: .active) == .started)
+    #expect(timer.breakKind == .short)
+    #expect(timer.tick(at: 101, activity: .active) == .finished)
+    #expect(timer.breakKind == .long)
+}
+
+@Test func snoozingAgainAndAgainDoesNotMoveTheCycle() {
+    var timer = BreakTimer(workDuration: 30, breakDuration: 2, longBreakDuration: 8, shortBreaksBeforeLongBreak: 1,
+                           snoozesEnabled: true, snoozeDuration: 5, now: 0)
+    // The short break comes back each time it's snoozed, and nothing limits how often.
+    #expect(timer.tick(at: 30, activity: .active) == .started)
+    timer.snoozeBreak(at: 31)
+    #expect(timer.tick(at: 36, activity: .active) == .started)
+    timer.snoozeBreak(at: 36)
+    #expect(timer.tick(at: 41, activity: .active) == .started)
+    #expect(timer.breakKind == .short)
+    #expect(timer.tick(at: 43, activity: .active) == .finished)
+
+    // Counted once, it leaves the long break next, which comes back as often too.
+    #expect(timer.tick(at: 73, activity: .active) == .started)
+    #expect(timer.breakKind == .long)
+    timer.snoozeBreak(at: 74)
+    #expect(timer.tick(at: 79, activity: .active) == .started)
+    timer.snoozeBreak(at: 80)
+    #expect(timer.tick(at: 85, activity: .active) == .started)
+    #expect(timer.breakKind == .long)
+    #expect(timer.tick(at: 93, activity: .active) == .finished)
+
+    // Then the cycle starts over with its one short break.
+    #expect(timer.breakKind == .short)
+    #expect(timer.shortBreaksRemaining == 1)
+}
+
+@Test func aBreakCanOnlyBeSnoozedWhileSnoozesAreOn() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    #expect(!timer.canSnooze)
+    timer.snoozeBreak(at: 1)
+    #expect(timer.phase == .resting)
+    #expect(!timer.isSnoozed)
+}
+
+@Test func onlyABreakCanBeSnoozed() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    // Between breaks there's no break to snooze.
+    #expect(!timer.canSnooze)
+    timer.snoozeBreak(at: 5)
+    #expect(!timer.isSnoozed)
+    timer.tick(at: 5, activity: .active)
+    #expect(timer.remainingSeconds == 55)
+
+    timer.startBreak(at: 5, activity: .active)
+    #expect(timer.canSnooze)
+    timer.snoozeBreak(at: 6)
+    timer.tick(at: 16, activity: .active)
+    #expect(timer.remainingSeconds == 10)
+    // Nor is a snooze a break, so snoozing again doesn't put the break off further.
+    #expect(!timer.canSnooze)
+    timer.snoozeBreak(at: 16)
+    timer.tick(at: 17, activity: .active)
+    #expect(timer.remainingSeconds == 9)
+}
+
+@Test func aSnoozeLastsNoLongerThanTheWorkInterval() {
+    var timer = BreakTimer(workDuration: 300, breakDuration: 10, snoozesEnabled: true, snoozeDuration: 600, now: 0)
+    // The menu says when the break comes back from this.
+    #expect(timer.snoozeLength == 300)
+    timer.startBreak(at: 0, activity: .active)
+    timer.snoozeBreak(at: 1)
+    // A 10-minute snooze would read 10:00, a character wider than the countdown of a 5-minute work interval.
+    #expect(timer.formattedRemainingTime == "5:00")
+    #expect(timer.tick(at: 300.999, activity: .active) == nil)
+    #expect(timer.tick(at: 301, activity: .active) == .started)
+}
+
+@Test func theCountdownKeepsTheWidthOfTheWorkIntervalDuringASnooze() {
+    var timer = BreakTimer(workDuration: 600, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    #expect(timer.formattedRemainingTime == "10:00")
+    timer.startBreak(at: 0, activity: .active)
+    #expect(timer.formattedRemainingTime == "0:20")
+    // The snooze is the work countdown, so it keeps the width of a 10-minute interval, as that countdown does
+    // when it nears zero.
+    timer.snoozeBreak(at: 0)
+    #expect(timer.formattedRemainingTime == "00:20")
+}
+
+@Test func aBriefAbsenceDuringASnoozedLongBreakStartsAFullWorkIntervalWithItNext() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 90, shortBreaksBeforeLongBreak: 2,
+                           snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    timer.snoozeBreak(at: 1)
+    // Locking the screen drops the snooze, as it drops a break. The lock lasts from 5 s until 94 s, a second short of
+    // the long break's 90 seconds, so it doesn't count as the long break.
+    timer.tick(at: 5, activity: .unavailable)
+    #expect(!timer.isSnoozed)
+    timer.tick(at: 94, activity: .active)
+    #expect(timer.remainingSeconds == 60)
+    // The break that was snoozed still hasn't been taken.
+    #expect(timer.breakKind == .long)
+    #expect(timer.tick(at: 153, activity: .active) == nil)
+    #expect(timer.tick(at: 154, activity: .active) == .started)
+    #expect(timer.breakKind == .long)
+    #expect(timer.remainingSeconds == 90)
+}
+
+@Test func aLongAbsenceDuringASnoozedLongBreakCountsAsTheLongBreak() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 90, shortBreaksBeforeLongBreak: 2,
+                           snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active, continuousTime: 0)
+    // Snoozing makes the long break next again, so time away now can count as it, as it can before any long break.
+    timer.snoozeBreak(at: 1)
+    #expect(timer.isSnoozed)
+    #expect(timer.breakKind == .long)
+
+    // Off to lunch at 5 s, with the lid closed for an hour, which only the continuous clock counts.
+    timer.tick(at: 5, activity: .unavailable, continuousTime: 5)
+    #expect(timer.tick(at: 6, activity: .active, continuousTime: 3605) == nil)
+    // The hour counts as the long break, so a new cycle starts with both of its short breaks to come.
+    #expect(!timer.isSnoozed)
+    #expect(timer.breakKind == .short)
+    #expect(timer.shortBreaksRemaining == 2)
+    // As after any time away, the work interval starts over, and the break at its end is short.
+    #expect(timer.remainingSeconds == 60)
+    #expect(timer.tick(at: 66, activity: .active, continuousTime: 3665) == .started)
+    #expect(timer.breakKind == .short)
+}
+
+@Test func aLongAbsenceDuringASnoozedShortBreakKeepsTheShortBreakNext() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 90, shortBreaksBeforeLongBreak: 2,
+                           snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    // The cycle's first short break runs its full length.
+    #expect(timer.tick(at: 60, activity: .active) == .started)
+    #expect(timer.tick(at: 70, activity: .active) == .finished)
+    // The second, the cycle's last, is snoozed, so it's next again rather than the long break.
+    #expect(timer.tick(at: 130, activity: .active) == .started)
+    timer.snoozeBreak(at: 131)
+    #expect(timer.isSnoozed)
+    #expect(timer.breakKind == .short)
+
+    // An hour away is longer than the long break, but only time away with the long break next counts as it. The
+    // snoozed short break keeps its place, as time away of any length does with a short break next.
+    timer.tick(at: 135, activity: .unavailable)
+    timer.tick(at: 3735, activity: .active)
+    #expect(!timer.isSnoozed)
+    #expect(timer.breakKind == .short)
+    #expect(timer.shortBreaksRemaining == 1)
+    // After a full work interval, the snoozed short break comes at its full length, and then the long break is next.
+    #expect(timer.tick(at: 3794, activity: .active) == nil)
+    #expect(timer.tick(at: 3795, activity: .active) == .started)
+    #expect(timer.breakKind == .short)
+    #expect(timer.remainingSeconds == 10)
+    #expect(timer.tick(at: 3805, activity: .active) == .finished)
+    #expect(timer.breakKind == .long)
+}
+
+@Test func theEndOfWorkingHoursDuringASnoozeStartsAFullWorkIntervalWithTheSnoozedBreakNext() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 90, shortBreaksBeforeLongBreak: 2,
+                           snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    timer.snoozeBreak(at: 1)
+    timer.tick(at: 5, activity: .active, withinWorkingHours: false)
+    #expect(!timer.isSnoozed)
+    #expect(timer.pauseReason == .outsideWorkingHours)
+    #expect(timer.remainingSeconds == 60)
+    // The snooze would have run out at 21 s, but no break comes due outside working hours.
+    #expect(timer.tick(at: 30, activity: .active, withinWorkingHours: false) == nil)
+
+    timer.tick(at: 1000, activity: .active)
+    #expect(timer.remainingSeconds == 60)
+    #expect(timer.breakKind == .long)
+    #expect(timer.tick(at: 1060, activity: .active) == .started)
+    #expect(timer.breakKind == .long)
+}
+
+@Test func aMeetingHoldsASnoozedBreakThatComesDue() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.snoozeBreak(at: 1)
+    #expect(timer.tick(at: 21, activity: .meeting) == nil)
+    #expect(timer.pauseReason == .meeting)
+    #expect(timer.remainingSeconds == 0)
+    // As with any break a meeting holds, the next tick reads the camera and microphone and can start it.
+    #expect(timer.isBreakDue(at: 30))
+    #expect(timer.tick(at: 30, activity: .active) == .started)
+    #expect(timer.remainingSeconds == 10)
+}
+
+@Test func pausingRemindersHoldsASnooze() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.snoozeBreak(at: 1)
+    timer.tick(at: 6, activity: .active)
+    timer.setManuallyPaused(true, at: 6)
+    timer.tick(at: 100, activity: .active)
+    #expect(timer.pauseReason == .manual)
+    #expect(timer.isSnoozed)
+    #expect(timer.remainingSeconds == 15)
+
+    // Resuming goes on with the 15 seconds that were left.
+    timer.setManuallyPaused(false, at: 100)
+    #expect(timer.tick(at: 114.999, activity: .active) == nil)
+    #expect(timer.tick(at: 115, activity: .active) == .started)
+}
+
+@Test func takingABreakDuringASnoozeBringsTheSnoozedBreakBackNow() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 90, shortBreaksBeforeLongBreak: 2,
+                           snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    timer.snoozeBreak(at: 1)
+    // The menu's Take a Break starts whichever break is next, which is the long one that was snoozed.
+    timer.startBreak(at: 5, activity: .active)
+    #expect(timer.phase == .resting)
+    #expect(timer.breakKind == .long)
+    #expect(timer.remainingSeconds == 90)
+    #expect(!timer.isSnoozed)
+}
+
+@Test func restartingTheTimerDuringASnoozeEndsItWithTheSnoozedBreakNext() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 90, shortBreaksBeforeLongBreak: 2,
+                           snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    timer.snoozeBreak(at: 1)
+    timer.restart(at: 5)
+    #expect(!timer.isSnoozed)
+    #expect(timer.remainingSeconds == 60)
+    #expect(timer.breakKind == .long)
+    #expect(timer.tick(at: 65, activity: .active) == .started)
+    #expect(timer.breakKind == .long)
+}
+
+@Test func changingTheWorkIntervalDuringASnoozeEndsItWithTheSnoozedBreakNext() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 90, shortBreaksBeforeLongBreak: 2,
+                           snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    timer.snoozeBreak(at: 1)
+    // Other settings leave the snooze running.
+    timer.configure(workDuration: 60, breakDuration: 30, at: 2)
+    timer.tick(at: 2, activity: .active)
+    #expect(timer.isSnoozed)
+    #expect(timer.remainingSeconds == 19)
+
+    // A new work interval starts in full, as it does without a snooze.
+    timer.configure(workDuration: 120, breakDuration: 30, at: 3)
+    #expect(!timer.isSnoozed)
+    #expect(timer.remainingSeconds == 120)
+    #expect(timer.breakKind == .long)
+    #expect(timer.tick(at: 123, activity: .active) == .started)
+    #expect(timer.breakKind == .long)
+}
+
+@Test func aNewSnoozeLengthIsForTheNextSnooze() {
+    var timer = BreakTimer(workDuration: 600, breakDuration: 10, snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.snoozeBreak(at: 1)
+    timer.configure(workDuration: 600, breakDuration: 10, snoozeDuration: 60, at: 2)
+    // The snooze that's running keeps its 20 seconds, as a break keeps its length.
+    #expect(timer.tick(at: 20.999, activity: .active) == nil)
+    #expect(timer.tick(at: 21, activity: .active) == .started)
+
+    timer.snoozeBreak(at: 22)
+    #expect(timer.remainingSeconds == 60)
+    #expect(timer.tick(at: 81.999, activity: .active) == nil)
+    #expect(timer.tick(at: 82, activity: .active) == .started)
+}
+
+@Test func turningSnoozesOffDuringASnoozeStillEndsInABreak() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.snoozeBreak(at: 1)
+    timer.configure(workDuration: 60, breakDuration: 10, snoozesEnabled: false, at: 2)
+    #expect(timer.isSnoozed)
+    #expect(timer.tick(at: 21, activity: .active) == .started)
+    // The break that came back can't be snoozed again.
+    #expect(!timer.canSnooze)
+}
+
+@Test func aLongBreakSnoozedAfterLongBreaksAreTurnedOffComesBackShort() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 90, shortBreaksBeforeLongBreak: 2,
+                           snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    // The long break goes on after long breaks are turned off, but every break after it is short.
+    timer.configure(workDuration: 60, breakDuration: 10, longBreaksEnabled: false, at: 1)
+    #expect(timer.breakKind == .long)
+    timer.snoozeBreak(at: 2)
+    #expect(timer.breakKind == .short)
+    #expect(timer.tick(at: 22, activity: .active) == .started)
+    #expect(timer.breakKind == .short)
+    #expect(timer.remainingSeconds == 10)
+}
+
+@Test func snoozingAShortBreakThatLongBreaksWereTurnedOnDuringAddsNoShortBreak() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 90, shortBreaksBeforeLongBreak: 2,
+                           longBreaksEnabled: false, snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    // While long breaks are off, the short break isn't counted as it starts.
+    timer.startBreak(at: 0, activity: .active)
+    // Turning them on during the break starts a new cycle that doesn't count it either.
+    timer.configure(workDuration: 60, breakDuration: 10, longBreaksEnabled: true, at: 1)
+    #expect(timer.shortBreaksRemaining == 2)
+    // Snoozing has no count of the break's to undo. Taking one away anyway would put three short breaks before the
+    // long one.
+    timer.snoozeBreak(at: 2)
+    #expect(timer.shortBreaksRemaining == 2)
+}
+
+@Test func aBreakSnoozedOutsideWorkingHoursWaitsForThemToBegin() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 90, shortBreaksBeforeLongBreak: 2,
+                           snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    #expect(timer.snoozeLength == 20)
+    // Working hours end during the break, which runs on.
+    timer.tick(at: 5, activity: .active, withinWorkingHours: false)
+    #expect(timer.phase == .resting)
+    #expect(timer.canSnooze)
+    // No break comes 20 seconds after a snooze now, so the menu mustn't say it does.
+    #expect(timer.snoozeLength == nil)
+
+    timer.snoozeBreak(at: 6)
+    // No snooze starts, and the work countdown is at its full length, without a tick to find the hours over. The hours
+    // could begin between the last tick and the click, and the break would then come 20 seconds after it rather than
+    // the full work interval the menu promised.
+    #expect(timer.phase == .working)
+    #expect(!timer.isSnoozed)
+    #expect(timer.remainingSeconds == 60)
+    timer.tick(at: 6, activity: .active, withinWorkingHours: false)
+    #expect(timer.pauseReason == .outsideWorkingHours)
+    #expect(timer.tick(at: 26, activity: .active, withinWorkingHours: false) == nil)
+
+    // The snoozed kind of break comes a full work interval after the hours begin.
+    timer.tick(at: 1000, activity: .active)
+    #expect(timer.snoozeLength == 20)
+    #expect(timer.tick(at: 1059, activity: .active) == nil)
+    #expect(timer.tick(at: 1060, activity: .active) == .started)
+    #expect(timer.breakKind == .long)
+}
+
+@Test func aBreakIsDueWhenASnoozeRunsOut() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.snoozeBreak(at: 1)
+    // The app reads the camera and microphone for this tick, so a meeting can hold the break that comes back.
+    #expect(!timer.isBreakDue(at: 20.5))
+    #expect(timer.isBreakDue(at: 21))
+}
+
+@Test func snoozingABreakThatHasRunOutLeavesItToFinish() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 90, shortBreaksBeforeLongBreak: 2,
+                           snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    #expect(timer.tick(at: 60, activity: .active) == .started)
+    // The click lands just after the break ran out at 70 s, before the tick that would have ended it.
+    timer.snoozeBreak(at: 70.2)
+    #expect(timer.phase == .resting)
+    #expect(!timer.isSnoozed)
+    // The tick that follows finishes it, so its end sound plays and it counts toward the cycle.
+    #expect(timer.tick(at: 70.2, activity: .active) == .finished)
+    #expect(timer.remainingSeconds == 60)
+    #expect(timer.shortBreaksRemaining == 1)
+}

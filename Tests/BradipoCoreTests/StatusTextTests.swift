@@ -310,3 +310,78 @@ private var shortBreakHeldByAMeeting: BreakTimer {
     timer.startBreak(.long, at: 0, activity: .active)
     #expect(text(timer).breakActionSubtitle == "Next cycle · 1 short break")
 }
+
+@Test func duringASnoozeTheTooltipAndVoiceOverSayTheShortBreakIsSnoozed() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 2 * 60,
+                           now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.snoozeBreak(at: 1)
+    timer.tick(at: 2, activity: .active)
+    #expect(text(timer).toolTip == "bradipo · Short break snoozed")
+    // As for the work interval, VoiceOver reads how long is left, which here is until the short break comes.
+    #expect(text(timer).accessibilityLabel == "bradipo, Short break snoozed, 1 minute, 59 seconds remaining")
+}
+
+@Test func duringASnoozeTheTooltipAndVoiceOverSayTheLongBreakIsSnoozed() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 2 * 60,
+                           now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    timer.snoozeBreak(at: 0)
+    #expect(text(timer).toolTip == "bradipo · Long break snoozed")
+    #expect(text(timer).accessibilityLabel == "bradipo, Long break snoozed, 2 minutes remaining")
+}
+
+@Test func aPauseDuringASnoozeIsWhatTheTooltipAndVoiceOverSay() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.snoozeBreak(at: 1)
+    timer.setManuallyPaused(true, until: moment("2026-11-30T15:30:00+01:00"), at: 1)
+    // The pause holds the snooze, as it holds the work interval.
+    #expect(text(timer).toolTip == "bradipo · Reminders paused until 15:30")
+    #expect(text(timer).accessibilityLabel == "bradipo, Reminders paused until 15:30")
+}
+
+@Test func aMeetingThatHoldsTheBreakASnoozeEndsInIsWhatTheTooltipSays() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 2 * 60,
+                           now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.snoozeBreak(at: 1)
+    // The snooze runs out during a call, which holds the short break it ends in.
+    timer.tick(at: 121, activity: .meeting)
+    #expect(text(timer, meeting: .camera).toolTip == "bradipo · Short break due · Camera in use")
+}
+
+@Test func duringAShortBreakTheSnoozeActionSnoozesIt() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    #expect(text(timer).snoozeActionTitle == "Snooze Short Break")
+}
+
+@Test func duringALongBreakTheSnoozeActionSnoozesIt() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    #expect(text(timer).snoozeActionTitle == "Snooze Long Break")
+}
+
+@Test func theSnoozeActionSaysWhenTheBreakComes() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 2 * 60,
+                           now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    #expect(text(timer).snoozeActionSubtitle == "Back in 2 min")
+}
+
+@Test func theSnoozeActionSaysTheBreakComesNoLaterThanTheWorkInterval() {
+    // A snooze lasts no longer than the work interval, so a 10-minute snooze of a 5-minute interval lasts 5 minutes.
+    var timer = BreakTimer(workDuration: 5 * 60, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 10 * 60,
+                           now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    #expect(text(timer).snoozeActionSubtitle == "Back in 5 min")
+}
+
+@Test func outsideWorkingHoursTheSnoozeActionSaysTheBreakWaitsForThem() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    // Working hours end during the break, so a snoozed break would come only a full work interval after they begin.
+    timer.tick(at: 5, activity: .active, withinWorkingHours: false)
+    #expect(text(timer).snoozeActionSubtitle == "Waits for working hours")
+}

@@ -10,6 +10,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var isOpeningOrTrackingMenu = false
     private let pauseStatus = NSMenuItem()
     private let takeBreak = NSMenuItem()
+    /// Shown during a break while snoozes are on.
+    private let snooze = NSMenuItem(title: "", action: #selector(snoozeBreak), keyEquivalent: "")
     private let takeLongBreak = NSMenuItem(title: "Take a Long Break", action: #selector(startBreak(_:)),
                                            keyEquivalent: "")
     private let resume = NSMenuItem(title: "Resume Reminders", action: #selector(resumeReminders), keyEquivalent: "")
@@ -25,7 +27,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         },
         apply: { [weak self] in self?.applySettings() }
     ))
-    private lazy var overlay = BreakOverlay { [weak self] in self?.endBreak() }
+    private lazy var overlay = BreakOverlay(onEndBreak: { [weak self] in self?.endBreak() },
+                                            onSnoozeBreak: { [weak self] in self?.snoozeBreak() })
     private let activity = ActivityMonitor()
     private var timer: Timer?
     private var startupPeek: SlothPeek?
@@ -82,6 +85,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             DefaultsKey.workSeconds: 20 * 60, DefaultsKey.breakSeconds: 20,
             DefaultsKey.longBreaksEnabled: true, DefaultsKey.longBreakSeconds: Int(BreakTimer.defaultLongBreakDuration),
             DefaultsKey.shortBreaksBeforeLongBreak: BreakTimer.defaultShortBreaksBeforeLongBreak,
+            DefaultsKey.snoozeSeconds: Int(BreakTimer.defaultSnoozeDuration),
             DefaultsKey.showBreakBanner: true, DefaultsKey.deferBreaksDuringMeetings: true,
             DefaultsKey.shortBreakPhrases: BreakPhrases.initialText(for: .short),
             DefaultsKey.longBreakPhrases: BreakPhrases.initialText(for: .long),
@@ -92,6 +96,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                            longBreakDuration: defaults.duration(forKey: DefaultsKey.longBreakSeconds),
                            shortBreaksBeforeLongBreak: defaults.shortBreaks,
                            longBreaksEnabled: defaults.bool(forKey: DefaultsKey.longBreaksEnabled),
+                           snoozesEnabled: defaults.bool(forKey: DefaultsKey.snoozeBreaks),
+                           snoozeDuration: defaults.duration(forKey: DefaultsKey.snoozeSeconds),
                            now: ProcessInfo.processInfo.systemUptime)
         super.init()
         activity.ignoredMicrophoneApps = Set(ignoredApps.keys)
@@ -218,6 +224,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .takeBreak: startBreak(long: false)
         case .takeLongBreak: startBreak(long: true)
         case .stopBreak: endBreak()
+        case .snoozeBreak: snoozeBreak()
         case .restartTimer: restartTimer()
         case .openSettings: presentSettings()
         case nil: break
@@ -267,6 +274,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(pause)
         takeBreak.target = self
         menu.addItem(takeBreak)
+        snooze.target = self
+        menu.addItem(snooze)
         takeLongBreak.target = self
         takeLongBreak.subtitle = "Starts a new cycle"
         menu.addItem(takeLongBreak)
@@ -394,6 +403,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         takeBreak.subtitle = text.breakActionSubtitle
         takeBreak.action = resting ? #selector(endBreak) : #selector(startBreak(_:))
         takeBreak.isEnabled = resting || clock.canStartBreak
+        snooze.isHidden = !clock.canSnooze
+        snooze.title = text.snoozeActionTitle
+        snooze.subtitle = text.snoozeActionSubtitle
         // While a long break is next, the break action already offers it.
         takeLongBreak.isHidden = resting || !clock.longBreaksEnabled || clock.breakKind == .long
         takeLongBreak.isEnabled = clock.canStartBreak
@@ -425,8 +437,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// The banner never takes VoiceOver's focus and the sounds are off by default, so this is how VoiceOver tells
     /// someone that a break has begun or run its full length. It follows the render, which picks the phrase of a break
     /// that begins. Like the sounds, it marks only the changes `BreakTimer.tick` reports. A break started by hand isn't
-    /// announced as it begins: from the menu, VoiceOver has just read the item that started it. One stopped by hand or
-    /// ended by time away isn't announced as it ends.
+    /// announced as it begins: from the menu, VoiceOver has just read the item that started it. One stopped or snoozed
+    /// by hand, or ended by time away, isn't announced as it ends.
     private func announce(_ transition: BreakTransition, of kind: BreakKind) {
         var text = kind.title
         switch transition {
@@ -463,6 +475,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func endBreak() {
         clock.endBreak(at: now)
+        tick()
+    }
+
+    /// The timer turns a snooze down for a break that has run out, which the tick then finishes as usual.
+    @objc private func snoozeBreak() {
+        clock.snoozeBreak(at: now)
         tick()
     }
 
@@ -546,7 +564,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                         breakDuration: defaults.duration(forKey: DefaultsKey.breakSeconds),
                         longBreakDuration: defaults.duration(forKey: DefaultsKey.longBreakSeconds),
                         shortBreaksBeforeLongBreak: defaults.shortBreaks,
-                        longBreaksEnabled: defaults.bool(forKey: DefaultsKey.longBreaksEnabled), at: now)
+                        longBreaksEnabled: defaults.bool(forKey: DefaultsKey.longBreaksEnabled),
+                        snoozesEnabled: defaults.bool(forKey: DefaultsKey.snoozeBreaks),
+                        snoozeDuration: defaults.duration(forKey: DefaultsKey.snoozeSeconds), at: now)
         tick()
     }
 }

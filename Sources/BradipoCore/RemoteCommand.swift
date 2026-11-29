@@ -13,6 +13,7 @@ public enum RemoteCommand: Equatable, Sendable {
     case takeBreak
     case takeLongBreak
     case stopBreak
+    case snoozeBreak
     case restartTimer
     case openSettings
 
@@ -47,6 +48,7 @@ public enum RemoteCommand: Equatable, Sendable {
         case takeBreak
         case takeLongBreak
         case stopBreak
+        case snoozeBreak
         case restartTimer
         case openSettings
     }
@@ -85,7 +87,7 @@ public enum RemoteCommand: Equatable, Sendable {
 
     private static let commandsWithoutParameters: [String: RemoteCommand] = [
         "resume": .resume, "take-break": .takeBreak, "take-long-break": .takeLongBreak, "stop-break": .stopBreak,
-        "restart-timer": .restartTimer, "settings": .openSettings,
+        "snooze-break": .snoozeBreak, "restart-timer": .restartTimer, "settings": .openSettings,
     ]
 
     /// What the menu would do for the command while the timer is in `timer`'s state, or nil if the menu doesn't
@@ -105,6 +107,8 @@ public enum RemoteCommand: Equatable, Sendable {
         case .takeBreak: return working && !timer.isManuallyPaused ? .takeBreak : nil
         case .takeLongBreak: return working && !timer.isManuallyPaused && timer.longBreaksEnabled ? .takeLongBreak : nil
         case .stopBreak: return working ? nil : .stopBreak
+        // The menu shows it only during a break while snoozes are on.
+        case .snoozeBreak: return timer.canSnooze ? .snoozeBreak : nil
         case .restartTimer: return .restartTimer
         case .openSettings: return .openSettings
         }
