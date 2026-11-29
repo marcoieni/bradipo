@@ -102,8 +102,26 @@ private func highlights(of query: String, in title: String) -> [String]? {
 }
 
 @Test func searchFindsTheMeetingSettingsByTheirDevices() {
-    #expect(SettingsSearch.results(for: "microphone").settings.map(\.place.setting) == [.deferDuringMeetings, .ignoredApps])
-    #expect(SettingsSearch.results(for: "camera").settings.map(\.place.setting) == [.deferDuringMeetings])
+    #expect(SettingsSearch.results(for: "microphone").settings.map(\.place.setting)
+        == [.deferDuringMeetings, .cameraHoldsBreaks, .ignoredApps])
+    // The switch has the word in its title, and Defer breaks during meetings only in a keyword, so the switch comes
+    // first, and it's what opens as someone types.
+    #expect(SettingsSearch.results(for: "camera").settings.map(\.place.setting)
+        == [.cameraHoldsBreaks, .deferDuringMeetings])
+}
+
+@Test func searchFindsTheCameraSwitchByWhatKeepsTheCameraOn() {
+    // Someone whose breaks never come knows what keeps the camera on, rather than what the switch is called.
+    #expect(SettingsSearch.results(for: "desk view").settings.map(\.place.setting) == [.cameraHoldsBreaks])
+    // "virtual" is only in a keyword and "camera" is in the title, which is enough to find the switch.
+    #expect(SettingsSearch.results(for: "virtual camera").settings.map(\.place.setting) == [.cameraHoldsBreaks])
+    #expect(SettingsSearch.results(for: "webcam").settings.map(\.place.setting) == [.cameraHoldsBreaks])
+}
+
+@Test func searchFindsTheCameraSwitchByMicOnly() {
+    // Turning the switch off leaves only the microphone holding breaks, which is how someone may look for it.
+    // "mic" starts the keyword's "Microphone", and the other settings with Microphone have no "only".
+    #expect(SettingsSearch.results(for: "mic only").settings.map(\.place.setting) == [.cameraHoldsBreaks])
 }
 
 @Test func searchFindsTheWorkingHoursAsASchedule() {

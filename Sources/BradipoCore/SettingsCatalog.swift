@@ -24,7 +24,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
             [[.showBanner, .bannerPlacement], [.shortBreakPhrases, .longBreakPhrases], [.accentColor, .glowIntensity],
              [.screenSharing]]
         case .sounds: [[.startSound, .endSound]]
-        case .meetings: [[.deferDuringMeetings], [.ignoredApps]]
+        case .meetings: [[.deferDuringMeetings, .cameraHoldsBreaks], [.ignoredApps]]
         case .general: [[.launchAtLogin], [.version, .updates, .sourceCode]]
         }
     }
@@ -36,7 +36,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     case workingHoursOnly, workingHours
     case showBanner, bannerPlacement, shortBreakPhrases, longBreakPhrases, accentColor, glowIntensity, screenSharing
     case startSound, endSound
-    case deferDuringMeetings, ignoredApps
+    case deferDuringMeetings, cameraHoldsBreaks, ignoredApps
     case launchAtLogin, version, updates, sourceCode
 
     public var title: String {
@@ -60,6 +60,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .startSound: "Play a sound when a break starts"
         case .endSound: "Play a sound when a break ends"
         case .deferDuringMeetings: "Defer breaks during meetings"
+        case .cameraHoldsBreaks: "Camera holds breaks"
         case .ignoredApps: "Ignored apps"
         case .launchAtLogin: "Launch at login"
         case .version: "Version"
@@ -87,6 +88,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .startSound: ["Play Sound When Breaks Start"]
         case .endSound: ["Play Sound When Breaks End"]
         case .deferDuringMeetings: ["Microphone", "Camera"]
+        // What keeps the camera on all day, another name for the camera, and what turning the switch off leaves.
+        case .cameraHoldsBreaks: ["Desk View", "Virtual camera", "Webcam", "Microphone only"]
         case .ignoredApps: ["Microphone"]
         case .version: ["About bradipo"]
         case .updates: ["Check for Updates"]
@@ -111,8 +114,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .screenSharing: "Also in recordings and screenshots. Some capture apps might show breaks anyway."
         case .startSound: "Not when you start the break yourself."
         case .endSound: "Only after a break that runs its full length."
-        case .deferDuringMeetings: "A break that comes due waits while another app uses the microphone or camera."
-        case .ignoredApps: "An ignored app can use the microphone without holding breaks. The camera always holds them."
+        case .deferDuringMeetings: "A break that comes due waits while another app uses the microphone."
+        case .cameraHoldsBreaks: "Turn off to let only the microphone hold breaks."
+        case .ignoredApps: "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera."
         case .updates: "bradipo never checks on its own."
         default: nil
         }
