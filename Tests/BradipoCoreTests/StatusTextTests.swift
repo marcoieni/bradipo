@@ -38,11 +38,14 @@ private var shortBreakHeldByAMeeting: BreakTimer {
 }
 
 @Test func aPauseUntilResumedSaysOnlyThatRemindersArePaused() {
-    #expect(text(paused(until: nil)).pauseStatus == "Reminders paused")
+    // Working hours end meanwhile, but the pause is what holds the countdown.
+    #expect(text(paused(until: nil), back: moment("2026-11-30T17:00:00+01:00")).pauseStatus == "Reminders paused")
 }
 
 @Test func aPauseThatEndsLaterTheSameDaySaysTheTimeAlone() {
-    #expect(text(paused(until: moment("2026-11-30T15:30:00+01:00"))).pauseStatus == "Reminders paused until 15:30")
+    // Working hours end at 17:00, but the pause is what holds the countdown.
+    #expect(text(paused(until: moment("2026-11-30T15:30:00+01:00")), back: moment("2026-11-30T17:00:00+01:00"))
+        .pauseStatus == "Reminders paused until 15:30")
 }
 
 @Test func aPauseThatEndsTheNextDaySaysTomorrow() {
@@ -50,7 +53,7 @@ private var shortBreakHeldByAMeeting: BreakTimer {
         == "Reminders paused until tomorrow at 9:00")
 }
 
-@Test func aPauseThatEndsLaterInTheWeekSaysTheWeekday() {
+@Test func aPauseThatEndsTwoToSixDaysAheadSaysTheWeekday() {
     // From Friday, Monday is three days ahead.
     #expect(text(paused(until: moment("2026-11-30T09:00:00+01:00")), at: moment("2026-11-27T17:00:00+01:00"))
         .pauseStatus == "Reminders paused until Monday at 9:00")
@@ -82,7 +85,7 @@ private var shortBreakHeldByAMeeting: BreakTimer {
         == "Outside working hours · Back tomorrow at 9:00")
 }
 
-@Test func outsideWorkingHoursThatBeginLaterInTheWeekSaysTheWeekday() {
+@Test func outsideWorkingHoursThatBeginTwoToSixDaysAheadSaysTheWeekday() {
     // From Friday evening, hours from Monday to Friday begin again on Monday.
     let fridayEvening = moment("2026-12-04T17:00:00+01:00")
     #expect(text(outsideWorkingHours, back: moment("2026-12-07T09:00:00+01:00"), at: fridayEvening).pauseStatus

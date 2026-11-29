@@ -58,7 +58,8 @@ public struct StatusText: Sendable {
     }
 
     /// Says when reminders are back at `start`, seen from `date`: "at 9:00" for the same day, "tomorrow at 9:00",
-    /// "Monday at 9:00" later that week, or "7 December at 9:00" a week or more away.
+    /// "Monday at 9:00" two to six days ahead, or "7 December at 9:00" a week or more away, with its year when that
+    /// isn't the year of `date`.
     private static func outsideWorkingHoursDescription(back start: Date?, from date: Date, in calendar: Calendar,
                                                        locale: Locale) -> String {
         guard let start else { return "Outside working hours" }
@@ -67,7 +68,8 @@ public struct StatusText: Sendable {
     }
 
     /// Says when a timed pause ends, seen from `date`: "until 15:30" for the same day, "until tomorrow at 9:00",
-    /// "until Monday at 9:00" later that week, or "until 7 December at 9:00" a week or more away.
+    /// "until Monday at 9:00" two to six days ahead, or "until 7 December at 9:00" a week or more away, with its year
+    /// when that isn't the year of `date`.
     private static func pauseDescription(until end: Date?, from date: Date, in calendar: Calendar,
                                          locale: Locale) -> String {
         guard let end else { return "Reminders paused" }
