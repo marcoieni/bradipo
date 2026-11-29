@@ -50,8 +50,10 @@ final class BreakOverlay: NSObject {
                 dismissBanners()
                 updatePanels()
             }
-            // Another app can change the cursor without moving the pointer.
-            refreshBannerCursor()
+            // Another app can change the cursor without moving the pointer, so the banner that holds it checks it
+            // again. The others don't need the tick: banners take the cursor as the pointer comes to one, as they
+            // appear or move, and as the snooze menu or the menu bar menu closes.
+            CardHostingView.cursorOwner?.scheduleCursorUpdate()
             return
         }
         let kind = timer.breakKind
@@ -228,8 +230,10 @@ final class BreakOverlay: NSObject {
         // Returns once the menu closes. Ticks go on meanwhile, so the break can end with the menu open.
         menu.popUp(positioning: nil, at: NSPoint(x: button.minX, y: top), in: nil)
         snoozeMenu = nil
-        // The menu takes the pointer's events while it's open, so the banners haven't seen where it went.
+        // The menu takes the pointer's events while it's open, so the banners haven't seen where it went, or set the
+        // cursor for it.
         for panel in banners { (panel.contentView as? CardHostingView)?.pointerMoved() }
+        refreshBannerCursor()
     }
 
     @objc private func snooze(for item: NSMenuItem) {
@@ -247,7 +251,9 @@ final class BreakOverlay: NSObject {
         return ReminderPanel(content: card, frame: placement.savedFrame, receivesClicks: true)
     }
 
-    private func refreshBannerCursor() {
+    /// For a pointer at rest that no event told the banners about: as they appear, or after a menu kept the pointer's
+    /// events from them.
+    func refreshBannerCursor() {
         for panel in banners { (panel.contentView as? CardHostingView)?.scheduleCursorUpdate() }
     }
 }
@@ -314,7 +320,9 @@ private final class CardHostingView: NSHostingView<BreakCard> {
     private var grab: Grab?
     private var isDragging = false
     private var refreshPending = false
-    private static weak var cursorOwner: CardHostingView?
+    /// The banner that set the cursor, until it finds the pointer gone from it, it goes away, or another banner takes
+    /// it.
+    private(set) static weak var cursorOwner: CardHostingView?
     private lazy var hoverArea = NSTrackingArea(
         rect: .zero, options: [.inVisibleRect, .activeAlways, .mouseEnteredAndExited, .mouseMoved],
         owner: self, userInfo: nil
