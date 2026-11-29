@@ -1,8 +1,8 @@
 import Foundation
 
-/// A program recording from the microphone, named the way the person knows it:
-/// Discord rather than the Discord Helper process that does the recording.
-public struct RecordingApp: Hashable, Sendable {
+/// An app or another program, named the way the person knows it: Discord rather than the Discord Helper process that
+/// records for it. Settings lists the ones recording from the microphone, to ignore.
+public struct NamedApp: Hashable, Sendable {
     /// A bundle identifier, or a path for a program without one. Ignoring an app saves it with the name.
     public let id: String
     public let name: String
@@ -54,25 +54,26 @@ public struct RecordingApp: Hashable, Sendable {
 public enum MeetingCause: Equatable, Sendable {
     case camera
     /// Nil if the recording process has neither a readable path nor a bundle ID, for example because it ended.
-    case microphone(RecordingApp?)
+    case microphone(NamedApp?)
 }
 
-/// The two lists for choosing which apps' microphone use doesn't count as a meeting.
-public struct IgnoredAppsSections: Equatable, Sendable {
-    /// Apps using the microphone that aren't ignored, each listed once.
-    public let recording: [RecordingApp]
-    /// Every ignored app, whether it's running or not.
-    public let ignored: [RecordingApp]
+/// The two lists for choosing apps in Settings: the apps to choose from, and the chosen ones. They're the apps using
+/// the microphone and the ignored ones.
+public struct AppChoices: Equatable, Sendable {
+    /// Apps to choose from that aren't chosen, each listed once.
+    public let candidates: [NamedApp]
+    /// Every chosen app, whether it's running or not.
+    public let chosen: [NamedApp]
 
-    public init(recording: [RecordingApp], ignored: [RecordingApp]) {
-        let ignoredIDs = Set(ignored.map(\.id))
+    public init(candidates: [NamedApp], chosen: [NamedApp]) {
+        let chosenIDs = Set(chosen.map(\.id))
         var listed = Set<String>()
         // An app can record through several helper processes.
-        self.recording = Self.sorted(recording.filter { !ignoredIDs.contains($0.id) && listed.insert($0.id).inserted })
-        self.ignored = Self.sorted(ignored)
+        self.candidates = Self.sorted(candidates.filter { !chosenIDs.contains($0.id) && listed.insert($0.id).inserted })
+        self.chosen = Self.sorted(chosen)
     }
 
-    private static func sorted(_ apps: [RecordingApp]) -> [RecordingApp] {
+    private static func sorted(_ apps: [NamedApp]) -> [NamedApp] {
         apps.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 }

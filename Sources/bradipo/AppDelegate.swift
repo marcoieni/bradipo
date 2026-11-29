@@ -65,7 +65,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
     /// Names by identifier, so Settings can list ignored apps that aren't running.
     private var ignoredApps: [String: String] {
-        get { defaults.dictionary(forKey: DefaultsKey.ignoredMeetingApps)?.compactMapValues { $0 as? String } ?? [:] }
+        get { defaults.appNames(forKey: DefaultsKey.ignoredMeetingApps) }
         set {
             defaults.set(newValue, forKey: DefaultsKey.ignoredMeetingApps)
             activity.ignoredMicrophoneApps = Set(newValue.keys)
@@ -592,6 +592,11 @@ private extension UserDefaults {
 
     var shortBreaks: Int {
         ScheduleLimits.shortBreaks(integer(forKey: DefaultsKey.shortBreaksBeforeLongBreak))
+    }
+
+    /// The apps chosen in a list in Settings, as names by identifier.
+    func appNames(forKey key: String) -> [String: String] {
+        dictionary(forKey: key)?.compactMapValues { $0 as? String } ?? [:]
     }
 }
 

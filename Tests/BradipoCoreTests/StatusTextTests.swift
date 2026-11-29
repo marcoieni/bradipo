@@ -122,7 +122,7 @@ private var shortBreakHeldByAMeeting: BreakTimer {
 }
 
 @Test func aBreakThatAnAppOnTheMicrophoneHoldsNamesTheApp() {
-    let discord = RecordingApp(id: "com.hnc.Discord", name: "Discord")
+    let discord = NamedApp(id: "com.hnc.Discord", name: "Discord")
     #expect(text(shortBreakHeldByAMeeting, meeting: .microphone(discord)).statusLine
         == "Short break due · Discord is using the mic")
 }
@@ -203,7 +203,7 @@ private var shortBreakHeldByAMeeting: BreakTimer {
 }
 
 @Test func duringAMeetingTheTooltipAndVoiceOverSayOnlyWhatHoldsTheBreak() {
-    let discord = RecordingApp(id: "com.hnc.Discord", name: "Discord")
+    let discord = NamedApp(id: "com.hnc.Discord", name: "Discord")
     let held = text(shortBreakHeldByAMeeting, meeting: .microphone(discord))
     #expect(held.toolTip == "bradipo · Short break due · Discord is using the mic")
     // The countdown holds at zero, which isn't how long the meeting lasts.
