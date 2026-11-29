@@ -1,15 +1,25 @@
 import Foundation
 
 /// An app or another program, named the way the person knows it: Discord rather than the Discord Helper process that
-/// records for it. Settings lists the ones recording from the microphone, to ignore.
+/// records for it. Settings lists the ones recording from the microphone, to ignore, and the open ones, to hold
+/// breaks while they're in front.
 public struct NamedApp: Hashable, Sendable {
-    /// A bundle identifier, or a path for a program without one. Ignoring an app saves it with the name.
+    /// A bundle identifier, or a path for a program without one. Choosing an app in Settings saves it with the name.
     public let id: String
     public let name: String
 
     public init(id: String, name: String) {
         self.id = id
         self.name = name
+    }
+
+    /// Identifies an app by its bundle identifier, or by its path when it has none, as for a game that's a bare
+    /// executable. Nil for an app with neither, which Settings can't save.
+    /// - Parameter path: Where the app is: its bundle, or its executable for a program outside a bundle.
+    public init?(bundleIdentifier: String?, path: String?, name: String) {
+        // Foundation reports an empty identifier for some bundles without one, which would merge all such apps.
+        guard let id = [bundleIdentifier, path].compactMap(\.self).first(where: { !$0.isEmpty }) else { return nil }
+        self.init(id: id, name: name)
     }
 
     /// Names the program behind an audio process.
@@ -25,9 +35,7 @@ public struct NamedApp: Hashable, Sendable {
                  lookUpApp: (String) -> (identifier: String?, name: String)) {
         if let executablePath, let appPath = Self.appBundlePath(containing: executablePath) {
             let app = lookUpApp(appPath)
-            // Foundation reports an empty identifier for some bundles without one, which would merge them all.
-            let identifier = app.identifier.flatMap { $0.isEmpty ? nil : $0 }
-            self.init(id: identifier ?? appPath, name: app.name)
+            self.init(bundleIdentifier: app.identifier, path: appPath, name: app.name)
             return
         }
         let executableName = executablePath.flatMap { $0.split(separator: "/").last.map(String.init) }
@@ -58,7 +66,7 @@ public enum MeetingCause: Equatable, Sendable {
 }
 
 /// The two lists for choosing apps in Settings: the apps to choose from, and the chosen ones. They're the apps using
-/// the microphone and the ignored ones.
+/// the microphone and the ignored ones, or the open apps and the ones that hold breaks.
 public struct AppChoices: Equatable, Sendable {
     /// Apps to choose from that aren't chosen, each listed once.
     public let candidates: [NamedApp]
@@ -68,7 +76,7 @@ public struct AppChoices: Equatable, Sendable {
     public init(candidates: [NamedApp], chosen: [NamedApp]) {
         let chosenIDs = Set(chosen.map(\.id))
         var listed = Set<String>()
-        // An app can record through several helper processes.
+        // An app can record through several helper processes, or be open more than once, such as two copies of a game.
         self.candidates = Self.sorted(candidates.filter { !chosenIDs.contains($0.id) && listed.insert($0.id).inserted })
         self.chosen = Self.sorted(chosen)
     }

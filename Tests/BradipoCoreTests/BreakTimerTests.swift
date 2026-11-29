@@ -116,6 +116,111 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
     #expect(timer.remainingSeconds == 59)
 }
 
+@Test func anAppInFrontAtTheDeadlineHoldsOneFullBreakUntilAnotherAppIsInFront() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    // The countdown runs on while the game is in front, as it does during a call.
+    timer.tick(at: 19, activity: .appInFront("Factorio"))
+    #expect(timer.pauseReason == nil)
+    #expect(timer.remainingSeconds == 1)
+    #expect(timer.tick(at: 20, activity: .appInFront("Factorio")) == nil)
+    #expect(timer.pauseReason == .appInFront("Factorio"))
+    #expect(timer.remainingSeconds == 0)
+
+    // An hour of play later, the break is still due.
+    #expect(timer.tick(at: 3620, activity: .appInFront("Factorio")) == nil)
+    #expect(timer.phase == .working)
+    #expect(timer.remainingSeconds == 0)
+
+    // It starts at its full length once another app is in front.
+    #expect(timer.tick(at: 3620.25, activity: .active) == .started)
+    #expect(timer.phase == .resting)
+    #expect(timer.remainingSeconds == 5)
+    #expect(timer.tick(at: 3625.25, activity: .active) == .finished)
+    #expect(timer.phase == .working)
+    #expect(timer.remainingSeconds == 20)
+}
+
+@Test func anAppInFrontKeepsABreakTakenByHandFromStarting() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 4, activity: .appInFront("Factorio"))
+    // The menu greys out its break actions by this.
+    #expect(!timer.canStartBreak)
+    // A link can still ask for a break, and the request's sample finds the game in front.
+    timer.startBreak(at: 5, activity: .appInFront("Factorio"))
+    #expect(timer.phase == .working)
+    #expect(timer.remainingSeconds == 15)
+
+    // Asking for a break that the game holds doesn't release it either.
+    timer.tick(at: 20, activity: .appInFront("Factorio"))
+    timer.startBreak(at: 21, activity: .appInFront("Factorio"))
+    #expect(timer.phase == .working)
+    #expect(timer.pauseReason == .appInFront("Factorio"))
+}
+
+@Test func aBreakRunningWhenAnAppThatHoldsBreaksComesToTheFrontFinishesOnSchedule() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
+    timer.tick(at: 60, activity: .active)
+    // Switching to the game 8 seconds into the break neither ends the break nor stops its countdown.
+    timer.tick(at: 68, activity: .appInFront("Factorio"))
+    #expect(timer.phase == .resting)
+    #expect(timer.remainingSeconds == 12)
+    #expect(timer.tick(at: 80, activity: .appInFront("Factorio")) == .finished)
+    // The next work interval counts down with the game still in front.
+    #expect(timer.phase == .working)
+    timer.tick(at: 81, activity: .appInFront("Factorio"))
+    #expect(timer.remainingSeconds == 59)
+}
+
+@Test func aBreakThatAnAppInFrontHoldsStaysDueAndRechecksEverySecond() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 20, activity: .appInFront("Factorio"))
+    #expect(timer.pauseReason == .appInFront("Factorio"))
+    // The tick after the game leaves the front could start the break, so the app reads the camera and microphone for
+    // it, which can find a call that holds the break in the game's place.
+    #expect(timer.isBreakDue(at: 20.25))
+    // The game can quit unreported (see `timeUntilNextTick`), so only this recheck then starts the held break, within
+    // about a second.
+    #expect(timer.timeUntilNextTick == 1)
+    // It keeps rechecking for as long as the game stays in front. Check it's still held: a break that had just started
+    // would also tick after a second.
+    timer.tick(at: 21, activity: .appInFront("Factorio"))
+    #expect(timer.pauseReason == .appInFront("Factorio"))
+    #expect(timer.isBreakDue(at: 21.25))
+    #expect(timer.timeUntilNextTick == 1)
+}
+
+@Test func aBreakThatAnAppInFrontHeldGoesOnWaitingForAnotherAppThatHoldsBreaks() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 20, activity: .appInFront("Factorio"))
+    #expect(timer.pauseReason == .appInFront("Factorio"))
+    // Switching straight from one game to another doesn't start the break. The second game holds it now, so the menu
+    // names that one.
+    #expect(timer.tick(at: 30, activity: .appInFront("Chess")) == nil)
+    #expect(timer.pauseReason == .appInFront("Chess"))
+    #expect(timer.remainingSeconds == 0)
+    // Leaving both starts the break at its full length.
+    #expect(timer.tick(at: 40, activity: .active) == .started)
+    #expect(timer.remainingSeconds == 5)
+    // It was one break that the two games held in turn, so work follows it rather than a second break.
+    #expect(timer.tick(at: 45, activity: .active) == .finished)
+    #expect(timer.phase == .working)
+    #expect(timer.remainingSeconds == 20)
+}
+
+@Test func aBreakThatAnAppInFrontHeldGoesOnWaitingForAMeeting() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 20, activity: .appInFront("Factorio"))
+    // Leaving the game for a call doesn't start the break. It waits for the call instead.
+    #expect(timer.tick(at: 30, activity: .meeting) == nil)
+    #expect(timer.pauseReason == .meeting)
+    // Back in the game with the call still on, the game holds it again.
+    #expect(timer.tick(at: 40, activity: .appInFront("Factorio")) == nil)
+    #expect(timer.pauseReason == .appInFront("Factorio"))
+    // Only a tick that finds neither starts it.
+    #expect(timer.tick(at: 50, activity: .active) == .started)
+    #expect(timer.remainingSeconds == 5)
+}
+
 @Test func clearsExistingBreakWhenMacBecomesUnavailable() {
     var timer = BreakTimer(workDuration: 20, breakDuration: 10, now: 100)
     timer.startBreak(at: 100, activity: .active)
@@ -585,7 +690,7 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     #expect(timer.breakKind == .long)
 }
 
-@Test(arguments: [ActivityState.active, .meeting])
+@Test(arguments: [ActivityState.active, .meeting, .appInFront("Factorio")])
 func timeAwayForExactlyTheLongBreaksLengthCountsAsIt(activityOnReturn: ActivityState) {
     var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
                            shortBreaksBeforeLongBreak: 1, now: 0)
@@ -595,7 +700,7 @@ func timeAwayForExactlyTheLongBreaksLengthCountsAsIt(activityOnReturn: ActivityS
 
     // From 30 s to 330 s is the long break's 5 minutes to the second, which is enough. Unlocking straight into a call
     // whose first sample finds a meeting is a return too: the person is back, and a meeting only holds a break that's
-    // due.
+    // due. So is unlocking with a game that holds breaks still in front.
     timer.tick(at: 30, activity: .unavailable)
     timer.tick(at: 330, activity: activityOnReturn)
     #expect(timer.breakKind == .short)
@@ -1553,6 +1658,27 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     #expect(timer.pauseReason == .meeting)
     #expect(timer.remainingSeconds == 0)
     // As with any break a meeting holds, the next tick reads the camera and microphone and can start it.
+    #expect(timer.isBreakDue(at: 30))
+    #expect(timer.tick(at: 30, activity: .active) == .started)
+    #expect(timer.remainingSeconds == 10)
+}
+
+@Test func anAppInFrontHoldsASnoozedBreakThatComesDue() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, snoozesEnabled: true, snoozeDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    // The game comes to the front during the break, which can still be snoozed, as it can during a call.
+    timer.tick(at: 1, activity: .appInFront("Factorio"))
+    #expect(timer.canSnooze)
+    timer.snoozeBreak(at: 1)
+    // The snooze counts down with the game in front, as a work interval does.
+    timer.tick(at: 11, activity: .appInFront("Factorio"))
+    #expect(timer.pauseReason == nil)
+    #expect(timer.remainingSeconds == 10)
+    // The game holds the break that the snooze ends in.
+    #expect(timer.tick(at: 21, activity: .appInFront("Factorio")) == nil)
+    #expect(timer.pauseReason == .appInFront("Factorio"))
+    #expect(timer.remainingSeconds == 0)
+    // As with any break the game holds, a tick that finds another app in front can start it.
     #expect(timer.isBreakDue(at: 30))
     #expect(timer.tick(at: 30, activity: .active) == .started)
     #expect(timer.remainingSeconds == 10)

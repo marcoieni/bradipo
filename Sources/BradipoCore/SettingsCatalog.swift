@@ -1,6 +1,6 @@
 /// A section of the settings window, in sidebar order.
 public enum SettingsSection: CaseIterable, Hashable, Sendable {
-    case rhythm, workingHours, breakScreen, sounds, meetings, general
+    case rhythm, workingHours, breakScreen, sounds, meetings, apps, general
 
     public var title: String {
         switch self {
@@ -9,6 +9,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
         case .breakScreen: "Break Screen"
         case .sounds: "Sounds"
         case .meetings: "Meetings"
+        case .apps: "Apps"
         case .general: "General"
         }
     }
@@ -25,6 +26,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
              [.screenSharing]]
         case .sounds: [[.startSound, .endSound]]
         case .meetings: [[.deferDuringMeetings, .cameraHoldsBreaks], [.ignoredApps]]
+        case .apps: [[.appsHoldingBreaks]]
         case .general: [[.launchAtLogin], [.menuBarCountdown], [.version, .updates, .sourceCode]]
         }
     }
@@ -37,6 +39,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     case showBanner, bannerPlacement, shortBreakPhrases, longBreakPhrases, accentColor, glowIntensity, screenSharing
     case startSound, endSound
     case deferDuringMeetings, cameraHoldsBreaks, ignoredApps
+    case appsHoldingBreaks
     case launchAtLogin, menuBarCountdown, version, updates, sourceCode
 
     public var title: String {
@@ -62,6 +65,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .deferDuringMeetings: "Defer breaks during meetings"
         case .cameraHoldsBreaks: "Camera holds breaks"
         case .ignoredApps: "Ignored apps"
+        case .appsHoldingBreaks: "Apps that hold breaks"
         case .launchAtLogin: "Launch at login"
         case .menuBarCountdown: "Show the countdown in the menu bar"
         case .version: "Version"
@@ -92,6 +96,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         // What keeps the camera on all day, another name for the camera, and what turning the switch off leaves.
         case .cameraHoldsBreaks: ["Desk View", "Virtual camera", "Webcam", "Microphone only"]
         case .ignoredApps: ["Microphone"]
+        // What such an app is likely to be, and where it holds breaks.
+        case .appsHoldingBreaks: ["Games", "In front"]
         case .menuBarCountdown: MenuBarCountdown.allCases.map(\.title) + ["Icon", "Sloth", "Hide"]
         case .version: ["About bradipo"]
         case .updates: ["Check for Updates"]
@@ -119,6 +125,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .deferDuringMeetings: "A break that comes due waits while another app uses the microphone."
         case .cameraHoldsBreaks: "Turn off to let only the microphone hold breaks."
         case .ignoredApps: "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera."
+        case .appsHoldingBreaks: "A break that comes due waits while one of them is in front. Open an app to list it."
         case .menuBarCountdown: "Without it, the sloth takes its place. Near a break means the minute before it."
         case .updates: "bradipo never checks on its own."
         default: nil

@@ -124,6 +124,12 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(SettingsSearch.results(for: "mic only").settings.map(\.place.setting) == [.cameraHoldsBreaks])
 }
 
+@Test func searchFindsTheAppsThatHoldBreaksByWhatTheyAreAndWhereTheyHoldThem() {
+    // Someone who doesn't want a break over a game looks for games, or for the app in front, rather than for holding.
+    #expect(SettingsSearch.results(for: "game").settings.map(\.place.setting) == [.appsHoldingBreaks])
+    #expect(SettingsSearch.results(for: "in front").settings.map(\.place.setting) == [.appsHoldingBreaks])
+}
+
 @Test func searchFindsTheWorkingHoursAsASchedule() {
     #expect(SettingsSearch.results(for: "schedule").settings.map(\.place.setting) == [.workingHoursOnly, .workingHours])
     #expect(SettingsSearch.results(for: "weekends").settings.map(\.place.setting) == [.workingHours])

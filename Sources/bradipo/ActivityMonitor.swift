@@ -12,6 +12,12 @@ final class ActivityMonitor {
     var ignoredMicrophoneApps: Set<String> = [] {
         didSet { microphone?.ignoredApps = ignoredMicrophoneApps }
     }
+    /// Identifiers of the apps that hold a due break while they're in front.
+    var appsHoldingBreaks: Set<String> = []
+    /// The app in front, which is the regular app that was activated last. Launchers such as Raycast, and menu-bar
+    /// apps such as bradipo, are accessory apps: one that opens over an app leaves that app in front, and it's the
+    /// app that gets the keyboard back after a link.
+    private(set) var appInFront: NSRunningApplication?
 
     private lazy var cameras = AVCaptureDevice.DiscoverySession(
         deviceTypes: [.builtInWideAngleCamera, .external, .continuityCamera, .deskViewCamera],
@@ -35,6 +41,22 @@ final class ActivityMonitor {
         observe(NSWorkspace.screensDidWakeNotification, in: workspace) { $0.screensAsleep = false; $0.returned() }
         observe(NSWorkspace.sessionDidResignActiveNotification, in: workspace) { $0.sessionInactive = true }
         observe(NSWorkspace.sessionDidBecomeActiveNotification, in: workspace) { $0.sessionInactive = false; $0.returned() }
+        // Unlike the other observers, this one needs what its notification says.
+        let activation = workspace.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil,
+                                               queue: .main) { [weak self] notification in
+            let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+            MainActor.assumeIsolated {
+                guard let self, let app, app.activationPolicy == .regular else { return }
+                self.appInFront = app
+                self.onChange?()
+            }
+        }
+        observers.append((workspace, activation))
+        // Read after registering, so a switch in between still arrives as a notification, and before the app runs,
+        // so that a link that launches bradipo knows the app it came from. A launcher or a menu-bar app can be
+        // frontmost then, and the app it opened over still owns the menu bar.
+        appInFront = [NSWorkspace.shared.frontmostApplication, NSWorkspace.shared.menuBarOwningApplication]
+            .compactMap(\.self).first { $0.activationPolicy == .regular }
         // The screen can lock or show the screen saver while the display stays on.
         let distributed = DistributedNotificationCenter.default()
         observe(.init("com.apple.screenIsLocked"), in: distributed) { $0.screenLocked = true }
@@ -52,9 +74,10 @@ final class ActivityMonitor {
         for observer in observers { observer.center.removeObserver(observer.token) }
     }
 
-    /// Time away is checked every time, since it resets the countdown. Unless `readDevices` is set, the sample doesn't
-    /// check whether the camera or microphone is in use, and reports no meeting. Either way, it keeps a listener on
-    /// every audio device, which reports the device starting or stopping, until `detectMeetings` is turned off.
+    /// Time away is checked every time, since it resets the countdown, and so is an app in front that holds breaks,
+    /// which comes before a meeting. Unless `readDevices` is set, the sample doesn't check whether the camera or
+    /// microphone is in use, and reports no meeting. Either way, it keeps a listener on every audio device, which
+    /// reports the device starting or stopping, until `detectMeetings` is turned off.
     /// Without `includingCamera`, it leaves the camera out and doesn't set up the camera's session.
     func sample(detectMeetings: Bool, includingCamera: Bool, readDevices: Bool) -> ActivityState {
         if detectMeetings && microphone == nil {
@@ -69,6 +92,12 @@ final class ActivityMonitor {
         if systemAsleep || screensAsleep || sessionInactive || screenLocked || screenSaverRunning {
             return .unavailable
         }
+        // An app that quit isn't in front, even before another app is activated. A quit can go unreported, and the
+        // recheck of a break that the app holds finds it here (see `BreakTimer.timeUntilNextTick`).
+        if let running = appInFront, !running.isTerminated, let app = NamedApp(running),
+           appsHoldingBreaks.contains(app.id) {
+            return .appInFront(app.name)
+        }
         guard let microphone, readDevices else { return .active }
         // The camera check is cheap once its session is set up, so let it skip the Core Audio reads behind the
         // microphone check.
@@ -79,6 +108,11 @@ final class ActivityMonitor {
             meetingCause = .microphone(recorder.app)
         }
         return meetingCause == nil ? .active : .meeting
+    }
+
+    /// Every open app that can be in front, with an entry for each copy that's running.
+    static func openApps() -> [NamedApp] {
+        NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular }.compactMap(NamedApp.init)
     }
 
     private static func currentSession() -> (onConsole: Bool?, screenLocked: Bool) {
@@ -117,5 +151,16 @@ final class ActivityMonitor {
             }
         }
         observers.append((center, token))
+    }
+}
+
+extension NamedApp {
+    /// Identifies an open app. Nil for one that macOS gives no name, or neither an identifier nor a path.
+    init?(_ app: NSRunningApplication) {
+        guard let name = app.localizedName else { return nil }
+        // Apple documents the bundle's URL as nil for a program outside a bundle, though macOS 27 gives the
+        // executable's URL there. The fallback covers a nil.
+        self.init(bundleIdentifier: app.bundleIdentifier, path: app.bundleURL?.path ?? app.executableURL?.path,
+                  name: name)
     }
 }

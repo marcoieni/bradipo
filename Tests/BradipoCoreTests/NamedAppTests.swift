@@ -75,6 +75,29 @@ import Testing
     #expect(NamedApp(executablePath: nil, bundleID: "") { _ in (nil, "") } == nil)
 }
 
+@Test func openAppIsIdentifiedByItsBundleIdentifier() {
+    let app = NamedApp(bundleIdentifier: "com.factorio", path: "/Applications/factorio.app", name: "Factorio")
+    // The identifier stays the same when the app moves, so it comes before the path.
+    #expect(app == NamedApp(id: "com.factorio", name: "Factorio"))
+}
+
+@Test func openAppWithoutABundleIdentifierIsIdentifiedByItsPath() {
+    // A game that's a bare executable has no bundle, so its path is the executable's.
+    let game = NamedApp(bundleIdentifier: nil, path: "/opt/games/nethack", name: "nethack")
+    #expect(game == NamedApp(id: "/opt/games/nethack", name: "nethack"))
+}
+
+@Test func openAppWithAnEmptyBundleIdentifierIsIdentifiedByItsPath() {
+    // Two such apps mustn't share one identity, or having one hold breaks would have the other hold them too.
+    let app = NamedApp(bundleIdentifier: "", path: "/Applications/Game.app", name: "Game")
+    #expect(app == NamedApp(id: "/Applications/Game.app", name: "Game"))
+}
+
+@Test func openAppWithNeitherAnIdentifierNorAPathCannotBeIdentified() {
+    #expect(NamedApp(bundleIdentifier: nil, path: nil, name: "Game") == nil)
+    #expect(NamedApp(bundleIdentifier: "", path: "", name: "Game") == nil)
+}
+
 @Test func appRecordingThroughSeveralHelpersIsListedOnce() {
     let discord = NamedApp(id: "com.hnc.Discord", name: "Discord")
     // The names differ, so only a match on the identifier can merge these entries.
@@ -92,8 +115,18 @@ import Testing
     #expect(choices.chosen == [obs])
 }
 
+@Test func appRenamedSinceItWasChosenIsListedOnlyAsChosen() {
+    let safari = NamedApp(id: "com.apple.Safari", name: "Safari")
+    // An update renamed the app since it was saved, so only a match on the identifier can tell that it's the same one.
+    let saved = NamedApp(id: "com.twitter.twitter-mac", name: "Twitter")
+    let open = NamedApp(id: "com.twitter.twitter-mac", name: "X")
+    let choices = AppChoices(candidates: [safari, open], chosen: [saved])
+    #expect(choices.candidates == [safari])
+    #expect(choices.chosen == [saved])
+}
+
 @Test func chosenAppIsListedWhileItIsNotACandidate() {
-    // An ignored app stays listed while it isn't recording.
+    // An ignored app stays listed while it isn't recording, as an app that holds breaks does while it isn't open.
     let superwhisper = NamedApp(id: "com.superduper.superwhisper", name: "Superwhisper")
     let choices = AppChoices(candidates: [], chosen: [superwhisper])
     #expect(choices.candidates == [])

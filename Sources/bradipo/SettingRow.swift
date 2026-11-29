@@ -66,6 +66,8 @@ struct SettingRow: View {
             }
         case .ignoredApps:
             IgnoredApps(ignored: host.ignoredApps)
+        case .appsHoldingBreaks:
+            AppsHoldingBreaks(holding: host.appsHoldingBreaks)
         case .launchAtLogin:
             LoginToggle(login: host.login)
         case .menuBarCountdown:
@@ -678,8 +680,29 @@ private struct IgnoredApps: View {
     /// Reading every audio client is costly, so the list is read when it's shown rather than kept current,
     /// and not at all while nothing can be ignored.
     private func refresh() {
-        let saved = ignored.map { NamedApp(id: $0.key, name: $0.value) }
-        apps = AppChoices(candidates: defersBreaks ? MicrophoneMonitor.recordingApps() : [], chosen: saved)
+        apps = AppChoices(candidates: defersBreaks ? MicrophoneMonitor.recordingApps() : [], saved: ignored)
+    }
+}
+
+/// The apps that hold breaks and the other open apps, each with a switch that has it hold them.
+private struct AppsHoldingBreaks: View {
+    @Binding var holding: [String: String]
+    @ViewState private var apps = AppChoices(candidates: [], chosen: [])
+
+    var body: some View {
+        RowLabel(.appsHoldingBreaks)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .onAppear(perform: refresh)
+            .onReceive(windowFocus) { _ in refresh() }
+        ForEach(apps.chosen + apps.candidates, id: \.self) { app in
+            AppToggle(app: app, detail: nil, chosen: $holding, onChange: refresh)
+        }
+    }
+
+    /// Someone who opens an app to list it comes back to the window afterwards, so the list is read then and when
+    /// it's shown, rather than kept current.
+    private func refresh() {
+        apps = AppChoices(candidates: ActivityMonitor.openApps(), saved: holding)
     }
 }
 
@@ -703,6 +726,13 @@ private struct AppToggle: View {
                 Image(nsImage: app.icon).resizable().frame(width: 18, height: 18).dimmedWhenDisabled()
             }
         }
+    }
+}
+
+private extension AppChoices {
+    /// - Parameter saved: The chosen apps as Settings saves them, as names by identifier.
+    init(candidates: [NamedApp], saved: [String: String]) {
+        self.init(candidates: candidates, chosen: saved.map { NamedApp(id: $0.key, name: $0.value) })
     }
 }
 
