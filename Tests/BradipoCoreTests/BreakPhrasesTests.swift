@@ -19,6 +19,13 @@ import Testing
     #expect(BreakPhrases.list("\n  \n\t\n", default: "Long break") == ["Long break"])
 }
 
+@Test func onlyTextWithAPhraseHasOne() {
+    // Settings shows the default in grey while the list has no phrase, as that's when the banner says it.
+    #expect(!BreakPhrases.hasPhrase(""))
+    #expect(!BreakPhrases.hasPhrase("\n  \n\t\r\n"))
+    #expect(BreakPhrases.hasPhrase("\n  Have a walk\n"))
+}
+
 @Test func blankLinesBetweenPhrasesAreLeftOut() {
     // Otherwise every blank line would be a break with nothing in the banner.
     #expect(BreakPhrases.list("\nHave a walk\n\n   \nStretch\n", default: "Short break") == ["Have a walk", "Stretch"])

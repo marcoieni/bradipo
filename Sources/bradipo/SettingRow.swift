@@ -848,6 +848,12 @@ private struct BannerReset: View {
 /// The phrases the banner can show for a kind of break, typed one on each line.
 /// A break reads them as it starts, so there's nothing to apply.
 private struct PhrasesEditor: View {
+    /// How many lines show. Even an empty list has room enough to be plainly a place to type, and a long one
+    /// scrolls instead of making the section endless.
+    private static let lines = 4...10
+    /// The height of a line of the editor's text.
+    private static let lineHeight = NSLayoutManager().defaultLineHeight(for: .preferredFont(forTextStyle: .body))
+
     let setting: Setting
     let kind: BreakKind
     @AppStorage private var saved: String
@@ -864,9 +870,10 @@ private struct PhrasesEditor: View {
             TextEditor(text: $saved)
                 .font(.body)
                 .accessibilityLabel(setting.title)
-                // An empty editor shows what the banner says without a phrase, as a field's placeholder does.
+                // An editor without a phrase shows what the banner says then, as a field's placeholder does. Blank
+                // lines left over from deleting the phrases don't hide it, since they aren't phrases either.
                 .overlay(alignment: .topLeading) {
-                    if saved.isEmpty {
+                    if !BreakPhrases.hasPhrase(saved) {
                         Text(kind.title)
                             .foregroundStyle(.tertiary)
                             // The editor starts its lines this far in.
@@ -878,14 +885,21 @@ private struct PhrasesEditor: View {
                 // Unlike a text field, the editor doesn't dim what it shows while it's greyed out.
                 .dimmedWhenDisabled()
                 // The editor draws a plain rectangle that starts its text at the top edge, so it gets the
-                // rounded border of a text field. Four lines show before it scrolls.
+                // rounded border of a text field.
                 .scrollContentBackground(.hidden)
+                .frame(height: height)
                 .padding(.horizontal, 3)
                 .padding(.vertical, 5)
-                .frame(height: 74)
                 .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
                 .overlay { RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(.separator) }
         }
+    }
+
+    /// Tall enough for every line typed, up to the most that show, so no phrase hides below the ones in view while
+    /// the scroll bars are out of sight. A phrase that wraps takes more than one line, and can still make it scroll.
+    private var height: CGFloat {
+        let typed = saved.count(where: \.isNewline) + 1
+        return CGFloat(min(max(typed, Self.lines.lowerBound), Self.lines.upperBound)) * Self.lineHeight
     }
 }
 

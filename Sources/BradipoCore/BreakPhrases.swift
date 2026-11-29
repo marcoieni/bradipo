@@ -14,10 +14,21 @@ public struct BreakPhrases: Sendable {
     /// - Parameter saved: Nil while nothing is saved or registered for the list, and empty once every phrase is
     ///   deleted from it.
     public static func list(_ saved: String?, default fallback: String) -> [String] {
-        let phrases = (saved ?? "").split(whereSeparator: \.isNewline)
+        let phrases = typed(saved ?? "")
+        return phrases.isEmpty ? [fallback] : phrases
+    }
+
+    /// Whether the text that Settings saves has a phrase in it. Text of only blank lines has none, so the banner
+    /// says just the default, as it does for an empty list.
+    public static func hasPhrase(_ saved: String) -> Bool {
+        !typed(saved).isEmpty
+    }
+
+    /// The phrases typed in the text, without the default.
+    private static func typed(_ saved: String) -> [String] {
+        saved.split(whereSeparator: \.isNewline)
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }
-        return phrases.isEmpty ? [fallback] : phrases
     }
 
     /// The text that a kind of break's list holds until something else is saved: a few ideas, one on each line as
