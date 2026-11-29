@@ -178,6 +178,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         timer?.invalidate()
         startupPeek?.stop()
         startupPeek = nil
+        // Working hours and timed pauses follow the wall clock, which can be set or change time zone while the Mac
+        // stays awake. A new day can change when reminders are back from "tomorrow" to today. The observers come
+        // before the clock is read below, which times the next tick, so a change just after that reading still ticks.
+        for name in [Notification.Name.NSSystemClockDidChange, .NSSystemTimeZoneDidChange, .NSCalendarDayChanged] {
+            NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.tick() }
+            }
+        }
         // The tick follows a restart, so it can't start a break.
         let state = sampleActivity(readDevices: false)
         let start = now
@@ -192,13 +200,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         clock.tick(at: start, activity: state, withinWorkingHours: withinWorkingHours(at: date),
                    continuousTime: continuousTime)
         activity.onChange = { [weak self] in self?.tick() }
-        // Working hours and timed pauses follow the wall clock, which can be set or change time zone while the Mac
-        // stays awake. A new day can change when reminders are back from "tomorrow" to today.
-        for name in [Notification.Name.NSSystemClockDidChange, .NSSystemTimeZoneDidChange, .NSCalendarDayChanged] {
-            NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated { self?.tick() }
-            }
-        }
         // VoiceOver can read the time left as soon as it starts, which with the sloth in the countdown's place could
         // otherwise be minutes old.
         voiceOverObservation = NSWorkspace.shared.observe(\.isVoiceOverEnabled) { [weak self] _, _ in

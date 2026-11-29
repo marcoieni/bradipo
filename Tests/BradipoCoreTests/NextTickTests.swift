@@ -161,6 +161,8 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
     #expect(timeUntilNextTick(of: timer, countdown: .never, menuIsOpen: true, voiceOverIsRunning: true) == 3600)
     // With the hours ending at 14:30, the app wakes then too, as that starts the paused countdown over.
     #expect(timeUntilNextTick(of: timer, countdown: .never, boundary: moment("2026-11-30T14:30:00+01:00")) == 1800)
+    // With the hours ending at 17:00 instead, the pause's end comes first.
+    #expect(timeUntilNextTick(of: timer, countdown: .never, boundary: moment("2026-11-30T17:00:00+01:00")) == 3600)
 }
 
 @Test func aPauseUntilResumedSleepsUntilWorkingHoursBeginOrEnd() {

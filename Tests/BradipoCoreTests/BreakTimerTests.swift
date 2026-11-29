@@ -1112,6 +1112,16 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     #expect(timer.tick(at: 80 * 60, activity: .active) == .started)
 }
 
+@Test func aPauseByHandDuringACallKeepsTheWorkDoneSinceTheLastTick() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    // A call only holds a break that's due, so the countdown runs on through one that starts 20 minutes before.
+    timer.tick(at: 0, activity: .meeting)
+    #expect(timer.pauseReason == nil)
+    // The 5 minutes of the call before the pause count toward the break, as they would on a tick.
+    timer.setManuallyPaused(true, at: 5 * 60)
+    #expect(timer.remainingSeconds == 15 * 60)
+}
+
 @Test func aPauseByHandLeavesACountdownThatsHeldAtItsFullLength() {
     // Outside working hours the countdown waits at its full length, so the 5 minutes since the last tick weren't work
     // toward the break.
