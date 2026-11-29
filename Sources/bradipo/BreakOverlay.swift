@@ -735,16 +735,16 @@ private struct BreakCard: View {
             }
             .background(cream.opacity(0.11))
             .clipShape(Capsule())
+            // With Increase Contrast, the edges are solid cream, as faint ones don't stand out from the banner.
             .overlay { if increasesContrast { Capsule().strokeBorder(cream, lineWidth: 1) } }
             button(.stop) { Text(verbatim: "Stop").padding(.horizontal, 13) }
                 .clipShape(Capsule())
                 .overlay { Capsule().strokeBorder(cream.opacity(increasesContrast ? 1 : 0.26), lineWidth: 1) }
         }
         .font(.system(size: 13, weight: .semibold, design: .rounded))
-        .foregroundStyle(cream)
     }
 
-    /// With Increase Contrast, the buttons' edges are solid cream, as faint ones don't stand out from the banner.
+    /// Whether Increase Contrast is on, which makes the buttons' edges solid and lights up the one at the pointer.
     private var increasesContrast: Bool { contrast == .increased }
 
     /// Draws a button and says where it is. The banner's view takes every click, so that a press can also move the
