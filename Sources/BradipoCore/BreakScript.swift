@@ -26,11 +26,7 @@ public enum BreakScript {
 
     /// What a script is told about its event, so that one script can serve both events and both kinds of break.
     private static func environment(for event: BreakEvent) -> [String: String] {
-        let (name, kind) = switch event {
-        case .started(let kind): ("break-start", kind)
-        case .ended(let kind): ("break-end", kind)
-        }
-        return ["BRADIPO_EVENT": name, "BRADIPO_BREAK": kind == .short ? "short" : "long"]
+        ["BRADIPO_EVENT": event.words.event, "BRADIPO_BREAK": event.words.kind]
     }
 
     /// Starts the file at `path` as a program and returns without waiting for it to finish, so runs can overlap. The

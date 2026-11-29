@@ -51,6 +51,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                                    category: "scripts")
     /// Starts the scripts off the main thread, one after the other, so they start in the order of their events.
     private let scriptQueue = DispatchQueue(label: "com.marcoieni.bradipo.scripts")
+    /// A shortcut that fails is noted here, for the same reason as a script. Its row in Settings says when it has been
+    /// deleted.
+    private let shortcutLog = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.marcoieni.bradipo",
+                                     category: "shortcuts")
+    /// Starts the shortcuts off the main thread, one after the other, so they start in the order of their events. It's
+    /// apart from the scripts' queue, so that a script on a disk that doesn't answer can't hold them up.
+    private let shortcutQueue = DispatchQueue(label: "com.marcoieni.bradipo.shortcuts")
     /// Drawn over the countdown's colon, or over the sloth in the countdown's place, while reminders are paused or it's
     /// outside working hours. It's a subview because AppKit places an `.imageOverlaps` button image without the status
     /// item's padding, so it lands left of the digits, and a wide image shifts the digits instead.
@@ -104,9 +111,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         didSet {
             // Whatever sets or ends a timed pause, its end is saved for the next launch.
             if clock.pauseEnd != oldValue.pauseEnd { defaults.set(clock.pauseEnd, forKey: DefaultsKey.pauseEnd) }
-            // Whatever starts or ends a break, its script runs: a tick, the menu, the banner, a link or time away.
-            // Every call that changes the timer comes through here on its own, which is what `BreakEvent` compares.
-            if let event = BreakEvent(from: oldValue, to: clock) { runScript(for: event) }
+            // Whatever starts or ends a break, its script and its shortcut run: a tick, the menu, the banner, a link
+            // or time away. Every call that changes the timer comes through here on its own, which is what
+            // `BreakEvent` compares.
+            if let event = BreakEvent(from: oldValue, to: clock) {
+                runScript(for: event)
+                runShortcut(for: event)
+            }
         }
     }
     private var now: TimeInterval { BreakTimer.now }
@@ -514,6 +525,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
+    /// Runs the shortcut chosen in Settings for a break that starts or ends, if there's one, and doesn't wait for it.
+    /// It marks the same starts and ends as the script.
+    private func runShortcut(for event: BreakEvent) {
+        guard let identifier = defaults.string(forKey: event.shortcutKey), !identifier.isEmpty else { return }
+        let name = defaults.string(forKey: event.shortcutNameKey) ?? ""
+        shortcutQueue.async { [shortcutLog] in
+            do {
+                try BreakShortcut.run(identifier: identifier, for: event) { failure in
+                    guard let failure else { return }
+                    shortcutLog.error("""
+                        \(name, privacy: .private) failed: \(failure.localizedDescription, privacy: .public)
+                        """)
+                }
+            } catch {
+                shortcutLog.error("""
+                    Couldn't run \(name, privacy: .private): \(error.localizedDescription, privacy: .public)
+                    """)
+            }
+        }
+    }
+
     @objc private func startBreak(_ sender: NSMenuItem) {
         startBreak(long: sender === takeLongBreak)
     }
@@ -694,6 +726,22 @@ private extension BreakEvent {
         switch self {
         case .started: DefaultsKey.breakStartScript
         case .ended: DefaultsKey.breakEndScript
+        }
+    }
+
+    /// Where Settings saves the identifier of the shortcut that runs for this event.
+    var shortcutKey: String {
+        switch self {
+        case .started: DefaultsKey.breakStartShortcut
+        case .ended: DefaultsKey.breakEndShortcut
+        }
+    }
+
+    /// Where Settings saves the name of that shortcut.
+    var shortcutNameKey: String {
+        switch self {
+        case .started: DefaultsKey.breakStartShortcutName
+        case .ended: DefaultsKey.breakEndShortcutName
         }
     }
 }

@@ -24,6 +24,13 @@ enum DefaultsKey {
     /// nothing.
     static let breakStartScript = "breakStartScript"
     static let breakEndScript = "breakEndScript"
+    /// The identifier of the shortcut that runs as a break starts or ends. Empty or absent until one is chosen, which
+    /// runs nothing.
+    static let breakStartShortcut = "breakStartShortcut"
+    static let breakEndShortcut = "breakEndShortcut"
+    /// The chosen shortcut's name when Settings last listed it, which names the shortcut once it's deleted.
+    static let breakStartShortcutName = "breakStartShortcutName"
+    static let breakEndShortcutName = "breakEndShortcutName"
     static let deferBreaksDuringMeetings = "pauseDuringMeetings"
     static let cameraHoldsBreaks = "cameraHoldsBreaks"
     static let ignoredMeetingApps = "ignoredMeetingApps"
