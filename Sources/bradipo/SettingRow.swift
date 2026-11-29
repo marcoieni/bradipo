@@ -535,10 +535,11 @@ private struct PhrasesEditor: View {
         let count = BreakPhrases.missing(suggestions, in: saved).count
         saved = BreakPhrases.adding(suggestions, to: saved)
         // VoiceOver stays on the button, which is greyed out now, and the lines may be added below the ones
-        // the editor shows, so this is how VoiceOver tells someone that the click did something.
+        // the editor shows, so this is how VoiceOver tells someone that the click did something. It only confirms
+        // the click, so it waits for VoiceOver to finish what it's saying rather than cutting it off.
         NSAccessibility.post(element: NSApplication.shared, notification: .announcementRequested, userInfo: [
             .announcement: count == 1 ? "Added 1 phrase" : "Added \(count) phrases",
-            .priority: NSAccessibilityPriorityLevel.high.rawValue,
+            .priority: NSAccessibilityPriorityLevel.low.rawValue,
         ])
     }
 }
