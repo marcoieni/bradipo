@@ -17,9 +17,19 @@ if [ -e .git ]; then
 fi
 swift build -c release --product bradipo
 bin_dir=$(swift build -c release --show-bin-path)
-contents=".build/bradipo.app/Contents"
+app=.build/bradipo.app
+contents="$app/Contents"
+# Start from an empty bundle, so that files left by an earlier build aren't
+# signed into this one.
+rm -rf "$app"
 mkdir -p "$contents/MacOS" "$contents/Resources"
-cp "$bin_dir/bradipo" "$contents/MacOS/bradipo"
+# The symbol table is more than half of the executable, and the app doesn't
+# need it to run. -N removes all of it: dyld binds through the chained fixups
+# and the export trie, and Swift and Objective-C find types and methods in
+# sections that strip leaves alone. Only the bundle's copy is stripped. Crash
+# reports get function names and lines from .build/release/bradipo.dSYM, which
+# swift build writes for the unstripped executable, with the app's UUID.
+strip -N -o "$contents/MacOS/bradipo" "$bin_dir/bradipo"
 cp Resources/Info.plist "$contents/"
 if [ -n "$commit" ]; then
     plutil -insert BradipoGitCommit -string "$commit" "$contents/Info.plist"
@@ -29,5 +39,5 @@ if [ -n "$version" ]; then
     plutil -replace CFBundleVersion -string "$version" "$contents/Info.plist"
 fi
 cp Resources/Sloth.png Resources/bradipo.icns "$contents/Resources/"
-codesign --force --sign - .build/bradipo.app
-echo "Built .build/bradipo.app"
+codesign --force --sign - "$app"
+echo "Built $app"

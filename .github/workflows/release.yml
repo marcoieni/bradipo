@@ -24,6 +24,15 @@ jobs:
           persist-credentials: false
       - run: swift test
       - run: ./scripts/build-app.sh "${GITHUB_REF_NAME#v}"
+      # The app ships without symbols, so crash reports need this build's dSYM
+      # to name functions. Keep it with the run rather than on the release,
+      # which users download. The wildcard puts the bradipo.dSYM folder itself
+      # in the artifact, not just its contents.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bradipo-${{ github.ref_name }}-dSYM
+          path: .build/release/bradipo*.dSYM
+          if-no-files-found: error
       - run: ./scripts/package-dmg.sh
       - run: ./scripts/package-tarball.sh
       # Check for Updates refuses an app whose signature or version is wrong, so

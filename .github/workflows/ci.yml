@@ -30,6 +30,16 @@ jobs:
       - run: swift test
       # Stamp a version like release.yml does, so that path runs before a tag.
       - run: ./scripts/build-app.sh 0.0.0
+      # release.yml keeps this dSYM to symbolicate crash reports from the
+      # stripped app, so it must be there and have the app's UUID.
+      - name: Check the dSYM
+        run: |
+          uuid() { dwarfdump --uuid "$1" | cut -d' ' -f2,3; }
+          dsym=$(uuid .build/release/bradipo.dSYM)
+          app=$(uuid .build/bradipo.app/Contents/MacOS/bradipo)
+          echo "dSYM: ${dsym:-(none)}; app: $app"
+          [ -n "$dsym" ]
+          [ "$dsym" = "$app" ]
       - run: ./scripts/package-dmg.sh
       - run: ./scripts/package-tarball.sh
       - run: ./scripts/verify-archive.sh 0.0.0
