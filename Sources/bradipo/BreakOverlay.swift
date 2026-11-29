@@ -750,7 +750,7 @@ private struct BreakCard: View {
     /// Draws a button and says where it is. The banner's view takes every click, so that a press can also move the
     /// banner, and finds the button at one by these frames.
     ///
-    /// With Increase Contrast, the button at the pointer turns cream, with text in the banner's color, and dims a
+    /// With Increase Contrast, the button at the pointer turns cream, with its label in the banner's color, and dims a
     /// little while it's pressed. A lighter shade that stood out from the banner would leave cream text hard to read.
     private func button(_ button: BreakCardPointer.Button, @ViewBuilder label: () -> some View) -> some View {
         let highlight = pointer.state.pressed == button ? (increasesContrast ? 0.8 : 0.24)
