@@ -149,11 +149,7 @@ final class MicrophoneMonitor {
 extension NamedApp {
     /// Names the app behind an audio process. Core Audio often lists a helper, such as Discord Helper for Discord.
     init?(_ process: AudioHardwareProcess) {
-        self.init(executablePath: (try? process.pid).flatMap(Self.executablePath), bundleID: try? process.bundleID) { path in
-            let name = FileManager.default.displayName(atPath: path)
-            // Finder can be set to show every file extension.
-            return (Bundle(path: path)?.bundleIdentifier, name.lowercased().hasSuffix(".app") ? String(name.dropLast(4)) : name)
-        }
+        self.init(executablePath: (try? process.pid).flatMap(Self.executablePath), bundleID: try? process.bundleID)
     }
 
     private static func executablePath(of pid: pid_t) -> String? {

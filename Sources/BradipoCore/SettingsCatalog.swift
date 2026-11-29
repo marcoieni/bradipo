@@ -106,9 +106,10 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .deferDuringMeetings: ["Microphone", "Camera"]
         // What keeps the camera on all day, another name for the camera, and what turning the switch off leaves.
         case .cameraHoldsBreaks: ["Desk View", "Virtual camera", "Webcam", "Microphone only"]
-        case .ignoredApps: ["Microphone"]
-        // What such an app is likely to be, and where it holds breaks.
-        case .appsHoldingBreaks: ["Games", "In front"]
+        // What ignoring covers, and what the button says.
+        case .ignoredApps: ["Microphone", "Add App"]
+        // What such an app is likely to be, where it holds breaks, and what the button says.
+        case .appsHoldingBreaks: ["Games", "In front", "Add App"]
         case .menuBarCountdown: MenuBarCountdown.allCases.map(\.title) + ["Icon", "Sloth", "Hide"]
         case .version: ["About bradipo"]
         case .updates: ["Check for Updates"]
@@ -139,7 +140,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .deferDuringMeetings: "A break that comes due waits while another app uses the microphone."
         case .cameraHoldsBreaks: "Turn off to let only the microphone hold breaks."
         case .ignoredApps: "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera."
-        case .appsHoldingBreaks: "A break that comes due waits while one of them is in front. Open an app to list it."
+        case .appsHoldingBreaks: "A break that comes due waits while one of them is in front."
         case .menuBarCountdown: "Without it, the sloth takes its place. Near a break means the minute before it."
         case .updates: "bradipo never checks on its own."
         default: nil

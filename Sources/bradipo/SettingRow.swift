@@ -75,10 +75,12 @@ struct SettingRow: View {
             DependentRow(on: DefaultsKey.deferBreaksDuringMeetings) {
                 AppList(setting: setting, chosen: host.ignoredApps, candidatesFirst: true,
                         candidateDetail: "Using the microphone", emptyText: "No apps are using the microphone",
+                        addedBundle: NamedApp.outermostAppBundlePath(of:),
                         readCandidates: MicrophoneMonitor.recordingApps)
             }
         case .appsHoldingBreaks:
-            // The apps that hold breaks, then the other open apps.
+            // The apps that hold breaks, then the other open apps. An app inside another, such as Simulator inside
+            // Xcode, is in front as itself, so choosing it on disk adds it.
             AppList(setting: setting, chosen: host.appsHoldingBreaks, readCandidates: ActivityMonitor.openApps)
         case .launchAtLogin:
             LoginToggle(login: host.login)
@@ -925,8 +927,9 @@ private struct GlowSlider: View {
     }
 }
 
-/// The chosen apps and the ones to choose from, each with a switch that chooses it. A greyed-out list reads no apps to
-/// choose from, as none of them could be chosen, so it doesn't say there are none either.
+/// The chosen apps and the ones to choose from, each with a switch that chooses it, and a button that chooses apps on
+/// disk. A greyed-out list reads no apps to choose from, as none of them could be chosen, so it doesn't say there are
+/// none either.
 private struct AppList: View {
     let setting: Setting
     /// The chosen apps, as names by identifier.
@@ -937,17 +940,26 @@ private struct AppList: View {
     var candidateDetail: String?
     /// Shown in place of the apps while there are none.
     var emptyText: String?
+    /// The app bundle to add for one chosen on disk, given the chosen one's path. It's the chosen one, unless the
+    /// list identifies an app by another around it, as the microphone list does.
+    var addedBundle: (String) -> String = { $0 }
     /// Reads the apps to choose from. It isn't called while the list is greyed out.
     let readCandidates: @MainActor () -> [NamedApp]
     @Environment(\.isEnabled) private var isEnabled
     @ViewState private var apps = AppChoices(candidates: [], chosen: [])
 
     var body: some View {
-        RowLabel(setting)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .onAppear(perform: refresh)
-            .onReceive(windowFocus) { _ in refresh() }
-            .onChange(of: isEnabled) { refresh() }
+        LabeledContent {
+            // VoiceOver can read a button's label without its row's, so the label names the list. It starts with
+            // what the button shows, which is what Voice Control expects to be told to click.
+            Button("Add App…", action: add)
+                .accessibilityLabel("Add App to \(setting.title)")
+        } label: {
+            RowLabel(setting)
+        }
+        .onAppear(perform: refresh)
+        .onReceive(windowFocus) { _ in refresh() }
+        .onChange(of: isEnabled) { refresh() }
         ForEach(candidatesFirst ? apps.candidates + apps.chosen : apps.chosen + apps.candidates, id: \.self) { app in
             AppToggle(app: app, detail: apps.candidates.contains(app) ? candidateDetail : nil, chosen: $chosen,
                       onChange: refresh)
@@ -964,6 +976,27 @@ private struct AppList: View {
     /// they're read then too.
     private func refresh() {
         apps = AppChoices(candidates: isEnabled ? readCandidates() : [], saved: chosen)
+    }
+
+    /// Chooses apps on disk, which needn't be open or using the microphone, such as a game to set up before playing
+    /// it. Each is identified as the list identifies the apps to choose from, so it's the same app once it's open or
+    /// recording. Choosing one can still do nothing: an app can record through another app or a shared service, as
+    /// Safari does through `com.apple.WebKit.GPU`, which the microphone list names instead, and an app without an
+    /// icon in the Dock, such as a menu-bar app, is never in front.
+    private func add() {
+        let panel = NSOpenPanel()
+        panel.message = setting.title
+        panel.prompt = "Add"
+        panel.allowedContentTypes = [.application]
+        panel.allowsMultipleSelection = true
+        panel.directoryURL = URL(filePath: "/Applications", directoryHint: .isDirectory)
+        NSApp.activate()
+        guard panel.runModal() == .OK else { return }
+        let added = panel.urls.compactMap { NamedApp(appBundlePath: addedBundle($0.path)) }
+        // An app that's already chosen keeps the name it was saved with, which can be the one it had while open
+        // rather than its file's, so adding it again changes nothing.
+        chosen.merge(added.map { ($0.id, $0.name) }) { saved, _ in saved }
+        refresh()
     }
 }
 

@@ -130,6 +130,11 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(SettingsSearch.results(for: "in front").settings.map(\.place.setting) == [.appsHoldingBreaks])
 }
 
+@Test func searchFindsTheAppListsByTheirButton() {
+    // Someone looking to add an app that isn't open or using the microphone looks for what the button says.
+    #expect(SettingsSearch.results(for: "add app").settings.map(\.place.setting) == [.ignoredApps, .appsHoldingBreaks])
+}
+
 @Test func searchFindsTheWorkingHoursAsASchedule() {
     #expect(SettingsSearch.results(for: "schedule").settings.map(\.place.setting) == [.workingHoursOnly, .workingHours])
     #expect(SettingsSearch.results(for: "weekends").settings.map(\.place.setting) == [.workingHours])
