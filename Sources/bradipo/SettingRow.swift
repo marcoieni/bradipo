@@ -428,7 +428,14 @@ private struct TimeOfDayPicker: View {
 private struct WorkingDays: View {
     let apply: () -> Void
     @AppStorage(DefaultsKey.workingDays) private var saved = 0
-    @Environment(\.calendar) private var calendar
+    @Environment(\.calendar) private var regionCalendar
+    /// The region's calendar, with the names of the days in the language of the rest of the window. Its locale still
+    /// has the region, so it starts weeks on the region's first day.
+    private var calendar: Calendar {
+        var calendar = regionCalendar
+        calendar.locale = .interface
+        return calendar
+    }
     private var weekdays: [Int] { (0..<7).map { (calendar.firstWeekday - 1 + $0) % 7 + 1 } }
 
     var body: some View {

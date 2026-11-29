@@ -471,7 +471,7 @@ private struct BreakCard: View {
 
     /// VoiceOver names the banner for the break it ends, so it also reads a phrase that says something else.
     private var spokenValue: String {
-        let remaining = "\(countdown.timer.remainingSeconds) seconds remaining"
+        let remaining = countdown.timer.spokenRemainingTime(locale: .interface)
         return countdown.phrase == countdown.timer.breakKind.title ? remaining : "\(countdown.phrase), \(remaining)"
     }
 

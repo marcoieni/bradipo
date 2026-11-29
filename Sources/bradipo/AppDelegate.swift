@@ -99,7 +99,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if let peek = SlothPeek(button: button) {
                 startupPeek = peek
                 button.toolTip = "bradipo · Starting work interval"
-                button.setAccessibilityLabel("bradipo, starting work interval, \(button.title)")
+                let remaining = clock.spokenRemainingTime(locale: .interface)
+                button.setAccessibilityLabel("bradipo, starting work interval, \(remaining)")
                 let frames = Timer(timeInterval: 1.0 / 30, target: self, selector: #selector(animateStartup),
                                    userInfo: nil, repeats: true)
                 timer = frames
@@ -286,7 +287,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             stateSymbol.frame = button.bounds.offsetBy(dx: time.count == 4 ? -halfCharacter : 0, dy: 0)
             let description = reason ?? (resting ? clock.breakKind.title : "Work interval")
             button.toolTip = "bradipo · \(description)"
-            button.setAccessibilityLabel("bradipo, \(description), \(time)")
+            button.setAccessibilityLabel("bradipo, \(description), \(clock.spokenRemainingTime(locale: .interface))")
         }
         pauseStatus.isHidden = reason == nil
         pauseStatus.title = reason ?? ""
@@ -335,7 +336,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func outsideWorkingHoursDescription(back start: Date?, from date: Date) -> String {
         guard let start else { return "Outside working hours" }
         let day = dayName(of: start, from: date).map { "\($0) " } ?? ""
-        return "Outside working hours · Back \(day)at \(start.formatted(date: .omitted, time: .shortened))"
+        return "Outside working hours · Back \(day)at \(timeOfDay(start))"
     }
 
     /// Says when a timed pause ends, seen from `date`: "until 15:30" for the same day, "until tomorrow at 9:00",
@@ -343,17 +344,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func pauseDescription(until end: Date?, from date: Date) -> String {
         guard let end else { return "Reminders paused" }
         let day = dayName(of: end, from: date).map { "\($0) at " } ?? ""
-        return "Reminders paused until \(day)\(end.formatted(date: .omitted, time: .shortened))"
+        return "Reminders paused until \(day)\(timeOfDay(end))"
+    }
+
+    /// The time of `moment` on the region's clock, such as "9:00" or "9:00 AM", in the words of the line around it.
+    private func timeOfDay(_ moment: Date) -> String {
+        moment.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: .interface))
     }
 
     /// The day of `moment` as a line names it before the time, seen from `date`. Nil for the same day.
     private func dayName(of moment: Date, from date: Date) -> String? {
-        switch RelativeDay(of: moment, from: date, in: calendar) {
+        // In the language of the line around it, rather than in the person's.
+        let format = Date.FormatStyle.dateTime.locale(.interface)
+        return switch RelativeDay(of: moment, from: date, in: calendar) {
         case .today: nil
         case .tomorrow: "tomorrow"
-        case .weekday: moment.formatted(.dateTime.weekday(.wide))
-        case .date(withYear: false): moment.formatted(.dateTime.day().month(.wide))
-        case .date(withYear: true): moment.formatted(.dateTime.day().month(.wide).year())
+        case .weekday: moment.formatted(format.weekday(.wide))
+        case .date(withYear: false): moment.formatted(format.day().month(.wide))
+        case .date(withYear: true): moment.formatted(format.day().month(.wide).year())
         }
     }
 
