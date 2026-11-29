@@ -237,6 +237,9 @@ private struct SoundRow: View {
             Toggle(setting.title, isOn: $isOn)
                 .toggleStyle(.switch)
                 .labelsHidden()
+                // A switch that isn't a row's own has no press action, so VoiceOver and other assistive apps could
+                // read it but not turn it on or off.
+                .accessibilityAction { isOn.toggle() }
         } label: {
             RowLabel(setting)
         }
