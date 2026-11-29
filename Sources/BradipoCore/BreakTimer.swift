@@ -136,10 +136,15 @@ public struct BreakTimer: Sendable {
     /// the countdown over. Other readers of the status item's label, such as Hover Text or Speak items under the
     /// pointer, then get the time left as of the last wake.
     ///
+    /// Outside working hours the countdown stands still, but the open menu ticks every second all the same: a break
+    /// can be started by hand then, unless a meeting or an app in front holds it, and each tick of the open menu reads
+    /// the camera and microphone, so its break actions follow a call that starts or ends. A pause by hand or time away
+    /// keeps them off whatever a call does, so the open menu needs no such tick then.
+    ///
     /// - Parameters:
     ///   - date: The moment the wall clock read for the tick, which working hours and a timed pause go by.
     ///   - nextWorkingHoursBoundary: As for `StatusText`. It's only read when the app can wake for it, as finding it
-    ///     goes through two weeks of working hours, and a countdown that ticks every second notices the hours end.
+    ///     goes through two weeks of working hours, and a tick every second notices the hours begin or end.
     public func timeUntilNextTick(menuBarCountdown: MenuBarCountdown, menuIsOpen: Bool, voiceOverIsRunning: Bool,
                                   at date: Date, nextWorkingHoursBoundary: @autoclosure () -> Date?) -> TimeInterval? {
         switch pauseReason {
@@ -156,6 +161,11 @@ public struct BreakTimer: Sendable {
         // as working hours begin or end, and the end resets a countdown that's paused by hand. It wakes as well
         // when a pause reaches its end.
         case .manual, .outsideWorkingHours, .unavailable:
+            // As for a due break that a call holds (see `.meeting` above), a call can start or end without a device
+            // notification, so outside working hours, where the break actions can still start a break, the open menu
+            // rechecks every second. Time away keeps them off then too, and is outside working hours as far as
+            // `pauseReason` goes.
+            if menuIsOpen && pauseReason == .outsideWorkingHours && activity != .unavailable { return 1 }
             return [nextWorkingHoursBoundary(), pauseEnd].compactMap { $0?.timeIntervalSince(date) }.min()
         case nil:
             if phase == .resting || menuIsOpen || voiceOverIsRunning || menuBarCountdown.isShown(for: self) {
@@ -167,6 +177,12 @@ public struct BreakTimer: Sendable {
                 .compactMap(\.self).min()
         }
     }
+    /// What the Mac was doing as sampled for the last tick, or as a break was started by hand. A meeting or an app in
+    /// front that holds breaks keeps a break from starting by hand, as `canStartBreak` says, also before one is due,
+    /// and holds one that's due, as `pauseReason` says. A sample that doesn't read the camera and microphone reports
+    /// no meeting, and the app reads them only when a break is due or the menu is open, so `.active` doesn't mean
+    /// there's no call.
+    private(set) var activity: ActivityState = .active
     public var pauseReason: PauseReason? {
         guard phase == .working else { return nil }
         if isManuallyPaused { return .manual }
@@ -205,7 +221,6 @@ public struct BreakTimer: Sendable {
     private func length(of kind: BreakKind) -> TimeInterval { kind == .long ? longBreakDuration : breakDuration }
     private var remaining: TimeInterval
     private var lastTick: TimeInterval
-    private var activity: ActivityState = .active
     private var outsideWorkingHours = false
     /// When time away began, on the clock that `tick` measures it on. Nil while the Mac isn't away.
     private var awaySince: TimeInterval?

@@ -460,6 +460,113 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
     #expect(text(timer).breakActionSubtitle == "Next cycle · 1 short break")
 }
 
+/// The 20-minute work interval that bradipo starts with, a minute in, with 19:00 left and nothing due yet, as the last
+/// tick found the Mac doing `activity`.
+private func workInterval(during activity: ActivityState, longBreaksEnabled: Bool = true) -> BreakTimer {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, longBreaksEnabled: longBreaksEnabled, now: 0)
+    timer.tick(at: 60, activity: activity)
+    return timer
+}
+
+@Test func whileNothingKeepsABreakFromStartingByHandTheBreakActionsSayWhereTheCycleIs() {
+    let status = text(workInterval(during: .active))
+    #expect(status.breakActionSubtitle == "3 short breaks until the long break")
+    #expect(status.longBreakActionSubtitle == "Starts a new cycle")
+}
+
+@Test func anAppOnTheMicrophoneThatKeepsABreakFromStartingByHandIsNamedUnderTheBreakActions() {
+    let discord = NamedApp(id: "com.hnc.Discord", name: "Discord")
+    let timer = workInterval(during: .meeting)
+    #expect(!timer.canStartBreak)
+    let status = text(timer, meeting: .microphone(discord))
+    #expect(status.breakActionSubtitle == "Discord is using the mic")
+    #expect(status.longBreakActionSubtitle == "Discord is using the mic")
+    // Nothing holds the countdown yet, so the line at the top, the tooltip and VoiceOver say what they did.
+    #expect(status.statusLine == nil)
+    #expect(text(timer, countdown: .never, meeting: .microphone(discord)).statusLine == "Work interval · 19:00 left")
+    #expect(status.toolTip == "bradipo · Work interval")
+}
+
+@Test func anUnknownAppOnTheMicrophoneThatKeepsABreakFromStartingByHandIsTheMicInUse() {
+    // The recording process can end before it's named.
+    let unnamed = text(workInterval(during: .meeting), meeting: .microphone(nil))
+    #expect(unnamed.breakActionSubtitle == "Mic in use")
+    #expect(unnamed.longBreakActionSubtitle == "Mic in use")
+    // A meeting with no cause recorded reads the same.
+    let uncaused = text(workInterval(during: .meeting), meeting: nil)
+    #expect(uncaused.breakActionSubtitle == "Mic in use")
+    #expect(uncaused.longBreakActionSubtitle == "Mic in use")
+}
+
+@Test func aCameraThatKeepsABreakFromStartingByHandIsNamedUnderTheBreakActions() {
+    let status = text(workInterval(during: .meeting), meeting: .camera)
+    #expect(status.breakActionSubtitle == "Camera in use")
+    #expect(status.longBreakActionSubtitle == "Camera in use")
+}
+
+@Test func anAppInFrontThatKeepsABreakFromStartingByHandIsNamedUnderTheBreakActions() {
+    let timer = workInterval(during: .appInFront("Factorio"))
+    #expect(!timer.canStartBreak)
+    let status = text(timer)
+    #expect(status.breakActionSubtitle == "Factorio is in front")
+    #expect(status.longBreakActionSubtitle == "Factorio is in front")
+}
+
+@Test func withLongBreaksOffTheBreakActionStillSaysWhatKeepsItFromStartingABreak() {
+    // There's no cycle to count, but the greyed-out item still needs a reason.
+    let status = text(workInterval(during: .meeting, longBreaksEnabled: false), meeting: .camera)
+    #expect(status.breakActionSubtitle == "Camera in use")
+}
+
+@Test func whileABreakThatsDueIsHeldTheBreakActionsSayWhatHoldsIt() {
+    let meeting = text(shortBreakHeldByAMeeting, meeting: .camera)
+    #expect(meeting.statusLine == "Short break due · Camera in use")
+    #expect(meeting.breakActionSubtitle == "Camera in use")
+    #expect(meeting.longBreakActionSubtitle == "Camera in use")
+    let appInFront = text(shortBreakHeldByAnAppInFront)
+    #expect(appInFront.statusLine == "Short break due · Factorio is in front")
+    #expect(appInFront.breakActionSubtitle == "Factorio is in front")
+    #expect(appInFront.longBreakActionSubtitle == "Factorio is in front")
+}
+
+@Test func outsideWorkingHoursTheBreakActionsSayWhatKeepsThemFromStartingABreak() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 0, activity: .meeting, withinWorkingHours: false)
+    // A break can be started by hand outside working hours, but not during a call.
+    let status = text(timer, meeting: .camera, boundary: moment("2026-11-30T17:00:00+01:00"))
+    #expect(status.breakActionSubtitle == "Camera in use")
+    #expect(status.longBreakActionSubtitle == "Camera in use")
+    #expect(status.statusLine == "Outside working hours · Back at 17:00")
+}
+
+@Test func aPauseByHandRatherThanACallIsWhatHoldsTheBreakActions() {
+    var timer = workInterval(during: .meeting)
+    timer.setManuallyPaused(true, at: 60)
+    timer.tick(at: 61, activity: .meeting)
+    // Ending the call wouldn't make a break start, so the actions don't name it.
+    let status = text(timer, meeting: .camera)
+    #expect(status.breakActionSubtitle == "3 short breaks until the long break")
+    #expect(status.longBreakActionSubtitle == "Starts a new cycle")
+}
+
+@Test func timeAwayLeavesTheBreakActionsSayingWhereTheCycleIs() {
+    // The line at the top already says the Mac is away.
+    let status = text(workInterval(during: .unavailable))
+    #expect(status.breakActionSubtitle == "3 short breaks until the long break")
+    #expect(status.longBreakActionSubtitle == "Starts a new cycle")
+}
+
+@Test func duringABreakTheBreakActionSaysWhereTheCycleIsWhateverTheActivity() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    // A call that starts during a break doesn't keep the break action from stopping it.
+    timer.tick(at: 5, activity: .meeting)
+    #expect(text(timer, meeting: .camera).breakActionTitle == "Stop Short Break")
+    #expect(text(timer, meeting: .camera).breakActionSubtitle == "2 short breaks until the long break")
+    timer.tick(at: 6, activity: .appInFront("Factorio"))
+    #expect(text(timer).breakActionSubtitle == "2 short breaks until the long break")
+}
+
 @Test func duringASnoozeTheTooltipAndVoiceOverSayTheShortBreakIsSnoozed() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60,
                            now: 0)

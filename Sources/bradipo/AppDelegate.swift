@@ -306,7 +306,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         snooze.target = self
         menu.addItem(snooze)
         takeLongBreak.target = self
-        takeLongBreak.subtitle = "Starts a new cycle"
         menu.addItem(takeLongBreak)
         menu.addItem(withTitle: "Restart Timer", action: #selector(restartTimer), keyEquivalent: "").target = self
         menu.addItem(.separator())
@@ -398,8 +397,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func render(at date: Date) {
         let time = clock.formattedRemainingTime
         let resting = clock.phase == .resting
-        // Finding the next working-hours boundary goes through two weeks of them, so it's lazy: neither the text nor
-        // the timer needs it every second. `StatusText` and `BreakTimer.timeUntilNextTick` say when they read it.
+        // Finding the next working-hours boundary goes through two weeks of them, so it's lazy: the timer never needs
+        // it on a tick that comes every second, and the text needs it only outside working hours, where that's every
+        // second only while the menu is open. `StatusText` and `BreakTimer.timeUntilNextTick` say when they read it.
         lazy var boundary = workingHours?.nextBoundary(after: date, in: calendar)
         let text = StatusText(for: clock, menuBarCountdown: menuBarCountdown, meetingCause: activity.meetingCause,
                               nextWorkingHoursBoundary: boundary, at: date, in: calendar)
@@ -448,6 +448,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         snooze.subtitle = text.snoozeActionSubtitle
         // While a long break is next, the break action already offers it.
         takeLongBreak.isHidden = resting || !clock.longBreaksEnabled || clock.breakKind == .long
+        takeLongBreak.subtitle = text.longBreakActionSubtitle
         takeLongBreak.isEnabled = clock.canStartBreak
         resume.isHidden = !paused
         pause.isEnabled = !resting
@@ -459,8 +460,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         timer?.invalidate()
         // Opening the menu ticks, and so does VoiceOver starting, so the time left they read is right at once, and
-        // then every second. After the menu closes, its last tick, at most a second later, goes back to the usual
-        // wakes. A sleeping Mac holds the timer back, and waking ticks, which ends a pause that's over.
+        // then every second. Outside working hours, the open menu ticks every second too, so its break actions follow
+        // a call that starts or ends. After the menu closes, its last tick, at most a second later, goes back to the
+        // usual wakes. A sleeping Mac holds the timer back, and waking ticks, which ends a pause that's over.
         guard let delay = clock.timeUntilNextTick(
             menuBarCountdown: menuBarCountdown, menuIsOpen: isOpeningOrTrackingMenu,
             voiceOverIsRunning: NSWorkspace.shared.isVoiceOverEnabled, at: date, nextWorkingHoursBoundary: boundary
