@@ -614,6 +614,7 @@ private struct BreakCard: View {
     /// It's read where the buttons are measured, which isn't on the main actor.
     private nonisolated static let space = "card"
     @AppStorage(DefaultsKey.accentColor) private var accent = BreakAccent.green
+    @Environment(\.colorSchemeContrast) private var contrast
     private let cream = Color(red: 0.97, green: 0.96, blue: 0.89)
     private let shape = RoundedRectangle(cornerRadius: 29)
 
@@ -723,7 +724,7 @@ private struct BreakCard: View {
                 }
                 // The arrow's menu is for another length than the button's own, so it needs one to offer.
                 if countdown.timer.hasSnoozeChoice {
-                    Rectangle().fill(cream.opacity(0.17)).frame(width: 1, height: 34)
+                    Rectangle().fill(cream.opacity(increasesContrast ? 1 : 0.17)).frame(width: 1, height: 34)
                     button(.snoozeFor) {
                         Image(systemName: "chevron.down").font(.system(size: 10, weight: .bold))
                             .padding(.leading, 8)
@@ -734,21 +735,30 @@ private struct BreakCard: View {
             }
             .background(cream.opacity(0.11))
             .clipShape(Capsule())
+            // With Increase Contrast, the edges are solid cream, as faint ones don't stand out from the banner.
+            .overlay { if increasesContrast { Capsule().strokeBorder(cream, lineWidth: 1) } }
             button(.stop) { Text(verbatim: "Stop").padding(.horizontal, 13) }
                 .clipShape(Capsule())
-                .overlay { Capsule().strokeBorder(cream.opacity(0.26), lineWidth: 1) }
+                .overlay { Capsule().strokeBorder(cream.opacity(increasesContrast ? 1 : 0.26), lineWidth: 1) }
         }
         .font(.system(size: 13, weight: .semibold, design: .rounded))
-        .foregroundStyle(cream)
     }
+
+    /// Whether Increase Contrast is on, which makes the buttons' edges solid and lights up the one at the pointer.
+    private var increasesContrast: Bool { contrast == .increased }
 
     /// Draws a button and says where it is. The banner's view takes every click, so that a press can also move the
     /// banner, and finds the button at one by these frames.
+    ///
+    /// With Increase Contrast, the button at the pointer turns cream, with its label in the banner's color, and dims a
+    /// little while it's pressed. A lighter shade that stood out from the banner would leave cream text hard to read.
     private func button(_ button: BreakCardPointer.Button, @ViewBuilder label: () -> some View) -> some View {
-        label()
+        let highlight = pointer.state.pressed == button ? (increasesContrast ? 0.8 : 0.24)
+            : pointer.state.hovered == button ? (increasesContrast ? 1 : 0.1) : 0
+        return label()
             .frame(height: 34)
-            .background(cream.opacity(pointer.state.pressed == button ? 0.24
-                                          : pointer.state.hovered == button ? 0.1 : 0))
+            .foregroundStyle(increasesContrast && highlight > 0 ? accent.background : cream)
+            .background(cream.opacity(highlight))
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.space)) } action: {
                 pointer.frames[button] = $0
             }
