@@ -37,8 +37,6 @@ private var shortBreakHeldByAMeeting: BreakTimer {
     return timer
 }
 
-// MARK: - The line about what holds the countdown
-
 @Test func aPauseUntilResumedSaysOnlyThatRemindersArePaused() {
     #expect(text(paused(until: nil)).pauseStatus == "Reminders paused")
 }
@@ -62,6 +60,9 @@ private var shortBreakHeldByAMeeting: BreakTimer {
     // On a Monday, "Monday at 9:00" would read as today.
     #expect(text(paused(until: moment("2026-12-07T09:00:00+01:00"))).pauseStatus
         == "Reminders paused until 7 December at 9:00")
+    // In another year, the date has its year.
+    #expect(text(paused(until: moment("2027-01-04T09:00:00+01:00")), at: moment("2026-12-28T14:00:00+01:00"))
+        .pauseStatus == "Reminders paused until 4 January 2027 at 9:00")
 }
 
 @Test func outsideWorkingHoursWithoutAStartToComeSaysNoMore() {
@@ -93,6 +94,10 @@ private var shortBreakHeldByAMeeting: BreakTimer {
     let mondayEvening = moment("2026-11-30T17:00:00+01:00")
     #expect(text(outsideWorkingHours, back: moment("2026-12-07T09:00:00+01:00"), at: mondayEvening).pauseStatus
         == "Outside working hours · Back 7 December at 9:00")
+    // In another year, the date has its year.
+    let mondayEveningInDecember = moment("2026-12-28T17:00:00+01:00")
+    #expect(text(outsideWorkingHours, back: moment("2027-01-04T09:00:00+01:00"), at: mondayEveningInDecember)
+        .pauseStatus == "Outside working hours · Back 4 January 2027 at 9:00")
 }
 
 @Test func aBreakThatTheCameraHoldsSaysSo() {
@@ -139,8 +144,6 @@ private var shortBreakHeldByAMeeting: BreakTimer {
     timer.setManuallyPaused(true, at: 125)
     #expect(text(timer).pauseStatus == nil)
 }
-
-// MARK: - The tooltip and what VoiceOver reads
 
 @Test func duringTheWorkIntervalTheTooltipAndVoiceOverSayItsTheWorkInterval() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
@@ -195,8 +198,6 @@ private var shortBreakHeldByAMeeting: BreakTimer {
     #expect(text(timer).toolTip == "bradipo · Paused · Mac is away")
     #expect(text(timer).accessibilityLabel == "bradipo, Paused · Mac is away")
 }
-
-// MARK: - The break action
 
 @Test func theBreakActionTakesTheShortBreakThatsNext() {
     let timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
