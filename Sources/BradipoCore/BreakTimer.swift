@@ -22,8 +22,10 @@ public enum BreakPhase: Equatable, Sendable {
 public enum BreakKind: Sendable {
     case short, long
 
-    /// The name of this kind of break, as the menu, the banner and Settings show it.
-    public var title: String { self == .short ? "Short break" : "Long break" }
+    /// The name of this kind of break in the language of `locale`, as the menu, the banner and Settings show it.
+    public func title(in locale: Locale = .interface) -> String {
+        self == .short ? String(bradipo: "Short break", locale: locale) : String(bradipo: "Long break", locale: locale)
+    }
 }
 
 /// A change that `BreakTimer.tick` makes as time passes, rather than one the caller asks for.
@@ -126,10 +128,10 @@ public struct BreakTimer: Sendable {
         let format = ceil(duration) < 10 * 60 ? "%d:%02d" : "%02d:%02d"
         return String(format: format, seconds / 60, seconds % 60)
     }
-    /// The time left as VoiceOver reads it, such as "4 minutes, 47 seconds remaining", with the units in the language
-    /// of `locale`. Read out, "4:47" could pass for a time of day.
+    /// The time left as VoiceOver reads it, such as "4 minutes, 47 seconds remaining", in the language of `locale`.
+    /// Read out, "4:47" could pass for a time of day.
     public func spokenRemainingTime(locale: Locale = .interface) -> String {
-        "\(Self.spoken(seconds: remainingSeconds, locale: locale)) remaining"
+        String(bradipo: "\(Self.spoken(seconds: remainingSeconds, locale: locale)) remaining", locale: locale)
     }
 
     /// A length as VoiceOver reads it, such as "4 minutes, 47 seconds", with the units in the language of `locale`.

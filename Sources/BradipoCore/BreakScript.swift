@@ -9,8 +9,8 @@ public enum BreakScript {
 
         public var errorDescription: String? {
             switch self {
-            case .missing: "The file is missing."
-            case .notExecutable: "The file isn't executable. Run chmod +x on it in Terminal."
+            case .missing: String(bradipo: "The file is missing.")
+            case .notExecutable: String(bradipo: "The file isn't executable. Run chmod +x on it in Terminal.")
             }
         }
     }

@@ -58,7 +58,7 @@ final class BreakOverlay: NSObject {
         }
         let kind = timer.breakKind
         let saved = UserDefaults.standard.string(forKey: kind.phrasesKey)
-        countdown = BreakCountdown(timer: timer, phrase: phrases.pick(for: kind, saved: saved, default: kind.title))
+        countdown = BreakCountdown(timer: timer, phrase: phrases.pick(for: kind, saved: saved, default: kind.title()))
         updatePanels(animated: !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)
     }
 
@@ -185,7 +185,7 @@ final class BreakOverlay: NSObject {
     private lazy var titleCardSize: CGSize = {
         // Between breaks, the countdown shows the length of the next one: a short break of 20 seconds here.
         let timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
-        let title = BreakCountdown(timer: timer, phrase: BreakKind.short.title)
+        let title = BreakCountdown(timer: timer, phrase: BreakKind.short.title())
         return makeCard(countdown: title, showsButtons: false).fittingSize
     }()
 
@@ -220,7 +220,7 @@ final class BreakOverlay: NSObject {
               let button = card.snoozeButtonOnScreen, let placement = card.placement
         else { return }
         let menu = NSMenu()
-        menu.addItem(.sectionHeader(title: "Snooze for"))
+        menu.addItem(.sectionHeader(title: String(bradipo: "Snooze for")))
         menu.addSnoozeLengths(of: timer, action: #selector(snooze(for:)), target: self)
         let top = placement.menuTop(by: button, menuHeight: menu.size.height)
         snoozeMenu = menu
@@ -295,7 +295,7 @@ private final class ReminderPanel: NSPanel {
         // The banner takes them anyway, so that its buttons work and it can be dragged then too.
         worksWhenModal = receivesClicks
         if receivesClicks {
-            setAccessibilityLabel("Break reminder")
+            setAccessibilityLabel(String(bradipo: "Break reminder"))
         } else {
             setAccessibilityElement(false)
         }
@@ -664,7 +664,7 @@ private struct BreakCard: View {
         .background(Color.black.opacity(0.01))
         .contentShape(Rectangle())
         .coordinateSpace(.named(Self.space))
-        .help("Drag an edge or corner to resize. Drag the center to move.")
+        .help(String(bradipo: "Drag an edge or corner to resize. Drag the center to move."))
         .accessibilityElement(children: .ignore)
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { onEndBreak() }
@@ -672,24 +672,29 @@ private struct BreakCard: View {
         .accessibilityActions {
             if timer.canSnooze {
                 if let length = timer.snoozeLength {
-                    Button("Snooze for \(BreakTimer.spoken(seconds: Int(length)))") { onSnoozeBreak(nil) }
+                    Button(String(bradipo: "Snooze for \(BreakTimer.spoken(seconds: Int(length)))")) {
+                        onSnoozeBreak(nil)
+                    }
                     ForEach(timer.snoozeChoices.filter { $0 != length }, id: \.self) { other in
-                        Button("Snooze for \(BreakTimer.spoken(seconds: Int(other)))") { onSnoozeBreak(other) }
+                        Button(String(bradipo: "Snooze for \(BreakTimer.spoken(seconds: Int(other)))")) {
+                            onSnoozeBreak(other)
+                        }
                     }
                 } else {
                     // Outside working hours, the next break comes only after they begin.
-                    Button("Snooze until working hours") { onSnoozeBreak(nil) }
+                    Button(String(bradipo: "Snooze until working hours")) { onSnoozeBreak(nil) }
                 }
             }
         }
-        .accessibilityLabel("End \(timer.breakKind.title.lowercased())")
+        .accessibilityLabel(timer.breakKind == .short ? String(bradipo: "End short break")
+            : String(bradipo: "End long break"))
         .accessibilityValue(spokenValue)
     }
 
     /// VoiceOver names the banner for the break it ends, so it also reads a phrase that says something else.
     private var spokenValue: String {
         let remaining = countdown.timer.spokenRemainingTime()
-        return countdown.phrase == countdown.timer.breakKind.title ? remaining : "\(countdown.phrase), \(remaining)"
+        return countdown.phrase == countdown.timer.breakKind.title() ? remaining : "\(countdown.phrase), \(remaining)"
     }
 
     /// - Parameter scale: How much larger than its natural size the card shows the label.
@@ -745,8 +750,9 @@ private struct BreakCard: View {
                     HStack(spacing: 6) {
                         Image(systemName: "zzz").font(.system(size: 11, weight: .bold))
                         // Outside working hours, a snoozed break waits for them, however long that is.
-                        Text(verbatim: countdown.timer.snoozeLength.map { "Snooze \(DurationDraft.title(Int($0)))" }
-                            ?? "Snooze")
+                        Text(verbatim: countdown.timer.snoozeLength.map {
+                            String(bradipo: "Snooze \(DurationDraft.title(Int($0)))")
+                        } ?? String(bradipo: "Snooze"))
                     }
                     .padding(.horizontal, 13)
                 }
@@ -758,14 +764,14 @@ private struct BreakCard: View {
                             .padding(.leading, 8)
                             .padding(.trailing, 10)
                     }
-                    .help("Snooze for another length")
+                    .help(String(bradipo: "Snooze for another length"))
                 }
             }
             .background(cream.opacity(0.11))
             .clipShape(Capsule())
             // With Increase Contrast, the edges are solid cream, as faint ones don't stand out from the banner.
             .overlay { if increasesContrast { Capsule().strokeBorder(cream, lineWidth: 1) } }
-            button(.stop) { Text(verbatim: "Stop").padding(.horizontal, 13) }
+            button(.stop) { Text(verbatim: String(bradipo: "Stop")).padding(.horizontal, 13) }
                 .clipShape(Capsule())
                 .overlay { Capsule().strokeBorder(cream.opacity(increasesContrast ? 1 : 0.26), lineWidth: 1) }
         }

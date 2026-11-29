@@ -1,0 +1,364 @@
+/* bradipo's text in English, the language that the others are translated from. Each key is the English text, so a
+   string's English is the same as its key, but for a few keys that end in a note in parentheses: their English is the
+   same as another key's, and another language can say it differently. A number, such as a length or a count, is an
+   argument "%@", written in Western digits without grouping in every language. Counts of short breaks are in
+   Localizable.stringsdict. */
+
+
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Work interval";
+"Short break" = "Short break";
+"Long break" = "Long break";
+"Short break snoozed" = "Short break snoozed";
+"Long break snoozed" = "Long break snoozed";
+/* The line at the top of the menu: what's counting down, such as "Work interval", and the time left, such as "4:47". */
+"%@ · %@ left" = "%@ · %@ left";
+/* A break that's due, held by what the second part names, such as "Discord is using the mic". */
+"Short break due · %@" = "Short break due · %@";
+"Long break due · %@" = "Long break due · %@";
+"Paused · Mac is away" = "Paused · Mac is away";
+"Camera in use" = "Camera in use";
+"Mic in use" = "Mic in use";
+/* An app's name, such as "Discord". */
+"%@ is using the mic" = "%@ is using the mic";
+/* The name of an app that holds breaks while it's in front, such as a game. */
+"%@ is in front" = "%@ is in front";
+"Outside working hours" = "Outside working hours";
+/* A time such as "9:00", later the same day. */
+"Outside working hours · Back at %@" = "Outside working hours · Back at %@";
+"Outside working hours · Back tomorrow at %@" = "Outside working hours · Back tomorrow at %@";
+/* A weekday such as "Monday", two to six days away, and a time. */
+"Outside working hours · Back %@ at %@" = "Outside working hours · Back %@ at %@";
+/* A date such as "7 December", a week or more away, with its year when that isn't this year, and a time. */
+"Outside working hours · Back %@ at %@ (date)" = "Outside working hours · Back %@ at %@";
+"Reminders paused" = "Reminders paused";
+/* A time such as "15:30", later the same day. */
+"Reminders paused until %@" = "Reminders paused until %@";
+"Reminders paused until tomorrow at %@" = "Reminders paused until tomorrow at %@";
+/* A weekday such as "Monday", two to six days away, and a time. */
+"Reminders paused until %@ at %@" = "Reminders paused until %@ at %@";
+/* A date such as "7 December", a week or more away, with its year when that isn't this year, and a time. */
+"Reminders paused until %@ at %@ (date)" = "Reminders paused until %@ at %@";
+"Resume Reminders" = "Resume Reminders";
+"Pause Reminders" = "Pause Reminders";
+"For 30 Minutes" = "For 30 Minutes";
+"For 1 Hour" = "For 1 Hour";
+"For 2 Hours" = "For 2 Hours";
+"For 4 Hours" = "For 4 Hours";
+"Until…" = "Until…";
+"Indefinitely" = "Indefinitely";
+"Take a Short Break" = "Take a Short Break";
+"Take a Long Break" = "Take a Long Break";
+"Stop Short Break" = "Stop Short Break";
+"Stop Long Break" = "Stop Long Break";
+/* Under the break action, during the last short break of a cycle. */
+"Long break next" = "Long break next";
+"Starts a new cycle" = "Starts a new cycle";
+"Snooze Short Break" = "Snooze Short Break";
+"Snooze Long Break" = "Snooze Long Break";
+/* Under the snooze action: when the break comes back, such as "2 min". */
+"Back in %@" = "Back in %@";
+"Waits for working hours" = "Waits for working hours";
+/* An item whose submenu lists lengths, such as "2 min", to snooze the break for. */
+"Snooze Short Break For" = "Snooze Short Break For";
+"Snooze Long Break For" = "Snooze Long Break For";
+"Restart Timer" = "Restart Timer";
+"Settings…" = "Settings…";
+"Quit bradipo" = "Quit bradipo";
+/* The countdown's tooltip as bradipo starts, after "bradipo · ". */
+"Starting work interval" = "Starting work interval";
+/* What VoiceOver reads for the countdown as bradipo starts, between "bradipo, " and the time left. */
+"starting work interval" = "starting work interval";
+/* What VoiceOver reads for the time left, such as "4 minutes, 47 seconds". */
+"%@ remaining" = "%@ remaining";
+/* The window that sets when a pause ends. */
+"Pause reminders until" = "Pause reminders until";
+"Pause" = "Pause";
+"Cancel" = "Cancel";
+
+
+/* VoiceOver announcements */
+
+/* A break that starts, such as "Short break", and the phrase that its banner shows. */
+"%@. %@" = "%@. %@";
+"Short break over" = "Short break over";
+"Long break over" = "Long break over";
+
+
+/* The banner during a break */
+
+"Break reminder" = "Break reminder";
+"Drag an edge or corner to resize. Drag the center to move." = "Drag an edge or corner to resize. Drag the center to move.";
+/* The button that snoozes the break for a length, such as "2 min". */
+"Snooze %@" = "Snooze %@";
+/* The button that snoozes the break outside working hours, until they begin. */
+"Snooze" = "Snooze";
+"Stop" = "Stop";
+"Snooze for another length" = "Snooze for another length";
+/* Above the lengths in the menu of the snooze button's arrow. */
+"Snooze for" = "Snooze for";
+/* VoiceOver reads the banner as a button that ends the break. */
+"End short break" = "End short break";
+"End long break" = "End long break";
+/* A VoiceOver action of the banner, with a length such as "2 minutes". */
+"Snooze for %@" = "Snooze for %@";
+"Snooze until working hours" = "Snooze until working hours";
+
+
+/* Lengths */
+
+/* Abbreviated, as in the pop-ups of lengths in Settings and the snooze button. */
+"%@ sec" = "%@ sec";
+"%@ min" = "%@ min";
+"%@ min %@ sec" = "%@ min %@ sec";
+/* The units beside the fields where a length is typed. */
+"min" = "min";
+"sec" = "sec";
+"Enter a length from 0:01 to 99:59." = "Enter a length from 0:01 to 99:59.";
+
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Look at something far away" = "Look at something far away";
+"Close your eyes" = "Close your eyes";
+"Blink slowly a few times" = "Blink slowly a few times";
+"Take a few deep breaths" = "Take a few deep breaths";
+"Roll your shoulders" = "Roll your shoulders";
+"Stretch your arms above your head" = "Stretch your arms above your head";
+"Unclench your jaw" = "Unclench your jaw";
+"Sit up straight" = "Sit up straight";
+"Stand up and walk around" = "Stand up and walk around";
+"Stretch your back and legs" = "Stretch your back and legs";
+"Get a glass of water" = "Get a glass of water";
+"Make yourself a cup of tea" = "Make yourself a cup of tea";
+"Step outside for some air" = "Step outside for some air";
+"Look out of the window" = "Look out of the window";
+
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+
+/* The sections of Settings */
+
+"Settings" = "Settings";
+"Search" = "Search";
+"Rhythm" = "Rhythm";
+"Working Hours" = "Working Hours";
+"Break Screen" = "Break Screen";
+"Sounds" = "Sounds";
+"Automation" = "Automation";
+"Meetings" = "Meetings";
+"Apps" = "Apps";
+"General" = "General";
+
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Short break length";
+"Long breaks" = "Long breaks";
+"Turn off to take only short breaks." = "Turn off to take only short breaks.";
+"Long break length" = "Long break length";
+"Short breaks before a long break" = "Short breaks before a long break";
+"Snooze length" = "Snooze length";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Snoozing a break doesn't count it. A break of the same kind comes after the snooze length.";
+"Remind only during working hours" = "Remind only during working hours";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Outside them, no break comes due, and the countdown waits at its full length.";
+"Days and hours" = "Days and hours";
+"Show the break banner" = "Show the break banner";
+"Without it, a break shows only the border glow." = "Without it, a break shows only the border glow.";
+"Banner size and position" = "Banner size and position";
+"Drag the banner during a break to move or resize it." = "Drag the banner during a break to move or resize it.";
+"Short break phrases" = "Short break phrases";
+"One per line. Each short break shows one of them at random in the banner." = "One per line. Each short break shows one of them at random in the banner.";
+"Long break phrases" = "Long break phrases";
+"One per line. Each long break shows one of them at random in the banner." = "One per line. Each long break shows one of them at random in the banner.";
+"Accent color" = "Accent color";
+"Colors the border glow and the banner." = "Colors the border glow and the banner.";
+"Border glow intensity" = "Border glow intensity";
+"Previews on every display while you drag. At 0% the border disappears." = "Previews on every display while you drag. At 0% the border disappears.";
+"Show breaks in screen sharing" = "Show breaks in screen sharing";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Also in recordings and screenshots. Some capture apps might show breaks anyway.";
+"Play a sound when a break starts" = "Play a sound when a break starts";
+"Not when you start the break yourself." = "Not when you start the break yourself.";
+"Play a sound when a break ends" = "Play a sound when a break ends";
+"Only after a break that runs its full length." = "Only after a break that runs its full length.";
+"Run a script when a break starts" = "Run a script when a break starts";
+"Run a script when a break ends" = "Run a script when a break ends";
+"Run a shortcut when a break starts" = "Run a shortcut when a break starts";
+"Run a shortcut when a break ends" = "Run a shortcut when a break ends";
+/* Under the script and the shortcut that run when a break starts. */
+"Also when you start the break yourself." = "Also when you start the break yourself.";
+/* Under the script and the shortcut that run when a break ends. */
+"Also when you stop or snooze the break, or time away ends it." = "Also when you stop or snooze the break, or time away ends it.";
+"Defer breaks during meetings" = "Defer breaks during meetings";
+"A break that comes due waits while another app uses the microphone." = "A break that comes due waits while another app uses the microphone.";
+"Camera holds breaks" = "Camera holds breaks";
+"Turn off to let only the microphone hold breaks." = "Turn off to let only the microphone hold breaks.";
+"Ignored apps" = "Ignored apps";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera.";
+"Apps that hold breaks" = "Apps that hold breaks";
+"A break that comes due waits while one of them is in front." = "A break that comes due waits while one of them is in front.";
+"Launch at login" = "Launch at login";
+"Show the countdown in the menu bar" = "Show the countdown in the menu bar";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Without it, the sloth takes its place. Near a break means the minute before it.";
+"Version" = "Version";
+"Updates" = "Updates";
+"bradipo never checks on its own." = "bradipo never checks on its own.";
+"Source code" = "Source code";
+
+
+/* The controls of the settings */
+
+"Custom" = "Custom";
+/* The name of a setting, such as "Work interval", for VoiceOver to read with one of its fields. */
+"%@, minutes" = "%@, minutes";
+"%@, seconds" = "%@, seconds";
+/* A day without working hours. */
+"Day off" = "Day off";
+/* A weekday such as "Monday". */
+"Add hours to %@" = "Add hours to %@";
+"Add hours" = "Add hours";
+/* For VoiceOver: a weekday such as "Monday", and the number of one of its blocks of working hours. */
+"%@, block %@, start" = "%@, block %@, start";
+"%@, block %@, end" = "%@, block %@, end";
+"Remove %@ block %@" = "Remove %@ block %@";
+"Remove these hours" = "Remove these hours";
+/* Between the start and the end of a block of working hours. */
+"to" = "to";
+"Lasts 24 hours." = "Lasts 24 hours.";
+"Ends the next day." = "Ends the next day.";
+"Reset on All Displays" = "Reset on All Displays";
+"Restore Default Green" = "Restore Default Green";
+/* The name of a setting, such as "Play a sound when a break starts", for VoiceOver to read with its pop-up. */
+"%@, sound" = "%@, sound";
+"Choose…" = "Choose…";
+/* The name of a setting, such as "Run a script when a break starts", for VoiceOver to read with its buttons. */
+"%@, choose a file" = "%@, choose a file";
+"%@, remove the file" = "%@, remove the file";
+"Remove the file" = "Remove the file";
+/* The button of the window that chooses a script. */
+"Choose" = "Choose";
+"The file is missing." = "The file is missing.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "The file isn't executable. Run chmod +x on it in Terminal.";
+/* The name of a setting, such as "Run a shortcut when a break starts", for VoiceOver to read with its pop-up. */
+"%@, shortcut" = "%@, shortcut";
+/* The item of the pop-up of shortcuts that runs none. */
+"None" = "None";
+"The shortcut is missing." = "The shortcut is missing.";
+"Add App…" = "Add App…";
+/* For VoiceOver: the name of a list, such as "Ignored apps". */
+"Add App to %@" = "Add App to %@";
+/* The button of the window that chooses apps to add. */
+"Add" = "Add";
+/* Under an app that's using the microphone. */
+"Using the microphone" = "Using the microphone";
+"No apps are using the microphone" = "No apps are using the microphone";
+"Approve in System Settings…" = "Approve in System Settings…";
+"Always" = "Always";
+"Near and during breaks" = "Near and during breaks";
+"Never" = "Never";
+"Check for Updates…" = "Check for Updates…";
+/* Before the commit that bradipo was built from. */
+"Commit" = "Commit";
+
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Long break after";
+"Long break frequency" = "Long break frequency";
+"Postpone" = "Postpone";
+"Delay" = "Delay";
+"Later" = "Later";
+"Schedule" = "Schedule";
+"Blocks" = "Blocks";
+"Start" = "Start";
+"End" = "End";
+"Time" = "Time";
+"Weekdays" = "Weekdays";
+"Weekends" = "Weekends";
+"Banner text" = "Banner text";
+"Message" = "Message";
+"Suggestions" = "Suggestions";
+"Ideas" = "Ideas";
+"Exercises" = "Exercises";
+"Play Sound When Breaks Start" = "Play Sound When Breaks Start";
+"Play Sound When Breaks End" = "Play Sound When Breaks End";
+"Shell" = "Shell";
+"Command" = "Command";
+"Program" = "Program";
+"Executable" = "Executable";
+"Hook" = "Hook";
+/* The app that shortcuts come from, its name before, and the app it took over from. */
+"Shortcuts" = "Shortcuts";
+"Siri Shortcuts" = "Siri Shortcuts";
+"Automator" = "Automator";
+"Microphone" = "Microphone";
+"Camera" = "Camera";
+"Desk View" = "Desk View";
+"Virtual camera" = "Virtual camera";
+"Webcam" = "Webcam";
+"Microphone only" = "Microphone only";
+"Add App" = "Add App";
+"Games" = "Games";
+"In front" = "In front";
+"Icon" = "Icon";
+"Sloth" = "Sloth";
+"Hide" = "Hide";
+"About bradipo" = "About bradipo";
+"Check for Updates" = "Check for Updates";
+"GitHub" = "GitHub";
+
+
+/* Updates */
+
+"Checking for Updates…" = "Checking for Updates…";
+/* A version such as "0.2.0". */
+"bradipo %@ is available" = "bradipo %@ is available";
+/* The version installed. */
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues.";
+"Install and Relaunch" = "Install and Relaunch";
+"Installing bradipo %@…" = "Installing bradipo %@…";
+"bradipo is up to date" = "bradipo is up to date";
+"You have version %@." = "You have version %@.";
+"OK" = "OK";
+"Update installed" = "Update installed";
+/* What macOS said went wrong as bradipo opened again. */
+"Quit bradipo and open it again. %@" = "Quit bradipo and open it again. %@";
+"Couldn’t update bradipo" = "Couldn’t update bradipo";
+"Open Releases Page" = "Open Releases Page";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub answered with HTTP status %@. Try again later.";
+"The latest release has an unexpected tag, “%@”." = "The latest release has an unexpected tag, “%@”.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "bradipo %@ is available, but you need to install it from the Releases page.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy.";
+"The download is incomplete or damaged." = "The download is incomplete or damaged.";
+"The downloaded archive couldn’t be extracted." = "The downloaded archive couldn’t be extracted.";
+"The downloaded app’s code signature isn’t valid." = "The downloaded app’s code signature isn’t valid.";
+"The downloaded app isn’t the expected version of bradipo." = "The downloaded app isn’t the expected version of bradipo.";
+/* A version of macOS, such as "27.2.1". */
+"The update requires macOS %@ or later." = "The update requires macOS %@ or later.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ is already installed. Quit bradipo and open it again.";
+/* What the system says went wrong, which is in English, such as "Operation not permitted". */
+"macOS didn’t let bradipo replace itself: %@." = "macOS didn’t let bradipo replace itself: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo.";
+
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "Couldn’t change Launch at Login";
+"Open Login Items…" = "Open Login Items…";

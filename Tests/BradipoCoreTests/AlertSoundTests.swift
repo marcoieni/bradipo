@@ -22,8 +22,8 @@ import Testing
 @Test func theDefaultsArePluckAndCrystal() {
     // A default plays without being looked up, so a misspelled one, such as Pur, would play nothing and leave
     // Settings with no sound chosen.
-    #expect(AlertSound.all.first { $0.fileName == AlertSound.breakStartDefault }?.title == "Pluck")
-    #expect(AlertSound.all.first { $0.fileName == AlertSound.breakEndDefault }?.title == "Crystal")
+    #expect(AlertSound.all.first { $0.fileName == AlertSound.breakStartDefault }?.title() == "Pluck")
+    #expect(AlertSound.all.first { $0.fileName == AlertSound.breakEndDefault }?.title() == "Crystal")
 }
 
 @Test func everyAlertSoundIsASoundInTheSystemFolder() throws {

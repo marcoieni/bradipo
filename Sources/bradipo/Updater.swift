@@ -11,13 +11,13 @@ final class Updater {
     private let session = URLSession(configuration: .ephemeral)
 
     func checkForUpdates() {
-        progress = "Checking for Updates…"
+        progress = String(bradipo: "Checking for Updates…")
         Task {
             do {
                 try await update()
             } catch {
-                let openPage = await ask("Couldn’t update bradipo", error.localizedDescription,
-                                         buttons: "Open Releases Page", "Cancel")
+                let openPage = await ask(String(bradipo: "Couldn’t update bradipo"), error.localizedDescription,
+                                         buttons: String(bradipo: "Open Releases Page"), String(bradipo: "Cancel"))
                 if openPage { NSWorkspace.shared.open(releasesPage) }
             }
             progress = nil
@@ -30,7 +30,8 @@ final class Updater {
         guard let string = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
               let current = Version(string) else { throw UpdateError.notReplaceable }
         guard release.version > current else {
-            _ = await ask("bradipo is up to date", "You have version \(current).", buttons: "OK")
+            _ = await ask(String(bradipo: "bradipo is up to date"),
+                          String(bradipo: "You have version \(current.description)."), buttons: String(bradipo: "OK"))
             return
         }
         guard let archive = release.archive else { throw UpdateError.noArchive(release.version) }
@@ -39,12 +40,14 @@ final class Updater {
         guard FileManager.default.isWritableFile(atPath: app.deletingLastPathComponent().path) else {
             throw UpdateError.notReplaceable
         }
-        guard await ask("bradipo \(release.version) is available",
-                        "You have version \(current). Relaunching restarts the timer and resumes reminders paused "
-                            + "indefinitely. A timed pause continues.",
-                        buttons: "Install and Relaunch", "Cancel") else { return }
+        guard await ask(String(bradipo: "bradipo \(release.version.description) is available"),
+                        String(bradipo: """
+                            You have version \(current.description). Relaunching restarts the timer and resumes \
+                            reminders paused indefinitely. A timed pause continues.
+                            """),
+                        buttons: String(bradipo: "Install and Relaunch"), String(bradipo: "Cancel")) else { return }
 
-        progress = "Installing bradipo \(release.version)…"
+        progress = String(bradipo: "Installing bradipo \(release.version.description)…")
         let data = try await fetch(archive.url)
         try await Task.detached {
             try UpdateInstaller.install(data, digest: archive.digest, version: release.version, over: app)
@@ -71,8 +74,9 @@ final class Updater {
             // A menu can open during the launch.
             await whenIdle { NSApp.terminate(nil) }
         } catch {
-            _ = await ask("Update installed", "Quit bradipo and open it again. \(error.localizedDescription)",
-                          buttons: "OK")
+            _ = await ask(String(bradipo: "Update installed"),
+                          String(bradipo: "Quit bradipo and open it again. \(error.localizedDescription)"),
+                          buttons: String(bradipo: "OK"))
         }
     }
 

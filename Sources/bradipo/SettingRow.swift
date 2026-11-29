@@ -74,7 +74,8 @@ struct SettingRow: View {
             // list doesn't read the microphone.
             DependentRow(on: DefaultsKey.deferBreaksDuringMeetings) {
                 AppList(setting: setting, chosen: host.ignoredApps, candidatesFirst: true,
-                        candidateDetail: "Using the microphone", emptyText: "No apps are using the microphone",
+                        candidateDetail: String(bradipo: "Using the microphone"),
+                        emptyText: String(bradipo: "No apps are using the microphone"),
                         addedBundle: NamedApp.outermostAppBundlePath(of:),
                         readCandidates: MicrophoneMonitor.recordingApps)
             }
@@ -90,7 +91,9 @@ struct SettingRow: View {
             LabeledContent { Text(About.version) } label: { RowLabel(setting) }
         case .updates:
             LabeledContent {
-                Button(host.updater.progress ?? "Check for Updates…") { host.updater.checkForUpdates() }
+                Button(host.updater.progress ?? String(bradipo: "Check for Updates…")) {
+                    host.updater.checkForUpdates()
+                }
                     .disabled(host.updater.progress != nil)
             } label: {
                 RowLabel(setting)
@@ -101,7 +104,7 @@ struct SettingRow: View {
                     Link("github.com/marcoieni/bradipo", destination: About.repository)
                     if let commit = About.commit {
                         HStack(spacing: 4) {
-                            Text("Commit")
+                            Text(String(bradipo: "Commit"))
                             Link(String(commit.prefix(12)), destination: About.repository.appending(path: "commit/\(commit)"))
                         }
                     }
@@ -125,7 +128,7 @@ private struct RowLabel: View {
 
     /// Labels a setting with the catalog's words. A detail given here replaces the catalog's.
     init(_ setting: Setting, detail: String? = nil) {
-        self.init(title: setting.title, detail: detail ?? setting.detail)
+        self.init(title: setting.title(), detail: detail ?? setting.detail())
     }
 
     var body: some View {
@@ -238,18 +241,19 @@ private struct SoundRow: View {
     var body: some View {
         LabeledContent {
             // Two rows have this pop-up, and VoiceOver can read its label without its row's.
-            Picker("\(setting.title), sound", selection: Binding { sound.fileName(saved: saved) } set: { fileName in
+            let label = String(bradipo: "\(setting.title()), sound")
+            Picker(label, selection: Binding { sound.fileName(saved: saved) } set: { fileName in
                 saved = fileName
                 BreakSound.play(fileName)
             }) {
-                ForEach(AlertSound.all, id: \.fileName) { Text($0.title).tag($0.fileName) }
+                ForEach(AlertSound.sorted(), id: \.fileName) { Text($0.title()).tag($0.fileName) }
             }
             .labelsHidden()
             .fixedSize()
             // Like the long-break rows, the choice is greyed out while it doesn't matter.
             .disabled(!isOn)
             // A form only draws a row's own toggle as a switch, and this one would otherwise be a checkbox.
-            Toggle(setting.title, isOn: $isOn)
+            Toggle(setting.title(), isOn: $isOn)
                 .toggleStyle(.switch)
                 .labelsHidden()
                 // A switch that isn't a row's own has no press action, so VoiceOver and other assistive apps could
@@ -295,13 +299,15 @@ private struct ScriptRow: View {
                         .help(path)
                 }
                 // Two rows have these buttons, and VoiceOver can read a button's label without its row's.
-                Button("Choose…", action: choose)
-                    .accessibilityLabel("\(setting.title), choose a file")
+                Button(String(bradipo: "Choose…"), action: choose)
+                    .accessibilityLabel(String(bradipo: "\(setting.title()), choose a file"))
                 if !path.isEmpty {
-                    Button("\(setting.title), remove the file", systemImage: "minus.circle") { path = "" }
-                        .labelStyle(.iconOnly)
-                        .buttonStyle(.borderless)
-                        .help("Remove the file")
+                    Button(String(bradipo: "\(setting.title()), remove the file"), systemImage: "minus.circle") {
+                        path = ""
+                    }
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.borderless)
+                    .help(String(bradipo: "Remove the file"))
                 }
             }
         } label: {
@@ -320,8 +326,8 @@ private struct ScriptRow: View {
     /// Any file can be chosen, also one that isn't executable yet, which the row then says.
     private func choose() {
         let panel = NSOpenPanel()
-        panel.message = setting.title
-        panel.prompt = "Choose"
+        panel.message = setting.title()
+        panel.prompt = String(bradipo: "Choose")
         // An app is a folder that the panel would offer as a file, and nothing can run one. Scripts and programs
         // are data, which an app isn't, so this greys apps out.
         panel.allowedContentTypes = [.data]
@@ -374,8 +380,9 @@ private struct ShortcutRow: View {
         let isMissing = listed != nil && !identifier.isEmpty && chosen == nil
         LabeledContent {
             // Two rows have this pop-up, and VoiceOver can read its label without its row's.
-            Picker("\(setting.title), shortcut", selection: Binding { identifier } set: { choose($0, from: listed) }) {
-                Text("None").tag("")
+            Picker(String(bradipo: "\(setting.title()), shortcut"),
+                   selection: Binding { identifier } set: { choose($0, from: listed) }) {
+                Text(String(bradipo: "None")).tag("")
                 // The chosen shortcut while the list is on its way, or once it's gone from the list. By its identifier
                 // if it was chosen without a name, such as by another app, so that the item isn't blank.
                 if !identifier.isEmpty && chosen == nil { Text(name.isEmpty ? identifier : name).tag(identifier) }
@@ -390,7 +397,7 @@ private struct ShortcutRow: View {
             .frame(maxWidth: 300)
             .fixedSize()
         } label: {
-            RowLabel(setting, detail: isMissing ? "The shortcut is missing." : nil)
+            RowLabel(setting, detail: isMissing ? String(bradipo: "The shortcut is missing.") : nil)
         }
         .onAppear(perform: shortcutLibrary.refresh)
         // A shortcut can be made, renamed or deleted in the Shortcuts app while the window is in the background.
@@ -501,10 +508,10 @@ private struct DurationPicker: View {
                 if isEditing {
                     HStack(spacing: 4) {
                         // Four rows have these fields, and VoiceOver can read a field's label without its row's.
-                        field("\(setting.title), minutes", text: $draft.minutes, focus: .minutes)
-                        unit("min")
-                        field("\(setting.title), seconds", text: $draft.seconds, focus: .seconds)
-                        unit("sec")
+                        field(String(bradipo: "\(setting.title()), minutes"), text: $draft.minutes, focus: .minutes)
+                        unit(String(bradipo: "min"))
+                        field(String(bradipo: "\(setting.title()), seconds"), text: $draft.seconds, focus: .seconds)
+                        unit(String(bradipo: "sec"))
                     }
                     // onAppear runs before the fields are in the window. Asking for the keyboard then can leave it
                     // nowhere, such as after closing the window mid-edit and opening it again, so it's asked for
@@ -513,10 +520,10 @@ private struct DurationPicker: View {
                     // Esc puts the fields away without saving them, instead of ending a search in the sidebar.
                     .onExitCommand { isEditing = false }
                 }
-                Picker(setting.title, selection: Binding { isEditing ? Self.custom : seconds } set: { choose($0) }) {
+                Picker(setting.title(), selection: Binding { isEditing ? Self.custom : seconds } set: { choose($0) }) {
                     ForEach(lengths, id: \.self) { Text(DurationDraft.title($0)).tag($0) }
                     Divider()
-                    Text("Custom").tag(Self.custom)
+                    Text(String(bradipo: "Custom")).tag(Self.custom)
                 }
                 .labelsHidden()
                 .fixedSize()
@@ -651,11 +658,11 @@ private struct ShortBreakCount: View {
         let count = Binding { ScheduleLimits.shortBreaks(saved) } set: { saved = ScheduleLimits.shortBreaks($0) }
         LabeledContent {
             // The field takes any count at once, where the stepper needs a click for each step.
-            TextField(Setting.longBreakFrequency.title, value: count, format: .number)
+            TextField(Setting.longBreakFrequency.title(), value: count, format: .number)
                 .labelsHidden()
                 .multilineTextAlignment(.trailing)
                 .frame(width: 56)
-            Stepper(Setting.longBreakFrequency.title, value: count, in: 1...Int.max).labelsHidden()
+            Stepper(Setting.longBreakFrequency.title(), value: count, in: 1...Int.max).labelsHidden()
         } label: {
             RowLabel(.longBreakFrequency)
         }
@@ -692,14 +699,14 @@ private struct WorkingWeek: View {
 
     @ViewBuilder private func blocks(on weekday: Int, named day: String) -> some View {
         let blocks = week[weekday: weekday]
-        let add = Button("Add hours to \(day)", systemImage: "plus.circle") {
+        let add = Button(String(bradipo: "Add hours to \(day)"), systemImage: "plus.circle") {
             // The new block follows the end of the day's last one, which a picker may still be editing.
             endTimeEdit()
             week.addBlock(on: weekday)
         }
-        .help("Add hours")
+        .help(String(bradipo: "Add hours"))
         if blocks.isEmpty {
-            Text("Day off").rowTextStyle(.secondary)
+            Text(String(bradipo: "Day off")).rowTextStyle(.secondary)
             add
         } else {
             // Columns keep the remove buttons in line, as only the last block has an add button beside it, and put
@@ -709,15 +716,17 @@ private struct WorkingWeek: View {
                     let block = blocks[index]
                     // VoiceOver can read a control's label without its row's. A block's place tells apart blocks with
                     // the same hours, and stays the same while its times change.
-                    let name = "\(day), block \(index + 1)"
+                    let number = index + 1
                     GridRow {
-                        TimeOfDayPicker(title: "\(name), start", minutes: time(\.start, of: index, on: weekday))
-                        Text("to").rowTextStyle(.secondary)
-                        TimeOfDayPicker(title: "\(name), end", minutes: time(\.end, of: index, on: weekday))
-                        Button("Remove \(day) block \(index + 1)", systemImage: "minus.circle") {
+                        TimeOfDayPicker(title: String(bradipo: "\(day), block \(number: number), start"),
+                                        minutes: time(\.start, of: index, on: weekday))
+                        Text(String(bradipo: "to")).rowTextStyle(.secondary)
+                        TimeOfDayPicker(title: String(bradipo: "\(day), block \(number: number), end"),
+                                        minutes: time(\.end, of: index, on: weekday))
+                        Button(String(bradipo: "Remove \(day) block \(number: number)"), systemImage: "minus.circle") {
                             remove(index, on: weekday)
                         }
-                        .help("Remove these hours")
+                        .help(String(bradipo: "Remove these hours"))
                         .disabled(!week.canRemoveBlock)
                         if index == blocks.count - 1 { add }
                     }
@@ -735,7 +744,8 @@ private struct WorkingWeek: View {
     }
 
     private static func detail(_ block: WorkingHours.Block) -> String? {
-        block.start == block.end ? "Lasts 24 hours." : block.end < block.start ? "Ends the next day." : nil
+        block.start == block.end ? String(bradipo: "Lasts 24 hours.")
+            : block.end < block.start ? String(bradipo: "Ends the next day.") : nil
     }
 
     /// A time of a block, which can go away while its picker still has the keyboard.
@@ -830,7 +840,7 @@ private struct BannerReset: View {
 
     var body: some View {
         LabeledContent {
-            Button("Reset on All Displays", action: host.overlay.resetBanners)
+            Button(String(bradipo: "Reset on All Displays"), action: host.overlay.resetBanners)
                 .disabled(!canReset)
         } label: {
             RowLabel(.bannerPlacement)
@@ -869,12 +879,12 @@ private struct PhrasesEditor: View {
             RowLabel(setting)
             TextEditor(text: $saved)
                 .font(.body)
-                .accessibilityLabel(setting.title)
+                .accessibilityLabel(setting.title())
                 // An editor without a phrase shows what the banner says then, as a field's placeholder does. Blank
                 // lines left over from deleting the phrases don't hide it, since they aren't phrases either.
                 .overlay(alignment: .topLeading) {
                     if !BreakPhrases.hasPhrase(saved) {
-                        Text(kind.title)
+                        Text(kind.title())
                             .foregroundStyle(.tertiary)
                             // The editor starts its lines this far in.
                             .padding(.leading, 5)
@@ -908,9 +918,9 @@ private struct AccentPicker: View {
 
     var body: some View {
         LabeledContent {
-            Button("Restore Default Green") { accent = .green }
+            Button(String(bradipo: "Restore Default Green")) { accent = .green }
                 .disabled(accent == .green)
-            ColorPicker(Setting.accentColor.title, selection: Binding { accent.glow } set: { color in
+            ColorPicker(Setting.accentColor.title(), selection: Binding { accent.glow } set: { color in
                 if let color = BreakAccent(color: NSColor(color)) { accent = color }
             }, supportsOpacity: false)
             .labelsHidden()
@@ -929,7 +939,7 @@ private struct GlowSlider: View {
     var body: some View {
         LabeledContent {
             Slider(value: Binding { overlay.intensity.value } set: { overlay.setGlowIntensity($0) }) {
-                Text(Setting.glowIntensity.title)
+                Text(Setting.glowIntensity.title())
             } onEditingChanged: { dragging in
                 overlay.setGlowPreview(dragging)
             }
@@ -969,8 +979,8 @@ private struct AppList: View {
         LabeledContent {
             // VoiceOver can read a button's label without its row's, so the label names the list. It starts with
             // what the button shows, which is what Voice Control expects to be told to click.
-            Button("Add App…", action: add)
-                .accessibilityLabel("Add App to \(setting.title)")
+            Button(String(bradipo: "Add App…"), action: add)
+                .accessibilityLabel(String(bradipo: "Add App to \(setting.title())"))
         } label: {
             RowLabel(setting)
         }
@@ -1002,8 +1012,8 @@ private struct AppList: View {
     /// icon in the Dock, such as a menu-bar app, is never in front.
     private func add() {
         let panel = NSOpenPanel()
-        panel.message = setting.title
-        panel.prompt = "Add"
+        panel.message = setting.title()
+        panel.prompt = String(bradipo: "Add")
         panel.allowedContentTypes = [.application]
         panel.allowsMultipleSelection = true
         panel.directoryURL = URL(filePath: "/Applications", directoryHint: .isDirectory)
@@ -1061,7 +1071,8 @@ private struct LoginToggle: View {
     var body: some View {
         // When macOS wants the login item approved, turning the switch on opens System Settings.
         Toggle(isOn: Binding { login.status == .enabled } set: { login.setEnabled($0) }) {
-            RowLabel(.launchAtLogin, detail: login.status == .requiresApproval ? "Approve in System Settings…" : nil)
+            RowLabel(.launchAtLogin,
+                     detail: login.status == .requiresApproval ? String(bradipo: "Approve in System Settings…") : nil)
         }
         .onAppear(perform: login.refresh)
         .onReceive(windowFocus) { _ in login.refresh() }
@@ -1074,8 +1085,8 @@ private struct MenuBarCountdownPicker: View {
 
     var body: some View {
         LabeledContent {
-            Picker(Setting.menuBarCountdown.title, selection: $saved) {
-                ForEach(MenuBarCountdown.allCases, id: \.self) { Text($0.title).tag($0) }
+            Picker(Setting.menuBarCountdown.title(), selection: $saved) {
+                ForEach(MenuBarCountdown.allCases, id: \.self) { Text($0.title()).tag($0) }
             }
             .labelsHidden()
             .fixedSize()

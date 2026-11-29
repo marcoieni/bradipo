@@ -1,27 +1,41 @@
+import Foundation
+
 /// One of the macOS alert sounds a break can play.
 public struct AlertSound: Sendable {
     /// What `NSSound(named:)` takes and Settings saves: the name of the sound's file in /System/Library/Sounds.
     public let fileName: String
-    /// The name System Settings shows for the sound, which macOS 27 gives in place of the file's.
-    public let title: String
+    /// The name System Settings shows for the sound in English, which macOS 27 gives in place of the file's.
+    private let name: String.LocalizationValue
 
-    /// The alert sounds System Settings offers, sorted by title as the pop-up in Settings lists them.
+    /// The name System Settings shows for the sound, in the language of `locale`.
+    public func title(in locale: Locale = .interface) -> String {
+        String(bradipo: name, locale: locale)
+    }
+
+    /// The alert sounds System Settings offers, sorted by their English titles.
     public static let all = [
-        Self(fileName: "Tink", title: "Boop"),
-        Self(fileName: "Blow", title: "Breeze"),
-        Self(fileName: "Pop", title: "Bubble"),
-        Self(fileName: "Glass", title: "Crystal"),
-        Self(fileName: "Funk", title: "Funky"),
-        Self(fileName: "Hero", title: "Heroine"),
-        Self(fileName: "Frog", title: "Jump"),
-        Self(fileName: "Basso", title: "Mezzo"),
-        Self(fileName: "Bottle", title: "Pebble"),
-        Self(fileName: "Purr", title: "Pluck"),
-        Self(fileName: "Morse", title: "Pong"),
-        Self(fileName: "Ping", title: "Sonar"),
-        Self(fileName: "Sosumi", title: "Sonumi"),
-        Self(fileName: "Submarine", title: "Submerge"),
+        Self(fileName: "Tink", name: "Boop"),
+        Self(fileName: "Blow", name: "Breeze"),
+        Self(fileName: "Pop", name: "Bubble"),
+        Self(fileName: "Glass", name: "Crystal"),
+        Self(fileName: "Funk", name: "Funky"),
+        Self(fileName: "Hero", name: "Heroine"),
+        Self(fileName: "Frog", name: "Jump"),
+        Self(fileName: "Basso", name: "Mezzo"),
+        Self(fileName: "Bottle", name: "Pebble"),
+        Self(fileName: "Purr", name: "Pluck"),
+        Self(fileName: "Morse", name: "Pong"),
+        Self(fileName: "Ping", name: "Sonar"),
+        Self(fileName: "Sosumi", name: "Sonumi"),
+        Self(fileName: "Submarine", name: "Submerge"),
     ]
+
+    /// The alert sounds sorted by title in the language of `locale`, as the pop-up in Settings lists them.
+    public static func sorted(in locale: Locale = .interface) -> [Self] {
+        all.map { ($0, $0.title(in: locale)) }
+            .sorted { $0.1.compare($1.1, options: .caseInsensitive, locale: locale) == .orderedAscending }
+            .map(\.0)
+    }
 
     /// The file names of the sounds a break plays until others are chosen.
     public static let breakStartDefault = "Purr"

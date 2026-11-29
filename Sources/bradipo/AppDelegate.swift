@@ -16,11 +16,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// on the banner does, for someone who uses the keyboard, which the banner can't take.
     private let snoozeFor = NSMenuItem(title: "", action: nil, keyEquivalent: "")
     private let snoozeLengths = NSMenu()
-    private let takeLongBreak = NSMenuItem(title: "Take a Long Break", action: #selector(startBreak(_:)),
-                                           keyEquivalent: "")
-    private let resume = NSMenuItem(title: "Resume Reminders", action: #selector(resumeReminders), keyEquivalent: "")
+    private let takeLongBreak = NSMenuItem(title: String(bradipo: "Take a Long Break"),
+                                           action: #selector(startBreak(_:)), keyEquivalent: "")
+    private let resume = NSMenuItem(title: String(bradipo: "Resume Reminders"), action: #selector(resumeReminders),
+                                    keyEquivalent: "")
     /// Its submenu chooses when the pause ends. It stays in the menu while reminders are paused, to choose another end.
-    private let pause = NSMenuItem(title: "Pause Reminders", action: nil, keyEquivalent: "")
+    private let pause = NSMenuItem(title: String(bradipo: "Pause Reminders"), action: nil, keyEquivalent: "")
     private lazy var settings = SettingsWindow(host: SettingsHost(
         overlay: overlay, login: LoginItem(), updater: Updater(),
         ignoredApps: Binding { @MainActor [weak self] in self?.ignoredApps ?? [:] } set: { @MainActor [weak self] in
@@ -123,6 +124,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             DefaultsKey.snoozeSeconds: Int(BreakTimer.defaultSnoozeDuration),
             DefaultsKey.showBreakBanner: true,
             DefaultsKey.deferBreaksDuringMeetings: true, DefaultsKey.cameraHoldsBreaks: true,
+            // Registered rather than saved, so a list that's never been edited is in the language of the rest of the
+            // text, even after that language changes.
             DefaultsKey.shortBreakPhrases: BreakPhrases.initialText(for: .short),
             DefaultsKey.longBreakPhrases: BreakPhrases.initialText(for: .long),
             DefaultsKey.workingHours: WorkingHours.default.rawValue,
@@ -154,8 +157,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             // sloth there instead, such as a saved pause or working hours, isn't known until the countdown starts.
             if linksBeforeCountdown == [], menuBarCountdown == .always, let peek = SlothPeek(button: button) {
                 startupPeek = peek
-                button.toolTip = "bradipo · Starting work interval"
-                button.setAccessibilityLabel("bradipo, starting work interval, \(clock.spokenRemainingTime())")
+                button.toolTip = "bradipo · \(String(bradipo: "Starting work interval"))"
+                button.setAccessibilityLabel(
+                    "bradipo, \(String(bradipo: "starting work interval")), \(clock.spokenRemainingTime())")
                 let frames = Timer(timeInterval: 1.0 / 30, target: self, selector: #selector(animateStartup),
                                    userInfo: nil, repeats: true)
                 timer = frames
@@ -290,15 +294,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         resume.target = self
         menu.addItem(resume)
         let ends = NSMenu()
-        let lengths = [("For 30 Minutes", 30), ("For 1 Hour", 60), ("For 2 Hours", 120), ("For 4 Hours", 240)]
+        let lengths: [(String.LocalizationValue, Int)] = [
+            ("For 30 Minutes", 30), ("For 1 Hour", 60), ("For 2 Hours", 120), ("For 4 Hours", 240),
+        ]
         for (title, minutes) in lengths {
-            let item = ends.addItem(withTitle: title, action: #selector(pauseForMinutes), keyEquivalent: "")
+            let item = ends.addItem(withTitle: String(bradipo: title), action: #selector(pauseForMinutes),
+                                    keyEquivalent: "")
             item.target = self
             item.tag = minutes
         }
-        ends.addItem(withTitle: "Until…", action: #selector(choosePauseEnd), keyEquivalent: "").target = self
+        ends.addItem(withTitle: String(bradipo: "Until…"), action: #selector(choosePauseEnd), keyEquivalent: "")
+            .target = self
         ends.addItem(.separator())
-        ends.addItem(withTitle: "Indefinitely", action: #selector(pauseIndefinitely), keyEquivalent: "").target = self
+        ends.addItem(withTitle: String(bradipo: "Indefinitely"), action: #selector(pauseIndefinitely),
+                     keyEquivalent: "").target = self
         pause.submenu = ends
         menu.addItem(pause)
         takeBreak.target = self
@@ -310,12 +319,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(snoozeFor)
         takeLongBreak.target = self
         menu.addItem(takeLongBreak)
-        menu.addItem(withTitle: "Restart Timer", action: #selector(restartTimer), keyEquivalent: "").target = self
+        menu.addItem(withTitle: String(bradipo: "Restart Timer"), action: #selector(restartTimer), keyEquivalent: "")
+            .target = self
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Settings…", action: #selector(showSettings), keyEquivalent: ",").target = self
+        menu.addItem(withTitle: String(bradipo: "Settings…"), action: #selector(showSettings), keyEquivalent: ",")
+            .target = self
         menu.addItem(.separator())
-        let quit = menu.addItem(withTitle: "Quit bradipo", action: #selector(NSApplication.terminate(_:)),
-                                keyEquivalent: "")
+        let quit = menu.addItem(withTitle: String(bradipo: "Quit bradipo"),
+                                action: #selector(NSApplication.terminate(_:)), keyEquivalent: "")
         quit.target = NSApp
     }
 
@@ -539,10 +550,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// announced as it begins: from the menu, VoiceOver has just read the item that started it. One stopped or snoozed
     /// by hand, or ended by time away, isn't announced as it ends.
     private func announce(_ transition: BreakTransition, of kind: BreakKind) {
-        var text = kind.title
-        switch transition {
-        case .started: if let phrase = overlay.bannerPhrase, phrase != text { text += ". \(phrase)" }
-        case .finished: text += " over"
+        let title = kind.title()
+        let text = switch transition {
+        case .started: overlay.bannerPhrase.flatMap { $0 == title ? nil : String(bradipo: "\(title). \($0)") } ?? title
+        case .finished: kind == .short ? String(bradipo: "Short break over") : String(bradipo: "Long break over")
         }
         NSAccessibility.post(element: NSApplication.shared, notification: .announcementRequested, userInfo: [
             .announcement: text,
@@ -706,7 +717,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func askForPauseEnd() {
         let date = Date()
-        let prompt = "Pause reminders until"
+        let prompt = String(bradipo: "Pause reminders until")
         let picker = NSDatePicker()
         picker.datePickerStyle = .textFieldAndStepper
         picker.datePickerElements = [.yearMonthDay, .hourMinute]
@@ -719,8 +730,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let alert = NSAlert()
         alert.messageText = prompt
         alert.accessoryView = picker
-        alert.addButton(withTitle: "Pause")
-        alert.addButton(withTitle: "Cancel")
+        alert.addButton(withTitle: String(bradipo: "Pause"))
+        alert.addButton(withTitle: String(bradipo: "Cancel"))
         alert.window.initialFirstResponder = picker
         // The alert centers a view that's narrower than it is, under text that starts at the leading edge.
         // As wide as the row of buttons, the picker lines up with them.

@@ -33,7 +33,7 @@ struct SettingsView: View {
                     List(selection: Binding { navigation.selection } set: { if let place = $0 { navigation.choose(place) } }) {
                         ForEach(navigation.sections, id: \.place, content: SidebarLabel.init)
                         if !navigation.settings.isEmpty {
-                            Section("Settings") {
+                            Section(String(bradipo: "Settings")) {
                                 ForEach(navigation.settings, id: \.place, content: SidebarLabel.init)
                             }
                         }
@@ -88,7 +88,7 @@ struct SettingsView: View {
                     if navigation.selection.setting == nil { formScroll.scrollTo(edge: .top) }
                 }
             }
-            .navigationTitle(section.title)
+            .navigationTitle(section.title())
         }
         .frame(width: 720, height: 480)
         // Esc ends a search from anywhere in the window, except while a row's length is being typed, which it
@@ -129,13 +129,13 @@ private struct SidebarLabel: View {
                 .background(tint.gradient, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
         }
         // Only the tile's symbol shows which section a setting is in.
-        .accessibilityLabel(place.setting == nil ? place.title : "\(place.title), \(place.section.title)")
+        .accessibilityLabel(place.setting == nil ? place.title() : "\(place.title()), \(place.section.title())")
     }
 
     private var place: SettingsSearch.Place { hit.place }
 
     private var title: AttributedString {
-        var title = AttributedString(place.title)
+        var title = AttributedString(place.title())
         for match in hit.matches {
             if let range = Range(match, in: title) { title[range].backgroundColor = .accentColor.opacity(0.35) }
         }
@@ -183,7 +183,7 @@ private struct SearchField: NSViewRepresentable {
 
     func makeNSView(context: Context) -> NSSearchField {
         let field = NSSearchField()
-        field.placeholderString = "Search"
+        field.placeholderString = String(bradipo: "Search")
         field.delegate = context.coordinator
         // While the field doesn't have the keyboard, its clear button empties it with only this action to say so.
         field.target = context.coordinator

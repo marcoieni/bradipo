@@ -147,12 +147,12 @@ private extension BreakPhrases {
     // The editor shows the text as it is, so it should look as if the phrases had been typed there: each line is
     // one of them, with no blank line or spaces around it to tidy up, and no line break after the last, which
     // would leave an empty line below it.
-    #expect(BreakPhrases.list(text, default: kind.title).joined(separator: "\n") == text)
+    #expect(BreakPhrases.list(text, default: kind.title()).joined(separator: "\n") == text)
 }
 
 /// The phrases that a kind of break picks from until its list is edited.
 private func initialPhrases(for kind: BreakKind) -> [String] {
-    BreakPhrases.list(BreakPhrases.initialText(for: kind), default: kind.title)
+    BreakPhrases.list(BreakPhrases.initialText(for: kind), default: kind.title())
 }
 
 @Test(arguments: [BreakKind.short, .long]) func everyInitialPhraseFitsOneBannerLine(kind: BreakKind) {

@@ -32,29 +32,39 @@ public enum RelativeDay: Equatable, Sendable {
     }
 }
 
-/// The words that say when a moment comes, seen from an earlier one, such as "tomorrow" and "9:00" for a line that
-/// reads "Back tomorrow at 9:00".
+/// When a moment comes, seen from an earlier one: its day and the time on the clock, such as tomorrow and "9:00" for a
+/// line that reads "Back tomorrow at 9:00".
 public struct DayAndTime: Sendable {
-    /// Nil later the same day, where the time alone says when. Otherwise "tomorrow", a weekday such as "Monday", or a
-    /// date such as "7 December", with its year when that isn't the year of the earlier moment.
-    public let day: String?
+    /// The day of the moment. Each of these has a line of its own, as a language can put other words around a weekday
+    /// than around a date or tomorrow, such as the "il" that Italian puts before a date.
+    public enum Day: Equatable, Sendable {
+        /// Later the same day, where the time alone says when.
+        case today
+        case tomorrow
+        /// A weekday such as "Monday".
+        case weekday(String)
+        /// A date such as "7 December", with its year when that isn't the year of the earlier moment.
+        case date(String)
+    }
+
+    public let day: Day
     /// The time on the clock, such as "9:00" or "9:00 AM". A moment that isn't on a whole minute, as a link can ask
     /// for, also has the second the clock shows as it comes, as in "9:30:59", or "9:00:00" for half a second past 9:00.
     public let time: String
 
     /// Days and times are in the time zone and the calendar of `calendar`. `locale` sets the language and conventions
-    /// of the weekday, the date and the time, while "tomorrow" is bradipo's own English.
+    /// of the weekday, the date and the time.
     public init(of moment: Date, from date: Date, in calendar: Calendar, locale: Locale = .interface) {
         // The formatter can round a fraction of a second up into the next second, and even the next day, as it shows
         // 23:59:59.9999999 as 0:00:00. The clock shows the start of the moment's second as the moment comes.
         let secondStart = calendar.dateInterval(of: .second, for: moment)?.start ?? moment
         let format = Date.FormatStyle(locale: locale, calendar: calendar, timeZone: calendar.timeZone)
         day = switch RelativeDay(of: moment, from: date, in: calendar) {
-        case .today: nil
-        case .tomorrow: "tomorrow"
-        case .weekday: secondStart.formatted(format.weekday(.wide))
-        case .date(withYear: false): secondStart.formatted(format.day().month(.wide))
-        case .date(withYear: true): secondStart.formatted(format.day().month(.wide).year())
+        case .today: .today
+        case .tomorrow: .tomorrow
+        case .weekday: .weekday(secondStart.formatted(format.weekday(.wide)))
+        case .date(withYear: false): .date(secondStart.formatted(format.day().month(.wide)))
+        case .date(withYear: true): .date(secondStart.formatted(format.day().month(.wide).year()))
         }
         // "9:30" for 9:30:59 would read as gone by as soon as the clock shows 9:30.
         let onTheMinute = calendar.dateInterval(of: .minute, for: moment)?.start == moment
