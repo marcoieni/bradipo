@@ -44,7 +44,9 @@ private var shortBreakHeldByAMeeting: BreakTimer {
 }
 
 @Test func aPauseThatEndsLaterTheSameDaySaysTheTimeAlone() {
-    #expect(text(paused(until: moment("2026-11-30T15:30:00+01:00"))).pauseStatus == "Reminders paused until 15:30")
+    // Working hours end later, but the pause is what holds the countdown.
+    #expect(text(paused(until: moment("2026-11-30T15:30:00+01:00")), boundary: moment("2026-11-30T17:00:00+01:00"))
+        .pauseStatus == "Reminders paused until 15:30")
 }
 
 @Test func aPauseThatEndsTheNextDaySaysTomorrow() {
