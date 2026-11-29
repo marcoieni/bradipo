@@ -106,7 +106,7 @@ public enum BreakShortcut {
     /// another thread, with what went wrong or with nil.
     ///
     /// - Returns: The running `shortcuts` command. Nothing needs to keep it. Don't set its termination handler, which
-    ///   `run` waits on to call `finished`: `finished` says when the command ends.
+    ///   tells `run` when to call `finished`: `finished` says when the command ends.
     /// - Throws: What `Process` reports for a launch that fails.
     @discardableResult
     public static func run(identifier: String, for event: BreakEvent, tool: URL = tool,
