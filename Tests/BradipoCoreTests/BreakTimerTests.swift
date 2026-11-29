@@ -171,22 +171,16 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
     #expect(timer.remainingSeconds == 59)
 }
 
-@Test func aBreakThatAnAppInFrontHoldsStaysDueAndRechecksEverySecond() {
+@Test func aBreakThatAnAppInFrontHoldsStaysDueAndWaitsForTheAppToLeaveTheFront() {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 20, activity: .appInFront("Factorio"))
     #expect(timer.pauseReason == .appInFront("Factorio"))
     // The tick after the game leaves the front could start the break, so the app reads the camera and microphone for
     // it, which can find a call that holds the break in the game's place.
     #expect(timer.isBreakDue(at: 20.25))
-    // The game can quit unreported (see `timeUntilNextTick`), so only this recheck then starts the held break, within
-    // about a second.
-    #expect(timeUntilNextTick(of: timer, countdown: .always) == 1)
-    // It keeps rechecking for as long as the game stays in front. Check it's still held: a break that had just started
-    // would also tick after a second.
-    timer.tick(at: 21, activity: .appInFront("Factorio"))
-    #expect(timer.pauseReason == .appInFront("Factorio"))
-    #expect(timer.isBreakDue(at: 21.25))
-    #expect(timeUntilNextTick(of: timer, countdown: .always) == 1)
+    // Another app coming to the front ticks, and so does the game quitting, even when macOS doesn't report it (see
+    // `timeUntilNextTick`), so the app doesn't recheck in between.
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == nil)
 }
 
 @Test func aBreakThatAnAppInFrontHeldGoesOnWaitingForAnotherAppThatHoldsBreaks() {
@@ -1199,12 +1193,15 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     #expect(timeUntilNextTick(of: timer, countdown: .always) == nil)
 }
 
-@Test func aBreakThatAMeetingHoldsAsWorkingHoursEndIsDropped() {
+@Test(arguments: [ActivityState.meeting, .appInFront("Factorio")])
+func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: ActivityState) {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
-    timer.tick(at: 20, activity: .meeting)
-    #expect(timer.pauseReason == .meeting)
-    timer.tick(at: 30, activity: .meeting, withinWorkingHours: false)
-    // The call ends after the hours do, and the held break doesn't start outside them.
+    timer.tick(at: 20, activity: holding)
+    #expect(timer.pauseReason != nil)
+    // The tick that wakes for the end of the hours starts the countdown over, with the call or the game still on.
+    timer.tick(at: 30, activity: holding, withinWorkingHours: false)
+    #expect(timer.remainingSeconds == 20)
+    // The call ends, or the game leaves the front, after the hours do, and the held break doesn't start outside them.
     #expect(timer.tick(at: 40, activity: .active, withinWorkingHours: false) == nil)
     #expect(timer.phase == .working)
     #expect(timer.remainingSeconds == 20)

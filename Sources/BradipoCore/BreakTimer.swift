@@ -146,8 +146,8 @@ public struct BreakTimer: Sendable {
     ///
     /// Outside working hours the countdown stands still, but the open menu ticks every second all the same: a break
     /// can be started by hand then, unless a meeting or an app in front holds it, and each tick of the open menu reads
-    /// the camera and microphone, so its break actions follow a call that starts or ends. A pause by hand or time away
-    /// keeps them off whatever a call does, so the open menu needs no such tick then.
+    /// the camera and microphone, so its break actions follow a call that starts or ends. A pause by hand, time away,
+    /// or an observed app that holds breaks keeps them off regardless of the call.
     ///
     /// - Parameters:
     ///   - date: The moment the wall clock read for the tick, which working hours and a timed pause go by.
@@ -161,19 +161,14 @@ public struct BreakTimer: Sendable {
         // output can keep it running after its input stops, and nothing observes the camera.
         case .meeting:
             return 1
-        // macOS reports another app coming to the front, but not every quit: it posts no notification for an app that
-        // has given up its Dock icon by the time it quits. So a due break rechecks every second, as during a meeting.
-        case .appInFront:
+        // Outside working hours a call can still disable the open menu's break actions.
+        case .outsideWorkingHours where menuIsOpen && (activity == .active || activity == .meeting):
             return 1
-        // Resuming from the menu ticks, and notifications report the end of each away state. The app also wakes
-        // as working hours begin or end, and the end resets a countdown that's paused by hand. It wakes as well
-        // when a pause reaches its end.
-        case .manual, .outsideWorkingHours, .unavailable:
-            // As for a due break that a call holds (see `.meeting` above), a call can start or end without a device
-            // notification, so outside working hours, where the break actions can still start a break, the open menu
-            // rechecks every second. Time away keeps them off then too, and is outside working hours as far as
-            // `pauseReason` goes.
-            if menuIsOpen && pauseReason == .outsideWorkingHours && activity != .unavailable { return 1 }
+        // Resuming from the menu ticks, and notifications report the end of each away state. The app in front is
+        // observed too, so another app coming to the front ticks, and so does that app quitting, also when macOS
+        // reports no quit. The app also wakes as working hours begin or end, and the end resets a countdown that's
+        // paused by hand or held by an app in front. It wakes as well when a pause reaches its end.
+        case .manual, .outsideWorkingHours, .unavailable, .appInFront:
             return [nextWorkingHoursBoundary(), pauseEnd].compactMap { $0?.timeIntervalSince(date) }.min()
         case nil:
             if phase == .resting || menuIsOpen || voiceOverIsRunning || menuBarCountdown.isShown(for: self) {

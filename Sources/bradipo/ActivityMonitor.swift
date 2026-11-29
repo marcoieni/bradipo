@@ -17,7 +17,12 @@ final class ActivityMonitor {
     /// The app in front, which is the regular app that was activated last. Launchers such as Raycast, and menu-bar
     /// apps such as bradipo, are accessory apps: one that opens over an app leaves that app in front, and it's the
     /// app that gets the keyboard back after a link.
-    private(set) var appInFront: NSRunningApplication?
+    private(set) var appInFront: NSRunningApplication? {
+        // The observation doesn't keep the app alive, and ending it after the app has gone away crashes.
+        willSet { appInFrontObservation?.invalidate() }
+        didSet { observeAppInFront() }
+    }
+    private var appInFrontObservation: NSKeyValueObservation?
 
     private lazy var cameras = AVCaptureDevice.DiscoverySession(
         deviceTypes: [.builtInWideAngleCamera, .external, .continuityCamera, .deskViewCamera],
@@ -57,6 +62,8 @@ final class ActivityMonitor {
         // frontmost then, and the app it opened over still owns the menu bar.
         appInFront = [NSWorkspace.shared.frontmostApplication, NSWorkspace.shared.menuBarOwningApplication]
             .compactMap(\.self).first { $0.activationPolicy == .regular }
+        // Setting it here doesn't run its `didSet`.
+        observeAppInFront()
         // The screen can lock or show the screen saver while the display stays on.
         let distributed = DistributedNotificationCenter.default()
         observe(.init("com.apple.screenIsLocked"), in: distributed) { $0.screenLocked = true }
@@ -72,6 +79,8 @@ final class ActivityMonitor {
 
     isolated deinit {
         for observer in observers { observer.center.removeObserver(observer.token) }
+        // As when another app comes to the front, the observation ends before the app can go away.
+        appInFrontObservation?.invalidate()
     }
 
     /// Time away is checked every time, since it resets the countdown, and so is an app in front that holds breaks,
@@ -92,8 +101,8 @@ final class ActivityMonitor {
         if systemAsleep || screensAsleep || sessionInactive || screenLocked || screenSaverRunning {
             return .unavailable
         }
-        // An app that quit isn't in front, even before another app is activated. A quit can go unreported, and the
-        // recheck of a break that the app holds finds it here (see `BreakTimer.timeUntilNextTick`).
+        // An app that quit isn't in front, even before another app is activated. Some quits go unreported, and the
+        // app in front is observed for them (see `observeAppInFront`).
         if let running = appInFront, !running.isTerminated, let app = NamedApp(running),
            appsHoldingBreaks.contains(app.id) {
             return .appInFront(app.name)
@@ -136,6 +145,16 @@ final class ActivityMonitor {
         screenLocked = false
         screenSaverRunning = false
         onChange?()
+    }
+
+    /// macOS reports another app coming to the front, but not every quit: it posts no notification for an app that has
+    /// given up its Dock icon by the time it quits. The app's `isTerminated` still turns true, so the app in front is
+    /// observed for that, and a quit can start a break that the app held.
+    private func observeAppInFront() {
+        appInFrontObservation = appInFront?.observe(\.isTerminated) { [weak self] _, _ in
+            // KVO reports a change on the thread that made it, which needn't be the main one.
+            Task { @MainActor in self?.onChange?() }
+        }
     }
 
     private func observe(
