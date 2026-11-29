@@ -51,6 +51,24 @@ import Testing
     #expect(DurationDraft(minutes: "1", seconds: "3o").duration == nil)
 }
 
+@Test func returnOnZeroOrTextThatIsNotANumberSaysWhatToEnter() {
+    // Return keeps the fields open on these, so the row has to say what it takes instead.
+    let message = "Enter a length from 0:01 to 99:59."
+    #expect(DurationDraft(minutes: "0", seconds: "0").problem == message)
+    #expect(DurationDraft(minutes: "", seconds: "").problem == message)
+    #expect(DurationDraft(minutes: "five", seconds: "0").problem == message)
+    #expect(DurationDraft(minutes: "1", seconds: "3o").problem == message)
+    #expect(DurationDraft(minutes: "99999999999999999999", seconds: "0").problem == message)
+}
+
+@Test func aLengthHasNoProblem() {
+    // Return saves these, both limits the message names among them, so there's nothing for the row to say.
+    #expect(DurationDraft(minutes: "0", seconds: "1").problem == nil)
+    #expect(DurationDraft(minutes: "7", seconds: "30").problem == nil)
+    #expect(DurationDraft(minutes: "99", seconds: "59").problem == nil)
+    #expect(DurationDraft(minutes: "120", seconds: "").problem == nil)
+}
+
 @Test func aLengthUnderAMinuteIsTitledInSeconds() {
     #expect(DurationDraft.title(20) == "20 sec")
 }

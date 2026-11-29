@@ -345,10 +345,13 @@ private struct DurationPicker: View {
     let apply: () -> Void
     @AppStorage private var saved: Int
     /// Shows the fields from choosing Custom until Return or leaving them saves the length in them. Choosing a preset
-    /// or pressing Esc puts them away without saving it.
+    /// or pressing Esc puts them away without saving it, and so does leaving them with text that isn't a length.
+    /// Return on such text keeps them open.
     @ViewState private var isEditing = false
     /// What the fields show, kept as the text typed, so the length is read from both fields at once when it's saved.
     @ViewState private var draft = DurationDraft(0)
+    /// The text Return turned away, so the row says what to enter while the fields still show it.
+    @ViewState private var rejected: DurationDraft?
     @FocusState private var focus: Field?
     private var seconds: Int { ScheduleLimits.seconds(saved) }
     /// The presets, with a saved length that isn't one among them, so the pop-up shows what's saved.
@@ -395,7 +398,7 @@ private struct DurationPicker: View {
                 if isEditing { ClickOutside(perform: commit).accessibilityHidden(true) }
             }
         } label: {
-            RowLabel(setting)
+            RowLabel(setting, detail: isEditing && rejected == draft ? draft.problem : nil)
         }
         // Moving between the two fields keeps editing the same length, so only leaving both saves it.
         .onChange(of: focus) {
@@ -414,7 +417,7 @@ private struct DurationPicker: View {
             .labelsHidden()
             .frame(width: 40)
             .focused($focus, equals: field)
-            .onSubmit(commit)
+            .onSubmit(submit)
     }
 
     private func unit(_ text: String) -> some View {
@@ -430,6 +433,7 @@ private struct DurationPicker: View {
             // Choosing Custom again while typing keeps what's typed.
             if !isEditing {
                 draft = DurationDraft(seconds)
+                rejected = nil
                 isEditing = true
             }
         } else {
@@ -440,7 +444,23 @@ private struct DurationPicker: View {
         }
     }
 
-    /// Saves what the fields ask for and puts them away. Something that isn't a length keeps the saved one.
+    /// Return saves a length. On text that isn't one, it keeps the fields open and says what to type, also to
+    /// VoiceOver, which reads a field without its row's detail. Each press says it again.
+    private func submit() {
+        guard let problem = draft.problem else {
+            commit()
+            return
+        }
+        rejected = draft
+        NSAccessibility.post(element: NSApplication.shared, notification: .announcementRequested, userInfo: [
+            .announcement: problem,
+            .priority: NSAccessibilityPriorityLevel.high.rawValue,
+        ])
+    }
+
+    /// Saves what the fields ask for and puts them away. Leaving them with text that isn't a length keeps the saved
+    /// one, as Esc does, instead of holding the fields open as Return does: they can't stay once the row goes away or
+    /// another section shows, and holding them after a click elsewhere would trap the keyboard.
     private func commit() {
         guard isEditing else { return }
         isEditing = false
