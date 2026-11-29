@@ -103,6 +103,14 @@ public struct BreakTimer: Sendable {
         guard let duration = activeBreak?.duration else { return 1 }
         return min(1, max(0, (remaining - max(0, now - lastTick)) / duration))
     }
+    /// How long the banner waits between drawings of its tide, so that the edge moves about a pixel each time across a
+    /// banner `pixels` wide, but no more often than 30 times a second. On a Retina display and a banner 341 points
+    /// wide, that's 30 times a second for a 20-second break and about twice a second for a 5-minute one. Between
+    /// breaks, it's for the break that's next: the banner that's only measured draws a tide too, standing still.
+    public func tideRedrawInterval(bannerWidthInPixels pixels: Double) -> TimeInterval {
+        let duration = activeBreak?.duration ?? length(of: breakKind)
+        return max(1.0 / 30, duration / max(1, pixels))
+    }
     /// Also supplies the natural banner width between breaks.
     public var formattedBreakTime: String {
         if activeBreak != nil { return formattedRemainingTime }

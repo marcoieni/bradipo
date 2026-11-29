@@ -2204,3 +2204,40 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     // The break drains from full again, from the moment of the restart.
     #expect(timer.fractionOfBreakLeft(at: 20) == 0.75)
 }
+
+@Test func theTideIsRedrawnAboutAsOftenAsItsEdgeMovesAPixel() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 20, longBreakDuration: 300, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    // 5 minutes across 800 pixels, such as a banner 400 points wide on a Retina display.
+    #expect(timer.tideRedrawInterval(bannerWidthInPixels: 800) == 0.375)
+    // On a banner half as wide, the edge moves half as fast.
+    #expect(timer.tideRedrawInterval(bannerWidthInPixels: 400) == 0.75)
+    // The edge keeps its speed as the break drains, so halfway through it's drawn as often as at the start.
+    timer.tick(at: 150, activity: .active)
+    #expect(timer.tideRedrawInterval(bannerWidthInPixels: 800) == 0.375)
+}
+
+@Test func aShortBreaksTideIsRedrawnAtMost30TimesASecond() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    // 20 seconds across 800 pixels would be 40 times a second.
+    #expect(timer.tideRedrawInterval(bannerWidthInPixels: 800) == 1.0 / 30)
+}
+
+@Test func aBannerWithNoWidthYetStillGetsAnInterval() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    // Before the banner is laid out, it has no width. The tide is then drawn once over the break, rather than never.
+    #expect(timer.tideRedrawInterval(bannerWidthInPixels: 0) == 20)
+}
+
+@Test func theTideIsRedrawnForTheLengthTheBreakStartedWith() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    // The running break keeps its 20 seconds when Settings changes the break length.
+    timer.configure(workDuration: 60, breakDuration: 400, at: 5)
+    #expect(timer.tideRedrawInterval(bannerWidthInPixels: 800) == 1.0 / 30)
+    timer.endBreak(at: 10)
+    // Between breaks it's for the next break, which is the new length.
+    #expect(timer.tideRedrawInterval(bannerWidthInPixels: 800) == 0.5)
+}
