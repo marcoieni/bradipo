@@ -38,7 +38,8 @@ public struct DayAndTime: Sendable {
     /// Nil later the same day, where the time alone says when. Otherwise "tomorrow", a weekday such as "Monday", or a
     /// date such as "7 December", with its year when that isn't the year of the earlier moment.
     public let day: String?
-    /// The time on the clock, such as "9:00" or "9:00 AM".
+    /// The time on the clock, such as "9:00" or "9:00 AM". A moment that isn't on a whole minute, as a link can ask
+    /// for, also has the second the clock shows as it comes, as in "9:30:59", or "9:00:00" for half a second past 9:00.
     public let time: String
 
     /// Days and times are in the time zone and the calendar of `calendar`. `locale` sets the language and conventions
@@ -52,7 +53,9 @@ public struct DayAndTime: Sendable {
         case .date(withYear: false): moment.formatted(format.day().month(.wide))
         case .date(withYear: true): moment.formatted(format.day().month(.wide).year())
         }
-        time = moment.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: locale, calendar: calendar,
-                                                 timeZone: calendar.timeZone))
+        // "9:30" for 9:30:59 would read as gone by as soon as the clock shows 9:30.
+        let onTheMinute = calendar.dateInterval(of: .minute, for: moment)?.start == moment
+        time = moment.formatted(Date.FormatStyle(date: .omitted, time: onTheMinute ? .shortened : .standard,
+                                                 locale: locale, calendar: calendar, timeZone: calendar.timeZone))
     }
 }

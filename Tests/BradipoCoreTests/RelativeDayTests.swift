@@ -96,6 +96,13 @@ private let british = Locale(identifier: "en_GB")
     #expect(when.time == "15:30")
 }
 
+@Test func aMomentJustPastAWholeMinuteHasItsSeconds() {
+    // Half a second past 15:30. "15:30" would name the moment the clock turns to it, half a second early, where
+    // 15:30:00 is what the clock shows as the moment comes.
+    let halfASecondIn = moment("2026-11-30T15:30:00+01:00").addingTimeInterval(0.5)
+    #expect(DayAndTime(of: halfASecondIn, from: mondayAfternoon, in: rome, locale: british).time == "15:30:00")
+}
+
 @Test func aLaterDayGoesByTheWordsForHowFarItIs() {
     #expect(DayAndTime(of: moment("2026-12-01T09:00:00+01:00"), from: mondayAfternoon, in: rome, locale: british).day
         == "tomorrow")
