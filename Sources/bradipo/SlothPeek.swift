@@ -9,7 +9,7 @@ struct SlothPeek {
 
     init?(button: NSStatusBarButton) {
         guard !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion,
-              let sloth = NSImage(named: "Sloth.png") else { return nil }
+              let sloth = NSImage(named: "Sloth.svg") else { return nil }
         self.button = button
         self.sloth = sloth
         title = button.attributedTitle

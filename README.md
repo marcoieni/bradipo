@@ -1,6 +1,6 @@
 # bradipo
 
-<img src="Resources/Sloth.png" alt="bradipo logo" width="240" align="right">
+<img src="Resources/Sloth.svg" alt="bradipo logo" width="240" align="right">
 
 bradipo is a menu-bar break reminder for macOS. A monospaced countdown keeps its place in the bar, or [makes way for the sloth](#settings) if you'd rather have an icon there. Every 20 minutes, a soft green glow frames each display and a sleeping sloth reminds you to take a break. By default, you get three 20-second short breaks, then one 5-minute long break, and the cycle repeats. You can keep typing or clicking elsewhere on the screen. Drag the center of the sloth card to move it. Drag an edge to change its width or height, or a corner to change both. Bradipo remembers its size and position on each display for future breaks. As the break runs, a lighter shade drains from the card, so you can see how much of the break is left. Move the pointer onto the card for two buttons: **Stop** ends the break early and starts a fresh work interval, and **Snooze 2 min** puts it off for the snooze length instead. A click anywhere else on the card does nothing, so a stray click doesn't end a break. With Increase Contrast enabled, the buttons have solid outlines, and the button or arrow under the pointer shows dark on light.
 
@@ -199,6 +199,8 @@ open .build/bradipo.app
 ```
 
 To install it, drag the built `bradipo.app` into Applications.
+
+The sloth is drawn in `Resources/Sloth.svg`, which the app shows in the menu bar and on the break card. The app icon, `Resources/bradipo.icns`, is that drawing on a blue square. After changing the drawing, run `./scripts/make-icon.swift` to draw the icon again, and commit both files.
 
 ### Test
 

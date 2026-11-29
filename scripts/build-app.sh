@@ -47,6 +47,6 @@ if [ -n "$version" ]; then
     plutil -replace CFBundleShortVersionString -string "$version" "$contents/Info.plist"
     plutil -replace CFBundleVersion -string "$version" "$contents/Info.plist"
 fi
-cp Resources/Sloth.png Resources/bradipo.icns "$contents/Resources/"
+cp Resources/Sloth.svg Resources/bradipo.icns "$contents/Resources/"
 codesign --force --sign - "$app"
 echo "Built $app"

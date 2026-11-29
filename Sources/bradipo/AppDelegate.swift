@@ -51,7 +51,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let stateSymbol = ClickThroughImageView()
     /// The sloth as the icon that takes the countdown's place in the menu bar, and dimmed as the countdown is behind
     /// the state symbol. Nil without the image, as in a build run outside its app.
-    private let slothIcon = NSImage(named: "Sloth.png").map {
+    private let slothIcon = NSImage(named: "Sloth.svg").map {
         (plain: $0.menuBarIcon(opacity: 1), dimmed: $0.menuBarIcon(opacity: 0.3))
     }
     /// What the status item last showed. Nil until the first render, so that it replaces all that the launch and the

@@ -618,13 +618,16 @@ private struct BreakCard: View {
     let onSnoozeBreak: (TimeInterval?) -> Void
     var naturalSize: CGSize?
 
-    private static let sloth = NSImage(named: "Sloth.png")
+    private static let sloth = NSImage(named: "Sloth.svg")
     /// The coordinate space that buttons are measured in: the whole card's, whatever scale the label is drawn at.
     /// It's read where the buttons are measured, which isn't on the main actor.
     private nonisolated static let space = "card"
     @AppStorage(DefaultsKey.accentColor) private var accent = BreakAccent.green
     @Environment(\.colorSchemeContrast) private var contrast
     private let cream = Color(red: 0.97, green: 0.96, blue: 0.89)
+    /// The blue behind the sloth in the app icon, as in scripts/make-icon.swift. The sloth's face is cream, so it would
+    /// fade into a cream circle.
+    private let sky = Color(red: 142 / 255, green: 210 / 255, blue: 253 / 255)
     private let shape = RoundedRectangle(cornerRadius: 29)
 
     var body: some View {
@@ -632,11 +635,12 @@ private struct BreakCard: View {
         Group {
             if let naturalSize {
                 GeometryReader { area in
-                    label.scaleEffect(min(area.size.width / naturalSize.width, area.size.height / naturalSize.height))
+                    let scale = min(area.size.width / naturalSize.width, area.size.height / naturalSize.height)
+                    label(scale: scale).scaleEffect(scale)
                         .frame(width: area.size.width, height: area.size.height)
                 }
             } else {
-                label
+                label(scale: 1)
             }
         }
         .background {
@@ -678,15 +682,20 @@ private struct BreakCard: View {
         return countdown.phrase == countdown.timer.breakKind.title ? remaining : "\(countdown.phrase), \(remaining)"
     }
 
-    private var label: some View {
+    /// - Parameter scale: How much larger than its natural size the card shows the label.
+    private func label(scale: CGFloat) -> some View {
         HStack(spacing: 12) {
             if let sloth = Self.sloth {
                 Image(nsImage: sloth)
                     .resizable()
                     .scaledToFit()
-                    .padding(3)
+                    // SwiftUI draws a vector image once, at the size it's laid out at, and scales the pixels with the
+                    // card, which would blur the sloth in an enlarged card. So the sloth is laid out at the size it's
+                    // shown at, and scaled back to its 36 points of the label.
+                    .frame(width: 36 * scale, height: 36 * scale)
+                    .scaleEffect(scale > 0 ? 1 / scale : 1)
                     .frame(width: 42, height: 42)
-                    .background(cream, in: Circle())
+                    .background(sky, in: Circle())
             }
             // The buttons take the phrase's place once the pointer has moved onto the banner. The banner is as wide
             // as the wider of the two needs, so that it's the same size with either. They fade in place: the banner's
