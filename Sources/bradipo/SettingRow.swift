@@ -649,7 +649,8 @@ private struct TimeOfDayPicker: NSViewRepresentable {
 
     func updateNSView(_ picker: NSDatePicker, context: Context) {
         context.coordinator.parent = self
-        // The person's language and region, as SwiftUI gives its own picker, which also bring the 12- or 24-hour clock.
+        // Follows a locale set on the view, as SwiftUI's own picker does. Without one, AppKit's picker already takes
+        // the person's language, region and 12- or 24-hour clock.
         let locale = context.environment.locale
         if picker.locale != locale { picker.locale = locale }
         picker.isEnabled = context.environment.isEnabled
