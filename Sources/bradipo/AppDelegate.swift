@@ -72,6 +72,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
     private var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
+    /// What the timer measures time away on. Unlike `now`, it keeps counting while the Mac sleeps, such as through
+    /// lunch with the lid closed, and unlike the wall clock, setting the time doesn't move it.
+    private var continuousTime: TimeInterval { Double(clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)) / 1_000_000_000 }
 
     override init() {
         defaults.register(defaults: [
@@ -156,7 +159,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             clock.setManuallyPaused(true, until: end, at: start)
             clock.resumeIfPauseEnded(by: date, at: start)
         }
-        clock.tick(at: start, activity: state, withinWorkingHours: withinWorkingHours(at: date))
+        clock.tick(at: start, activity: state, withinWorkingHours: withinWorkingHours(at: date),
+                   continuousTime: continuousTime)
         activity.onChange = { [weak self] in self?.tick() }
         // Working hours and timed pauses follow the wall clock, which can be set or change time zone while the Mac
         // stays awake. A new day can change when reminders are back from "tomorrow" to today.
@@ -325,18 +329,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func tick() {
         // Use one timestamp, so the tick that starts a break is the one whose sample read the camera and microphone.
         let time = now
+        // The clock for time away is read once too, so the trial tick stays an exact copy of the tick.
+        let continuousTime = self.continuousTime
         // The tick and the render read the wall clock once as well, so they agree on which side of a working-hours
         // boundary they're on. A render that read it again just after a start could schedule its wake for the end.
         let date = Date()
         // A timed pause that's over ends first, so the tick goes on as it does after resuming from the menu.
         clock.resumeIfPauseEnded(by: date, at: time)
         let within = withinWorkingHours(at: date)
-        let isBreakDue = clock.isBreakDue(at: time, withinWorkingHours: within)
+        let isBreakDue = clock.isBreakDue(at: time, withinWorkingHours: within, continuousTime: continuousTime)
         let state = activity.sample(detectMeetings: deferBreaksDuringMeetings,
                                     readDevices: isBreakDue || isOpeningOrTrackingMenu)
-        // The break that the tick starts or finishes. Once a break finishes, `breakKind` is the next one.
+        // The break that the tick starts or finishes. Once a break finishes, `breakKind` is the next one. The tick that
+        // ends time away can start a new cycle, but it never starts or finishes a break.
         let kind = clock.breakKind
-        let transition = clock.tick(at: time, activity: state, withinWorkingHours: within)
+        let transition = clock.tick(at: time, activity: state, withinWorkingHours: within,
+                                    continuousTime: continuousTime)
         render(at: date)
         if let transition { announce(transition, of: kind) }
         if let sound = breakSounds.first(where: { $0.transition == transition })?.sound, defaults.bool(forKey: sound.isOnKey) {
@@ -440,7 +448,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let date = Date()
         clock.startBreak(long ? .long : nil, at: time,
                          activity: activity.sample(detectMeetings: deferBreaksDuringMeetings, readDevices: true),
-                         withinWorkingHours: withinWorkingHours(at: date))
+                         withinWorkingHours: withinWorkingHours(at: date), continuousTime: continuousTime)
         render(at: date)
     }
 

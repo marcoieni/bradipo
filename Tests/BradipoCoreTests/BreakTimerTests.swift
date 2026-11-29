@@ -491,7 +491,7 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     #expect(timer.remainingSeconds == 90)
 }
 
-@Test func timeAwayDuringWorkKeepsTheNextLongBreak() {
+@Test func timeAwayShorterThanTheNextLongBreakKeepsItNext() {
     var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
                            shortBreaksBeforeLongBreak: 1, now: 0)
     timer.startBreak(at: 0, activity: .active)
@@ -499,17 +499,220 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     timer.tick(at: 30, activity: .active)
     #expect(timer.remainingSeconds == 40)
 
-    // Sleeping from 30 s until 700 s restarts the work interval but not the cycle.
+    // Locking the screen from 30 s until 329 s, a second short of the long break's 5 minutes, restarts the work
+    // interval but not the cycle.
     timer.tick(at: 30, activity: .unavailable)
-    timer.tick(at: 700, activity: .active)
+    timer.tick(at: 329, activity: .active)
     #expect(timer.phase == .working)
     #expect(timer.remainingSeconds == 60)
     #expect(timer.breakKind == .long)
 
-    timer.tick(at: 760, activity: .active)
+    timer.tick(at: 389, activity: .active)
     #expect(timer.phase == .resting)
     #expect(timer.breakKind == .long)
     #expect(timer.remainingSeconds == 300)
+}
+
+@Test func anHourAwayWithTheMacAsleepCountsAsTheNextLongBreak() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
+                           shortBreaksBeforeLongBreak: 2, now: 0)
+    // Both short breaks of the cycle come and go, so the long break is next.
+    timer.startBreak(at: 0, activity: .active)
+    timer.endBreak(at: 10)
+    timer.startBreak(at: 20, activity: .active)
+    timer.endBreak(at: 30)
+    #expect(timer.breakKind == .long)
+
+    // Off to lunch at 40 s, with the lid closed for an hour. Like the app's uptime, `now` stands still while the Mac
+    // sleeps, so only the continuous clock, which counts the sleep, can tell the hour from a second. An earlier
+    // sleep already put it 1000 s ahead of `now`, so only its own two readings measure the hour.
+    timer.tick(at: 40, activity: .unavailable, continuousTime: 1040)
+    // A return that counts as the long break isn't a break finishing, so no end sound plays on unlock and VoiceOver
+    // doesn't say a break is over.
+    #expect(timer.tick(at: 41, activity: .active, continuousTime: 4641) == nil)
+    // The hour counts as the long break, so a new cycle starts with both of its short breaks to come.
+    #expect(timer.breakKind == .short)
+    #expect(timer.shortBreaksRemaining == 2)
+    // As after any time away, the work interval starts over, and the break at its end is short.
+    #expect(timer.remainingSeconds == 60)
+    #expect(timer.tick(at: 101, activity: .active, continuousTime: 4701) == .started)
+    #expect(timer.breakKind == .short)
+    #expect(timer.remainingSeconds == 10)
+}
+
+@Test func aSecondAwayAfterAnEarlierSleepDoesntCountAsTheLongBreak() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
+                           shortBreaksBeforeLongBreak: 1, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.endBreak(at: 10)
+    #expect(timer.breakKind == .long)
+
+    // An earlier sleep put the continuous clock 1000 s ahead of `now`, which stood still through it. Locking the
+    // screen from 20 s to 21 s is a second on either clock, but from `now` at the lock to the continuous clock at the
+    // unlock it would look like 1001 s, more than the long break's 5 minutes.
+    timer.tick(at: 20, activity: .unavailable, continuousTime: 1020)
+    timer.tick(at: 21, activity: .active, continuousTime: 1021)
+    #expect(timer.breakKind == .long)
+}
+
+@Test func theWorkCountdownRunsOnNowRatherThanTheContinuousClock() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, now: 0)
+    // The Mac sleeps for an hour between these ticks, but the app never saw the sleep begin, so both ticks find it
+    // active. `now` stands still through the sleep while the continuous clock counts it. A sleep the app never saw
+    // begin mustn't count as work time, or the hour would use up the work interval and start a break on wake.
+    timer.tick(at: 0, activity: .active, continuousTime: 0)
+    timer.tick(at: 1, activity: .active, continuousTime: 3601)
+    #expect(timer.remainingSeconds == 59)
+}
+
+@Test func separateTimesAwayDontAddUpToTheLongBreak() {
+    // The work interval is long enough that a minute back at work doesn't bring a break.
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 10, longBreakDuration: 300,
+                           shortBreaksBeforeLongBreak: 1, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.endBreak(at: 10)
+    #expect(timer.breakKind == .long)
+
+    // Locking the screen for 3 minutes falls short of the long break's 5.
+    timer.tick(at: 20, activity: .unavailable)
+    timer.tick(at: 200, activity: .active)
+    #expect(timer.breakKind == .long)
+
+    // After a minute back at work, another 3 minutes away is a rest of its own, so the 6 minutes away in all don't
+    // count as the long break.
+    timer.tick(at: 260, activity: .unavailable)
+    timer.tick(at: 440, activity: .active)
+    #expect(timer.breakKind == .long)
+}
+
+@Test(arguments: [ActivityState.active, .meeting])
+func timeAwayForExactlyTheLongBreaksLengthCountsAsIt(activityOnReturn: ActivityState) {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
+                           shortBreaksBeforeLongBreak: 1, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.endBreak(at: 10)
+    #expect(timer.breakKind == .long)
+
+    // From 30 s to 330 s is the long break's 5 minutes to the second, which is enough. Unlocking straight into a call
+    // whose first sample finds a meeting is a return too: the person is back, and a meeting only holds a break that's
+    // due.
+    timer.tick(at: 30, activity: .unavailable)
+    timer.tick(at: 330, activity: activityOnReturn)
+    #expect(timer.breakKind == .short)
+    #expect(timer.shortBreaksRemaining == 1)
+}
+
+@Test func timeAwayStartsAtTheFirstTickWhileAway() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
+                           shortBreaksBeforeLongBreak: 1, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.endBreak(at: 10)
+    #expect(timer.breakKind == .long)
+
+    // The screen locks at 20 s, the display sleeps at 30 s and wakes behind the lock screen at 3500 s, and the screen
+    // is unlocked at 3600 s. Each of these ticks the timer, and only the unlock is a return.
+    timer.tick(at: 20, activity: .unavailable)
+    timer.tick(at: 30, activity: .unavailable)
+    timer.tick(at: 3500, activity: .unavailable)
+    timer.tick(at: 3600, activity: .active)
+    // Counted from the last tick while away, the 100 s would fall short of the long break.
+    #expect(timer.breakKind == .short)
+}
+
+@Test func timeAwayThatEndsTheLastShortBreakCanCountAsTheLongBreak() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
+                           shortBreaksBeforeLongBreak: 1, now: 0)
+    #expect(timer.tick(at: 60, activity: .active) == .started)
+    #expect(timer.breakKind == .short)
+
+    // The screen locks during the cycle's only short break. That ends the break without a finish, so its end sound
+    // doesn't play, and makes the long break next.
+    #expect(timer.tick(at: 65, activity: .unavailable) == nil)
+    #expect(timer.phase == .working)
+    #expect(timer.breakKind == .long)
+
+    // What's next on return decides, so the hour away counts as the long break.
+    timer.tick(at: 3665, activity: .active)
+    #expect(timer.breakKind == .short)
+    #expect(timer.shortBreaksRemaining == 1)
+}
+
+@Test func timeAwayWhileAShortBreakIsNextKeepsThePlaceInTheCycle() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
+                           shortBreaksBeforeLongBreak: 3, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.endBreak(at: 10)
+    #expect(timer.shortBreaksRemaining == 2)
+
+    // An hour away doesn't take the long break early: the cycle still has the same two short breaks to go.
+    timer.tick(at: 20, activity: .unavailable)
+    timer.tick(at: 3620, activity: .active)
+    #expect(timer.breakKind == .short)
+    #expect(timer.shortBreaksRemaining == 2)
+}
+
+@Test func timeAwayWhileRemindersArePausedCanCountAsTheLongBreak() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
+                           shortBreaksBeforeLongBreak: 1, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.endBreak(at: 10)
+    timer.setManuallyPaused(true, at: 20)
+
+    // Paused reminders or not, the person rested for the hour they were away.
+    timer.tick(at: 30, activity: .unavailable)
+    timer.tick(at: 3630, activity: .active)
+    #expect(timer.breakKind == .short)
+    #expect(timer.shortBreaksRemaining == 1)
+    // The pause goes on until it's resumed.
+    #expect(timer.pauseReason == .manual)
+}
+
+@Test(arguments: [true, false])
+func aNightAwayOutsideWorkingHoursCanCountAsTheLongBreak(withinWorkingHoursOnReturn: Bool) {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
+                           shortBreaksBeforeLongBreak: 1, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.endBreak(at: 10)
+    // Working hours end with the long break next, and then the screen locks for the night.
+    timer.tick(at: 20, activity: .active, withinWorkingHours: false)
+    timer.tick(at: 30, activity: .unavailable, withinWorkingHours: false)
+
+    // Back the next morning, the first break of the day is short rather than long. That holds whether the screen is
+    // unlocked once working hours have begun or a little before, such as at 08:55 for a 09:00 start: the night away
+    // ends at the unlock either way.
+    timer.tick(at: 50_000, activity: .active, withinWorkingHours: withinWorkingHoursOnReturn)
+    #expect(timer.breakKind == .short)
+    #expect(timer.shortBreaksRemaining == 1)
+}
+
+@Test func theLongBreaksLengthOnReturnDecidesWhetherTimeAwayCountsAsIt() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
+                           shortBreaksBeforeLongBreak: 1, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.endBreak(at: 10)
+    timer.tick(at: 30, activity: .unavailable)
+    // The long break grows from 5 minutes to 15 during 10 minutes away.
+    timer.configure(workDuration: 60, breakDuration: 10, longBreakDuration: 900, at: 100)
+    timer.tick(at: 630, activity: .active)
+    // Long enough for the old length, but not for the long break that's next now.
+    #expect(timer.breakKind == .long)
+    #expect(timer.formattedBreakTime == "15:00")
+}
+
+@Test func aBreakTakenOnReturningFromTimeAwayThatCountsAsTheLongBreakIsShort() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
+                           shortBreaksBeforeLongBreak: 1, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.endBreak(at: 10)
+    #expect(timer.breakKind == .long)
+    timer.tick(at: 30, activity: .unavailable, continuousTime: 30)
+
+    // The request's own sample is the first since the hour away. The scheduled break it asks for is read after that
+    // sample, so it's the new cycle's short break rather than the long break that was next before.
+    timer.startBreak(at: 31, activity: .active, continuousTime: 3630)
+    #expect(timer.phase == .resting)
+    #expect(timer.breakKind == .short)
+    #expect(timer.remainingSeconds == 10)
 }
 
 @Test func withLongBreaksOffEveryBreakIsShort() {
