@@ -629,6 +629,18 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
     #expect(text(timer).snoozeActionTitle == "Snooze Long Break")
 }
 
+@Test func duringAShortBreakTheSnoozeLengthsAreForIt() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    #expect(text(timer).snoozeChoicesTitle == "Snooze Short Break For")
+}
+
+@Test func duringALongBreakTheSnoozeLengthsAreForIt() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    #expect(text(timer).snoozeChoicesTitle == "Snooze Long Break For")
+}
+
 @Test func theSnoozeActionSaysWhenTheBreakComes() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60,
                            now: 0)

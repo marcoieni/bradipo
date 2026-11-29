@@ -1,7 +1,7 @@
 import Foundation
 
 /// The words that go with the countdown in the menu bar, for the state of its timer: the countdown's tooltip and what
-/// VoiceOver reads for it, and, in its menu, the break actions, the snooze action and the line at the top.
+/// VoiceOver reads for it, and, in its menu, the break actions, the snooze actions and the line at the top.
 public struct StatusText: Sendable {
     /// The line at the top of the menu: what holds the countdown, such as "Reminders paused until 15:30" or
     /// "Short break due · Camera in use", or else the time left, such as "Work interval · 4:47 left" or
@@ -42,6 +42,9 @@ public struct StatusText: Sendable {
     /// When a break of the kind that's snoozed comes, such as "Back in 2 min". Outside working hours it waits for
     /// them, which the subtitle says instead.
     public let snoozeActionSubtitle: String
+    /// "Snooze Short Break For" or "Snooze Long Break For", for the item whose submenu lists the lengths to snooze the
+    /// break that's running for. The menu shows it only during a break, and only while there's a choice of lengths.
+    public let snoozeChoicesTitle: String
 
     /// - Parameters:
     ///   - menuBarCountdown: When the menu bar shows the countdown, as chosen in Settings.
@@ -94,6 +97,7 @@ public struct StatusText: Sendable {
         snoozeActionTitle = "Snooze \(kind)"
         snoozeActionSubtitle = timer.snoozeLength.map { "Back in \(DurationDraft.title(Int($0)))" }
             ?? "Waits for working hours"
+        snoozeChoicesTitle = "Snooze \(kind) For"
     }
 
     /// What a meeting or an app in front that holds breaks is doing, such as "Discord is using the mic", "Mic in use",

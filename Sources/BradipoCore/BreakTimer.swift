@@ -38,7 +38,7 @@ public struct BreakTimer: Sendable {
     public static let defaultLongBreakDuration: TimeInterval = 5 * 60
     public static let defaultShortBreaksBeforeLongBreak = 3
     public static let defaultSnoozeDuration: TimeInterval = 120
-    /// The snooze lengths that Settings lists, and that the banner offers for one snooze.
+    /// The snooze lengths that Settings lists, and that the banner and the menu offer for one snooze.
     public static let snoozePresets: [TimeInterval] = [20, 60, 120, 300, 600]
 
     public var phase: BreakPhase { activeBreak == nil ? .working : .resting }
@@ -77,15 +77,16 @@ public struct BreakTimer: Sendable {
     private func snoozeLength(for length: TimeInterval) -> TimeInterval? {
         outsideWorkingHours ? nil : min(length, workDuration)
     }
-    /// The lengths that the banner offers to snooze a break for, shortest first: `snoozeLength`, and the presets that
-    /// are no longer than the work interval, which is as long as a snooze lasts. There's none outside working hours,
-    /// where no snooze has a length.
+    /// The lengths that the banner and the menu offer to snooze a break for, shortest first: `snoozeLength`, and the
+    /// presets that are no longer than the work interval, which is as long as a snooze lasts. There's none outside
+    /// working hours, where no snooze has a length.
     public var snoozeChoices: [TimeInterval] {
         guard let snoozeLength else { return [] }
         return Set(Self.snoozePresets.filter { $0 <= workDuration } + [snoozeLength]).sorted()
     }
     /// Whether there's a choice of snooze lengths: one besides `snoozeLength`, for the arrow on the banner's snooze
-    /// button to offer. A work interval shorter than every other preset leaves none.
+    /// button and the item below the menu's snooze action to offer. A work interval shorter than every other preset
+    /// leaves none.
     public var hasSnoozeChoice: Bool { snoozeChoices.count > 1 }
     /// Whether the work countdown is running down to a break of the kind that was snoozed, which is next. A countdown
     /// that starts over, as after time away, ends the snooze, and so does a break that starts.

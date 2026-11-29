@@ -2070,13 +2070,25 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     var timer = BreakTimer(workDuration: 60, breakDuration: 10, snoozeDuration: 20, now: 0)
     timer.startBreak(at: 0, activity: .active)
     timer.tick(at: 5, activity: .active, withinWorkingHours: false)
-    // The banner offers no lengths now, but a click on one can land just after the hours end.
+    // Neither the banner nor the menu offers lengths now, but a click on one can land just after the hours end.
     timer.snoozeBreak(for: 30, at: 6)
     #expect(timer.phase == .working)
     #expect(!timer.isSnoozed)
     #expect(timer.remainingSeconds == 60)
     // Stopping the break would leave all of that too, with the break counted: two short breaks to go, not three.
     #expect(timer.shortBreaksRemaining == 3)
+}
+
+@Test func aBreakThatEndedCannotBeSnoozedForALengthChosenBefore() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, snoozeDuration: 60, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.tick(at: 10, activity: .active)
+    // The menu's list of lengths can stay open as the break runs its full length.
+    timer.snoozeBreak(for: 20, at: 11)
+    #expect(!timer.isSnoozed)
+    // The work interval that the break's end started goes on, rather than one of 20 seconds.
+    timer.tick(at: 11, activity: .active)
+    #expect(timer.remainingSeconds == 59)
 }
 
 @Test func theBannerOffersThePresetSnoozeLengths() {
