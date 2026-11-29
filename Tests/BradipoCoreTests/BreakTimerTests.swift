@@ -180,13 +180,13 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
     #expect(timer.isBreakDue(at: 20.25))
     // The game can quit unreported (see `timeUntilNextTick`), so only this recheck then starts the held break, within
     // about a second.
-    #expect(timer.timeUntilNextTick == 1)
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == 1)
     // It keeps rechecking for as long as the game stays in front. Check it's still held: a break that had just started
     // would also tick after a second.
     timer.tick(at: 21, activity: .appInFront("Factorio"))
     #expect(timer.pauseReason == .appInFront("Factorio"))
     #expect(timer.isBreakDue(at: 21.25))
-    #expect(timer.timeUntilNextTick == 1)
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == 1)
 }
 
 @Test func aBreakThatAnAppInFrontHeldGoesOnWaitingForAnotherAppThatHoldsBreaks() {
@@ -237,14 +237,14 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     timer.tick(at: 7, activity: .active)
     timer.setManuallyPaused(manuallyPaused, at: 7)
     timer.tick(at: 8, activity: .unavailable)
-    #expect(timer.timeUntilNextTick == nil)
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == nil)
 
     // Wake is the first sample after a long absence, even if manual pause
     // took precedence over the away message in the menu.
     timer.tick(at: 3608, activity: .active)
     #expect(timer.remainingSeconds == 20)
     // Only the countdown needs a timer. Resuming from the menu ticks on its own.
-    #expect(timer.timeUntilNextTick == (manuallyPaused ? nil : 1))
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == (manuallyPaused ? nil : 1))
     timer.tick(at: 3609, activity: .active)
     #expect(timer.remainingSeconds == (manuallyPaused ? 20 : 19))
 }
@@ -970,12 +970,12 @@ func aNightAwayOutsideWorkingHoursCanCountAsTheLongBreak(withinWorkingHoursOnRet
     #expect(timer.pauseReason == .meeting)
     // A call can end without a device notification (see `timeUntilNextTick`), so only this poll then starts the held
     // break, within about a second.
-    #expect(timer.timeUntilNextTick == 1)
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == 1)
     // It keeps polling for as long as the call goes on. Check it's still held: a break that had just started would
     // also tick after a second.
     timer.tick(at: 21, activity: .meeting)
     #expect(timer.pauseReason == .meeting)
-    #expect(timer.timeUntilNextTick == 1)
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == 1)
 }
 
 /// What the app shows after a tick, apart from whether the menu can start a break.
@@ -986,7 +986,8 @@ private struct Shown: Equatable {
     let shortBreaksRemaining: Int
     let remainingSeconds: Int
     let pauseReason: PauseReason?
-    let timeUntilNextTick: TimeInterval?
+    /// For each choice of when the menu bar shows the countdown.
+    let timesUntilNextTick: [TimeInterval?]
 
     init(_ timer: BreakTimer, after transition: BreakTransition?) {
         self.transition = transition
@@ -995,7 +996,7 @@ private struct Shown: Equatable {
         shortBreaksRemaining = timer.shortBreaksRemaining
         remainingSeconds = timer.remainingSeconds
         pauseReason = timer.pauseReason
-        timeUntilNextTick = timer.timeUntilNextTick
+        timesUntilNextTick = MenuBarCountdown.allCases.map { timeUntilNextTick(of: timer, countdown: $0) }
     }
 }
 
@@ -1117,8 +1118,9 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     #expect(timer.tick(at: 600, activity: .active, withinWorkingHours: false) == nil)
     #expect(timer.phase == .working)
     #expect(timer.remainingSeconds == 20)
-    // Nothing needs to tick. The app wakes when the hours begin.
-    #expect(timer.timeUntilNextTick == nil)
+    // Nothing needs to tick before the hours begin, which the app wakes for.
+    #expect(timeUntilNextTick(of: timer, countdown: .always, at: moment("2026-11-30T17:00:00+01:00"),
+                              boundary: moment("2026-12-01T09:00:00+01:00")) == 16 * 3600 as TimeInterval)
 }
 
 @Test func aFreshWorkIntervalStartsWhenWorkingHoursBegin() {
@@ -1128,7 +1130,7 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     // The hour outside them doesn't count toward the interval.
     #expect(timer.pauseReason == nil)
     #expect(timer.remainingSeconds == 20)
-    #expect(timer.timeUntilNextTick == 1)
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == 1)
     timer.tick(at: 3601, activity: .active)
     #expect(timer.remainingSeconds == 19)
     #expect(timer.tick(at: 3620, activity: .active) == .started)
@@ -1144,7 +1146,9 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     #expect(timer.tick(at: 25, activity: .active, withinWorkingHours: false) == .finished)
     #expect(timer.pauseReason == .outsideWorkingHours)
     #expect(timer.remainingSeconds == 20)
-    #expect(timer.timeUntilNextTick == nil)
+    // Once the break is over, nothing needs to tick before the hours begin again, which the app wakes for.
+    #expect(timeUntilNextTick(of: timer, countdown: .always, at: moment("2026-11-30T17:00:00+01:00"),
+                              boundary: moment("2026-12-01T09:00:00+01:00")) == 16 * 3600 as TimeInterval)
 }
 
 @Test func aBreakThatAMeetingHoldsAsWorkingHoursEndIsDropped() {
@@ -1200,8 +1204,8 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     timer.resumeIfPauseEnded(by: moment("2026-11-30T14:59:59+01:00"), at: 15)
     timer.tick(at: 15, activity: .active)
     #expect(timer.pauseReason == .manual)
-    // Nothing needs to tick. The app wakes when the pause ends.
-    #expect(timer.timeUntilNextTick == nil)
+    // Nothing needs to tick before the pause ends, a second later, which the app wakes for.
+    #expect(timeUntilNextTick(of: timer, countdown: .always, at: moment("2026-11-30T14:59:59+01:00")) == 1)
 
     timer.resumeIfPauseEnded(by: moment("2026-11-30T15:00:00+01:00"), at: 16)
     timer.tick(at: 16, activity: .active)

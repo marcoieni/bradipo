@@ -1,0 +1,237 @@
+import BradipoCore
+import Foundation
+import Testing
+
+/// The moment the wall clock reads for a tick, unless a test says otherwise: Monday 30 November 2026 at 14:00 in Rome.
+let tickDate = moment("2026-11-30T14:00:00+01:00")
+
+/// How long the app waits after the last tick of `timer` before it ticks again, as the menu bar shows the countdown by
+/// `countdown`. The menu is closed and VoiceOver is off unless they're given. The wall clock reads `date` for the tick,
+/// and `boundary` is the next working-hours boundary, which there's none of while reminders run at all hours.
+///
+/// A time it's compared with is written `as TimeInterval` when it's a product such as `15 * 60`: `#expect` would
+/// otherwise compute it as an `Int`, which never equals the optional `TimeInterval`.
+func timeUntilNextTick(of timer: BreakTimer, countdown: MenuBarCountdown, menuIsOpen: Bool = false,
+                       voiceOverIsRunning: Bool = false, at date: Date = tickDate,
+                       boundary: Date? = nil) -> TimeInterval? {
+    timer.timeUntilNextTick(menuBarCountdown: countdown, menuIsOpen: menuIsOpen, voiceOverIsRunning: voiceOverIsRunning,
+                            at: date, nextWorkingHoursBoundary: boundary)
+}
+
+/// The 20-minute work interval that bradipo starts with, when `seconds` of it are left.
+private func workInterval(left seconds: TimeInterval) -> BreakTimer {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 20 * 60 - seconds, activity: .active)
+    return timer
+}
+
+@Test func alwaysTheCountdownTicksWithEachSecondItShows() {
+    // A quarter of a second after the menu bar shows 15:00, it shows 14:59.
+    #expect(timeUntilNextTick(of: workInterval(left: 15 * 60 - 0.75), countdown: .always) == 0.25)
+}
+
+@Test func neverTheAppSleepsUntilTheBreakComesDue() {
+    // The sloth shows nothing that changes before the break, so the next tick is the one that starts it, at the
+    // moment it comes due.
+    #expect(timeUntilNextTick(of: workInterval(left: 15 * 60 - 0.75), countdown: .never) == 15 * 60 - 0.75)
+}
+
+@Test func neverABreakTicksWithEachSecondOfTheBanner() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.tick(at: 5.25, activity: .active)
+    // The banner counts down whatever the menu bar shows: from 0:15 to 0:14 in three quarters of a second.
+    #expect(timeUntilNextTick(of: timer, countdown: .never) == 0.75)
+}
+
+@Test func neverTheOpenMenuTicksWithEachSecondOfItsFirstLine() {
+    // The first line says how much time is left, and keeps counting while the menu is open.
+    #expect(timeUntilNextTick(of: workInterval(left: 15 * 60 - 0.75), countdown: .never, menuIsOpen: true) == 0.25)
+}
+
+@Test func neverVoiceOverTicksWithEachSecondOfTheTimeLeft() {
+    // VoiceOver reads the time left for the sloth, and it can read it at any moment.
+    #expect(timeUntilNextTick(of: workInterval(left: 15 * 60 - 0.75), countdown: .never, voiceOverIsRunning: true)
+        == 0.25)
+}
+
+@Test func nearBreaksTheAppSleepsUntilTheCountdownComesIn() {
+    // 14 minutes from now, a minute is left.
+    #expect(timeUntilNextTick(of: workInterval(left: 15 * 60), countdown: .nearBreaks) == 14 * 60 as TimeInterval)
+}
+
+@Test func nearBreaksTheCountdownComesInOnTheTickThatWakesForIt() {
+    var timer = workInterval(left: 15 * 60)
+    #expect(timeUntilNextTick(of: timer, countdown: .nearBreaks) == 14 * 60 as TimeInterval)
+    timer.tick(at: 5 * 60 + 14 * 60, activity: .active)
+    // The tick finds the countdown in the menu bar, reading 1:00 as it comes in, rather than a second into the
+    // minute.
+    #expect(MenuBarCountdown.nearBreaks.isShown(for: timer))
+    #expect(timer.formattedRemainingTime == "01:00")
+    // From there, it ticks with each second it shows.
+    #expect(timeUntilNextTick(of: timer, countdown: .nearBreaks) == 1)
+}
+
+@Test func nearBreaksTheLastMinuteTicksWithEachSecondItShows() {
+    // A quarter of a second after the menu bar shows 00:30, it shows 00:29.
+    #expect(timeUntilNextTick(of: workInterval(left: 30 - 0.75), countdown: .nearBreaks) == 0.25)
+}
+
+@Test func neverASnoozeSleepsUntilItsBreak() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 2 * 60,
+                           now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.snoozeBreak(at: 5)
+    #expect(timer.isSnoozed)
+    // The countdown runs down to the snoozed break as it does to any other, with nothing to show before it.
+    #expect(timeUntilNextTick(of: timer, countdown: .never) == 2 * 60 as TimeInterval)
+}
+
+@Test func nearBreaksASnoozeSleepsUntilTheCountdownComesIn() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 2 * 60,
+                           now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.snoozeBreak(at: 5)
+    #expect(timer.isSnoozed)
+    // The snoozed break is 2 minutes away, so the countdown comes in after the first of them.
+    #expect(timeUntilNextTick(of: timer, countdown: .nearBreaks) == 60)
+}
+
+@Test func neverABreakThatAMeetingHoldsRechecksEverySecond() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 20 * 60, activity: .meeting)
+    #expect(timer.pauseReason == .meeting)
+    // Only this poll starts the break when a call ends without a device notification, so it goes on with the sloth
+    // in the countdown's place too.
+    #expect(timeUntilNextTick(of: timer, countdown: .never) == 1)
+}
+
+@Test func neverABreakThatAnAppInFrontHoldsRechecksEverySecond() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 20 * 60, activity: .appInFront("Factorio"))
+    #expect(timer.pauseReason == .appInFront("Factorio"))
+    // The game can quit unreported, so only this recheck then starts the held break, with the sloth in the
+    // countdown's place too.
+    #expect(timeUntilNextTick(of: timer, countdown: .never) == 1)
+}
+
+@Test func neverTheEndOfWorkingHoursWakesTheAppWhenItComesBeforeTheBreak() {
+    // At 16:55, with the hours ending at 17:00, the countdown starts over 5 minutes from now rather than run out in 15.
+    #expect(timeUntilNextTick(of: workInterval(left: 15 * 60), countdown: .never,
+                              at: moment("2026-11-30T16:55:00+01:00"), boundary: moment("2026-11-30T17:00:00+01:00"))
+        == 5 * 60 as TimeInterval)
+    // At 14:00, the break comes due before the hours end.
+    #expect(timeUntilNextTick(of: workInterval(left: 15 * 60), countdown: .never,
+                              at: moment("2026-11-30T14:00:00+01:00"), boundary: moment("2026-11-30T17:00:00+01:00"))
+        == 15 * 60 as TimeInterval)
+}
+
+@Test func nearBreaksTheEndOfWorkingHoursWakesTheAppWhenItComesBeforeTheCountdown() {
+    // At 16:55, with the hours ending at 17:00, the countdown starts over before its last minute.
+    #expect(timeUntilNextTick(of: workInterval(left: 15 * 60), countdown: .nearBreaks,
+                              at: moment("2026-11-30T16:55:00+01:00"), boundary: moment("2026-11-30T17:00:00+01:00"))
+        == 5 * 60 as TimeInterval)
+}
+
+@Test func outsideWorkingHoursTheAppSleepsUntilTheyBegin() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 0, activity: .active, withinWorkingHours: false)
+    #expect(timer.pauseReason == .outsideWorkingHours)
+    // At 17:00, the hours begin again on Tuesday at 9:00, 16 hours later, whatever the menu bar shows.
+    let evening = moment("2026-11-30T17:00:00+01:00")
+    let tuesdayMorning = moment("2026-12-01T09:00:00+01:00")
+    #expect(timeUntilNextTick(of: timer, countdown: .always, at: evening, boundary: tuesdayMorning)
+        == 16 * 3600 as TimeInterval)
+    #expect(timeUntilNextTick(of: timer, countdown: .never, at: evening, boundary: tuesdayMorning)
+        == 16 * 3600 as TimeInterval)
+    // The countdown stands still, so neither the open menu nor VoiceOver needs a tick before then.
+    #expect(timeUntilNextTick(of: timer, countdown: .never, menuIsOpen: true, voiceOverIsRunning: true, at: evening,
+                              boundary: tuesdayMorning) == 16 * 3600 as TimeInterval)
+}
+
+@Test func aTimedPauseSleepsUntilItEnds() {
+    var timer = workInterval(left: 15 * 60)
+    timer.setManuallyPaused(true, until: moment("2026-11-30T15:00:00+01:00"), at: 5 * 60)
+    // At 14:00, the pause ends an hour later, whatever the menu bar shows.
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == 3600)
+    #expect(timeUntilNextTick(of: timer, countdown: .never) == 3600)
+    // The countdown stands still, so neither the open menu nor VoiceOver needs a tick before then.
+    #expect(timeUntilNextTick(of: timer, countdown: .never, menuIsOpen: true, voiceOverIsRunning: true) == 3600)
+    // With the hours ending at 14:30, the app wakes then too, as that starts the paused countdown over.
+    #expect(timeUntilNextTick(of: timer, countdown: .never, boundary: moment("2026-11-30T14:30:00+01:00")) == 1800)
+}
+
+@Test func aPauseUntilResumedSleepsUntilWorkingHoursBeginOrEnd() {
+    var timer = workInterval(left: 15 * 60)
+    timer.setManuallyPaused(true, at: 5 * 60)
+    // Resuming from the menu ticks on its own, so without working hours nothing comes due.
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == nil)
+    #expect(timeUntilNextTick(of: timer, countdown: .never) == nil)
+    // With the hours ending at 17:00, the app wakes then, as that starts the paused countdown over.
+    #expect(timeUntilNextTick(of: timer, countdown: .never, boundary: moment("2026-11-30T17:00:00+01:00"))
+        == 3 * 3600 as TimeInterval)
+}
+
+@Test func aCountdownThatTicksEverySecondDoesNotLookForTheNextWorkingHoursBoundary() {
+    // Finding the boundary goes through two weeks of working hours, which the app would otherwise do every second.
+    var lookups = 0
+    func boundary() -> Date? {
+        lookups += 1
+        return moment("2026-11-30T14:05:00+01:00")
+    }
+    let timer = workInterval(left: 15 * 60)
+    #expect(timer.timeUntilNextTick(menuBarCountdown: .always, menuIsOpen: false, voiceOverIsRunning: false,
+                                    at: tickDate, nextWorkingHoursBoundary: boundary()) == 1)
+    #expect(lookups == 0)
+    // The sloth in the countdown's place does need it, to wake as the hours end.
+    #expect(timer.timeUntilNextTick(menuBarCountdown: .never, menuIsOpen: false, voiceOverIsRunning: false,
+                                    at: tickDate, nextWorkingHoursBoundary: boundary()) == 5 * 60 as TimeInterval)
+    #expect(lookups == 1)
+}
+
+/// Ticks bradipo's first 20-minute work interval and its 20-second break as the app does, with the menu closed and
+/// VoiceOver off, at each moment that `timeUntilNextTick` asks for. It stops as the break runs its full length, and
+/// returns how many times the app woke for a tick, and when the break started.
+private func wakesForAWorkIntervalAndItsBreak(countdown: MenuBarCountdown)
+    -> (wakes: Int, breakStart: TimeInterval?) {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    // The countdown starts with a tick, which isn't a wake.
+    timer.tick(at: 0, activity: .active)
+    var now: TimeInterval = 0
+    var breakStart: TimeInterval?
+    // Far more wakes than a tick every second would take, so a schedule that stalls fails rather than hangs.
+    for wakes in 1...10_000 {
+        guard let delay = timeUntilNextTick(of: timer, countdown: countdown) else { break }
+        now += delay
+        switch timer.tick(at: now, activity: .active) {
+        case .started: breakStart = now
+        case .finished: return (wakes, breakStart)
+        case nil: break
+        }
+    }
+    // The app would never tick again, or not before many more wakes than these.
+    return (.max, breakStart)
+}
+
+@Test func alwaysTheAppWakesEverySecondOfAWorkIntervalAndItsBreak() {
+    // 1,200 seconds of work and 20 of the break, as before the sloth could take the countdown's place.
+    let always = wakesForAWorkIntervalAndItsBreak(countdown: .always)
+    #expect(always.wakes == 1220)
+    #expect(always.breakStart == 20 * 60 as TimeInterval)
+}
+
+@Test func nearBreaksTheAppWakesForTheLastMinuteAndEachSecondOfItAndOfTheBreak() {
+    // One wake as the countdown comes in, 60 for the seconds of the last minute, and 20 for those of the break.
+    let nearBreaks = wakesForAWorkIntervalAndItsBreak(countdown: .nearBreaks)
+    #expect(nearBreaks.wakes == 81)
+    // The break isn't late for the long sleep before it.
+    #expect(nearBreaks.breakStart == 20 * 60 as TimeInterval)
+}
+
+@Test func neverTheAppWakesForTheBreakAndEachSecondOfIt() {
+    // One wake as the break comes due, and 20 for the seconds of the banner.
+    let never = wakesForAWorkIntervalAndItsBreak(countdown: .never)
+    #expect(never.wakes == 21)
+    // The break isn't late for the long sleep before it.
+    #expect(never.breakStart == 20 * 60 as TimeInterval)
+}
