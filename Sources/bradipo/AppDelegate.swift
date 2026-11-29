@@ -12,6 +12,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let takeBreak = NSMenuItem()
     /// Shown during a break.
     private let snooze = NSMenuItem(title: "", action: #selector(snoozeBreak(_:)), keyEquivalent: "")
+    /// Shown during a break while there's another length to snooze it for. Its submenu lists the lengths, as the arrow
+    /// on the banner does, for someone who uses the keyboard, which the banner can't take.
+    private let snoozeFor = NSMenuItem(title: "", action: nil, keyEquivalent: "")
+    private let snoozeLengths = NSMenu()
     private let takeLongBreak = NSMenuItem(title: "Take a Long Break", action: #selector(startBreak(_:)),
                                            keyEquivalent: "")
     private let resume = NSMenuItem(title: "Resume Reminders", action: #selector(resumeReminders), keyEquivalent: "")
@@ -305,6 +309,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(takeBreak)
         snooze.target = self
         menu.addItem(snooze)
+        snoozeLengths.delegate = self
+        snoozeFor.submenu = snoozeLengths
+        menu.addItem(snoozeFor)
         takeLongBreak.target = self
         menu.addItem(takeLongBreak)
         menu.addItem(withTitle: "Restart Timer", action: #selector(restartTimer), keyEquivalent: "").target = self
@@ -317,6 +324,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
+        // The list of lengths opens from the menu, whose ticks keep the timer up to date.
+        if menu === snoozeLengths {
+            listSnoozeLengths()
+            return
+        }
         // The tick reads the camera and microphone because `isOpeningOrTrackingMenu` is set, unless time away or an
         // app in front settles the sample first. While the menu is closed, ticks that can't start a break leave them
         // unread, which could leave a break action enabled during a call.
@@ -446,6 +458,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         snooze.isHidden = !clock.canSnooze
         snooze.title = text.snoozeActionTitle
         snooze.subtitle = text.snoozeActionSubtitle
+        snoozeFor.isHidden = !clock.canSnooze || !clock.hasSnoozeChoice
+        snoozeFor.title = text.snoozeChoicesTitle
         // While a long break is next, the break action already offers it.
         takeLongBreak.isHidden = resting || !clock.longBreaksEnabled || clock.breakKind == .long
         takeLongBreak.subtitle = text.longBreakActionSubtitle
@@ -547,11 +561,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         snoozeBreak(for: nil)
     }
 
-    /// Snoozes the break for `length`, as the banner's menu asks, or for the snooze length set. The timer turns a
-    /// snooze down for a break that has run out, which the tick then finishes as usual.
+    /// Snoozes the break for the length that the chosen item holds as its tag, in seconds. The submenu can outlive its
+    /// item: AppKit leaves it open as the item hides, when the break ends or working hours do. A length that's no longer
+    /// offered then is turned down with a beep, as a pause's end that has gone by is, rather than doing nothing or having
+    /// the break wait for working hours.
+    @objc private func snoozeBreakForLength(_ sender: NSMenuItem) {
+        let length = TimeInterval(sender.tag)
+        // `snoozeChoices` lists lengths between breaks too.
+        guard clock.canSnooze, clock.snoozeChoices.contains(length) else {
+            NSSound.beep()
+            return
+        }
+        snoozeBreak(for: length)
+    }
+
+    /// Snoozes the break for `length`, as the banner's menu or the menu's list of lengths asks, or for the snooze
+    /// length set. The timer turns a snooze down for a break that has run out, which the tick then finishes as usual.
     private func snoozeBreak(for length: TimeInterval?) {
         clock.snoozeBreak(for: length, at: now)
         tick()
+    }
+
+    /// Lists the lengths to snooze the break for under `snoozeFor`, as the arrow on the banner does, with the snooze
+    /// length set checked: the snooze action uses that one, and Settings changes it. It runs as the submenu opens, not
+    /// with the render, which runs every second while the submenu is open: an item made again under the pointer could
+    /// lose its highlight.
+    private func listSnoozeLengths() {
+        snoozeLengths.removeAllItems()
+        for length in clock.snoozeChoices {
+            let item = snoozeLengths.addItem(withTitle: DurationDraft.title(Int(length)),
+                                             action: #selector(snoozeBreakForLength(_:)), keyEquivalent: "")
+            item.target = self
+            item.tag = Int(length)
+            item.state = length == clock.snoozeLength ? .on : .off
+        }
     }
 
     /// On macOS 27.2, bradipo's request to take the keyboard from the app in front is granted when it's made right
