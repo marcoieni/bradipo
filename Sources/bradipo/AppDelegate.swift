@@ -386,7 +386,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         pauseStatus.isHidden = reason == nil
         pauseStatus.title = reason ?? ""
-        takeBreak.title = resting ? "Stop \(clock.breakKind.title.lowercased())" : "Take a \(clock.breakKind.title.capitalized)"
+        takeBreak.title = resting ? "Stop \(clock.breakKind.title.capitalized)" : "Take a \(clock.breakKind.title.capitalized)"
         takeBreak.subtitle = breakActionSubtitle
         takeBreak.action = resting ? #selector(endBreak) : #selector(startBreak(_:))
         takeBreak.isEnabled = resting || clock.canStartBreak
