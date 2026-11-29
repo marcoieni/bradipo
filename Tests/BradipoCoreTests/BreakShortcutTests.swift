@@ -198,9 +198,9 @@ final class BreakShortcutCommandTests {
     @Test func aListThatDoesNotAnswerIsStopped() throws {
         // Settings starts no list while one is under way, so a command that never answered would keep it from ever
         // listing the shortcuts again. The stand-in ignores SIGTERM, so only a signal that it can't ignore stops it.
-        // It waits in short sleeps, as a long one would go on after the stand-in is killed and hold its pipes open,
-        // which the list reads to their end. It gives up after some 30 seconds, so a regression doesn't leave it
-        // running, but the test has failed by then.
+        // It waits in short sleeps, so that nothing it started outlives it for long, as a long `sleep` would go on
+        // after the stand-in is killed. It gives up after some 30 seconds, so a regression doesn't leave it running,
+        // but the test has failed by then.
         let listed = try listToTheEnd("""
             trap '' TERM
             i=0
@@ -221,6 +221,42 @@ final class BreakShortcutCommandTests {
             """, timeout: 0.5)
         let tookTooLong = "shortcuts didn't list the shortcuts within 0.5 seconds."
         #expect(throws: BreakShortcut.Failure(errorDescription: tookTooLong)) { try listed.get() }
+    }
+
+    @Test func aListThatTimesOutDoesNotWaitForWhatItsCommandStarted() throws {
+        // A program that the command starts gets its pipes as well, and can hold them open after the command is gone.
+        // The list reads the pipes to their end, which would then come only as that program ends, here after some 5
+        // seconds. The stand-in starts such a program and then waits to be killed, as one that never answers would.
+        // It's killed at the deadline, so its own wait never ends the list. Before it waits, it writes down its own
+        // process identifier, which `exec` keeps, and then the program's, so that the test can look for each.
+        let record = folder.appending(path: "record").path
+        let started = ContinuousClock.now
+        let listed = try listToTheEnd("""
+            sleep 5 &
+            echo "$$ $!" > '\(record)'
+            exec sleep 30
+            """, timeout: 0.5)
+        let tookTooLong = "shortcuts didn't list the shortcuts within 0.5 seconds."
+        #expect(throws: BreakShortcut.Failure(errorDescription: tookTooLong)) { try listed.get() }
+        // Settings starts no list while one is under way, so the deadline has to end the list, not only its command.
+        // The bound leaves time for a busy machine, and is still well short of the program's end.
+        #expect(ContinuousClock.now - started < .seconds(2.5))
+        let identifiers = try String(contentsOfFile: record, encoding: .utf8).split(whereSeparator: \.isWhitespace)
+            .compactMap { pid_t($0) }
+        try #require(identifiers.count == 2)
+        let (command, program) = (identifiers[0], identifiers[1])
+        // The list ends only once its command has, so that Settings never has two running. `Process` calls the
+        // termination handler only once it has reaped the command, so not even a zombie is left for `kill` to find.
+        // `errno` is read before `#expect`, which could change it.
+        let commandIsGone = kill(command, 0) == -1 && errno == ESRCH
+        #expect(commandIsGone)
+        // The program is still running, so the pipes were still open as the list came back. Had it ended sooner, they
+        // would have closed with it, and the test could pass with a list that waits for them.
+        #expect(kill(program, 0) == 0)
+        // While the program still holds the first list's pipes, which are left to close as it ends, the next list
+        // has pipes of its own and works.
+        let listedAgain = try listToTheEnd("echo 'Pause Music (3)'")
+        #expect(try listedAgain.get().map(\.name) == ["Pause Music"])
     }
 
     @Test func aListThatFailsThrowsWhatTheCommandSaid() throws {

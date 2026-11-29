@@ -50,6 +50,11 @@ public enum BreakScript {
         process.standardInput = FileHandle.nullDevice
         process.standardOutput = FileHandle.nullDevice
         process.standardError = FileHandle.nullDevice
+        // Without a termination handler, `Process` announces the exit on the run loop of the thread that started the
+        // script, which keeps it until that run loop runs or the thread ends. The app starts scripts on a dispatch
+        // queue, whose thread does neither while it's busy, so scripts that had run could pile up in memory. Any
+        // handler, even one that does nothing, lets each go once it has exited.
+        process.terminationHandler = { _ in }
         try process.run()
         return process
     }
