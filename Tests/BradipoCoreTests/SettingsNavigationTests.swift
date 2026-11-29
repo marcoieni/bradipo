@@ -107,7 +107,7 @@ private typealias Place = SettingsSearch.Place
     #expect(navigation.selection == Place(section: .meetings))
     // The sidebar lists the sections again, not the results of a search for spaces.
     #expect(navigation.settings.isEmpty)
-    #expect(navigation.sections.count == 7)
+    #expect(navigation.sections.map(\.place.section) == SettingsSection.allCases)
 }
 
 @Test func typingMoreAfterAChoiceShowsTheNewBestMatchButGoesBackToTheChoice() {
@@ -124,7 +124,7 @@ private typealias Place = SettingsSearch.Place
 @Test func withoutASearchTheSidebarListsEverySection() {
     let navigation = SettingsNavigation()
     #expect(navigation.sections.map(\.place.section)
-        == [.rhythm, .workingHours, .breakScreen, .sounds, .meetings, .apps, .general])
+        == [.rhythm, .workingHours, .breakScreen, .sounds, .automation, .meetings, .apps, .general])
     #expect(navigation.settings.isEmpty)
 }
 

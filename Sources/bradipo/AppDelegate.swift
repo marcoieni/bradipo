@@ -42,6 +42,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// A link can come from a web page, which could open it again and again, so one that's turned away is noted here
     /// rather than in an alert.
     private let linkLog = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.marcoieni.bradipo", category: "links")
+    /// A break can start or end while nobody is at the Mac to read an alert, so a script that can't be run is noted
+    /// here, without a beep. Its row in Settings says when its file is missing or isn't executable.
+    private let scriptLog = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.marcoieni.bradipo",
+                                   category: "scripts")
+    /// Starts the scripts off the main thread, one after the other, so they start in the order of their events.
+    private let scriptQueue = DispatchQueue(label: "com.marcoieni.bradipo.scripts")
     /// Drawn over the countdown's colon, or over the sloth in the countdown's place, while reminders are paused or it's
     /// outside working hours. It's a subview because AppKit places an `.imageOverlaps` button image without the status
     /// item's padding, so it lands left of the digits, and a wide image shifts the digits instead.
@@ -92,9 +98,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
     private let calendar = Calendar.autoupdatingCurrent
     private var clock: BreakTimer {
-        // Whatever sets or ends a timed pause, its end is saved for the next launch.
         didSet {
+            // Whatever sets or ends a timed pause, its end is saved for the next launch.
             if clock.pauseEnd != oldValue.pauseEnd { defaults.set(clock.pauseEnd, forKey: DefaultsKey.pauseEnd) }
+            // Whatever starts or ends a break, its script runs: a tick, the menu, the banner, a link or time away.
+            // Every call that changes the timer comes through here on its own, which is what `BreakEvent` compares.
+            if let event = BreakEvent(from: oldValue, to: clock) { runScript(for: event) }
         }
     }
     private var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
@@ -471,6 +480,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         ])
     }
 
+    /// Runs the file chosen in Settings for a break that starts or ends, if there's one, and doesn't wait for it.
+    /// Unlike the sounds and the announcement, it marks every start and end. Quitting bradipo during a break ends
+    /// nothing, so the end script doesn't run then.
+    private func runScript(for event: BreakEvent) {
+        guard let path = defaults.string(forKey: event.scriptKey), !path.isEmpty else { return }
+        scriptQueue.async { [scriptLog] in
+            do {
+                try BreakScript.run(atPath: path, for: event)
+            } catch {
+                scriptLog.error("""
+                    Couldn't run \(path, privacy: .private): \(error.localizedDescription, privacy: .public)
+                    """)
+            }
+        }
+    }
+
     @objc private func startBreak(_ sender: NSMenuItem) {
         startBreak(long: sender === takeLongBreak)
     }
@@ -632,6 +657,16 @@ private extension BreakTimer {
 extension BreakKind {
     /// Where Settings saves the phrases the banner shows for this kind of break.
     var phrasesKey: String { self == .short ? DefaultsKey.shortBreakPhrases : DefaultsKey.longBreakPhrases }
+}
+
+private extension BreakEvent {
+    /// Where Settings saves the path of the file that runs for this event.
+    var scriptKey: String {
+        switch self {
+        case .started: DefaultsKey.breakStartScript
+        case .ended: DefaultsKey.breakEndScript
+        }
+    }
 }
 
 extension NSAttributedString {

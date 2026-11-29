@@ -21,6 +21,10 @@ enum DefaultsKey {
     /// `BreakSound` playing its default.
     static let breakStartSoundName = "breakStartSoundName"
     static let breakEndSoundName = "breakEndSoundName"
+    /// The path of the file that runs as a break starts or ends. Empty or absent until one is chosen, which runs
+    /// nothing.
+    static let breakStartScript = "breakStartScript"
+    static let breakEndScript = "breakEndScript"
     static let deferBreaksDuringMeetings = "pauseDuringMeetings"
     static let cameraHoldsBreaks = "cameraHoldsBreaks"
     static let ignoredMeetingApps = "ignoredMeetingApps"

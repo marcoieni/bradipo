@@ -170,6 +170,13 @@ private func highlights(of query: String, in title: String) -> [String]? {
         == [.shortBreakPhrases, .longBreakPhrases])
 }
 
+@Test func searchFindsTheScriptsByOtherWordsForThem() {
+    // Someone with a shell command to run, or who knows such a script as a hook, might not look for "script".
+    #expect(SettingsSearch.results(for: "shell").settings.map(\.place.setting) == [.startScript, .endScript])
+    #expect(SettingsSearch.results(for: "command").settings.map(\.place.setting) == [.startScript, .endScript])
+    #expect(SettingsSearch.results(for: "hook").settings.map(\.place.setting) == [.startScript, .endScript])
+}
+
 @Test func searchFindsTheSnoozeSettingsByOtherWordsForPuttingABreakOff() {
     // Someone looking for a way to put a break off might not think of the word "snooze".
     #expect(SettingsSearch.results(for: "postpone").settings.map(\.place.setting) == [.snoozeBreaks, .snoozeLength])

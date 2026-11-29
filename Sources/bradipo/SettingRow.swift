@@ -58,6 +58,10 @@ struct SettingRow: View {
             SoundRow(setting: setting, sound: .start)
         case .endSound:
             SoundRow(setting: setting, sound: .end)
+        case .startScript:
+            ScriptRow(setting: setting, key: DefaultsKey.breakStartScript)
+        case .endScript:
+            ScriptRow(setting: setting, key: DefaultsKey.breakEndScript)
         case .deferDuringMeetings:
             SavedToggle(setting: setting, key: DefaultsKey.deferBreaksDuringMeetings, apply: host.apply)
         case .cameraHoldsBreaks:
@@ -240,6 +244,96 @@ private struct SoundRow: View {
                 .labelsHidden()
         } label: {
             RowLabel(setting)
+        }
+    }
+}
+
+/// The file that runs for a break that starts or ends: its name, a button that chooses it, and one that removes it.
+/// A break reads the path when it runs the file, so there's nothing to apply.
+private struct ScriptRow: View {
+    let setting: Setting
+    /// Empty while no file is chosen, which runs nothing.
+    @AppStorage private var path: String
+    /// What keeps the chosen file from running. The row says it in place of its detail, as a run that fails shows
+    /// nowhere else but in the log.
+    @ViewState private var problem: BreakScript.Problem?
+    /// The look at the file that's under way. A later one takes its place, so that an answer that a slow disk gives
+    /// late can't replace a newer one.
+    @ViewState private var checking: Task<Void, Never>?
+
+    init(setting: Setting, key: String) {
+        self.setting = setting
+        _path = AppStorage(wrappedValue: "", key)
+    }
+
+    var body: some View {
+        LabeledContent {
+            // The form moves a name that's too long to fit beside the title under it, with the buttons. The stack
+            // keeps the three in a line there.
+            HStack {
+                if !path.isEmpty {
+                    Text(URL(filePath: path).lastPathComponent)
+                        .rowTextStyle(.secondary)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                        // As wide as the name, up to what fits under the title. A longer name is cut short.
+                        .frame(maxWidth: 300)
+                        .fixedSize()
+                        .help(path)
+                }
+                // Two rows have these buttons, and VoiceOver can read a button's label without its row's.
+                Button("Choose…", action: choose)
+                    .accessibilityLabel("\(setting.title), choose a file")
+                if !path.isEmpty {
+                    Button("\(setting.title), remove the file", systemImage: "minus.circle") { path = "" }
+                        .labelStyle(.iconOnly)
+                        .buttonStyle(.borderless)
+                        .help("Remove the file")
+                }
+            }
+        } label: {
+            RowLabel(setting, detail: problem?.errorDescription)
+        }
+        .onAppear(perform: check)
+        // The file can change while the window is in the background, such as with `chmod +x` in Terminal.
+        .onReceive(windowFocus) { _ in check() }
+        .onChange(of: path) {
+            // What kept the last file from running says nothing about this one, which is yet to be looked at.
+            problem = nil
+            check()
+        }
+    }
+
+    /// Any file can be chosen, also one that isn't executable yet, which the row then says.
+    private func choose() {
+        let panel = NSOpenPanel()
+        panel.message = setting.title
+        panel.prompt = "Choose"
+        // An app is a folder that the panel would offer as a file, and nothing can run one. Scripts and programs
+        // are data, which an app isn't, so this greys apps out.
+        panel.allowedContentTypes = [.data]
+        NSApp.activate()
+        if panel.runModal() == .OK, let file = panel.url { path = file.path }
+    }
+
+    /// Looks at the file off the main thread, as a disk can be slow to answer. A network share that has dropped out
+    /// would otherwise hang Settings each time its window gets the keyboard, also for someone who comes to remove
+    /// the file.
+    private func check() {
+        checking?.cancel()
+        let checked = path
+        guard !checked.isEmpty else { return }
+        checking = Task {
+            // Not in a detached task: a look that such a share holds up keeps its thread, and Swift's tasks share
+            // a few threads that no others join, so a few looks would hold up the app's other tasks, such as an
+            // update that's installing. A dispatch queue adds a thread when one is held up, up to some dozens.
+            let found = await withCheckedContinuation { answer in
+                DispatchQueue.global(qos: .userInitiated).async {
+                    answer.resume(returning: BreakScript.problem(atPath: checked))
+                }
+            }
+            // A later look cancelled this one, as did another file in the row, or none.
+            if !Task.isCancelled { problem = found }
         }
     }
 }

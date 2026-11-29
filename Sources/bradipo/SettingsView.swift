@@ -140,6 +140,7 @@ private struct SidebarLabel: View {
         case .workingHours: "briefcase.fill"
         case .breakScreen: "sparkles"
         case .sounds: "speaker.wave.2.fill"
+        case .automation: "bolt.fill"
         case .meetings: "video.fill"
         case .apps: "macwindow"
         case .general: "gearshape.fill"
@@ -152,6 +153,7 @@ private struct SidebarLabel: View {
         case .workingHours: .orange
         case .breakScreen: .purple
         case .sounds: .pink
+        case .automation: .indigo
         case .meetings: .teal
         case .apps: .blue
         case .general: .gray
