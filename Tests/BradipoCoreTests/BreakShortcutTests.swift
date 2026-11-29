@@ -91,7 +91,9 @@ final class BreakShortcutCommandTests {
     private func listToTheEnd(_ commands: String, timeout: TimeInterval = 60) throws -> Result<[Shortcut], any Error> {
         let tool = tool(commands)
         let listing = Handover<Result<[Shortcut], any Error>>()
-        DispatchQueue.global().async { listing.finish(Result { try BreakShortcut.list(tool: tool, timeout: timeout) }) }
+        // On a thread of its own rather than a dispatch queue's: with the tests running side by side on a machine with
+        // few processors, the queue can have no thread to spare for longer than the test waits.
+        Thread { listing.finish(Result { try BreakShortcut.list(tool: tool, timeout: timeout) }) }.start()
         return try #require(listing.wait(seconds: 20))
     }
 

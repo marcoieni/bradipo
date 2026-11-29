@@ -1,5 +1,4 @@
 import Foundation
-import os
 
 /// Runs the shortcut that Settings chooses for a break that starts or ends, and lists the shortcuts to choose from.
 /// Both go through the `shortcuts` command that comes with macOS, which runs a shortcut in the background, without
@@ -57,26 +56,33 @@ public enum BreakShortcut {
         process.standardOutput = output
         process.standardError = errors
         try process.run()
-        // Settings starts no list while one is under way, so a command that never answered would keep it from listing
-        // the shortcuts again until bradipo relaunches. Killed, it fails the list, and the next one tries again. It's
-        // SIGKILL, as a command can ignore SIGTERM and go on, or exit with success on it, having listed nothing.
-        let timedOut = OSAllocatedUnfairLock(initialState: false)
-        let stop = DispatchWorkItem {
-            timedOut.withLock { $0 = true }
+        // Waited for on a thread of its own, so that this one can stop waiting at the deadline. A dispatch queue's
+        // thread could be long in coming: the queues start no more threads while some dozens of theirs wait, or while
+        // as many as there are processors are busy, which happens sooner on a machine with few of them.
+        nonisolated(unsafe) var finished: (output: Data, failure: Failure?) = (Data(), nil)
+        let done = DispatchSemaphore(value: 0)
+        Thread {
+            // Written before `done` signals, and read only after it has.
+            finished = finish(process, output: output, errors: errors)
+            done.signal()
+        }.start()
+        if done.wait(timeout: .now() + timeout) == .timedOut {
+            // Settings starts no list while one is under way, so a command that never answered would keep it from
+            // listing the shortcuts again until bradipo relaunches. Killed, it fails the list, and the next one tries
+            // again. It's SIGKILL, as a command can ignore SIGTERM and go on, or exit with success on it, having listed
+            // nothing.
             if process.isRunning { kill(process.processIdentifier, SIGKILL) }
-        }
-        DispatchQueue.global().asyncAfter(deadline: .now() + timeout, execute: stop)
-        let (listed, failure) = finish(process, output: output, errors: errors)
-        stop.cancel()
-        // However the command ended, what it listed by then may be short of the shortcuts, and Settings would take
-        // the ones left out for deleted.
-        if timedOut.withLock({ $0 }) {
+            // The list ends only once its command has, as it does when the command answers in time, so that Settings
+            // never has two running.
+            done.wait()
+            // However the command ended, what it listed by then may be short of the shortcuts, and Settings would take
+            // the ones left out for deleted.
             // `String(format:)` has no locale, so the number reads as in the rest of the log's English, such as 0.5.
             let seconds = String(format: "%g", timeout)
             throw Failure(errorDescription: "shortcuts didn't list the shortcuts within \(seconds) seconds.")
         }
-        if let failure { throw failure }
-        return shortcuts(listedIn: String(decoding: listed, as: UTF8.self))
+        if let failure = finished.failure { throw failure }
+        return shortcuts(listedIn: String(decoding: finished.output, as: UTF8.self))
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 
@@ -126,7 +132,12 @@ public enum BreakShortcut {
         nonisolated(unsafe) var printed = Data()
         let reading = DispatchGroup()
         if let output {
-            DispatchQueue.global().async(group: reading) { printed = output.fileHandleForReading.readDataToEndOfFile() }
+            reading.enter()
+            // On a thread of its own rather than a dispatch queue's, which could be long in coming, as `list` explains.
+            Thread {
+                printed = output.fileHandleForReading.readDataToEndOfFile()
+                reading.leave()
+            }.start()
         }
         let said = start(of: errors.fileHandleForReading)
         reading.wait()
