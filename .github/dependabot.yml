@@ -1,0 +1,13 @@
+# Package.swift has no package dependencies, so only the actions need updating.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      # Weekly, since actions pinned to a commit SHA get no Dependabot alerts
+      # or security updates.
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"
