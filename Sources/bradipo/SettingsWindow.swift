@@ -21,7 +21,6 @@ final class SettingsWindow: NSWindow {
         super.init(contentRect: .zero, styleMask: [.titled, .closable, .fullSizeContentView],
                    backing: .buffered, defer: true)
         isReleasedWhenClosed = false
-        collectionBehavior.insert(.moveToActiveSpace)
         let content = NSHostingController(rootView: SettingsView(host: host))
         // Lets the split view put the section's title and the sidebar into the title bar, as in a SwiftUI scene.
         content.sceneBridgingOptions = [.title, .toolbars]
