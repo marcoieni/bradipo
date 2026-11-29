@@ -69,7 +69,7 @@ public struct BreakTimer: Sendable {
     }
     /// The time left as VoiceOver reads it, such as "4 minutes, 47 seconds remaining", with the units in the language
     /// of `locale`. Read out, "4:47" could pass for a time of day.
-    public func spokenRemainingTime(locale: Locale) -> String {
+    public func spokenRemainingTime(locale: Locale = .interface) -> String {
         let length = Duration.seconds(remainingSeconds).formatted(.units(allowed: [.minutes, .seconds], width: .wide)
             .locale(locale))
         return "\(length) remaining"

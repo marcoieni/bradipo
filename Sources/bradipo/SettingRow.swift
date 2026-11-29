@@ -428,26 +428,20 @@ private struct TimeOfDayPicker: View {
 private struct WorkingDays: View {
     let apply: () -> Void
     @AppStorage(DefaultsKey.workingDays) private var saved = 0
-    @Environment(\.calendar) private var regionCalendar
-    /// The region's calendar, with the names of the days in the language of the rest of the window. Its locale still
-    /// has the region, so it starts weeks on the region's first day.
-    private var calendar: Calendar {
-        var calendar = regionCalendar
-        calendar.locale = .interface
-        return calendar
-    }
+    @Environment(\.calendar) private var calendar
     private var weekdays: [Int] { (0..<7).map { (calendar.firstWeekday - 1 + $0) % 7 + 1 } }
 
     var body: some View {
-        let days = ScheduleLimits.workingDays(saved)
+        // The calendar names the days in the person's language, which could put "lun" among English words.
+        let days = ScheduleLimits.workingDays(saved), names = calendar.weekdayNames()
         LabeledContent {
             HStack(spacing: 12) {
                 ForEach(weekdays, id: \.self) { weekday in
                     let day = DaysOfWeek(weekday: weekday)
-                    Toggle(calendar.shortStandaloneWeekdaySymbols[weekday - 1], isOn: Binding { days.contains(day) } set: {
+                    Toggle(names.short[weekday - 1], isOn: Binding { days.contains(day) } set: {
                         saved = ($0 ? days.union(day) : days.subtracting(day)).rawValue
                     })
-                    .accessibilityLabel(calendar.standaloneWeekdaySymbols[weekday - 1])
+                    .accessibilityLabel(names.full[weekday - 1])
                     // Without a day, reminders would never come back.
                     .disabled(days == day)
                 }
