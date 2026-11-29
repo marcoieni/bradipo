@@ -203,8 +203,11 @@ final class BreakOverlay: NSObject {
         switch button {
         case .stop: onEndBreak()
         case .snooze: onSnoozeBreak(nil)
-        // Return the click to macOS before entering menu tracking.
-        case .snoozeFor: perform(#selector(chooseSnoozeLength(on:)), with: card, afterDelay: 0, inModes: [.default])
+        // Return the click to macOS before entering menu tracking. While an alert or a file chooser waits for an
+        // answer, the run loop runs only the modal panel mode. Queued in the default mode alone, the menu would open
+        // by itself once the window is answered.
+        case .snoozeFor:
+            perform(#selector(chooseSnoozeLength(on:)), with: card, afterDelay: 0, inModes: [.default, .modalPanel])
         }
     }
 
@@ -233,6 +236,10 @@ final class BreakOverlay: NSObject {
     @objc private func snooze(for item: NSMenuItem) {
         onSnoozeBreak(TimeInterval(item.tag))
     }
+
+    /// While an alert or a file chooser waits for an answer, AppKit greys out a menu item unless its target works then,
+    /// as this one does for the snooze lengths.
+    @objc private var worksWhenModal: Bool { true }
 
     private func makeBanner(on screen: NSScreen, countdown: BreakCountdown) -> ReminderPanel {
         let card = makeCard(countdown: countdown)
@@ -284,6 +291,9 @@ private final class ReminderPanel: NSPanel {
         hidesOnDeactivate = false
         ignoresMouseEvents = !receivesClicks
         acceptsMouseMovedEvents = receivesClicks
+        // While an alert or a file chooser waits for an answer, AppKit drops the clicks on bradipo's other windows.
+        // The banner takes them anyway, so that its buttons work and it can be dragged then too.
+        worksWhenModal = receivesClicks
         if receivesClicks {
             setAccessibilityLabel("Break reminder")
         } else {
