@@ -35,7 +35,7 @@ private func whenFriday(from date: Date, in locale: Locale) -> DayAndTime {
     // The 24-hour clock, with no leading zero for the hour.
     #expect(whenFriday(from: wednesdayEvening, in: locale).time == "9:00")
     // The Days row's calendar has the person's own locale, so it names the days in German. Its names start from
-    // Sunday, so Monday's checkbox is the second.
+    // Sunday, so Monday's is at index 1.
     var german = rome
     german.locale = Locale(identifier: "de_DE")
     #expect(german.shortStandaloneWeekdaySymbols[1] == "Mo")
@@ -88,9 +88,8 @@ private func whenFriday(from date: Date, in locale: Locale) -> DayAndTime {
 }
 
 @Test func aRegionWithANumberForANameKeepsItsConventions() {
-    // Latin America is region 419, where Spanish has a 12-hour clock. Written as a
-    // region of its own, apart from the language, it came out as "rg=419zzzz", which formats can't read: the time
-    // was empty and the date "January15".
+    // Latin America is region 419, where Spanish has a 12-hour clock. Written as a region of its own, apart from the
+    // language, it came out as "rg=419zzzz", which formats can't read: the time was empty and the date "January15".
     let locale = interface("es_419")
     #expect(whenFriday(from: tenDaysBefore, in: locale).time == "9:00\u{202F}AM")
     #expect(whenFriday(from: tenDaysBefore, in: locale).day == "January 15")
