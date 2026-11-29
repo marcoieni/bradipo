@@ -58,7 +58,7 @@ jobs:
           # tar extracts this one without error, so only codesign can refuse it.
           mkdir "$RUNNER_TEMP/damaged"
           tar -xzf .build/bradipo.tar.gz -C "$RUNNER_TEMP/damaged"
-          rm "$RUNNER_TEMP/damaged/bradipo.app/Contents/Resources/Sloth.png"
+          rm "$RUNNER_TEMP/damaged/bradipo.app/Contents/Resources/Sloth.svg"
           tar --no-mac-metadata --no-xattrs -czf "$RUNNER_TEMP/damaged.tar.gz" -C "$RUNNER_TEMP/damaged" bradipo.app
           : > "$RUNNER_TEMP/empty.tar.gz"
           for archive in truncated damaged empty; do
