@@ -75,7 +75,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .workingHours: ["Schedule", "Start", "End", "Time"]
         case .workingDays: ["Schedule", "Weekdays", "Weekends"]
         case .bannerPlacement: ["Reset on All Displays"]
-        case .shortBreakPhrases, .longBreakPhrases: ["Banner text", "Message", "Add Suggestions", "Ideas", "Exercises"]
+        case .shortBreakPhrases, .longBreakPhrases: ["Banner text", "Message", "Suggestions", "Ideas", "Exercises"]
         case .accentColor: ["Restore Default Green"]
         case .startSound: ["Play Sound When Breaks Start"]
         case .endSound: ["Play Sound When Breaks End"]

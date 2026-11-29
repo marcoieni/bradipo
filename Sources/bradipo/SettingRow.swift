@@ -492,18 +492,8 @@ private struct PhrasesEditor: View {
     }
 
     var body: some View {
-        let suggestions = BreakPhrases.suggestions(for: kind)
         VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                RowLabel(setting)
-                Spacer()
-                Button("Add Suggestions") { add(suggestions) }
-                    .disabled(BreakPhrases.missing(suggestions, in: saved).isEmpty)
-                    // Two rows have this button, and VoiceOver can read its label without its row's. The label
-                    // starts with what the button shows, which is what Voice Control listens for.
-                    .accessibilityLabel("Add Suggestions to \(setting.title)")
-                    .accessibilityHint("Adds ideas for this kind of break after your own phrases.")
-            }
+            RowLabel(setting)
             TextEditor(text: $saved)
                 .font(.body)
                 .accessibilityLabel(setting.title)
@@ -529,18 +519,6 @@ private struct PhrasesEditor: View {
                 .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
                 .overlay { RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(.separator) }
         }
-    }
-
-    private func add(_ suggestions: [String]) {
-        let count = BreakPhrases.missing(suggestions, in: saved).count
-        saved = BreakPhrases.adding(suggestions, to: saved)
-        // VoiceOver stays on the button, which is greyed out now, and the lines may be added below the ones
-        // the editor shows, so this is how VoiceOver tells someone that the click did something. It only confirms
-        // the click, so it waits for VoiceOver to finish what it's saying rather than cutting it off.
-        NSAccessibility.post(element: NSApplication.shared, notification: .announcementRequested, userInfo: [
-            .announcement: count == 1 ? "Added 1 phrase" : "Added \(count) phrases",
-            .priority: NSAccessibilityPriorityLevel.low.rawValue,
-        ])
     }
 }
 

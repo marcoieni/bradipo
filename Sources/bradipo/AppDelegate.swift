@@ -82,6 +82,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             DefaultsKey.longBreaksEnabled: true, DefaultsKey.longBreakSeconds: Int(BreakTimer.defaultLongBreakDuration),
             DefaultsKey.shortBreaksBeforeLongBreak: BreakTimer.defaultShortBreaksBeforeLongBreak,
             DefaultsKey.showBreakBanner: true, DefaultsKey.deferBreaksDuringMeetings: true,
+            DefaultsKey.shortBreakPhrases: BreakPhrases.initialText(for: .short),
+            DefaultsKey.longBreakPhrases: BreakPhrases.initialText(for: .long),
             DefaultsKey.workingHoursStart: 9 * 60, DefaultsKey.workingHoursEnd: 17 * 60,
             DefaultsKey.workingDays: DaysOfWeek.mondayToFriday.rawValue,
         ])

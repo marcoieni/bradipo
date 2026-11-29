@@ -119,8 +119,9 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(SettingsSearch.results(for: "message").settings.map(\.place.setting) == [.shortBreakPhrases, .longBreakPhrases])
 }
 
-@Test func searchFindsThePhrasesByTheSuggestionsTheyOffer() {
-    // Someone after ideas for what to do in a break wouldn't know that the button to add some is under phrases.
+@Test func searchFindsThePhrasesByTheIdeasTheyStartWith() {
+    // The lists start with ideas for what to do in a break, such as rolling your shoulders, and someone looking
+    // for them wouldn't know that they're called phrases.
     #expect(SettingsSearch.results(for: "suggestions").settings.map(\.place.setting)
         == [.shortBreakPhrases, .longBreakPhrases])
     #expect(SettingsSearch.results(for: "ideas").settings.map(\.place.setting) == [.shortBreakPhrases, .longBreakPhrases])
