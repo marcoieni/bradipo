@@ -538,6 +538,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         tick()
     }
 
+    /// The timer turns a stop down for a break that has run out, which the tick then finishes as usual.
     @objc private func endBreak() {
         clock.endBreak(at: now)
         tick()
@@ -589,11 +590,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             NSSound.beep()
             return
         }
-        let time = now
         // A break can start while the submenu or the chooser is open, and the timer ignores a pause during one.
-        // Ending the break first honours the choice.
-        clock.endBreak(at: time)
-        clock.setManuallyPaused(true, until: end, at: time)
+        // Ending the break first honours the choice. The timer turns the stop down for a break that has run out, so
+        // the tick finishes that one as usual, and the pause starts after it.
+        clock.endBreak(at: now)
+        if clock.phase == .resting { tick() }
+        clock.setManuallyPaused(true, until: end, at: now)
         tick()
     }
 

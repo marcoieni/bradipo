@@ -600,9 +600,9 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
                            shortBreaksBeforeLongBreak: 1, now: 0)
     timer.startBreak(at: 0, activity: .active)
-    timer.endBreak(at: 10)
+    timer.endBreak(at: 9)
     timer.tick(at: 30, activity: .active)
-    #expect(timer.remainingSeconds == 40)
+    #expect(timer.remainingSeconds == 39)
 
     // Locking the screen from 30 s until 329 s, a second short of the long break's 5 minutes, restarts the work
     // interval but not the cycle.
@@ -623,9 +623,9 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
                            shortBreaksBeforeLongBreak: 2, now: 0)
     // Both short breaks of the cycle come and go, so the long break is next.
     timer.startBreak(at: 0, activity: .active)
-    timer.endBreak(at: 10)
+    timer.endBreak(at: 9)
     timer.startBreak(at: 20, activity: .active)
-    timer.endBreak(at: 30)
+    timer.endBreak(at: 29)
     #expect(timer.breakKind == .long)
 
     // Off to lunch at 40 s, with the lid closed for an hour. Like the app's uptime, `now` stands still while the Mac
@@ -649,7 +649,7 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
                            shortBreaksBeforeLongBreak: 1, now: 0)
     timer.startBreak(at: 0, activity: .active)
-    timer.endBreak(at: 10)
+    timer.endBreak(at: 9)
     #expect(timer.breakKind == .long)
 
     // An earlier sleep put the continuous clock 1000 s ahead of `now`, which stood still through it. Locking the
@@ -675,7 +675,7 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 10, longBreakDuration: 300,
                            shortBreaksBeforeLongBreak: 1, now: 0)
     timer.startBreak(at: 0, activity: .active)
-    timer.endBreak(at: 10)
+    timer.endBreak(at: 9)
     #expect(timer.breakKind == .long)
 
     // Locking the screen for 3 minutes falls short of the long break's 5.
@@ -695,7 +695,7 @@ func timeAwayForExactlyTheLongBreaksLengthCountsAsIt(activityOnReturn: ActivityS
     var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
                            shortBreaksBeforeLongBreak: 1, now: 0)
     timer.startBreak(at: 0, activity: .active)
-    timer.endBreak(at: 10)
+    timer.endBreak(at: 9)
     #expect(timer.breakKind == .long)
 
     // From 30 s to 330 s is the long break's 5 minutes to the second, which is enough. Unlocking straight into a call
@@ -711,7 +711,7 @@ func timeAwayForExactlyTheLongBreaksLengthCountsAsIt(activityOnReturn: ActivityS
     var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
                            shortBreaksBeforeLongBreak: 1, now: 0)
     timer.startBreak(at: 0, activity: .active)
-    timer.endBreak(at: 10)
+    timer.endBreak(at: 9)
     #expect(timer.breakKind == .long)
 
     // The screen locks at 20 s, the display sleeps at 30 s and wakes behind the lock screen at 3500 s, and the screen
@@ -746,7 +746,7 @@ func timeAwayForExactlyTheLongBreaksLengthCountsAsIt(activityOnReturn: ActivityS
     var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
                            shortBreaksBeforeLongBreak: 3, now: 0)
     timer.startBreak(at: 0, activity: .active)
-    timer.endBreak(at: 10)
+    timer.endBreak(at: 9)
     #expect(timer.shortBreaksRemaining == 2)
 
     // An hour away doesn't take the long break early: the cycle still has the same two short breaks to go.
@@ -760,7 +760,7 @@ func timeAwayForExactlyTheLongBreaksLengthCountsAsIt(activityOnReturn: ActivityS
     var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
                            shortBreaksBeforeLongBreak: 1, now: 0)
     timer.startBreak(at: 0, activity: .active)
-    timer.endBreak(at: 10)
+    timer.endBreak(at: 9)
     timer.setManuallyPaused(true, at: 20)
 
     // Paused reminders or not, the person rested for the hour they were away.
@@ -777,7 +777,7 @@ func aNightAwayOutsideWorkingHoursCanCountAsTheLongBreak(withinWorkingHoursOnRet
     var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
                            shortBreaksBeforeLongBreak: 1, now: 0)
     timer.startBreak(at: 0, activity: .active)
-    timer.endBreak(at: 10)
+    timer.endBreak(at: 9)
     // Working hours end with the long break next, and then the screen locks for the night.
     timer.tick(at: 20, activity: .active, withinWorkingHours: false)
     timer.tick(at: 30, activity: .unavailable, withinWorkingHours: false)
@@ -794,7 +794,7 @@ func aNightAwayOutsideWorkingHoursCanCountAsTheLongBreak(withinWorkingHoursOnRet
     var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
                            shortBreaksBeforeLongBreak: 1, now: 0)
     timer.startBreak(at: 0, activity: .active)
-    timer.endBreak(at: 10)
+    timer.endBreak(at: 9)
     timer.tick(at: 30, activity: .unavailable)
     // The long break grows from 5 minutes to 15 during 10 minutes away.
     timer.configure(workDuration: 60, breakDuration: 10, longBreakDuration: 900, at: 100)
@@ -808,7 +808,7 @@ func aNightAwayOutsideWorkingHoursCanCountAsTheLongBreak(withinWorkingHoursOnRet
     var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
                            shortBreaksBeforeLongBreak: 1, now: 0)
     timer.startBreak(at: 0, activity: .active)
-    timer.endBreak(at: 10)
+    timer.endBreak(at: 9)
     #expect(timer.breakKind == .long)
     timer.tick(at: 30, activity: .unavailable, continuousTime: 30)
 
@@ -944,6 +944,33 @@ func aNightAwayOutsideWorkingHoursCanCountAsTheLongBreak(withinWorkingHoursOnRet
     #expect(timer.phase == .working)
     #expect(timer.tick(at: 100, activity: .active) == nil)
     #expect(timer.remainingSeconds == 20)
+}
+
+@Test func stoppingABreakJustBeforeItRunsOutIsNotAFinish() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
+    #expect(timer.tick(at: 60, activity: .active) == .started)
+    timer.tick(at: 79, activity: .active)
+    // The click lands just before the break would have run out at 80 s.
+    timer.endBreak(at: 79.95)
+    #expect(timer.phase == .working)
+    #expect(timer.remainingSeconds == 60)
+    // The tick that would have finished it finds none, so no end sound plays and VoiceOver doesn't say it's over.
+    #expect(timer.tick(at: 80, activity: .active) == nil)
+    #expect(timer.phase == .working)
+}
+
+@Test(arguments: [80, 80.05])
+func stoppingABreakThatHasRunOutLeavesItToFinish(stopTime: TimeInterval) {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
+    #expect(timer.tick(at: 60, activity: .active) == .started)
+    timer.tick(at: 79, activity: .active)
+    // The click lands as the break runs out at 80 s or just after, before the tick that would have ended it.
+    timer.endBreak(at: stopTime)
+    #expect(timer.phase == .resting)
+    // It ran its full length, so the tick finishes it: the end sound plays if it's on, and VoiceOver says it's over.
+    #expect(timer.tick(at: stopTime, activity: .active) == .finished)
+    #expect(timer.phase == .working)
+    #expect(timer.remainingSeconds == 60)
 }
 
 // While the menu is closed, the app reads the camera and microphone only on the ticks for which this is true.
