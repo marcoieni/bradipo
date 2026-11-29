@@ -1,0 +1,60 @@
+import Foundation
+
+/// Runs the file that Settings chooses for a break that starts or ends.
+public enum BreakScript {
+    /// What keeps a chosen file from running, in the words that its row in Settings and the log say it with.
+    public enum Problem: LocalizedError, Equatable, Sendable {
+        case missing
+        case notExecutable
+
+        public var errorDescription: String? {
+            switch self {
+            case .missing: "The file is missing."
+            case .notExecutable: "The file isn't executable. Run chmod +x on it in Terminal."
+            }
+        }
+    }
+
+    /// What keeps the file at `path` from running, or nil if nothing that shows without running it does. A script
+    /// with no shebang line, or with one that names a missing interpreter, only fails as it runs. So does a folder or
+    /// an app, which the file manager counts as executable. Settings doesn't let one be chosen, so only a path that's
+    /// saved by hand names one.
+    public static func problem(atPath path: String) -> Problem? {
+        guard FileManager.default.fileExists(atPath: path) else { return .missing }
+        return FileManager.default.isExecutableFile(atPath: path) ? nil : .notExecutable
+    }
+
+    /// What a script is told about its event, so that one script can serve both events and both kinds of break.
+    private static func environment(for event: BreakEvent) -> [String: String] {
+        let (name, kind) = switch event {
+        case .started(let kind): ("break-start", kind)
+        case .ended(let kind): ("break-end", kind)
+        }
+        return ["BRADIPO_EVENT": name, "BRADIPO_BREAK": kind == .short ? "short" : "long"]
+    }
+
+    /// Starts the file at `path` as a program and returns without waiting for it to finish, so runs can overlap. The
+    /// file is run directly rather than by a shell, so a script's shebang line picks its interpreter. It gets no
+    /// arguments, and the environment of this process with `BRADIPO_EVENT` and `BRADIPO_BREAK` on top, which tell it
+    /// the event and the kind of break. It has nothing to read on its standard input, and what it prints is discarded.
+    ///
+    /// Starting a program reads its file, which a disk can be slow to hand over, so call this off the main thread.
+    ///
+    /// - Returns: The running program. Nothing needs to keep it.
+    /// - Throws: The `Problem` with the file, or else what `Process` reports for a launch that fails.
+    @discardableResult
+    public static func run(atPath path: String, for event: BreakEvent) throws -> Process {
+        // `Process` says that a file that isn't executable doesn't exist.
+        if let problem = problem(atPath: path) { throw problem }
+        let process = Process()
+        process.executableURL = URL(filePath: path)
+        process.environment = ProcessInfo.processInfo.environment.merging(environment(for: event)) { $1 }
+        // Otherwise the script would share this process's input and output, which are a terminal's when bradipo is
+        // run from one.
+        process.standardInput = FileHandle.nullDevice
+        process.standardOutput = FileHandle.nullDevice
+        process.standardError = FileHandle.nullDevice
+        try process.run()
+        return process
+    }
+}

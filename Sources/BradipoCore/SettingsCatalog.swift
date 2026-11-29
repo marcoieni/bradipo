@@ -1,6 +1,6 @@
 /// A section of the settings window, in sidebar order.
 public enum SettingsSection: CaseIterable, Hashable, Sendable {
-    case rhythm, workingHours, breakScreen, sounds, meetings, apps, general
+    case rhythm, workingHours, breakScreen, sounds, automation, meetings, apps, general
 
     public var title: String {
         switch self {
@@ -8,6 +8,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
         case .workingHours: "Working Hours"
         case .breakScreen: "Break Screen"
         case .sounds: "Sounds"
+        case .automation: "Automation"
         case .meetings: "Meetings"
         case .apps: "Apps"
         case .general: "General"
@@ -25,6 +26,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
             [[.showBanner, .bannerPlacement], [.shortBreakPhrases, .longBreakPhrases], [.accentColor, .glowIntensity],
              [.screenSharing]]
         case .sounds: [[.startSound, .endSound]]
+        case .automation: [[.startScript, .endScript]]
         case .meetings: [[.deferDuringMeetings, .cameraHoldsBreaks], [.ignoredApps]]
         case .apps: [[.appsHoldingBreaks]]
         case .general: [[.launchAtLogin], [.menuBarCountdown], [.version, .updates, .sourceCode]]
@@ -38,6 +40,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     case workingHoursOnly, workingHours
     case showBanner, bannerPlacement, shortBreakPhrases, longBreakPhrases, accentColor, glowIntensity, screenSharing
     case startSound, endSound
+    case startScript, endScript
     case deferDuringMeetings, cameraHoldsBreaks, ignoredApps
     case appsHoldingBreaks
     case launchAtLogin, menuBarCountdown, version, updates, sourceCode
@@ -62,6 +65,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .screenSharing: "Show breaks in screen sharing"
         case .startSound: "Play a sound when a break starts"
         case .endSound: "Play a sound when a break ends"
+        case .startScript: "Run a script when a break starts"
+        case .endScript: "Run a script when a break ends"
         case .deferDuringMeetings: "Defer breaks during meetings"
         case .cameraHoldsBreaks: "Camera holds breaks"
         case .ignoredApps: "Ignored apps"
@@ -92,6 +97,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .accentColor: ["Restore Default Green"]
         case .startSound: ["Play Sound When Breaks Start"]
         case .endSound: ["Play Sound When Breaks End"]
+        // What the button says, and other words for a script and for what it's for.
+        case .startScript, .endScript: ["Choose", "Shell", "Command", "Program", "Executable", "Hook"]
         case .deferDuringMeetings: ["Microphone", "Camera"]
         // What keeps the camera on all day, another name for the camera, and what turning the switch off leaves.
         case .cameraHoldsBreaks: ["Desk View", "Virtual camera", "Webcam", "Microphone only"]
@@ -122,6 +129,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .screenSharing: "Also in recordings and screenshots. Some capture apps might show breaks anyway."
         case .startSound: "Not when you start the break yourself."
         case .endSound: "Only after a break that runs its full length."
+        case .startScript: "Also when you start the break yourself."
+        case .endScript: "Also when you stop or snooze the break, or time away ends it."
         case .deferDuringMeetings: "A break that comes due waits while another app uses the microphone."
         case .cameraHoldsBreaks: "Turn off to let only the microphone hold breaks."
         case .ignoredApps: "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera."

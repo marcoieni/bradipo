@@ -3,7 +3,8 @@ import Foundation
 /// An action that another app asks for with a `bradipo://` link, such as a hotkey in Raycast or a shortcut.
 ///
 /// Each one is an action of the status menu. None changes a setting, quits bradipo or answers with anything, so a link
-/// that a web page opens can do no more than a click in the menu.
+/// that a web page opens can do no more than a click in the menu. Like a click, it can start or end a break, which
+/// runs the script that Settings chooses for that, but no link chooses the script.
 public enum RemoteCommand: Equatable, Sendable {
     /// Pauses reminders until `end`, or until they're resumed if it's nil.
     case pause(until: Date?)
