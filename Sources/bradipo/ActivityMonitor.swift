@@ -5,12 +5,6 @@ import CoreGraphics
 
 @MainActor
 final class ActivityMonitor {
-    enum MeetingCause {
-        case camera
-        /// Nil if the recording process has neither a readable path nor a bundle ID, for example because it ended.
-        case microphone(RecordingApp?)
-    }
-
     var onChange: (() -> Void)?
     /// What made the last sample a meeting.
     private(set) var meetingCause: MeetingCause?

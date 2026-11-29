@@ -1,0 +1,295 @@
+import BradipoCore
+import Foundation
+import Testing
+
+/// 30 November 2026 is a Monday.
+private let mondayAfternoon = moment("2026-11-30T14:00:00+01:00")
+
+/// English as written in Britain, which orders day and month and keeps the clock as the README's examples do.
+private let british = Locale(identifier: "en_GB")
+
+/// The text for `timer` in Rome at `date`, in British English. `back` is the next working-hours boundary, which the
+/// app works out from the hours chosen in Settings.
+private func text(_ timer: BreakTimer, meeting: MeetingCause? = nil, back: Date? = nil,
+                  at date: Date = mondayAfternoon) -> StatusText {
+    StatusText(for: timer, meetingCause: meeting, nextWorkingHoursBoundary: back, at: date, in: rome, locale: british)
+}
+
+/// The 20-minute work interval that bradipo starts with, paused by hand until `end`, or until it's resumed if that's
+/// nil.
+private func paused(until end: Date?) -> BreakTimer {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.setManuallyPaused(true, until: end, at: 0)
+    return timer
+}
+
+/// The 20-minute work interval that bradipo starts with, waiting outside working hours for them to begin.
+private var outsideWorkingHours: BreakTimer {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 0, activity: .active, withinWorkingHours: false)
+    return timer
+}
+
+/// A short break that's due at the end of a 20-minute work interval, which a meeting holds.
+private var shortBreakHeldByAMeeting: BreakTimer {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 20 * 60, activity: .meeting)
+    return timer
+}
+
+// MARK: - The line about what holds the countdown
+
+@Test func aPauseUntilResumedSaysOnlyThatRemindersArePaused() {
+    #expect(text(paused(until: nil)).pauseStatus == "Reminders paused")
+}
+
+@Test func aPauseThatEndsLaterTheSameDaySaysTheTimeAlone() {
+    #expect(text(paused(until: moment("2026-11-30T15:30:00+01:00"))).pauseStatus == "Reminders paused until 15:30")
+}
+
+@Test func aPauseThatEndsTheNextDaySaysTomorrow() {
+    #expect(text(paused(until: moment("2026-12-01T09:00:00+01:00"))).pauseStatus
+        == "Reminders paused until tomorrow at 9:00")
+}
+
+@Test func aPauseThatEndsLaterInTheWeekSaysTheWeekday() {
+    // From Friday, Monday is three days ahead.
+    #expect(text(paused(until: moment("2026-11-30T09:00:00+01:00")), at: moment("2026-11-27T17:00:00+01:00"))
+        .pauseStatus == "Reminders paused until Monday at 9:00")
+}
+
+@Test func aPauseThatEndsAWeekOrMoreAwaySaysTheDate() {
+    // On a Monday, "Monday at 9:00" would read as today.
+    #expect(text(paused(until: moment("2026-12-07T09:00:00+01:00"))).pauseStatus
+        == "Reminders paused until 7 December at 9:00")
+}
+
+@Test func outsideWorkingHoursWithoutAStartToComeSaysNoMore() {
+    // The app finds no boundary when working hours neither begin nor end in the next two weeks.
+    #expect(text(outsideWorkingHours, back: nil).pauseStatus == "Outside working hours")
+}
+
+@Test func outsideWorkingHoursThatBeginLaterTheSameDaySaysTheTimeAlone() {
+    let mondayMorning = moment("2026-11-30T07:00:00+01:00")
+    #expect(text(outsideWorkingHours, back: moment("2026-11-30T09:00:00+01:00"), at: mondayMorning).pauseStatus
+        == "Outside working hours · Back at 9:00")
+}
+
+@Test func outsideWorkingHoursThatBeginTheNextDaySaysTomorrow() {
+    let mondayEvening = moment("2026-11-30T17:00:00+01:00")
+    #expect(text(outsideWorkingHours, back: moment("2026-12-01T09:00:00+01:00"), at: mondayEvening).pauseStatus
+        == "Outside working hours · Back tomorrow at 9:00")
+}
+
+@Test func outsideWorkingHoursThatBeginLaterInTheWeekSaysTheWeekday() {
+    // From Friday evening, hours from Monday to Friday begin again on Monday.
+    let fridayEvening = moment("2026-12-04T17:00:00+01:00")
+    #expect(text(outsideWorkingHours, back: moment("2026-12-07T09:00:00+01:00"), at: fridayEvening).pauseStatus
+        == "Outside working hours · Back Monday at 9:00")
+}
+
+@Test func outsideWorkingHoursThatBeginAWeekOrMoreAwaySaysTheDate() {
+    // Hours on Mondays alone begin again a week after they end.
+    let mondayEvening = moment("2026-11-30T17:00:00+01:00")
+    #expect(text(outsideWorkingHours, back: moment("2026-12-07T09:00:00+01:00"), at: mondayEvening).pauseStatus
+        == "Outside working hours · Back 7 December at 9:00")
+}
+
+@Test func aBreakThatTheCameraHoldsSaysSo() {
+    #expect(text(shortBreakHeldByAMeeting, meeting: .camera).pauseStatus == "Short break due · Camera in use")
+}
+
+@Test func aBreakThatAnAppOnTheMicrophoneHoldsNamesTheApp() {
+    let discord = RecordingApp(id: "com.hnc.Discord", name: "Discord")
+    #expect(text(shortBreakHeldByAMeeting, meeting: .microphone(discord)).pauseStatus
+        == "Short break due · Discord is using the mic")
+}
+
+@Test func aBreakThatAnUnknownAppOnTheMicrophoneHoldsSaysTheMicIsInUse() {
+    // The recording process can end before it's named.
+    #expect(text(shortBreakHeldByAMeeting, meeting: .microphone(nil)).pauseStatus == "Short break due · Mic in use")
+    // A meeting with no cause recorded reads the same.
+    #expect(text(shortBreakHeldByAMeeting, meeting: nil).pauseStatus == "Short break due · Mic in use")
+}
+
+@Test func aLongBreakThatAMeetingHoldsSaysItsALongBreak() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 1, now: 0)
+    // The cycle's one short break runs its full length, so a long break is next.
+    timer.startBreak(at: 0, activity: .active)
+    timer.tick(at: 20, activity: .active)
+    timer.tick(at: 20 + 20 * 60, activity: .meeting)
+    #expect(text(timer, meeting: .camera).pauseStatus == "Long break due · Camera in use")
+}
+
+@Test func timeAwaySaysTheMacIsAway() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 60, activity: .unavailable)
+    #expect(text(timer).pauseStatus == "Paused · Mac is away")
+}
+
+@Test func nothingHoldsARunningCountdown() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 60, activity: .active)
+    #expect(text(timer).pauseStatus == nil)
+    // A call before the deadline doesn't hold the countdown, and nor does a pause by hand during a break, which the
+    // timer ignores.
+    timer.tick(at: 120, activity: .meeting)
+    #expect(text(timer, meeting: .camera).pauseStatus == nil)
+    timer.startBreak(at: 120, activity: .active)
+    timer.setManuallyPaused(true, at: 125)
+    #expect(text(timer).pauseStatus == nil)
+}
+
+// MARK: - The tooltip and what VoiceOver reads
+
+@Test func duringTheWorkIntervalTheTooltipAndVoiceOverSayItsTheWorkInterval() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 1, activity: .active)
+    #expect(text(timer).toolTip == "bradipo · Work interval")
+    #expect(text(timer).accessibilityLabel == "bradipo, Work interval, 19 minutes, 59 seconds remaining")
+}
+
+@Test func duringAShortBreakTheTooltipAndVoiceOverSayItsAShortBreak() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.tick(at: 19, activity: .active)
+    #expect(text(timer).toolTip == "bradipo · Short break")
+    #expect(text(timer).accessibilityLabel == "bradipo, Short break, 1 second remaining")
+}
+
+@Test func duringALongBreakTheTooltipAndVoiceOverSayItsALongBreak() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, longBreakDuration: 5 * 60, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    #expect(text(timer).toolTip == "bradipo · Long break")
+    #expect(text(timer).accessibilityLabel == "bradipo, Long break, 5 minutes remaining")
+}
+
+@Test func whilePausedTheTooltipAndVoiceOverSayOnlyWhenRemindersResume() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 8 * 60, activity: .active)
+    timer.setManuallyPaused(true, until: moment("2026-11-30T15:30:00+01:00"), at: 8 * 60)
+    #expect(text(timer).toolTip == "bradipo · Reminders paused until 15:30")
+    // The 12 minutes the pause holds would read as how long it lasts.
+    #expect(text(timer).accessibilityLabel == "bradipo, Reminders paused until 15:30")
+}
+
+@Test func outsideWorkingHoursTheTooltipAndVoiceOverSayOnlyWhenRemindersAreBack() {
+    let back = text(outsideWorkingHours, back: moment("2026-12-07T09:00:00+01:00"),
+                    at: moment("2026-12-04T17:00:00+01:00"))
+    #expect(back.toolTip == "bradipo · Outside working hours · Back Monday at 9:00")
+    // The countdown waits at the full work interval, which isn't how long until then.
+    #expect(back.accessibilityLabel == "bradipo, Outside working hours · Back Monday at 9:00")
+}
+
+@Test func duringAMeetingTheTooltipAndVoiceOverSayOnlyWhatHoldsTheBreak() {
+    let discord = RecordingApp(id: "com.hnc.Discord", name: "Discord")
+    let held = text(shortBreakHeldByAMeeting, meeting: .microphone(discord))
+    #expect(held.toolTip == "bradipo · Short break due · Discord is using the mic")
+    // The countdown holds at zero, which isn't how long the meeting lasts.
+    #expect(held.accessibilityLabel == "bradipo, Short break due · Discord is using the mic")
+}
+
+@Test func whileTheMacIsAwayTheTooltipAndVoiceOverSaySo() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 60, activity: .unavailable)
+    #expect(text(timer).toolTip == "bradipo · Paused · Mac is away")
+    #expect(text(timer).accessibilityLabel == "bradipo, Paused · Mac is away")
+}
+
+// MARK: - The break action
+
+@Test func theBreakActionTakesTheShortBreakThatsNext() {
+    let timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    #expect(text(timer).breakActionTitle == "Take a Short Break")
+}
+
+@Test func theBreakActionTakesTheLongBreakThatsNext() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 1, now: 0)
+    // Stopping the cycle's one short break still counts it, so a long break is next.
+    timer.startBreak(at: 0, activity: .active)
+    timer.endBreak(at: 5)
+    #expect(text(timer).breakActionTitle == "Take a Long Break")
+}
+
+@Test func duringAShortBreakTheBreakActionStopsIt() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    #expect(text(timer).breakActionTitle == "Stop Short Break")
+}
+
+@Test func duringALongBreakTheBreakActionStopsIt() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    #expect(text(timer).breakActionTitle == "Stop Long Break")
+}
+
+@Test func withLongBreaksOffTheBreakActionCountsNothing() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, longBreaksEnabled: false, now: 0)
+    #expect(text(timer).breakActionSubtitle == nil)
+    timer.startBreak(at: 0, activity: .active)
+    #expect(text(timer).breakActionSubtitle == nil)
+}
+
+@Test func aLongBreakThatKeepsRunningAsLongBreaksTurnOffCountsNothing() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    timer.configure(workDuration: 20 * 60, breakDuration: 20, longBreaksEnabled: false, at: 5)
+    // The break still runs, but there's no next cycle to count.
+    #expect(text(timer).breakActionTitle == "Stop Long Break")
+    #expect(text(timer).breakActionSubtitle == nil)
+}
+
+@Test func theBreakActionCountsTheShortBreaksBeforeTheLongOne() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 3, now: 0)
+    #expect(text(timer).breakActionSubtitle == "3 short breaks until the long break")
+    // The break that's running no longer counts as one to come.
+    timer.startBreak(at: 0, activity: .active)
+    #expect(text(timer).breakActionSubtitle == "2 short breaks until the long break")
+    timer.endBreak(at: 5)
+    #expect(text(timer).breakActionSubtitle == "2 short breaks until the long break")
+}
+
+@Test func theLastShortBreakBeforeTheLongOneIsCountedInTheSingular() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 2, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.endBreak(at: 5)
+    #expect(text(timer).breakActionSubtitle == "1 short break until the long break")
+}
+
+@Test func aCycleOfOneShortBreakSaysItsTaken() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 1, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    #expect(text(timer).breakActionSubtitle == "Short break taken")
+    // It still says so once the long break is next.
+    timer.endBreak(at: 5)
+    #expect(text(timer).breakActionTitle == "Take a Long Break")
+    #expect(text(timer).breakActionSubtitle == "Short break taken")
+}
+
+@Test func aCycleOfSeveralShortBreaksSaysAllAreTaken() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 3, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.endBreak(at: 5)
+    timer.startBreak(at: 10, activity: .active)
+    timer.endBreak(at: 15)
+    timer.startBreak(at: 20, activity: .active)
+    #expect(text(timer).breakActionSubtitle == "All 3 short breaks taken")
+    timer.endBreak(at: 25)
+    #expect(text(timer).breakActionTitle == "Take a Long Break")
+    #expect(text(timer).breakActionSubtitle == "All 3 short breaks taken")
+}
+
+@Test func duringALongBreakTheBreakActionCountsTheNextCycle() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 3, now: 0)
+    // A long break taken partway through a cycle starts a new one all the same.
+    timer.startBreak(at: 0, activity: .active)
+    timer.endBreak(at: 5)
+    timer.startBreak(.long, at: 10, activity: .active)
+    #expect(text(timer).breakActionSubtitle == "Next cycle · 3 short breaks")
+}
+
+@Test func aNextCycleOfOneShortBreakIsCountedInTheSingular() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 1, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    #expect(text(timer).breakActionSubtitle == "Next cycle · 1 short break")
+}

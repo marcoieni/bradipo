@@ -16,6 +16,9 @@ public enum BreakPhase: Equatable, Sendable {
 
 public enum BreakKind: Sendable {
     case short, long
+
+    /// The name of this kind of break, as the menu, the banner and Settings show it.
+    public var title: String { self == .short ? "Short break" : "Long break" }
 }
 
 /// A change that `BreakTimer.tick` makes as time passes, rather than one the caller asks for.

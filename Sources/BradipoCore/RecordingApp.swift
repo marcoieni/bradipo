@@ -50,6 +50,13 @@ public struct RecordingApp: Hashable, Sendable {
     }
 }
 
+/// Why the Mac seems to be in a meeting: another app has the camera on, or records from the microphone.
+public enum MeetingCause: Equatable, Sendable {
+    case camera
+    /// Nil if the recording process has neither a readable path nor a bundle ID, for example because it ended.
+    case microphone(RecordingApp?)
+}
+
 /// The two lists for choosing which apps' microphone use doesn't count as a meeting.
 public struct IgnoredAppsSections: Equatable, Sendable {
     /// Apps using the microphone that aren't ignored, each listed once.
