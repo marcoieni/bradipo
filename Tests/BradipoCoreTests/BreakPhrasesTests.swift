@@ -37,6 +37,15 @@ import Testing
     #expect(BreakPhrases.list("Have a walk\r\nStretch", default: "Short break") == ["Have a walk", "Stretch"])
 }
 
+private extension BreakPhrases {
+    /// The phrase of a break whose banner shows it.
+    mutating func next(for kind: BreakKind, saved: String?, default fallback: String) -> String {
+        let phrase = pick(for: kind, saved: saved, default: fallback)
+        markShown(phrase, for: kind)
+        return phrase
+    }
+}
+
 @Test func twoPhrasesTakeTurns() {
     var phrases = BreakPhrases()
     // Either of two phrases can come first, so a list of one says which the last break showed.
@@ -86,6 +95,26 @@ import Testing
     #expect(phrases.next(for: .long, saved: two, default: "Long break") == "Have a walk")
     #expect(phrases.next(for: .short, saved: two, default: "Short break") == "Stretch")
     #expect(phrases.next(for: .long, saved: two, default: "Long break") == "Stretch")
+}
+
+@Test func aBreakWithoutTheBannerDoesntTakeATurn() {
+    var phrases = BreakPhrases()
+    let two = "Stand up\nGet a glass of water"
+    let shown = phrases.next(for: .long, saved: two, default: "Long break")
+    // With the banner turned off, this break picks the other phrase, which nobody sees.
+    #expect(phrases.pick(for: .long, saved: two, default: "Long break") != shown)
+    // So the next banner still takes turns with the last one, instead of showing its phrase again.
+    #expect(phrases.next(for: .long, saved: two, default: "Long break") != shown)
+}
+
+@Test func aBannerTurnedOnDuringABreakTakesTheTurnOnce() {
+    var phrases = BreakPhrases()
+    let two = "Stand up\nGet a glass of water"
+    // The banner is off as the break starts, and turned on, off and on again during it.
+    let phrase = phrases.pick(for: .long, saved: two, default: "Long break")
+    phrases.markShown(phrase, for: .long)
+    phrases.markShown(phrase, for: .long)
+    #expect(phrases.next(for: .long, saved: two, default: "Long break") != phrase)
 }
 
 @Test func everyBreakSaysTheDefaultWithoutPhrases() {

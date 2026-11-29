@@ -56,7 +56,7 @@ final class BreakOverlay: NSObject {
         }
         let kind = timer.breakKind
         let saved = UserDefaults.standard.string(forKey: kind.phrasesKey)
-        countdown = BreakCountdown(timer: timer, phrase: phrases.next(for: kind, saved: saved, default: kind.title))
+        countdown = BreakCountdown(timer: timer, phrase: phrases.pick(for: kind, saved: saved, default: kind.title))
         updatePanels(animated: !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)
     }
 
@@ -140,6 +140,8 @@ final class BreakOverlay: NSObject {
             if banners.isEmpty {
                 banners = NSScreen.screens.map { makeBanner(on: $0, countdown: countdown) }
                 added += banners
+                // The break picked its phrase as it started, but it takes its turn only once someone can see it.
+                if !banners.isEmpty { phrases.markShown(countdown.phrase, for: countdown.timer.breakKind) }
             }
         } else {
             dismissBanners()
@@ -574,7 +576,8 @@ private final class CardPointer {
 @Observable @MainActor
 private final class BreakCountdown {
     var timer: BreakTimer
-    /// What the banner says. A break keeps the phrase it starts with, which every display shows.
+    /// What the banner says. A break keeps the phrase it starts with, which every display shows, also if the banner
+    /// only shows once it's turned on during the break.
     let phrase: String
 
     init(timer: BreakTimer, phrase: String) {

@@ -80,8 +80,7 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
 }
 
 @Test func neverASnoozeSleepsUntilItsBreak() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 2 * 60,
-                           now: 0)
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60, now: 0)
     timer.startBreak(at: 0, activity: .active)
     timer.snoozeBreak(at: 5)
     #expect(timer.isSnoozed)
@@ -90,8 +89,7 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
 }
 
 @Test func nearBreaksASnoozeSleepsUntilTheCountdownComesIn() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozesEnabled: true, snoozeDuration: 2 * 60,
-                           now: 0)
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60, now: 0)
     timer.startBreak(at: 0, activity: .active)
     timer.snoozeBreak(at: 5)
     #expect(timer.isSnoozed)
