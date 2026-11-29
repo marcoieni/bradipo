@@ -144,9 +144,62 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
         == 16 * 3600 as TimeInterval)
     #expect(timeUntilNextTick(of: timer, countdown: .never, at: evening, boundary: tuesdayMorning)
         == 16 * 3600 as TimeInterval)
-    // The countdown stands still, so neither the open menu nor VoiceOver needs a tick before then.
-    #expect(timeUntilNextTick(of: timer, countdown: .never, menuIsOpen: true, voiceOverIsRunning: true, at: evening,
+    // The countdown stands still, so VoiceOver needs no tick before then.
+    #expect(timeUntilNextTick(of: timer, countdown: .never, voiceOverIsRunning: true, at: evening,
                               boundary: tuesdayMorning) == 16 * 3600 as TimeInterval)
+}
+
+@Test func outsideWorkingHoursTheOpenMenuRechecksEverySecond() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 0, activity: .meeting, withinWorkingHours: false)
+    #expect(timer.pauseReason == .outsideWorkingHours)
+    #expect(!timer.canStartBreak)
+    // A break can be started by hand outside working hours, unless a call holds it. Nothing observes the camera, so
+    // without these ticks the break actions would stay greyed out after it turns off, whatever the menu bar shows.
+    let evening = moment("2026-11-30T17:00:00+01:00")
+    let tuesdayMorning = moment("2026-12-01T09:00:00+01:00")
+    #expect(timeUntilNextTick(of: timer, countdown: .always, menuIsOpen: true, at: evening, boundary: tuesdayMorning)
+        == 1)
+    #expect(timeUntilNextTick(of: timer, countdown: .never, menuIsOpen: true, at: evening, boundary: tuesdayMorning)
+        == 1)
+    // Without working hours in the next two weeks, there's nothing else to wake for.
+    #expect(timeUntilNextTick(of: timer, countdown: .never, menuIsOpen: true, at: evening, boundary: nil) == 1)
+    // With the menu closed, the app sleeps until the hours begin, as before.
+    #expect(timeUntilNextTick(of: timer, countdown: .never, at: evening, boundary: tuesdayMorning)
+        == 16 * 3600 as TimeInterval)
+    // Without a call, the open menu rechecks all the same, so the break actions grey out as one starts.
+    var noCall = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    noCall.tick(at: 0, activity: .active, withinWorkingHours: false)
+    #expect(noCall.canStartBreak)
+    #expect(timeUntilNextTick(of: noCall, countdown: .never, menuIsOpen: true, at: evening, boundary: tuesdayMorning)
+        == 1)
+    // So it does while an app that holds breaks is in front, as macOS doesn't report every quit.
+    var gaming = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    gaming.tick(at: 0, activity: .appInFront("Factorio"), withinWorkingHours: false)
+    #expect(gaming.pauseReason == .outsideWorkingHours)
+    #expect(!gaming.canStartBreak)
+    #expect(timeUntilNextTick(of: gaming, countdown: .never, menuIsOpen: true, at: evening, boundary: tuesdayMorning)
+        == 1)
+}
+
+@Test func outsideWorkingHoursAPauseOrTimeAwayLeavesTheOpenMenuAsleep() {
+    let evening = moment("2026-11-30T17:00:00+01:00")
+    let tuesdayMorning = moment("2026-12-01T09:00:00+01:00")
+    // A pause by hand keeps the break actions greyed out whatever a call does, so the open menu has nothing to
+    // recheck.
+    var paused = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    paused.setManuallyPaused(true, at: 0)
+    paused.tick(at: 0, activity: .meeting, withinWorkingHours: false)
+    #expect(paused.pauseReason == .manual)
+    #expect(timeUntilNextTick(of: paused, countdown: .never, menuIsOpen: true, at: evening, boundary: tuesdayMorning)
+        == 16 * 3600 as TimeInterval)
+    // So does time away, which notifications report the end of, though it's outside working hours that the countdown
+    // waits for.
+    var away = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    away.tick(at: 0, activity: .unavailable, withinWorkingHours: false)
+    #expect(away.pauseReason == .outsideWorkingHours)
+    #expect(timeUntilNextTick(of: away, countdown: .never, menuIsOpen: true, at: evening, boundary: tuesdayMorning)
+        == 16 * 3600 as TimeInterval)
 }
 
 @Test func aTimedPauseSleepsUntilItEnds() {

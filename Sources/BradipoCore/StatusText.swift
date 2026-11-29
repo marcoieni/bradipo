@@ -1,7 +1,7 @@
 import Foundation
 
 /// The words that go with the countdown in the menu bar, for the state of its timer: the countdown's tooltip and what
-/// VoiceOver reads for it, and, in its menu, the break action, the snooze action and the line at the top.
+/// VoiceOver reads for it, and, in its menu, the break actions, the snooze action and the line at the top.
 public struct StatusText: Sendable {
     /// The line at the top of the menu: what holds the countdown, such as "Reminders paused until 15:30" or
     /// "Short break due · Camera in use", or else the time left, such as "Work interval · 4:47 left" or
@@ -25,8 +25,17 @@ public struct StatusText: Sendable {
     public let breakActionTitle: String
     /// Where the break action stands in the cycle of short breaks before a long one, such as "2 short breaks until the
     /// long break", "Long break next" during the last of them, "Starts a new cycle" while the long break is next, or
-    /// "Next cycle · 3 short breaks" during it. Nil while long breaks are off.
+    /// "Next cycle · 3 short breaks" during it. While long breaks are off, there's no cycle to count, so it's nil
+    /// unless a meeting or an app in front holds the break action. The item then gains this line as a call starts or an
+    /// app that holds breaks comes to the front, and loses it as that ends.
+    ///
+    /// While a meeting or an app in front keeps a break from starting by hand, it says what does instead, such as
+    /// "Discord is using the mic", "Camera in use" or "Factorio is in front". The item is greyed out then, also before
+    /// a break is due or outside working hours, when the line at the top doesn't say why.
     public let breakActionSubtitle: String?
+    /// What the item that takes a long break while a short one is next says under its title: "Starts a new cycle", or
+    /// what keeps it from starting one, as for `breakActionSubtitle`.
+    public let longBreakActionSubtitle: String
     /// "Snooze Short Break" or "Snooze Long Break", for the item that snoozes the break that's running. The menu shows
     /// it only during a break.
     public let snoozeActionTitle: String
@@ -36,7 +45,8 @@ public struct StatusText: Sendable {
 
     /// - Parameters:
     ///   - menuBarCountdown: When the menu bar shows the countdown, as chosen in Settings.
-    ///   - meetingCause: What made the last sample a meeting, which the text names while a meeting holds a due break.
+    ///   - meetingCause: What made the last sample a meeting, which the text names while a meeting holds a due break or
+    ///     keeps one from starting by hand.
     ///   - nextWorkingHoursBoundary: The next moment at which working hours begin or end, if there is one. Outside
     ///     them, it's when reminders are back. It's only read then, as finding it goes through two weeks of working
     ///     hours.
@@ -47,13 +57,15 @@ public struct StatusText: Sendable {
     public init(for timer: BreakTimer, menuBarCountdown: MenuBarCountdown, meetingCause: MeetingCause?,
                 nextWorkingHoursBoundary: @autoclosure () -> Date?, at date: Date, in calendar: Calendar,
                 locale: Locale = .interface) {
+        // The meeting or the app in front that holds breaks, if the last sample found one.
+        let activityStatus = Self.activityDescription(timer.activity, meetingCause: meetingCause)
         // What holds the countdown, if anything does.
         let pauseStatus: String? = switch timer.pauseReason {
         case .manual: Self.pauseDescription(until: timer.pauseEnd, from: date, in: calendar, locale: locale)
         case .outsideWorkingHours: Self.outsideWorkingHoursDescription(back: nextWorkingHoursBoundary(), from: date,
                                                                        in: calendar, locale: locale)
-        case .meeting: "\(timer.breakKind.title) due · \(Self.meetingDescription(meetingCause))"
-        case .appInFront(let name): "\(timer.breakKind.title) due · \(name) is in front"
+        // The timer's activity is what holds the due break.
+        case .meeting, .appInFront: activityStatus.map { "\(timer.breakKind.title) due · \($0)" }
         case .unavailable: "Paused · Mac is away"
         case nil: nil
         }
@@ -73,10 +85,26 @@ public struct StatusText: Sendable {
             ? "bradipo, \(description), \(timer.spokenRemainingTime(locale: locale))" : "bradipo, \(description)"
         let kind = timer.breakKind.title.capitalized
         breakActionTitle = timer.phase == .resting ? "Stop \(kind)" : "Take a \(kind)"
-        breakActionSubtitle = Self.breakActionSubtitle(for: timer)
+        // A meeting or an app in front keeps a break from starting by hand, also outside working hours, where one can
+        // otherwise start. A pause by hand keeps it from starting whatever the activity, and during a break the break
+        // action stops it.
+        let actionHold = timer.phase == .working && !timer.isManuallyPaused ? activityStatus : nil
+        breakActionSubtitle = actionHold ?? Self.breakActionSubtitle(for: timer)
+        longBreakActionSubtitle = actionHold ?? "Starts a new cycle"
         snoozeActionTitle = "Snooze \(kind)"
         snoozeActionSubtitle = timer.snoozeLength.map { "Back in \(DurationDraft.title(Int($0)))" }
             ?? "Waits for working hours"
+    }
+
+    /// What a meeting or an app in front that holds breaks is doing, such as "Discord is using the mic", "Mic in use",
+    /// "Camera in use" or "Factorio is in front", which the line at the top says of a break it holds and the break
+    /// actions say while it keeps them from starting one. Nil for any other activity.
+    private static func activityDescription(_ activity: ActivityState, meetingCause: MeetingCause?) -> String? {
+        switch activity {
+        case .meeting: meetingDescription(meetingCause)
+        case .appInFront(let name): "\(name) is in front"
+        case .active, .unavailable: nil
+        }
     }
 
     private static func meetingDescription(_ cause: MeetingCause?) -> String {
