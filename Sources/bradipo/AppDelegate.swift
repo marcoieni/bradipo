@@ -51,13 +51,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                                    category: "scripts")
     /// Starts the scripts off the main thread, one after the other, so they start in the order of their events.
     private let scriptQueue = DispatchQueue(label: "com.marcoieni.bradipo.scripts")
-    /// A shortcut that fails is noted here, for the same reason as a script. Its row in Settings says when it has been
-    /// deleted.
-    private let shortcutLog = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.marcoieni.bradipo",
-                                     category: "shortcuts")
-    /// Starts the shortcuts off the main thread, one after the other, so they start in the order of their events. It's
-    /// apart from the scripts' queue, so that a script on a disk that doesn't answer can't hold them up.
-    private let shortcutQueue = DispatchQueue(label: "com.marcoieni.bradipo.shortcuts")
     /// Drawn over the countdown's colon, or over the sloth in the countdown's place, while reminders are paused or it's
     /// outside working hours. It's a subview because AppKit places an `.imageOverlaps` button image without the status
     /// item's padding, so it lands left of the digits, and a wide image shifts the digits instead.
@@ -526,23 +519,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     /// Runs the shortcut chosen in Settings for a break that starts or ends, if there's one, and doesn't wait for it.
-    /// It marks the same starts and ends as the script.
+    /// It marks the same starts and ends as the script. Unlike a script, it starts right here on the main thread, which
+    /// keeps the shortcuts in the order of their events: the `shortcuts` command comes with macOS, so no slow disk
+    /// holds up its start, and its input is already in its pipe.
     private func runShortcut(for event: BreakEvent) {
         guard let identifier = defaults.string(forKey: event.shortcutKey), !identifier.isEmpty else { return }
         let name = defaults.string(forKey: event.shortcutNameKey) ?? ""
-        shortcutQueue.async { [shortcutLog] in
-            do {
-                try BreakShortcut.run(identifier: identifier, for: event) { failure in
-                    guard let failure else { return }
-                    shortcutLog.error("""
-                        \(name, privacy: .private) failed: \(failure.localizedDescription, privacy: .public)
-                        """)
-                }
-            } catch {
-                shortcutLog.error("""
-                    Couldn't run \(name, privacy: .private): \(error.localizedDescription, privacy: .public)
+        do {
+            try BreakShortcut.run(identifier: identifier, for: event) { failure in
+                guard let failure else { return }
+                Logger.shortcuts.error("""
+                    \(name, privacy: .private) failed: \(failure.localizedDescription, privacy: .public)
                     """)
             }
+        } catch {
+            Logger.shortcuts.error("""
+                Couldn't run \(name, privacy: .private): \(error.localizedDescription, privacy: .public)
+                """)
         }
     }
 
@@ -744,6 +737,13 @@ private extension BreakEvent {
         case .ended: DefaultsKey.breakEndShortcutName
         }
     }
+}
+
+extension Logger {
+    /// A shortcut that fails to run is noted here, for the same reason as a script, and its row in Settings says when
+    /// it has been deleted. A list of the shortcuts that fails shows nowhere in Settings, so it's noted here too.
+    static let shortcuts = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.marcoieni.bradipo",
+                                  category: "shortcuts")
 }
 
 extension NSAttributedString {

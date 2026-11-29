@@ -385,8 +385,10 @@ private struct ShortcutRow: View {
         .onAppear(perform: shortcutLibrary.refresh)
         // A shortcut can be made, renamed or deleted in the Shortcuts app while the window is in the background.
         .onReceive(windowFocus) { _ in shortcutLibrary.refresh() }
-        // A renamed shortcut stays chosen, and the row keeps its new name, to show it by once it's deleted.
-        .onChange(of: chosen?.name) {
+        // A renamed shortcut stays chosen, and the row keeps its new name, to show it by once it's deleted. That's
+        // also as the row appears, as the list that both rows share may have caught up with a rename while the row was
+        // off screen.
+        .onChange(of: chosen?.name, initial: true) {
             if let listedName = chosen?.name { name = listedName }
         }
     }
@@ -404,17 +406,36 @@ private struct ShortcutRow: View {
 /// to the window lists the shortcuts once rather than once for each row.
 @MainActor @Observable
 private final class ShortcutLibrary {
+    /// Where the list of the shortcuts has got to.
+    private enum Listing {
+        case idle
+        /// A list is about to start. A refresh joins it rather than start another, which is how the two rows, which
+        /// refresh together, list the shortcuts once.
+        case starting
+        /// The command has started, so it may miss a change made in the Shortcuts app from then on, such as a rename.
+        /// A refresh then has the shortcuts listed `again` once the command has finished. Dropped, it would leave a
+        /// list from before the change until the window next comes back.
+        case running(again: Bool)
+    }
+
     /// Nil until a list arrives, and after one fails, as then nothing says which shortcuts exist.
     private(set) var shortcuts: [BreakShortcut.Shortcut]?
-    /// A list is under way, which a refresh leaves to finish rather than start another.
-    @ObservationIgnored private var isListing = false
+    @ObservationIgnored private var listing = Listing.idle
 
     /// Lists the shortcuts again off the main thread, so that a `shortcuts` command that's slow to answer can't hang
     /// Settings.
     func refresh() {
-        guard !isListing else { return }
-        isListing = true
+        switch listing {
+        case .idle: break
+        case .starting: return
+        case .running:
+            listing = .running(again: true)
+            return
+        }
+        listing = .starting
         Task {
+            // The refreshes that came with this one, in the same turn of the main thread, have joined it by now.
+            listing = .running(again: false)
             // On a dispatch queue rather than in a detached task, for the reason that `ScriptRow` looks at its file
             // there: a command that doesn't answer keeps its thread.
             let result = await withCheckedContinuation { answer in
@@ -422,22 +443,21 @@ private final class ShortcutLibrary {
                     answer.resume(returning: Result { try BreakShortcut.list() })
                 }
             }
-            isListing = false
+            let again = if case .running(again: true) = listing { true } else { false }
+            listing = .idle
             switch result {
             case .success(let listed):
                 shortcuts = listed
             case .failure(let error):
                 shortcuts = nil
-                shortcutLog.error("Couldn't list the shortcuts: \(error.localizedDescription, privacy: .public)")
+                Logger.shortcuts.error("Couldn't list the shortcuts: \(error.localizedDescription, privacy: .public)")
             }
+            if again { refresh() }
         }
     }
 }
 
 @MainActor private let shortcutLibrary = ShortcutLibrary()
-/// A list of the shortcuts that fails shows nowhere in Settings, so it's noted with the shortcuts that fail to run.
-private let shortcutLog = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.marcoieni.bradipo",
-                                 category: "shortcuts")
 
 /// A pop-up of preset lengths, with fields beside it to type any other length.
 private struct DurationPicker: View {

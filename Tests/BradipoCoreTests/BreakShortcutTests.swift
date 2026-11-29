@@ -31,24 +31,27 @@ private typealias Shortcut = BreakShortcut.Shortcut
     #expect(BreakShortcut.shortcuts(listedIn: "Pause Music\n").isEmpty)
 }
 
-/// The shortcuts that a list on another thread found, for a test to wait for with a deadline.
-private final class Listing: @unchecked Sendable {
+/// What another thread hands a test, which waits for it with a deadline. A time limit can't stop a thread that's stuck
+/// in a read or a wait, so a test that waited without one for a command that never finishes would hold up the run
+/// rather than fail.
+private final class Handover<Value: Sendable>: @unchecked Sendable {
     private let done = DispatchSemaphore(value: 0)
     /// Set once, before `done` signals, and read only after it has.
-    private var shortcuts: [Shortcut]?
+    private var value: Value?
 
-    func finish(_ shortcuts: [Shortcut]?) {
-        self.shortcuts = shortcuts
+    func finish(_ value: Value) {
+        self.value = value
         done.signal()
     }
 
-    /// The shortcuts, or nil if the list failed or didn't finish in time.
-    func wait(seconds: Double) -> [Shortcut]? {
-        done.wait(timeout: .now() + seconds) == .success ? shortcuts : nil
+    /// The value, or nil if it didn't come in time.
+    func wait(seconds: Double) -> Value? {
+        done.wait(timeout: .now() + seconds) == .success ? value : nil
     }
 }
 
 /// Runs `BreakShortcut` against a stand-in for the `shortcuts` command: a shell script that each test writes.
+@Suite(.timeLimit(.minutes(1)))
 final class BreakShortcutCommandTests {
     private let files = FileManager.default
     private let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
@@ -68,28 +71,41 @@ final class BreakShortcutCommandTests {
     }
 
     /// Runs a shortcut through a stand-in for `shortcuts` that runs `commands`, and waits until it has finished.
-    private func runToTheEnd(_ commands: String, for event: BreakEvent = .started(.short)) async throws
+    ///
+    /// - Returns: What went wrong, or nil.
+    /// - Throws: If the run hasn't finished after 20 seconds, which fails the test.
+    private func runToTheEnd(_ commands: String, for event: BreakEvent = .started(.short)) throws
         -> BreakShortcut.Failure? {
-        let tool = tool(commands)
-        return try await withCheckedThrowingContinuation { finished in
-            do {
-                try BreakShortcut.run(identifier: "6A3F0C1E", for: event, tool: tool) { finished.resume(returning: $0) }
-            } catch {
-                finished.resume(throwing: error)
-            }
-        }
+        let ending = Handover<BreakShortcut.Failure?>()
+        try BreakShortcut.run(identifier: "6A3F0C1E", for: event, tool: tool(commands)) { ending.finish($0) }
+        return try #require(ending.wait(seconds: 20))
     }
 
-    @Test func aShortcutRunsByItsIdentifierWithTheEventAsItsInput() async throws {
-        // The stand-in writes down its arguments and then what it reads, which is the shortcut's input.
+    /// Lists the shortcuts through a stand-in for `shortcuts` that runs `commands`, on another thread, and waits until
+    /// the list has finished. The command gets `timeout` seconds, by default more than the test waits, so that a list
+    /// that doesn't finish fails the test, rather than has its command stopped into a failure that the test could take
+    /// for the one it expects.
+    ///
+    /// - Returns: The shortcuts, or what the list threw.
+    /// - Throws: If the list hasn't finished after 20 seconds, which fails the test.
+    private func listToTheEnd(_ commands: String, timeout: TimeInterval = 60) throws -> Result<[Shortcut], any Error> {
+        let tool = tool(commands)
+        let listing = Handover<Result<[Shortcut], any Error>>()
+        DispatchQueue.global().async { listing.finish(Result { try BreakShortcut.list(tool: tool, timeout: timeout) }) }
+        return try #require(listing.wait(seconds: 20))
+    }
+
+    @Test func aShortcutRunsByItsIdentifierWithTheEventAsItsInput() throws {
+        // The stand-in writes down its arguments and then what it reads, which is the shortcut's input. The `--`
+        // before the identifier keeps one that starts with a hyphen from being taken for an option.
         let record = folder.appending(path: "record").path
-        let failure = try await runToTheEnd("""
+        let failure = try runToTheEnd("""
             echo "$*" > '\(record)'
             cat >> '\(record)'
             """, for: .ended(.long))
         #expect(failure == nil)
         #expect(try String(contentsOfFile: record, encoding: .utf8)
-            == #"run 6A3F0C1E"# + "\n" + #"{"event":"break-end","break":"long"}"#)
+            == #"run -- 6A3F0C1E"# + "\n" + #"{"event":"break-end","break":"long"}"#)
     }
 
     @Test func runningAShortcutDoesNotWaitForIt() throws {
@@ -100,19 +116,39 @@ final class BreakShortcutCommandTests {
         process.terminate()
     }
 
-    @Test func aShortcutThatFailsReportsWhatTheCommandSaid() async throws {
+    @Test func aShortcutThatFailsReportsWhatTheCommandSaid() throws {
         // What `shortcuts run` says for a shortcut that has been deleted. It's what the log notes.
-        let failure = try await runToTheEnd("""
+        let failure = try runToTheEnd("""
             echo 'Error: The operation couldn’t be completed. Couldn’t find shortcut' >&2
             exit 1
             """)
         #expect(failure?.errorDescription == "Error: The operation couldn’t be completed. Couldn’t find shortcut")
     }
 
-    @Test func aFailureThatTheCommandDoesNotExplainGivesItsStatus() async throws {
+    @Test func aFailureThatTheCommandDoesNotExplainGivesItsStatus() throws {
         // An empty line in the log would say nothing about why the shortcut didn't run.
-        let failure = try await runToTheEnd("exit 3")
+        let failure = try runToTheEnd("exit 3")
         #expect(failure?.errorDescription == "shortcuts exited with status 3.")
+    }
+
+    @Test func aCommandThatASignalStoppedSaysSo() throws {
+        // The status is then the signal's number, which as an exit status would read as a failure that the command
+        // reported itself.
+        let failure = try runToTheEnd("kill -KILL $$")
+        #expect(failure?.errorDescription == "shortcuts was stopped by signal 9.")
+    }
+
+    @Test func aShortcutThatSaysMoreThanAPipeHoldsStillFinishes() throws {
+        // Some 200 KB of errors, more than a pipe holds. Were they read only once the command had exited, it would
+        // wait forever for room in the pipe to say the rest, and so never exit.
+        let failure = try runToTheEnd("""
+            yes 'Error: Something went wrong' | head -c 200000 >&2
+            exit 1
+            """)
+        let said = try #require(failure?.errorDescription)
+        // The log notes what was said first, and only the first 4 KB of it.
+        #expect(said.hasPrefix("Error: Something went wrong\nError: Something went wrong\n"))
+        #expect(said.utf8.count <= 4096)
     }
 
     @Test func theListIsInTheOrderOfTheNames() throws {
@@ -126,21 +162,38 @@ final class BreakShortcutCommandTests {
         #expect(try BreakShortcut.list(tool: tool).map(\.name) == ["log break", "Pause Music", "Start Focus"])
     }
 
-    @Test func aLongListDoesNotHoldUpTheCommand() {
+    @Test func aLongListDoesNotHoldUpTheCommand() throws {
         // Some 140 KB of names, more than a pipe holds. A list that waited for the command to exit before reading what
         // it printed would wait forever, as the command would wait for room in the pipe to print the rest.
-        let tool = tool("""
+        let listed = try listToTheEnd("""
             i=0
             while [ $i -lt 2000 ]; do
                 echo "A shortcut with a name long enough to fill the pipe sooner, number $i (6A3F0C1E-$i)"
                 i=$((i + 1))
             done
             """)
-        // The list runs on another thread, so that one that waits forever fails the test rather than holds up the
-        // run: a time limit can't stop a thread that's stuck in a read.
-        let listing = Listing()
-        DispatchQueue.global().async { listing.finish(try? BreakShortcut.list(tool: tool)) }
-        #expect(listing.wait(seconds: 30)?.count == 2000)
+        #expect(try listed.get().count == 2000)
+    }
+
+    @Test func aListThatSaysMoreThanAPipeHoldsStillFinishes() throws {
+        // Some 200 KB of errors, more than a pipe holds. A list that read them only once it had read all that the
+        // command printed, which ends only as it exits, would wait forever, as the command would wait for room in the
+        // pipe to say the rest.
+        let listed = try listToTheEnd("""
+            yes 'Error: Something went wrong' | head -c 200000 >&2
+            exit 1
+            """)
+        #expect(throws: BreakShortcut.Failure.self) { try listed.get() }
+    }
+
+    @Test func aListThatDoesNotAnswerIsStopped() throws {
+        // Settings starts no list while one is under way, so a command that never answered would keep it from ever
+        // listing the shortcuts again. With `exec`, the stand-in itself is what waits, so stopping it ends the wait.
+        let listed = try listToTheEnd("exec sleep 60", timeout: 0.5)
+        // It's stopped with SIGTERM, which is signal 15, and says nothing, so that's all that the failure can say.
+        #expect(throws: BreakShortcut.Failure(errorDescription: "shortcuts was stopped by signal 15.")) {
+            try listed.get()
+        }
     }
 
     @Test func aListThatFailsThrowsWhatTheCommandSaid() {

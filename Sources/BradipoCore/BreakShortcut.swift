@@ -41,10 +41,11 @@ public enum BreakShortcut {
     }
 
     /// The shortcuts in the Shortcuts app, in the order of their names. It waits for `shortcuts list`, which can be
-    /// slow to answer, so call it off the main thread.
+    /// slow to answer, so call it off the main thread. A command that hasn't finished after `timeout` seconds is
+    /// stopped, and the list fails.
     ///
     /// - Throws: A `Failure` with what the command said, or else what `Process` reports for a launch that fails.
-    public static func list(tool: URL = tool) throws -> [Shortcut] {
+    public static func list(tool: URL = tool, timeout: TimeInterval = 10) throws -> [Shortcut] {
         let process = Process()
         process.executableURL = tool
         process.arguments = ["list", "--show-identifiers"]
@@ -54,10 +55,13 @@ public enum BreakShortcut {
         process.standardOutput = output
         process.standardError = errors
         try process.run()
-        // Read before waiting, as a long list fills the pipe, and the command then waits for room to print the rest.
-        let listed = output.fileHandleForReading.readDataToEndOfFile()
-        process.waitUntilExit()
-        if let failure = failure(of: process, errors: errors) { throw failure }
+        // Settings starts no list while one is under way, so a command that never answered would keep it from listing
+        // the shortcuts again until bradipo relaunches. Stopped, it fails the list, and the next one tries again.
+        let stop = DispatchWorkItem { process.terminate() }
+        DispatchQueue.global().asyncAfter(deadline: .now() + timeout, execute: stop)
+        let (listed, failure) = finish(process, output: output, errors: errors)
+        stop.cancel()
+        if let failure { throw failure }
         return shortcuts(listedIn: String(decoding: listed, as: UTF8.self))
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
@@ -80,7 +84,9 @@ public enum BreakShortcut {
                            finished: @escaping @Sendable (Failure?) -> Void) throws -> Process {
         let process = Process()
         process.executableURL = tool
-        process.arguments = ["run", identifier]
+        // After `--`, an identifier that starts with a hyphen, such as `-h`, is still the shortcut to run rather than
+        // an option, which could have the command print its help and run nothing.
+        process.arguments = ["run", "--", identifier]
         // The input waits in the pipe for the command to read it. Written once the command has started, it could find
         // the command gone, such as for a shortcut that doesn't exist, and writing to a pipe that nobody reads would
         // end this process.
@@ -91,18 +97,49 @@ public enum BreakShortcut {
         process.standardInput = input
         process.standardOutput = FileHandle.nullDevice
         process.standardError = errors
-        process.terminationHandler = { finished(failure(of: $0, errors: errors)) }
         try process.run()
+        // On a thread of its own rather than a dispatch queue's, as it waits for as long as the shortcut runs. The
+        // dispatch queues share some dozens of threads, which shortcuts that never finish could otherwise use up.
+        Thread { finished(finish(process, output: nil, errors: errors).failure) }.start()
         return process
     }
 
-    /// What the command that has exited said went wrong, or nil if it succeeded. Its errors are read only once it has
-    /// exited, which is enough for the line or two that `shortcuts` prints, as the pipe holds them meanwhile.
-    private static func failure(of process: Process, errors: Pipe) -> Failure? {
+    /// Waits for `process`, which has started, to finish, and returns what it printed to `output` and what went wrong.
+    /// The pipes are read as the process prints, `output` on another thread. A process that has filled a pipe waits for
+    /// room to print more, so one that filled `errors` while `output` was read to its end would never finish.
+    private static func finish(_ process: Process, output: Pipe?, errors: Pipe) -> (output: Data, failure: Failure?) {
+        // Written on the other thread before it leaves the group, and read only once the group has been left.
+        nonisolated(unsafe) var printed = Data()
+        let reading = DispatchGroup()
+        if let output {
+            DispatchQueue.global().async(group: reading) { printed = output.fileHandleForReading.readDataToEndOfFile() }
+        }
+        let said = start(of: errors.fileHandleForReading)
+        reading.wait()
+        process.waitUntilExit()
+        return (printed, failure(of: process, said: said))
+    }
+
+    /// The first few kilobytes that come through `handle`, which is read to its end, so that its writer never waits
+    /// for room. That's far more than the line or two that `shortcuts` says when something goes wrong, and a shortcut
+    /// that says much more doesn't fill the log.
+    private static func start(of handle: FileHandle) -> Data {
+        let limit = 4096
+        var kept = Data()
+        while let chunk = try? handle.read(upToCount: 65536), !chunk.isEmpty {
+            kept.append(chunk.prefix(max(0, limit - kept.count)))
+        }
+        return kept
+    }
+
+    /// What went wrong with the command that has exited, from what it `said`, or nil if it succeeded.
+    private static func failure(of process: Process, said: Data) -> Failure? {
         guard process.terminationReason != .exit || process.terminationStatus != 0 else { return nil }
-        let said = String(decoding: errors.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
-            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let said = String(decoding: said, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard said.isEmpty else { return Failure(errorDescription: said) }
+        // For a command that a signal stopped, such as a list that took too long, the status is the signal's number.
         let status = process.terminationStatus
-        return Failure(errorDescription: said.isEmpty ? "shortcuts exited with status \(status)." : said)
+        return Failure(errorDescription: process.terminationReason == .uncaughtSignal
+            ? "shortcuts was stopped by signal \(status)." : "shortcuts exited with status \(status).")
     }
 }
