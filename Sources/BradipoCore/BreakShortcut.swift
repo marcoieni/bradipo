@@ -55,7 +55,20 @@ public enum BreakShortcut {
         process.standardInput = FileHandle.nullDevice
         process.standardOutput = output
         process.standardError = errors
-        try process.run()
+        // Started on a thread of its own, which ends once it has. `Process` leaves the command, with its pipes, on the
+        // run loop of the thread that starts it, which lets go of them only as it runs, or as the thread ends. A
+        // dispatch queue's thread lives on and never runs its run loop, so each list started there would keep its
+        // pipes open. Nor is it started on the thread that waits for it below, as `waitUntilExit` on the thread that
+        // started a command whose exit has already been seen sleeps some 70 milliseconds before it returns.
+        nonisolated(unsafe) var launch: Result<Void, any Error> = .success(())
+        let launched = DispatchSemaphore(value: 0)
+        Thread {
+            // Written before `launched` signals, and read only after it has.
+            launch = Result { try process.run() }
+            launched.signal()
+        }.start()
+        launched.wait()
+        try launch.get()
         // Waited for on a thread of its own, so that this one can stop waiting at the deadline. A dispatch queue's
         // thread could be long in coming: the queues start no more threads while some dozens of theirs wait, or while
         // as many as there are processors are busy, which happens sooner on a machine with few of them.
@@ -66,8 +79,7 @@ public enum BreakShortcut {
             finished = finish(process, output: output, errors: errors)
             done.signal()
         }.start()
-        let timedOut = done.wait(timeout: .now() + timeout) == .timedOut
-        if timedOut {
+        if done.wait(timeout: .now() + timeout) == .timedOut {
             // Settings starts no list while one is under way, so a command that never answered would keep it from
             // listing the shortcuts again until bradipo relaunches. Killed, it fails the list, and the next one tries
             // again. It's SIGKILL, as a command can ignore SIGTERM and go on, or exit with success on it, having listed
@@ -76,13 +88,6 @@ public enum BreakShortcut {
             // The list ends only once its command has, as it does when the command answers in time, so that Settings
             // never has two running.
             done.wait()
-        }
-        // `run()` left the command and its pipes on this thread's run loop, which lets go of them only as it runs, or
-        // as the thread ends. A dispatch queue's thread lives on and never runs its run loop, so each list would keep
-        // the pipes open there. The command has exited by now, so this runs the run loop once, which sleeps some 70
-        // milliseconds, as nothing is left to wake it.
-        process.waitUntilExit()
-        if timedOut {
             // However the command ended, what it listed by then may be short of the shortcuts, and Settings would take
             // the ones left out for deleted.
             // `String(format:)` has no locale, so the number reads as in the rest of the log's English, such as 0.5.

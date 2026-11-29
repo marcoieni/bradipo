@@ -232,13 +232,26 @@ final class BreakShortcutCommandTests {
         #expect(throws: BreakShortcut.Failure(errorDescription: "Error: Shortcuts is unavailable")) { try listed.get() }
     }
 
+    @Test func aListWhoseCommandCannotStartThrowsWhy() throws {
+        // The command starts on another thread, where its failure to start could go unseen, and the list could come
+        // back empty, or wait for a command that never ran. Settings then can't tell which shortcuts exist, so it
+        // mustn't take the failure for an empty list. There's no command at the path, which `Process` reports.
+        let missing = folder.appending(path: "shortcuts")
+        let listing = Handover<Result<[Shortcut], any Error>>()
+        Thread { listing.finish(Result { try BreakShortcut.list(tool: missing) }) }.start()
+        let listed = try #require(listing.wait(seconds: 20))
+        let error = #expect(throws: CocoaError.self) { try listed.get() }
+        #expect(error?.code == .fileNoSuchFile)
+    }
+
     @Test func listingAgainAndAgainOnOneThreadKeepsNoFilesOpen() throws {
         // `Process` leaves the command it starts, with its pipes, on the run loop of the thread that started it, which
         // lets go of them only as it runs, or as the thread ends. A dispatch queue's thread can list again and again
         // without ever running its run loop, and each list that left its two pipes open there would bring bradipo
         // closer to opening no more files. So the lists here all run on one thread, which ends only once the files
         // are counted. Each has an autorelease pool of its own, emptied as it ends, as a dispatch queue's thread
-        // empties one after each block: what's autoreleased while listing holds on to the pipes too.
+        // empties one after each block: handing the pipes to `Process` autoreleases them on the thread that lists,
+        // which holds them open until its pool is emptied.
         let tool = tool("echo 'Pause Music (3)'")
         let before = try openFiles()
         let listing = Handover<(listed: Int, after: Int?)>()
@@ -251,8 +264,7 @@ final class BreakShortcutCommandTests {
             }
             listing.finish((listed, try? openFiles()))
         }.start()
-        // Longer than the other tests wait, as each list takes a tenth of a second or so, and longer on a busy machine.
-        let (listed, after) = try #require(listing.wait(seconds: 40))
+        let (listed, after) = try #require(listing.wait(seconds: 20))
         // A list whose command never started would have no pipes to keep, and could pass for one that kept none.
         #expect(listed == 50)
         // Kept open, the pipes would add 100 files. The tests that run meanwhile open a few of their own, which may
