@@ -6,10 +6,10 @@
 // The icon is the sloth on a blue square, which it fills to the edges. macOS 27 cuts such an icon to the shape of
 // its app icons and lights the edge. Given a background with rounded corners of its own, it lifts the drawing off
 // the background and gives it a shadow. And it sets these on a gray plate: a drawing without a background, a PNG
-// with a palette, and the 16 and 32 pixel images for 1x displays, which an icns file doesn't hold as PNGs. So the
-// file holds true-color PNGs only. macOS scales the 1024 pixel one down well to 128 pixels and above. Its 64 and 32
-// pixel icons come out soft that way, so the file has those two as well. It draws the icons for 1x displays from
-// these three.
+// with a palette, and the images that an icns file has for the 16 and 32 point icons of 1x displays, whether as
+// the raw bitmaps that iconutil writes or as PNGs, which also come out as noise. So the file holds true-color PNGs
+// only, and none for those two icons: macOS draws them from the others. It scales the 1024 pixel image down well
+// to 128 pixels and above. Its 64 and 32 pixel icons come out soft that way, so the file has those two as well.
 import AppKit
 import zlib
 
@@ -47,9 +47,9 @@ func png(pixels: Int) -> Data {
     NSGraphicsContext.current = nil
 
     // The PNG is written here and not by ImageIO. Either keeps every pixel as it was drawn, but ImageIO's file of
-    // the 1024 pixel image takes 51 to 57 KB, depending on its row filter, and this one 33 KB. That comes of zlib's
-    // best compression and of leaving the rows as they are: each follows a 0 for the PNG filter that does so. Any
-    // other filter makes the file larger, as most of a row is a run of one color.
+    // the 1024 pixel image takes 57 KB, or 51 KB at best, with its row filter off, and this one 33 KB. That comes
+    // of zlib's best compression and of leaving the rows as they are: each follows a 0 for the PNG filter that does
+    // so. Any other filter makes the file larger, as most of a row is a run of one color.
     let bitmap = UnsafeBufferPointer(start: context.data!.assumingMemoryBound(to: UInt8.self),
                                      count: pixels * pixels * 4)
     var rows = [UInt8]()
@@ -91,7 +91,8 @@ for (type, pixels) in [("ic11", 32), ("ic12", 64), ("ic10", 1024)] {
 }
 let icon = resources.appendingPathComponent("bradipo.icns")
 do {
-    try (Data("icns".utf8) + bigEndian(images.count + 8) + images).write(to: icon)
+    // Atomic, so that a write that fails leaves the icon that was there.
+    try (Data("icns".utf8) + bigEndian(images.count + 8) + images).write(to: icon, options: .atomic)
 } catch {
     fail("Can't write \(icon.path): \(error.localizedDescription)")
 }
