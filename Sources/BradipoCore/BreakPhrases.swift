@@ -22,7 +22,7 @@ public struct BreakPhrases: Sendable {
     public static func suggestions(for kind: BreakKind) -> [String] {
         switch kind {
         case .short:
-            ["Look at something far away", "Close your eyes for a moment", "Blink slowly a few times",
+            ["Look at something far away", "Close your eyes", "Blink slowly a few times",
              "Take a few deep breaths", "Roll your shoulders", "Stretch your arms above your head",
              "Unclench your jaw", "Sit up straight"]
         case .long:

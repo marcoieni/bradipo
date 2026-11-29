@@ -155,13 +155,10 @@ import Testing
         == "Sit up straight\nroll your shoulders")
 }
 
-@Test func addingSuggestionsAgainAddsNothing() {
+@Test func suggestionsAddedOnceAreAllFoundInTheList() {
+    // So the button greys out after one click, instead of adding them again on the next.
     let suggestions = ["Roll your shoulders", "Sit up straight"]
-    let once = BreakPhrases.adding(suggestions, to: "Have a walk")
-    #expect(once == "Have a walk\nRoll your shoulders\nSit up straight")
-    // A second click finds them all in the list.
-    #expect(BreakPhrases.missing(suggestions, in: once).isEmpty)
-    #expect(BreakPhrases.adding(suggestions, to: once) == "Have a walk\nRoll your shoulders\nSit up straight")
+    #expect(BreakPhrases.missing(suggestions, in: BreakPhrases.adding(suggestions, to: "Have a walk")).isEmpty)
 }
 
 @Test(arguments: [BreakKind.short, .long]) func everySuggestionIsAPhraseForOneBannerLine(kind: BreakKind) {
@@ -172,10 +169,19 @@ import Testing
         // A line of the banner takes about 60 letters of English, and an idea for a break should read at a
         // glance, without going on to a second line.
         #expect(suggestion.count <= 60, "\(suggestion)")
-        // Spaces around it or a line break in it would have the banner show something other than what was
-        // added, and the button would never find it in the list, so it would add it again on every click.
-        #expect(BreakPhrases.list(suggestion, default: "") == [suggestion])
+        // Spaces around it, a line break in it, or nothing but spaces would have the banner show something other
+        // than what was added, and the button would never find it in the list, so it would add it again on every
+        // click. A blank one reads as the default, so the default mustn't be blank too.
+        #expect(BreakPhrases.list(suggestion, default: "Short break") == [suggestion])
     }
+}
+
+@Test func theReadmesExamplesAreSuggestedForTheirKindOfBreak() {
+    // The README names these as what the button adds, so rewording or swapping the lists would contradict it.
+    #expect(BreakPhrases.suggestions(for: .short).contains("Roll your shoulders"))
+    #expect(!BreakPhrases.suggestions(for: .long).contains("Roll your shoulders"))
+    #expect(BreakPhrases.suggestions(for: .long).contains("Get a glass of water"))
+    #expect(!BreakPhrases.suggestions(for: .short).contains("Get a glass of water"))
 }
 
 @Test(arguments: [BreakKind.short, .long]) func noSuggestionIsListedTwice(kind: BreakKind) {

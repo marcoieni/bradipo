@@ -497,11 +497,12 @@ private struct PhrasesEditor: View {
             HStack {
                 RowLabel(setting)
                 Spacer()
-                Button("Add Suggestions") { saved = BreakPhrases.adding(suggestions, to: saved) }
+                Button("Add Suggestions") { add(suggestions) }
                     .disabled(BreakPhrases.missing(suggestions, in: saved).isEmpty)
-                    // Two rows have this button, and VoiceOver can read its label without its row's.
-                    .accessibilityLabel("Add \(kind.title.lowercased()) suggestions")
-                    .accessibilityHint("Adds ideas for \(kind.title.lowercased())s after your own phrases.")
+                    // Two rows have this button, and VoiceOver can read its label without its row's. The label
+                    // starts with what the button shows, which is what Voice Control listens for.
+                    .accessibilityLabel("Add Suggestions to \(setting.title)")
+                    .accessibilityHint("Adds ideas for this kind of break after your own phrases.")
             }
             TextEditor(text: $saved)
                 .font(.body)
@@ -528,6 +529,17 @@ private struct PhrasesEditor: View {
                 .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
                 .overlay { RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(.separator) }
         }
+    }
+
+    private func add(_ suggestions: [String]) {
+        let count = BreakPhrases.missing(suggestions, in: saved).count
+        saved = BreakPhrases.adding(suggestions, to: saved)
+        // VoiceOver stays on the button, which is greyed out now, and the lines may be added below the ones
+        // the editor shows, so this is how VoiceOver tells someone that the click did something.
+        NSAccessibility.post(element: NSApplication.shared, notification: .announcementRequested, userInfo: [
+            .announcement: count == 1 ? "Added 1 phrase" : "Added \(count) phrases",
+            .priority: NSAccessibilityPriorityLevel.high.rawValue,
+        ])
     }
 }
 
