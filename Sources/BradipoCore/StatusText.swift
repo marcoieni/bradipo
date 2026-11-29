@@ -24,7 +24,8 @@ public struct StatusText: Sendable {
     /// during one.
     public let breakActionTitle: String
     /// Where the break action stands in the cycle of short breaks before a long one, such as "2 short breaks until the
-    /// long break". Nil while long breaks are off.
+    /// long break", "Long break next" during the last of them, "Starts a new cycle" while the long break is next, or
+    /// "Next cycle · 3 short breaks" during it. Nil while long breaks are off.
     public let breakActionSubtitle: String?
     /// "Snooze Short Break" or "Snooze Long Break", for the item that snoozes the break that's running. The menu shows
     /// it only during a break.
@@ -107,17 +108,18 @@ public struct StatusText: Sendable {
         return "Reminders paused until \(when.day.map { "\($0) at " } ?? "")\(when.time)"
     }
 
+    /// Snoozing an early long break or changing the cycle length can put a long break next before all the short
+    /// breaks have been taken. Describe the next break using the current schedule.
     private static func breakActionSubtitle(for timer: BreakTimer) -> String? {
         guard timer.longBreaksEnabled else { return nil }
         let remaining = timer.shortBreaksRemaining
-        if timer.phase == .resting && timer.breakKind == .long {
-            return "Next cycle · \(shortBreakCountLabel(remaining))"
+        return switch (timer.phase, timer.breakKind, remaining) {
+        case (.resting, .long, _): "Next cycle · \(shortBreakCountLabel(remaining))"
+        // As for the menu's other "Take a Long Break", which offers it while a short break is next.
+        case (.working, .long, _): "Starts a new cycle"
+        case (_, .short, 0): "Long break next"
+        case (_, .short, _): "\(shortBreakCountLabel(remaining)) until the long break"
         }
-        if remaining == 0 {
-            let total = timer.shortBreaksBeforeLongBreak
-            return total == 1 ? "Short break taken" : "All \(shortBreakCountLabel(total)) taken"
-        }
-        return "\(shortBreakCountLabel(remaining)) until the long break"
     }
 
     private static func shortBreakCountLabel(_ count: Int) -> String {
