@@ -27,9 +27,18 @@ mkdir -p "$contents/MacOS" "$contents/Resources"
 # need it to run. -N removes all of it: dyld binds through the chained fixups
 # and the export trie, and Swift and Objective-C find types and methods in
 # sections that strip leaves alone. Only the bundle's copy is stripped. Crash
-# reports get function names and lines from .build/release/bradipo.dSYM, which
-# swift build writes for the unstripped executable, with the app's UUID.
+# reports get function names and lines from the dSYM that swift build writes
+# next to the unstripped executable, .build/release/bradipo.dSYM, which
+# release.yml keeps. Symbolication only uses a dSYM with the app's UUID, so the
+# dSYM must be there and have it.
 strip -N -o "$contents/MacOS/bradipo" "$bin_dir/bradipo"
+uuid() { dwarfdump --uuid "$1" | cut -d' ' -f2,3; }
+dsym=$(uuid "$bin_dir/bradipo.dSYM")
+expected=$(uuid "$contents/MacOS/bradipo")
+if [ -z "$dsym" ] || [ "$dsym" != "$expected" ]; then
+    echo "$bin_dir/bradipo.dSYM has UUID ${dsym:-(none)}, expected ${expected:-(none)}" >&2
+    exit 1
+fi
 cp Resources/Info.plist "$contents/"
 if [ -n "$commit" ]; then
     plutil -insert BradipoGitCommit -string "$commit" "$contents/Info.plist"
