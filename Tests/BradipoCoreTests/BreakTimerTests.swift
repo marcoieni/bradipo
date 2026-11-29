@@ -25,7 +25,7 @@ import Testing
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 19, activity: .active)
     #expect(timer.tick(at: 20, activity: .meeting) == nil)
-    // The call is still on when the break is taken by hand, so the request's sample finds it and holds the break too.
+    // The call is still on when a break is asked for by hand, so the request's sample finds it and holds the break too.
     timer.startBreak(at: 20, activity: .meeting)
     #expect(timer.phase == .working)
     #expect(timer.pauseReason == .meeting)
@@ -47,7 +47,7 @@ import Testing
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 3.75, activity: .active)
     timer.tick(at: 4, activity: .meeting)
-    // Dictation is still on when the break is taken by hand, so the break doesn't start.
+    // Dictation is still on when a break is asked for by hand, so the break doesn't start.
     timer.startBreak(at: 4, activity: .meeting)
     timer.tick(at: 9, activity: .meeting)
     #expect(timer.phase == .working)
@@ -231,7 +231,7 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     #expect(timer.breakKind == .long)
     #expect(timer.formattedBreakTime == "0:08")
 
-    // A meeting defers the due long break without consuming its slot, even when the break is taken by hand while the
+    // A meeting defers the due long break without consuming its slot, even when a break is asked for by hand while the
     // meeting goes on.
     timer.tick(at: 34, activity: .meeting)
     timer.startBreak(at: 35, activity: .meeting)
@@ -286,43 +286,6 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     timer.startBreak(at: 6, activity: .active)
     timer.endBreak(at: 7)
     #expect(timer.breakKind == .long)
-}
-
-@Test func aLongBreakCannotStartWhileRemindersArePaused() {
-    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
-                           shortBreaksBeforeLongBreak: 3, now: 0)
-    timer.startBreak(at: 0, activity: .active)
-    timer.endBreak(at: 1)
-    timer.setManuallyPaused(true, at: 2)
-    timer.startBreak(.long, at: 3, activity: .active)
-    #expect(timer.phase == .working)
-    // The ignored request leaves the cycle alone, so the short break already taken still counts.
-    #expect(timer.shortBreaksRemaining == 2)
-}
-
-@Test func aLongBreakCannotStartDuringAShortBreak() {
-    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
-                           shortBreaksBeforeLongBreak: 3, now: 0)
-    timer.startBreak(at: 4, activity: .active)
-    timer.startBreak(.long, at: 5, activity: .active)
-    // The short break isn't lengthened, and it still counts toward the cycle rather than starting a new one.
-    #expect(timer.breakKind == .short)
-    #expect(timer.remainingSeconds == 10)
-    #expect(timer.shortBreaksRemaining == 2)
-
-    // The request doesn't restart the short break either: that would move its end from 14 s to 15 s.
-    #expect(timer.tick(at: 14, activity: .active) == .finished)
-}
-
-@Test func aLongBreakCannotStartWhileLongBreaksAreOff() {
-    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300,
-                           shortBreaksBeforeLongBreak: 2, longBreaksEnabled: false, now: 0)
-    timer.tick(at: 20, activity: .active)
-    // While long breaks are off every break is short, so the request is ignored.
-    timer.startBreak(.long, at: 20, activity: .active)
-    #expect(timer.phase == .working)
-    // The 20 s already worked still count, so the work interval doesn't start over.
-    #expect(timer.remainingSeconds == 40)
 }
 
 @Test func aLongBreakTakenJustAsTheWorkIntervalRunsOutIsLongAndStartsANewCycle() {
@@ -436,6 +399,8 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     timer.startBreak(.long, at: 13, activity: .active)
     #expect(timer.phase == .resting)
     #expect(timer.breakKind == .short)
+    // The short break still counts toward the cycle, rather than the request starting a new one.
+    #expect(timer.shortBreaksRemaining == 1)
     // The request doesn't tick the break either, so the 3 seconds left at 12 s are still on the countdown.
     #expect(timer.remainingSeconds == 3)
 
