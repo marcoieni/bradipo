@@ -216,13 +216,7 @@ final class BreakOverlay: NSObject {
         else { return }
         let menu = NSMenu()
         menu.addItem(.sectionHeader(title: "Snooze for"))
-        for length in timer.snoozeChoices {
-            let item = menu.addItem(withTitle: DurationDraft.title(Int(length)), action: #selector(snooze(for:)),
-                                    keyEquivalent: "")
-            item.target = self
-            item.tag = Int(length)
-            item.state = length == timer.snoozeLength ? .on : .off
-        }
+        menu.addSnoozeLengths(of: timer, action: #selector(snooze(for:)), target: self)
         let top = placement.menuTop(by: button, menuHeight: menu.size.height)
         snoozeMenu = menu
         // Returns once the menu closes. Ticks go on meanwhile, so the break can end with the menu open.
