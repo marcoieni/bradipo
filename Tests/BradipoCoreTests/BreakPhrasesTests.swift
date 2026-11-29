@@ -8,9 +8,9 @@ import Testing
     #expect(BreakPhrases.list("Stand up, then stretch", default: "Short break") == ["Stand up, then stretch"])
 }
 
-@Test func theDefaultIsTheOnlyPhraseUntilOneIsTyped() {
+@Test func theDefaultIsTheOnlyPhraseWithoutAny() {
     #expect(BreakPhrases.list(nil, default: "Short break") == ["Short break"])
-    // Settings reads text that was never saved as empty.
+    // A list with every phrase deleted is saved as empty text.
     #expect(BreakPhrases.list("", default: "Short break") == ["Short break"])
 }
 
@@ -106,87 +106,37 @@ import Testing
     #expect(phrases.next(for: .short, saved: "", default: "Short break") == "Short break")
 }
 
-@Test func suggestionsFillAnEmptyList() {
-    // No line break comes before the first or after the last, which would leave a blank line in the editor.
-    #expect(BreakPhrases.adding(["Roll your shoulders", "Sit up straight"], to: "")
-        == "Roll your shoulders\nSit up straight")
+@Test(arguments: [BreakKind.short, .long]) func theInitialTextReadsAsPhrasesTypedOnePerLine(kind: BreakKind) {
+    let text = BreakPhrases.initialText(for: kind)
+    // The editor shows the text as it is, so it should look as if the phrases had been typed there: each line is
+    // one of them, with no blank line or spaces around it to tidy up, and no line break after the last, which
+    // would leave an empty line below it.
+    #expect(BreakPhrases.list(text, default: kind.title).joined(separator: "\n") == text)
 }
 
-@Test func suggestionsStartOnTheLineAfterTheLastPhrase() {
-    #expect(BreakPhrases.adding(["Roll your shoulders", "Sit up straight"], to: "Have a walk")
-        == "Have a walk\nRoll your shoulders\nSit up straight")
+/// The phrases that a kind of break picks from until its list is edited.
+private func initialPhrases(for kind: BreakKind) -> [String] {
+    BreakPhrases.list(BreakPhrases.initialText(for: kind), default: kind.title)
 }
 
-@Test func suggestionsStartOnTheLineThatATrailingLineBreakBegan() {
-    // A second line break would leave a blank line between the phrases and the suggestions.
-    #expect(BreakPhrases.adding(["Roll your shoulders", "Sit up straight"], to: "Have a walk\n")
-        == "Have a walk\nRoll your shoulders\nSit up straight")
-    // Text pasted from Windows ends its lines with a return and a line feed, which begin a line as well.
-    #expect(BreakPhrases.adding(["Roll your shoulders"], to: "Have a walk\r\n") == "Have a walk\r\nRoll your shoulders")
+@Test(arguments: [BreakKind.short, .long]) func everyInitialPhraseFitsOneBannerLine(kind: BreakKind) {
+    // A line of the banner takes about 60 letters of English, and an idea for a break should read at a glance,
+    // without going on to a second line.
+    #expect(initialPhrases(for: kind).filter { $0.count > 60 } == [])
 }
 
-@Test func suggestionsGoAfterLinesWithoutAPhrase() {
-    // Spaces and line breaks left behind are still the person's text, and the banner skips them anyway.
-    #expect(BreakPhrases.adding(["Roll your shoulders"], to: "\n\n") == "\n\nRoll your shoulders")
-    #expect(BreakPhrases.adding(["Roll your shoulders"], to: "  ") == "  \nRoll your shoulders")
+@Test(arguments: [BreakKind.short, .long]) func noInitialPhraseIsListedTwice(kind: BreakKind) {
+    // The banner would show that idea twice as often as the rest. The same words with other capitals are the
+    // same idea.
+    let phrases = initialPhrases(for: kind).map { $0.lowercased() }
+    #expect(Set(phrases).count == phrases.count)
 }
 
-@Test func aSuggestionInTheListAlreadyIsLeftOut() {
-    // The banner trims the spaces, and the same words with other capitals are the same idea, which would
-    // otherwise show twice as often as the rest.
-    let saved = "  roll YOUR shoulders \nHave a walk"
-    #expect(BreakPhrases.missing(["Roll your shoulders", "Sit up straight"], in: saved) == ["Sit up straight"])
-    #expect(BreakPhrases.adding(["Roll your shoulders", "Sit up straight"], to: saved)
-        == "  roll YOUR shoulders \nHave a walk\nSit up straight")
-}
-
-@Test func thePersonsOwnLinesStayFirstAsTheyWereTyped() {
-    // Even a repeat, a blank line or the spaces around a phrase stay where they are, since they're the
-    // person's to tidy up or keep.
-    #expect(BreakPhrases.adding(["Make some tea"], to: "Stretch\n\n  Stretch  \nhave a walk\t")
-        == "Stretch\n\n  Stretch  \nhave a walk\t\nMake some tea")
-}
-
-@Test func aListWithEverySuggestionStaysAsItIs() {
-    // Settings greys out the button then, and adding nothing mustn't add a line break either.
-    let saved = "Sit up straight\nroll your shoulders"
-    #expect(BreakPhrases.missing(["Roll your shoulders", "Sit up straight"], in: saved).isEmpty)
-    #expect(BreakPhrases.adding(["Roll your shoulders", "Sit up straight"], to: saved)
-        == "Sit up straight\nroll your shoulders")
-}
-
-@Test func suggestionsAddedOnceAreAllFoundInTheList() {
-    // So the button greys out after one click, instead of adding them again on the next.
-    let suggestions = ["Roll your shoulders", "Sit up straight"]
-    #expect(BreakPhrases.missing(suggestions, in: BreakPhrases.adding(suggestions, to: "Have a walk")).isEmpty)
-}
-
-@Test(arguments: [BreakKind.short, .long]) func everySuggestionIsAPhraseForOneBannerLine(kind: BreakKind) {
-    let suggestions = BreakPhrases.suggestions(for: kind)
-    // Without any, the button would always be greyed out.
-    #expect(!suggestions.isEmpty)
-    for suggestion in suggestions {
-        // A line of the banner takes about 60 letters of English, and an idea for a break should read at a
-        // glance, without going on to a second line.
-        #expect(suggestion.count <= 60, "\(suggestion)")
-        // Spaces around it, a line break in it, or nothing but spaces would have the banner show something other
-        // than what was added, and the button would never find it in the list, so it would add it again on every
-        // click. A blank one reads as the default, so the default mustn't be blank too.
-        #expect(BreakPhrases.list(suggestion, default: "Short break") == [suggestion])
-    }
-}
-
-@Test func theReadmesExamplesAreSuggestedForTheirKindOfBreak() {
-    // The README names these as what the button adds, so rewording or swapping the lists would contradict it.
-    #expect(BreakPhrases.suggestions(for: .short).contains("Roll your shoulders"))
-    #expect(!BreakPhrases.suggestions(for: .long).contains("Roll your shoulders"))
-    #expect(BreakPhrases.suggestions(for: .long).contains("Get a glass of water"))
-    #expect(!BreakPhrases.suggestions(for: .short).contains("Get a glass of water"))
-}
-
-@Test(arguments: [BreakKind.short, .long]) func noSuggestionIsListedTwice(kind: BreakKind) {
-    // A list without either copy is missing both, so both would be added, and the banner would show that idea
-    // twice as often as the rest. The same words with other capitals are the same idea.
-    let suggestions = BreakPhrases.suggestions(for: kind).map { $0.lowercased() }
-    #expect(Set(suggestions).count == suggestions.count)
+@Test func theReadmesExamplesAreInitialPhrasesForTheirKindOfBreak() {
+    // The README names these as phrases the lists start with, so rewording or swapping the lists would
+    // contradict it.
+    #expect(initialPhrases(for: .short).contains("Close your eyes"))
+    #expect(!initialPhrases(for: .long).contains("Close your eyes"))
+    #expect(initialPhrases(for: .long).contains("Get a glass of water"))
+    #expect(!initialPhrases(for: .short).contains("Get a glass of water"))
 }

@@ -1,6 +1,6 @@
 /// The UserDefaults keys that the app and its settings window share. `AppDelegate` registers a default for each
-/// setting that starts out on or with a number. The others start out off or empty, like the `false` that
-/// `@AppStorage` falls back to.
+/// setting that starts out on, with a number, or with phrases. The others start out off or empty, like the `false`
+/// that `@AppStorage` falls back to.
 enum DefaultsKey {
     static let workSeconds = "workSeconds"
     static let breakSeconds = "breakSeconds"
@@ -8,8 +8,8 @@ enum DefaultsKey {
     static let longBreakSeconds = "longBreakSeconds"
     static let shortBreaksBeforeLongBreak = "shortBreaksBeforeLongBreak"
     static let showBreakBanner = "showBreakBanner"
-    /// The phrases the banner can show for a kind of break, as typed: one on each line. Empty until some are
-    /// typed, which leaves the banner saying which kind of break it is.
+    /// The phrases the banner can show for a kind of break, as typed: one on each line. Until the list is edited,
+    /// they're `BreakPhrases.initialText(for:)`. Saved empty, they leave the banner saying which kind of break it is.
     static let shortBreakPhrases = "shortBreakPhrases"
     static let longBreakPhrases = "longBreakPhrases"
     static let showBreaksInScreenSharing = "showBreaksInScreenSharing"
