@@ -2121,7 +2121,7 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     #expect(timer.formattedRemainingTime == "5:00")
     // Stopping the break would show 5:00 as well, but this is a snooze: the short break comes back, uncounted.
     #expect(timer.isSnoozed)
-    #expect(timer.shortBreaksRemaining == 3)
+    #expect(timer.shortBreaksRemaining == BreakTimer.defaultShortBreaksBeforeLongBreak)
     #expect(timer.tick(at: 300.999, activity: .active) == nil)
     #expect(timer.tick(at: 301, activity: .active) == .started)
     #expect(timer.breakKind == .short)
@@ -2136,8 +2136,8 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     #expect(timer.phase == .working)
     #expect(!timer.isSnoozed)
     #expect(timer.remainingSeconds == 60)
-    // Stopping the break would leave all of that too, with the break counted: two short breaks to go, not three.
-    #expect(timer.shortBreaksRemaining == 3)
+    // The full cycle is still ahead because the snoozed break gets its turn again.
+    #expect(timer.shortBreaksRemaining == BreakTimer.defaultShortBreaksBeforeLongBreak)
 }
 
 @Test func aBreakThatEndedCannotBeSnoozedForALengthChosenBefore() {

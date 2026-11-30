@@ -37,8 +37,10 @@ public enum BreakTransition: Equatable, Sendable {
 }
 
 public struct BreakTimer: Sendable {
+    public static let defaultWorkDuration: TimeInterval = 20 * 60
+    public static let defaultShortBreakDuration: TimeInterval = 2 * 60
     public static let defaultLongBreakDuration: TimeInterval = 5 * 60
-    public static let defaultShortBreaksBeforeLongBreak = 3
+    public static let defaultShortBreaksBeforeLongBreak = 2
     public static let defaultSnoozeDuration: TimeInterval = 120
     /// The snooze lengths that Settings lists, and that the banner and the menu offer for one snooze.
     public static let snoozePresets: [TimeInterval] = [20, 60, 120, 300, 600]

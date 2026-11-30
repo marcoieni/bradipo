@@ -118,7 +118,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     override init() {
         defaults.register(defaults: [
-            DefaultsKey.workSeconds: 20 * 60, DefaultsKey.breakSeconds: 20,
+            DefaultsKey.workSeconds: Int(BreakTimer.defaultWorkDuration),
+            DefaultsKey.breakSeconds: Int(BreakTimer.defaultShortBreakDuration),
             DefaultsKey.longBreaksEnabled: true, DefaultsKey.longBreakSeconds: Int(BreakTimer.defaultLongBreakDuration),
             DefaultsKey.shortBreaksBeforeLongBreak: BreakTimer.defaultShortBreaksBeforeLongBreak,
             DefaultsKey.snoozeSeconds: Int(BreakTimer.defaultSnoozeDuration),
