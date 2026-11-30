@@ -37,11 +37,12 @@ public enum SettingsSearch {
     /// the words of its title: "in" finds Work interval rather than Meetings.
     public static func results(for query: String, in locale: Locale = .interface)
         -> (sections: [Hit], settings: [Hit]) {
-        let sections = search(query, in: SettingsSection.allCases.map { Place(section: $0) }) { $0.title(in: locale) }
-            .filter(\.startsWords)
+        let sections = search(query, in: SettingsSection.allCases.map { Place(section: $0) }, locale: locale) {
+            $0.title(in: locale)
+        }.filter(\.startsWords)
         let settings = search(query, in: SettingsSection.allCases.flatMap { section in
             section.groups.joined().map { Place(section: section, setting: $0) }
-        }, title: { $0.title(in: locale) }) { $0.setting?.keywords(in: locale) ?? [] }
+        }, locale: locale, title: { $0.title(in: locale) }) { $0.setting?.keywords(in: locale) ?? [] }
         return (sections.map { Hit(place: $0.item, matches: $0.matches) },
                 settings.map { Hit(place: $0.item, matches: $0.matches) })
     }
@@ -52,7 +53,7 @@ public enum SettingsSearch {
     ///
     /// Items whose title has a word starting with each word of the query come first, as someone looking for
     /// "in" more likely means "interval" than "login". Otherwise the items keep their order.
-    public static func search<Item>(_ query: String, in items: [Item], title: (Item) -> String,
+    public static func search<Item>(_ query: String, in items: [Item], locale: Locale = .interface, title: (Item) -> String,
                                     keywords: (Item) -> [String] = { _ in [] })
         -> [(item: Item, matches: [Range<String.Index>], startsWords: Bool)] {
         let words = query.split(whereSeparator: \.isWhitespace)
@@ -63,13 +64,13 @@ public enum SettingsSearch {
             var matches: [Range<String.Index>] = []
             var startsWords = true
             let everyWordFound = words.allSatisfy { word in
-                if let match = range(of: word, in: title) {
+                if let match = range(of: word, in: title, locale: locale) {
                     matches.append(match.range)
                     startsWords = startsWords && match.startsWord
                     return true
                 }
                 startsWords = false
-                return keywords(item).contains { range(of: word, in: $0) != nil }
+                return keywords(item).contains { range(of: word, in: $0, locale: locale) != nil }
             }
             if everyWordFound { found.append((item, matches, startsWords)) }
         }
@@ -79,7 +80,8 @@ public enum SettingsSearch {
     /// The first place a word of the query starts a word of the text, or else the first place it occurs at all. The
     /// straight apostrophe that a keyboard types finds the typographic one of a title, as in "all’inizio", and the
     /// other way round.
-    private static func range(of word: Substring, in text: String) -> (range: Range<String.Index>, startsWord: Bool)? {
+    private static func range(of word: Substring, in text: String, locale: Locale)
+        -> (range: Range<String.Index>, startsWord: Bool)? {
         let searched = text.replacingOccurrences(of: "’", with: "'")
         let word = word.replacingOccurrences(of: "’", with: "'")
         // Each apostrophe is one UTF-16 unit, so a range of `searched` has the same UTF-16 offsets in the text.
@@ -101,7 +103,7 @@ public enum SettingsSearch {
         var rest = searched.startIndex..<searched.endIndex
         while let found = searched.range(of: word,
                                          options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive],
-                                         range: rest) {
+                                         range: rest, locale: locale) {
             if found.lowerBound == searched.startIndex || !searched[searched.index(before: found.lowerBound)].isLetter
                 || wordStarts.contains(found.lowerBound) {
                 return (inText(found), true)

@@ -84,20 +84,14 @@
 
 /* The phrases that a break's banner can show, until the list is edited in Settings */
 
-"Look at something far away" = "Regardez au loin";
-"Close your eyes" = "Fermez les yeux";
-"Blink slowly a few times" = "Clignez lentement des yeux plusieurs fois";
-"Take a few deep breaths" = "Respirez profondément plusieurs fois";
-"Roll your shoulders" = "Faites rouler vos épaules";
-"Stretch your arms above your head" = "Étirez les bras au-dessus de la tête";
-"Unclench your jaw" = "Détendez la mâchoire";
-"Sit up straight" = "Redressez le dos";
-"Stand up and walk around" = "Levez-vous et faites quelques pas";
-"Stretch your back and legs" = "Étirez votre dos et vos jambes";
-"Get a glass of water" = "Allez chercher un verre d’eau";
-"Make yourself a cup of tea" = "Préparez-vous une tasse de thé";
-"Step outside for some air" = "Sortez prendre l’air";
-"Look out of the window" = "Regardez par la fenêtre";
+"Walk around the room" = "Faites quelques pas dans la pièce";
+"Look into the distance and blink slowly" = "Regardez au loin et clignez lentement des yeux";
+"March in place at a comfortable pace" = "Marchez sur place à votre rythme";
+"Lift one knee at a time while seated" = "En position assise, levez un genou puis l’autre";
+"Take an easy walk away from your desk" = "Éloignez-vous du bureau pour une promenade tranquille";
+"Walk down the hall and back" = "Faites un aller-retour dans le couloir";
+"Head outside for a short walk" = "Sortez faire une petite promenade";
+"Move your arms and legs to a favorite song" = "Bougez les bras et les jambes au rythme d’une chanson que vous aimez";
 
 /* The macOS alert sounds, by the names that System Settings gives them in this language */
 

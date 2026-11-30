@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Phiên làm việc";
+"Short break" = "Giờ nghỉ ngắn";
+"Long break" = "Giờ nghỉ dài";
+"Short break snoozed" = "Đã hoãn giờ nghỉ ngắn";
+"Long break snoozed" = "Đã hoãn giờ nghỉ dài";
+"%@ · %@ left" = "%@ · còn %@";
+"Short break due · %@" = "Đến giờ nghỉ ngắn · %@";
+"Long break due · %@" = "Đến giờ nghỉ dài · %@";
+"Paused · Mac is away" = "Đã tạm dừng · Bạn đang rời máy Mac";
+"Camera in use" = "Camera đang được dùng";
+"Mic in use" = "Micrô đang được dùng";
+"%@ is using the mic" = "%@ đang dùng micrô";
+"%@ is in front" = "%@ đang ở phía trước";
+"Outside working hours" = "Ngoài giờ làm việc";
+"Outside working hours · Back at %@" = "Ngoài giờ làm việc · Tiếp tục lúc %@";
+"Outside working hours · Back tomorrow at %@" = "Ngoài giờ làm việc · Tiếp tục lúc %@ ngày mai";
+"Outside working hours · Back %@ at %@" = "Ngoài giờ làm việc · Tiếp tục lúc %2$@, %1$@";
+"Outside working hours · Back %@ at %@ (date)" = "Ngoài giờ làm việc · Tiếp tục lúc %2$@ ngày %1$@";
+"Reminders paused" = "Đã tạm dừng lời nhắc";
+"Reminders paused until %@" = "Tạm dừng lời nhắc đến %@";
+"Reminders paused until tomorrow at %@" = "Tạm dừng lời nhắc đến %@ ngày mai";
+"Reminders paused until %@ at %@" = "Tạm dừng lời nhắc đến %2$@, %1$@";
+"Reminders paused until %@ at %@ (date)" = "Tạm dừng lời nhắc đến %2$@ ngày %1$@";
+"Resume Reminders" = "Tiếp tục lời nhắc";
+"Pause Reminders" = "Tạm dừng lời nhắc";
+"For 30 Minutes" = "Trong 30 phút";
+"For 1 Hour" = "Trong 1 giờ";
+"For 2 Hours" = "Trong 2 giờ";
+"For 4 Hours" = "Trong 4 giờ";
+"Until…" = "Đến khi…";
+"Indefinitely" = "Vô thời hạn";
+"Take a Short Break" = "Bắt đầu nghỉ ngắn";
+"Take a Long Break" = "Bắt đầu nghỉ dài";
+"Stop Short Break" = "Kết thúc giờ nghỉ ngắn";
+"Stop Long Break" = "Kết thúc giờ nghỉ dài";
+"Long break next" = "Tiếp theo là giờ nghỉ dài";
+"Starts a new cycle" = "Bắt đầu chu kỳ mới";
+"Snooze Short Break" = "Hoãn giờ nghỉ ngắn";
+"Snooze Long Break" = "Hoãn giờ nghỉ dài";
+"Back in %@" = "Nhắc lại sau %@";
+"Waits for working hours" = "Chờ đến giờ làm việc";
+"Snooze Short Break For" = "Hoãn giờ nghỉ ngắn trong";
+"Snooze Long Break For" = "Hoãn giờ nghỉ dài trong";
+"Restart Timer" = "Khởi động lại bộ hẹn giờ";
+"Settings…" = "Cài đặt…";
+"Quit bradipo" = "Thoát bradipo";
+"Starting work interval" = "Bắt đầu phiên làm việc";
+"starting work interval" = "bắt đầu phiên làm việc";
+"%@ remaining" = "Còn %@";
+"Pause reminders until" = "Tạm dừng lời nhắc đến";
+"Pause" = "Tạm dừng";
+"Cancel" = "Hủy";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "Đã hết giờ nghỉ ngắn";
+"Long break over" = "Đã hết giờ nghỉ dài";
+
+/* The banner during a break */
+
+"Break reminder" = "Lời nhắc nghỉ";
+"Drag an edge or corner to resize. Drag the center to move." = "Kéo cạnh hoặc góc để đổi kích thước. Kéo ở giữa để di chuyển.";
+"Snooze %@" = "Hoãn %@";
+"Snooze" = "Hoãn";
+"Stop" = "Kết thúc";
+"Snooze for another length" = "Chọn thời gian hoãn khác";
+"Snooze for" = "Hoãn trong";
+"End short break" = "Kết thúc giờ nghỉ ngắn";
+"End long break" = "Kết thúc giờ nghỉ dài";
+"Snooze for %@" = "Hoãn trong %@";
+"Snooze until working hours" = "Hoãn đến giờ làm việc";
+
+/* Lengths */
+
+"%@ sec" = "%@ giây";
+"%@ min" = "%@ phút";
+"%@ min %@ sec" = "%@ phút %@ giây";
+"min" = "phút";
+"sec" = "giây";
+"Enter a length from 0:01 to 99:59." = "Nhập thời lượng từ 0:01 đến 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Đi bộ quanh phòng";
+"Look into the distance and blink slowly" = "Nhìn ra xa và chớp mắt chậm rãi";
+"March in place at a comfortable pace" = "Bước đều tại chỗ với nhịp độ thoải mái";
+"Lift one knee at a time while seated" = "Ngồi tại chỗ và lần lượt nâng từng đầu gối";
+"Take an easy walk away from your desk" = "Rời bàn làm việc và đi dạo thong thả";
+"Walk down the hall and back" = "Đi dọc hành lang rồi quay lại";
+"Head outside for a short walk" = "Ra ngoài đi dạo một lát";
+"Move your arms and legs to a favorite song" = "Vận động tay chân theo một bài hát bạn yêu thích";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Nhẹ";
+"Bubble" = "Bong bóng";
+"Crystal" = "Pha lê";
+"Funky" = "To";
+"Heroine" = "Oai hùng";
+"Jump" = "Nhảy";
+"Mezzo" = "Vừa phải";
+"Pebble" = "Đá cuội";
+"Pluck" = "Búng";
+"Pong" = "Pong";
+"Sonar" = "Siêu âm";
+"Sonumi" = "Sonumi";
+"Submerge" = "Chìm xuống";
+
+/* The sections of Settings */
+
+"Settings" = "Cài đặt";
+"Search" = "Tìm kiếm";
+"Rhythm" = "Nhịp làm việc";
+"Working Hours" = "Giờ làm việc";
+"Break Screen" = "Màn hình nghỉ";
+"Sounds" = "Âm thanh";
+"Automation" = "Tự động hóa";
+"Meetings" = "Cuộc họp";
+"Apps" = "Ứng dụng";
+"General" = "Cài đặt chung";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Thời lượng nghỉ ngắn";
+"Long breaks" = "Giờ nghỉ dài";
+"Turn off to take only short breaks." = "Tắt để chỉ nghỉ ngắn.";
+"Long break length" = "Thời lượng nghỉ dài";
+"Short breaks before a long break" = "Số lần nghỉ ngắn trước khi nghỉ dài";
+"Snooze length" = "Thời gian hoãn";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Lần nghỉ bị hoãn sẽ không được tính. Hết thời gian hoãn, bạn sẽ được nhắc nghỉ cùng loại.";
+"Remind only during working hours" = "Chỉ nhắc trong giờ làm việc";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Ngoài giờ làm việc, ứng dụng không nhắc nghỉ và bộ đếm giữ nguyên thời lượng ban đầu.";
+"Days and hours" = "Ngày và giờ";
+"Show the break banner" = "Hiện biểu ngữ nghỉ";
+"Without it, a break shows only the border glow." = "Khi tắt, chỉ có viền màn hình phát sáng trong giờ nghỉ.";
+"Banner size and position" = "Kích thước và vị trí biểu ngữ";
+"Drag the banner during a break to move or resize it." = "Kéo biểu ngữ trong giờ nghỉ để di chuyển hoặc đổi kích thước.";
+"Short break phrases" = "Thông điệp khi nghỉ ngắn";
+"One per line. Each short break shows one of them at random in the banner." = "Mỗi dòng một thông điệp. Mỗi lần nghỉ ngắn, biểu ngữ hiển thị ngẫu nhiên một thông điệp trong danh sách.";
+"Long break phrases" = "Thông điệp khi nghỉ dài";
+"One per line. Each long break shows one of them at random in the banner." = "Mỗi dòng một thông điệp. Mỗi lần nghỉ dài, biểu ngữ hiển thị ngẫu nhiên một thông điệp trong danh sách.";
+"Accent color" = "Màu nhấn";
+"Colors the border glow and the banner." = "Đặt màu cho viền sáng và biểu ngữ.";
+"Border glow intensity" = "Độ sáng của viền";
+"Previews on every display while you drag. At 0% the border disappears." = "Hiệu ứng hiển thị trên mọi màn hình khi bạn kéo. Ở mức 0%, viền sáng biến mất.";
+"Show breaks in screen sharing" = "Hiện giờ nghỉ khi chia sẻ màn hình";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Áp dụng cả cho bản ghi và ảnh chụp màn hình. Một số ứng dụng chụp màn hình vẫn có thể hiển thị giờ nghỉ.";
+"Play a sound when a break starts" = "Phát âm thanh khi bắt đầu nghỉ";
+"Not when you start the break yourself." = "Không phát khi bạn tự bắt đầu nghỉ.";
+"Play a sound when a break ends" = "Phát âm thanh khi kết thúc nghỉ";
+"Only after a break that runs its full length." = "Chỉ phát khi đã nghỉ hết thời lượng.";
+"Run a script when a break starts" = "Chạy tập lệnh khi bắt đầu nghỉ";
+"Run a script when a break ends" = "Chạy tập lệnh khi kết thúc nghỉ";
+"Run a shortcut when a break starts" = "Chạy phím tắt khi bắt đầu nghỉ";
+"Run a shortcut when a break ends" = "Chạy phím tắt khi kết thúc nghỉ";
+"Also when you start the break yourself." = "Cũng chạy khi bạn tự bắt đầu nghỉ.";
+"Also when you stop or snooze the break, or time away ends it." = "Cũng chạy khi bạn kết thúc hoặc hoãn giờ nghỉ, hoặc khi thời gian rời máy khiến giờ nghỉ kết thúc.";
+"Defer breaks during meetings" = "Hoãn nghỉ khi đang họp";
+"A break that comes due waits while another app uses the microphone." = "Nếu đến giờ nghỉ khi ứng dụng khác đang dùng micrô, giờ nghỉ sẽ được hoãn.";
+"Camera holds breaks" = "Hoãn nghỉ khi camera đang được dùng";
+"Turn off to let only the microphone hold breaks." = "Tắt để chỉ hoãn nghỉ khi micrô đang được dùng.";
+"Ignored apps" = "Ứng dụng được bỏ qua";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Các ứng dụng này có thể dùng micrô mà không hoãn giờ nghỉ. Ngoại lệ không áp dụng cho camera.";
+"Apps that hold breaks" = "Ứng dụng làm hoãn giờ nghỉ";
+"A break that comes due waits while one of them is in front." = "Nếu đến giờ nghỉ khi một trong các ứng dụng này đang ở phía trước, giờ nghỉ sẽ được hoãn.";
+"Launch at login" = "Mở khi đăng nhập";
+"Show the countdown in the menu bar" = "Hiện đếm ngược trên thanh menu";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Khi ẩn đếm ngược, biểu tượng con lười sẽ xuất hiện thay thế. Sắp đến giờ nghỉ là một phút trước khi nghỉ.";
+"Version" = "Phiên bản";
+"Updates" = "Bản cập nhật";
+"bradipo never checks on its own." = "bradipo không tự kiểm tra bản cập nhật.";
+"Source code" = "Mã nguồn";
+
+/* The controls of the settings */
+
+"Custom" = "Tùy chỉnh";
+"%@, minutes" = "%@, phút";
+"%@, seconds" = "%@, giây";
+"Day off" = "Ngày nghỉ";
+"Add hours to %@" = "Thêm giờ làm việc cho %@";
+"Add hours" = "Thêm giờ làm việc";
+"%@, block %@, start" = "%@, khung giờ %@, bắt đầu";
+"%@, block %@, end" = "%@, khung giờ %@, kết thúc";
+"Remove %@ block %@" = "Xóa khung giờ %2$@ của %1$@";
+"Remove these hours" = "Xóa khung giờ này";
+"to" = "đến";
+"Lasts 24 hours." = "Kéo dài 24 giờ.";
+"Ends the next day." = "Kết thúc vào ngày hôm sau.";
+"Reset on All Displays" = "Đặt lại trên mọi màn hình";
+"Restore Mist Blue" = "Khôi phục màu xanh sương";
+"%@, sound" = "%@, âm thanh";
+"Choose…" = "Chọn…";
+"%@, choose a file" = "%@, chọn tệp";
+"%@, remove the file" = "%@, bỏ chọn tệp";
+"Remove the file" = "Bỏ chọn tệp";
+"Choose" = "Chọn";
+"The file is missing." = "Không tìm thấy tệp.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "Tệp không có quyền thực thi. Chạy lệnh chmod +x cho tệp trong Terminal.";
+"%@, shortcut" = "%@, phím tắt";
+"None" = "Không có";
+"The shortcut is missing." = "Không tìm thấy phím tắt.";
+"Add App…" = "Thêm ứng dụng…";
+"Add App to %@" = "Thêm ứng dụng vào %@";
+"Add" = "Thêm";
+"Using the microphone" = "Đang dùng micrô";
+"No apps are using the microphone" = "Không có ứng dụng nào đang dùng micrô";
+"Approve in System Settings…" = "Cho phép trong Cài đặt hệ thống…";
+"Always" = "Luôn luôn";
+"Near and during breaks" = "Ngay trước và trong giờ nghỉ";
+"Never" = "Không bao giờ";
+"Check for Updates…" = "Kiểm tra bản cập nhật…";
+"Commit" = "Commit";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Nghỉ dài sau";
+"Long break frequency" = "Tần suất nghỉ dài";
+"Postpone" = "Hoãn";
+"Delay" = "Trì hoãn";
+"Later" = "Để sau";
+"Schedule" = "Lịch";
+"Blocks" = "Khung giờ";
+"Start" = "Bắt đầu";
+"End" = "Kết thúc";
+"Time" = "Thời gian";
+"Weekdays" = "Ngày trong tuần";
+"Weekends" = "Cuối tuần";
+"Banner text" = "Nội dung biểu ngữ";
+"Message" = "Thông điệp";
+"Suggestions" = "Gợi ý";
+"Ideas" = "Ý tưởng";
+"Exercises" = "Bài tập";
+"Default color" = "Màu mặc định";
+"Play Sound When Breaks Start" = "Phát âm khi bắt đầu nghỉ";
+"Play Sound When Breaks End" = "Phát âm khi kết thúc nghỉ";
+"Shell" = "Shell";
+"Command" = "Lệnh";
+"Program" = "Chương trình";
+"Executable" = "Tệp thực thi";
+"Hook" = "Trình kích hoạt";
+"Shortcuts" = "Phím tắt";
+"Siri Shortcuts" = "Phím tắt Siri";
+"Automator" = "Automator";
+"Microphone" = "Micrô";
+"Camera" = "Camera";
+"Desk View" = "Desk View";
+"Virtual camera" = "Camera ảo";
+"Webcam" = "Webcam";
+"Microphone only" = "Chỉ micrô";
+"Add App" = "Thêm ứng dụng";
+"Games" = "Trò chơi";
+"In front" = "Ở phía trước";
+"Icon" = "Biểu tượng";
+"Sloth" = "Con lười";
+"Hide" = "Ẩn";
+"About bradipo" = "Giới thiệu về bradipo";
+"Check for Updates" = "Kiểm tra bản cập nhật";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Đang kiểm tra bản cập nhật…";
+"bradipo %@ is available" = "Đã có bradipo %@";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Bạn đang dùng phiên bản %@. Khi mở lại ứng dụng, bộ hẹn giờ sẽ bắt đầu lại và các lời nhắc đã tạm dừng vô thời hạn sẽ tiếp tục. Nếu đã đặt giờ tiếp tục, lời nhắc vẫn tạm dừng đến giờ đó.";
+"Install and Relaunch" = "Cài đặt và mở lại";
+"Installing bradipo %@…" = "Đang cài đặt bradipo %@…";
+"bradipo is up to date" = "bradipo đã được cập nhật lên phiên bản mới nhất";
+"You have version %@." = "Bạn đang dùng phiên bản %@.";
+"OK" = "OK";
+"Update installed" = "Đã cài đặt bản cập nhật";
+"Quit bradipo and open it again. %@" = "Thoát bradipo rồi mở lại. %@";
+"Couldn’t update bradipo" = "Không thể cập nhật bradipo";
+"Open Releases Page" = "Mở trang bản phát hành";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub trả về mã trạng thái HTTP %@. Hãy thử lại sau.";
+"The latest release has an unexpected tag, “%@”." = "Bản phát hành mới nhất có thẻ không như dự kiến: “%@”.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "Đã có bradipo %@. Bạn cần cài đặt từ trang bản phát hành.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "Không thể thay thế bản sao bradipo này. Hãy thoát ứng dụng, dùng Finder để sao chép vào thư mục bạn có thể sửa đổi, chẳng hạn như thư mục Ứng dụng trong thư mục nhà, rồi mở bản sao mới.";
+"The download is incomplete or damaged." = "Tệp tải về không đầy đủ hoặc bị hỏng.";
+"The downloaded archive couldn’t be extracted." = "Không thể giải nén tệp lưu trữ đã tải về.";
+"The downloaded app’s code signature isn’t valid." = "Chữ ký mã của ứng dụng đã tải về không hợp lệ.";
+"The downloaded app isn’t the expected version of bradipo." = "Ứng dụng đã tải về không đúng phiên bản bradipo dự kiến.";
+"The update requires macOS %@ or later." = "Bản cập nhật yêu cầu macOS %@ trở lên.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ đã được cài đặt. Hãy thoát bradipo rồi mở lại.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS không cho phép bradipo tự thay thế: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS không cho phép bradipo tự thay thế: %@. Hãy kiểm tra quyền của bradipo trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Quản lý ứng dụng.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "Không thể thay đổi cài đặt mở khi đăng nhập";
+"Open Login Items…" = "Mở Mục đăng nhập…";

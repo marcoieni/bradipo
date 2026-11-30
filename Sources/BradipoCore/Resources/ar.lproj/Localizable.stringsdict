@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%@ short breaks until the long break</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@ قبل الاستراحة الطويلة</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>zero</key>
+			<string>لا استراحات قصيرة</string>
+			<key>one</key>
+			<string>استراحة قصيرة واحدة</string>
+			<key>two</key>
+			<string>استراحتان قصيرتان</string>
+			<key>few</key>
+			<string>%@ استراحات قصيرة</string>
+			<key>many</key>
+			<string>%@ استراحة قصيرة</string>
+			<key>other</key>
+			<string>%@ استراحة قصيرة</string>
+		</dict>
+	</dict>
+	<key>Next cycle · %@ short breaks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>الدورة التالية · %#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>zero</key>
+			<string>لا استراحات قصيرة</string>
+			<key>one</key>
+			<string>استراحة قصيرة واحدة</string>
+			<key>two</key>
+			<string>استراحتان قصيرتان</string>
+			<key>few</key>
+			<string>%@ استراحات قصيرة</string>
+			<key>many</key>
+			<string>%@ استراحة قصيرة</string>
+			<key>other</key>
+			<string>%@ استراحة قصيرة</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

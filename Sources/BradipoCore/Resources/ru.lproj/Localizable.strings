@@ -84,20 +84,14 @@
 
 /* The phrases that a break's banner can show, until the list is edited in Settings */
 
-"Look at something far away" = "Посмотрите вдаль";
-"Close your eyes" = "Закройте глаза";
-"Blink slowly a few times" = "Несколько раз медленно моргните";
-"Take a few deep breaths" = "Сделайте несколько глубоких вдохов";
-"Roll your shoulders" = "Сделайте круговые движения плечами";
-"Stretch your arms above your head" = "Поднимите руки и потянитесь";
-"Unclench your jaw" = "Расслабьте челюсть";
-"Sit up straight" = "Выпрямите спину";
-"Stand up and walk around" = "Встаньте и немного пройдитесь";
-"Stretch your back and legs" = "Разомните спину и ноги";
-"Get a glass of water" = "Налейте себе воды";
-"Make yourself a cup of tea" = "Заварите чашку чая";
-"Step outside for some air" = "Выйдите подышать свежим воздухом";
-"Look out of the window" = "Посмотрите в окно";
+"Walk around the room" = "Пройдитесь по комнате";
+"Look into the distance and blink slowly" = "Посмотрите вдаль и медленно поморгайте";
+"March in place at a comfortable pace" = "Пошагайте на месте в удобном темпе";
+"Lift one knee at a time while seated" = "Сидя поочерёдно поднимайте колени";
+"Take an easy walk away from your desk" = "Отойдите от стола и неспешно прогуляйтесь";
+"Walk down the hall and back" = "Пройдитесь по коридору туда и обратно";
+"Head outside for a short walk" = "Выйдите ненадолго прогуляться";
+"Move your arms and legs to a favorite song" = "Подвигайте руками и ногами в такт любимой песне";
 
 /* The macOS alert sounds, by the names that System Settings gives them in this language */
 
