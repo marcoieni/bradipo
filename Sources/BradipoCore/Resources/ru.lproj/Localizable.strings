@@ -1,0 +1,300 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Рабочий интервал";
+"Short break" = "Короткий перерыв";
+"Long break" = "Длинный перерыв";
+"Short break snoozed" = "Короткий перерыв отложен";
+"Long break snoozed" = "Длинный перерыв отложен";
+"%@ · %@ left" = "%@ · Осталось %@";
+"Short break due · %@" = "Пора сделать короткий перерыв · %@";
+"Long break due · %@" = "Пора сделать длинный перерыв · %@";
+"Paused · Mac is away" = "Приостановлено · Mac неактивен";
+"Camera in use" = "Камера используется";
+"Mic in use" = "Микрофон используется";
+"%@ is using the mic" = "%@ использует микрофон";
+"%@ is in front" = "%@ на переднем плане";
+"Outside working hours" = "Вне рабочего времени";
+"Outside working hours · Back at %@" = "Вне рабочего времени · Начало в %@";
+"Outside working hours · Back tomorrow at %@" = "Вне рабочего времени · Начало завтра в %@";
+"Outside working hours · Back %@ at %@" = "Вне рабочего времени · Начало: %@, %@";
+"Outside working hours · Back %@ at %@ (date)" = "Вне рабочего времени · Начало %@ в %@";
+"Reminders paused" = "Напоминания приостановлены";
+"Reminders paused until %@" = "Напоминания приостановлены до %@";
+"Reminders paused until tomorrow at %@" = "Напоминания приостановлены до завтра, %@";
+"Reminders paused until %@ at %@" = "Напоминания приостановлены · Возобновление: %@, %@";
+"Reminders paused until %@ at %@ (date)" = "Напоминания приостановлены до %@, %@";
+"Resume Reminders" = "Возобновить напоминания";
+"Pause Reminders" = "Приостановить напоминания";
+"For 30 Minutes" = "На 30 минут";
+"For 1 Hour" = "На 1 час";
+"For 2 Hours" = "На 2 часа";
+"For 4 Hours" = "На 4 часа";
+"Until…" = "До…";
+"Indefinitely" = "Бессрочно";
+"Take a Short Break" = "Начать короткий перерыв";
+"Take a Long Break" = "Начать длинный перерыв";
+"Stop Short Break" = "Закончить короткий перерыв";
+"Stop Long Break" = "Закончить длинный перерыв";
+"Long break next" = "Следующий перерыв будет длинным";
+"Starts a new cycle" = "Начинает новый цикл";
+"Snooze Short Break" = "Отложить короткий перерыв";
+"Snooze Long Break" = "Отложить длинный перерыв";
+"Back in %@" = "Через %@";
+"Waits for working hours" = "Ожидание начала рабочего времени";
+"Snooze Short Break For" = "Отложить короткий перерыв на";
+"Snooze Long Break For" = "Отложить длинный перерыв на";
+"Restart Timer" = "Перезапустить таймер";
+"Settings…" = "Настройки…";
+"Quit bradipo" = "Завершить bradipo";
+"Starting work interval" = "Начинается рабочий интервал";
+"starting work interval" = "начинается рабочий интервал";
+"%@ remaining" = "Осталось %@";
+"Pause reminders until" = "Приостановить напоминания до";
+"Pause" = "Приостановить";
+"Cancel" = "Отмена";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "Короткий перерыв окончен";
+"Long break over" = "Длинный перерыв окончен";
+
+/* The banner during a break */
+
+"Break reminder" = "Напоминание о перерыве";
+"Drag an edge or corner to resize. Drag the center to move." = "Потяните за край или угол, чтобы изменить размер. Чтобы переместить баннер, потяните за середину.";
+"Snooze %@" = "Отложить на %@";
+"Snooze" = "Отложить";
+"Stop" = "Закончить";
+"Snooze for another length" = "Выбрать другой срок";
+"Snooze for" = "Отложить на";
+"End short break" = "Закончить короткий перерыв";
+"End long break" = "Закончить длинный перерыв";
+"Snooze for %@" = "Отложить на %@";
+"Snooze until working hours" = "Отложить до начала рабочего времени";
+
+/* Lengths */
+
+"%@ sec" = "%@ с";
+"%@ min" = "%@ мин";
+"%@ min %@ sec" = "%@ мин %@ с";
+"min" = "мин";
+"sec" = "с";
+"Enter a length from 0:01 to 99:59." = "Введите длительность от 0:01 до 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Look at something far away" = "Посмотрите вдаль";
+"Close your eyes" = "Закройте глаза";
+"Blink slowly a few times" = "Несколько раз медленно моргните";
+"Take a few deep breaths" = "Сделайте несколько глубоких вдохов";
+"Roll your shoulders" = "Сделайте круговые движения плечами";
+"Stretch your arms above your head" = "Поднимите руки и потянитесь";
+"Unclench your jaw" = "Расслабьте челюсть";
+"Sit up straight" = "Выпрямите спину";
+"Stand up and walk around" = "Встаньте и немного пройдитесь";
+"Stretch your back and legs" = "Разомните спину и ноги";
+"Get a glass of water" = "Налейте себе воды";
+"Make yourself a cup of tea" = "Заварите чашку чая";
+"Step outside for some air" = "Выйдите подышать свежим воздухом";
+"Look out of the window" = "Посмотрите в окно";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Капля";
+"Breeze" = "Бриз";
+"Bubble" = "Пузырьки";
+"Crystal" = "Кристалл";
+"Funky" = "Фанк";
+"Heroine" = "Героиня";
+"Jump" = "Пружина";
+"Mezzo" = "Меццо";
+"Pebble" = "Галька";
+"Pluck" = "Щипок";
+"Pong" = "Понг";
+"Sonar" = "Сонар";
+"Sonumi" = "Сонуми";
+"Submerge" = "Погружение";
+
+/* The sections of Settings */
+
+"Settings" = "Настройки";
+"Search" = "Поиск";
+"Rhythm" = "Ритм";
+"Working Hours" = "Рабочее время";
+"Break Screen" = "Экран перерыва";
+"Sounds" = "Звуки";
+"Automation" = "Автоматизация";
+"Meetings" = "Встречи";
+"Apps" = "Приложения";
+"General" = "Основные";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Длительность короткого перерыва";
+"Long breaks" = "Длинные перерывы";
+"Turn off to take only short breaks." = "Выключите, чтобы делать только короткие перерывы.";
+"Long break length" = "Длительность длинного перерыва";
+"Short breaks before a long break" = "Коротких перерывов перед длинным";
+"Snooze length" = "На сколько отложить";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Отложенный перерыв не засчитывается. Когда отсрочка закончится, снова начнётся перерыв того же типа.";
+"Remind only during working hours" = "Напоминать только в рабочее время";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Вне рабочего времени перерывы не назначаются, а таймер остаётся на полной длительности интервала.";
+"Days and hours" = "Дни и часы";
+"Show the break banner" = "Показывать баннер перерыва";
+"Without it, a break shows only the border glow." = "Без баннера во время перерыва видна только подсветка краёв экрана.";
+"Banner size and position" = "Размер и положение баннера";
+"Drag the banner during a break to move or resize it." = "Во время перерыва перетащите баннер, чтобы переместить его или изменить размер.";
+"Short break phrases" = "Фразы для коротких перерывов";
+"One per line. Each short break shows one of them at random in the banner." = "По одной фразе на строку. При каждом коротком перерыве в баннере появляется случайная фраза из списка.";
+"Long break phrases" = "Фразы для длинных перерывов";
+"One per line. Each long break shows one of them at random in the banner." = "По одной фразе на строку. При каждом длинном перерыве в баннере появляется случайная фраза из списка.";
+"Accent color" = "Акцентный цвет";
+"Colors the border glow and the banner." = "Задаёт цвет подсветки краёв и баннера.";
+"Border glow intensity" = "Яркость подсветки краёв";
+"Previews on every display while you drag. At 0% the border disappears." = "Пока вы двигаете ползунок, эффект виден на всех экранах. При 0 % подсветка исчезает.";
+"Show breaks in screen sharing" = "Показывать перерывы при демонстрации экрана";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Также влияет на записи и снимки экрана. Некоторые приложения для захвата экрана могут показывать перерывы в любом случае.";
+"Play a sound when a break starts" = "Воспроизводить звук в начале перерыва";
+"Not when you start the break yourself." = "Не звучит, если вы начинаете перерыв вручную.";
+"Play a sound when a break ends" = "Воспроизводить звук в конце перерыва";
+"Only after a break that runs its full length." = "Только если перерыв продлился до конца.";
+"Run a script when a break starts" = "Запускать скрипт в начале перерыва";
+"Run a script when a break ends" = "Запускать скрипт в конце перерыва";
+"Run a shortcut when a break starts" = "Запускать быструю команду в начале перерыва";
+"Run a shortcut when a break ends" = "Запускать быструю команду в конце перерыва";
+"Also when you start the break yourself." = "В том числе при запуске перерыва вручную.";
+"Also when you stop or snooze the break, or time away ends it." = "В том числе если вы завершили или отложили перерыв либо он закончился, пока вас не было.";
+"Defer breaks during meetings" = "Откладывать перерывы во время встреч";
+"A break that comes due waits while another app uses the microphone." = "Если другое приложение использует микрофон, запланированный перерыв подождёт.";
+"Camera holds breaks" = "Откладывать перерывы при использовании камеры";
+"Turn off to let only the microphone hold breaks." = "Выключите, чтобы откладывать перерывы только при использовании микрофона.";
+"Ignored apps" = "Игнорируемые приложения";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Эти приложения могут использовать микрофон, не откладывая перерывы. Исключение не распространяется на камеру.";
+"Apps that hold breaks" = "Приложения, откладывающие перерывы";
+"A break that comes due waits while one of them is in front." = "Запланированный перерыв подождёт, пока одно из этих приложений на переднем плане.";
+"Launch at login" = "Открывать при входе";
+"Show the countdown in the menu bar" = "Показывать обратный отсчёт в строке меню";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Когда отсчёт скрыт, на его месте появляется ленивец. Перед перерывом — это за минуту до его начала.";
+"Version" = "Версия";
+"Updates" = "Обновления";
+"bradipo never checks on its own." = "bradipo не проверяет обновления автоматически.";
+"Source code" = "Исходный код";
+
+/* The controls of the settings */
+
+"Custom" = "Своя длительность";
+"%@, minutes" = "%@, минуты";
+"%@, seconds" = "%@, секунды";
+"Day off" = "Выходной";
+"Add hours to %@" = "Добавить часы: %@";
+"Add hours" = "Добавить часы";
+"%@, block %@, start" = "%@, интервал %@, начало";
+"%@, block %@, end" = "%@, интервал %@, конец";
+"Remove %@ block %@" = "Удалить интервал %2$@, %1$@";
+"Remove these hours" = "Удалить этот интервал";
+"to" = "до";
+"Lasts 24 hours." = "Длится 24 часа.";
+"Ends the next day." = "Заканчивается на следующий день.";
+"Reset on All Displays" = "Сбросить на всех дисплеях";
+"Restore Mist Blue" = "Вернуть туманно-голубой цвет";
+"%@, sound" = "%@, звук";
+"Choose…" = "Выбрать…";
+"%@, choose a file" = "%@, выбрать файл";
+"%@, remove the file" = "%@, убрать файл";
+"Remove the file" = "Убрать файл";
+"Choose" = "Выбрать";
+"The file is missing." = "Файл не найден.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "Файл не является исполняемым. Дайте ему право на выполнение с помощью chmod +x в Терминале.";
+"%@, shortcut" = "%@, быстрая команда";
+"None" = "Нет";
+"The shortcut is missing." = "Быстрая команда не найдена.";
+"Add App…" = "Добавить приложение…";
+"Add App to %@" = "Добавить приложение в «%@»";
+"Add" = "Добавить";
+"Using the microphone" = "Использует микрофон";
+"No apps are using the microphone" = "Ни одно приложение не использует микрофон";
+"Approve in System Settings…" = "Разрешить в Системных настройках…";
+"Always" = "Всегда";
+"Near and during breaks" = "Перед перерывами и во время них";
+"Never" = "Никогда";
+"Check for Updates…" = "Проверить обновления…";
+"Commit" = "Коммит";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Длинный перерыв после";
+"Long break frequency" = "Частота длинных перерывов";
+"Postpone" = "Отложить";
+"Delay" = "Отсрочка";
+"Later" = "Позже";
+"Schedule" = "Расписание";
+"Blocks" = "Интервалы";
+"Start" = "Начало";
+"End" = "Конец";
+"Time" = "Время";
+"Weekdays" = "Будни";
+"Weekends" = "Выходные";
+"Banner text" = "Текст баннера";
+"Message" = "Сообщение";
+"Suggestions" = "Подсказки";
+"Ideas" = "Идеи";
+"Exercises" = "Упражнения";
+"Default color" = "Цвет по умолчанию";
+"Play Sound When Breaks Start" = "Звук в начале перерыва";
+"Play Sound When Breaks End" = "Звук в конце перерыва";
+"Shell" = "Оболочка";
+"Command" = "Команда";
+"Program" = "Программа";
+"Executable" = "Исполняемый файл";
+"Hook" = "Хук";
+"Shortcuts" = "Команды";
+"Siri Shortcuts" = "Быстрые команды Siri";
+"Automator" = "Automator";
+"Microphone" = "Микрофон";
+"Camera" = "Камера";
+"Desk View" = "Вид на стол";
+"Virtual camera" = "Виртуальная камера";
+"Webcam" = "Веб-камера";
+"Microphone only" = "Только микрофон";
+"Add App" = "Добавить приложение";
+"Games" = "Игры";
+"In front" = "На переднем плане";
+"Icon" = "Значок";
+"Sloth" = "Ленивец";
+"Hide" = "Скрыть";
+"About bradipo" = "О bradipo";
+"Check for Updates" = "Проверить обновления";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Проверка обновлений…";
+"bradipo %@ is available" = "Доступна версия bradipo %@";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "У вас версия %@. После перезапуска таймер начнёт отсчёт заново, а бессрочно приостановленные напоминания возобновятся. Приостановка до заданного времени сохранится.";
+"Install and Relaunch" = "Установить и перезапустить";
+"Installing bradipo %@…" = "Установка bradipo %@…";
+"bradipo is up to date" = "Установлена последняя версия bradipo";
+"You have version %@." = "У вас версия %@.";
+"OK" = "ОК";
+"Update installed" = "Обновление установлено";
+"Quit bradipo and open it again. %@" = "Завершите bradipo и откройте его снова. %@";
+"Couldn’t update bradipo" = "Не удалось обновить bradipo";
+"Open Releases Page" = "Открыть страницу выпусков";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub вернул код HTTP %@. Повторите попытку позже.";
+"The latest release has an unexpected tag, “%@”." = "У последнего выпуска неожиданный тег «%@».";
+"bradipo %@ is available, but you need to install it from the Releases page." = "Доступна версия bradipo %@. Её нужно установить со страницы выпусков.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "Эту копию bradipo нельзя заменить. Завершите приложение, затем в Finder скопируйте его в папку, доступную для записи, например «Программы» в вашей папке пользователя. Откройте новую копию.";
+"The download is incomplete or damaged." = "Загруженный файл неполон или повреждён.";
+"The downloaded archive couldn’t be extracted." = "Не удалось распаковать загруженный архив.";
+"The downloaded app’s code signature isn’t valid." = "Недействительная подпись кода загруженного приложения.";
+"The downloaded app isn’t the expected version of bradipo." = "Загруженное приложение не соответствует ожидаемой версии bradipo.";
+"The update requires macOS %@ or later." = "Для обновления требуется macOS %@ или новее.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ уже установлен. Завершите приложение и откройте его снова.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS не разрешила bradipo заменить себя: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS не разрешила bradipo заменить себя: %@. Проверьте разрешение для bradipo в разделе «Системные настройки» > «Конфиденциальность и безопасность» > «Управление приложениями».";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "Не удалось изменить настройку открытия при входе";
+"Open Login Items…" = "Открыть объекты входа…";

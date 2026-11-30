@@ -51,10 +51,11 @@ func pluralStrings(in language: String) throws -> [String: [String: Any]] {
 #endif
 
 @Test func aLanguageWithoutItsOwnStringsReadsEnglish() {
-    // German has no strings table, so its reader gets English words, around German units of time.
-    #expect(String(bradipo: "Restart Timer", locale: Locale(identifier: "de_DE")) == "Restart Timer")
-    #expect(BreakTimer.spoken(seconds: 120, locale: Locale(identifier: "de_DE")) == "2 Minuten")
-    #expect(DurationDraft.title(450, in: Locale(identifier: "ja_JP")) == "7 min 30 sec")
+    // Dutch has no strings table, so its reader gets English words, around Dutch units of time.
+    let dutch = Locale(identifier: "nl_NL")
+    #expect(String(bradipo: "Restart Timer", locale: dutch) == "Restart Timer")
+    #expect(BreakTimer.spoken(seconds: 120, locale: dutch) == "2 minuten")
+    #expect(DurationDraft.title(450, in: dutch) == "7 min 30 sec")
 }
 
 @Test func numbersAreWrittenInWesternDigitsWithoutGrouping() {
@@ -70,7 +71,7 @@ func pluralStrings(in language: String) throws -> [String: [String: Any]] {
 }
 
 /// The languages of the strings tables, by their folders, such as "it" for it.lproj.
-private func languages() throws -> [String] {
+func languages() throws -> [String] {
     try FileManager.default.contentsOfDirectory(atPath: resources.path).filter { $0.hasSuffix(".lproj") }
         .map { String($0.dropLast(".lproj".count)) }
 }
@@ -216,6 +217,18 @@ private func isBlank(_ text: String) -> Bool {
     #expect(String(bradipo: "\(number: 3) short breaks until the long break", locale: locale)
         == "3 pause brevi prima della pausa lunga")
     #expect(DurationDraft.title(450, in: locale) == "7 min 30 s")
+}
+
+@Test func russianBreakCountsFollowTheLastDigits() {
+    let russian = Locale(identifier: "ru")
+    func nextCycle(_ count: Int) -> String {
+        String(bradipo: "Next cycle · \(number: count) short breaks", locale: russian)
+    }
+    #expect(nextCycle(1) == "Следующий цикл · 1 короткий перерыв")
+    #expect(nextCycle(2) == "Следующий цикл · 2 коротких перерыва")
+    #expect(nextCycle(5) == "Следующий цикл · 5 коротких перерывов")
+    #expect(nextCycle(11) == "Следующий цикл · 11 коротких перерывов")
+    #expect(nextCycle(21) == "Следующий цикл · 21 короткий перерыв")
 }
 
 @Test func everySettingHasItsWordsInEachLanguage() throws {

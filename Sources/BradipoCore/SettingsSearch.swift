@@ -88,12 +88,22 @@ public enum SettingsSearch {
             return text.utf16.index(text.startIndex, offsetBy: offset(range.lowerBound))
                 ..< text.utf16.index(text.startIndex, offsetBy: offset(range.upperBound))
         }
+        // Japanese and Chinese can start another word without a space, as in "休憩画面" (break screen).
+        lazy var wordStarts: Set<String.Index> = {
+            var starts: Set<String.Index> = []
+            searched.enumerateSubstrings(in: searched.startIndex..<searched.endIndex,
+                                         options: [.byWords, .substringNotRequired]) { _, range, _, _ in
+                starts.insert(range.lowerBound)
+            }
+            return starts
+        }()
         var first: Range<String.Index>?
         var rest = searched.startIndex..<searched.endIndex
         while let found = searched.range(of: word,
                                          options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive],
                                          range: rest) {
-            if found.lowerBound == searched.startIndex || !searched[searched.index(before: found.lowerBound)].isLetter {
+            if found.lowerBound == searched.startIndex || !searched[searched.index(before: found.lowerBound)].isLetter
+                || wordStarts.contains(found.lowerBound) {
                 return (inText(found), true)
             }
             first = first ?? found

@@ -1,0 +1,300 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "作業時間";
+"Short break" = "短い休憩";
+"Long break" = "長い休憩";
+"Short break snoozed" = "短い休憩を延期中";
+"Long break snoozed" = "長い休憩を延期中";
+"%@ · %@ left" = "%@ · 残り%@";
+"Short break due · %@" = "短い休憩の時間 · %@";
+"Long break due · %@" = "長い休憩の時間 · %@";
+"Paused · Mac is away" = "一時停止中 · 離席中";
+"Camera in use" = "カメラを使用中";
+"Mic in use" = "マイクを使用中";
+"%@ is using the mic" = "%@がマイクを使用中";
+"%@ is in front" = "%@が最前面にあります";
+"Outside working hours" = "勤務時間外";
+"Outside working hours · Back at %@" = "勤務時間外 · %@に再開";
+"Outside working hours · Back tomorrow at %@" = "勤務時間外 · 明日の%@に再開";
+"Outside working hours · Back %@ at %@" = "勤務時間外 · %@の%@に再開";
+"Outside working hours · Back %@ at %@ (date)" = "勤務時間外 · %@の%@に再開";
+"Reminders paused" = "リマインダーを一時停止中";
+"Reminders paused until %@" = "%@までリマインダーを一時停止中";
+"Reminders paused until tomorrow at %@" = "明日の%@までリマインダーを一時停止中";
+"Reminders paused until %@ at %@" = "%@の%@までリマインダーを一時停止中";
+"Reminders paused until %@ at %@ (date)" = "%@の%@までリマインダーを一時停止中";
+"Resume Reminders" = "リマインダーを再開";
+"Pause Reminders" = "リマインダーを一時停止";
+"For 30 Minutes" = "30分間";
+"For 1 Hour" = "1時間";
+"For 2 Hours" = "2時間";
+"For 4 Hours" = "4時間";
+"Until…" = "日時を指定…";
+"Indefinitely" = "期限なし";
+"Take a Short Break" = "短い休憩を開始";
+"Take a Long Break" = "長い休憩を開始";
+"Stop Short Break" = "短い休憩を終了";
+"Stop Long Break" = "長い休憩を終了";
+"Long break next" = "次は長い休憩";
+"Starts a new cycle" = "新しいサイクルを開始します";
+"Snooze Short Break" = "短い休憩を延期";
+"Snooze Long Break" = "長い休憩を延期";
+"Back in %@" = "%@後に再開";
+"Waits for working hours" = "勤務時間まで待機";
+"Snooze Short Break For" = "短い休憩の延期時間";
+"Snooze Long Break For" = "長い休憩の延期時間";
+"Restart Timer" = "タイマーを再スタート";
+"Settings…" = "設定…";
+"Quit bradipo" = "bradipoを終了";
+"Starting work interval" = "作業時間を開始";
+"starting work interval" = "作業時間を開始";
+"%@ remaining" = "残り%@";
+"Pause reminders until" = "リマインダーを再開する日時";
+"Pause" = "一時停止";
+"Cancel" = "キャンセル";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@。%@";
+"Short break over" = "短い休憩が終わりました";
+"Long break over" = "長い休憩が終わりました";
+
+/* The banner during a break */
+
+"Break reminder" = "休憩のお知らせ";
+"Drag an edge or corner to resize. Drag the center to move." = "端や角をドラッグするとサイズを変更できます。中央をドラッグすると移動できます。";
+"Snooze %@" = "%@延期";
+"Snooze" = "延期";
+"Stop" = "終了";
+"Snooze for another length" = "別の延期時間を選択";
+"Snooze for" = "延期時間";
+"End short break" = "短い休憩を終了";
+"End long break" = "長い休憩を終了";
+"Snooze for %@" = "%@延期する";
+"Snooze until working hours" = "勤務時間まで延期";
+
+/* Lengths */
+
+"%@ sec" = "%@秒";
+"%@ min" = "%@分";
+"%@ min %@ sec" = "%@分%@秒";
+"min" = "分";
+"sec" = "秒";
+"Enter a length from 0:01 to 99:59." = "0:01〜99:59の範囲で入力してください。";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Look at something far away" = "遠くを眺めよう";
+"Close your eyes" = "目を閉じよう";
+"Blink slowly a few times" = "ゆっくり何度かまばたきしよう";
+"Take a few deep breaths" = "何度か深呼吸しよう";
+"Roll your shoulders" = "肩を回そう";
+"Stretch your arms above your head" = "両腕を頭の上に伸ばそう";
+"Unclench your jaw" = "あごの力を抜こう";
+"Sit up straight" = "背筋を伸ばして座ろう";
+"Stand up and walk around" = "立って少し歩こう";
+"Stretch your back and legs" = "背中と脚を伸ばそう";
+"Get a glass of water" = "水を一杯飲もう";
+"Make yourself a cup of tea" = "お茶をいれよう";
+"Step outside for some air" = "外の空気を吸いに行こう";
+"Look out of the window" = "窓の外を眺めよう";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "設定";
+"Search" = "検索";
+"Rhythm" = "休憩の間隔";
+"Working Hours" = "勤務時間";
+"Break Screen" = "休憩画面";
+"Sounds" = "サウンド";
+"Automation" = "オートメーション";
+"Meetings" = "会議";
+"Apps" = "アプリ";
+"General" = "一般";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "短い休憩の長さ";
+"Long breaks" = "長い休憩";
+"Turn off to take only short breaks." = "オフにすると短い休憩のみになります。";
+"Long break length" = "長い休憩の長さ";
+"Short breaks before a long break" = "長い休憩までの短い休憩の回数";
+"Snooze length" = "延期する時間";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "延期した休憩は回数に含まれません。指定した時間が経つと同じ種類の休憩が始まります。";
+"Remind only during working hours" = "勤務時間内のみ通知";
+"Outside them, no break comes due, and the countdown waits at its full length." = "勤務時間外は休憩が入らず、タイマーは作業時間の初期値で待機します。";
+"Days and hours" = "曜日と時間帯";
+"Show the break banner" = "休憩バナーを表示";
+"Without it, a break shows only the border glow." = "オフにすると、休憩中は画面の縁だけが光ります。";
+"Banner size and position" = "バナーのサイズと位置";
+"Drag the banner during a break to move or resize it." = "休憩中にバナーをドラッグすると位置やサイズを変更できます。";
+"Short break phrases" = "短い休憩のメッセージ";
+"One per line. Each short break shows one of them at random in the banner." = "1行に1つ入力してください。短い休憩のたびに、いずれかがランダムにバナーに表示されます。";
+"Long break phrases" = "長い休憩のメッセージ";
+"One per line. Each long break shows one of them at random in the banner." = "1行に1つ入力してください。長い休憩のたびに、いずれかがランダムにバナーに表示されます。";
+"Accent color" = "アクセントカラー";
+"Colors the border glow and the banner." = "画面の縁の光とバナーに使う色です。";
+"Border glow intensity" = "画面の縁の光の強さ";
+"Previews on every display while you drag. At 0% the border disappears." = "ドラッグ中はすべてのディスプレイで確認できます。0%で縁の光が消えます。";
+"Show breaks in screen sharing" = "画面共有中に休憩を表示";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "録画やスクリーンショットにも適用されます。一部のキャプチャアプリでは設定にかかわらず休憩が映る場合があります。";
+"Play a sound when a break starts" = "休憩の開始時にサウンドを再生";
+"Not when you start the break yourself." = "手動で開始した場合は再生しません。";
+"Play a sound when a break ends" = "休憩の終了時にサウンドを再生";
+"Only after a break that runs its full length." = "設定した時間が経過した場合のみ再生します。";
+"Run a script when a break starts" = "休憩の開始時にスクリプトを実行";
+"Run a script when a break ends" = "休憩の終了時にスクリプトを実行";
+"Run a shortcut when a break starts" = "休憩の開始時にショートカットを実行";
+"Run a shortcut when a break ends" = "休憩の終了時にショートカットを実行";
+"Also when you start the break yourself." = "手動で開始した場合も実行します。";
+"Also when you stop or snooze the break, or time away ends it." = "手動で終了または延期した場合や、離席によって終了した場合も実行します。";
+"Defer breaks during meetings" = "会議中は休憩を保留";
+"A break that comes due waits while another app uses the microphone." = "ほかのアプリがマイクを使用している間は、休憩時間になっても待機します。";
+"Camera holds breaks" = "カメラ使用中も休憩を保留";
+"Turn off to let only the microphone hold breaks." = "オフにすると、マイクの使用中のみ休憩を保留します。";
+"Ignored apps" = "対象外のアプリ";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "対象外のアプリがマイクを使用しても休憩は保留されません。カメラの使用は対象外にできません。";
+"Apps that hold breaks" = "休憩を保留するアプリ";
+"A break that comes due waits while one of them is in front." = "これらのアプリが最前面にある間は、休憩時間になっても待機します。";
+"Launch at login" = "ログイン時に開く";
+"Show the countdown in the menu bar" = "メニューバーに残り時間を表示";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "非表示のときはナマケモノが表示されます。「休憩の直前」は休憩開始の1分前からです。";
+"Version" = "バージョン";
+"Updates" = "アップデート";
+"bradipo never checks on its own." = "bradipoが自動でアップデートを確認することはありません。";
+"Source code" = "ソースコード";
+
+/* The controls of the settings */
+
+"Custom" = "カスタム";
+"%@, minutes" = "%@、分";
+"%@, seconds" = "%@、秒";
+"Day off" = "休日";
+"Add hours to %@" = "%@に時間帯を追加";
+"Add hours" = "時間帯を追加";
+"%@, block %@, start" = "%@、時間帯%@、開始";
+"%@, block %@, end" = "%@、時間帯%@、終了";
+"Remove %@ block %@" = "%@の時間帯%@を削除";
+"Remove these hours" = "この時間帯を削除";
+"to" = "〜";
+"Lasts 24 hours." = "24時間の時間帯です。";
+"Ends the next day." = "終了は翌日です。";
+"Reset on All Displays" = "すべてのディスプレイでリセット";
+"Restore Mist Blue" = "ミストブルーに戻す";
+"%@, sound" = "%@、サウンド";
+"Choose…" = "選択…";
+"%@, choose a file" = "%@、ファイルを選択";
+"%@, remove the file" = "%@、ファイルを取り除く";
+"Remove the file" = "ファイルを取り除く";
+"Choose" = "選択";
+"The file is missing." = "ファイルが見つかりません。";
+"The file isn't executable. Run chmod +x on it in Terminal." = "このファイルには実行権限がありません。ターミナルで chmod +x を使って実行権限を追加してください。";
+"%@, shortcut" = "%@、ショートカット";
+"None" = "なし";
+"The shortcut is missing." = "ショートカットが見つかりません。";
+"Add App…" = "アプリを追加…";
+"Add App to %@" = "「%@」にアプリを追加";
+"Add" = "追加";
+"Using the microphone" = "マイクを使用中";
+"No apps are using the microphone" = "マイクを使用しているアプリはありません";
+"Approve in System Settings…" = "システム設定で許可…";
+"Always" = "常に表示";
+"Near and during breaks" = "休憩の直前と休憩中";
+"Never" = "表示しない";
+"Check for Updates…" = "アップデートを確認…";
+"Commit" = "コミット";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "長い休憩までの回数";
+"Long break frequency" = "長い休憩の頻度";
+"Postpone" = "先送り";
+"Delay" = "延期";
+"Later" = "あとで";
+"Schedule" = "スケジュール";
+"Blocks" = "時間帯";
+"Start" = "開始";
+"End" = "終了";
+"Time" = "時刻";
+"Weekdays" = "平日";
+"Weekends" = "週末";
+"Banner text" = "バナーのテキスト";
+"Message" = "メッセージ";
+"Suggestions" = "提案";
+"Ideas" = "アイデア";
+"Exercises" = "エクササイズ";
+"Default color" = "デフォルトの色";
+"Play Sound When Breaks Start" = "休憩開始音";
+"Play Sound When Breaks End" = "休憩終了音";
+"Shell" = "シェル";
+"Command" = "コマンド";
+"Program" = "プログラム";
+"Executable" = "実行ファイル";
+"Hook" = "フック";
+"Shortcuts" = "ショートカット";
+"Siri Shortcuts" = "Siriショートカット";
+"Automator" = "Automator";
+"Microphone" = "マイク";
+"Camera" = "カメラ";
+"Desk View" = "デスクビュー";
+"Virtual camera" = "仮想カメラ";
+"Webcam" = "ウェブカメラ";
+"Microphone only" = "マイクのみ";
+"Add App" = "アプリを追加";
+"Games" = "ゲーム";
+"In front" = "最前面";
+"Icon" = "アイコン";
+"Sloth" = "ナマケモノ";
+"Hide" = "非表示";
+"About bradipo" = "bradipoについて";
+"Check for Updates" = "アップデートを確認";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "アップデートを確認中…";
+"bradipo %@ is available" = "bradipo %@を利用できます";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "現在のバージョンは%@です。再起動するとタイマーがリセットされ、無期限で停止中のリマインダーは再開します。再開日時を指定した一時停止は継続します。";
+"Install and Relaunch" = "インストールして再起動";
+"Installing bradipo %@…" = "bradipo %@をインストール中…";
+"bradipo is up to date" = "bradipoは最新です";
+"You have version %@." = "現在のバージョンは%@です。";
+"OK" = "OK";
+"Update installed" = "アップデートをインストールしました";
+"Quit bradipo and open it again. %@" = "bradipoを終了してから、もう一度開いてください。%@";
+"Couldn’t update bradipo" = "bradipoをアップデートできませんでした";
+"Open Releases Page" = "リリースページを開く";
+"GitHub answered with HTTP status %@. Try again later." = "GitHubからHTTPステータス%@が返されました。時間をおいてもう一度お試しください。";
+"The latest release has an unexpected tag, “%@”." = "最新リリースのタグ「%@」は想定された形式ではありません。";
+"bradipo %@ is available, but you need to install it from the Releases page." = "bradipo %@を利用できます。リリースページからインストールしてください。";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "このbradipoは置き換えられません。終了してから、Finderでホームフォルダの「アプリケーション」など書き込み可能なフォルダにコピーし、新しいコピーを開いてください。";
+"The download is incomplete or damaged." = "ダウンロードしたファイルが不完全か破損しています。";
+"The downloaded archive couldn’t be extracted." = "ダウンロードしたアーカイブを展開できませんでした。";
+"The downloaded app’s code signature isn’t valid." = "ダウンロードしたアプリのコード署名が無効です。";
+"The downloaded app isn’t the expected version of bradipo." = "ダウンロードしたアプリは想定されたバージョンのbradipoではありません。";
+"The update requires macOS %@ or later." = "アップデートにはmacOS %@以降が必要です。";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@はすでにインストールされています。bradipoを終了してから、もう一度開いてください。";
+"macOS didn’t let bradipo replace itself: %@." = "macOSによりbradipoの置き換えが拒否されました：%@。";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOSによりbradipoの置き換えが拒否されました：%@。「システム設定」＞「プライバシーとセキュリティ」＞「アプリ管理」でbradipoが許可されているか確認してください。";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "ログイン時に開く設定を変更できませんでした";
+"Open Login Items…" = "ログイン項目を開く…";

@@ -1,0 +1,300 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Intervalo de trabajo";
+"Short break" = "Pausa corta";
+"Long break" = "Pausa larga";
+"Short break snoozed" = "Pausa corta pospuesta";
+"Long break snoozed" = "Pausa larga pospuesta";
+"%@ · %@ left" = "%@ · Tiempo restante: %@";
+"Short break due · %@" = "Pausa corta pendiente · %@";
+"Long break due · %@" = "Pausa larga pendiente · %@";
+"Paused · Mac is away" = "En pausa · Mac inactivo";
+"Camera in use" = "Cámara en uso";
+"Mic in use" = "Micrófono en uso";
+"%@ is using the mic" = "%@ está usando el micrófono";
+"%@ is in front" = "%@ está en primer plano";
+"Outside working hours" = "Fuera del horario de trabajo";
+"Outside working hours · Back at %@" = "Fuera del horario de trabajo · Regreso: %@";
+"Outside working hours · Back tomorrow at %@" = "Fuera del horario de trabajo · Regreso: mañana, %@";
+"Outside working hours · Back %@ at %@" = "Fuera del horario de trabajo · Regreso: %@, %@";
+"Outside working hours · Back %@ at %@ (date)" = "Fuera del horario de trabajo · Regreso: %@, %@";
+"Reminders paused" = "Recordatorios en pausa";
+"Reminders paused until %@" = "Recordatorios en pausa · Se reanudan: %@";
+"Reminders paused until tomorrow at %@" = "Recordatorios en pausa hasta mañana, %@";
+"Reminders paused until %@ at %@" = "Recordatorios en pausa hasta el %@, %@";
+"Reminders paused until %@ at %@ (date)" = "Recordatorios en pausa hasta el %@, %@";
+"Resume Reminders" = "Reanudar recordatorios";
+"Pause Reminders" = "Pausar recordatorios";
+"For 30 Minutes" = "Durante 30 minutos";
+"For 1 Hour" = "Durante 1 hora";
+"For 2 Hours" = "Durante 2 horas";
+"For 4 Hours" = "Durante 4 horas";
+"Until…" = "Hasta…";
+"Indefinitely" = "Indefinidamente";
+"Take a Short Break" = "Iniciar una pausa corta";
+"Take a Long Break" = "Iniciar una pausa larga";
+"Stop Short Break" = "Finalizar pausa corta";
+"Stop Long Break" = "Finalizar pausa larga";
+"Long break next" = "La próxima pausa será larga";
+"Starts a new cycle" = "Inicia un nuevo ciclo";
+"Snooze Short Break" = "Posponer pausa corta";
+"Snooze Long Break" = "Posponer pausa larga";
+"Back in %@" = "Vuelve en %@";
+"Waits for working hours" = "Espera al horario de trabajo";
+"Snooze Short Break For" = "Posponer pausa corta durante";
+"Snooze Long Break For" = "Posponer pausa larga durante";
+"Restart Timer" = "Reiniciar temporizador";
+"Settings…" = "Ajustes…";
+"Quit bradipo" = "Salir de bradipo";
+"Starting work interval" = "Iniciando intervalo de trabajo";
+"starting work interval" = "iniciando intervalo de trabajo";
+"%@ remaining" = "Tiempo restante: %@";
+"Pause reminders until" = "Pausar recordatorios hasta";
+"Pause" = "Pausar";
+"Cancel" = "Cancelar";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "La pausa corta ha terminado";
+"Long break over" = "La pausa larga ha terminado";
+
+/* The banner during a break */
+
+"Break reminder" = "Recordatorio de pausa";
+"Drag an edge or corner to resize. Drag the center to move." = "Arrastra un borde o una esquina para cambiar el tamaño. Arrastra el centro para mover el aviso.";
+"Snooze %@" = "Posponer %@";
+"Snooze" = "Posponer";
+"Stop" = "Finalizar";
+"Snooze for another length" = "Elegir otro plazo";
+"Snooze for" = "Posponer durante";
+"End short break" = "Finalizar pausa corta";
+"End long break" = "Finalizar pausa larga";
+"Snooze for %@" = "Posponer durante %@";
+"Snooze until working hours" = "Posponer hasta el horario de trabajo";
+
+/* Lengths */
+
+"%@ sec" = "%@ s";
+"%@ min" = "%@ min";
+"%@ min %@ sec" = "%@ min %@ s";
+"min" = "min";
+"sec" = "s";
+"Enter a length from 0:01 to 99:59." = "Introduce una duración entre 0:01 y 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Look at something far away" = "Mira algo a lo lejos";
+"Close your eyes" = "Cierra los ojos";
+"Blink slowly a few times" = "Parpadea despacio varias veces";
+"Take a few deep breaths" = "Respira hondo varias veces";
+"Roll your shoulders" = "Gira los hombros";
+"Stretch your arms above your head" = "Estira los brazos por encima de la cabeza";
+"Unclench your jaw" = "Relaja la mandíbula";
+"Sit up straight" = "Siéntate con la espalda recta";
+"Stand up and walk around" = "Levántate y camina un poco";
+"Stretch your back and legs" = "Estira la espalda y las piernas";
+"Get a glass of water" = "Sírvete un vaso de agua";
+"Make yourself a cup of tea" = "Prepárate una taza de té";
+"Step outside for some air" = "Sal a tomar el aire";
+"Look out of the window" = "Mira por la ventana";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Brisa";
+"Bubble" = "Burbuja";
+"Crystal" = "Cristal";
+"Funky" = "Funky";
+"Heroine" = "Líder";
+"Jump" = "Salto";
+"Mezzo" = "Mezzo";
+"Pebble" = "Piedrecita";
+"Pluck" = "Punteo";
+"Pong" = "Pong";
+"Sonar" = "Sonda";
+"Sonumi" = "Sonumi";
+"Submerge" = "Inmersión";
+
+/* The sections of Settings */
+
+"Settings" = "Ajustes";
+"Search" = "Buscar";
+"Rhythm" = "Ritmo";
+"Working Hours" = "Horario de trabajo";
+"Break Screen" = "Pantalla de pausa";
+"Sounds" = "Sonidos";
+"Automation" = "Automatización";
+"Meetings" = "Reuniones";
+"Apps" = "Apps";
+"General" = "General";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Duración de la pausa corta";
+"Long breaks" = "Pausas largas";
+"Turn off to take only short breaks." = "Desactiva esta opción para tomar solo pausas cortas.";
+"Long break length" = "Duración de la pausa larga";
+"Short breaks before a long break" = "Pausas cortas antes de una larga";
+"Snooze length" = "Tiempo de aplazamiento";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Una pausa pospuesta no cuenta. Cuando termina el aplazamiento, vuelve una pausa del mismo tipo.";
+"Remind only during working hours" = "Recordar solo durante el horario de trabajo";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Fuera de ese horario no se programan pausas y el temporizador espera con todo el intervalo por delante.";
+"Days and hours" = "Días y horas";
+"Show the break banner" = "Mostrar el aviso de pausa";
+"Without it, a break shows only the border glow." = "Si se desactiva, solo se ilumina el borde de la pantalla durante la pausa.";
+"Banner size and position" = "Tamaño y posición del aviso";
+"Drag the banner during a break to move or resize it." = "Arrastra el aviso durante una pausa para moverlo o cambiar su tamaño.";
+"Short break phrases" = "Frases para pausas cortas";
+"One per line. Each short break shows one of them at random in the banner." = "Una por línea. En cada pausa corta, el aviso muestra una al azar.";
+"Long break phrases" = "Frases para pausas largas";
+"One per line. Each long break shows one of them at random in the banner." = "Una por línea. En cada pausa larga, el aviso muestra una al azar.";
+"Accent color" = "Color de énfasis";
+"Colors the border glow and the banner." = "Da color al borde iluminado y al aviso.";
+"Border glow intensity" = "Intensidad del brillo del borde";
+"Previews on every display while you drag. At 0% the border disappears." = "Al arrastrar, verás una vista previa en todas las pantallas. Al 0 % desaparece el borde.";
+"Show breaks in screen sharing" = "Mostrar pausas al compartir pantalla";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "También en grabaciones y capturas de pantalla. Algunas apps de captura podrían mostrar las pausas de todos modos.";
+"Play a sound when a break starts" = "Reproducir un sonido al comenzar una pausa";
+"Not when you start the break yourself." = "No suena si inicias la pausa manualmente.";
+"Play a sound when a break ends" = "Reproducir un sonido al terminar una pausa";
+"Only after a break that runs its full length." = "Solo cuando la pausa llega a su fin por sí sola.";
+"Run a script when a break starts" = "Ejecutar un script al comenzar una pausa";
+"Run a script when a break ends" = "Ejecutar un script al terminar una pausa";
+"Run a shortcut when a break starts" = "Ejecutar un atajo al comenzar una pausa";
+"Run a shortcut when a break ends" = "Ejecutar un atajo al terminar una pausa";
+"Also when you start the break yourself." = "También si inicias la pausa manualmente.";
+"Also when you stop or snooze the break, or time away ends it." = "También si finalizas o pospones la pausa, o si esta termina por inactividad.";
+"Defer breaks during meetings" = "Aplazar las pausas durante las reuniones";
+"A break that comes due waits while another app uses the microphone." = "Si otra app está usando el micrófono, la pausa pendiente espera.";
+"Camera holds breaks" = "Aplazar las pausas al usar la cámara";
+"Turn off to let only the microphone hold breaks." = "Desactiva esta opción para que solo el micrófono aplace las pausas.";
+"Ignored apps" = "Apps ignoradas";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Las apps ignoradas pueden usar el micrófono sin aplazar las pausas. Esta excepción no se aplica a la cámara.";
+"Apps that hold breaks" = "Apps que aplazan las pausas";
+"A break that comes due waits while one of them is in front." = "La pausa pendiente espera mientras una de estas apps está en primer plano.";
+"Launch at login" = "Abrir al iniciar sesión";
+"Show the countdown in the menu bar" = "Mostrar la cuenta atrás en la barra de menús";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Si no se muestra, aparece el perezoso en su lugar. La cuenta atrás previa a la pausa aparece un minuto antes.";
+"Version" = "Versión";
+"Updates" = "Actualizaciones";
+"bradipo never checks on its own." = "bradipo nunca busca actualizaciones automáticamente.";
+"Source code" = "Código fuente";
+
+/* The controls of the settings */
+
+"Custom" = "Personalizado";
+"%@, minutes" = "%@, minutos";
+"%@, seconds" = "%@, segundos";
+"Day off" = "Día libre";
+"Add hours to %@" = "Añadir un horario para el %@";
+"Add hours" = "Añadir horario";
+"%@, block %@, start" = "%@, bloque %@, inicio";
+"%@, block %@, end" = "%@, bloque %@, fin";
+"Remove %@ block %@" = "Eliminar el bloque %2$@ del %1$@";
+"Remove these hours" = "Eliminar este horario";
+"to" = "a";
+"Lasts 24 hours." = "Dura 24 horas.";
+"Ends the next day." = "Termina al día siguiente.";
+"Reset on All Displays" = "Restablecer en todas las pantallas";
+"Restore Mist Blue" = "Restablecer azul neblina";
+"%@, sound" = "%@, sonido";
+"Choose…" = "Seleccionar…";
+"%@, choose a file" = "%@, seleccionar un archivo";
+"%@, remove the file" = "%@, quitar el archivo";
+"Remove the file" = "Quitar el archivo";
+"Choose" = "Seleccionar";
+"The file is missing." = "No se encuentra el archivo.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "El archivo no es ejecutable. Usa chmod +x en Terminal para darle permiso de ejecución.";
+"%@, shortcut" = "%@, atajo";
+"None" = "Ninguno";
+"The shortcut is missing." = "No se encuentra el atajo.";
+"Add App…" = "Añadir app…";
+"Add App to %@" = "Añadir una app a %@";
+"Add" = "Añadir";
+"Using the microphone" = "Usando el micrófono";
+"No apps are using the microphone" = "Ninguna app está usando el micrófono";
+"Approve in System Settings…" = "Autorizar en Ajustes del Sistema…";
+"Always" = "Siempre";
+"Near and during breaks" = "Antes y durante las pausas";
+"Never" = "Nunca";
+"Check for Updates…" = "Buscar actualizaciones…";
+"Commit" = "Commit";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Pausa larga después de";
+"Long break frequency" = "Frecuencia de las pausas largas";
+"Postpone" = "Posponer";
+"Delay" = "Retrasar";
+"Later" = "Más tarde";
+"Schedule" = "Horario";
+"Blocks" = "Bloques";
+"Start" = "Inicio";
+"End" = "Fin";
+"Time" = "Hora";
+"Weekdays" = "Días laborables";
+"Weekends" = "Fines de semana";
+"Banner text" = "Texto del aviso";
+"Message" = "Mensaje";
+"Suggestions" = "Sugerencias";
+"Ideas" = "Ideas";
+"Exercises" = "Ejercicios";
+"Default color" = "Color predeterminado";
+"Play Sound When Breaks Start" = "Sonido al iniciar las pausas";
+"Play Sound When Breaks End" = "Sonido al terminar las pausas";
+"Shell" = "Shell";
+"Command" = "Comando";
+"Program" = "Programa";
+"Executable" = "Ejecutable";
+"Hook" = "Hook";
+"Shortcuts" = "Atajos";
+"Siri Shortcuts" = "Atajos de Siri";
+"Automator" = "Automator";
+"Microphone" = "Micrófono";
+"Camera" = "Cámara";
+"Desk View" = "Vista Cenital";
+"Virtual camera" = "Cámara virtual";
+"Webcam" = "Cámara web";
+"Microphone only" = "Solo micrófono";
+"Add App" = "Añadir app";
+"Games" = "Juegos";
+"In front" = "En primer plano";
+"Icon" = "Icono";
+"Sloth" = "Perezoso";
+"Hide" = "Ocultar";
+"About bradipo" = "Acerca de bradipo";
+"Check for Updates" = "Buscar actualizaciones";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Buscando actualizaciones…";
+"bradipo %@ is available" = "bradipo %@ está disponible";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Tienes la versión %@. Al volver a abrir la app se reinicia el temporizador y se reanudan los recordatorios pausados indefinidamente. Las pausas con hora de fin se mantienen.";
+"Install and Relaunch" = "Instalar y volver a abrir";
+"Installing bradipo %@…" = "Instalando bradipo %@…";
+"bradipo is up to date" = "bradipo está al día";
+"You have version %@." = "Tienes la versión %@.";
+"OK" = "Aceptar";
+"Update installed" = "Actualización instalada";
+"Quit bradipo and open it again. %@" = "Sal de bradipo y vuelve a abrir la app. %@";
+"Couldn’t update bradipo" = "No se ha podido actualizar bradipo";
+"Open Releases Page" = "Abrir página de versiones";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub ha devuelto el estado HTTP %@. Inténtalo de nuevo más tarde.";
+"The latest release has an unexpected tag, “%@”." = "La última versión tiene una etiqueta inesperada: «%@».";
+"bradipo %@ is available, but you need to install it from the Releases page." = "bradipo %@ está disponible. Debes instalarlo desde la página de versiones.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "No se puede reemplazar esta copia de bradipo. Sal de la app y usa el Finder para copiarla a una carpeta que puedas modificar, como Aplicaciones en tu carpeta de inicio. Luego abre la nueva copia.";
+"The download is incomplete or damaged." = "La descarga está incompleta o dañada.";
+"The downloaded archive couldn’t be extracted." = "No se ha podido descomprimir el archivo descargado.";
+"The downloaded app’s code signature isn’t valid." = "La firma de código de la app descargada no es válida.";
+"The downloaded app isn’t the expected version of bradipo." = "La app descargada no es la versión esperada de bradipo.";
+"The update requires macOS %@ or later." = "La actualización requiere macOS %@ o posterior.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ ya está instalado. Sal de la app y vuelve a abrirla.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS no ha permitido que bradipo se reemplace: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS no ha permitido que bradipo se reemplace: %@. Comprueba que bradipo tenga permiso en Ajustes del Sistema > Privacidad y seguridad > Gestión de apps.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "No se ha podido cambiar la opción de abrir al iniciar sesión";
+"Open Login Items…" = "Abrir ítems de inicio…";

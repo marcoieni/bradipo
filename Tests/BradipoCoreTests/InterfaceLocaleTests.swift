@@ -135,6 +135,22 @@ func aClockThatComesFromTheLanguageCarriesOver() {
     #expect(rome.weekdayNames(in: locale, context: .listItem)[1] == "Lunedì")
 }
 
+@Test func theAppsChineseScriptCanDifferFromTheMacs() {
+    // macOS gives the process the app's language. The person's region alone can imply the other Chinese script.
+    let current = Locale(identifier: "zh-Hant-CN@hours=h12")
+    let own = Locale.own(current: current, own: "zh_CN")
+    #expect(own.language.script == "Hans")
+    #expect(own.hourCycle == .oneToTwelve)
+
+    let app = Locale.interface(current: current, own: "zh_CN", localization: "zh-Hant")
+    #expect(app.region == own.region)
+    #expect(app.hourCycle == own.hourCycle)
+    #expect(String(bradipo: "Settings", locale: app) == "設定")
+
+    let simplified = Locale.interface(current: Locale(identifier: "zh_TW"), localization: "zh-Hans")
+    #expect(String(bradipo: "Settings", locale: simplified) == "设置")
+}
+
 @Test func anItalianReaderElsewhereGetsItalianNamesInTheirRegionsClock() {
     // Italian in the US, as when bradipo is chosen to be Italian on a Mac set to English in the US.
     let locale = Locale.interface(current: Locale(identifier: "en_US"), localization: "it")
@@ -146,8 +162,8 @@ func aClockThatComesFromTheLanguageCarriesOver() {
 @Test(.enabled(if: ProcessInfo.processInfo.isOperatingSystemAtLeast(
     OperatingSystemVersion(majorVersion: 27, minorVersion: 2, patchVersion: 1))))
 func theClockOfThePersonsLanguageOutlastsTheAppsLanguage() {
-    // Someone who reads French in Canada, as "AppleLocale" says, gets "en_CA" from macOS as `Locale.current`, as the
-    // app lists English and Italian but not French. English in Canada would have "9:00 PM".
+    // Someone who reads French in Canada and chooses English for bradipo gets "en_CA" from macOS as
+    // `Locale.current`. English in Canada would have "9:00 PM".
     let english = Locale.interface(current: Locale(identifier: "en_CA"), own: "fr_CA", localization: "en")
     #expect(DayAndTime(of: fridayEvening, from: wednesdayEvening, in: rome, locale: english).time == "21:00")
     #expect(whenFriday(from: wednesdayEvening, in: english).day == .weekday("Friday"))
@@ -201,8 +217,8 @@ func theClockOfThePersonsLanguageOutlastsTheAppsLanguage() {
 @Test(.enabled(if: ProcessInfo.processInfo.isOperatingSystemAtLeast(
     OperatingSystemVersion(majorVersion: 27, minorVersion: 2, patchVersion: 1))))
 func theControlsKeepTheClockOfThePersonsLanguage() {
-    // Someone who reads French in Canada gets "en_CA" from macOS, whose 12-hour clock would show 21:00 in the time
-    // pickers as "9:00 PM", where the menu says "21:00".
+    // With English chosen for bradipo on a French Canadian Mac, "en_CA" would show 21:00 in the time pickers as
+    // "9:00 PM", where the menu says "21:00".
     #expect(Locale.own(current: Locale(identifier: "en_CA"), own: "fr_CA").hourCycle == .zeroToTwentyThree)
 }
 
