@@ -174,7 +174,9 @@ private func highlights(of query: String, in title: String) -> [String]? {
 }
 
 @Test func typingThreePeriodsFindsButtonsWithAnEllipsis() {
-    #expect(SettingsSearch.results(for: "Check for Updates...").settings.map(\.place.setting) == [.updates])
+    for suffix in [".", "..", "..."] {
+        #expect(SettingsSearch.results(for: "Check for Updates" + suffix).settings.map(\.place.setting) == [.updates])
+    }
     #expect(SettingsSearch.results(for: "Add App...").settings.map(\.place.setting) == [.ignoredApps, .appsHoldingBreaks])
 }
 

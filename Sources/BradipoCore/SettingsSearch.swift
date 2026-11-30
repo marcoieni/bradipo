@@ -59,8 +59,6 @@ public enum SettingsSearch {
     /// Complete titles come first, followed by word starts and partial matches. Sections win ties and are only
     /// listed when the query starts the words of their title: "in" finds Work interval rather than Meetings.
     public static func results(for query: String, in locale: Locale = .interface) -> Results {
-        // The button labels use a typographic ellipsis. A keyboard can enter it as three periods.
-        let query = query.replacingOccurrences(of: "...", with: "…")
         let sections = SettingsSection.allCases.map { Place(section: $0) }
         let settings = SettingsSection.allCases.flatMap { section in
             section.groups.joined().map { Place(section: section, setting: $0) }
@@ -120,6 +118,7 @@ public enum SettingsSearch {
     }
 
     // Foundation's width-insensitive substring search can miss voiced kana across widths, e.g. ﾊﾞﾅｰ in バナー.
+    // Width folding and the apostrophe substitution preserve UTF-16 offsets into the displayed title.
     private static func searchable(_ text: String, in locale: Locale, preservingOffsets: Bool = false) -> String {
         let folded = text.folding(options: .widthInsensitive, locale: nil).replacingOccurrences(of: "’", with: "'")
         // Foundation's diacritic-insensitive search strips the dot from İ before folding its case, so in Turkish
