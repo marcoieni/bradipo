@@ -2,6 +2,11 @@ import BradipoCore
 import Foundation
 import Testing
 
+/// A reference to an object that doesn't keep it, so that a test can tell whether anything else does.
+private struct Weak<Object: AnyObject> {
+    weak var object: Object?
+}
+
 final class BreakScriptTests {
     private let files = FileManager.default
     private let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
@@ -51,6 +56,42 @@ final class BreakScriptTests {
         let process = try BreakScript.run(atPath: file("script", "#!/bin/sh\nexec sleep 60\n"), for: .started(.short))
         #expect(process.isRunning)
         process.terminate()
+    }
+
+    @Test func aScriptStartedOnADispatchQueueIsLetGoOnceItHasFinished() throws {
+        // The app starts scripts on a dispatch queue and keeps nothing of them. Here the queue's thread waits until the
+        // test has looked, as one that ended would let the scripts go even without a termination handler.
+        let script = file("script", "#!/bin/sh\n")
+        // Written on the queue before `launched` signals, and read only after it has.
+        nonisolated(unsafe) var started: [Weak<Process>] = []
+        let launched = DispatchSemaphore(value: 0)
+        let looked = DispatchSemaphore(value: 0)
+        // However the test ends, such as with a `#require` that fails, so that the queue's thread doesn't wait forever.
+        defer { looked.signal() }
+        DispatchQueue(label: "scripts").async {
+            for _ in 0..<10 {
+                // A pool for each script keeps anything autoreleased as it starts from passing for the script being
+                // kept, as the block doesn't end until the test has looked.
+                autoreleasepool {
+                    if let process = try? BreakScript.run(atPath: script, for: .started(.short)) {
+                        started.append(Weak(object: process))
+                    }
+                }
+            }
+            launched.signal()
+            looked.wait()
+        }
+        // With the tests running side by side, the queue can be slow to find a thread for the block.
+        try #require(launched.wait(timeout: .now() + 20) == .success)
+        // A script that failed to start would have nothing to keep, and could pass for one that was let go.
+        #expect(started.count == 10)
+        // The scripts exit as soon as they start, and each is let go just after, on another thread, so the test looks
+        // until they all have been. The deadline fails a regression rather than having it wait forever.
+        let deadline = Date.now + 10
+        while started.contains(where: { $0.object != nil }), Date.now < deadline {
+            Thread.sleep(forTimeInterval: 0.01)
+        }
+        #expect(started.filter { $0.object != nil }.count == 0)
     }
 
     @Test func aFileThatIsMissingOrNotExecutableIsAProblem() {

@@ -79,8 +79,15 @@ public enum BreakShortcut {
                 // having listed nothing.
                 if process.isRunning { kill(process.processIdentifier, SIGKILL) }
                 // The list ends only once its command has, as it does when the command answers in time, so that
-                // Settings never has two running.
-                done.wait()
+                // Settings never has two running. That's the command's exit, not the end of its pipes: a program that
+                // the command started gets them as well, and can hold them open long after the command has gone. The
+                // threads that read them are left to finish as they close, which frees them. A program that never
+                // closes them keeps them and the threads until bradipo quits, so each list that times out this way
+                // leaves its own pipes and threads behind, rather than keeping Settings from listing the shortcuts
+                // again.
+                exited.wait()
+                // Passed on, as `exitSignal(of:)` explains.
+                exited.signal()
                 // However the command ended, what it listed by then may be short of the shortcuts, and Settings would
                 // take the ones left out for deleted.
                 // `String(format:)` has no locale, so the number reads as in the rest of the log's English,
@@ -134,7 +141,9 @@ public enum BreakShortcut {
         return process
     }
 
-    /// Signals once `process`, which hasn't started yet, has exited, by when its status is final.
+    /// Signals once `process`, which hasn't started yet, has exited, by when its status is final. Each wait for it
+    /// passes the signal on, by signalling again, so that both `list` and the thread that reads its command can wait
+    /// for the one exit.
     ///
     /// `Process` calls its termination handler on a queue that starts a thread whenever one is needed. Without one, it
     /// announces the exit on the run loop of the thread that started the command instead, which keeps the command and
@@ -167,6 +176,8 @@ public enum BreakShortcut {
         let said = start(of: errors.fileHandleForReading)
         reading.wait()
         exited.wait()
+        // Passed on, as `exitSignal(of:)` explains.
+        exited.signal()
         return (printed, failure(of: process, said: said))
     }
 
