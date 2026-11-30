@@ -38,47 +38,41 @@ public enum SettingsSearch {
         }
     }
 
-    /// The sidebar keeps sections and settings in separate groups. A complete setting title can be the best
-    /// preview even when a section listed above it starts with the same words.
+    /// The sidebar lists sections and settings separately. The preview opens the best result across both groups.
     public struct Results: Sendable {
         public let sections: [Hit]
         public let settings: [Hit]
         public let preview: Place?
     }
 
-    /// The sections and then the settings that match a query, best match first. Their titles and keywords are in the
-    /// language of `locale`, which is the one the window shows them in.
-    ///
-    /// Without a complete title, the window previews the first result. A section is only listed when the query
-    /// starts the words of its title: "in" finds Work interval rather than Meetings.
+    /// Complete titles come first, followed by word starts and partial matches. Sections win ties and are only
+    /// listed when the query starts the words of their title: "in" finds Work interval rather than Meetings.
     public static func results(for query: String, in locale: Locale = .interface) -> Results {
+        let sections = SettingsSection.allCases.map { Place(section: $0) }
+        let settings = SettingsSection.allCases.flatMap { section in
+            section.groups.joined().map { Place(section: section, setting: $0) }
+        }
+        let found = search(query, in: sections + settings, locale: locale, title: { $0.title(in: locale) }) {
+            $0.setting?.keywords(in: locale) ?? []
+        }
+
         func normalized(_ text: String) -> String {
             text.split(whereSeparator: \.isWhitespace).joined(separator: " ").replacingOccurrences(of: "’", with: "'")
         }
         let queryTitle = normalized(query)
-        func hits(_ found: [(item: Place, matches: [Range<String.Index>], startsWords: Bool)])
-            -> (rows: [Hit], exact: Place?) {
-            var exact: [Hit] = []
-            var partial: [Hit] = []
-            for match in found {
-                let title = match.item.title(in: locale)
-                if normalized(title).compare(queryTitle, options: comparison, locale: locale) == .orderedSame {
-                    exact.append(Hit(place: match.item, matches: [title.startIndex..<title.endIndex]))
-                } else {
-                    partial.append(Hit(place: match.item, matches: match.matches))
-                }
+        var exact: [Hit] = []
+        var partial: [Hit] = []
+        for match in found where match.item.setting != nil || match.startsWords {
+            let title = match.item.title(in: locale)
+            if normalized(title).compare(queryTitle, options: comparison, locale: locale) == .orderedSame {
+                exact.append(Hit(place: match.item, matches: [title.startIndex..<title.endIndex]))
+            } else {
+                partial.append(Hit(place: match.item, matches: match.matches))
             }
-            return (exact + partial, exact.first?.place)
         }
-
-        let sections = hits(search(query, in: SettingsSection.allCases.map { Place(section: $0) }, locale: locale) {
-            $0.title(in: locale)
-        }.filter(\.startsWords))
-        let settings = hits(search(query, in: SettingsSection.allCases.flatMap { section in
-            section.groups.joined().map { Place(section: section, setting: $0) }
-        }, locale: locale, title: { $0.title(in: locale) }) { $0.setting?.keywords(in: locale) ?? [] })
-        let preview = sections.exact ?? settings.exact ?? sections.rows.first?.place ?? settings.rows.first?.place
-        return Results(sections: sections.rows, settings: settings.rows, preview: preview)
+        let hits = exact + partial
+        return Results(sections: hits.filter { $0.place.setting == nil }, settings: hits.filter { $0.place.setting != nil },
+                       preview: hits.first?.place)
     }
 
     /// The items that every word of the query finds, in their title or else in one of their keywords,

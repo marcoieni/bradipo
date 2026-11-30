@@ -180,6 +180,16 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(found.sections.first?.place.section == .workingHours)
 }
 
+@Test func vietnameseAccentsChooseTheBestPreviewAcrossGroups() {
+    let vietnamese = Locale(identifier: "vi")
+    let code = SettingsSearch.results(for: "Mã", in: vietnamese)
+    // The Break Screen section, “Màn hình nghỉ”, matches only after removing the accents.
+    #expect(code.sections.first?.place.section == .breakScreen)
+    #expect(code.preview?.setting == .sourceCode)
+    // With the section's own accent, its word start wins instead.
+    #expect(SettingsSearch.results(for: "Mà", in: vietnamese).preview == .init(section: .breakScreen))
+}
+
 @Test func whitespaceBetweenTitleWordsPreservesThePreviewAndHighlight() throws {
     let swedish = Locale(identifier: "sv")
     let found = SettingsSearch.results(for: "  Längd  på\tlång paus ", in: swedish)
