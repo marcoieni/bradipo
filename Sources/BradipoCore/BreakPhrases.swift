@@ -33,18 +33,16 @@ public struct BreakPhrases: Sendable {
 
     /// The text that a kind of break's list holds until something else is saved: a few ideas, one on each line as
     /// if they'd been typed, so the banner says more than which kind of break it is without anyone having to think
-    /// of phrases first. A short break has time for something at the desk, and a long one for getting away from it.
-    /// None of them says how long to do it for, since breaks can be set to any length. They're in the language of
-    /// `locale`.
+    /// of phrases first. Short breaks suggest a little movement or a rest for the eyes. Long breaks leave time to
+    /// move away from the screen. The phrases work with any break length and are in the language of `locale`.
     public static func initialText(for kind: BreakKind, in locale: Locale = .interface) -> String {
         let phrases: [String.LocalizationValue] = switch kind {
         case .short:
-            ["Look at something far away", "Close your eyes", "Blink slowly a few times",
-             "Take a few deep breaths", "Roll your shoulders", "Stretch your arms above your head",
-             "Unclench your jaw", "Sit up straight"]
+            ["Walk around the room", "Look into the distance and blink slowly",
+             "March in place at a comfortable pace", "Lift one knee at a time while seated"]
         case .long:
-            ["Stand up and walk around", "Stretch your back and legs", "Get a glass of water",
-             "Make yourself a cup of tea", "Step outside for some air", "Look out of the window"]
+            ["Take an easy walk away from your desk", "Walk down the hall and back",
+             "Head outside for a short walk", "Move your arms and legs to a favorite song"]
         }
         return phrases.map { String(bradipo: $0, locale: locale) }.joined(separator: "\n")
     }

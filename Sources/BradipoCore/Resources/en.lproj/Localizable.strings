@@ -120,20 +120,14 @@
 
 /* The phrases that a break's banner can show, until the list is edited in Settings */
 
-"Look at something far away" = "Look at something far away";
-"Close your eyes" = "Close your eyes";
-"Blink slowly a few times" = "Blink slowly a few times";
-"Take a few deep breaths" = "Take a few deep breaths";
-"Roll your shoulders" = "Roll your shoulders";
-"Stretch your arms above your head" = "Stretch your arms above your head";
-"Unclench your jaw" = "Unclench your jaw";
-"Sit up straight" = "Sit up straight";
-"Stand up and walk around" = "Stand up and walk around";
-"Stretch your back and legs" = "Stretch your back and legs";
-"Get a glass of water" = "Get a glass of water";
-"Make yourself a cup of tea" = "Make yourself a cup of tea";
-"Step outside for some air" = "Step outside for some air";
-"Look out of the window" = "Look out of the window";
+"Walk around the room" = "Walk around the room";
+"Look into the distance and blink slowly" = "Look into the distance and blink slowly";
+"March in place at a comfortable pace" = "March in place at a comfortable pace";
+"Lift one knee at a time while seated" = "Lift one knee at a time while seated";
+"Take an easy walk away from your desk" = "Take an easy walk away from your desk";
+"Walk down the hall and back" = "Walk down the hall and back";
+"Head outside for a short walk" = "Head outside for a short walk";
+"Move your arms and legs to a favorite song" = "Move your arms and legs to a favorite song";
 
 
 /* The macOS alert sounds, by the names that System Settings gives them in this language */

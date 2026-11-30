@@ -470,7 +470,7 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
 
 @Test func whileNothingKeepsABreakFromStartingByHandTheBreakActionsSayWhereTheCycleIs() {
     let status = text(workInterval(during: .active))
-    #expect(status.breakActionSubtitle == "3 short breaks until the long break")
+    #expect(status.breakActionSubtitle == "2 short breaks until the long break")
     #expect(status.longBreakActionSubtitle == "Starts a new cycle")
 }
 
@@ -545,14 +545,14 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
     timer.tick(at: 61, activity: .meeting)
     // Ending the call wouldn't make a break start, so the actions don't name it.
     let status = text(timer, meeting: .camera)
-    #expect(status.breakActionSubtitle == "3 short breaks until the long break")
+    #expect(status.breakActionSubtitle == "2 short breaks until the long break")
     #expect(status.longBreakActionSubtitle == "Starts a new cycle")
 }
 
 @Test func timeAwayLeavesTheBreakActionsSayingWhereTheCycleIs() {
     // The line at the top already says the Mac is away.
     let status = text(workInterval(during: .unavailable))
-    #expect(status.breakActionSubtitle == "3 short breaks until the long break")
+    #expect(status.breakActionSubtitle == "2 short breaks until the long break")
     #expect(status.longBreakActionSubtitle == "Starts a new cycle")
 }
 
@@ -562,9 +562,9 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
     // A call that starts during a break doesn't keep the break action from stopping it.
     timer.tick(at: 5, activity: .meeting)
     #expect(text(timer, meeting: .camera).breakActionTitle == "Stop Short Break")
-    #expect(text(timer, meeting: .camera).breakActionSubtitle == "2 short breaks until the long break")
+    #expect(text(timer, meeting: .camera).breakActionSubtitle == "1 short break until the long break")
     timer.tick(at: 6, activity: .appInFront("Factorio"))
-    #expect(text(timer).breakActionSubtitle == "2 short breaks until the long break")
+    #expect(text(timer).breakActionSubtitle == "1 short break until the long break")
 }
 
 @Test func duringASnoozeTheTooltipAndVoiceOverSayTheShortBreakIsSnoozed() {

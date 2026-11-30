@@ -151,9 +151,10 @@ private extension BreakPhrases {
     #expect(BreakPhrases.list(text, default: kind.title()).joined(separator: "\n") == text)
 }
 
-/// The phrases that a kind of break picks from until its list is edited.
+/// The English phrases that a kind of break picks from until its list is edited.
 private func initialPhrases(for kind: BreakKind) -> [String] {
-    BreakPhrases.list(BreakPhrases.initialText(for: kind), default: kind.title())
+    let english = Locale(identifier: "en")
+    return BreakPhrases.list(BreakPhrases.initialText(for: kind, in: english), default: kind.title(in: english))
 }
 
 @Test(arguments: [BreakKind.short, .long]) func everyInitialPhraseFitsOneBannerLine(kind: BreakKind) {
@@ -172,10 +173,10 @@ private func initialPhrases(for kind: BreakKind) -> [String] {
 @Test func theReadmesExamplesAreInitialPhrasesForTheirKindOfBreak() {
     // The README names these as phrases the lists start with, so rewording or swapping the lists would
     // contradict it.
-    #expect(initialPhrases(for: .short).contains("Close your eyes"))
-    #expect(!initialPhrases(for: .long).contains("Close your eyes"))
-    #expect(initialPhrases(for: .long).contains("Get a glass of water"))
-    #expect(!initialPhrases(for: .short).contains("Get a glass of water"))
+    #expect(initialPhrases(for: .short).contains("Look into the distance and blink slowly"))
+    #expect(!initialPhrases(for: .long).contains("Look into the distance and blink slowly"))
+    #expect(initialPhrases(for: .long).contains("Take an easy walk away from your desk"))
+    #expect(!initialPhrases(for: .short).contains("Take an easy walk away from your desk"))
 }
 
 @Test(arguments: [BreakKind.short, .long]) func theItalianIdeasAreAsManyAndFitTheBannerToo(kind: BreakKind) {
@@ -192,7 +193,8 @@ private func initialPhrases(for kind: BreakKind) -> [String] {
 
 @Test func theItalianIdeasStartWithTheReadmesExamples() {
     let italian = Locale(identifier: "it_IT")
-    #expect(BreakPhrases.initialText(for: .short, in: italian).split(separator: "\n").contains("Chiudi gli occhi"))
+    #expect(BreakPhrases.initialText(for: .short, in: italian).split(separator: "\n")
+        .contains("Guarda lontano e sbatti lentamente le palpebre"))
     #expect(BreakPhrases.initialText(for: .long, in: italian).split(separator: "\n")
-        .contains("Prendi un bicchiere d’acqua"))
+        .contains("Allontanati dalla scrivania per una passeggiata"))
 }

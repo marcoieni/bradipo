@@ -267,12 +267,13 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
     #expect(lookups == 1)
 }
 
-/// Ticks bradipo's first 20-minute work interval and its 20-second break as the app does, with the menu closed and
+/// Ticks bradipo's first 20-minute work interval and its 2-minute break as the app does, with the menu closed and
 /// VoiceOver off, at each moment that `timeUntilNextTick` asks for. It stops as the break runs its full length, and
 /// returns how many times the app woke for a tick, and when the break started.
 private func wakesForAWorkIntervalAndItsBreak(countdown: MenuBarCountdown)
     -> (wakes: Int, breakStart: TimeInterval?) {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    var timer = BreakTimer(workDuration: BreakTimer.defaultWorkDuration,
+                           breakDuration: BreakTimer.defaultShortBreakDuration, now: 0)
     // The countdown starts with a tick, which isn't a wake.
     timer.tick(at: 0, activity: .active)
     var now: TimeInterval = 0
@@ -292,24 +293,24 @@ private func wakesForAWorkIntervalAndItsBreak(countdown: MenuBarCountdown)
 }
 
 @Test func alwaysTheAppWakesEverySecondOfAWorkIntervalAndItsBreak() {
-    // 1,200 seconds of work and 20 of the break, as before the sloth could take the countdown's place.
+    // 1,200 seconds of work and 120 of the break are visible in the menu bar.
     let always = wakesForAWorkIntervalAndItsBreak(countdown: .always)
-    #expect(always.wakes == 1220)
+    #expect(always.wakes == 1320)
     #expect(always.breakStart == 20 * 60 as TimeInterval)
 }
 
 @Test func nearBreaksTheAppWakesForTheLastMinuteAndEachSecondOfItAndOfTheBreak() {
-    // One wake as the countdown comes in, 60 for the seconds of the last minute, and 20 for those of the break.
+    // One wake as the countdown comes in, 60 for the seconds of the last minute, and 120 for those of the break.
     let nearBreaks = wakesForAWorkIntervalAndItsBreak(countdown: .nearBreaks)
-    #expect(nearBreaks.wakes == 81)
+    #expect(nearBreaks.wakes == 181)
     // The break isn't late for the long sleep before it.
     #expect(nearBreaks.breakStart == 20 * 60 as TimeInterval)
 }
 
 @Test func neverTheAppWakesForTheBreakAndEachSecondOfIt() {
-    // One wake as the break comes due, and 20 for the seconds of the banner.
+    // One wake as the break comes due, and 120 for the seconds of the banner.
     let never = wakesForAWorkIntervalAndItsBreak(countdown: .never)
-    #expect(never.wakes == 21)
+    #expect(never.wakes == 121)
     // The break isn't late for the long sleep before it.
     #expect(never.breakStart == 20 * 60 as TimeInterval)
 }
