@@ -47,6 +47,13 @@ private typealias Block = WorkingHours.Block
     #expect(WorkingHours(rawValue: "[[],[],[],[],[],[],[]]") == .default)
 }
 
+@Test func booleansInSavedHoursAreNotMinutes() {
+    // Reading true and false as 1 and 0 would create a nearly day-long Sunday shift.
+    #expect(WorkingHours(rawValue: "[[[true,false]]]") == .default)
+    let mixed = WorkingHours(rawValue: "[[],[[0,1],[true,90],[540,false]]]")
+    #expect(mixed[weekday: 2] == [Block(start: 0, end: 1)])
+}
+
 @Test func savedTimesOutOfRangeMoveIntoTheDay() {
     // Monday from before its midnight to after the next one.
     #expect(WorkingHours(rawValue: "[[],[[-30,1500]]]")[weekday: 2] == [Block(start: 0, end: 23 * 60 + 59)])

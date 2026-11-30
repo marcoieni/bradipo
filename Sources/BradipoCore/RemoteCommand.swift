@@ -182,10 +182,8 @@ public enum RemoteCommand: Equatable, Sendable {
         guard let date = gregorian.date(from: DateComponents(year: year, month: month, day: day)),
               gregorian.component(.year, from: date) == year, gregorian.component(.month, from: date) == month,
               gregorian.component(.day, from: date) == day else { return nil }
-        // The fraction comes after the clock's whole second is found. Added before, it could round up onto a change
-        // of the clocks, such as 3:00 as they go back, and land the moment in the hour they repeat.
         let fraction = match.fraction.flatMap { Double("0" + $0) } ?? 0
-        return gregorian.firstMoment(showing: seconds, onDayOf: date)?.addingTimeInterval(fraction)
+        return gregorian.firstMoment(showing: seconds, fraction: fraction, onDayOf: date)
     }
 
     private static func secondsAfterMidnight(hour: Substring, minute: Substring, second: Substring?) -> Int? {

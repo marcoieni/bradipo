@@ -144,6 +144,15 @@ private func rejection(_ link: String, at now: Date = mondayAfternoon) -> Remote
         == .pause(until: moment("2026-03-29T03:00:00+02:00")))
 }
 
+@Test func aFractionOfASkippedSecondEndsThePauseAsTheClocksJump() throws {
+    let before = moment("2026-03-29T01:00:00+01:00")
+    let jump = moment("2026-03-29T03:00:00+02:00")
+    #expect(try command("bradipo://pause?until=2026-03-29T02:30:00.500", at: before) == .pause(until: jump))
+    // The clock does show 03:00:00.500, half a second after the jump.
+    #expect(try command("bradipo://pause?until=2026-03-29T03:00:00.500", at: before)
+        == .pause(until: jump.addingTimeInterval(0.5)))
+}
+
 @Test func aTimeAloneIsLaterToday() throws {
     #expect(try command("bradipo://pause?until=14:01") == .pause(until: moment("2026-11-30T14:01:00+01:00")))
     #expect(try command("bradipo://pause?until=17:30:15") == .pause(until: moment("2026-11-30T17:30:15+01:00")))
