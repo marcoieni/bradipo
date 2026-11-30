@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Darbo tarpsnis";
+"Short break" = "Trumpa pertrauka";
+"Long break" = "Ilga pertrauka";
+"Short break snoozed" = "Trumpa pertrauka atidėta";
+"Long break snoozed" = "Ilga pertrauka atidėta";
+"%@ · %@ left" = "%@ · liko %@";
+"Short break due · %@" = "Laikas trumpai pertraukai · %@";
+"Long break due · %@" = "Laikas ilgai pertraukai · %@";
+"Paused · Mac is away" = "Pristabdyta · „Mac“ nenaudojamas";
+"Camera in use" = "Naudojama kamera";
+"Mic in use" = "Naudojamas mikrofonas";
+"%@ is using the mic" = "%@ naudoja mikrofoną";
+"%@ is in front" = "Pirmame plane: %@";
+"Outside working hours" = "Ne darbo valandomis";
+"Outside working hours · Back at %@" = "Ne darbo valandomis · pradžia %@";
+"Outside working hours · Back tomorrow at %@" = "Ne darbo valandomis · pradžia rytoj %@";
+"Outside working hours · Back %@ at %@" = "Ne darbo valandomis · pradžia: %@, %@";
+"Outside working hours · Back %@ at %@ (date)" = "Ne darbo valandomis · pradžia: %@, %@";
+"Reminders paused" = "Priminimai pristabdyti";
+"Reminders paused until %@" = "Priminimai pristabdyti iki %@";
+"Reminders paused until tomorrow at %@" = "Priminimai pristabdyti iki rytojaus %@";
+"Reminders paused until %@ at %@" = "Priminimai vėl bus rodomi: %@, %@";
+"Reminders paused until %@ at %@ (date)" = "Priminimai vėl bus rodomi: %@, %@";
+"Resume Reminders" = "Tęsti priminimus";
+"Pause Reminders" = "Pristabdyti priminimus";
+"For 30 Minutes" = "30 minučių";
+"For 1 Hour" = "1 valandai";
+"For 2 Hours" = "2 valandoms";
+"For 4 Hours" = "4 valandoms";
+"Until…" = "Iki…";
+"Indefinitely" = "Neribotam laikui";
+"Take a Short Break" = "Pradėti trumpą pertrauką";
+"Take a Long Break" = "Pradėti ilgą pertrauką";
+"Stop Short Break" = "Baigti trumpą pertrauką";
+"Stop Long Break" = "Baigti ilgą pertrauką";
+"Long break next" = "Toliau – ilga pertrauka";
+"Starts a new cycle" = "Pradedamas naujas ciklas";
+"Snooze Short Break" = "Atidėti trumpą pertrauką";
+"Snooze Long Break" = "Atidėti ilgą pertrauką";
+"Back in %@" = "Vėl po %@";
+"Waits for working hours" = "Laukiama darbo pradžios";
+"Snooze Short Break For" = "Trumpos pertraukos atidėjimo trukmė";
+"Snooze Long Break For" = "Ilgos pertraukos atidėjimo trukmė";
+"Restart Timer" = "Paleisti laikmatį iš naujo";
+"Settings…" = "Nuostatos…";
+"Quit bradipo" = "Baigti darbą su „bradipo“";
+"Starting work interval" = "Prasideda darbo tarpsnis";
+"starting work interval" = "prasideda darbo tarpsnis";
+"%@ remaining" = "Liko %@";
+"Pause reminders until" = "Pristabdyti priminimus iki";
+"Pause" = "Pristabdyti";
+"Cancel" = "Atšaukti";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "Trumpa pertrauka baigėsi";
+"Long break over" = "Ilga pertrauka baigėsi";
+
+/* The banner during a break */
+
+"Break reminder" = "Priminimas apie pertrauką";
+"Drag an edge or corner to resize. Drag the center to move." = "Dydį keiskite vilkdami kraštą arba kampą. Perkelkite vilkdami vidurį.";
+"Snooze %@" = "Atidėti %@";
+"Snooze" = "Atidėti";
+"Stop" = "Baigti";
+"Snooze for another length" = "Pasirinkti kitą atidėjimo trukmę";
+"Snooze for" = "Atidėti šiam laikui";
+"End short break" = "Baigti trumpą pertrauką";
+"End long break" = "Baigti ilgą pertrauką";
+"Snooze for %@" = "Atidėti šiam laikui: %@";
+"Snooze until working hours" = "Atidėti iki darbo pradžios";
+
+/* Lengths */
+
+"%@ sec" = "%@ sek.";
+"%@ min" = "%@ min.";
+"%@ min %@ sec" = "%@ min. %@ sek.";
+"min" = "min.";
+"sec" = "sek.";
+"Enter a length from 0:01 to 99:59." = "Įveskite trukmę nuo 0:01 iki 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Pasivaikščiokite po kambarį";
+"Look into the distance and blink slowly" = "Pažvelkite į tolį ir lėtai pamirksėkite";
+"March in place at a comfortable pace" = "Pažingsniuokite vietoje sau patogiu tempu";
+"Lift one knee at a time while seated" = "Sėdėdami pakaitomis kelkite kelius";
+"Take an easy walk away from your desk" = "Atsitraukite nuo darbo stalo ir ramiai pasivaikščiokite";
+"Walk down the hall and back" = "Nueikite iki koridoriaus galo ir grįžkite";
+"Head outside for a short walk" = "Trumpam išeikite pasivaikščioti į lauką";
+"Move your arms and legs to a favorite song" = "Judinkite rankas ir kojas pagal mėgstamos dainos ritmą";
+
+/* The macOS alert sounds, using their English names because macOS has no sound names in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "Nuostatos";
+"Search" = "Paieška";
+"Rhythm" = "Ritmas";
+"Working Hours" = "Darbo valandos";
+"Break Screen" = "Pertraukos ekranas";
+"Sounds" = "Garsai";
+"Automation" = "Automatizavimas";
+"Meetings" = "Susitikimai";
+"Apps" = "Programos";
+"General" = "Bendrosios";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Trumpos pertraukos trukmė";
+"Long breaks" = "Ilgos pertraukos";
+"Turn off to take only short breaks." = "Išjunkite, jei norite tik trumpų pertraukų.";
+"Long break length" = "Ilgos pertraukos trukmė";
+"Short breaks before a long break" = "Trumpų pertraukų skaičius prieš ilgąją";
+"Snooze length" = "Atidėjimo trukmė";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Atidėta pertrauka neįskaičiuojama. Praėjus nurodytam laikui vėl prasidės tos pačios rūšies pertrauka.";
+"Remind only during working hours" = "Priminti tik darbo valandomis";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Ne darbo valandomis pertraukos neprasideda, o laikmatis laukia rodydamas visą darbo tarpsnio trukmę.";
+"Days and hours" = "Dienos ir valandos";
+"Show the break banner" = "Rodyti pertraukos juostą";
+"Without it, a break shows only the border glow." = "Išjungus per pertrauką švytės tik ekrano kraštai.";
+"Banner size and position" = "Juostos dydis ir vieta";
+"Drag the banner during a break to move or resize it." = "Norėdami perkelti juostą ar pakeisti jos dydį, vilkite ją per pertrauką.";
+"Short break phrases" = "Trumpų pertraukų žinutės";
+"One per line. Each short break shows one of them at random in the banner." = "Po vieną eilutėje. Per kiekvieną trumpą pertrauką juostoje rodoma atsitiktinai parinkta žinutė.";
+"Long break phrases" = "Ilgų pertraukų žinutės";
+"One per line. Each long break shows one of them at random in the banner." = "Po vieną eilutėje. Per kiekvieną ilgą pertrauką juostoje rodoma atsitiktinai parinkta žinutė.";
+"Accent color" = "Akcento spalva";
+"Colors the border glow and the banner." = "Nustato kraštų švytėjimo ir juostos spalvą.";
+"Border glow intensity" = "Kraštų švytėjimo stiprumas";
+"Previews on every display while you drag. At 0% the border disappears." = "Vilkdami slankiklį matysite pokytį visuose ekranuose. Pasirinkus 0% švytėjimas išnyksta.";
+"Show breaks in screen sharing" = "Rodyti pertraukas bendrinant ekraną";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Taikoma ir įrašams bei ekrano kopijoms. Kai kurios ekrano fiksavimo programos vis tiek gali rodyti pertraukas.";
+"Play a sound when a break starts" = "Paleisti garsą prasidėjus pertraukai";
+"Not when you start the break yourself." = "Garsas neskambės, jei pertrauką pradėsite patys.";
+"Play a sound when a break ends" = "Paleisti garsą pasibaigus pertraukai";
+"Only after a break that runs its full length." = "Tik pasibaigus visam pertraukos laikui.";
+"Run a script when a break starts" = "Vykdyti scenarijų prasidėjus pertraukai";
+"Run a script when a break ends" = "Vykdyti scenarijų pasibaigus pertraukai";
+"Run a shortcut when a break starts" = "Vykdyti sparčiąją komandą prasidėjus pertraukai";
+"Run a shortcut when a break ends" = "Vykdyti sparčiąją komandą pasibaigus pertraukai";
+"Also when you start the break yourself." = "Taip pat ir tada, kai pertrauką pradedate patys.";
+"Also when you stop or snooze the break, or time away ends it." = "Taip pat jei pertrauką baigiate, atidedate arba ji baigiasi jums pasitraukus nuo kompiuterio.";
+"Defer breaks during meetings" = "Atidėti pertraukas per susitikimus";
+"A break that comes due waits while another app uses the microphone." = "Atėjus pertraukos laikui palaukiama, kol kita programa baigs naudoti mikrofoną.";
+"Camera holds breaks" = "Atidėti pertraukas naudojant kamerą";
+"Turn off to let only the microphone hold breaks." = "Išjunkite, jei pertraukos turėtų būti atidedamos tik dėl mikrofono.";
+"Ignored apps" = "Nepaisomos programos";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Šios programos gali naudoti mikrofoną neatidėdamos pertraukų. Kamerai ši išimtis netaikoma.";
+"Apps that hold breaks" = "Pertraukas atidedančios programos";
+"A break that comes due waits while one of them is in front." = "Atėjus pertraukos laikui palaukiama, jei kuri nors iš šių programų yra pirmame plane.";
+"Launch at login" = "Paleisti prisijungus";
+"Show the countdown in the menu bar" = "Meniu juostoje rodyti likusį laiką";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Išjungus vietoje laiko rodomas tinginys. „Prieš pertrauką“ reiškia paskutinę minutę iki jos.";
+"Version" = "Versija";
+"Updates" = "Naujiniai";
+"bradipo never checks on its own." = "„bradipo“ savarankiškai neieško naujinių.";
+"Source code" = "Pirminis kodas";
+
+/* The controls of the settings */
+
+"Custom" = "Pasirinktinė";
+"%@, minutes" = "%@, minutės";
+"%@, seconds" = "%@, sekundės";
+"Day off" = "Laisvadienis";
+"Add hours to %@" = "Pridėti darbo valandų: %@";
+"Add hours" = "Pridėti darbo valandų";
+"%@, block %@, start" = "%@, %@ laiko tarpas, pradžia";
+"%@, block %@, end" = "%@, %@ laiko tarpas, pabaiga";
+"Remove %@ block %@" = "%@, pašalinti laiko tarpą nr. %@";
+"Remove these hours" = "Pašalinti šį laiko tarpą";
+"to" = "iki";
+"Lasts 24 hours." = "Trunka 24 valandas.";
+"Ends the next day." = "Baigiasi kitą dieną.";
+"Reset on All Displays" = "Atkurti visuose ekranuose";
+"Restore Mist Blue" = "Grąžinti miglos melsvumo spalvą";
+"%@, sound" = "%@, garsas";
+"Choose…" = "Pasirinkti…";
+"%@, choose a file" = "%@, pasirinkti failą";
+"%@, remove the file" = "%@, pašalinti failą";
+"Remove the file" = "Pašalinti failą";
+"Choose" = "Pasirinkti";
+"The file is missing." = "Failas nerastas.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "Failas nėra vykdomasis. Terminale suteikite jam vykdymo teisę komanda chmod +x.";
+"%@, shortcut" = "%@, sparčioji komanda";
+"None" = "Nėra";
+"The shortcut is missing." = "Sparčioji komanda nerasta.";
+"Add App…" = "Pridėti programą…";
+"Add App to %@" = "Pridėti programą į sąrašą „%@“";
+"Add" = "Pridėti";
+"Using the microphone" = "Naudoja mikrofoną";
+"No apps are using the microphone" = "Jokia programa nenaudoja mikrofono";
+"Approve in System Settings…" = "Leisti sistemos nuostatose…";
+"Always" = "Visada";
+"Near and during breaks" = "Prieš pertrauką ir per ją";
+"Never" = "Niekada";
+"Check for Updates…" = "Ieškoti naujinių…";
+"Commit" = "Kodo pakeitimas";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Ilga pertrauka po";
+"Long break frequency" = "Ilgų pertraukų dažnis";
+"Postpone" = "Atidėti";
+"Delay" = "Uždelsti";
+"Later" = "Vėliau";
+"Schedule" = "Tvarkaraštis";
+"Blocks" = "Laiko tarpai";
+"Start" = "Pradžia";
+"End" = "Pabaiga";
+"Time" = "Laikas";
+"Weekdays" = "Darbo dienos";
+"Weekends" = "Savaitgaliai";
+"Banner text" = "Juostos tekstas";
+"Message" = "Žinutė";
+"Suggestions" = "Pasiūlymai";
+"Ideas" = "Idėjos";
+"Exercises" = "Pratimai";
+"Default color" = "Numatytoji spalva";
+"Play Sound When Breaks Start" = "Paleisti garsą prasidėjus pertraukai";
+"Play Sound When Breaks End" = "Paleisti garsą pasibaigus pertraukai";
+"Shell" = "Komandų apvalkalas";
+"Command" = "Komanda";
+"Program" = "Programa";
+"Executable" = "Vykdomasis failas";
+"Hook" = "Įvykio apdorojimas";
+"Shortcuts" = "Sparčiosios komandos";
+"Siri Shortcuts" = "„Siri“ sparčiosios komandos";
+"Automator" = "Automator";
+"Microphone" = "Mikrofonas";
+"Camera" = "Kamera";
+"Desk View" = "Stalo vaizdas";
+"Virtual camera" = "Virtuali kamera";
+"Webcam" = "Internetinė kamera";
+"Microphone only" = "Tik mikrofonas";
+"Add App" = "Pridėti programą";
+"Games" = "Žaidimai";
+"In front" = "Pirmame plane";
+"Icon" = "Piktograma";
+"Sloth" = "Tinginys";
+"Hide" = "Slėpti";
+"About bradipo" = "Apie „bradipo“";
+"Check for Updates" = "Ieškoti naujinių";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Ieškoma naujinių…";
+"bradipo %@ is available" = "Išleista „bradipo“ %@ versija";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Naudojate %@ versiją. Paleidus programą iš naujo, laikmatis pradės skaičiuoti iš pradžių, o neribotam laikui pristabdyti priminimai bus tęsiami. Jei nustatėte pristabdymo pabaigą, jos laikas nesikeis.";
+"Install and Relaunch" = "Įdiegti ir paleisti iš naujo";
+"Installing bradipo %@…" = "Diegiama „bradipo“ %@…";
+"bradipo is up to date" = "Naudojate naujausią „bradipo“ versiją";
+"You have version %@." = "Naudojate %@ versiją.";
+"OK" = "Gerai";
+"Update installed" = "Naujinys įdiegtas";
+"Quit bradipo and open it again. %@" = "Uždarykite „bradipo“ ir vėl atverkite. %@";
+"Couldn’t update bradipo" = "Nepavyko atnaujinti „bradipo“";
+"Open Releases Page" = "Atverti leidimų puslapį";
+"GitHub answered with HTTP status %@. Try again later." = "„GitHub“ grąžino HTTP būsenos kodą %@. Vėliau bandykite dar kartą.";
+"The latest release has an unexpected tag, “%@”." = "Naujausio leidimo žyma „%@“ neatitinka laukiamo formato.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "Išleista „bradipo“ %@ versija. Ją reikia įdiegti iš leidimų puslapio.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "Šios „bradipo“ kopijos pakeisti negalima. Uždarykite programą ir naudodami „Finder“ nukopijuokite ją į aplanką, kurį galite keisti, pavyzdžiui, į namų aplanko poaplankį „Applications“. Tada atverkite naująją kopiją.";
+"The download is incomplete or damaged." = "Atsisiųstas failas nepilnas arba sugadintas.";
+"The downloaded archive couldn’t be extracted." = "Nepavyko išskleisti atsisiųsto archyvo.";
+"The downloaded app’s code signature isn’t valid." = "Atsisiųstos programos kodo parašas netinkamas.";
+"The downloaded app isn’t the expected version of bradipo." = "Atsisiųsta ne ta „bradipo“ versija, kurios tikėtasi.";
+"The update requires macOS %@ or later." = "Naujiniui reikia „macOS“ %@ arba naujesnės versijos.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "„bradipo“ %@ jau įdiegta. Uždarykite „bradipo“ ir vėl atverkite.";
+"macOS didn’t let bradipo replace itself: %@." = "„macOS“ neleido „bradipo“ pakeisti savo kopijos: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "„macOS“ neleido „bradipo“ pakeisti savo kopijos: %@. Patikrinkite, ar skiltyje „System Settings > Privacy & Security > App Management“ suteiktas leidimas programai „bradipo“.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "Nepavyko pakeisti paleidimo prisijungus nuostatos";
+"Open Login Items…" = "Atverti prisijungimo elementus…";

@@ -44,12 +44,14 @@ private let systemSoundNames = URL(
 func eachSoundHasItsNameInSystemSettings() throws {
     // The pop-up names the sounds as System Settings does in bradipo's language, but the names are copied by hand
     // into the strings tables, so a misspelled or outdated one would name a sound that System Settings doesn't list.
-    let table = try PropertyListSerialization.propertyList(from: Data(contentsOf: systemSoundNames), format: nil)
+    let data = try Data(contentsOf: systemSoundNames)
+    let table = try #require(try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
     // The Sound pane uses region codes for Chinese and Portuguese, and “no” for Norwegian Bokmål.
     let systemKeys = ["nb": "no", "pt-BR": "pt_BR", "pt-PT": "pt_PT", "zh-Hans": "zh_CN", "zh-Hant": "zh_TW"]
     for language in try languages() {
         let key = systemKeys[language] ?? language
-        let names = try #require((table as? [String: Any])?[key] as? [String: String])
+        // Some of bradipo's languages have no sound names in macOS. Keep the English sound names in those tables.
+        let names = try #require((table[key] ?? table["en"]) as? [String: String])
         for sound in AlertSound.all {
             #expect(sound.title(in: Locale(identifier: language)) == names[sound.fileName], "\(language): \(sound.fileName)")
         }

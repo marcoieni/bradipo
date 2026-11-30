@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Oras ng trabaho";
+"Short break" = "Maikling pahinga";
+"Long break" = "Mahabang pahinga";
+"Short break snoozed" = "Ipinagpaliban ang maikling pahinga";
+"Long break snoozed" = "Ipinagpaliban ang mahabang pahinga";
+"%@ · %@ left" = "%@ · %@ ang natitira";
+"Short break due · %@" = "Oras na para sa maikling pahinga · %@";
+"Long break due · %@" = "Oras na para sa mahabang pahinga · %@";
+"Paused · Mac is away" = "Nakahinto · Hindi ginagamit ang Mac";
+"Camera in use" = "Ginagamit ang camera";
+"Mic in use" = "Ginagamit ang mikropono";
+"%@ is using the mic" = "Ginagamit ng %@ ang mikropono";
+"%@ is in front" = "Nasa harapan ang %@";
+"Outside working hours" = "Labas sa oras ng trabaho";
+"Outside working hours · Back at %@" = "Labas sa oras ng trabaho · Balik nang %@";
+"Outside working hours · Back tomorrow at %@" = "Labas sa oras ng trabaho · Balik bukas nang %@";
+"Outside working hours · Back %@ at %@" = "Labas sa oras ng trabaho · Balik sa %@, %@";
+"Outside working hours · Back %@ at %@ (date)" = "Labas sa oras ng trabaho · Balik sa %@, %@";
+"Reminders paused" = "Nakahinto ang mga paalala";
+"Reminders paused until %@" = "Nakahinto ang mga paalala hanggang %@";
+"Reminders paused until tomorrow at %@" = "Nakahinto ang mga paalala hanggang bukas nang %@";
+"Reminders paused until %@ at %@" = "Nakahinto ang mga paalala hanggang %@, %@";
+"Reminders paused until %@ at %@ (date)" = "Nakahinto ang mga paalala hanggang %@, %@";
+"Resume Reminders" = "Ituloy ang mga paalala";
+"Pause Reminders" = "Ihinto muna ang mga paalala";
+"For 30 Minutes" = "Sa loob ng 30 minuto";
+"For 1 Hour" = "Sa loob ng 1 oras";
+"For 2 Hours" = "Sa loob ng 2 oras";
+"For 4 Hours" = "Sa loob ng 4 na oras";
+"Until…" = "Hanggang…";
+"Indefinitely" = "Walang takdang oras";
+"Take a Short Break" = "Magpahinga nang sandali";
+"Take a Long Break" = "Magpahinga nang matagal";
+"Stop Short Break" = "Tapusin ang maikling pahinga";
+"Stop Long Break" = "Tapusin ang mahabang pahinga";
+"Long break next" = "Mahabang pahinga ang susunod";
+"Starts a new cycle" = "Magsisimula ang bagong siklo";
+"Snooze Short Break" = "Ipagpaliban ang maikling pahinga";
+"Snooze Long Break" = "Ipagpaliban ang mahabang pahinga";
+"Back in %@" = "Babalik pagkalipas ng %@";
+"Waits for working hours" = "Maghihintay hanggang oras ng trabaho";
+"Snooze Short Break For" = "Tagal ng pagpapaliban ng maikling pahinga";
+"Snooze Long Break For" = "Tagal ng pagpapaliban ng mahabang pahinga";
+"Restart Timer" = "Simulang muli ang timer";
+"Settings…" = "Mga setting…";
+"Quit bradipo" = "Isara ang bradipo";
+"Starting work interval" = "Magsisimula na ang oras ng trabaho";
+"starting work interval" = "magsisimula na ang oras ng trabaho";
+"%@ remaining" = "%@ ang natitira";
+"Pause reminders until" = "Ihinto muna ang mga paalala hanggang";
+"Pause" = "Ihinto muna";
+"Cancel" = "Kanselahin";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "Tapos na ang maikling pahinga";
+"Long break over" = "Tapos na ang mahabang pahinga";
+
+/* The banner during a break */
+
+"Break reminder" = "Paalalang magpahinga";
+"Drag an edge or corner to resize. Drag the center to move." = "I-drag ang gilid o sulok para baguhin ang laki. I-drag ang gitna para ilipat.";
+"Snooze %@" = "Ipagpaliban: %@";
+"Snooze" = "Ipagpaliban";
+"Stop" = "Tapusin";
+"Snooze for another length" = "Pumili ng ibang tagal ng pagpapaliban";
+"Snooze for" = "Ipagpaliban nang";
+"End short break" = "Tapusin ang maikling pahinga";
+"End long break" = "Tapusin ang mahabang pahinga";
+"Snooze for %@" = "Ipagpaliban nang %@";
+"Snooze until working hours" = "Ipagpaliban hanggang oras ng trabaho";
+
+/* Lengths */
+
+"%@ sec" = "%@ seg";
+"%@ min" = "%@ min";
+"%@ min %@ sec" = "%@ min %@ seg";
+"min" = "min";
+"sec" = "seg";
+"Enter a length from 0:01 to 99:59." = "Maglagay ng tagal mula 0:01 hanggang 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Maglakad-lakad sa kuwarto";
+"Look into the distance and blink slowly" = "Tumingin sa malayo at dahan-dahang kumurap";
+"March in place at a comfortable pace" = "Magmartsa sa kinatatayuan mo sa komportableng bilis";
+"Lift one knee at a time while seated" = "Habang nakaupo, salit-salitang itaas ang mga tuhod";
+"Take an easy walk away from your desk" = "Tumayo at maglakad-lakad palayo sa mesa";
+"Walk down the hall and back" = "Maglakad sa pasilyo at bumalik";
+"Head outside for a short walk" = "Lumabas at maglakad-lakad sandali";
+"Move your arms and legs to a favorite song" = "Igalaw ang mga braso at binti sa indayog ng paborito mong kanta";
+
+/* The macOS alert sounds, using their English names because macOS has no sound names in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "Mga setting";
+"Search" = "Maghanap";
+"Rhythm" = "Ritmo";
+"Working Hours" = "Oras ng trabaho";
+"Break Screen" = "Screen ng pahinga";
+"Sounds" = "Mga tunog";
+"Automation" = "Awtomasyon";
+"Meetings" = "Mga pulong";
+"Apps" = "Mga app";
+"General" = "Pangkalahatan";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Tagal ng maikling pahinga";
+"Long breaks" = "Mahahabang pahinga";
+"Turn off to take only short breaks." = "I-off kung gusto mo lang ng maiikling pahinga.";
+"Long break length" = "Tagal ng mahabang pahinga";
+"Short breaks before a long break" = "Maiikling pahinga bago ang mahabang pahinga";
+"Snooze length" = "Tagal ng pagpapaliban";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Hindi binibilang ang ipinagpalibang pahinga. Babalik ang parehong uri ng pahinga pagkalipas ng itinakdang oras.";
+"Remind only during working hours" = "Magpaalala lang sa oras ng trabaho";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Sa labas ng oras ng trabaho, walang nakatakdang pahinga at nananatili sa buong tagal nito ang timer.";
+"Days and hours" = "Mga araw at oras";
+"Show the break banner" = "Ipakita ang banner ng pahinga";
+"Without it, a break shows only the border glow." = "Kapag naka-off, ang liwanag lang sa gilid ng screen ang makikita habang nagpapahinga.";
+"Banner size and position" = "Laki at puwesto ng banner";
+"Drag the banner during a break to move or resize it." = "Habang nagpapahinga, i-drag ang banner para ilipat ito o baguhin ang laki.";
+"Short break phrases" = "Mga mensahe sa maikling pahinga";
+"One per line. Each short break shows one of them at random in the banner." = "Isang mensahe bawat linya. Sa bawat maikling pahinga, random na pipili ng isang mensaheng ipapakita sa banner.";
+"Long break phrases" = "Mga mensahe sa mahabang pahinga";
+"One per line. Each long break shows one of them at random in the banner." = "Isang mensahe bawat linya. Sa bawat mahabang pahinga, random na pipili ng isang mensaheng ipapakita sa banner.";
+"Accent color" = "Kulay ng accent";
+"Colors the border glow and the banner." = "Ito ang kulay ng banner at ng liwanag sa gilid ng screen.";
+"Border glow intensity" = "Tindi ng liwanag sa gilid";
+"Previews on every display while you drag. At 0% the border disappears." = "Makikita ang epekto sa lahat ng screen habang nagda-drag ka. Nawawala ang liwanag kapag 0%.";
+"Show breaks in screen sharing" = "Ipakita ang mga pahinga sa screen sharing";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Kasama rin ang mga recording at screenshot. Maaaring makita pa rin ang mga pahinga sa ilang app na kumukuha ng screen.";
+"Play a sound when a break starts" = "Magpatunog sa simula ng pahinga";
+"Not when you start the break yourself." = "Walang tunog kapag ikaw ang nagsimula ng pahinga.";
+"Play a sound when a break ends" = "Magpatunog sa pagtatapos ng pahinga";
+"Only after a break that runs its full length." = "Kapag natapos lang ang buong oras ng pahinga.";
+"Run a script when a break starts" = "Magpatakbo ng script sa simula ng pahinga";
+"Run a script when a break ends" = "Magpatakbo ng script sa pagtatapos ng pahinga";
+"Run a shortcut when a break starts" = "Magpatakbo ng shortcut sa simula ng pahinga";
+"Run a shortcut when a break ends" = "Magpatakbo ng shortcut sa pagtatapos ng pahinga";
+"Also when you start the break yourself." = "Kahit ikaw ang nagsimula ng pahinga.";
+"Also when you stop or snooze the break, or time away ends it." = "Kahit tapusin mo o ipagpaliban ang pahinga, o matapos ito dahil lumayo ka sa Mac.";
+"Defer breaks during meetings" = "Ipagpaliban ang mga pahinga habang may pulong";
+"A break that comes due waits while another app uses the microphone." = "Maghihintay ang nakatakdang pahinga habang may ibang app na gumagamit ng mikropono.";
+"Camera holds breaks" = "Ipagpaliban ang pahinga kapag ginagamit ang camera";
+"Turn off to let only the microphone hold breaks." = "I-off para paggamit lang ng mikropono ang magpaliban ng pahinga.";
+"Ignored apps" = "Mga app na hindi isinasaalang-alang";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Magagamit ng mga app na ito ang mikropono nang hindi ipinagpapaliban ang pahinga. Hindi kasama sa pagbubukod ang camera.";
+"Apps that hold breaks" = "Mga app na nagpapaliban ng pahinga";
+"A break that comes due waits while one of them is in front." = "Maghihintay ang nakatakdang pahinga habang nasa harapan ang isa sa mga app na ito.";
+"Launch at login" = "Buksan sa pag-log in";
+"Show the countdown in the menu bar" = "Ipakita ang natitirang oras sa menu bar";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Kapag naka-off, ang sloth ang makikita. Ang “bago magpahinga” ay ang huling minuto bago ang pahinga.";
+"Version" = "Bersyon";
+"Updates" = "Mga update";
+"bradipo never checks on its own." = "Hindi kusang naghahanap ng update ang bradipo.";
+"Source code" = "Source code";
+
+/* The controls of the settings */
+
+"Custom" = "Pasadya";
+"%@, minutes" = "%@, minuto";
+"%@, seconds" = "%@, segundo";
+"Day off" = "Walang pasok";
+"Add hours to %@" = "Magdagdag ng oras para sa %@";
+"Add hours" = "Magdagdag ng oras";
+"%@, block %@, start" = "%@, yugto %@, simula";
+"%@, block %@, end" = "%@, yugto %@, wakas";
+"Remove %@ block %@" = "%@, alisin ang yugto %@";
+"Remove these hours" = "Alisin ang mga oras na ito";
+"to" = "hanggang";
+"Lasts 24 hours." = "Tumatagal nang 24 na oras.";
+"Ends the next day." = "Matatapos sa susunod na araw.";
+"Reset on All Displays" = "I-reset sa lahat ng screen";
+"Restore Mist Blue" = "Ibalik ang asul na parang hamog";
+"%@, sound" = "%@, tunog";
+"Choose…" = "Pumili…";
+"%@, choose a file" = "%@, pumili ng file";
+"%@, remove the file" = "%@, alisin ang file";
+"Remove the file" = "Alisin ang file";
+"Choose" = "Piliin";
+"The file is missing." = "Hindi makita ang file.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "Hindi puwedeng patakbuhin ang file. Gamitin ang chmod +x sa file sa Terminal.";
+"%@, shortcut" = "%@, shortcut";
+"None" = "Wala";
+"The shortcut is missing." = "Hindi makita ang shortcut.";
+"Add App…" = "Magdagdag ng app…";
+"Add App to %@" = "Magdagdag ng app sa %@";
+"Add" = "Idagdag";
+"Using the microphone" = "Gumagamit ng mikropono";
+"No apps are using the microphone" = "Walang app na gumagamit ng mikropono";
+"Approve in System Settings…" = "Payagan sa System Settings…";
+"Always" = "Palagi";
+"Near and during breaks" = "Bago at habang nagpapahinga";
+"Never" = "Hindi kailanman";
+"Check for Updates…" = "Maghanap ng update…";
+"Commit" = "Commit";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Mahabang pahinga pagkatapos ng";
+"Long break frequency" = "Dalas ng mahabang pahinga";
+"Postpone" = "Ipagpaliban";
+"Delay" = "Antalahin";
+"Later" = "Mamaya";
+"Schedule" = "Iskedyul";
+"Blocks" = "Mga yugto";
+"Start" = "Simula";
+"End" = "Wakas";
+"Time" = "Oras";
+"Weekdays" = "Mga araw ng trabaho";
+"Weekends" = "Mga weekend";
+"Banner text" = "Teksto ng banner";
+"Message" = "Mensahe";
+"Suggestions" = "Mga mungkahi";
+"Ideas" = "Mga ideya";
+"Exercises" = "Mga ehersisyo";
+"Default color" = "Default na kulay";
+"Play Sound When Breaks Start" = "Magpatunog sa simula ng pahinga";
+"Play Sound When Breaks End" = "Magpatunog sa pagtatapos ng pahinga";
+"Shell" = "Shell";
+"Command" = "Utos";
+"Program" = "Programa";
+"Executable" = "Executable";
+"Hook" = "Hook";
+"Shortcuts" = "Mga shortcut";
+"Siri Shortcuts" = "Mga shortcut ng Siri";
+"Automator" = "Automator";
+"Microphone" = "Mikropono";
+"Camera" = "Camera";
+"Desk View" = "Tanaw sa mesa";
+"Virtual camera" = "Virtual na camera";
+"Webcam" = "Webcam";
+"Microphone only" = "Mikropono lang";
+"Add App" = "Magdagdag ng app";
+"Games" = "Mga laro";
+"In front" = "Nasa harapan";
+"Icon" = "Icon";
+"Sloth" = "Sloth";
+"Hide" = "Itago";
+"About bradipo" = "Tungkol sa bradipo";
+"Check for Updates" = "Maghanap ng update";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Naghahanap ng update…";
+"bradipo %@ is available" = "May bagong bersyon ng bradipo: %@";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Bersyon %@ ang gamit mo. Kapag binuksan muli ang app, magsisimula ulit ang timer at magpapatuloy ang mga paalalang inihinto nang walang takdang oras. Kung may itinakdang oras ng pagpapatuloy, susundin pa rin ito.";
+"Install and Relaunch" = "I-install at buksan muli";
+"Installing bradipo %@…" = "Ini-install ang bradipo %@…";
+"bradipo is up to date" = "Pinakabagong bersyon na ang gamit mong bradipo";
+"You have version %@." = "Bersyon %@ ang gamit mo.";
+"OK" = "OK";
+"Update installed" = "Na-install ang update";
+"Quit bradipo and open it again. %@" = "Isara ang bradipo at buksan itong muli. %@";
+"Couldn’t update bradipo" = "Hindi ma-update ang bradipo";
+"Open Releases Page" = "Buksan ang pahina ng mga release";
+"GitHub answered with HTTP status %@. Try again later." = "Tumugon ang GitHub gamit ang HTTP status na %@. Subukan ulit mamaya.";
+"The latest release has an unexpected tag, “%@”." = "Hindi inaasahan ang tag na “%@” sa pinakabagong release.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "May bagong bersyon ng bradipo, %@. Kailangang i-install ito mula sa pahina ng mga release.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "Hindi mapalitan ang kopyang ito ng bradipo. Isara ito. Sa Finder, kopyahin ito sa isang folder na puwede mong baguhin, gaya ng Applications sa iyong home folder. Pagkatapos, buksan ang bagong kopya.";
+"The download is incomplete or damaged." = "Hindi kumpleto o sira ang na-download na file.";
+"The downloaded archive couldn’t be extracted." = "Hindi ma-extract ang na-download na archive.";
+"The downloaded app’s code signature isn’t valid." = "Hindi valid ang code signature ng na-download na app.";
+"The downloaded app isn’t the expected version of bradipo." = "Hindi ang inaasahang bersyon ng bradipo ang na-download na app.";
+"The update requires macOS %@ or later." = "Kailangan ng macOS %@ o mas bago para sa update na ito.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "Naka-install na ang bradipo %@. Isara ang bradipo at buksan itong muli.";
+"macOS didn’t let bradipo replace itself: %@." = "Hindi pinayagan ng macOS ang bradipo na palitan ang sarili nito: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "Hindi pinayagan ng macOS ang bradipo na palitan ang sarili nito: %@. Tiyaking pinapayagan ang bradipo sa System Settings > Privacy & Security > App Management.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "Hindi mabago ang pagbukas sa pag-log in";
+"Open Login Items…" = "Buksan ang Login Items…";

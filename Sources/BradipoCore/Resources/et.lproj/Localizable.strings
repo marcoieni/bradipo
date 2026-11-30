@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Tööaeg pauside vahel";
+"Short break" = "Lühike paus";
+"Long break" = "Pikk paus";
+"Short break snoozed" = "Lühike paus on edasi lükatud";
+"Long break snoozed" = "Pikk paus on edasi lükatud";
+"%@ · %@ left" = "%@ · jäänud %@";
+"Short break due · %@" = "Lühikese pausi aeg · %@";
+"Long break due · %@" = "Pika pausi aeg · %@";
+"Paused · Mac is away" = "Peatatud · Maci ei kasutata";
+"Camera in use" = "Kaamera on kasutusel";
+"Mic in use" = "Mikrofon on kasutusel";
+"%@ is using the mic" = "%@ kasutab mikrofoni";
+"%@ is in front" = "%@ on esiplaanil";
+"Outside working hours" = "Väljaspool tööaega";
+"Outside working hours · Back at %@" = "Väljaspool tööaega · jätkub kell %@";
+"Outside working hours · Back tomorrow at %@" = "Väljaspool tööaega · jätkub homme kell %@";
+"Outside working hours · Back %@ at %@" = "Väljaspool tööaega · jätkub: %@ kell %@";
+"Outside working hours · Back %@ at %@ (date)" = "Väljaspool tööaega · jätkub: %@ kell %@";
+"Reminders paused" = "Meeldetuletused on peatatud";
+"Reminders paused until %@" = "Meeldetuletused on peatatud kella %@-ni";
+"Reminders paused until tomorrow at %@" = "Meeldetuletused jätkuvad homme kell %@";
+"Reminders paused until %@ at %@" = "Meeldetuletused jätkuvad: %@ kell %@";
+"Reminders paused until %@ at %@ (date)" = "Meeldetuletused jätkuvad: %@ kell %@";
+"Resume Reminders" = "Jätka meeldetuletusi";
+"Pause Reminders" = "Peata meeldetuletused";
+"For 30 Minutes" = "30 minutiks";
+"For 1 Hour" = "1 tunniks";
+"For 2 Hours" = "2 tunniks";
+"For 4 Hours" = "4 tunniks";
+"Until…" = "Kuni…";
+"Indefinitely" = "Tähtajatult";
+"Take a Short Break" = "Alusta lühikest pausi";
+"Take a Long Break" = "Alusta pikka pausi";
+"Stop Short Break" = "Lõpeta lühike paus";
+"Stop Long Break" = "Lõpeta pikk paus";
+"Long break next" = "Järgmisena pikk paus";
+"Starts a new cycle" = "Algab uus tsükkel";
+"Snooze Short Break" = "Lükka lühike paus edasi";
+"Snooze Long Break" = "Lükka pikk paus edasi";
+"Back in %@" = "Naaseb %@ pärast";
+"Waits for working hours" = "Ootab tööaja algust";
+"Snooze Short Break For" = "Lükka lühike paus edasi…";
+"Snooze Long Break For" = "Lükka pikk paus edasi…";
+"Restart Timer" = "Käivita taimer uuesti";
+"Settings…" = "Seaded…";
+"Quit bradipo" = "Sulge bradipo";
+"Starting work interval" = "Algab uus tööperiood";
+"starting work interval" = "algab uus tööperiood";
+"%@ remaining" = "jäänud %@";
+"Pause reminders until" = "Peata meeldetuletused kuni";
+"Pause" = "Peata";
+"Cancel" = "Loobu";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "Lühike paus on läbi";
+"Long break over" = "Pikk paus on läbi";
+
+/* The banner during a break */
+
+"Break reminder" = "Pausi meeldetuletus";
+"Drag an edge or corner to resize. Drag the center to move." = "Suuruse muutmiseks lohista serva või nurka. Liigutamiseks lohista keskelt.";
+"Snooze %@" = "Lükka edasi %@";
+"Snooze" = "Lükka edasi";
+"Stop" = "Lõpeta";
+"Snooze for another length" = "Vali muu edasilükkamise aeg";
+"Snooze for" = "Lükka edasi";
+"End short break" = "Lõpeta lühike paus";
+"End long break" = "Lõpeta pikk paus";
+"Snooze for %@" = "Lükka edasi %@";
+"Snooze until working hours" = "Lükka edasi tööaja alguseni";
+
+/* Lengths */
+
+"%@ sec" = "%@ s";
+"%@ min" = "%@ min";
+"%@ min %@ sec" = "%@ min %@ s";
+"min" = "min";
+"sec" = "s";
+"Enter a length from 0:01 to 99:59." = "Sisesta kestus vahemikus 0:01 kuni 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Kõnni toas ringi";
+"Look into the distance and blink slowly" = "Vaata kaugusse ja pilguta aeglaselt silmi";
+"March in place at a comfortable pace" = "Kõnni kohapeal endale sobivas tempos";
+"Lift one knee at a time while seated" = "Tõsta istudes vaheldumisi põlvi";
+"Take an easy walk away from your desk" = "Tõuse laua tagant ja jaluta veidi";
+"Walk down the hall and back" = "Kõnni koridori lõppu ja tagasi";
+"Head outside for a short walk" = "Mine välja väikesele jalutuskäigule";
+"Move your arms and legs to a favorite song" = "Liiguta oma lemmiklaulu rütmis käsi ja jalgu";
+
+/* The macOS alert sounds, using their English names because macOS has no sound names in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "Seaded";
+"Search" = "Otsi";
+"Rhythm" = "Rütm";
+"Working Hours" = "Tööaeg";
+"Break Screen" = "Pausikuva";
+"Sounds" = "Helid";
+"Automation" = "Automaatika";
+"Meetings" = "Koosolekud";
+"Apps" = "Rakendused";
+"General" = "Üldine";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Lühikese pausi kestus";
+"Long breaks" = "Pikad pausid";
+"Turn off to take only short breaks." = "Kui soovid ainult lühikesi pause, lülita see välja.";
+"Long break length" = "Pika pausi kestus";
+"Short breaks before a long break" = "Lühikesi pause enne pikka pausi";
+"Snooze length" = "Edasilükkamise kestus";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Edasilükatud paus ei lähe arvesse. Valitud aja möödudes algab sama liiki paus.";
+"Remind only during working hours" = "Tuleta pause meelde ainult tööajal";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Väljaspool tööaega pause ei alustata ja taimer ootab algnäidul.";
+"Days and hours" = "Päevad ja kellaajad";
+"Show the break banner" = "Näita pausiriba";
+"Without it, a break shows only the border glow." = "Kui see on välja lülitatud, helendavad pausi ajal ainult ekraani servad.";
+"Banner size and position" = "Pausiriba suurus ja asukoht";
+"Drag the banner during a break to move or resize it." = "Riba liigutamiseks või suuruse muutmiseks lohista seda pausi ajal.";
+"Short break phrases" = "Lühikese pausi sõnumid";
+"One per line. Each short break shows one of them at random in the banner." = "Üks sõnum rea kohta. Iga lühikese pausi ajal kuvab riba üht juhuslikult valitud sõnumit.";
+"Long break phrases" = "Pika pausi sõnumid";
+"One per line. Each long break shows one of them at random in the banner." = "Üks sõnum rea kohta. Iga pika pausi ajal kuvab riba üht juhuslikult valitud sõnumit.";
+"Accent color" = "Rõhuvärv";
+"Colors the border glow and the banner." = "Määrab helendavate servade ja pausiriba värvi.";
+"Border glow intensity" = "Servade helenduse tugevus";
+"Previews on every display while you drag. At 0% the border disappears." = "Lohistamise ajal näed tulemust kõigil ekraanidel. Kui valid 0%, kaob helendus.";
+"Show breaks in screen sharing" = "Näita pause ekraani jagamisel";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Kehtib ka salvestiste ja kuvatõmmiste kohta. Mõni salvestusrakendus võib pause siiski näidata.";
+"Play a sound when a break starts" = "Esita heli pausi alguses";
+"Not when you start the break yourself." = "Heli ei esitata, kui alustad pausi ise.";
+"Play a sound when a break ends" = "Esita heli pausi lõpus";
+"Only after a break that runs its full length." = "Ainult siis, kui paus kestab lõpuni.";
+"Run a script when a break starts" = "Käivita skript pausi alguses";
+"Run a script when a break ends" = "Käivita skript pausi lõpus";
+"Run a shortcut when a break starts" = "Käivita otsetee pausi alguses";
+"Run a shortcut when a break ends" = "Käivita otsetee pausi lõpus";
+"Also when you start the break yourself." = "Ka siis, kui alustad pausi ise.";
+"Also when you stop or snooze the break, or time away ends it." = "Ka siis, kui lõpetad pausi, lükkad selle edasi või paus lõpeb arvutist eemaloleku tõttu.";
+"Defer breaks during meetings" = "Lükka pausid koosolekute ajal edasi";
+"A break that comes due waits while another app uses the microphone." = "Kui on pausi aeg, ootab paus seni, kuni teine rakendus lõpetab mikrofoni kasutamise.";
+"Camera holds breaks" = "Lükka pausid kaamera kasutamisel edasi";
+"Turn off to let only the microphone hold breaks." = "Lülita välja, et pause lükkaks edasi ainult mikrofoni kasutamine.";
+"Ignored apps" = "Eiratavad rakendused";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Need rakendused võivad mikrofoni kasutada ilma pause edasi lükkamata. Erand ei kehti kaamera kohta.";
+"Apps that hold breaks" = "Pause edasi lükkavad rakendused";
+"A break that comes due waits while one of them is in front." = "Kui on pausi aeg ja üks neist rakendustest on esiplaanil, jääb paus ootele.";
+"Launch at login" = "Käivita sisselogimisel";
+"Show the countdown in the menu bar" = "Näita menüüribal järelejäänud aega";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Muidu kuvatakse seal laisklooma. „Enne pausi“ tähendab viimast minutit enne pausi.";
+"Version" = "Versioon";
+"Updates" = "Värskendused";
+"bradipo never checks on its own." = "bradipo ei otsi ise värskendusi.";
+"Source code" = "Lähtekood";
+
+/* The controls of the settings */
+
+"Custom" = "Kohandatud";
+"%@, minutes" = "%@, minutid";
+"%@, seconds" = "%@, sekundid";
+"Day off" = "Vaba päev";
+"Add hours to %@" = "Lisa tööaeg: %@";
+"Add hours" = "Lisa tööaeg";
+"%@, block %@, start" = "%@, ajavahemik %@, algus";
+"%@, block %@, end" = "%@, ajavahemik %@, lõpp";
+"Remove %@ block %@" = "%@, eemalda ajavahemik %@";
+"Remove these hours" = "Eemalda see ajavahemik";
+"to" = "kuni";
+"Lasts 24 hours." = "Kestab 24 tundi.";
+"Ends the next day." = "Lõpeb järgmisel päeval.";
+"Reset on All Displays" = "Lähtesta kõigil ekraanidel";
+"Restore Mist Blue" = "Taasta udusinine";
+"%@, sound" = "%@, heli";
+"Choose…" = "Vali…";
+"%@, choose a file" = "%@, vali fail";
+"%@, remove the file" = "%@, eemalda fail";
+"Remove the file" = "Eemalda fail";
+"Choose" = "Vali";
+"The file is missing." = "Fail puudub.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "Fail pole käivitatav. Anna failile Terminalis käsuga chmod +x käivitusõigus.";
+"%@, shortcut" = "%@, otsetee";
+"None" = "Puudub";
+"The shortcut is missing." = "Otsetee puudub.";
+"Add App…" = "Lisa rakendus…";
+"Add App to %@" = "Lisa rakendus loendisse „%@“";
+"Add" = "Lisa";
+"Using the microphone" = "Kasutavad mikrofoni";
+"No apps are using the microphone" = "Ükski rakendus ei kasuta mikrofoni";
+"Approve in System Settings…" = "Luba süsteemiseadetes…";
+"Always" = "Alati";
+"Near and during breaks" = "Enne pausi ja pausi ajal";
+"Never" = "Mitte kunagi";
+"Check for Updates…" = "Otsi värskendusi…";
+"Commit" = "Koodimuudatus";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Pikk paus pärast";
+"Long break frequency" = "Pikkade pauside sagedus";
+"Postpone" = "Lükka edasi";
+"Delay" = "Viivitus";
+"Later" = "Hiljem";
+"Schedule" = "Ajakava";
+"Blocks" = "Ajavahemikud";
+"Start" = "Algus";
+"End" = "Lõpp";
+"Time" = "Aeg";
+"Weekdays" = "Argipäevad";
+"Weekends" = "Nädalavahetused";
+"Banner text" = "Pausiriba tekst";
+"Message" = "Sõnum";
+"Suggestions" = "Soovitused";
+"Ideas" = "Ideed";
+"Exercises" = "Harjutused";
+"Default color" = "Vaikevärv";
+"Play Sound When Breaks Start" = "Esita heli pausi alguses";
+"Play Sound When Breaks End" = "Esita heli pausi lõpus";
+"Shell" = "Käsukest";
+"Command" = "Käsk";
+"Program" = "Programm";
+"Executable" = "Käivitatav fail";
+"Hook" = "Haak";
+"Shortcuts" = "Otseteed";
+"Siri Shortcuts" = "Siri otseteed";
+"Automator" = "Automator";
+"Microphone" = "Mikrofon";
+"Camera" = "Kaamera";
+"Desk View" = "Töölauavaade";
+"Virtual camera" = "Virtuaalkaamera";
+"Webcam" = "Veebikaamera";
+"Microphone only" = "Ainult mikrofon";
+"Add App" = "Lisa rakendus";
+"Games" = "Mängud";
+"In front" = "Esiplaanil";
+"Icon" = "Ikoon";
+"Sloth" = "Laiskloom";
+"Hide" = "Peida";
+"About bradipo" = "Teave bradipo kohta";
+"Check for Updates" = "Otsi värskendusi";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Värskenduste otsimine…";
+"bradipo %@ is available" = "Saadaval on bradipo %@";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Sul on versioon %@. Taaskäivitamisel alustab taimer otsast ning tähtajatult peatatud meeldetuletused jätkuvad. Määratud lõpuajaga peatamine jääb jõusse.";
+"Install and Relaunch" = "Paigalda ja taaskäivita";
+"Installing bradipo %@…" = "bradipo %@ paigaldamine…";
+"bradipo is up to date" = "bradipo on ajakohane";
+"You have version %@." = "Sul on versioon %@.";
+"OK" = "OK";
+"Update installed" = "Värskendus on paigaldatud";
+"Quit bradipo and open it again. %@" = "Sulge bradipo ja ava see uuesti. %@";
+"Couldn’t update bradipo" = "bradipo värskendamine nurjus";
+"Open Releases Page" = "Ava väljalasete leht";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub vastas HTTP olekukoodiga %@. Proovi hiljem uuesti.";
+"The latest release has an unexpected tag, “%@”." = "Uusimal väljalaskel on ootamatu märgend „%@“.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "Saadaval on bradipo %@. Paigalda see väljalasete lehelt.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "Seda bradipo koopiat ei saa asendada. Sulge rakendus ja kopeeri see Finderis kausta, mida saad muuta, näiteks oma kodukausta Applications-kausta. Seejärel ava uus koopia.";
+"The download is incomplete or damaged." = "Allalaaditud fail on puudulik või rikutud.";
+"The downloaded archive couldn’t be extracted." = "Allalaaditud arhiivi ei saanud lahti pakkida.";
+"The downloaded app’s code signature isn’t valid." = "Allalaaditud rakenduse koodiallkiri ei kehti.";
+"The downloaded app isn’t the expected version of bradipo." = "Allalaaditud rakendus pole bradipo oodatud versioon.";
+"The update requires macOS %@ or later." = "Värskendus vajab macOS-i versiooni %@ või uuemat.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ on juba paigaldatud. Sulge bradipo ja ava see uuesti.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS ei lubanud bradipol ennast asendada: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS ei lubanud bradipol ennast asendada: %@. Kontrolli, kas System Settings > Privacy & Security > App Management lubab bradipol rakendusi hallata.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "Sisselogimisel käivitamise seadet ei saanud muuta";
+"Open Login Items…" = "Ava sisselogimisüksused…";
