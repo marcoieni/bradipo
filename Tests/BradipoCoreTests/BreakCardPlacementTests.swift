@@ -156,7 +156,8 @@ struct BreakCardPlacementTests {
         // Dragged a quarter of the way across and halfway up, without a resize.
         #expect(placement("built-in", on: screen).move(to: CGPoint(x: 200, y: 270)) == CGPoint(x: 200, y: 270))
 
-        // Moving leaves the scale at one. Each phrase fills its natural width a quarter of the way across.
+        // Moving leaves the scale at one, so a 500-point phrase's card is its natural size, a quarter of the way across
+        // its room.
         #expect(phraseCard(CGSize(width: 500, height: 60), on: screen).savedFrame
             == CGRect(x: 125, y: 270, width: 500, height: 60))
         // So does a shorter phrase's card.
@@ -197,7 +198,8 @@ struct BreakCardPlacementTests {
 
         // The next break with a phrase this long gets the frame the drag left.
         #expect(phraseCard(CGSize(width: 300, height: 60), on: screen).savedFrame == resized)
-        // The shorter title scales by the same factors in both dimensions.
+        // That saves one and a half times the natural width and five thirds of the natural height, so the 200 by 60
+        // card is 300 by 100.
         #expect(placement("built-in", on: screen).savedFrame.size == CGSize(width: 300, height: 100))
     }
 
@@ -333,9 +335,9 @@ struct BreakCardPlacementTests {
         #expect(placement("built-in", on: screen).savedFrame.width == 300)
         #expect(card.resize(start, from: .right, by: CGVector(dx: 0, dy: 0)).width == 200)
 
-        // The card ends as long as it started, but not as long as the 300 points saved for it a moment ago, so
-        // that's a change to save. Saving every length passes this too. It rules out keeping a length that's what the
-        // drag started from, rather than what the saved placement shows.
+        // The card ends as long as it started, but not as long as the 300 points its saved scale showed a moment ago,
+        // so that's a change to save. Saving every length passes this too. It rules out keeping a length that's what
+        // the drag started from, rather than what the saved placement shows.
         #expect(placement("built-in", on: screen).savedFrame.width == 200)
     }
 
