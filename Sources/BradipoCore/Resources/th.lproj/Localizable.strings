@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "ช่วงทำงาน";
+"Short break" = "พักสั้น";
+"Long break" = "พักยาว";
+"Short break snoozed" = "เลื่อนการพักสั้นแล้ว";
+"Long break snoozed" = "เลื่อนการพักยาวแล้ว";
+"%@ · %@ left" = "%@ · เหลือ %@";
+"Short break due · %@" = "ถึงเวลาพักสั้น · %@";
+"Long break due · %@" = "ถึงเวลาพักยาว · %@";
+"Paused · Mac is away" = "หยุดชั่วคราว · ไม่ได้ใช้งาน Mac";
+"Camera in use" = "กำลังใช้งานกล้อง";
+"Mic in use" = "กำลังใช้งานไมโครโฟน";
+"%@ is using the mic" = "%@ กำลังใช้ไมโครโฟน";
+"%@ is in front" = "%@ อยู่เบื้องหน้า";
+"Outside working hours" = "นอกเวลาทำงาน";
+"Outside working hours · Back at %@" = "นอกเวลาทำงาน · กลับมาเวลา %@";
+"Outside working hours · Back tomorrow at %@" = "นอกเวลาทำงาน · กลับมาพรุ่งนี้เวลา %@";
+"Outside working hours · Back %@ at %@" = "นอกเวลาทำงาน · กลับมา%@ เวลา %@";
+"Outside working hours · Back %@ at %@ (date)" = "นอกเวลาทำงาน · กลับมาวันที่ %@ เวลา %@";
+"Reminders paused" = "หยุดการเตือนชั่วคราว";
+"Reminders paused until %@" = "หยุดการเตือนจนถึงเวลา %@";
+"Reminders paused until tomorrow at %@" = "หยุดการเตือนจนถึงพรุ่งนี้เวลา %@";
+"Reminders paused until %@ at %@" = "หยุดการเตือนจนถึง%@ เวลา %@";
+"Reminders paused until %@ at %@ (date)" = "หยุดการเตือนจนถึงวันที่ %@ เวลา %@";
+"Resume Reminders" = "เปิดการเตือนต่อ";
+"Pause Reminders" = "หยุดการเตือนชั่วคราว";
+"For 30 Minutes" = "เป็นเวลา 30 นาที";
+"For 1 Hour" = "เป็นเวลา 1 ชั่วโมง";
+"For 2 Hours" = "เป็นเวลา 2 ชั่วโมง";
+"For 4 Hours" = "เป็นเวลา 4 ชั่วโมง";
+"Until…" = "จนถึง…";
+"Indefinitely" = "ไม่มีกำหนด";
+"Take a Short Break" = "เริ่มพักสั้น";
+"Take a Long Break" = "เริ่มพักยาว";
+"Stop Short Break" = "จบการพักสั้น";
+"Stop Long Break" = "จบการพักยาว";
+"Long break next" = "ครั้งถัดไปเป็นการพักยาว";
+"Starts a new cycle" = "เริ่มรอบใหม่";
+"Snooze Short Break" = "เลื่อนการพักสั้น";
+"Snooze Long Break" = "เลื่อนการพักยาว";
+"Back in %@" = "กลับมาในอีก %@";
+"Waits for working hours" = "รอจนถึงเวลาทำงาน";
+"Snooze Short Break For" = "เลื่อนการพักสั้นเป็นเวลา";
+"Snooze Long Break For" = "เลื่อนการพักยาวเป็นเวลา";
+"Restart Timer" = "เริ่มตัวจับเวลาใหม่";
+"Settings…" = "การตั้งค่า…";
+"Quit bradipo" = "ออกจาก bradipo";
+"Starting work interval" = "เริ่มช่วงทำงาน";
+"starting work interval" = "เริ่มช่วงทำงาน";
+"%@ remaining" = "เหลือ %@";
+"Pause reminders until" = "หยุดการเตือนจนถึง";
+"Pause" = "หยุดชั่วคราว";
+"Cancel" = "ยกเลิก";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@ %@";
+"Short break over" = "การพักสั้นสิ้นสุดแล้ว";
+"Long break over" = "การพักยาวสิ้นสุดแล้ว";
+
+/* The banner during a break */
+
+"Break reminder" = "การเตือนให้พัก";
+"Drag an edge or corner to resize. Drag the center to move." = "ลากขอบหรือมุมเพื่อปรับขนาด ลากตรงกลางเพื่อย้าย";
+"Snooze %@" = "เลื่อน %@";
+"Snooze" = "เลื่อน";
+"Stop" = "จบ";
+"Snooze for another length" = "เลือกระยะเวลาเลื่อนอื่น";
+"Snooze for" = "เลื่อนเป็นเวลา";
+"End short break" = "จบการพักสั้น";
+"End long break" = "จบการพักยาว";
+"Snooze for %@" = "เลื่อนเป็นเวลา %@";
+"Snooze until working hours" = "เลื่อนจนถึงเวลาทำงาน";
+
+/* Lengths */
+
+"%@ sec" = "%@ วิ";
+"%@ min" = "%@ นาที";
+"%@ min %@ sec" = "%@ นาที %@ วิ";
+"min" = "นาที";
+"sec" = "วิ";
+"Enter a length from 0:01 to 99:59." = "ป้อนระยะเวลาตั้งแต่ 0:01 ถึง 99:59";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "เดินไปรอบ ๆ ห้อง";
+"Look into the distance and blink slowly" = "มองไกล ๆ แล้วกะพริบตาช้า ๆ";
+"March in place at a comfortable pace" = "ย่ำเท้าอยู่กับที่ตามจังหวะที่สบาย";
+"Lift one knee at a time while seated" = "ขณะนั่ง ลองยกเข่าขึ้นทีละข้าง";
+"Take an easy walk away from your desk" = "ลุกจากโต๊ะแล้วเดินเล่นสบาย ๆ";
+"Walk down the hall and back" = "เดินไปสุดทางเดินแล้วเดินกลับ";
+"Head outside for a short walk" = "ออกไปเดินเล่นข้างนอกสักครู่";
+"Move your arms and legs to a favorite song" = "ขยับแขนขาตามจังหวะเพลงโปรด";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "บุ๊บ";
+"Breeze" = "ลมอ่อน";
+"Bubble" = "ฟอง";
+"Crystal" = "คริสตัล";
+"Funky" = "ฟังค์";
+"Heroine" = "ฮีโร่หญิง";
+"Jump" = "กบกระโดด";
+"Mezzo" = "เสียงเมซโซ่";
+"Pebble" = "กรวด";
+"Pluck" = "ดึง";
+"Pong" = "รหัสมอส";
+"Sonar" = "โซนาร์";
+"Sonumi" = "Sonumi";
+"Submerge" = "ดำน้ำ";
+
+/* The sections of Settings */
+
+"Settings" = "การตั้งค่า";
+"Search" = "ค้นหา";
+"Rhythm" = "จังหวะการพัก";
+"Working Hours" = "เวลาทำงาน";
+"Break Screen" = "หน้าจอพัก";
+"Sounds" = "เสียง";
+"Automation" = "การทำงานอัตโนมัติ";
+"Meetings" = "การประชุม";
+"Apps" = "แอป";
+"General" = "ทั่วไป";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "ระยะเวลาพักสั้น";
+"Long breaks" = "การพักยาว";
+"Turn off to take only short breaks." = "ปิดเพื่อพักสั้นเท่านั้น";
+"Long break length" = "ระยะเวลาพักยาว";
+"Short breaks before a long break" = "จำนวนครั้งที่พักสั้นก่อนพักยาว";
+"Snooze length" = "ระยะเวลาเลื่อน";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "การพักที่เลื่อนจะไม่นับรวม เมื่อครบเวลาเลื่อนจะเป็นการพักประเภทเดิม";
+"Remind only during working hours" = "เตือนเฉพาะในเวลาทำงาน";
+"Outside them, no break comes due, and the countdown waits at its full length." = "นอกเวลาทำงานจะไม่มีการเตือนให้พัก และตัวจับเวลาจะรอที่ระยะเวลาเต็ม";
+"Days and hours" = "วันและเวลา";
+"Show the break banner" = "แสดงแบนเนอร์พัก";
+"Without it, a break shows only the border glow." = "เมื่อปิด จะแสดงเพียงแสงเรืองที่ขอบหน้าจอขณะพัก";
+"Banner size and position" = "ขนาดและตำแหน่งแบนเนอร์";
+"Drag the banner during a break to move or resize it." = "ลากแบนเนอร์ขณะพักเพื่อย้ายหรือปรับขนาด";
+"Short break phrases" = "ข้อความสำหรับการพักสั้น";
+"One per line. Each short break shows one of them at random in the banner." = "ใส่บรรทัดละหนึ่งข้อความ แบนเนอร์จะสุ่มแสดงหนึ่งข้อความทุกครั้งที่พักสั้น";
+"Long break phrases" = "ข้อความสำหรับการพักยาว";
+"One per line. Each long break shows one of them at random in the banner." = "ใส่บรรทัดละหนึ่งข้อความ แบนเนอร์จะสุ่มแสดงหนึ่งข้อความทุกครั้งที่พักยาว";
+"Accent color" = "สีเน้น";
+"Colors the border glow and the banner." = "กำหนดสีของแสงที่ขอบหน้าจอและแบนเนอร์";
+"Border glow intensity" = "ความเข้มแสงที่ขอบหน้าจอ";
+"Previews on every display while you drag. At 0% the border disappears." = "ขณะลากจะแสดงตัวอย่างบนจอภาพทุกจอ ที่ 0% แสงตรงขอบจะหายไป";
+"Show breaks in screen sharing" = "แสดงการพักเมื่อแชร์หน้าจอ";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "รวมถึงการบันทึกและภาพถ่ายหน้าจอ แอปจับภาพบางแอปอาจยังแสดงการพักอยู่";
+"Play a sound when a break starts" = "เล่นเสียงเมื่อเริ่มพัก";
+"Not when you start the break yourself." = "ไม่เล่นเสียงเมื่อคุณเริ่มพักเอง";
+"Play a sound when a break ends" = "เล่นเสียงเมื่อจบการพัก";
+"Only after a break that runs its full length." = "เฉพาะเมื่อพักจนครบเวลา";
+"Run a script when a break starts" = "เรียกใช้สคริปต์เมื่อเริ่มพัก";
+"Run a script when a break ends" = "เรียกใช้สคริปต์เมื่อจบการพัก";
+"Run a shortcut when a break starts" = "เรียกใช้คำสั่งลัดเมื่อเริ่มพัก";
+"Run a shortcut when a break ends" = "เรียกใช้คำสั่งลัดเมื่อจบการพัก";
+"Also when you start the break yourself." = "รวมถึงเมื่อคุณเริ่มพักเอง";
+"Also when you stop or snooze the break, or time away ends it." = "รวมถึงเมื่อคุณจบหรือเลื่อนการพักเอง หรือเมื่อการพักสิ้นสุดลงระหว่างที่คุณไม่อยู่";
+"Defer breaks during meetings" = "เลื่อนการพักระหว่างประชุม";
+"A break that comes due waits while another app uses the microphone." = "เมื่อถึงเวลาพัก ระบบจะรอหากแอปอื่นกำลังใช้ไมโครโฟน";
+"Camera holds breaks" = "เลื่อนการพักเมื่อใช้งานกล้อง";
+"Turn off to let only the microphone hold breaks." = "ปิดเพื่อให้เลื่อนการพักเฉพาะเมื่อใช้ไมโครโฟน";
+"Ignored apps" = "แอปที่ยกเว้น";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "แอปที่ยกเว้นสามารถใช้ไมโครโฟนได้โดยไม่เลื่อนการพัก ข้อยกเว้นนี้ไม่ครอบคลุมกล้อง";
+"Apps that hold breaks" = "แอปที่ทำให้เลื่อนการพัก";
+"A break that comes due waits while one of them is in front." = "เมื่อถึงเวลาพัก ระบบจะรอหากแอปใดแอปหนึ่งในรายการนี้อยู่เบื้องหน้า";
+"Launch at login" = "เปิดเมื่อเข้าสู่ระบบ";
+"Show the countdown in the menu bar" = "แสดงเวลานับถอยหลังในแถบเมนู";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "หากซ่อนเวลา จะแสดงไอคอนสลอธแทน ช่วงก่อนพักหมายถึงหนึ่งนาทีก่อนเริ่มพัก";
+"Version" = "เวอร์ชัน";
+"Updates" = "รายการอัปเดต";
+"bradipo never checks on its own." = "bradipo จะไม่ตรวจหารายการอัปเดตเอง";
+"Source code" = "ซอร์สโค้ด";
+
+/* The controls of the settings */
+
+"Custom" = "กำหนดเอง";
+"%@, minutes" = "%@ นาที";
+"%@, seconds" = "%@ วินาที";
+"Day off" = "วันหยุด";
+"Add hours to %@" = "เพิ่มเวลาทำงานสำหรับ%@";
+"Add hours" = "เพิ่มเวลาทำงาน";
+"%@, block %@, start" = "%@ ช่วงที่ %@ เวลาเริ่ม";
+"%@, block %@, end" = "%@ ช่วงที่ %@ เวลาสิ้นสุด";
+"Remove %@ block %@" = "ลบช่วงที่ %2$@ ของ%1$@";
+"Remove these hours" = "ลบช่วงเวลานี้";
+"to" = "ถึง";
+"Lasts 24 hours." = "ระยะเวลา 24 ชั่วโมง";
+"Ends the next day." = "สิ้นสุดในวันถัดไป";
+"Reset on All Displays" = "รีเซ็ตบนจอภาพทุกจอ";
+"Restore Mist Blue" = "คืนค่าสีฟ้าหมอก";
+"%@, sound" = "%@ เสียง";
+"Choose…" = "เลือก…";
+"%@, choose a file" = "%@ เลือกไฟล์";
+"%@, remove the file" = "%@ เอาไฟล์ออก";
+"Remove the file" = "เอาไฟล์ออก";
+"Choose" = "เลือก";
+"The file is missing." = "ไม่พบไฟล์";
+"The file isn't executable. Run chmod +x on it in Terminal." = "ไฟล์นี้ไม่มีสิทธิ์เรียกใช้ ให้ใช้คำสั่ง chmod +x กับไฟล์ในเทอร์มินัล";
+"%@, shortcut" = "%@ คำสั่งลัด";
+"None" = "ไม่มี";
+"The shortcut is missing." = "ไม่พบคำสั่งลัด";
+"Add App…" = "เพิ่มแอป…";
+"Add App to %@" = "เพิ่มแอปใน %@";
+"Add" = "เพิ่ม";
+"Using the microphone" = "กำลังใช้ไมโครโฟน";
+"No apps are using the microphone" = "ไม่มีแอปกำลังใช้ไมโครโฟน";
+"Approve in System Settings…" = "อนุญาตในการตั้งค่าระบบ…";
+"Always" = "เสมอ";
+"Near and during breaks" = "ก่อนและระหว่างพัก";
+"Never" = "ไม่เลย";
+"Check for Updates…" = "ตรวจหารายการอัปเดต…";
+"Commit" = "คอมมิต";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "พักยาวหลังจาก";
+"Long break frequency" = "ความถี่ของการพักยาว";
+"Postpone" = "เลื่อน";
+"Delay" = "หน่วงเวลา";
+"Later" = "ภายหลัง";
+"Schedule" = "กำหนดการ";
+"Blocks" = "ช่วงเวลา";
+"Start" = "เริ่ม";
+"End" = "สิ้นสุด";
+"Time" = "เวลา";
+"Weekdays" = "วันธรรมดา";
+"Weekends" = "วันสุดสัปดาห์";
+"Banner text" = "ข้อความแบนเนอร์";
+"Message" = "ข้อความ";
+"Suggestions" = "คำแนะนำ";
+"Ideas" = "ไอเดีย";
+"Exercises" = "ท่าบริหาร";
+"Default color" = "สีเริ่มต้น";
+"Play Sound When Breaks Start" = "เล่นเสียงตอนเริ่มพัก";
+"Play Sound When Breaks End" = "เล่นเสียงตอนจบการพัก";
+"Shell" = "เชลล์";
+"Command" = "คำสั่ง";
+"Program" = "โปรแกรม";
+"Executable" = "ไฟล์ปฏิบัติการ";
+"Hook" = "ฮุก";
+"Shortcuts" = "คำสั่งลัด";
+"Siri Shortcuts" = "คำสั่งลัด Siri";
+"Automator" = "Automator";
+"Microphone" = "ไมโครโฟน";
+"Camera" = "กล้อง";
+"Desk View" = "มุมมองด้านหน้าโต๊ะ";
+"Virtual camera" = "กล้องเสมือน";
+"Webcam" = "เว็บแคม";
+"Microphone only" = "เฉพาะไมโครโฟน";
+"Add App" = "เพิ่มแอป";
+"Games" = "เกม";
+"In front" = "เบื้องหน้า";
+"Icon" = "ไอคอน";
+"Sloth" = "สลอธ";
+"Hide" = "ซ่อน";
+"About bradipo" = "เกี่ยวกับ bradipo";
+"Check for Updates" = "ตรวจหารายการอัปเดต";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "กำลังตรวจหารายการอัปเดต…";
+"bradipo %@ is available" = "bradipo %@ พร้อมให้อัปเดตแล้ว";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "คุณใช้เวอร์ชัน %@ เมื่อเปิดแอปอีกครั้ง ตัวจับเวลาจะเริ่มใหม่และการเตือนที่หยุดไว้แบบไม่มีกำหนดจะกลับมาทำงาน การหยุดเตือนที่กำหนดเวลาสิ้นสุดไว้จะยังมีผล";
+"Install and Relaunch" = "ติดตั้งและเปิดใหม่";
+"Installing bradipo %@…" = "กำลังติดตั้ง bradipo %@…";
+"bradipo is up to date" = "bradipo เป็นเวอร์ชันล่าสุดแล้ว";
+"You have version %@." = "คุณใช้เวอร์ชัน %@";
+"OK" = "ตกลง";
+"Update installed" = "ติดตั้งรายการอัปเดตแล้ว";
+"Quit bradipo and open it again. %@" = "ออกจาก bradipo แล้วเปิดอีกครั้ง %@";
+"Couldn’t update bradipo" = "อัปเดต bradipo ไม่สำเร็จ";
+"Open Releases Page" = "เปิดหน้ารุ่นเผยแพร่";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub ตอบกลับด้วยสถานะ HTTP %@ ลองอีกครั้งภายหลัง";
+"The latest release has an unexpected tag, “%@”." = "รุ่นล่าสุดมีแท็กที่ไม่คาดหมาย “%@”";
+"bradipo %@ is available, but you need to install it from the Releases page." = "bradipo %@ พร้อมให้อัปเดตแล้ว แต่ต้องติดตั้งจากหน้ารุ่นเผยแพร่";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "ไม่สามารถแทนที่ bradipo สำเนานี้ได้ ให้ออกจากแอป แล้วใช้ Finder คัดลอกแอปไปยังโฟลเดอร์ที่คุณแก้ไขได้ เช่น โฟลเดอร์แอปพลิเคชันในโฟลเดอร์เริ่มต้นของคุณ จากนั้นเปิดสำเนาใหม่";
+"The download is incomplete or damaged." = "ไฟล์ที่ดาวน์โหลดไม่สมบูรณ์หรือเสียหาย";
+"The downloaded archive couldn’t be extracted." = "ไม่สามารถแตกไฟล์จัดเก็บที่ดาวน์โหลดมาได้";
+"The downloaded app’s code signature isn’t valid." = "ลายเซ็นโค้ดของแอปที่ดาวน์โหลดไม่ถูกต้อง";
+"The downloaded app isn’t the expected version of bradipo." = "แอปที่ดาวน์โหลดไม่ใช่ bradipo เวอร์ชันที่คาดไว้";
+"The update requires macOS %@ or later." = "รายการอัปเดตต้องใช้ macOS %@ ขึ้นไป";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "ติดตั้ง bradipo %@ ไว้แล้ว ให้ออกจาก bradipo แล้วเปิดอีกครั้ง";
+"macOS didn’t let bradipo replace itself: %@." = "macOS ไม่อนุญาตให้ bradipo แทนที่ตัวเอง: %@";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS ไม่อนุญาตให้ bradipo แทนที่ตัวเอง: %@ ตรวจสอบว่าได้อนุญาต bradipo ในการตั้งค่าระบบ > ความเป็นส่วนตัวและความปลอดภัย > การจัดการแอป แล้ว";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "เปลี่ยนการตั้งค่าเปิดเมื่อเข้าสู่ระบบไม่สำเร็จ";
+"Open Login Items…" = "เปิดรายการเข้าสู่ระบบ…";

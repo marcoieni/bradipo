@@ -54,7 +54,7 @@ public struct DayAndTime: Sendable {
 
     /// Days and times are in the time zone and the calendar of `calendar`. `locale` sets the language and conventions
     /// of the weekday, the date and the time.
-    public init(of moment: Date, from date: Date, in calendar: Calendar, locale: Locale = .interface) {
+    public init(of moment: Date, from date: Date, in calendar: Calendar, locale: Locale = .interfaceDates) {
         // The formatter can round a fraction of a second up into the next second, and even the next day, as it shows
         // 23:59:59.9999999 as 0:00:00. The clock shows the start of the moment's second as the moment comes.
         let secondStart = calendar.dateInterval(of: .second, for: moment)?.start ?? moment

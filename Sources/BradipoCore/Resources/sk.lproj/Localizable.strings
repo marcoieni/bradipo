@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Pracovný interval";
+"Short break" = "Krátka prestávka";
+"Long break" = "Dlhá prestávka";
+"Short break snoozed" = "Krátka prestávka odložená";
+"Long break snoozed" = "Dlhá prestávka odložená";
+"%@ · %@ left" = "%@ · zostáva %@";
+"Short break due · %@" = "Čas na krátku prestávku · %@";
+"Long break due · %@" = "Čas na dlhú prestávku · %@";
+"Paused · Mac is away" = "Pozastavené · Mac sa nepoužíva";
+"Camera in use" = "Kamera sa používa";
+"Mic in use" = "Mikrofón sa používa";
+"%@ is using the mic" = "%@ používa mikrofón";
+"%@ is in front" = "%@ je v popredí";
+"Outside working hours" = "Mimo pracovného času";
+"Outside working hours · Back at %@" = "Mimo pracovného času · Začiatok o %@";
+"Outside working hours · Back tomorrow at %@" = "Mimo pracovného času · Začiatok zajtra o %@";
+"Outside working hours · Back %@ at %@" = "Mimo pracovného času · Začiatok: %@ o %@";
+"Outside working hours · Back %@ at %@ (date)" = "Mimo pracovného času · Začiatok %@ o %@";
+"Reminders paused" = "Pripomienky pozastavené";
+"Reminders paused until %@" = "Pripomienky pozastavené do %@";
+"Reminders paused until tomorrow at %@" = "Pripomienky sa obnovia zajtra o %@";
+"Reminders paused until %@ at %@" = "Obnovenie pripomienok: %@ o %@";
+"Reminders paused until %@ at %@ (date)" = "Pripomienky sa obnovia %@ o %@";
+"Resume Reminders" = "Obnoviť pripomienky";
+"Pause Reminders" = "Pozastaviť pripomienky";
+"For 30 Minutes" = "Na 30 minút";
+"For 1 Hour" = "Na 1 hodinu";
+"For 2 Hours" = "Na 2 hodiny";
+"For 4 Hours" = "Na 4 hodiny";
+"Until…" = "Do…";
+"Indefinitely" = "Na neurčito";
+"Take a Short Break" = "Začať krátku prestávku";
+"Take a Long Break" = "Začať dlhú prestávku";
+"Stop Short Break" = "Ukončiť krátku prestávku";
+"Stop Long Break" = "Ukončiť dlhú prestávku";
+"Long break next" = "Nasleduje dlhá prestávka";
+"Starts a new cycle" = "Začne sa nový cyklus";
+"Snooze Short Break" = "Odložiť krátku prestávku";
+"Snooze Long Break" = "Odložiť dlhú prestávku";
+"Back in %@" = "Znova o %@";
+"Waits for working hours" = "Čaká na pracovný čas";
+"Snooze Short Break For" = "Odložiť krátku prestávku o";
+"Snooze Long Break For" = "Odložiť dlhú prestávku o";
+"Restart Timer" = "Reštartovať časovač";
+"Settings…" = "Nastavenia…";
+"Quit bradipo" = "Ukončiť bradipo";
+"Starting work interval" = "Začína sa pracovný interval";
+"starting work interval" = "začína sa pracovný interval";
+"%@ remaining" = "zostáva %@";
+"Pause reminders until" = "Pozastaviť pripomienky do";
+"Pause" = "Pozastaviť";
+"Cancel" = "Zrušiť";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "Krátka prestávka sa skončila";
+"Long break over" = "Dlhá prestávka sa skončila";
+
+/* The banner during a break */
+
+"Break reminder" = "Pripomienka prestávky";
+"Drag an edge or corner to resize. Drag the center to move." = "Potiahnutím okraja alebo rohu zmeníte veľkosť. Potiahnutím stredu zmeníte polohu.";
+"Snooze %@" = "Odložiť o %@";
+"Snooze" = "Odložiť";
+"Stop" = "Ukončiť";
+"Snooze for another length" = "Odložiť o iný čas";
+"Snooze for" = "Odložiť o";
+"End short break" = "Ukončiť krátku prestávku";
+"End long break" = "Ukončiť dlhú prestávku";
+"Snooze for %@" = "Odložiť o %@";
+"Snooze until working hours" = "Odložiť na začiatok pracovného času";
+
+/* Lengths */
+
+"%@ sec" = "%@ s";
+"%@ min" = "%@ min";
+"%@ min %@ sec" = "%@ min %@ s";
+"min" = "min";
+"sec" = "s";
+"Enter a length from 0:01 to 99:59." = "Zadajte dĺžku od 0:01 do 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Prejdite sa po miestnosti";
+"Look into the distance and blink slowly" = "Zahľaďte sa do diaľky a pomaly zažmurkajte";
+"March in place at a comfortable pace" = "Pochodujte na mieste pohodlným tempom";
+"Lift one knee at a time while seated" = "V sede striedavo dvíhajte kolená";
+"Take an easy walk away from your desk" = "Odíďte od stola na pokojnú prechádzku";
+"Walk down the hall and back" = "Prejdite sa po chodbe tam a späť";
+"Head outside for a short walk" = "Vyjdite von na krátku prechádzku";
+"Move your arms and legs to a favorite song" = "Rozhýbte ruky a nohy v rytme obľúbenej piesne";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Pípnutie";
+"Breeze" = "Vietor";
+"Bubble" = "Bublina";
+"Crystal" = "Kryštál";
+"Funky" = "Funky";
+"Heroine" = "Hrdinka";
+"Jump" = "Skok";
+"Mezzo" = "Mezzo";
+"Pebble" = "Štrk";
+"Pluck" = "Trhnutie";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Ponorenie";
+
+/* The sections of Settings */
+
+"Settings" = "Nastavenia";
+"Search" = "Hľadať";
+"Rhythm" = "Rytmus";
+"Working Hours" = "Pracovný čas";
+"Break Screen" = "Obrazovka prestávky";
+"Sounds" = "Zvuky";
+"Automation" = "Automatizácia";
+"Meetings" = "Stretnutia";
+"Apps" = "Apky";
+"General" = "Všeobecné";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Dĺžka krátkej prestávky";
+"Long breaks" = "Dlhé prestávky";
+"Turn off to take only short breaks." = "Vypnite, ak chcete mať len krátke prestávky.";
+"Long break length" = "Dĺžka dlhej prestávky";
+"Short breaks before a long break" = "Počet krátkych prestávok pred dlhou";
+"Snooze length" = "Dĺžka odkladu";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Odložená prestávka sa nepočíta. Po uplynutí odkladu príde prestávka rovnakého typu.";
+"Remind only during working hours" = "Pripomínať len počas pracovného času";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Mimo pracovného času prestávky nezačínajú a odpočítavanie čaká s celým intervalom pred sebou.";
+"Days and hours" = "Dni a časy";
+"Show the break banner" = "Zobraziť banner prestávky";
+"Without it, a break shows only the border glow." = "Bez bannera počas prestávky svieti iba okraj obrazovky.";
+"Banner size and position" = "Veľkosť a poloha bannera";
+"Drag the banner during a break to move or resize it." = "Potiahnutím bannera počas prestávky zmeníte jeho polohu alebo veľkosť.";
+"Short break phrases" = "Texty krátkych prestávok";
+"One per line. Each short break shows one of them at random in the banner." = "Jeden na riadok. Pri každej krátkej prestávke sa v banneri zobrazí náhodne vybraný text.";
+"Long break phrases" = "Texty dlhých prestávok";
+"One per line. Each long break shows one of them at random in the banner." = "Jeden na riadok. Pri každej dlhej prestávke sa v banneri zobrazí náhodne vybraný text.";
+"Accent color" = "Farba zvýraznenia";
+"Colors the border glow and the banner." = "Určuje farbu svietiaceho okraja a bannera.";
+"Border glow intensity" = "Intenzita žiary okraja";
+"Previews on every display while you drag. At 0% the border disappears." = "Pri ťahaní uvidíte ukážku na všetkých displejoch. Pri 0 % okraj zmizne.";
+"Show breaks in screen sharing" = "Zobraziť prestávky pri zdieľaní obrazovky";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Platí aj pre nahrávky a snímky obrazovky. Niektoré apky môžu prestávky zachytiť aj tak.";
+"Play a sound when a break starts" = "Prehrať zvuk na začiatku prestávky";
+"Not when you start the break yourself." = "Nie pri ručnom spustení prestávky.";
+"Play a sound when a break ends" = "Prehrať zvuk na konci prestávky";
+"Only after a break that runs its full length." = "Len po prestávke, ktorá trvá až do konca.";
+"Run a script when a break starts" = "Spustiť skript na začiatku prestávky";
+"Run a script when a break ends" = "Spustiť skript na konci prestávky";
+"Run a shortcut when a break starts" = "Spustiť skratku na začiatku prestávky";
+"Run a shortcut when a break ends" = "Spustiť skratku na konci prestávky";
+"Also when you start the break yourself." = "Aj pri ručnom spustení prestávky.";
+"Also when you stop or snooze the break, or time away ends it." = "Aj keď prestávku ukončíte či odložíte alebo sa skončí počas vašej neprítomnosti.";
+"Defer breaks during meetings" = "Odkladať prestávky počas stretnutí";
+"A break that comes due waits while another app uses the microphone." = "Ak iná apka používa mikrofón, prestávka počká.";
+"Camera holds breaks" = "Odkladať prestávky pri používaní kamery";
+"Turn off to let only the microphone hold breaks." = "Po vypnutí sa prestávky odložia len pri používaní mikrofónu.";
+"Ignored apps" = "Ignorované apky";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ignorovaná apka môže používať mikrofón bez odloženia prestávok. Výnimka sa nevzťahuje na kameru.";
+"Apps that hold breaks" = "Apky odkladajúce prestávky";
+"A break that comes due waits while one of them is in front." = "Prestávka počká, kým je niektorá z nich v popredí.";
+"Launch at login" = "Spustiť pri prihlásení";
+"Show the countdown in the menu bar" = "Zobraziť odpočítavanie v lište";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Inak sa zobrazí leňoch. Tesne pred prestávkou znamená minútu pred jej začiatkom.";
+"Version" = "Verzia";
+"Updates" = "Aktualizácie";
+"bradipo never checks on its own." = "bradipo nikdy nehľadá aktualizácie automaticky.";
+"Source code" = "Zdrojový kód";
+
+/* The controls of the settings */
+
+"Custom" = "Vlastné";
+"%@, minutes" = "%@, minúty";
+"%@, seconds" = "%@, sekundy";
+"Day off" = "Voľný deň";
+"Add hours to %@" = "Pridať hodiny: %@";
+"Add hours" = "Pridať hodiny";
+"%@, block %@, start" = "%@, blok %@, začiatok";
+"%@, block %@, end" = "%@, blok %@, koniec";
+"Remove %@ block %@" = "Odstrániť blok %2$@ pre deň %1$@";
+"Remove these hours" = "Odstrániť tieto hodiny";
+"to" = "až";
+"Lasts 24 hours." = "Trvá 24 hodín.";
+"Ends the next day." = "Končí sa nasledujúci deň.";
+"Reset on All Displays" = "Obnoviť na všetkých displejoch";
+"Restore Mist Blue" = "Obnoviť hmlistú modrú";
+"%@, sound" = "%@, zvuk";
+"Choose…" = "Vybrať…";
+"%@, choose a file" = "%@, vybrať súbor";
+"%@, remove the file" = "%@, odstrániť súbor";
+"Remove the file" = "Odstrániť súbor";
+"Choose" = "Vybrať";
+"The file is missing." = "Súbor chýba.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "Súbor nie je spustiteľný. V Termináli preň spustite chmod +x.";
+"%@, shortcut" = "%@, skratka";
+"None" = "Žiadna";
+"The shortcut is missing." = "Skratka chýba.";
+"Add App…" = "Pridať apku…";
+"Add App to %@" = "Pridať apku do zoznamu %@";
+"Add" = "Pridať";
+"Using the microphone" = "Používa mikrofón";
+"No apps are using the microphone" = "Mikrofón nepoužíva žiadna apka";
+"Approve in System Settings…" = "Povoliť v Systémových nastaveniach…";
+"Always" = "Vždy";
+"Near and during breaks" = "Tesne pred prestávkou a počas nej";
+"Never" = "Nikdy";
+"Check for Updates…" = "Vyhľadať aktualizácie…";
+"Commit" = "Commit";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Dlhá prestávka po";
+"Long break frequency" = "Frekvencia dlhých prestávok";
+"Postpone" = "Odložiť";
+"Delay" = "Odklad";
+"Later" = "Neskôr";
+"Schedule" = "Rozvrh";
+"Blocks" = "Bloky";
+"Start" = "Začiatok";
+"End" = "Koniec";
+"Time" = "Čas";
+"Weekdays" = "Pracovné dni";
+"Weekends" = "Víkendy";
+"Banner text" = "Text bannera";
+"Message" = "Správa";
+"Suggestions" = "Návrhy";
+"Ideas" = "Nápady";
+"Exercises" = "Cvičenia";
+"Default color" = "Predvolená farba";
+"Play Sound When Breaks Start" = "Zvuk na začiatku prestávky";
+"Play Sound When Breaks End" = "Zvuk na konci prestávky";
+"Shell" = "Shell";
+"Command" = "Príkaz";
+"Program" = "Program";
+"Executable" = "Spustiteľný súbor";
+"Hook" = "Hook";
+"Shortcuts" = "Skratky";
+"Siri Shortcuts" = "Skratky Siri";
+"Automator" = "Automator";
+"Microphone" = "Mikrofón";
+"Camera" = "Kamera";
+"Desk View" = "Pohľad na stôl";
+"Virtual camera" = "Virtuálna kamera";
+"Webcam" = "Webkamera";
+"Microphone only" = "Iba mikrofón";
+"Add App" = "Pridať apku";
+"Games" = "Hry";
+"In front" = "V popredí";
+"Icon" = "Ikona";
+"Sloth" = "Leňoch";
+"Hide" = "Skryť";
+"About bradipo" = "O apke bradipo";
+"Check for Updates" = "Vyhľadať aktualizácie";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Vyhľadávajú sa aktualizácie…";
+"bradipo %@ is available" = "K dispozícii je bradipo %@";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Máte verziu %@. Po opätovnom spustení začne časovač odznova a pripomienky pozastavené na neurčito sa obnovia. Časovo obmedzené pozastavenie zostane v platnosti.";
+"Install and Relaunch" = "Nainštalovať a znova spustiť";
+"Installing bradipo %@…" = "Inštaluje sa bradipo %@…";
+"bradipo is up to date" = "bradipo je aktuálne";
+"You have version %@." = "Máte verziu %@.";
+"OK" = "OK";
+"Update installed" = "Aktualizácia je nainštalovaná";
+"Quit bradipo and open it again. %@" = "Ukončite bradipo a znova ho otvorte. %@";
+"Couldn’t update bradipo" = "bradipo sa nepodarilo aktualizovať";
+"Open Releases Page" = "Otvoriť stránku s vydaniami";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub vrátil stavový kód HTTP %@. Skúste to neskôr.";
+"The latest release has an unexpected tag, “%@”." = "Najnovšie vydanie má neočakávanú značku „%@“.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "K dispozícii je bradipo %@, ale treba ho nainštalovať zo stránky s vydaniami.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "Túto kópiu apky bradipo nemožno nahradiť. Ukončite ju a vo Finderi ju skopírujte do priečinka, ktorý môžete meniť, napríklad do priečinka Aplikácie vo svojom domovskom priečinku. Potom otvorte novú kópiu.";
+"The download is incomplete or damaged." = "Stiahnutý súbor je neúplný alebo poškodený.";
+"The downloaded archive couldn’t be extracted." = "Stiahnutý archív sa nepodarilo rozbaliť.";
+"The downloaded app’s code signature isn’t valid." = "Podpis kódu stiahnutej apky nie je platný.";
+"The downloaded app isn’t the expected version of bradipo." = "Stiahnutá apka nie je očakávanou verziou bradipo.";
+"The update requires macOS %@ or later." = "Aktualizácia vyžaduje macOS %@ alebo novší.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ je už nainštalované. Ukončite bradipo a znova ho otvorte.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS nedovolil apke bradipo nahradiť samu seba: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS nedovolil apke bradipo nahradiť samu seba: %@. V časti Systémové nastavenia > Súkromie a bezpečnosť > Správa apiek skontrolujte, či má bradipo povolenie.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "Spúšťanie pri prihlásení sa nepodarilo zmeniť";
+"Open Login Items…" = "Otvoriť prihlasovacie položky…";

@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Interval de lucru";
+"Short break" = "Pauză scurtă";
+"Long break" = "Pauză lungă";
+"Short break snoozed" = "Pauză scurtă amânată";
+"Long break snoozed" = "Pauză lungă amânată";
+"%@ · %@ left" = "%@ · Timp rămas: %@";
+"Short break due · %@" = "Este timpul pentru o pauză scurtă · %@";
+"Long break due · %@" = "Este timpul pentru o pauză lungă · %@";
+"Paused · Mac is away" = "În pauză · Mac-ul nu este utilizat";
+"Camera in use" = "Camera este utilizată";
+"Mic in use" = "Microfonul este utilizat";
+"%@ is using the mic" = "%@ utilizează microfonul";
+"%@ is in front" = "%@ este în prim-plan";
+"Outside working hours" = "În afara programului de lucru";
+"Outside working hours · Back at %@" = "În afara programului · Se reia la %@";
+"Outside working hours · Back tomorrow at %@" = "În afara programului · Se reia mâine la %@";
+"Outside working hours · Back %@ at %@" = "În afara programului · Se reia %@ la %@";
+"Outside working hours · Back %@ at %@ (date)" = "În afara programului · Se reia pe %@ la %@";
+"Reminders paused" = "Mementouri suspendate";
+"Reminders paused until %@" = "Mementouri suspendate până la %@";
+"Reminders paused until tomorrow at %@" = "Mementouri suspendate până mâine la %@";
+"Reminders paused until %@ at %@" = "Mementourile se reiau %@ la %@";
+"Reminders paused until %@ at %@ (date)" = "Mementourile se reiau pe %@ la %@";
+"Resume Reminders" = "Reia mementourile";
+"Pause Reminders" = "Suspendă mementourile";
+"For 30 Minutes" = "Pentru 30 de minute";
+"For 1 Hour" = "Pentru o oră";
+"For 2 Hours" = "Pentru 2 ore";
+"For 4 Hours" = "Pentru 4 ore";
+"Until…" = "Până la…";
+"Indefinitely" = "Pe termen nelimitat";
+"Take a Short Break" = "Ia o pauză scurtă";
+"Take a Long Break" = "Ia o pauză lungă";
+"Stop Short Break" = "Încheie pauza scurtă";
+"Stop Long Break" = "Încheie pauza lungă";
+"Long break next" = "Urmează o pauză lungă";
+"Starts a new cycle" = "Începe un ciclu nou";
+"Snooze Short Break" = "Amână pauza scurtă";
+"Snooze Long Break" = "Amână pauza lungă";
+"Back in %@" = "Revine peste %@";
+"Waits for working hours" = "Așteaptă începerea programului de lucru";
+"Snooze Short Break For" = "Amână pauza scurtă cu";
+"Snooze Long Break For" = "Amână pauza lungă cu";
+"Restart Timer" = "Repornește cronometrul";
+"Settings…" = "Configurări…";
+"Quit bradipo" = "Închide bradipo";
+"Starting work interval" = "Începe intervalul de lucru";
+"starting work interval" = "începe intervalul de lucru";
+"%@ remaining" = "Timp rămas: %@";
+"Pause reminders until" = "Suspendă mementourile până la";
+"Pause" = "Suspendă";
+"Cancel" = "Renunță";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "Pauza scurtă s-a încheiat";
+"Long break over" = "Pauza lungă s-a încheiat";
+
+/* The banner during a break */
+
+"Break reminder" = "Memento de pauză";
+"Drag an edge or corner to resize. Drag the center to move." = "Trage de o margine sau de un colț pentru a redimensiona. Trage de centru pentru a muta bannerul.";
+"Snooze %@" = "Amână cu %@";
+"Snooze" = "Amână";
+"Stop" = "Oprește";
+"Snooze for another length" = "Alege altă durată de amânare";
+"Snooze for" = "Amână cu";
+"End short break" = "Încheie pauza scurtă";
+"End long break" = "Încheie pauza lungă";
+"Snooze for %@" = "Amână cu %@";
+"Snooze until working hours" = "Amână până la începerea programului";
+
+/* Lengths */
+
+"%@ sec" = "%@ s";
+"%@ min" = "%@ min";
+"%@ min %@ sec" = "%@ min %@ s";
+"min" = "min";
+"sec" = "s";
+"Enter a length from 0:01 to 99:59." = "Introdu o durată între 0:01 și 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Plimbă-te prin cameră";
+"Look into the distance and blink slowly" = "Privește în depărtare și clipește încet";
+"March in place at a comfortable pace" = "Mergi pe loc într-un ritm confortabil";
+"Lift one knee at a time while seated" = "Stând pe scaun, ridică pe rând câte un genunchi";
+"Take an easy walk away from your desk" = "Îndepărtează-te de birou și fă o plimbare lejeră";
+"Walk down the hall and back" = "Mergi până la capătul holului și înapoi";
+"Head outside for a short walk" = "Ieși la o scurtă plimbare";
+"Move your arms and legs to a favorite song" = "Mișcă-ți brațele și picioarele pe ritmul unei melodii preferate";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Adiere";
+"Bubble" = "Balon";
+"Crystal" = "Cristal";
+"Funky" = "Funky";
+"Heroine" = "Eroină";
+"Jump" = "Salt";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pietricică";
+"Pluck" = "Ciupire";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Scufundare";
+
+/* The sections of Settings */
+
+"Settings" = "Configurări";
+"Search" = "Caută";
+"Rhythm" = "Ritm";
+"Working Hours" = "Program de lucru";
+"Break Screen" = "Ecran de pauză";
+"Sounds" = "Sunete";
+"Automation" = "Automatizare";
+"Meetings" = "Întâlniri";
+"Apps" = "Aplicații";
+"General" = "General";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Durata pauzei scurte";
+"Long breaks" = "Pauze lungi";
+"Turn off to take only short breaks." = "Dezactivează pentru a lua doar pauze scurte.";
+"Long break length" = "Durata pauzei lungi";
+"Short breaks before a long break" = "Pauze scurte înaintea unei pauze lungi";
+"Snooze length" = "Durata amânării";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "O pauză amânată nu se ia în calcul. După amânare urmează o pauză de același fel.";
+"Remind only during working hours" = "Amintește-mi doar în timpul programului";
+"Outside them, no break comes due, and the countdown waits at its full length." = "În afara programului nu se declanșează pauze, iar cronometrul așteaptă cu întreaga durată disponibilă.";
+"Days and hours" = "Zile și ore";
+"Show the break banner" = "Afișează bannerul de pauză";
+"Without it, a break shows only the border glow." = "Fără banner, în timpul pauzei se luminează doar marginea ecranului.";
+"Banner size and position" = "Dimensiunea și poziția bannerului";
+"Drag the banner during a break to move or resize it." = "Trage de banner în timpul unei pauze pentru a-l muta sau redimensiona.";
+"Short break phrases" = "Mesaje pentru pauze scurte";
+"One per line. Each short break shows one of them at random in the banner." = "Câte unul pe rând. La fiecare pauză scurtă, bannerul afișează un mesaj ales aleatoriu.";
+"Long break phrases" = "Mesaje pentru pauze lungi";
+"One per line. Each long break shows one of them at random in the banner." = "Câte unul pe rând. La fiecare pauză lungă, bannerul afișează un mesaj ales aleatoriu.";
+"Accent color" = "Culoare de accent";
+"Colors the border glow and the banner." = "Colorează marginea luminoasă și bannerul.";
+"Border glow intensity" = "Intensitatea luminii de pe margine";
+"Previews on every display while you drag. At 0% the border disappears." = "Efectul se vede pe toate ecranele în timp ce tragi. La 0%, marginea dispare.";
+"Show breaks in screen sharing" = "Afișează pauzele la partajarea ecranului";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Se aplică și înregistrărilor și capturilor de ecran. Unele aplicații de captură pot afișa pauzele oricum.";
+"Play a sound when a break starts" = "Redă un sunet la începutul pauzei";
+"Not when you start the break yourself." = "Nu și când începi pauza manual.";
+"Play a sound when a break ends" = "Redă un sunet la sfârșitul pauzei";
+"Only after a break that runs its full length." = "Doar dacă pauza durează până la capăt.";
+"Run a script when a break starts" = "Rulează un script la începutul pauzei";
+"Run a script when a break ends" = "Rulează un script la sfârșitul pauzei";
+"Run a shortcut when a break starts" = "Rulează o scurtătură la începutul pauzei";
+"Run a shortcut when a break ends" = "Rulează o scurtătură la sfârșitul pauzei";
+"Also when you start the break yourself." = "Și când începi pauza manual.";
+"Also when you stop or snooze the break, or time away ends it." = "Și când închei sau amâni pauza ori când aceasta se termină în lipsa ta.";
+"Defer breaks during meetings" = "Amână pauzele în timpul întâlnirilor";
+"A break that comes due waits while another app uses the microphone." = "Pauza programată așteaptă cât timp o altă aplicație utilizează microfonul.";
+"Camera holds breaks" = "Amână pauzele când este utilizată camera";
+"Turn off to let only the microphone hold breaks." = "Dezactivează pentru ca doar utilizarea microfonului să amâne pauzele.";
+"Ignored apps" = "Aplicații ignorate";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "O aplicație ignorată poate folosi microfonul fără a amâna pauzele. Excepția nu se aplică și camerei.";
+"Apps that hold breaks" = "Aplicații care amână pauzele";
+"A break that comes due waits while one of them is in front." = "Pauza programată așteaptă cât timp una dintre ele este în prim-plan.";
+"Launch at login" = "Deschide la inițierea sesiunii";
+"Show the countdown in the menu bar" = "Afișează numărătoarea inversă în bara de meniu";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "În lipsa ei apare leneșul. Imediat înaintea pauzei înseamnă în minutul dinaintea ei.";
+"Version" = "Versiune";
+"Updates" = "Actualizări";
+"bradipo never checks on its own." = "bradipo nu caută niciodată actualizări automat.";
+"Source code" = "Cod sursă";
+
+/* The controls of the settings */
+
+"Custom" = "Personalizat";
+"%@, minutes" = "%@, minute";
+"%@, seconds" = "%@, secunde";
+"Day off" = "Zi liberă";
+"Add hours to %@" = "Adaugă ore pentru %@";
+"Add hours" = "Adaugă ore";
+"%@, block %@, start" = "%@, intervalul %@, început";
+"%@, block %@, end" = "%@, intervalul %@, sfârșit";
+"Remove %@ block %@" = "Elimină intervalul %2$@ pentru %1$@";
+"Remove these hours" = "Elimină aceste ore";
+"to" = "până la";
+"Lasts 24 hours." = "Durează 24 de ore.";
+"Ends the next day." = "Se încheie a doua zi.";
+"Reset on All Displays" = "Resetează pe toate ecranele";
+"Restore Mist Blue" = "Restabilește albastrul cețos";
+"%@, sound" = "%@, sunet";
+"Choose…" = "Alege…";
+"%@, choose a file" = "%@, alege un fișier";
+"%@, remove the file" = "%@, elimină fișierul";
+"Remove the file" = "Elimină fișierul";
+"Choose" = "Alege";
+"The file is missing." = "Fișierul lipsește.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "Fișierul nu este executabil. Acordă-i permisiunea de executare cu chmod +x în Terminal.";
+"%@, shortcut" = "%@, scurtătură";
+"None" = "Niciuna";
+"The shortcut is missing." = "Scurtătura lipsește.";
+"Add App…" = "Adaugă o aplicație…";
+"Add App to %@" = "Adaugă o aplicație în %@";
+"Add" = "Adaugă";
+"Using the microphone" = "Utilizează microfonul";
+"No apps are using the microphone" = "Nicio aplicație nu utilizează microfonul";
+"Approve in System Settings…" = "Aprobă în Configurări sistem…";
+"Always" = "Întotdeauna";
+"Near and during breaks" = "Imediat înainte de pauze și în timpul lor";
+"Never" = "Niciodată";
+"Check for Updates…" = "Caută actualizări…";
+"Commit" = "Commit";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Pauză lungă după";
+"Long break frequency" = "Frecvența pauzelor lungi";
+"Postpone" = "Amână";
+"Delay" = "Întârziere";
+"Later" = "Mai târziu";
+"Schedule" = "Orar";
+"Blocks" = "Intervale";
+"Start" = "Început";
+"End" = "Sfârșit";
+"Time" = "Oră";
+"Weekdays" = "Zile lucrătoare";
+"Weekends" = "Weekenduri";
+"Banner text" = "Textul bannerului";
+"Message" = "Mesaj";
+"Suggestions" = "Sugestii";
+"Ideas" = "Idei";
+"Exercises" = "Exerciții";
+"Default color" = "Culoare implicită";
+"Play Sound When Breaks Start" = "Sunet la începutul pauzelor";
+"Play Sound When Breaks End" = "Sunet la sfârșitul pauzelor";
+"Shell" = "Shell";
+"Command" = "Comandă";
+"Program" = "Program";
+"Executable" = "Executabil";
+"Hook" = "Hook";
+"Shortcuts" = "Scurtături";
+"Siri Shortcuts" = "Scurtături Siri";
+"Automator" = "Automator";
+"Microphone" = "Microfon";
+"Camera" = "Cameră";
+"Desk View" = "Vizualizare birou";
+"Virtual camera" = "Cameră virtuală";
+"Webcam" = "Cameră web";
+"Microphone only" = "Doar microfonul";
+"Add App" = "Adaugă o aplicație";
+"Games" = "Jocuri";
+"In front" = "În prim-plan";
+"Icon" = "Pictogramă";
+"Sloth" = "Leneș";
+"Hide" = "Ascunde";
+"About bradipo" = "Despre bradipo";
+"Check for Updates" = "Caută actualizări";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Se caută actualizări…";
+"bradipo %@ is available" = "bradipo %@ este disponibil";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Ai versiunea %@. La redeschidere, cronometrul pornește de la început și se reiau mementourile suspendate pe termen nelimitat. O suspendare cu oră de încheiere rămâne activă.";
+"Install and Relaunch" = "Instalează și redeschide";
+"Installing bradipo %@…" = "Se instalează bradipo %@…";
+"bradipo is up to date" = "bradipo este la zi";
+"You have version %@." = "Ai versiunea %@.";
+"OK" = "OK";
+"Update installed" = "Actualizarea a fost instalată";
+"Quit bradipo and open it again. %@" = "Închide bradipo și deschide-l din nou. %@";
+"Couldn’t update bradipo" = "bradipo nu a putut fi actualizat";
+"Open Releases Page" = "Deschide pagina de versiuni";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub a răspuns cu codul de stare HTTP %@. Încearcă din nou mai târziu.";
+"The latest release has an unexpected tag, “%@”." = "Cea mai recentă versiune are o etichetă neașteptată: „%@”.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "bradipo %@ este disponibil, dar trebuie instalat de pe pagina de versiuni.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "Această copie a aplicației bradipo nu poate fi înlocuită. Închide aplicația și copiaz-o cu Finder într-un dosar pe care îl poți modifica, de exemplu Aplicații din dosarul tău de reședință. Deschide noua copie.";
+"The download is incomplete or damaged." = "Fișierul descărcat este incomplet sau deteriorat.";
+"The downloaded archive couldn’t be extracted." = "Arhiva descărcată nu a putut fi extrasă.";
+"The downloaded app’s code signature isn’t valid." = "Semnătura de cod a aplicației descărcate nu este validă.";
+"The downloaded app isn’t the expected version of bradipo." = "Aplicația descărcată nu este versiunea așteptată de bradipo.";
+"The update requires macOS %@ or later." = "Actualizarea necesită macOS %@ sau o versiune ulterioară.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ este deja instalat. Închide bradipo și deschide-l din nou.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS nu a permis aplicației bradipo să se înlocuiască: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS nu a permis aplicației bradipo să se înlocuiască: %@. Verifică dacă bradipo are permisiune în Configurări sistem > Intimitate și securitate > Gestionare aplicații.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "Nu s-a putut modifica deschiderea la inițierea sesiunii";
+"Open Login Items…" = "Deschide articolele de login…";

@@ -51,11 +51,11 @@ func pluralStrings(in language: String) throws -> [String: [String: Any]] {
 #endif
 
 @Test func aLanguageWithoutItsOwnStringsReadsEnglish() {
-    // Swedish has no strings table, so its reader gets English words, around Swedish units of time.
-    let swedish = Locale(identifier: "sv_SE")
-    #expect(String(bradipo: "Restart Timer", locale: swedish) == "Restart Timer")
-    #expect(BreakTimer.spoken(seconds: 120, locale: swedish) == "2 minuter")
-    #expect(DurationDraft.title(450, in: swedish) == "7 min 30 sec")
+    // Lithuanian has no strings table, so its reader gets English words around Lithuanian units of time.
+    let lithuanian = Locale(identifier: "lt_LT")
+    #expect(String(bradipo: "Restart Timer", locale: lithuanian) == "Restart Timer")
+    #expect(BreakTimer.spoken(seconds: 120, locale: lithuanian) == "2 minutės")
+    #expect(DurationDraft.title(450, in: lithuanian) == "7 min 30 sec")
 }
 
 @Test func numbersAreWrittenInWesternDigitsWithoutGrouping() {
@@ -191,8 +191,10 @@ private func isBlank(_ text: String) -> Bool {
             #expect(forms["other"] != nil, "\(language): \(key)")
             for (form, text) in forms where !form.hasPrefix("NSString") {
                 #expect(["zero", "one", "two", "few", "many", "other"].contains(form), "\(language): \(key): \(form)")
-                // Arabic spells out zero, one and two in these phrases. The variable still selects the form.
-                if language == "ar", ["zero", "one", "two"].contains(form), arguments(of: text) == [:] { continue }
+                // Both languages spell out one and two here. Arabic also spells out zero.
+                let spelledOut = (["ar", "he"].contains(language) && ["one", "two"].contains(form))
+                    || (language == "ar" && form == "zero")
+                if spelledOut && arguments(of: text) == [:] { continue }
                 #expect(arguments(of: text) == arguments(of: englishForms[form] ?? englishForms["other"] ?? ""),
                         "\(language): \(key): \(form)")
             }
@@ -246,6 +248,18 @@ private func isBlank(_ text: String) -> Bool {
     #expect(nextCycle(3) == "الدورة التالية · 3 استراحات قصيرة")
     #expect(nextCycle(11) == "الدورة التالية · 11 استراحة قصيرة")
     #expect(nextCycle(100) == "الدورة التالية · 100 استراحة قصيرة")
+}
+
+@Test func slovenianBreakCountsUseTheDualEvenAfterAHundred() {
+    let locale = Locale(identifier: "sl_SI")
+    func nextCycle(_ count: Int) -> String {
+        String(bradipo: "Next cycle · \(number: count) short breaks", locale: locale)
+    }
+    #expect(nextCycle(1) == "Naslednji cikel · 1 kratek odmor")
+    #expect(nextCycle(2) == "Naslednji cikel · 2 kratka odmora")
+    #expect(nextCycle(3) == "Naslednji cikel · 3 kratki odmori")
+    #expect(nextCycle(5) == "Naslednji cikel · 5 kratkih odmorov")
+    #expect(nextCycle(102) == "Naslednji cikel · 102 kratka odmora")
 }
 
 @Test func everySettingHasItsWordsInEachLanguage() throws {

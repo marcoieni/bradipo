@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Delovni interval";
+"Short break" = "Kratek odmor";
+"Long break" = "Dolg odmor";
+"Short break snoozed" = "Kratek odmor je preložen";
+"Long break snoozed" = "Dolg odmor je preložen";
+"%@ · %@ left" = "%@ · preostane %@";
+"Short break due · %@" = "Čas za kratek odmor · %@";
+"Long break due · %@" = "Čas za dolg odmor · %@";
+"Paused · Mac is away" = "Začasno ustavljeno · Mac ni v uporabi";
+"Camera in use" = "Kamera je v uporabi";
+"Mic in use" = "Mikrofon je v uporabi";
+"%@ is using the mic" = "%@ uporablja mikrofon";
+"%@ is in front" = "%@ je v ospredju";
+"Outside working hours" = "Zunaj delovnega časa";
+"Outside working hours · Back at %@" = "Zunaj delovnega časa · Nadaljevanje ob %@";
+"Outside working hours · Back tomorrow at %@" = "Zunaj delovnega časa · Nadaljevanje jutri ob %@";
+"Outside working hours · Back %@ at %@" = "Zunaj delovnega časa · Nadaljevanje: %@ ob %@";
+"Outside working hours · Back %@ at %@ (date)" = "Zunaj delovnega časa · Nadaljevanje %@ ob %@";
+"Reminders paused" = "Opomniki so začasno ustavljeni";
+"Reminders paused until %@" = "Opomniki so začasno ustavljeni do %@";
+"Reminders paused until tomorrow at %@" = "Opomniki se nadaljujejo jutri ob %@";
+"Reminders paused until %@ at %@" = "Nadaljevanje opomnikov: %@ ob %@";
+"Reminders paused until %@ at %@ (date)" = "Opomniki se nadaljujejo %@ ob %@";
+"Resume Reminders" = "Nadaljuj opomnike";
+"Pause Reminders" = "Začasno ustavi opomnike";
+"For 30 Minutes" = "Za 30 minut";
+"For 1 Hour" = "Za 1 uro";
+"For 2 Hours" = "Za 2 uri";
+"For 4 Hours" = "Za 4 ure";
+"Until…" = "Do …";
+"Indefinitely" = "Za nedoločen čas";
+"Take a Short Break" = "Začni kratek odmor";
+"Take a Long Break" = "Začni dolg odmor";
+"Stop Short Break" = "Končaj kratek odmor";
+"Stop Long Break" = "Končaj dolg odmor";
+"Long break next" = "Sledi dolg odmor";
+"Starts a new cycle" = "Začne nov cikel";
+"Snooze Short Break" = "Preloži kratek odmor";
+"Snooze Long Break" = "Preloži dolg odmor";
+"Back in %@" = "Znova čez %@";
+"Waits for working hours" = "Počaka na začetek delovnega časa";
+"Snooze Short Break For" = "Preloži kratek odmor za";
+"Snooze Long Break For" = "Preloži dolg odmor za";
+"Restart Timer" = "Znova zaženi časovnik";
+"Settings…" = "Nastavitve …";
+"Quit bradipo" = "Končaj bradipo";
+"Starting work interval" = "Začenja se delovni interval";
+"starting work interval" = "začenja se delovni interval";
+"%@ remaining" = "preostane %@";
+"Pause reminders until" = "Začasno ustavi opomnike do";
+"Pause" = "Začasno ustavi";
+"Cancel" = "Prekliči";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "Kratek odmor je končan";
+"Long break over" = "Dolg odmor je končan";
+
+/* The banner during a break */
+
+"Break reminder" = "Opomnik za odmor";
+"Drag an edge or corner to resize. Drag the center to move." = "Za spremembo velikosti povlecite rob ali vogal. Za premik povlecite sredino.";
+"Snooze %@" = "Preloži za %@";
+"Snooze" = "Preloži";
+"Stop" = "Končaj";
+"Snooze for another length" = "Izberi drugo trajanje odloga";
+"Snooze for" = "Preloži za";
+"End short break" = "Končaj kratek odmor";
+"End long break" = "Končaj dolg odmor";
+"Snooze for %@" = "Preloži za %@";
+"Snooze until working hours" = "Preloži do začetka delovnega časa";
+
+/* Lengths */
+
+"%@ sec" = "%@ s";
+"%@ min" = "%@ min";
+"%@ min %@ sec" = "%@ min %@ s";
+"min" = "min";
+"sec" = "s";
+"Enter a length from 0:01 to 99:59." = "Vnesite trajanje med 0:01 in 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Sprehodite se po prostoru";
+"Look into the distance and blink slowly" = "Zazrite se v daljavo in počasi mežikajte";
+"March in place at a comfortable pace" = "Korakajte na mestu v udobnem ritmu";
+"Lift one knee at a time while seated" = "Sede izmenično dvigujte kolena";
+"Take an easy walk away from your desk" = "Vstanite od mize in se mirno sprehodite";
+"Walk down the hall and back" = "Sprehodite se po hodniku in nazaj";
+"Head outside for a short walk" = "Pojdite ven na kratek sprehod";
+"Move your arms and legs to a favorite song" = "Premikajte roke in noge v ritmu priljubljene pesmi";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Sapica";
+"Bubble" = "Mehurček";
+"Crystal" = "Kristal";
+"Funky" = "Funk";
+"Heroine" = "Junakinja";
+"Jump" = "Skok";
+"Mezzo" = "Mezzo";
+"Pebble" = "Prodnik";
+"Pluck" = "Puljenje";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Potop";
+
+/* The sections of Settings */
+
+"Settings" = "Nastavitve";
+"Search" = "Išči";
+"Rhythm" = "Ritem";
+"Working Hours" = "Delovni čas";
+"Break Screen" = "Zaslon odmora";
+"Sounds" = "Zvoki";
+"Automation" = "Avtomatizacija";
+"Meetings" = "Sestanki";
+"Apps" = "Aplikacije";
+"General" = "Splošno";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Trajanje kratkega odmora";
+"Long breaks" = "Dolgi odmori";
+"Turn off to take only short breaks." = "Izklopite, če želite samo kratke odmore.";
+"Long break length" = "Trajanje dolgega odmora";
+"Short breaks before a long break" = "Število kratkih odmorov pred dolgim";
+"Snooze length" = "Trajanje odloga";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Preložen odmor se ne šteje. Po izteku odloga sledi enaka vrsta odmora.";
+"Remind only during working hours" = "Opomni samo med delovnim časom";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Zunaj delovnega časa ni novih odmorov, odštevanje pa čaka s celotnim intervalom pred seboj.";
+"Days and hours" = "Dnevi in ure";
+"Show the break banner" = "Prikaži pasico za odmor";
+"Without it, a break shows only the border glow." = "Brez pasice med odmorom sveti samo rob zaslona.";
+"Banner size and position" = "Velikost in položaj pasice";
+"Drag the banner during a break to move or resize it." = "Med odmorom povlecite pasico, da jo premaknete ali ji spremenite velikost.";
+"Short break phrases" = "Besedila za kratke odmore";
+"One per line. Each short break shows one of them at random in the banner." = "Eno na vrstico. Ob vsakem kratkem odmoru pasica prikaže naključno izbrano besedilo.";
+"Long break phrases" = "Besedila za dolge odmore";
+"One per line. Each long break shows one of them at random in the banner." = "Eno na vrstico. Ob vsakem dolgem odmoru pasica prikaže naključno izbrano besedilo.";
+"Accent color" = "Barva poudarka";
+"Colors the border glow and the banner." = "Določa barvo sija ob robu in pasice.";
+"Border glow intensity" = "Jakost sija ob robu";
+"Previews on every display while you drag. At 0% the border disappears." = "Med vlečenjem je predogled viden na vseh zaslonih. Pri 0 % rob izgine.";
+"Show breaks in screen sharing" = "Prikaži odmore pri deljenju zaslona";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Velja tudi za posnetke in slike zaslona. Nekatere aplikacije lahko odmore vseeno zajamejo.";
+"Play a sound when a break starts" = "Predvajaj zvok na začetku odmora";
+"Not when you start the break yourself." = "Razen kadar odmor začnete sami.";
+"Play a sound when a break ends" = "Predvajaj zvok na koncu odmora";
+"Only after a break that runs its full length." = "Samo če odmor traja do konca.";
+"Run a script when a break starts" = "Zaženi skript na začetku odmora";
+"Run a script when a break ends" = "Zaženi skript na koncu odmora";
+"Run a shortcut when a break starts" = "Zaženi bližnjico na začetku odmora";
+"Run a shortcut when a break ends" = "Zaženi bližnjico na koncu odmora";
+"Also when you start the break yourself." = "Tudi kadar odmor začnete sami.";
+"Also when you stop or snooze the break, or time away ends it." = "Tudi ko odmor končate ali preložite oziroma se konča med vašo odsotnostjo.";
+"Defer breaks during meetings" = "Preloži odmore med sestanki";
+"A break that comes due waits while another app uses the microphone." = "Če druga aplikacija uporablja mikrofon, odmor počaka.";
+"Camera holds breaks" = "Preloži odmore med uporabo kamere";
+"Turn off to let only the microphone hold breaks." = "Izklopite, če želite odlog le pri uporabi mikrofona.";
+"Ignored apps" = "Prezrte aplikacije";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Prezrta aplikacija lahko uporablja mikrofon brez odloga odmorov. Izjema ne velja za kamero.";
+"Apps that hold breaks" = "Aplikacije, ki preložijo odmore";
+"A break that comes due waits while one of them is in front." = "Odmor počaka, dokler je katera od njih v ospredju.";
+"Launch at login" = "Odpri ob prijavi";
+"Show the countdown in the menu bar" = "Prikaži odštevanje v menijski vrstici";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Sicer se prikaže lenivec. Tik pred odmorom pomeni minuto pred njegovim začetkom.";
+"Version" = "Različica";
+"Updates" = "Posodobitve";
+"bradipo never checks on its own." = "bradipo nikoli ne preverja posodobitev samodejno.";
+"Source code" = "Izvorna koda";
+
+/* The controls of the settings */
+
+"Custom" = "Po meri";
+"%@, minutes" = "%@, minute";
+"%@, seconds" = "%@, sekunde";
+"Day off" = "Prost dan";
+"Add hours to %@" = "Dodaj ure: %@";
+"Add hours" = "Dodaj ure";
+"%@, block %@, start" = "%@, blok %@, začetek";
+"%@, block %@, end" = "%@, blok %@, konec";
+"Remove %@ block %@" = "Odstrani blok %2$@ za dan %1$@";
+"Remove these hours" = "Odstrani te ure";
+"to" = "do";
+"Lasts 24 hours." = "Traja 24 ur.";
+"Ends the next day." = "Konča se naslednji dan.";
+"Reset on All Displays" = "Ponastavi na vseh zaslonih";
+"Restore Mist Blue" = "Obnovi megleno modro";
+"%@, sound" = "%@, zvok";
+"Choose…" = "Izberi …";
+"%@, choose a file" = "%@, izberi datoteko";
+"%@, remove the file" = "%@, odstrani datoteko";
+"Remove the file" = "Odstrani datoteko";
+"Choose" = "Izberi";
+"The file is missing." = "Datoteka manjka.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "Datoteka ni izvršljiva. V Terminalu ji z ukazom chmod +x dodelite dovoljenje za izvajanje.";
+"%@, shortcut" = "%@, bližnjica";
+"None" = "Brez";
+"The shortcut is missing." = "Bližnjica manjka.";
+"Add App…" = "Dodaj aplikacijo …";
+"Add App to %@" = "Dodaj aplikacijo na seznam %@";
+"Add" = "Dodaj";
+"Using the microphone" = "Uporablja mikrofon";
+"No apps are using the microphone" = "Nobena aplikacija ne uporablja mikrofona";
+"Approve in System Settings…" = "Dovoli v Nastavitvah sistema …";
+"Always" = "Vedno";
+"Near and during breaks" = "Tik pred odmorom in med njim";
+"Never" = "Nikoli";
+"Check for Updates…" = "Preveri posodobitve …";
+"Commit" = "Uveljavitev";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Dolg odmor po";
+"Long break frequency" = "Pogostost dolgih odmorov";
+"Postpone" = "Preloži";
+"Delay" = "Zamik";
+"Later" = "Pozneje";
+"Schedule" = "Urnik";
+"Blocks" = "Bloki";
+"Start" = "Začetek";
+"End" = "Konec";
+"Time" = "Čas";
+"Weekdays" = "Delavniki";
+"Weekends" = "Vikendi";
+"Banner text" = "Besedilo pasice";
+"Message" = "Sporočilo";
+"Suggestions" = "Predlogi";
+"Ideas" = "Zamisli";
+"Exercises" = "Vaje";
+"Default color" = "Privzeta barva";
+"Play Sound When Breaks Start" = "Zvok na začetku odmora";
+"Play Sound When Breaks End" = "Zvok na koncu odmora";
+"Shell" = "Lupina";
+"Command" = "Ukaz";
+"Program" = "Program";
+"Executable" = "Izvršljiva datoteka";
+"Hook" = "Kavelj";
+"Shortcuts" = "Bližnjice";
+"Siri Shortcuts" = "Bližnjice Siri";
+"Automator" = "Automator";
+"Microphone" = "Mikrofon";
+"Camera" = "Kamera";
+"Desk View" = "Pogled pisalne mize";
+"Virtual camera" = "Navidezna kamera";
+"Webcam" = "Spletna kamera";
+"Microphone only" = "Samo mikrofon";
+"Add App" = "Dodaj aplikacijo";
+"Games" = "Igre";
+"In front" = "V ospredju";
+"Icon" = "Ikona";
+"Sloth" = "Lenivec";
+"Hide" = "Skrij";
+"About bradipo" = "O aplikaciji bradipo";
+"Check for Updates" = "Preveri posodobitve";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Preverjanje posodobitev …";
+"bradipo %@ is available" = "Na voljo je bradipo %@";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Uporabljate različico %@. Ob ponovnem zagonu začne časovnik znova, opomniki, ustavljeni za nedoločen čas, pa se nadaljujejo. Časovno omejena prekinitev ostane v veljavi.";
+"Install and Relaunch" = "Namesti in znova zaženi";
+"Installing bradipo %@…" = "Nameščanje aplikacije bradipo %@ …";
+"bradipo is up to date" = "bradipo je posodobljen";
+"You have version %@." = "Uporabljate različico %@.";
+"OK" = "V redu";
+"Update installed" = "Posodobitev je nameščena";
+"Quit bradipo and open it again. %@" = "Končajte bradipo in ga znova odprite. %@";
+"Couldn’t update bradipo" = "Aplikacije bradipo ni bilo mogoče posodobiti";
+"Open Releases Page" = "Odpri stran z izdajami";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub je vrnil kodo stanja HTTP %@. Poskusite znova pozneje.";
+"The latest release has an unexpected tag, “%@”." = "Najnovejša izdaja ima nepričakovano oznako »%@«.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "Na voljo je bradipo %@, vendar ga morate namestiti s strani z izdajami.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "Te kopije aplikacije bradipo ni mogoče zamenjati. Končajte aplikacijo in jo v Finderju kopirajte v mapo, ki jo lahko spreminjate, na primer v mapo Aplikacije v domači mapi. Odprite novo kopijo.";
+"The download is incomplete or damaged." = "Prenesena datoteka je nepopolna ali poškodovana.";
+"The downloaded archive couldn’t be extracted." = "Prenesenega arhiva ni bilo mogoče razširiti.";
+"The downloaded app’s code signature isn’t valid." = "Podpis kode prenesene aplikacije ni veljaven.";
+"The downloaded app isn’t the expected version of bradipo." = "Prenesena aplikacija ni pričakovana različica aplikacije bradipo.";
+"The update requires macOS %@ or later." = "Posodobitev zahteva macOS %@ ali novejši.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ je že nameščen. Končajte bradipo in ga znova odprite.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS aplikaciji bradipo ni dovolil, da se zamenja: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS aplikaciji bradipo ni dovolil, da se zamenja: %@. V Nastavitvah sistema > Zasebnost in varnost > Upravljanje aplikacij preverite, ali ima bradipo dovoljenje.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "Odpiranja ob prijavi ni bilo mogoče spremeniti";
+"Open Login Items…" = "Odpri prijavne elemente …";

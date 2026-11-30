@@ -55,11 +55,12 @@ public struct StatusText: Sendable {
     ///     hours.
     ///   - date: The moment the wall clock reads, from which the text says when a pause ends or reminders are back.
     ///   - calendar: Days and times are in its time zone and its calendar.
-    ///   - locale: The language of the text, and the conventions of the weekday, the date and the time, and of the time
-    ///     left that VoiceOver reads.
+    ///   - locale: An explicit locale for both text and dates. By default the text uses the app's translation
+    ///     and dates use that language with the Mac's regional conventions.
     public init(for timer: BreakTimer, menuBarCountdown: MenuBarCountdown, meetingCause: MeetingCause?,
                 nextWorkingHoursBoundary: @autoclosure () -> Date?, at date: Date, in calendar: Calendar,
-                locale: Locale = .interface) {
+                locale suppliedLocale: Locale? = nil) {
+        let locale = suppliedLocale ?? .interface
         let kind = timer.breakKind
         // Text that names the kind of break has a sentence for each kind, rather than the kind's name put into one,
         // so that a language can make the rest of the sentence agree with the name.
@@ -68,11 +69,14 @@ public struct StatusText: Sendable {
         }
         // The meeting or the app in front that holds breaks, if the last sample found one.
         let activityStatus = Self.activityDescription(timer.activity, meetingCause: meetingCause, locale: locale)
+        func dayAndTime(_ moment: Date) -> DayAndTime {
+            DayAndTime(of: moment, from: date, in: calendar, locale: suppliedLocale ?? .interfaceDates)
+        }
         // What holds the countdown, if anything does.
         let pauseStatus: String? = switch timer.pauseReason {
-        case .manual: Self.pauseDescription(until: timer.pauseEnd, from: date, in: calendar, locale: locale)
-        case .outsideWorkingHours: Self.outsideWorkingHoursDescription(back: nextWorkingHoursBoundary(), from: date,
-                                                                       in: calendar, locale: locale)
+        case .manual: Self.pauseDescription(until: timer.pauseEnd.map(dayAndTime), locale: locale)
+        case .outsideWorkingHours: Self.outsideWorkingHoursDescription(back: nextWorkingHoursBoundary().map(dayAndTime),
+                                                                       locale: locale)
         // The timer's activity is what holds the due break.
         case .meeting, .appInFront:
             activityStatus.map { forKind("Short break due · \($0)", "Long break due · \($0)") }
@@ -130,13 +134,11 @@ public struct StatusText: Sendable {
         }
     }
 
-    /// Says when reminders are back at `start`, seen from `date`: "at 9:00" for the same day, "tomorrow at 9:00",
+    /// Says when reminders are back: "at 9:00" for the same day, "tomorrow at 9:00",
     /// "Monday at 9:00" two to six days ahead, or "7 December at 9:00" a week or more away, with its year when that
-    /// isn't the year of `date`.
-    private static func outsideWorkingHoursDescription(back start: Date?, from date: Date, in calendar: Calendar,
-                                                       locale: Locale) -> String {
-        guard let start else { return String(bradipo: "Outside working hours", locale: locale) }
-        let when = DayAndTime(of: start, from: date, in: calendar, locale: locale)
+    /// isn't the current year.
+    private static func outsideWorkingHoursDescription(back when: DayAndTime?, locale: Locale) -> String {
+        guard let when else { return String(bradipo: "Outside working hours", locale: locale) }
         let time = when.time
         return switch when.day {
         case .today: String(bradipo: "Outside working hours · Back at \(time)", locale: locale)
@@ -148,14 +150,12 @@ public struct StatusText: Sendable {
         }
     }
 
-    /// Says when a timed pause ends, seen from `date`: "until 15:30" for the same day, "until tomorrow at 9:00",
+    /// Says when a timed pause ends: "until 15:30" for the same day, "until tomorrow at 9:00",
     /// "until Monday at 9:00" two to six days ahead, or "until 7 December at 9:00" a week or more away, with its year
-    /// when that isn't the year of `date`. An end that isn't on a whole minute, as a link can set, names its second
+    /// when that isn't the current year. An end that isn't on a whole minute, as a link can set, names its second
     /// too, as in "until 15:30:59".
-    private static func pauseDescription(until end: Date?, from date: Date, in calendar: Calendar,
-                                         locale: Locale) -> String {
-        guard let end else { return String(bradipo: "Reminders paused", locale: locale) }
-        let when = DayAndTime(of: end, from: date, in: calendar, locale: locale)
+    private static func pauseDescription(until when: DayAndTime?, locale: Locale) -> String {
+        guard let when else { return String(bradipo: "Reminders paused", locale: locale) }
         let time = when.time
         return switch when.day {
         case .today: String(bradipo: "Reminders paused until \(time)", locale: locale)

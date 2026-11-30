@@ -258,3 +258,15 @@ private func highlights(of query: String, in title: String) -> [String]? {
     let title = hit.place.title(in: turkish)
     #expect(hit.matches.map { String(title[$0]) } == ["Çalışma"])
 }
+
+@Test func thaiSearchFindsWordsWithoutSpaces() throws {
+    // The word for “automatic” follows another word without a space in the Automation section title.
+    let thai = Locale(identifier: "th_TH")
+    let hit = try #require(SettingsSearch.results(for: "อัตโนมัติ", in: thai).sections.first)
+    #expect(hit.place.section == .automation)
+    let title = hit.place.title(in: thai)
+    #expect(hit.matches.map { String(title[$0]) } == ["อัตโนมัติ"])
+
+    // A search for “work” also finds the setting that limits reminders to working hours.
+    #expect(SettingsSearch.results(for: "ทำงาน", in: thai).settings.contains { $0.place.setting == .workingHoursOnly })
+}

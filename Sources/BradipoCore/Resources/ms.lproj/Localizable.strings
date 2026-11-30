@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Sesi kerja";
+"Short break" = "Rehat pendek";
+"Long break" = "Rehat panjang";
+"Short break snoozed" = "Rehat pendek ditangguhkan";
+"Long break snoozed" = "Rehat panjang ditangguhkan";
+"%@ · %@ left" = "%@ · Baki %@";
+"Short break due · %@" = "Masa untuk rehat pendek · %@";
+"Long break due · %@" = "Masa untuk rehat panjang · %@";
+"Paused · Mac is away" = "Dijeda · Mac tidak digunakan";
+"Camera in use" = "Kamera sedang digunakan";
+"Mic in use" = "Mikrofon sedang digunakan";
+"%@ is using the mic" = "%@ sedang menggunakan mikrofon";
+"%@ is in front" = "%@ berada di hadapan";
+"Outside working hours" = "Di luar waktu kerja";
+"Outside working hours · Back at %@" = "Di luar waktu kerja · Sambung pada %@";
+"Outside working hours · Back tomorrow at %@" = "Di luar waktu kerja · Sambung esok pada %@";
+"Outside working hours · Back %@ at %@" = "Di luar waktu kerja · Sambung %@ pada %@";
+"Outside working hours · Back %@ at %@ (date)" = "Di luar waktu kerja · Sambung %@ pada %@";
+"Reminders paused" = "Peringatan dijeda";
+"Reminders paused until %@" = "Peringatan dijeda hingga %@";
+"Reminders paused until tomorrow at %@" = "Peringatan dijeda hingga esok pada %@";
+"Reminders paused until %@ at %@" = "Peringatan dijeda hingga %@ pada %@";
+"Reminders paused until %@ at %@ (date)" = "Peringatan dijeda hingga %@ pada %@";
+"Resume Reminders" = "Sambung semula peringatan";
+"Pause Reminders" = "Jeda peringatan";
+"For 30 Minutes" = "Selama 30 minit";
+"For 1 Hour" = "Selama 1 jam";
+"For 2 Hours" = "Selama 2 jam";
+"For 4 Hours" = "Selama 4 jam";
+"Until…" = "Sehingga…";
+"Indefinitely" = "Tanpa had masa";
+"Take a Short Break" = "Mulakan rehat pendek";
+"Take a Long Break" = "Mulakan rehat panjang";
+"Stop Short Break" = "Tamatkan rehat pendek";
+"Stop Long Break" = "Tamatkan rehat panjang";
+"Long break next" = "Rehat panjang selepas ini";
+"Starts a new cycle" = "Memulakan kitaran baharu";
+"Snooze Short Break" = "Tangguhkan rehat pendek";
+"Snooze Long Break" = "Tangguhkan rehat panjang";
+"Back in %@" = "Kembali dalam %@";
+"Waits for working hours" = "Menunggu waktu kerja";
+"Snooze Short Break For" = "Tangguhkan rehat pendek selama";
+"Snooze Long Break For" = "Tangguhkan rehat panjang selama";
+"Restart Timer" = "Mulakan semula pemasa";
+"Settings…" = "Seting…";
+"Quit bradipo" = "Keluar daripada bradipo";
+"Starting work interval" = "Memulakan sesi kerja";
+"starting work interval" = "memulakan sesi kerja";
+"%@ remaining" = "Baki %@";
+"Pause reminders until" = "Jeda peringatan sehingga";
+"Pause" = "Jeda";
+"Cancel" = "Batal";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "Rehat pendek telah tamat";
+"Long break over" = "Rehat panjang telah tamat";
+
+/* The banner during a break */
+
+"Break reminder" = "Peringatan rehat";
+"Drag an edge or corner to resize. Drag the center to move." = "Seret tepi atau penjuru untuk mengubah saiz. Seret bahagian tengah untuk mengalihkannya.";
+"Snooze %@" = "Tangguh %@";
+"Snooze" = "Tangguh";
+"Stop" = "Tamatkan";
+"Snooze for another length" = "Pilih tempoh tangguh lain";
+"Snooze for" = "Tangguh selama";
+"End short break" = "Tamatkan rehat pendek";
+"End long break" = "Tamatkan rehat panjang";
+"Snooze for %@" = "Tangguhkan selama %@";
+"Snooze until working hours" = "Tangguh sehingga waktu kerja";
+
+/* Lengths */
+
+"%@ sec" = "%@ saat";
+"%@ min" = "%@ min";
+"%@ min %@ sec" = "%@ min %@ saat";
+"min" = "min";
+"sec" = "saat";
+"Enter a length from 0:01 to 99:59." = "Masukkan tempoh antara 0:01 dengan 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Berjalan di sekitar bilik";
+"Look into the distance and blink slowly" = "Pandang jauh dan kelipkan mata perlahan-lahan";
+"March in place at a comfortable pace" = "Berjalan setempat pada rentak yang selesa";
+"Lift one knee at a time while seated" = "Sambil duduk, angkat lutut satu demi satu";
+"Take an easy walk away from your desk" = "Tinggalkan meja dan berjalan santai seketika";
+"Walk down the hall and back" = "Berjalan ke hujung koridor dan kembali";
+"Head outside for a short walk" = "Keluar untuk berjalan sebentar";
+"Move your arms and legs to a favorite song" = "Gerakkan tangan dan kaki mengikut lagu kegemaran";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Angin";
+"Bubble" = "Gelembung";
+"Crystal" = "Kristal";
+"Funky" = "Funki";
+"Heroine" = "Heroin";
+"Jump" = "Lompat";
+"Mezzo" = "Mezzo";
+"Pebble" = "Kelikir";
+"Pluck" = "Petik";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Tenggelam";
+
+/* The sections of Settings */
+
+"Settings" = "Seting";
+"Search" = "Cari";
+"Rhythm" = "Rentak";
+"Working Hours" = "Waktu kerja";
+"Break Screen" = "Skrin rehat";
+"Sounds" = "Bunyi";
+"Automation" = "Automasi";
+"Meetings" = "Mesyuarat";
+"Apps" = "App";
+"General" = "Umum";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Tempoh rehat pendek";
+"Long breaks" = "Rehat panjang";
+"Turn off to take only short breaks." = "Matikan untuk mengambil rehat pendek sahaja.";
+"Long break length" = "Tempoh rehat panjang";
+"Short breaks before a long break" = "Bilangan rehat pendek sebelum rehat panjang";
+"Snooze length" = "Tempoh tangguh";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Rehat yang ditangguhkan tidak dikira. Selepas tempoh tangguh, rehat daripada jenis yang sama akan bermula.";
+"Remind only during working hours" = "Ingatkan hanya semasa waktu kerja";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Di luar waktu kerja, tiada rehat dijadualkan dan kira detik menunggu pada tempoh penuh.";
+"Days and hours" = "Hari dan waktu";
+"Show the break banner" = "Tunjukkan sepanduk rehat";
+"Without it, a break shows only the border glow." = "Tanpanya, hanya cahaya di tepi skrin kelihatan semasa rehat.";
+"Banner size and position" = "Saiz dan kedudukan sepanduk";
+"Drag the banner during a break to move or resize it." = "Seret sepanduk semasa rehat untuk mengalih atau mengubah saiznya.";
+"Short break phrases" = "Frasa rehat pendek";
+"One per line. Each short break shows one of them at random in the banner." = "Satu setiap baris. Pada setiap rehat pendek, sepanduk memaparkan satu frasa secara rawak.";
+"Long break phrases" = "Frasa rehat panjang";
+"One per line. Each long break shows one of them at random in the banner." = "Satu setiap baris. Pada setiap rehat panjang, sepanduk memaparkan satu frasa secara rawak.";
+"Accent color" = "Warna penegasan";
+"Colors the border glow and the banner." = "Menentukan warna cahaya tepi dan sepanduk.";
+"Border glow intensity" = "Keamatan cahaya tepi";
+"Previews on every display while you drag. At 0% the border disappears." = "Pratonton dipaparkan pada semua paparan semasa anda menyeret. Pada 0%, cahaya tepi hilang.";
+"Show breaks in screen sharing" = "Tunjukkan rehat semasa perkongsian skrin";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Turut meliputi rakaman dan tangkapan skrin. Sesetengah app tangkapan mungkin tetap memaparkan rehat.";
+"Play a sound when a break starts" = "Mainkan bunyi apabila rehat bermula";
+"Not when you start the break yourself." = "Bunyi tidak dimainkan jika anda sendiri memulakan rehat.";
+"Play a sound when a break ends" = "Mainkan bunyi apabila rehat tamat";
+"Only after a break that runs its full length." = "Hanya selepas rehat yang berlangsung sehingga tamat tempohnya.";
+"Run a script when a break starts" = "Jalankan skrip apabila rehat bermula";
+"Run a script when a break ends" = "Jalankan skrip apabila rehat tamat";
+"Run a shortcut when a break starts" = "Jalankan pintasan apabila rehat bermula";
+"Run a shortcut when a break ends" = "Jalankan pintasan apabila rehat tamat";
+"Also when you start the break yourself." = "Termasuk apabila anda sendiri memulakan rehat.";
+"Also when you stop or snooze the break, or time away ends it." = "Termasuk apabila anda menamatkan atau menangguhkan rehat, atau apabila rehat tamat semasa anda tiada.";
+"Defer breaks during meetings" = "Tangguhkan rehat semasa mesyuarat";
+"A break that comes due waits while another app uses the microphone." = "Rehat yang dijadualkan menunggu selagi app lain menggunakan mikrofon.";
+"Camera holds breaks" = "Tangguhkan rehat semasa kamera digunakan";
+"Turn off to let only the microphone hold breaks." = "Matikan supaya hanya penggunaan mikrofon menangguhkan rehat.";
+"Ignored apps" = "App yang diabaikan";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "App yang diabaikan boleh menggunakan mikrofon tanpa menangguhkan rehat. Pengecualian ini tidak meliputi kamera.";
+"Apps that hold breaks" = "App yang menangguhkan rehat";
+"A break that comes due waits while one of them is in front." = "Rehat yang dijadualkan menunggu selagi salah satu app ini berada di hadapan.";
+"Launch at login" = "Buka semasa log masuk";
+"Show the countdown in the menu bar" = "Tunjukkan kira detik dalam bar menu";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Jika disembunyikan, ikon sloth akan muncul. Hampir waktu rehat bermaksud seminit sebelum rehat bermula.";
+"Version" = "Versi";
+"Updates" = "Kemas kini";
+"bradipo never checks on its own." = "bradipo tidak pernah menyemak kemas kini secara automatik.";
+"Source code" = "Kod sumber";
+
+/* The controls of the settings */
+
+"Custom" = "Tersuai";
+"%@, minutes" = "%@, minit";
+"%@, seconds" = "%@, saat";
+"Day off" = "Hari cuti";
+"Add hours to %@" = "Tambah waktu untuk %@";
+"Add hours" = "Tambah waktu";
+"%@, block %@, start" = "%@, blok %@, mula";
+"%@, block %@, end" = "%@, blok %@, tamat";
+"Remove %@ block %@" = "Buang blok %2$@ untuk %1$@";
+"Remove these hours" = "Buang waktu ini";
+"to" = "hingga";
+"Lasts 24 hours." = "Berlangsung selama 24 jam.";
+"Ends the next day." = "Tamat pada hari berikutnya.";
+"Reset on All Displays" = "Set semula pada semua paparan";
+"Restore Mist Blue" = "Pulihkan biru kabus";
+"%@, sound" = "%@, bunyi";
+"Choose…" = "Pilih…";
+"%@, choose a file" = "%@, pilih fail";
+"%@, remove the file" = "%@, buang fail";
+"Remove the file" = "Buang fail";
+"Choose" = "Pilih";
+"The file is missing." = "Fail tidak ditemui.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "Fail ini tidak boleh dilaksanakan. Berikan kebenaran pelaksanaan dengan chmod +x dalam Terminal.";
+"%@, shortcut" = "%@, pintasan";
+"None" = "Tiada";
+"The shortcut is missing." = "Pintasan tidak ditemui.";
+"Add App…" = "Tambah app…";
+"Add App to %@" = "Tambah app ke %@";
+"Add" = "Tambah";
+"Using the microphone" = "Sedang menggunakan mikrofon";
+"No apps are using the microphone" = "Tiada app yang menggunakan mikrofon";
+"Approve in System Settings…" = "Luluskan dalam Seting Sistem…";
+"Always" = "Sentiasa";
+"Near and during breaks" = "Hampir dan semasa waktu rehat";
+"Never" = "Jangan sekali-kali";
+"Check for Updates…" = "Semak kemas kini…";
+"Commit" = "Komit";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Rehat panjang selepas";
+"Long break frequency" = "Kekerapan rehat panjang";
+"Postpone" = "Tangguh";
+"Delay" = "Lengah";
+"Later" = "Kemudian";
+"Schedule" = "Jadual";
+"Blocks" = "Blok";
+"Start" = "Mula";
+"End" = "Tamat";
+"Time" = "Masa";
+"Weekdays" = "Hari bekerja";
+"Weekends" = "Hujung minggu";
+"Banner text" = "Teks sepanduk";
+"Message" = "Mesej";
+"Suggestions" = "Cadangan";
+"Ideas" = "Idea";
+"Exercises" = "Senaman";
+"Default color" = "Warna lalai";
+"Play Sound When Breaks Start" = "Mainkan bunyi pada awal rehat";
+"Play Sound When Breaks End" = "Mainkan bunyi pada akhir rehat";
+"Shell" = "Shell";
+"Command" = "Perintah";
+"Program" = "Program";
+"Executable" = "Boleh laku";
+"Hook" = "Hook";
+"Shortcuts" = "Pintasan";
+"Siri Shortcuts" = "Pintasan Siri";
+"Automator" = "Automator";
+"Microphone" = "Mikrofon";
+"Camera" = "Kamera";
+"Desk View" = "Pandangan Meja";
+"Virtual camera" = "Kamera maya";
+"Webcam" = "Kamera web";
+"Microphone only" = "Mikrofon sahaja";
+"Add App" = "Tambah app";
+"Games" = "Permainan";
+"In front" = "Di hadapan";
+"Icon" = "Ikon";
+"Sloth" = "Sloth";
+"Hide" = "Sembunyikan";
+"About bradipo" = "Perihal bradipo";
+"Check for Updates" = "Semak kemas kini";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Menyemak kemas kini…";
+"bradipo %@ is available" = "bradipo %@ kini tersedia";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Anda menggunakan versi %@. Apabila app dibuka semula, pemasa bermula semula dan peringatan yang dijeda tanpa had masa disambung semula. Jeda dengan masa tamat yang ditetapkan akan diteruskan.";
+"Install and Relaunch" = "Pasang dan buka semula";
+"Installing bradipo %@…" = "Memasang bradipo %@…";
+"bradipo is up to date" = "bradipo sudah terkini";
+"You have version %@." = "Anda menggunakan versi %@.";
+"OK" = "OK";
+"Update installed" = "Kemas kini telah dipasang";
+"Quit bradipo and open it again. %@" = "Keluar daripada bradipo dan bukanya semula. %@";
+"Couldn’t update bradipo" = "bradipo tidak dapat dikemas kini";
+"Open Releases Page" = "Buka halaman keluaran";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub membalas dengan status HTTP %@. Cuba lagi kemudian.";
+"The latest release has an unexpected tag, “%@”." = "Keluaran terkini mempunyai tag yang tidak dijangka: “%@”.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "bradipo %@ kini tersedia, tetapi anda perlu memasangnya daripada halaman keluaran.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "Salinan bradipo ini tidak dapat digantikan. Keluar daripada app, kemudian gunakan Finder untuk menyalinnya ke folder yang boleh anda ubah, seperti Aplikasi dalam folder utama anda. Buka salinan baharu itu.";
+"The download is incomplete or damaged." = "Muat turun tidak lengkap atau rosak.";
+"The downloaded archive couldn’t be extracted." = "Arkib yang dimuat turun tidak dapat diekstrak.";
+"The downloaded app’s code signature isn’t valid." = "Tandatangan kod app yang dimuat turun tidak sah.";
+"The downloaded app isn’t the expected version of bradipo." = "App yang dimuat turun bukan versi bradipo yang dijangkakan.";
+"The update requires macOS %@ or later." = "Kemas kini memerlukan macOS %@ atau lebih baharu.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ sudah dipasang. Keluar daripada bradipo dan bukanya semula.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS tidak membenarkan bradipo menggantikan dirinya: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS tidak membenarkan bradipo menggantikan dirinya: %@. Pastikan bradipo dibenarkan dalam Seting Sistem > Privasi & Keselamatan > Pengurusan App.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "Seting Buka semasa log masuk tidak dapat diubah";
+"Open Login Items…" = "Buka Item Log Masuk…";

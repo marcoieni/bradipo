@@ -16,9 +16,16 @@ extension Locale {
     /// The person's own language and region come from "AppleLocale", where System Settings keeps them for every app.
     /// This is worked out again at each use, so it follows changes to those settings.
     public static var interface: Locale {
+        interface(forDates: false)
+    }
+
+    /// Dates in the menu use the app's language with the Mac's regional date and time conventions.
+    public static var interfaceDates: Locale { interface(forDates: true) }
+
+    private static func interface(forDates: Bool) -> Locale {
         // Outside the app, as in the tests, the main bundle lists no languages, and English is what it offers.
         interface(current: .current, own: UserDefaults.standard.string(forKey: ownLocaleKey),
-                  localization: Bundle.main.preferredLocalizations.first ?? "en")
+                  localization: Bundle.main.preferredLocalizations.first ?? "en", forDates: forDates)
     }
 
     /// The person's own locale: their language and region, with the 12- or 24-hour clock that they chose in System
@@ -33,7 +40,8 @@ extension Locale {
         own(current: .current, own: UserDefaults.standard.string(forKey: ownLocaleKey))
     }
 
-    /// `current` in the language of `localization`. Dates keep the region's order of day and month where that
+    /// `current` in the language of `localization`. Text uses the translation's region when it names one.
+    /// With `forDates`, dates keep the Mac's regional order of day and month where that
     /// language has a form for the region, such as "15. January" for English in Germany, and take the language's own
     /// order where it has none, as English in Japan does. The 12- or 24-hour clock is always the person's own,
     /// whether it comes from the region, from the person's language, or from System Settings.
@@ -42,19 +50,24 @@ extension Locale {
     /// languages, as bradipo does, gets `current` in its own language instead, with the clock that language has in
     /// the region: "en_CA" has 12 hours, where French in Canada has 24. Without `own`, `current` is taken to be in the
     /// person's language, as it is outside the app.
-    public static func interface(current: Locale, own: String? = nil, localization: String) -> Locale {
+    public static func interface(current: Locale, own: String? = nil, localization: String,
+                                 forDates: Bool = false) -> Locale {
         let current = Locale.own(current: current, own: own)
         // Someone who reads that language already keeps their own variant of it, such as "9:00 am" in Australian
         // English. A per-app choice of Traditional Chinese still takes effect on a Simplified Chinese Mac.
         let selected = Language(identifier: localization)
-        if current.language.languageCode == selected.languageCode, current.language.script == selected.script {
+        // A regional translation such as pt-PT must select that table even on a Mac in Brazil. Dates still use
+        // the person's region. A language-only table such as en allows any regional variant.
+        var language = Language.Components(identifier: localization)
+        let tableRegion = forDates ? nil : language.region
+        if current.language.languageCode == selected.languageCode, current.language.script == selected.script,
+           tableRegion == nil || current.language.region == tableRegion {
             return current
         }
         // In the language, as in "en_DE", the region brings the form that English has for it. Set on its own, the
         // region would be written as a keyword, as in "rg=dezzzz", which can't hold a number such as Latin America's
         // 419: dates would then lose their spaces, and times would be empty.
-        var language = Language.Components(identifier: localization)
-        language.region = current.region
+        language.region = tableRegion ?? current.region
         var components = Components(locale: current)
         components.languageComponents = language
         // English in Canada has a 12-hour clock where French there has a 24-hour one, and a locale without a region,
