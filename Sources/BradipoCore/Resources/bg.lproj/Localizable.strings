@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Работен интервал";
+"Short break" = "Кратка почивка";
+"Long break" = "Дълга почивка";
+"Short break snoozed" = "Кратката почивка е отложена";
+"Long break snoozed" = "Дългата почивка е отложена";
+"%@ · %@ left" = "%@ · Оставащо време: %@";
+"Short break due · %@" = "Време е за кратка почивка · %@";
+"Long break due · %@" = "Време е за дълга почивка · %@";
+"Paused · Mac is away" = "На пауза · Mac не се използва";
+"Camera in use" = "Камерата се използва";
+"Mic in use" = "Микрофонът се използва";
+"%@ is using the mic" = "%@ използва микрофона";
+"%@ is in front" = "%@ е на преден план";
+"Outside working hours" = "Извън работно време";
+"Outside working hours · Back at %@" = "Извън работно време · Начало в %@ ч.";
+"Outside working hours · Back tomorrow at %@" = "Извън работно време · Начало утре в %@ ч.";
+"Outside working hours · Back %@ at %@" = "Извън работно време · Начало: %@, %@ ч.";
+"Outside working hours · Back %@ at %@ (date)" = "Извън работно време · Начало на %@ в %@ ч.";
+"Reminders paused" = "Напомнянията са спрени";
+"Reminders paused until %@" = "Напомнянията са спрени до %@ ч.";
+"Reminders paused until tomorrow at %@" = "Напомнянията са спрени до утре в %@ ч.";
+"Reminders paused until %@ at %@" = "Напомнянията са спрени до %@, %@ ч.";
+"Reminders paused until %@ at %@ (date)" = "Напомнянията са спрени до %@ в %@ ч.";
+"Resume Reminders" = "Поднови напомнянията";
+"Pause Reminders" = "Спри напомнянията";
+"For 30 Minutes" = "За 30 минути";
+"For 1 Hour" = "За 1 час";
+"For 2 Hours" = "За 2 часа";
+"For 4 Hours" = "За 4 часа";
+"Until…" = "До…";
+"Indefinitely" = "За неопределено време";
+"Take a Short Break" = "Започни кратка почивка";
+"Take a Long Break" = "Започни дълга почивка";
+"Stop Short Break" = "Прекрати кратката почивка";
+"Stop Long Break" = "Прекрати дългата почивка";
+"Long break next" = "Следва дълга почивка";
+"Starts a new cycle" = "Започва нов цикъл";
+"Snooze Short Break" = "Отложи кратката почивка";
+"Snooze Long Break" = "Отложи дългата почивка";
+"Back in %@" = "Отново след %@";
+"Waits for working hours" = "Изчаква началото на работното време";
+"Snooze Short Break For" = "Отложи кратката почивка с";
+"Snooze Long Break For" = "Отложи дългата почивка с";
+"Restart Timer" = "Рестартирай таймера";
+"Settings…" = "Настройки…";
+"Quit bradipo" = "Изход от bradipo";
+"Starting work interval" = "Започва работен интервал";
+"starting work interval" = "започва работен интервал";
+"%@ remaining" = "Оставащо време: %@";
+"Pause reminders until" = "Спри напомнянията до";
+"Pause" = "Спри";
+"Cancel" = "Отказ";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "Кратката почивка приключи";
+"Long break over" = "Дългата почивка приключи";
+
+/* The banner during a break */
+
+"Break reminder" = "Напомняне за почивка";
+"Drag an edge or corner to resize. Drag the center to move." = "Плъзнете ръб или ъгъл, за да промените размера. Плъзнете средата, за да преместите банера.";
+"Snooze %@" = "Отложи с %@";
+"Snooze" = "Отложи";
+"Stop" = "Приключи";
+"Snooze for another length" = "Избери друга продължителност";
+"Snooze for" = "Отложи с";
+"End short break" = "Прекрати кратката почивка";
+"End long break" = "Прекрати дългата почивка";
+"Snooze for %@" = "Отложи с %@";
+"Snooze until working hours" = "Отложи до началото на работното време";
+
+/* Lengths */
+
+"%@ sec" = "%@ сек";
+"%@ min" = "%@ мин";
+"%@ min %@ sec" = "%@ мин %@ сек";
+"min" = "мин";
+"sec" = "сек";
+"Enter a length from 0:01 to 99:59." = "Въведете продължителност от 0:01 до 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Разходете се из стаята";
+"Look into the distance and blink slowly" = "Погледнете в далечината и премигнете бавно";
+"March in place at a comfortable pace" = "Походете на място с удобно темпо";
+"Lift one knee at a time while seated" = "Докато седите, повдигайте коленете едно по едно";
+"Take an easy walk away from your desk" = "Станете от бюрото за спокойна разходка";
+"Walk down the hall and back" = "Разходете се до края на коридора и обратно";
+"Head outside for a short walk" = "Излезте навън за кратка разходка";
+"Move your arms and legs to a favorite song" = "Раздвижете ръце и крака в ритъма на любима песен";
+
+/* The macOS alert sounds, using their English names because macOS has no sound names in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "Настройки";
+"Search" = "Търсене";
+"Rhythm" = "Ритъм";
+"Working Hours" = "Работно време";
+"Break Screen" = "Екран за почивка";
+"Sounds" = "Звуци";
+"Automation" = "Автоматизация";
+"Meetings" = "Срещи";
+"Apps" = "Приложения";
+"General" = "Общи";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Продължителност на кратката почивка";
+"Long breaks" = "Дълги почивки";
+"Turn off to take only short breaks." = "Изключете, ако искате само кратки почивки.";
+"Long break length" = "Продължителност на дългата почивка";
+"Short breaks before a long break" = "Кратки почивки преди дълга";
+"Snooze length" = "Време за отлагане";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Отложената почивка не се брои. След зададеното време се връща почивка от същия вид.";
+"Remind only during working hours" = "Напомняй само в работно време";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Извън работно време няма напомняния за почивка и таймерът изчаква на началната си стойност.";
+"Days and hours" = "Дни и часове";
+"Show the break banner" = "Показвай банера за почивка";
+"Without it, a break shows only the border glow." = "Без банера се вижда само сиянието по края на екрана.";
+"Banner size and position" = "Размер и позиция на банера";
+"Drag the banner during a break to move or resize it." = "По време на почивка плъзнете банера, за да го преместите или преоразмерите.";
+"Short break phrases" = "Послания за кратките почивки";
+"One per line. Each short break shows one of them at random in the banner." = "По едно на ред. При всяка кратка почивка банерът показва произволно послание от списъка.";
+"Long break phrases" = "Послания за дългите почивки";
+"One per line. Each long break shows one of them at random in the banner." = "По едно на ред. При всяка дълга почивка банерът показва произволно послание от списъка.";
+"Accent color" = "Акцентен цвят";
+"Colors the border glow and the banner." = "Определя цвета на сиянието и банера.";
+"Border glow intensity" = "Сила на сиянието по ръба";
+"Previews on every display while you drag. At 0% the border disappears." = "Виждате промяната на всички екрани, докато плъзгате. При 0% сиянието изчезва.";
+"Show breaks in screen sharing" = "Показвай почивките при споделяне на екрана";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Важи и за записи и екранни снимки. Някои приложения може да покажат почивките дори при изключена настройка.";
+"Play a sound when a break starts" = "Звук в началото на почивката";
+"Not when you start the break yourself." = "Без звук, когато сами започнете почивка.";
+"Play a sound when a break ends" = "Звук в края на почивката";
+"Only after a break that runs its full length." = "Само ако почивката продължи до края.";
+"Run a script when a break starts" = "Изпълни скрипт в началото на почивката";
+"Run a script when a break ends" = "Изпълни скрипт в края на почивката";
+"Run a shortcut when a break starts" = "Изпълни бърза команда в началото на почивката";
+"Run a shortcut when a break ends" = "Изпълни бърза команда в края на почивката";
+"Also when you start the break yourself." = "Включително когато сами започнете почивка.";
+"Also when you stop or snooze the break, or time away ends it." = "Включително когато прекратите или отложите почивката, или отсъствието ви сложи край на почивката.";
+"Defer breaks during meetings" = "Отлагай почивките по време на срещи";
+"A break that comes due waits while another app uses the microphone." = "Когато е време за почивка, тя изчаква, докато друго приложение използва микрофона.";
+"Camera holds breaks" = "Отлагай почивките при включена камера";
+"Turn off to let only the microphone hold breaks." = "Изключете, за да се отлагат почивките само при използване на микрофона.";
+"Ignored apps" = "Пренебрегвани приложения";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Тези приложения могат да използват микрофона, без да отлагат почивките. Изключението не важи за камерата.";
+"Apps that hold breaks" = "Приложения, които отлагат почивките";
+"A break that comes due waits while one of them is in front." = "Ако е време за почивка, тя изчаква, докато някое от тези приложения е на преден план.";
+"Launch at login" = "Стартирай при влизане";
+"Show the countdown in the menu bar" = "Показвай таймера в лентата с менюта";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Иначе на негово място се вижда ленивецът. „Преди почивка“ означава последната минута преди нея.";
+"Version" = "Версия";
+"Updates" = "Обновявания";
+"bradipo never checks on its own." = "bradipo проверява за обновявания само по ваша заявка.";
+"Source code" = "Изходен код";
+
+/* The controls of the settings */
+
+"Custom" = "По избор";
+"%@, minutes" = "%@, минути";
+"%@, seconds" = "%@, секунди";
+"Day off" = "Почивен ден";
+"Add hours to %@" = "Добави работно време: %@";
+"Add hours" = "Добави работно време";
+"%@, block %@, start" = "%@, период %@, начало";
+"%@, block %@, end" = "%@, период %@, край";
+"Remove %@ block %@" = "%@, премахни период %@";
+"Remove these hours" = "Премахни този период";
+"to" = "до";
+"Lasts 24 hours." = "Продължава 24 часа.";
+"Ends the next day." = "Завършва на следващия ден.";
+"Reset on All Displays" = "Нулирай на всички екрани";
+"Restore Mist Blue" = "Възстанови мъгливосиния цвят";
+"%@, sound" = "%@, звук";
+"Choose…" = "Избери…";
+"%@, choose a file" = "%@, избери файл";
+"%@, remove the file" = "%@, премахни файла";
+"Remove the file" = "Премахни файла";
+"Choose" = "Избери";
+"The file is missing." = "Файлът липсва.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "Файлът не е изпълним. Използвайте chmod +x за файла в Терминал.";
+"%@, shortcut" = "%@, бърза команда";
+"None" = "Няма";
+"The shortcut is missing." = "Бързата команда липсва.";
+"Add App…" = "Добави приложение…";
+"Add App to %@" = "Добави приложение към %@";
+"Add" = "Добави";
+"Using the microphone" = "Използват микрофона";
+"No apps are using the microphone" = "Няма приложения, които използват микрофона";
+"Approve in System Settings…" = "Разреши в системните настройки…";
+"Always" = "Винаги";
+"Near and during breaks" = "Преди и по време на почивка";
+"Never" = "Никога";
+"Check for Updates…" = "Провери за обновявания…";
+"Commit" = "Комит";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Дълга почивка след";
+"Long break frequency" = "Честота на дългите почивки";
+"Postpone" = "Отложи";
+"Delay" = "Забавяне";
+"Later" = "По-късно";
+"Schedule" = "График";
+"Blocks" = "Периоди";
+"Start" = "Начало";
+"End" = "Край";
+"Time" = "Час";
+"Weekdays" = "Делници";
+"Weekends" = "Почивни дни";
+"Banner text" = "Текст на банера";
+"Message" = "Съобщение";
+"Suggestions" = "Предложения";
+"Ideas" = "Идеи";
+"Exercises" = "Упражнения";
+"Default color" = "Цвят по подразбиране";
+"Play Sound When Breaks Start" = "Звук при начало на почивка";
+"Play Sound When Breaks End" = "Звук при край на почивка";
+"Shell" = "Обвивка";
+"Command" = "Команда";
+"Program" = "Програма";
+"Executable" = "Изпълним файл";
+"Hook" = "Кука";
+"Shortcuts" = "Бързи команди";
+"Siri Shortcuts" = "Бързи команди на Siri";
+"Automator" = "Automator";
+"Microphone" = "Микрофон";
+"Camera" = "Камера";
+"Desk View" = "Изглед на бюрото";
+"Virtual camera" = "Виртуална камера";
+"Webcam" = "Уебкамера";
+"Microphone only" = "Само микрофон";
+"Add App" = "Добави приложение";
+"Games" = "Игри";
+"In front" = "На преден план";
+"Icon" = "Икона";
+"Sloth" = "Ленивец";
+"Hide" = "Скрий";
+"About bradipo" = "Относно bradipo";
+"Check for Updates" = "Провери за обновявания";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Проверка за обновявания…";
+"bradipo %@ is available" = "Налична е версия %@ на bradipo";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Вашата версия е %@. След повторно стартиране таймерът започва отначало и напомнянията, спрени за неопределено време, се подновяват. Паузите със зададен край продължават.";
+"Install and Relaunch" = "Инсталирай и стартирай отново";
+"Installing bradipo %@…" = "Инсталиране на bradipo %@…";
+"bradipo is up to date" = "bradipo е с най-новата версия";
+"You have version %@." = "Вашата версия е %@.";
+"OK" = "Добре";
+"Update installed" = "Обновяването е инсталирано";
+"Quit bradipo and open it again. %@" = "Затворете bradipo и го отворете отново. %@";
+"Couldn’t update bradipo" = "Обновяването на bradipo не успя";
+"Open Releases Page" = "Отвори страницата с версиите";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub отговори с HTTP код %@. Опитайте отново по-късно.";
+"The latest release has an unexpected tag, “%@”." = "Последната версия има неочакван етикет „%@“.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "Налична е версия %@ на bradipo. Инсталирайте я от страницата с версиите.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "Това копие на bradipo не може да бъде заменено. Затворете го и чрез Finder го копирайте в папка, която можете да променяте, например Applications в домашната ви папка. След това отворете новото копие.";
+"The download is incomplete or damaged." = "Изтеглянето е непълно или файлът е повреден.";
+"The downloaded archive couldn’t be extracted." = "Изтегленият архив не може да бъде разопакован.";
+"The downloaded app’s code signature isn’t valid." = "Подписът на кода на изтегленото приложение е невалиден.";
+"The downloaded app isn’t the expected version of bradipo." = "Изтегленото приложение не е очакваната версия на bradipo.";
+"The update requires macOS %@ or later." = "Обновяването изисква macOS %@ или по-нова версия.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ вече е инсталиран. Затворете bradipo и го отворете отново.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS не разреши на bradipo да замени собственото си копие: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS не разреши на bradipo да замени собственото си копие: %@. Проверете разрешението за bradipo в System Settings > Privacy & Security > App Management.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "Настройката за стартиране при влизане не можа да бъде променена";
+"Open Login Items…" = "Отвори елементите за влизане…";

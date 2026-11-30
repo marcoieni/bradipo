@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "வேலை நேரம்";
+"Short break" = "சிறிய இடைவேளை";
+"Long break" = "நீண்ட இடைவேளை";
+"Short break snoozed" = "சிறிய இடைவேளை ஒத்திவைக்கப்பட்டது";
+"Long break snoozed" = "நீண்ட இடைவேளை ஒத்திவைக்கப்பட்டது";
+"%@ · %@ left" = "%@ · மீதம் %@";
+"Short break due · %@" = "சிறிய இடைவேளைக்கான நேரம் · %@";
+"Long break due · %@" = "நீண்ட இடைவேளைக்கான நேரம் · %@";
+"Paused · Mac is away" = "இடைநிறுத்தப்பட்டது · Mac பயன்பாட்டில் இல்லை";
+"Camera in use" = "கேமரா பயன்பாட்டில் உள்ளது";
+"Mic in use" = "மைக்ரோஃபோன் பயன்பாட்டில் உள்ளது";
+"%@ is using the mic" = "%@ மைக்ரோஃபோனைப் பயன்படுத்துகிறது";
+"%@ is in front" = "%@ முன்புலத்தில் உள்ளது";
+"Outside working hours" = "வேலை நேரத்திற்கு வெளியே";
+"Outside working hours · Back at %@" = "வேலை நேரத்திற்கு வெளியே · மீண்டும் தொடங்கும் நேரம் %@";
+"Outside working hours · Back tomorrow at %@" = "வேலை நேரத்திற்கு வெளியே · நாளை %@ முதல்";
+"Outside working hours · Back %@ at %@" = "வேலை நேரத்திற்கு வெளியே · மீண்டும் தொடங்குவது %@, %@";
+"Outside working hours · Back %@ at %@ (date)" = "வேலை நேரத்திற்கு வெளியே · மீண்டும் தொடங்குவது %@, %@";
+"Reminders paused" = "நினைவூட்டல்கள் இடைநிறுத்தப்பட்டுள்ளன";
+"Reminders paused until %@" = "%@ வரை நினைவூட்டல்கள் இடைநிறுத்தப்பட்டுள்ளன";
+"Reminders paused until tomorrow at %@" = "நாளை %@ வரை நினைவூட்டல்கள் இடைநிறுத்தப்பட்டுள்ளன";
+"Reminders paused until %@ at %@" = "%@, %@ வரை நினைவூட்டல்கள் இடைநிறுத்தப்பட்டுள்ளன";
+"Reminders paused until %@ at %@ (date)" = "%@, %@ வரை நினைவூட்டல்கள் இடைநிறுத்தப்பட்டுள்ளன";
+"Resume Reminders" = "நினைவூட்டல்களைத் தொடரவும்";
+"Pause Reminders" = "நினைவூட்டல்களை இடைநிறுத்தவும்";
+"For 30 Minutes" = "30 நிமிடங்களுக்கு";
+"For 1 Hour" = "1 மணி நேரத்திற்கு";
+"For 2 Hours" = "2 மணி நேரத்திற்கு";
+"For 4 Hours" = "4 மணி நேரத்திற்கு";
+"Until…" = "இந்த நேரம் வரை…";
+"Indefinitely" = "காலவரையின்றி";
+"Take a Short Break" = "சிறிய இடைவேளை எடுக்கவும்";
+"Take a Long Break" = "நீண்ட இடைவேளை எடுக்கவும்";
+"Stop Short Break" = "சிறிய இடைவேளையை முடிக்கவும்";
+"Stop Long Break" = "நீண்ட இடைவேளையை முடிக்கவும்";
+"Long break next" = "அடுத்து நீண்ட இடைவேளை";
+"Starts a new cycle" = "புதிய சுற்று தொடங்கும்";
+"Snooze Short Break" = "சிறிய இடைவேளையை ஒத்திவைக்கவும்";
+"Snooze Long Break" = "நீண்ட இடைவேளையை ஒத்திவைக்கவும்";
+"Back in %@" = "%@ கழித்து மீண்டும் தொடங்கும்";
+"Waits for working hours" = "வேலை நேரம் வரை காத்திருக்கும்";
+"Snooze Short Break For" = "சிறிய இடைவேளையை ஒத்திவைக்கும் காலம்";
+"Snooze Long Break For" = "நீண்ட இடைவேளையை ஒத்திவைக்கும் காலம்";
+"Restart Timer" = "டைமரை மீண்டும் தொடங்கவும்";
+"Settings…" = "அமைப்புகள்…";
+"Quit bradipo" = "bradipo-விலிருந்து வெளியேறு";
+"Starting work interval" = "வேலை நேரம் தொடங்குகிறது";
+"starting work interval" = "வேலை நேரம் தொடங்குகிறது";
+"%@ remaining" = "மீதமுள்ள நேரம் %@";
+"Pause reminders until" = "இந்த நேரம் வரை நினைவூட்டல்களை நிறுத்தவும்";
+"Pause" = "இடைநிறுத்து";
+"Cancel" = "ரத்துசெய்";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "சிறிய இடைவேளை முடிந்தது";
+"Long break over" = "நீண்ட இடைவேளை முடிந்தது";
+
+/* The banner during a break */
+
+"Break reminder" = "இடைவேளை நினைவூட்டல்";
+"Drag an edge or corner to resize. Drag the center to move." = "அளவை மாற்ற விளிம்பையோ மூலையையோ இழுக்கவும். நகர்த்த நடுப்பகுதியை இழுக்கவும்.";
+"Snooze %@" = "%@ ஒத்திவை";
+"Snooze" = "ஒத்திவை";
+"Stop" = "முடி";
+"Snooze for another length" = "வேறு கால அளவுக்கு ஒத்திவைக்கவும்";
+"Snooze for" = "ஒத்திவைக்கும் காலம்";
+"End short break" = "சிறிய இடைவேளையை முடிக்கவும்";
+"End long break" = "நீண்ட இடைவேளையை முடிக்கவும்";
+"Snooze for %@" = "%@ ஒத்திவைக்கவும்";
+"Snooze until working hours" = "வேலை நேரம் வரை ஒத்திவைக்கவும்";
+
+/* Lengths */
+
+"%@ sec" = "%@ வி";
+"%@ min" = "%@ நிமி";
+"%@ min %@ sec" = "%@ நிமி %@ வி";
+"min" = "நிமி";
+"sec" = "வி";
+"Enter a length from 0:01 to 99:59." = "0:01 முதல் 99:59 வரையிலான கால அளவை உள்ளிடவும்.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "அறையைச் சுற்றி நடந்து வாருங்கள்";
+"Look into the distance and blink slowly" = "தூரத்தில் பார்த்து மெதுவாகக் கண் சிமிட்டுங்கள்";
+"March in place at a comfortable pace" = "நின்ற இடத்திலேயே வசதியான வேகத்தில் நடை போடுங்கள்";
+"Lift one knee at a time while seated" = "அமர்ந்தபடியே முழங்கால்களை மாறி மாறி உயர்த்துங்கள்";
+"Take an easy walk away from your desk" = "மேசையை விட்டு எழுந்து நிதானமாக நடந்து வாருங்கள்";
+"Walk down the hall and back" = "நடைபாதையின் முனை வரை நடந்து திரும்புங்கள்";
+"Head outside for a short walk" = "வெளியே சென்று சிறிது நேரம் நடந்து வாருங்கள்";
+"Move your arms and legs to a favorite song" = "பிடித்த பாடலின் தாளத்துக்கேற்ப கைகளையும் கால்களையும் அசையுங்கள்";
+
+/* The macOS alert sounds, using their English names because macOS has no sound names in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "அமைப்புகள்";
+"Search" = "தேடல்";
+"Rhythm" = "இடைவேளை முறை";
+"Working Hours" = "வேலை அட்டவணை";
+"Break Screen" = "இடைவேளைத் திரை";
+"Sounds" = "ஒலிகள்";
+"Automation" = "தானியக்கம்";
+"Meetings" = "சந்திப்புகள்";
+"Apps" = "செயலிகள்";
+"General" = "பொது";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "சிறிய இடைவேளையின் நீளம்";
+"Long breaks" = "நீண்ட இடைவேளைகள்";
+"Turn off to take only short breaks." = "சிறிய இடைவேளைகளை மட்டும் எடுக்க இதை அணைக்கவும்.";
+"Long break length" = "நீண்ட இடைவேளையின் நீளம்";
+"Short breaks before a long break" = "நீண்ட இடைவேளைக்கு முன் சிறிய இடைவேளைகள்";
+"Snooze length" = "ஒத்திவைக்கும் காலம்";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "ஒத்திவைத்த இடைவேளை கணக்கில் சேராது. தேர்ந்தெடுத்த நேரத்திற்குப் பிறகு அதே வகை இடைவேளை வரும்.";
+"Remind only during working hours" = "வேலை நேரத்தில் மட்டும் நினைவூட்டு";
+"Outside them, no break comes due, and the countdown waits at its full length." = "வேலை நேரத்திற்கு வெளியே இடைவேளை வராது. டைமர் தனது தொடக்க நேரத்திலேயே காத்திருக்கும்.";
+"Days and hours" = "நாட்களும் நேரங்களும்";
+"Show the break banner" = "இடைவேளைப் பட்டையைக் காட்டு";
+"Without it, a break shows only the border glow." = "இதை அணைத்தால் இடைவேளையின் போது திரையின் விளிம்பில் மட்டும் ஒளி தெரியும்.";
+"Banner size and position" = "பட்டையின் அளவும் இடமும்";
+"Drag the banner during a break to move or resize it." = "இடைவேளையின் போது பட்டையை இழுத்து நகர்த்தலாம் அல்லது அதன் அளவை மாற்றலாம்.";
+"Short break phrases" = "சிறிய இடைவேளைச் செய்திகள்";
+"One per line. Each short break shows one of them at random in the banner." = "வரிக்கு ஒரு செய்தி. ஒவ்வொரு சிறிய இடைவேளையிலும் இவற்றில் ஒன்று சீரற்ற முறையில் தேர்ந்தெடுக்கப்பட்டுப் பட்டையில் தெரியும்.";
+"Long break phrases" = "நீண்ட இடைவேளைச் செய்திகள்";
+"One per line. Each long break shows one of them at random in the banner." = "வரிக்கு ஒரு செய்தி. ஒவ்வொரு நீண்ட இடைவேளையிலும் இவற்றில் ஒன்று சீரற்ற முறையில் தேர்ந்தெடுக்கப்பட்டுப் பட்டையில் தெரியும்.";
+"Accent color" = "சிறப்பு நிறம்";
+"Colors the border glow and the banner." = "விளிம்பின் ஒளிக்கும் பட்டைக்கும் இந்த நிறம் பயன்படும்.";
+"Border glow intensity" = "விளிம்பு ஒளியின் செறிவு";
+"Previews on every display while you drag. At 0% the border disappears." = "இழுக்கும்போது எல்லாத் திரைகளிலும் மாற்றம் தெரியும். 0% என்றால் விளிம்பு ஒளி மறையும்.";
+"Show breaks in screen sharing" = "திரையைப் பகிரும்போது இடைவேளைகளைக் காட்டு";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "திரைப் பதிவுகளுக்கும் திரைப்பிடிப்புகளுக்கும் இது பொருந்தும். சில செயலிகளில் இடைவேளைகள் எப்படியும் பதிவாகலாம்.";
+"Play a sound when a break starts" = "இடைவேளை தொடங்கும்போது ஒலி எழுப்பு";
+"Not when you start the break yourself." = "நீங்களே இடைவேளையைத் தொடங்கும்போது ஒலிக்காது.";
+"Play a sound when a break ends" = "இடைவேளை முடிந்ததும் ஒலி எழுப்பு";
+"Only after a break that runs its full length." = "இடைவேளை முழு நேரமும் நீடித்தால் மட்டுமே ஒலிக்கும்.";
+"Run a script when a break starts" = "இடைவேளை தொடங்கும்போது ஸ்கிரிப்டை இயக்கு";
+"Run a script when a break ends" = "இடைவேளை முடிந்ததும் ஸ்கிரிப்டை இயக்கு";
+"Run a shortcut when a break starts" = "இடைவேளை தொடங்கும்போது குறுக்குவழியை இயக்கு";
+"Run a shortcut when a break ends" = "இடைவேளை முடிந்ததும் குறுக்குவழியை இயக்கு";
+"Also when you start the break yourself." = "நீங்களே இடைவேளையைத் தொடங்கும்போதும் இயங்கும்.";
+"Also when you stop or snooze the break, or time away ends it." = "இடைவேளையை முடித்தாலும், ஒத்திவைத்தாலும், நீங்கள் விலகிச் சென்றதால் அது முடிந்தாலும் இயங்கும்.";
+"Defer breaks during meetings" = "சந்திப்புகளின்போது இடைவேளைகளை ஒத்திவை";
+"A break that comes due waits while another app uses the microphone." = "இடைவேளைக்கான நேரம் வந்தாலும் மற்றொரு செயலி மைக்ரோஃபோனைப் பயன்படுத்தும்வரை இடைவேளை காத்திருக்கும்.";
+"Camera holds breaks" = "கேமரா பயன்பாட்டில் இருந்தால் இடைவேளைகளை ஒத்திவை";
+"Turn off to let only the microphone hold breaks." = "மைக்ரோஃபோன் பயன்பாட்டை மட்டும் கணக்கில் கொள்ள இதை அணைக்கவும்.";
+"Ignored apps" = "புறக்கணிக்கப்படும் செயலிகள்";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "இந்தச் செயலிகள் மைக்ரோஃபோனைப் பயன்படுத்தினாலும் இடைவேளைகள் தள்ளிப்போகாது. இந்த விலக்கு கேமராவுக்குப் பொருந்தாது.";
+"Apps that hold breaks" = "இடைவேளைகளைத் தள்ளிப்போடும் செயலிகள்";
+"A break that comes due waits while one of them is in front." = "இந்தச் செயலிகளில் ஒன்று முன்புலத்தில் இருந்தால் இடைவேளைக்கான நேரம் வந்தாலும் அது காத்திருக்கும்.";
+"Launch at login" = "உள்நுழையும்போது திற";
+"Show the countdown in the menu bar" = "மெனு பட்டையில் மீதமுள்ள நேரத்தைக் காட்டு";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "இது அணைந்திருந்தால் அந்த இடத்தில் ஸ்லாத் தோன்றும். “இடைவேளைக்கு முன்” என்பது முந்தைய ஒரு நிமிடத்தைக் குறிக்கும்.";
+"Version" = "பதிப்பு";
+"Updates" = "புதுப்பிப்புகள்";
+"bradipo never checks on its own." = "bradipo தானாகப் புதுப்பிப்புகளைத் தேடாது.";
+"Source code" = "மூலக் குறியீடு";
+
+/* The controls of the settings */
+
+"Custom" = "விருப்ப அளவு";
+"%@, minutes" = "%@, நிமிடங்கள்";
+"%@, seconds" = "%@, விநாடிகள்";
+"Day off" = "விடுமுறை";
+"Add hours to %@" = "வேலை நேரம் சேர்: %@";
+"Add hours" = "வேலை நேரம் சேர்";
+"%@, block %@, start" = "%@, நேரப் பகுதி %@, தொடக்கம்";
+"%@, block %@, end" = "%@, நேரப் பகுதி %@, முடிவு";
+"Remove %@ block %@" = "%@, நேரப் பகுதி %@ நீக்கு";
+"Remove these hours" = "இந்த நேரப் பகுதியை நீக்கு";
+"to" = "முதல்";
+"Lasts 24 hours." = "24 மணி நேரம் நீடிக்கும்.";
+"Ends the next day." = "அடுத்த நாள் முடியும்.";
+"Reset on All Displays" = "எல்லாத் திரைகளிலும் மீட்டமை";
+"Restore Mist Blue" = "பனிமூட்ட நீல நிறத்தை மீட்டமை";
+"%@, sound" = "%@, ஒலி";
+"Choose…" = "தேர்ந்தெடு…";
+"%@, choose a file" = "%@, கோப்பைத் தேர்ந்தெடு";
+"%@, remove the file" = "%@, கோப்பை நீக்கு";
+"Remove the file" = "கோப்பை நீக்கு";
+"Choose" = "தேர்ந்தெடு";
+"The file is missing." = "கோப்பு கிடைக்கவில்லை.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "கோப்பை இயக்க முடியாது. Terminal-இல் அந்தக் கோப்புக்கு chmod +x கட்டளையை இயக்கவும்.";
+"%@, shortcut" = "%@, குறுக்குவழி";
+"None" = "ஏதுமில்லை";
+"The shortcut is missing." = "குறுக்குவழி கிடைக்கவில்லை.";
+"Add App…" = "செயலியைச் சேர்…";
+"Add App to %@" = "%@ பட்டியலில் செயலியைச் சேர்";
+"Add" = "சேர்";
+"Using the microphone" = "மைக்ரோஃபோனைப் பயன்படுத்துகின்றன";
+"No apps are using the microphone" = "எந்தச் செயலியும் மைக்ரோஃபோனைப் பயன்படுத்தவில்லை";
+"Approve in System Settings…" = "கணினி அமைப்புகளில் அனுமதி…";
+"Always" = "எப்போதும்";
+"Near and during breaks" = "இடைவேளைக்கு முன்பும் இடைவேளையின்போதும்";
+"Never" = "ஒருபோதும் வேண்டாம்";
+"Check for Updates…" = "புதுப்பிப்புகளைத் தேடு…";
+"Commit" = "கமிட்";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "நீண்ட இடைவேளை வருவதற்கு முன்";
+"Long break frequency" = "நீண்ட இடைவேளைகளின் இடைவெளி";
+"Postpone" = "ஒத்திவை";
+"Delay" = "தாமதம்";
+"Later" = "பிறகு";
+"Schedule" = "அட்டவணை";
+"Blocks" = "நேரப் பகுதிகள்";
+"Start" = "தொடக்கம்";
+"End" = "முடிவு";
+"Time" = "நேரம்";
+"Weekdays" = "வார நாட்கள்";
+"Weekends" = "வார இறுதி";
+"Banner text" = "பட்டையின் உரை";
+"Message" = "செய்தி";
+"Suggestions" = "பரிந்துரைகள்";
+"Ideas" = "யோசனைகள்";
+"Exercises" = "பயிற்சிகள்";
+"Default color" = "இயல்புநிலை நிறம்";
+"Play Sound When Breaks Start" = "இடைவேளை தொடங்கும்போது ஒலி எழுப்பு";
+"Play Sound When Breaks End" = "இடைவேளை முடிந்ததும் ஒலி எழுப்பு";
+"Shell" = "ஷெல்";
+"Command" = "கட்டளை";
+"Program" = "நிரல்";
+"Executable" = "இயக்கக்கூடிய கோப்பு";
+"Hook" = "ஹூக்";
+"Shortcuts" = "குறுக்குவழிகள்";
+"Siri Shortcuts" = "Siri குறுக்குவழிகள்";
+"Automator" = "Automator";
+"Microphone" = "மைக்ரோஃபோன்";
+"Camera" = "கேமரா";
+"Desk View" = "மேசைக் காட்சி";
+"Virtual camera" = "மெய்நிகர் கேமரா";
+"Webcam" = "வலைக்கேமரா";
+"Microphone only" = "மைக்ரோஃபோன் மட்டும்";
+"Add App" = "செயலியைச் சேர்";
+"Games" = "விளையாட்டுகள்";
+"In front" = "முன்புலத்தில்";
+"Icon" = "சின்னம்";
+"Sloth" = "ஸ்லாத்";
+"Hide" = "மறை";
+"About bradipo" = "bradipo பற்றி";
+"Check for Updates" = "புதுப்பிப்புகளைத் தேடு";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "புதுப்பிப்புகளைத் தேடுகிறது…";
+"bradipo %@ is available" = "bradipo %@ கிடைக்கிறது";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "உங்களிடம் உள்ள பதிப்பு %@. மீண்டும் திறந்தால் டைமர் புதிதாகத் தொடங்கும். காலவரையின்றி இடைநிறுத்திய நினைவூட்டல்கள் மீண்டும் தொடங்கும். குறிப்பிட்ட நேரம் வரை இடைநிறுத்தியிருந்தால் அது தொடரும்.";
+"Install and Relaunch" = "நிறுவி மீண்டும் திற";
+"Installing bradipo %@…" = "bradipo %@ நிறுவப்படுகிறது…";
+"bradipo is up to date" = "bradipo புதுப்பித்த நிலையில் உள்ளது";
+"You have version %@." = "உங்களிடம் உள்ள பதிப்பு %@.";
+"OK" = "சரி";
+"Update installed" = "புதுப்பிப்பு நிறுவப்பட்டது";
+"Quit bradipo and open it again. %@" = "bradipo-விலிருந்து வெளியேறி மீண்டும் திறக்கவும். %@";
+"Couldn’t update bradipo" = "bradipo-வைப் புதுப்பிக்க முடியவில்லை";
+"Open Releases Page" = "வெளியீடுகள் பக்கத்தைத் திற";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub வழங்கிய HTTP நிலைக் குறியீடு %@. பிறகு மீண்டும் முயலவும்.";
+"The latest release has an unexpected tag, “%@”." = "சமீபத்திய வெளியீட்டின் குறிச்சொல் “%@” எதிர்பார்த்த வடிவத்தில் இல்லை.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "bradipo %@ கிடைக்கிறது. அதை வெளியீடுகள் பக்கத்திலிருந்து நிறுவ வேண்டும்.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "bradipo-வின் இந்தப் பிரதியை மாற்ற முடியவில்லை. செயலியை மூடவும். Finder மூலம் உங்கள் முகப்புக் கோப்புறையிலுள்ள Applications போன்ற, உங்களால் மாற்றக்கூடிய ஒரு கோப்புறைக்கு நகலெடுக்கவும். பிறகு புதிய பிரதியைத் திறக்கவும்.";
+"The download is incomplete or damaged." = "பதிவிறக்கம் முழுமையடையவில்லை அல்லது கோப்பு சேதமடைந்துள்ளது.";
+"The downloaded archive couldn’t be extracted." = "பதிவிறக்கிய காப்பகத்தைப் பிரித்தெடுக்க முடியவில்லை.";
+"The downloaded app’s code signature isn’t valid." = "பதிவிறக்கிய செயலியின் குறியீட்டுக் கையொப்பம் செல்லுபடியாகாது.";
+"The downloaded app isn’t the expected version of bradipo." = "பதிவிறக்கிய செயலி எதிர்பார்த்த bradipo பதிப்பு அல்ல.";
+"The update requires macOS %@ or later." = "இந்தப் புதுப்பிப்புக்கு macOS %@ அல்லது அதற்குப் பிந்தைய பதிப்பு தேவை.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ ஏற்கெனவே நிறுவப்பட்டுள்ளது. bradipo-விலிருந்து வெளியேறி மீண்டும் திறக்கவும்.";
+"macOS didn’t let bradipo replace itself: %@." = "bradipo தனது பிரதியை மாற்ற macOS அனுமதிக்கவில்லை: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "bradipo தனது பிரதியை மாற்ற macOS அனுமதிக்கவில்லை: %@. System Settings > Privacy & Security > App Management பகுதியில் bradipo-வுக்கு அனுமதி உள்ளதா எனப் பார்க்கவும்.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "உள்நுழையும்போது திறக்கும் அமைப்பை மாற்ற முடியவில்லை";
+"Open Login Items…" = "உள்நுழைவு உருப்படிகளைத் திற…";

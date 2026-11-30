@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Darba posms";
+"Short break" = "Īsais pārtraukums";
+"Long break" = "Garais pārtraukums";
+"Short break snoozed" = "Īsais pārtraukums atlikts";
+"Long break snoozed" = "Garais pārtraukums atlikts";
+"%@ · %@ left" = "%@ · atlicis %@";
+"Short break due · %@" = "Laiks īsajam pārtraukumam · %@";
+"Long break due · %@" = "Laiks garajam pārtraukumam · %@";
+"Paused · Mac is away" = "Apturēts · Mac netiek lietots";
+"Camera in use" = "Kamera tiek lietota";
+"Mic in use" = "Mikrofons tiek lietots";
+"%@ is using the mic" = "%@ lieto mikrofonu";
+"%@ is in front" = "%@ ir priekšplānā";
+"Outside working hours" = "Ārpus darba laika";
+"Outside working hours · Back at %@" = "Ārpus darba laika · atsākas plkst. %@";
+"Outside working hours · Back tomorrow at %@" = "Ārpus darba laika · atsākas rīt plkst. %@";
+"Outside working hours · Back %@ at %@" = "Ārpus darba laika · atsākšana: %@, plkst. %@";
+"Outside working hours · Back %@ at %@ (date)" = "Ārpus darba laika · atsākšana: %@, plkst. %@";
+"Reminders paused" = "Atgādinājumi apturēti";
+"Reminders paused until %@" = "Atgādinājumi apturēti līdz plkst. %@";
+"Reminders paused until tomorrow at %@" = "Atgādinājumi atsāksies rīt plkst. %@";
+"Reminders paused until %@ at %@" = "Atgādinājumi atsāksies: %@, plkst. %@";
+"Reminders paused until %@ at %@ (date)" = "Atgādinājumi atsāksies: %@, plkst. %@";
+"Resume Reminders" = "Atsākt atgādinājumus";
+"Pause Reminders" = "Apturēt atgādinājumus";
+"For 30 Minutes" = "Uz 30 minūtēm";
+"For 1 Hour" = "Uz 1 stundu";
+"For 2 Hours" = "Uz 2 stundām";
+"For 4 Hours" = "Uz 4 stundām";
+"Until…" = "Līdz…";
+"Indefinitely" = "Uz nenoteiktu laiku";
+"Take a Short Break" = "Sākt īso pārtraukumu";
+"Take a Long Break" = "Sākt garo pārtraukumu";
+"Stop Short Break" = "Beigt īso pārtraukumu";
+"Stop Long Break" = "Beigt garo pārtraukumu";
+"Long break next" = "Nākamais būs garais pārtraukums";
+"Starts a new cycle" = "Sākas jauns cikls";
+"Snooze Short Break" = "Atlikt īso pārtraukumu";
+"Snooze Long Break" = "Atlikt garo pārtraukumu";
+"Back in %@" = "Atkal pēc %@";
+"Waits for working hours" = "Gaida darba laika sākumu";
+"Snooze Short Break For" = "Atlikt īso pārtraukumu uz";
+"Snooze Long Break For" = "Atlikt garo pārtraukumu uz";
+"Restart Timer" = "Sākt taimeri no jauna";
+"Settings…" = "Iestatījumi…";
+"Quit bradipo" = "Aizvērt bradipo";
+"Starting work interval" = "Sākas darba posms";
+"starting work interval" = "sākas darba posms";
+"%@ remaining" = "Atlikušais laiks: %@";
+"Pause reminders until" = "Apturēt atgādinājumus līdz";
+"Pause" = "Apturēt";
+"Cancel" = "Atcelt";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "Īsais pārtraukums beidzies";
+"Long break over" = "Garais pārtraukums beidzies";
+
+/* The banner during a break */
+
+"Break reminder" = "Atgādinājums par pārtraukumu";
+"Drag an edge or corner to resize. Drag the center to move." = "Velciet malu vai stūri, lai mainītu izmēru. Velciet aiz vidus, lai pārvietotu.";
+"Snooze %@" = "Atlikt uz %@";
+"Snooze" = "Atlikt";
+"Stop" = "Beigt";
+"Snooze for another length" = "Izvēlēties citu atlikšanas ilgumu";
+"Snooze for" = "Atlikt uz";
+"End short break" = "Beigt īso pārtraukumu";
+"End long break" = "Beigt garo pārtraukumu";
+"Snooze for %@" = "Atlikt uz %@";
+"Snooze until working hours" = "Atlikt līdz darba laika sākumam";
+
+/* Lengths */
+
+"%@ sec" = "%@ s";
+"%@ min" = "%@ min";
+"%@ min %@ sec" = "%@ min %@ s";
+"min" = "min";
+"sec" = "s";
+"Enter a length from 0:01 to 99:59." = "Ievadiet ilgumu no 0:01 līdz 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Pastaigājiet pa istabu";
+"Look into the distance and blink slowly" = "Paskatieties tālumā un lēni pamirkšķiniet acis";
+"March in place at a comfortable pace" = "Soļojiet uz vietas sev ērtā tempā";
+"Lift one knee at a time while seated" = "Sēžot pamīšus paceliet ceļus";
+"Take an easy walk away from your desk" = "Piecelieties no galda un mierīgi pastaigājieties";
+"Walk down the hall and back" = "Aizejiet līdz gaiteņa galam un atpakaļ";
+"Head outside for a short walk" = "Izejiet ārā īsā pastaigā";
+"Move your arms and legs to a favorite song" = "Kustiniet rokas un kājas iemīļotas dziesmas ritmā";
+
+/* The macOS alert sounds, using their English names because macOS has no sound names in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "Iestatījumi";
+"Search" = "Meklēt";
+"Rhythm" = "Ritms";
+"Working Hours" = "Darba laiks";
+"Break Screen" = "Pārtraukuma ekrāns";
+"Sounds" = "Skaņas";
+"Automation" = "Automatizācija";
+"Meetings" = "Sapulces";
+"Apps" = "Lietotnes";
+"General" = "Vispārīgi";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Īsā pārtraukuma ilgums";
+"Long breaks" = "Garie pārtraukumi";
+"Turn off to take only short breaks." = "Izslēdziet, ja vēlaties tikai īsos pārtraukumus.";
+"Long break length" = "Garā pārtraukuma ilgums";
+"Short breaks before a long break" = "Īso pārtraukumu skaits pirms garā";
+"Snooze length" = "Atlikšanas ilgums";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Atlikts pārtraukums netiek ieskaitīts. Pēc norādītā laika atkal pienāk tāda paša veida pārtraukums.";
+"Remind only during working hours" = "Atgādināt tikai darba laikā";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Ārpus darba laika pārtraukumi nesākas un taimeris gaida ar pilnu darba posma ilgumu.";
+"Days and hours" = "Dienas un stundas";
+"Show the break banner" = "Rādīt pārtraukuma joslu";
+"Without it, a break shows only the border glow." = "Ja josla ir izslēgta, pārtraukuma laikā redzams tikai mirdzums gar ekrāna malām.";
+"Banner size and position" = "Joslas izmērs un novietojums";
+"Drag the banner during a break to move or resize it." = "Pārtraukuma laikā velciet joslu, lai to pārvietotu vai mainītu tās izmēru.";
+"Short break phrases" = "Īso pārtraukumu teksti";
+"One per line. Each short break shows one of them at random in the banner." = "Viens teksts katrā rindā. Katrā īsajā pārtraukumā joslā parādās nejauši izvēlēts teksts.";
+"Long break phrases" = "Garo pārtraukumu teksti";
+"One per line. Each long break shows one of them at random in the banner." = "Viens teksts katrā rindā. Katrā garajā pārtraukumā joslā parādās nejauši izvēlēts teksts.";
+"Accent color" = "Akcenta krāsa";
+"Colors the border glow and the banner." = "Nosaka joslas un malu mirdzuma krāsu.";
+"Border glow intensity" = "Malu mirdzuma stiprums";
+"Previews on every display while you drag. At 0% the border disappears." = "Velkot slīdni, izmaiņas redzamas visos ekrānos. Pie 0% mirdzums pazūd.";
+"Show breaks in screen sharing" = "Rādīt pārtraukumus, kopīgojot ekrānu";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Attiecas arī uz ierakstiem un ekrānuzņēmumiem. Dažas ekrāna tveršanas lietotnes var parādīt pārtraukumus jebkurā gadījumā.";
+"Play a sound when a break starts" = "Atskaņot skaņu pārtraukuma sākumā";
+"Not when you start the break yourself." = "Skaņa neatskan, ja pats sākat pārtraukumu.";
+"Play a sound when a break ends" = "Atskaņot skaņu pārtraukuma beigās";
+"Only after a break that runs its full length." = "Tikai tad, ja pārtraukums ildzis visu paredzēto laiku.";
+"Run a script when a break starts" = "Palaist skriptu pārtraukuma sākumā";
+"Run a script when a break ends" = "Palaist skriptu pārtraukuma beigās";
+"Run a shortcut when a break starts" = "Palaist saīsni pārtraukuma sākumā";
+"Run a shortcut when a break ends" = "Palaist saīsni pārtraukuma beigās";
+"Also when you start the break yourself." = "Arī tad, ja pats sākat pārtraukumu.";
+"Also when you stop or snooze the break, or time away ends it." = "Arī tad, ja pārtraukumu beidzat vai atliekat, vai tas beidzas jūsu prombūtnes dēļ.";
+"Defer breaks during meetings" = "Atlikt pārtraukumus sapulču laikā";
+"A break that comes due waits while another app uses the microphone." = "Kad pienāk pārtraukuma laiks, tas nogaida, kamēr cita lietotne izmanto mikrofonu.";
+"Camera holds breaks" = "Atlikt pārtraukumus, ja izmanto kameru";
+"Turn off to let only the microphone hold breaks." = "Izslēdziet, lai pārtraukumus atliktu tikai mikrofona lietošanas laikā.";
+"Ignored apps" = "Ignorētās lietotnes";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Šīs lietotnes var izmantot mikrofonu, neaizkavējot pārtraukumus. Izņēmums neattiecas uz kameru.";
+"Apps that hold breaks" = "Lietotnes, kas aizkavē pārtraukumus";
+"A break that comes due waits while one of them is in front." = "Ja kāda no šīm lietotnēm ir priekšplānā, paredzētais pārtraukums nogaida.";
+"Launch at login" = "Palaist, piesakoties sistēmā";
+"Show the countdown in the menu bar" = "Rādīt atlikušo laiku izvēļņu joslā";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Citādi tā vietā redzams sliņķis. “Pirms pārtraukuma” nozīmē pēdējo minūti pirms tā.";
+"Version" = "Versija";
+"Updates" = "Atjauninājumi";
+"bradipo never checks on its own." = "bradipo pats nemeklē atjauninājumus.";
+"Source code" = "Pirmkods";
+
+/* The controls of the settings */
+
+"Custom" = "Pielāgots";
+"%@, minutes" = "%@, minūtes";
+"%@, seconds" = "%@, sekundes";
+"Day off" = "Brīvdiena";
+"Add hours to %@" = "Pievienot darba laiku: %@";
+"Add hours" = "Pievienot darba laiku";
+"%@, block %@, start" = "%@, %@. posms, sākums";
+"%@, block %@, end" = "%@, %@. posms, beigas";
+"Remove %@ block %@" = "%@, noņemt %@. posmu";
+"Remove these hours" = "Noņemt šo laika posmu";
+"to" = "līdz";
+"Lasts 24 hours." = "Ilgst 24 stundas.";
+"Ends the next day." = "Beidzas nākamajā dienā.";
+"Reset on All Displays" = "Atiestatīt visos ekrānos";
+"Restore Mist Blue" = "Atjaunot miglas zilo krāsu";
+"%@, sound" = "%@, skaņa";
+"Choose…" = "Izvēlēties…";
+"%@, choose a file" = "%@, izvēlēties failu";
+"%@, remove the file" = "%@, noņemt failu";
+"Remove the file" = "Noņemt failu";
+"Choose" = "Izvēlēties";
+"The file is missing." = "Fails nav atrasts.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "Fails nav izpildāms. Terminālī piešķiriet failam izpildes tiesības ar chmod +x.";
+"%@, shortcut" = "%@, saīsne";
+"None" = "Nav";
+"The shortcut is missing." = "Saīsne nav atrasta.";
+"Add App…" = "Pievienot lietotni…";
+"Add App to %@" = "Pievienot lietotni sarakstam “%@”";
+"Add" = "Pievienot";
+"Using the microphone" = "Izmanto mikrofonu";
+"No apps are using the microphone" = "Neviena lietotne neizmanto mikrofonu";
+"Approve in System Settings…" = "Atļaut sistēmas iestatījumos…";
+"Always" = "Vienmēr";
+"Near and during breaks" = "Pirms pārtraukuma un tā laikā";
+"Never" = "Nekad";
+"Check for Updates…" = "Meklēt atjauninājumus…";
+"Commit" = "Git komits";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Garais pārtraukums pēc";
+"Long break frequency" = "Garo pārtraukumu biežums";
+"Postpone" = "Atlikt";
+"Delay" = "Aizkavēt";
+"Later" = "Vēlāk";
+"Schedule" = "Grafiks";
+"Blocks" = "Posmi";
+"Start" = "Sākums";
+"End" = "Beigas";
+"Time" = "Laiks";
+"Weekdays" = "Darbdienas";
+"Weekends" = "Nedēļas nogales";
+"Banner text" = "Joslas teksts";
+"Message" = "Ziņojums";
+"Suggestions" = "Ieteikumi";
+"Ideas" = "Idejas";
+"Exercises" = "Vingrinājumi";
+"Default color" = "Noklusējuma krāsa";
+"Play Sound When Breaks Start" = "Atskaņot skaņu pārtraukuma sākumā";
+"Play Sound When Breaks End" = "Atskaņot skaņu pārtraukuma beigās";
+"Shell" = "Čaula";
+"Command" = "Komanda";
+"Program" = "Programma";
+"Executable" = "Izpildfails";
+"Hook" = "Āķis";
+"Shortcuts" = "Saīsnes";
+"Siri Shortcuts" = "Siri saīsnes";
+"Automator" = "Automator";
+"Microphone" = "Mikrofons";
+"Camera" = "Kamera";
+"Desk View" = "Galda skats";
+"Virtual camera" = "Virtuālā kamera";
+"Webcam" = "Tīmekļkamera";
+"Microphone only" = "Tikai mikrofons";
+"Add App" = "Pievienot lietotni";
+"Games" = "Spēles";
+"In front" = "Priekšplānā";
+"Icon" = "Ikona";
+"Sloth" = "Sliņķis";
+"Hide" = "Paslēpt";
+"About bradipo" = "Par bradipo";
+"Check for Updates" = "Meklēt atjauninājumus";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Meklē atjauninājumus…";
+"bradipo %@ is available" = "Pieejama bradipo versija %@";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Jūsu versija ir %@. Pēc atkārtotas palaišanas taimeris sākas no jauna un uz nenoteiktu laiku apturētie atgādinājumi atsākas. Pauze ar norādītu beigu laiku turpinās.";
+"Install and Relaunch" = "Instalēt un palaist no jauna";
+"Installing bradipo %@…" = "Instalē bradipo %@…";
+"bradipo is up to date" = "bradipo ir atjaunināts";
+"You have version %@." = "Jūsu versija ir %@.";
+"OK" = "Labi";
+"Update installed" = "Atjauninājums instalēts";
+"Quit bradipo and open it again. %@" = "Aizveriet bradipo un atveriet to no jauna. %@";
+"Couldn’t update bradipo" = "Neizdevās atjaunināt bradipo";
+"Open Releases Page" = "Atvērt laidienu lapu";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub atbildēja ar HTTP statusa kodu %@. Vēlāk mēģiniet vēlreiz.";
+"The latest release has an unexpected tag, “%@”." = "Jaunākajam laidienam ir neparedzēta atzīme “%@”.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "Pieejama bradipo versija %@. Tā jāinstalē no laidienu lapas.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "Šo bradipo kopiju nevar aizstāt. Aizveriet to un ar Finder iekopējiet mapē, kuru varat mainīt, piemēram, savas mājas mapes apakšmapē Applications. Pēc tam atveriet jauno kopiju.";
+"The download is incomplete or damaged." = "Lejupielādētais fails ir nepilnīgs vai bojāts.";
+"The downloaded archive couldn’t be extracted." = "Lejupielādēto arhīvu neizdevās atspiest.";
+"The downloaded app’s code signature isn’t valid." = "Lejupielādētās lietotnes koda paraksts nav derīgs.";
+"The downloaded app isn’t the expected version of bradipo." = "Lejupielādētā lietotne nav paredzētā bradipo versija.";
+"The update requires macOS %@ or later." = "Atjauninājumam nepieciešama macOS %@ vai jaunāka versija.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ jau ir instalēts. Aizveriet bradipo un atveriet to no jauna.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS neļāva lietotnei bradipo aizstāt savu kopiju: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS neļāva lietotnei bradipo aizstāt savu kopiju: %@. Pārbaudiet, vai sadaļā System Settings > Privacy & Security > App Management lietotnei bradipo ir atļauja.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "Neizdevās mainīt palaišanu, piesakoties sistēmā";
+"Open Login Items…" = "Atvērt pieteikšanās vienumus…";

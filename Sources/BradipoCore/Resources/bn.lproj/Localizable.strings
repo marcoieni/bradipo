@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "কাজের সময়";
+"Short break" = "ছোট বিরতি";
+"Long break" = "দীর্ঘ বিরতি";
+"Short break snoozed" = "ছোট বিরতি পিছিয়ে দেওয়া হয়েছে";
+"Long break snoozed" = "দীর্ঘ বিরতি পিছিয়ে দেওয়া হয়েছে";
+"%@ · %@ left" = "%@ · আর %@ বাকি";
+"Short break due · %@" = "ছোট বিরতির সময় হয়েছে · %@";
+"Long break due · %@" = "দীর্ঘ বিরতির সময় হয়েছে · %@";
+"Paused · Mac is away" = "স্থগিত · Mac ব্যবহার হচ্ছে না";
+"Camera in use" = "ক্যামেরা ব্যবহৃত হচ্ছে";
+"Mic in use" = "মাইক্রোফোন ব্যবহৃত হচ্ছে";
+"%@ is using the mic" = "%@ মাইক্রোফোন ব্যবহার করছে";
+"%@ is in front" = "%@ সামনে খোলা আছে";
+"Outside working hours" = "কাজের সময়ের বাইরে";
+"Outside working hours · Back at %@" = "কাজের সময়ের বাইরে · আবার শুরু %@";
+"Outside working hours · Back tomorrow at %@" = "কাজের সময়ের বাইরে · আবার শুরু আগামীকাল %@";
+"Outside working hours · Back %@ at %@" = "কাজের সময়ের বাইরে · আবার শুরু %@, %@";
+"Outside working hours · Back %@ at %@ (date)" = "কাজের সময়ের বাইরে · আবার শুরু %@, %@";
+"Reminders paused" = "অনুস্মারক স্থগিত আছে";
+"Reminders paused until %@" = "%@ পর্যন্ত অনুস্মারক স্থগিত";
+"Reminders paused until tomorrow at %@" = "আগামীকাল %@ পর্যন্ত অনুস্মারক স্থগিত";
+"Reminders paused until %@ at %@" = "%@, %@ পর্যন্ত অনুস্মারক স্থগিত";
+"Reminders paused until %@ at %@ (date)" = "%@, %@ পর্যন্ত অনুস্মারক স্থগিত";
+"Resume Reminders" = "অনুস্মারক আবার চালু করুন";
+"Pause Reminders" = "অনুস্মারক স্থগিত করুন";
+"For 30 Minutes" = "৩০ মিনিটের জন্য";
+"For 1 Hour" = "১ ঘণ্টার জন্য";
+"For 2 Hours" = "২ ঘণ্টার জন্য";
+"For 4 Hours" = "৪ ঘণ্টার জন্য";
+"Until…" = "এই সময় পর্যন্ত…";
+"Indefinitely" = "অনির্দিষ্টকালের জন্য";
+"Take a Short Break" = "ছোট বিরতি নিন";
+"Take a Long Break" = "দীর্ঘ বিরতি নিন";
+"Stop Short Break" = "ছোট বিরতি শেষ করুন";
+"Stop Long Break" = "দীর্ঘ বিরতি শেষ করুন";
+"Long break next" = "এরপর দীর্ঘ বিরতি";
+"Starts a new cycle" = "নতুন চক্র শুরু হবে";
+"Snooze Short Break" = "ছোট বিরতি পিছিয়ে দিন";
+"Snooze Long Break" = "দীর্ঘ বিরতি পিছিয়ে দিন";
+"Back in %@" = "%@ পরে আবার শুরু";
+"Waits for working hours" = "কাজের সময় শুরু হলে ফিরবে";
+"Snooze Short Break For" = "ছোট বিরতি যতক্ষণ পেছাবেন";
+"Snooze Long Break For" = "দীর্ঘ বিরতি যতক্ষণ পেছাবেন";
+"Restart Timer" = "টাইমার আবার শুরু করুন";
+"Settings…" = "সেটিংস…";
+"Quit bradipo" = "bradipo বন্ধ করুন";
+"Starting work interval" = "কাজের সময় শুরু হচ্ছে";
+"starting work interval" = "কাজের সময় শুরু হচ্ছে";
+"%@ remaining" = "%@ বাকি";
+"Pause reminders until" = "এই সময় পর্যন্ত অনুস্মারক স্থগিত রাখুন";
+"Pause" = "স্থগিত করুন";
+"Cancel" = "বাতিল";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@। %@";
+"Short break over" = "ছোট বিরতি শেষ";
+"Long break over" = "দীর্ঘ বিরতি শেষ";
+
+/* The banner during a break */
+
+"Break reminder" = "বিরতির অনুস্মারক";
+"Drag an edge or corner to resize. Drag the center to move." = "আকার বদলাতে কোনো ধার বা কোণ টানুন। সরাতে মাঝখানে ধরে টানুন।";
+"Snooze %@" = "%@ পেছান";
+"Snooze" = "পেছান";
+"Stop" = "শেষ করুন";
+"Snooze for another length" = "অন্য সময়ের জন্য পেছান";
+"Snooze for" = "যতক্ষণ পেছাবেন";
+"End short break" = "ছোট বিরতি শেষ করুন";
+"End long break" = "দীর্ঘ বিরতি শেষ করুন";
+"Snooze for %@" = "%@ সময়ের জন্য পেছান";
+"Snooze until working hours" = "কাজের সময় পর্যন্ত পেছান";
+
+/* Lengths */
+
+"%@ sec" = "%@ সে";
+"%@ min" = "%@ মি";
+"%@ min %@ sec" = "%@ মি %@ সে";
+"min" = "মি";
+"sec" = "সে";
+"Enter a length from 0:01 to 99:59." = "0:01 থেকে 99:59-এর মধ্যে একটি সময় লিখুন।";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "ঘরের মধ্যে একটু হেঁটে নিন";
+"Look into the distance and blink slowly" = "দূরে তাকিয়ে ধীরে ধীরে চোখের পাতা ফেলুন";
+"March in place at a comfortable pace" = "স্বচ্ছন্দ গতিতে একই জায়গায় দাঁড়িয়ে পা চালান";
+"Lift one knee at a time while seated" = "বসে থেকে একবারে একটি হাঁটু তুলুন";
+"Take an easy walk away from your desk" = "ডেস্ক থেকে উঠে একটু হেঁটে আসুন";
+"Walk down the hall and back" = "করিডরের শেষ পর্যন্ত হেঁটে ফিরে আসুন";
+"Head outside for a short walk" = "একটু হাঁটতে বাইরে যান";
+"Move your arms and legs to a favorite song" = "প্রিয় কোনো গানের তালে হাত-পা নাড়ুন";
+
+/* The macOS alert sounds, using their English names because macOS has no sound names in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "সেটিংস";
+"Search" = "খুঁজুন";
+"Rhythm" = "বিরতির ছন্দ";
+"Working Hours" = "কাজের সময়সূচি";
+"Break Screen" = "বিরতির পর্দা";
+"Sounds" = "শব্দ";
+"Automation" = "স্বয়ংক্রিয় কাজ";
+"Meetings" = "মিটিং";
+"Apps" = "অ্যাপ";
+"General" = "সাধারণ";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "ছোট বিরতির দৈর্ঘ্য";
+"Long breaks" = "দীর্ঘ বিরতি";
+"Turn off to take only short breaks." = "শুধু ছোট বিরতি নিতে এটি বন্ধ করুন।";
+"Long break length" = "দীর্ঘ বিরতির দৈর্ঘ্য";
+"Short breaks before a long break" = "দীর্ঘ বিরতির আগে ছোট বিরতির সংখ্যা";
+"Snooze length" = "কতক্ষণ পেছাবেন";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "পিছিয়ে দেওয়া বিরতি গণনায় ধরা হয় না। নির্ধারিত সময় পরে একই ধরনের বিরতি ফিরে আসে।";
+"Remind only during working hours" = "শুধু কাজের সময় মনে করান";
+"Outside them, no break comes due, and the countdown waits at its full length." = "কাজের সময়ের বাইরে বিরতির ডাক আসে না। কাউন্টডাউন শুরুর সময়েই থেমে থাকে।";
+"Days and hours" = "দিন ও সময়";
+"Show the break banner" = "বিরতির ব্যানার দেখান";
+"Without it, a break shows only the border glow." = "এটি বন্ধ থাকলে বিরতির সময় শুধু পর্দার ধারে আভা দেখা যায়।";
+"Banner size and position" = "ব্যানারের আকার ও অবস্থান";
+"Drag the banner during a break to move or resize it." = "বিরতির সময় ব্যানারটি টেনে সরান বা তার আকার বদলান।";
+"Short break phrases" = "ছোট বিরতির বার্তা";
+"One per line. Each short break shows one of them at random in the banner." = "প্রতি লাইনে একটি করে লিখুন। প্রতিটি ছোট বিরতিতে ব্যানারে যেকোনো একটি বার্তা দেখানো হবে।";
+"Long break phrases" = "দীর্ঘ বিরতির বার্তা";
+"One per line. Each long break shows one of them at random in the banner." = "প্রতি লাইনে একটি করে লিখুন। প্রতিটি দীর্ঘ বিরতিতে ব্যানারে যেকোনো একটি বার্তা দেখানো হবে।";
+"Accent color" = "বিশেষ রং";
+"Colors the border glow and the banner." = "পর্দার ধারের আভা ও ব্যানারে এই রং দেখা যায়।";
+"Border glow intensity" = "ধারের আভার তীব্রতা";
+"Previews on every display while you drag. At 0% the border disappears." = "টানার সময় সব পর্দায় পরিবর্তন দেখা যাবে। 0% হলে আভা আর দেখা যায় না।";
+"Show breaks in screen sharing" = "স্ক্রিন শেয়ার করার সময় বিরতি দেখান";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "রেকর্ডিং ও স্ক্রিনশটেও প্রযোজ্য। কিছু অ্যাপে এটি বন্ধ থাকলেও বিরতি দেখা যেতে পারে।";
+"Play a sound when a break starts" = "বিরতি শুরু হলে শব্দ বাজান";
+"Not when you start the break yourself." = "নিজে বিরতি শুরু করলে শব্দ বাজবে না।";
+"Play a sound when a break ends" = "বিরতি শেষ হলে শব্দ বাজান";
+"Only after a break that runs its full length." = "বিরতির পুরো সময় শেষ হলেই বাজবে।";
+"Run a script when a break starts" = "বিরতি শুরু হলে স্ক্রিপ্ট চালান";
+"Run a script when a break ends" = "বিরতি শেষ হলে স্ক্রিপ্ট চালান";
+"Run a shortcut when a break starts" = "বিরতি শুরু হলে শর্টকাট চালান";
+"Run a shortcut when a break ends" = "বিরতি শেষ হলে শর্টকাট চালান";
+"Also when you start the break yourself." = "নিজে বিরতি শুরু করলেও চলবে।";
+"Also when you stop or snooze the break, or time away ends it." = "বিরতি শেষ করলে, পিছিয়ে দিলে বা আপনি সরে যাওয়ায় বিরতি শেষ হলেও চলবে।";
+"Defer breaks during meetings" = "মিটিং চলাকালে বিরতি পেছান";
+"A break that comes due waits while another app uses the microphone." = "অন্য অ্যাপ মাইক্রোফোন ব্যবহার করলে বিরতির সময় হলেও সেটি অপেক্ষা করবে।";
+"Camera holds breaks" = "ক্যামেরা চালু থাকলে বিরতি পেছান";
+"Turn off to let only the microphone hold breaks." = "শুধু মাইক্রোফোন ব্যবহারের সময় বিরতি পেছাতে এটি বন্ধ করুন।";
+"Ignored apps" = "উপেক্ষিত অ্যাপ";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "এই অ্যাপগুলি মাইক্রোফোন ব্যবহার করলেও বিরতি পিছোবে না। ক্যামেরার ক্ষেত্রে এই ছাড় প্রযোজ্য নয়।";
+"Apps that hold breaks" = "যেসব অ্যাপ বিরতি পেছায়";
+"A break that comes due waits while one of them is in front." = "এই অ্যাপগুলির কোনোটি সামনে খোলা থাকলে বিরতি অপেক্ষা করবে।";
+"Launch at login" = "লগইনের সময় চালু করুন";
+"Show the countdown in the menu bar" = "মেনু বারে কাউন্টডাউন দেখান";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "বন্ধ থাকলে তার জায়গায় স্লথ দেখা যায়। বিরতির ঠিক আগে বলতে আগের এক মিনিট বোঝায়।";
+"Version" = "সংস্করণ";
+"Updates" = "আপডেট";
+"bradipo never checks on its own." = "bradipo নিজে থেকে আপডেট খোঁজে না।";
+"Source code" = "সোর্স কোড";
+
+/* The controls of the settings */
+
+"Custom" = "নিজের পছন্দমতো";
+"%@, minutes" = "%@, মিনিট";
+"%@, seconds" = "%@, সেকেন্ড";
+"Day off" = "ছুটির দিন";
+"Add hours to %@" = "কাজের সময় যোগ করুন: %@";
+"Add hours" = "সময় যোগ করুন";
+"%@, block %@, start" = "%@, সময়সীমা %@, শুরু";
+"%@, block %@, end" = "%@, সময়সীমা %@, শেষ";
+"Remove %@ block %@" = "%@, সময়সীমা %@ সরান";
+"Remove these hours" = "এই সময়সীমা সরান";
+"to" = "থেকে";
+"Lasts 24 hours." = "২৪ ঘণ্টা স্থায়ী হয়।";
+"Ends the next day." = "পরের দিন শেষ হয়।";
+"Reset on All Displays" = "সব পর্দায় আগের অবস্থায় ফেরান";
+"Restore Mist Blue" = "কুয়াশা নীল রং ফেরান";
+"%@, sound" = "%@, শব্দ";
+"Choose…" = "বেছে নিন…";
+"%@, choose a file" = "%@, ফাইল বেছে নিন";
+"%@, remove the file" = "%@, ফাইল সরান";
+"Remove the file" = "ফাইলটি সরান";
+"Choose" = "বেছে নিন";
+"The file is missing." = "ফাইলটি পাওয়া যাচ্ছে না।";
+"The file isn't executable. Run chmod +x on it in Terminal." = "ফাইলটি চালানো যায় না। টার্মিনালে ফাইলটির জন্য chmod +x চালান।";
+"%@, shortcut" = "%@, শর্টকাট";
+"None" = "কোনোটিই নয়";
+"The shortcut is missing." = "শর্টকাটটি পাওয়া যাচ্ছে না।";
+"Add App…" = "অ্যাপ যোগ করুন…";
+"Add App to %@" = "এখানে অ্যাপ যোগ করুন: %@";
+"Add" = "যোগ করুন";
+"Using the microphone" = "মাইক্রোফোন ব্যবহার করছে";
+"No apps are using the microphone" = "কোনো অ্যাপ মাইক্রোফোন ব্যবহার করছে না";
+"Approve in System Settings…" = "সিস্টেম সেটিংসে অনুমতি দিন…";
+"Always" = "সব সময়";
+"Near and during breaks" = "বিরতির ঠিক আগে ও বিরতির সময়";
+"Never" = "কখনো নয়";
+"Check for Updates…" = "আপডেট খুঁজুন…";
+"Commit" = "কমিট";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "যতক্ষণ পরে দীর্ঘ বিরতি";
+"Long break frequency" = "দীর্ঘ বিরতি কত ঘন ঘন হবে";
+"Postpone" = "পিছিয়ে দিন";
+"Delay" = "বিলম্ব";
+"Later" = "পরে";
+"Schedule" = "সময়সূচি";
+"Blocks" = "সময়সীমা";
+"Start" = "শুরু";
+"End" = "শেষ";
+"Time" = "সময়";
+"Weekdays" = "কর্মদিবস";
+"Weekends" = "সাপ্তাহিক ছুটি";
+"Banner text" = "ব্যানারের লেখা";
+"Message" = "বার্তা";
+"Suggestions" = "পরামর্শ";
+"Ideas" = "ধারণা";
+"Exercises" = "ব্যায়াম";
+"Default color" = "ডিফল্ট রং";
+"Play Sound When Breaks Start" = "বিরতি শুরু হলে শব্দ বাজান";
+"Play Sound When Breaks End" = "বিরতি শেষ হলে শব্দ বাজান";
+"Shell" = "শেল";
+"Command" = "কমান্ড";
+"Program" = "প্রোগ্রাম";
+"Executable" = "এক্সিকিউটেবল";
+"Hook" = "হুক";
+"Shortcuts" = "শর্টকাট";
+"Siri Shortcuts" = "Siri শর্টকাট";
+"Automator" = "Automator";
+"Microphone" = "মাইক্রোফোন";
+"Camera" = "ক্যামেরা";
+"Desk View" = "ডেস্ক ভিউ";
+"Virtual camera" = "ভার্চুয়াল ক্যামেরা";
+"Webcam" = "ওয়েবক্যাম";
+"Microphone only" = "শুধু মাইক্রোফোন";
+"Add App" = "অ্যাপ যোগ করুন";
+"Games" = "গেম";
+"In front" = "সামনে খোলা";
+"Icon" = "আইকন";
+"Sloth" = "স্লথ";
+"Hide" = "লুকান";
+"About bradipo" = "bradipo সম্পর্কে";
+"Check for Updates" = "আপডেট খুঁজুন";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "আপডেট খোঁজা হচ্ছে…";
+"bradipo %@ is available" = "bradipo %@ পাওয়া যাচ্ছে";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "আপনার সংস্করণ %@। অ্যাপ আবার খুললে টাইমার নতুন করে শুরু হবে এবং অনির্দিষ্টকালের জন্য স্থগিত অনুস্মারক চালু হবে। নির্দিষ্ট সময়ের জন্য স্থগিত থাকলে তা বহাল থাকবে।";
+"Install and Relaunch" = "ইনস্টল করে আবার খুলুন";
+"Installing bradipo %@…" = "bradipo %@ ইনস্টল হচ্ছে…";
+"bradipo is up to date" = "bradipo হালনাগাদ আছে";
+"You have version %@." = "আপনার সংস্করণ %@।";
+"OK" = "ঠিক আছে";
+"Update installed" = "আপডেট ইনস্টল হয়েছে";
+"Quit bradipo and open it again. %@" = "bradipo বন্ধ করে আবার খুলুন। %@";
+"Couldn’t update bradipo" = "bradipo আপডেট করা যায়নি";
+"Open Releases Page" = "রিলিজ পৃষ্ঠা খুলুন";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub থেকে HTTP স্ট্যাটাস %@ এসেছে। পরে আবার চেষ্টা করুন।";
+"The latest release has an unexpected tag, “%@”." = "সর্বশেষ রিলিজের ট্যাগটি অপ্রত্যাশিত: “%@”।";
+"bradipo %@ is available, but you need to install it from the Releases page." = "bradipo %@ পাওয়া যাচ্ছে। এটি রিলিজ পৃষ্ঠা থেকে ইনস্টল করতে হবে।";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "bradipo-এর এই কপিটি প্রতিস্থাপন করা যাচ্ছে না। অ্যাপটি বন্ধ করুন। Finder দিয়ে এটি এমন কোনো ফোল্ডারে কপি করুন যেখানে আপনি পরিবর্তন করতে পারেন, যেমন আপনার হোম ফোল্ডারের Applications। তারপর নতুন কপিটি খুলুন।";
+"The download is incomplete or damaged." = "ডাউনলোডটি অসম্পূর্ণ বা ক্ষতিগ্রস্ত।";
+"The downloaded archive couldn’t be extracted." = "ডাউনলোড করা আর্কাইভ থেকে ফাইলগুলি বের করা যায়নি।";
+"The downloaded app’s code signature isn’t valid." = "ডাউনলোড করা অ্যাপটির কোড স্বাক্ষর বৈধ নয়।";
+"The downloaded app isn’t the expected version of bradipo." = "ডাউনলোড করা অ্যাপটি bradipo-এর প্রত্যাশিত সংস্করণ নয়।";
+"The update requires macOS %@ or later." = "এই আপডেটের জন্য macOS %@ বা তার পরের সংস্করণ প্রয়োজন।";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ ইতিমধ্যে ইনস্টল করা আছে। bradipo বন্ধ করে আবার খুলুন।";
+"macOS didn’t let bradipo replace itself: %@." = "macOS bradipo-কে নিজের কপি প্রতিস্থাপনের অনুমতি দেয়নি: %@।";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS bradipo-কে নিজের কপি প্রতিস্থাপনের অনুমতি দেয়নি: %@। System Settings > Privacy & Security > App Management-এ bradipo-র অনুমতি আছে কি না দেখুন।";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "লগইনের সময় চালু করার সেটিং বদলানো যায়নি";
+"Open Login Items…" = "লগইন আইটেম খুলুন…";
