@@ -665,11 +665,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     /// Ask for the keyboard during the menu action, while macOS is handling the user's selection. Plain
-    /// `activate()` can leave it with the previous app on a keyboard selection. Defer only the window so the
-    /// menu highlight clears before Settings appears.
-    @objc private func showSettings() {
+    /// `activate()` can leave it with the previous app on a keyboard selection. Defer the window until
+    /// the menu highlight clears.
+    private func presentAfterMenuCloses(_ action: Selector) {
         NSApp.activate(ignoringOtherApps: true)
-        perform(#selector(presentSettings), with: nil, afterDelay: 0, inModes: [.default])
+        perform(action, with: nil, afterDelay: 0, inModes: [.default])
+    }
+
+    @objc private func showSettings() {
+        presentAfterMenuCloses(#selector(presentSettings))
     }
 
     @objc private func presentSettings() {
@@ -707,10 +711,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc private func choosePauseEnd() {
-        // Ask for the keyboard as the action starts, then show the alert after the menu returns so that the
-        // countdown isn't left highlighted. A choice made with the keyboard in the open menu still isn't granted.
-        NSApp.activate()
-        perform(#selector(askForPauseEnd), with: nil, afterDelay: 0, inModes: [.default])
+        presentAfterMenuCloses(#selector(askForPauseEnd))
     }
 
     @objc private func askForPauseEnd() {
@@ -919,7 +920,7 @@ extension NSWindow {
     /// menu-bar app's request to activate, so the window is ordered front anyway,
     /// and moves to the active Space, since macOS doesn't switch Spaces for an app
     /// it doesn't activate. The Settings… menu item asks to activate as its action
-    /// starts, before this runs, as `showSettings()` explains.
+    /// starts, before this runs, as `presentAfterMenuCloses` explains.
     @MainActor func presentFromMenuBar() {
         collectionBehavior.insert(.moveToActiveSpace)
         makeKeyAndOrderFront(nil)
