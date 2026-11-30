@@ -599,7 +599,7 @@ private final class BreakCountdown {
 }
 
 private struct ScreenGlow: View {
-    @AppStorage(DefaultsKey.accentColor) private var accent = BreakAccent.green
+    @AppStorage(DefaultsKey.accentColor) private var accent = BreakAccent.mistBlue
     let intensity: BorderGlowIntensity
 
     var body: some View {
@@ -632,7 +632,7 @@ private struct BreakCard: View {
     /// The coordinate space that buttons are measured in: the whole card's, whatever scale the label is drawn at.
     /// It's read where the buttons are measured, which isn't on the main actor.
     private nonisolated static let space = "card"
-    @AppStorage(DefaultsKey.accentColor) private var accent = BreakAccent.green
+    @AppStorage(DefaultsKey.accentColor) private var accent = BreakAccent.mistBlue
     @Environment(\.colorSchemeContrast) private var contrast
     private let cream = Color(red: 0.97, green: 0.96, blue: 0.89)
     /// The blue behind the sloth in the app icon, as in scripts/make-icon.swift. The sloth's face is cream, so it would

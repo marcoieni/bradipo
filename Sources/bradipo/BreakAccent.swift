@@ -1,11 +1,13 @@
 import SwiftUI
 
 struct BreakAccent: RawRepresentable, Equatable {
-    static let green = Self(rawValue: 0x85C7AD)
+    static let mistBlue = Self(rawValue: 0x92B4CA)
+    /// Keep the original banner shades for people who saved the former green accent.
+    private static let green = Self(rawValue: 0x85C7AD)
     let rawValue: Int
 
     init(rawValue: Int) {
-        self.rawValue = (0...0xFFFFFF).contains(rawValue) ? rawValue : Self.green.rawValue
+        self.rawValue = (0...0xFFFFFF).contains(rawValue) ? rawValue : Self.mistBlue.rawValue
     }
 
     init?(color: NSColor) {
@@ -25,7 +27,8 @@ struct BreakAccent: RawRepresentable, Equatable {
     var glow: Color { Color(nsColor: color) }
 
     var background: Color {
-        self == .green ? Color(red: 0.12, green: 0.19, blue: 0.16) : glow.mix(with: .black, by: 0.80)
+        if self == .green { return Color(red: 0.12, green: 0.19, blue: 0.16) }
+        return glow.mix(with: .black, by: self == .mistBlue ? 0.60 : 0.80)
     }
 
     var divider: Color {

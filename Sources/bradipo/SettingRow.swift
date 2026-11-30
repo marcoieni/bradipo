@@ -914,12 +914,12 @@ private struct PhrasesEditor: View {
 }
 
 private struct AccentPicker: View {
-    @AppStorage(DefaultsKey.accentColor) private var accent = BreakAccent.green
+    @AppStorage(DefaultsKey.accentColor) private var accent = BreakAccent.mistBlue
 
     var body: some View {
         LabeledContent {
-            Button(String(bradipo: "Restore Default Green")) { accent = .green }
-                .disabled(accent == .green)
+            Button(String(bradipo: "Restore Mist Blue")) { accent = .mistBlue }
+                .disabled(accent == .mistBlue)
             ColorPicker(Setting.accentColor.title(), selection: Binding { accent.glow } set: { color in
                 if let color = BreakAccent(color: NSColor(color)) { accent = color }
             }, supportsOpacity: false)

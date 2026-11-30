@@ -13,7 +13,7 @@ enum DefaultsKey {
     /// they're `BreakPhrases.initialText(for:)`. Saved empty, they leave the banner saying which kind of break it is.
     static let shortBreakPhrases = "shortBreakPhrases"
     static let longBreakPhrases = "longBreakPhrases"
-    /// The raw value of `BreakAccent`. Absent until a color is chosen, which leaves the accent green.
+    /// The raw value of `BreakAccent`. Absent until a color is chosen, which leaves the accent mist blue.
     static let accentColor = "accentColor"
     /// How strong the border glow is, from 0 to 1. Absent until the slider moves, which leaves `BorderGlowIntensity`
     /// at its default.
