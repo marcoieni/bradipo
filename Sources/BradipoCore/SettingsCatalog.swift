@@ -99,7 +99,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .workingHours: ["Schedule", "Blocks", "Start", "End", "Time", "Weekdays", "Weekends", "Day off"]
         case .bannerPlacement: ["Reset on All Displays"]
         case .shortBreakPhrases, .longBreakPhrases: ["Banner text", "Message", "Suggestions", "Ideas", "Exercises"]
-        case .accentColor: ["Restore Default Green"]
+        case .accentColor: ["Restore Mist Blue", "Default color"]
         case .startSound: ["Play Sound When Breaks Start"]
         case .endSound: ["Play Sound When Breaks End"]
         // What the button says, and other words for a script and for what it's for.

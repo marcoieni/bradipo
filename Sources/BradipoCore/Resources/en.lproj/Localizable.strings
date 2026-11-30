@@ -244,7 +244,7 @@
 "Lasts 24 hours." = "Lasts 24 hours.";
 "Ends the next day." = "Ends the next day.";
 "Reset on All Displays" = "Reset on All Displays";
-"Restore Default Green" = "Restore Default Green";
+"Restore Mist Blue" = "Restore Mist Blue";
 /* The name of a setting, such as "Play a sound when a break starts", for VoiceOver to read with its pop-up. */
 "%@, sound" = "%@, sound";
 "Choose…" = "Choose…";
@@ -297,6 +297,7 @@
 "Suggestions" = "Suggestions";
 "Ideas" = "Ideas";
 "Exercises" = "Exercises";
+"Default color" = "Default color";
 "Play Sound When Breaks Start" = "Play Sound When Breaks Start";
 "Play Sound When Breaks End" = "Play Sound When Breaks End";
 "Shell" = "Shell";
