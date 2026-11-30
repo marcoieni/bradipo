@@ -128,7 +128,11 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .menuBarCountdown: MenuBarCountdown.allCases.map { $0.title(in: locale) }
         default: []
         }
-        return keywords.map { String(bradipo: $0, locale: locale) } + names
+        // Keep a button in the results as someone types its ellipsis one period at a time.
+        return keywords.flatMap { key in
+            let label = String(bradipo: key, locale: locale)
+            return label.contains("…") ? [label, label.replacingOccurrences(of: "…", with: "...")] : [label]
+        } + names
     }
 
     /// Shown under the title where the title alone doesn't say what the setting does, in the language of `locale`.

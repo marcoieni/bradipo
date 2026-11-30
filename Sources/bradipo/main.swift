@@ -1,17 +1,14 @@
 import AppKit
 import BradipoCore
 
-final class BradipoApplication: NSApplication {
-    // AppKit can keep the Mac's layout direction when only bradipo is set to Persian or Urdu.
-    // Menus and windows should follow the language of their labels in that case.
-    private let readsRightToLeft = Locale.interface.language.characterDirection == .rightToLeft
-
-    override var userInterfaceLayoutDirection: NSUserInterfaceLayoutDirection {
-        readsRightToLeft ? .rightToLeft : super.userInterfaceLayoutDirection
-    }
+final class RightToLeftApplication: NSApplication {
+    // AppKit also reads this property on a background thread when preparing an alert's icon.
+    nonisolated override var userInterfaceLayoutDirection: NSUserInterfaceLayoutDirection { .rightToLeft }
 }
 
-let application = BradipoApplication.shared
+// AppKit can keep the Mac's layout direction when only bradipo is set to Persian or Urdu.
+let application = Locale.interface.language.characterDirection == .rightToLeft
+    ? RightToLeftApplication.shared : NSApplication.shared
 let delegate = AppDelegate()
 application.setActivationPolicy(.accessory)
 application.delegate = delegate

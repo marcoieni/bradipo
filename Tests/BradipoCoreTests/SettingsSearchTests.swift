@@ -173,6 +173,13 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(SettingsSearch.results(for: "Piliin", in: filipino).settings.map(\.place.setting) == [.startScript, .endScript])
 }
 
+@Test func typingThreePeriodsFindsButtonsWithAnEllipsis() {
+    for suffix in [".", "..", "..."] {
+        #expect(SettingsSearch.results(for: "Check for Updates" + suffix).settings.map(\.place.setting) == [.updates])
+    }
+    #expect(SettingsSearch.results(for: "Add App...").settings.map(\.place.setting) == [.ignoredApps, .appsHoldingBreaks])
+}
+
 @Test func aCompleteSwedishTitleShowsTheCorrectBreakLength() throws {
     // Accent folding also finds “lång” in “Längd”, so both length settings match every word.
     let title = "Längd på lång paus"
@@ -373,6 +380,40 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(hit.place.section == .workingHours)
     let title = hit.place.title(in: turkish)
     #expect(hit.matches.map { String(title[$0]) } == ["Çalışma"])
+}
+
+@Test func aTurkishSearchMatchesTheUppercaseOfDottedI() throws {
+    let turkish = Locale(identifier: "tr_TR")
+    let result = SettingsSearch.results(for: "RİTİM", in: turkish)
+    #expect(result.preview == .init(section: .rhythm))
+    let hit = try #require(result.sections.first)
+    let title = hit.place.title(in: turkish)
+    #expect(hit.matches.map { String(title[$0]) } == ["Ritim"])
+    // The capital İ in the text also finds its lowercase i, while ı belongs to a different letter.
+    let found = SettingsSearch.search("i", in: ["ısı", "İzmir"], locale: turkish) { $0 }
+    #expect(found.map(\.item) == ["İzmir"])
+    #expect(found.first?.matches.map { String("İzmir"[$0]) } == ["İ"])
+}
+
+@Test func aPastedTurkishDottedIIsDistinctFromDotlessI() {
+    let turkish = Locale(identifier: "tr")
+    // Pasted text can spell İ with two scalars. It should match its lowercase and leave dotless I out.
+    let hits = SettingsSearch.search("I\u{307}", in: ["Işık", "Ritim"], locale: turkish) { $0 }
+    #expect(hits.map(\.item) == ["Ritim"])
+    let title = "I\u{307}zmir"
+    let later = SettingsSearch.search("zmir", in: [title], locale: turkish) { $0 }
+    #expect(later.first?.matches.map { String(title[$0]) } == ["zmir"])
+}
+
+@Test func aPastedTurkishDottedIPreservesTheRankOfOtherAccents() {
+    let turkish = Locale(identifier: "tr")
+    let titles = ["ic depolar", "I\u{307}ç mekan"]
+    // Both spellings of İÇ should prefer the title with ç, even when that title is decomposed too.
+    for query in ["İÇ", "I\u{307}Ç"] {
+        let hits = SettingsSearch.search(query, in: titles, locale: turkish) { $0 }
+        #expect(hits.map(\.item) == [titles[1], titles[0]])
+        #expect(hits.first?.matches.map { String(titles[1][$0]) } == ["I\u{307}ç"])
+    }
 }
 
 @Test func thaiSearchFindsWordsWithoutSpaces() throws {
