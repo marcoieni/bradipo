@@ -93,11 +93,6 @@ final class BreakOverlay: NSObject {
         CATransaction.flush()
     }
 
-    func canResetBanners() -> Bool {
-        let frames = NSScreen.screens.reduce(into: [String: CGRect]()) { $0[$1.bannerDisplayID] = $1.visibleFrame }
-        return BreakCardPlacement.canReset(visibleFrames: frames) { titleCardSize }
-    }
-
     func resetBanners() {
         BreakCardPlacement.resetAll()
         NotificationCenter.default.post(name: .bannerPlacementChanged, object: nil)
@@ -175,32 +170,6 @@ final class BreakOverlay: NSObject {
         }
     }
 
-    /// The natural size of the banner that names a short break, with a countdown of four characters such as 0:20.
-    /// A saved size is that banner's, whatever a break shows. It's one banner for every break, because the banner of a
-    /// long break, or of a break of 10 minutes or more, has another width. Measuring the banner of the break at hand
-    /// would give those breaks another scale. For the same reason, it names the break in English, whatever bradipo's
-    /// language: "Pausa breve" is wider than "Short break", so a banner resized in English would come back smaller in
-    /// Italian. Nothing it shows changes, so it's measured once.
-    ///
-    /// It's measured without its buttons, which make a banner at least as wide as they are. Sizes saved before the
-    /// banner had buttons are that narrower banner's, so they keep the scale they were dragged to.
-    private lazy var titleCardSize: CGSize = {
-        // Between breaks, the countdown shows the length of the next one: a short break of 20 seconds here.
-        let timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
-        let title = BreakCountdown(timer: timer, phrase: BreakKind.short.title(in: Locale(identifier: "en")))
-        return makeCard(countdown: title, showsButtons: false).fittingSize
-    }()
-
-    private func makeCard(countdown: BreakCountdown, showsButtons: Bool = true) -> CardHostingView {
-        let card = CardHostingView(rootView: BreakCard(countdown: countdown, pointer: CardPointer(),
-                                                       showsButtons: showsButtons, onEndBreak: onEndBreak,
-                                                       onSnoozeBreak: onSnoozeBreak))
-        card.onClick = { [weak self, weak card] button in
-            if let card { self?.clicked(button, on: card) }
-        }
-        return card
-    }
-
     private func clicked(_ button: BreakCardPointer.Button, on card: CardHostingView) {
         switch button {
         case .stop: onEndBreak()
@@ -244,10 +213,14 @@ final class BreakOverlay: NSObject {
     @objc private var worksWhenModal: Bool { true }
 
     private func makeBanner(on screen: NSScreen, countdown: BreakCountdown) -> ReminderPanel {
-        let card = makeCard(countdown: countdown)
+        let card = CardHostingView(rootView: BreakCard(countdown: countdown, pointer: CardPointer(),
+                                                       onEndBreak: onEndBreak, onSnoozeBreak: onSnoozeBreak))
+        card.onClick = { [weak self, weak card] button in
+            if let card { self?.clicked(button, on: card) }
+        }
         let size = card.fittingSize
         let placement = BreakCardPlacement(displayID: screen.bannerDisplayID, visibleFrame: screen.visibleFrame,
-                                           cardSize: size, titleCardSize: titleCardSize)
+                                           cardSize: size)
         card.placement = placement
         card.sizingOptions = []
         card.rootView.naturalSize = size
@@ -624,8 +597,6 @@ private final class GlowHostingView: NSHostingView<ScreenGlow> {
 private struct BreakCard: View {
     let countdown: BreakCountdown
     let pointer: CardPointer
-    /// Off for the card that's only measured, as the title card. See `BreakOverlay.titleCardSize`.
-    var showsButtons = true
     let onEndBreak: () -> Void
     let onSnoozeBreak: (TimeInterval?) -> Void
     var naturalSize: CGSize?
@@ -729,7 +700,7 @@ private struct BreakCard: View {
                         .lineLimit(2)
                 }
                 .opacity(pointer.state.isOver ? 0 : 1)
-                if showsButtons { buttons.opacity(pointer.state.isOver ? 1 : 0) }
+                buttons.opacity(pointer.state.isOver ? 1 : 0)
             }
             .animation(.easeOut(duration: 0.18), value: pointer.state.isOver)
             Rectangle()
