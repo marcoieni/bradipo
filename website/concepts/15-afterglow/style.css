@@ -1,0 +1,50 @@
+:root {
+  --paper:#211d27;
+  --ink:#f7ecdf;
+  --muted:#d2c2be;
+  --accent:#f4bd99;
+  --line:#5e505b;
+  --panel:#322a35;
+  --on-accent:#2c2026;
+  --display-font:"Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --body-font:"DM Sans", -apple-system, system-ui, sans-serif;
+}
+.glow-scene { color:#fff6e8; position:relative; isolation:isolate; background-color:#39304a; background-image:linear-gradient(90deg, #211c32d1 0%, #211c329c 33%, #211c320a 68%),url("assets/dusk.jpg"); background-size:cover; background-position:center, 50% 56%; }
+.glow-nav, .glow-hero, .glow-rhythm { width:min(89%,1210px); margin-inline:auto; }
+.glow-nav { display:flex; justify-content:space-between; align-items:center; min-height:82px; border-bottom:1px solid #fff3; }
+.glow-nav a { color:#fff7ed; text-decoration:none; }
+.glow-brand { display:inline-flex; align-items:center; gap:9px; font:500 2rem/1 var(--display-font); letter-spacing:-.025em; }
+.glow-brand img { filter:invert(97%) sepia(6%) saturate(485%); }
+.glow-nav nav { display:flex; align-items:center; gap:clamp(17px,3vw,40px); font-size:.96rem; font-weight:550; }
+.glow-nav nav a:hover { text-decoration:underline; text-underline-offset:.35em; }
+.glow-hero { padding:clamp(57px,7.8vw,130px) 0 clamp(58px,7.8vw,130px); }
+.glow-hero h1 { font:400 clamp(4.4rem,8.4vw,8.8rem)/.87 var(--display-font); letter-spacing:-.028em; margin:0; color:#fff8e9; }
+.glow-hero h1 em { font-style:italic; color:#ffe6c9; }
+.glow-hero p { color:#fff3e5; margin:clamp(20px,2.1vw,30px) 0; max-width:32ch; font-size:clamp(1.05rem,1.4vw,1.32rem); line-height:1.55; text-shadow:0 1px 5px #251426; }
+.glow-cta { display:inline-flex; padding:13px 22px; background:#fff0d9; color:#2c202e; text-decoration:none; border-radius:30px; font-weight:650; }
+.glow-cta:hover { background:#fff9ee; }
+.glow-rhythm { margin-block:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:clamp(20px,3vw,40px) 0; }
+.glow-rhythm > div { display:flex; align-items:baseline; gap:12px; justify-content:center; border-right:1px solid var(--line); }
+.glow-rhythm > div:last-child { border:0; }
+.glow-rhythm dt { color:var(--muted); font-size:clamp(.85rem,1.1vw,1rem); }
+.glow-rhythm dd { margin:0; color:#f8d2b2; font:400 clamp(1.8rem,3vw,2.7rem)/1 var(--display-font); letter-spacing:-.025em; white-space:nowrap; }
+.glow-rhythm dd span { font-size:.62em; font-style:italic; }
+#features { background:#2b2530; }
+#features .feature { border-top:1px solid #8a6e78; padding-top:18px; }
+.content-section h2, .content-section .feature h3 { font-family:var(--display-font); font-weight:400; letter-spacing:-.023em; }
+.content-section .feature h3 { font-size:1.65rem; }
+#author { background:#352a34; }
+#install { background:#312632; }
+.site-footer { background:#1b181e; }
+@media(max-width:680px) {
+  .glow-nav { min-height:65px; }
+  .glow-hero { padding-block:62px 80px; }
+  .glow-scene { background-position:50%,62% center; background-image:linear-gradient(90deg,#211c32c4,#211c324a 75%),url("assets/dusk.jpg"); }
+  .glow-rhythm > div { flex-direction:column; gap:6px; justify-content:flex-start; padding-left:14px; }
+  .glow-rhythm > div:first-child { padding-left:0; }
+  .glow-rhythm dt { font-size:.78rem; }
+}
+@media(max-width:400px) {
+  .glow-nav nav { gap:12px; font-size:.84rem; }
+  .glow-brand { font-size:1.62rem; gap:4px; }
+}

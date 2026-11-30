@@ -1,0 +1,52 @@
+:root {
+  --paper: #f7f8f5;
+  --ink: #263d40;
+  --muted: #435b60;
+  --accent: #30595f;
+  --line: #c9d4d1;
+  --panel: #e7efeb;
+  --on-accent: #fff;
+  --body-font: "Avenir Next", Avenir, Arial, sans-serif;
+  --display-font: "Instrument Serif", Georgia, serif;
+}
+.sw-cover {
+  min-height: clamp(640px, 54vw, 850px);
+  background: linear-gradient(180deg, #f8f6f0 1%, rgb(249 247 242 / .9) 22%, rgb(249 247 242 / .66) 42%, rgb(249 247 242 / .07) 68%), url("assets/lake.jpg") no-repeat center 59% / cover, #dce5e2;
+  color: var(--ink);
+  text-align: center;
+}
+.sw-nav {
+  width: min(91%, 1370px); margin: 0 auto; display: flex; align-items: center; justify-content: space-between;
+  min-height: 78px; border-bottom: 1px solid rgb(38 61 64 / .22); gap: 20px;
+}
+.sw-cover a { color: inherit; text-decoration: none; }
+.sw-brand { font: 400 2.55rem/.86 var(--display-font); letter-spacing: -.055em; }
+.sw-nav nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 43px); font-size: .89rem; }
+.sw-nav nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.sw-intro { width: min(93%, 1100px); margin: 0 auto; padding: clamp(56px, 5.3vw, 91px) 0 170px; }
+.sw-subtitle { margin: 0; color: #3a5355; font-size: .83rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.sw-intro h1 { font: 400 clamp(5.5rem, 9.5vw, 10.2rem)/1.01 var(--display-font); margin: 15px 0 19px; letter-spacing: -.052em; color: #273f42; }
+.sw-deck { font-size: clamp(1.02rem, 1.32vw, 1.2rem); max-width: 46ch; margin: 0 auto 26px; line-height: 1.55; }
+.sw-cover .sw-install { display: inline-block; border: 1px solid var(--ink); background: var(--ink); color: white; border-radius: 28px; padding: 11px 26px; font-size: 1rem; }
+.sw-cover .sw-install:hover { background: #395c60; }
+.content-section h2 { font-weight: 400; letter-spacing: -.045em; }
+#features { text-align: center; }
+#features .section-lead { margin-inline: auto; }
+#features .features-grid { gap: 0; text-align: left; }
+#features .feature { border: 0; border-top: 1px solid var(--line); padding: 25px 20px; background: transparent; border-radius: 0; }
+#features .feature h3 { font: 400 2rem/1.1 var(--display-font); }
+#compare { background: #eaf0ee; }
+#author .author-layout img { filter: saturate(.5); border-radius: 999px 999px 14px 14px; }
+#install { text-align: center; }
+#install .section-lead, #install .install-command { margin-inline: auto; }
+@media (max-width: 640px) {
+  .sw-cover { min-height: 620px; background-position: center, 39% bottom; }
+  .sw-nav { min-height: 66px; width: calc(100% - 34px); }
+  .sw-brand { font-size: 2rem; }
+  .sw-nav nav { gap: 15px; font-size: .83rem; }
+  .sw-intro { padding-top: 62px; padding-bottom: 150px; }
+  .sw-intro h1 { font-size: clamp(4.4rem, 16vw, 6.2rem); line-height: .96; }
+  .sw-subtitle { font-size: .75rem; letter-spacing: .1em; }
+  .sw-deck { max-width: 32ch; padding-inline: 5px; }
+}
+#install .install-links { justify-content: center; }

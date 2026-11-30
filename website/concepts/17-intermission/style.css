@@ -1,0 +1,35 @@
+:root {
+  --paper:#211114; --ink:#ffebcf; --muted:#d1beb3; --accent:#ff6854; --on-accent:#291216;
+  --panel:#341b20; --line:#68424a; --body-font:"DM Sans",sans-serif; --display-font:"Instrument Serif",Georgia,serif;
+}
+.cinema { position:relative; isolation:isolate; color:var(--ink); background:#211015; overflow:hidden; }
+.seats { position:absolute; z-index:-2; inset:0 0 0 auto; width:62%; height:100%; object-fit:cover; object-position:50% 40%; }
+.cinema::before { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,#211015 15%,#211015f5 33%,#21101585 61%,#21101530 100%); }
+.cinema-head,.show { width:min(1220px,90%); margin:auto; }
+.cinema-head { display:flex; justify-content:space-between; align-items:center; padding-block:.8rem; border-bottom:1px solid #ffebcf55; }
+.cinema-logo { font:italic 2.4rem/1.2 var(--display-font); text-decoration:none; }
+.cinema-logo span { color:var(--accent); font-style:normal; font-size:1.15rem; vertical-align:top; margin-left:.15rem; }
+.cinema-head nav { display:flex; gap:1.6rem; }
+.show { min-height: min(660px,82svh); display:grid; grid-template-columns:1fr auto; align-items:end; gap:2rem; padding-block:clamp(3rem,8vw,7rem); }
+.show h1 { font:400 clamp(4.8rem,10vw,10rem)/.84 var(--display-font); letter-spacing:-.06em; margin:0; }
+.show h1 em { color:#ff9e84; font-weight:400; }
+.show p { max-width:39ch; margin:1.7rem 0; font-size:1.08rem; }
+.cinema-btn { display:inline-block; padding:.78rem 1.3rem; background:var(--ink); color:#291216; text-decoration:none; font-weight:700; border-radius:2px; }
+.ticket { display:flex; flex-direction:column; align-items:center; transform:rotate(8deg); background:#f0bb82; color:#4c1519; padding:1.1rem; width:9.1rem; font: .78rem "Space Mono",monospace; letter-spacing:.12em; box-shadow:0 8px 25px #19080980; }
+.ticket strong { font:4.7rem/1.04 var(--display-font); letter-spacing:-.07em; }
+.ticket strong span { font-size:1.3rem; letter-spacing:0; }
+.perfs { width:calc(100% + 2.2rem); margin:.6rem 0; border-top: 2px dashed #7b4238; }
+#features .section-inner { border-block:3px double var(--line); padding-block:2.5rem; }
+#features .feature { border-top:0; }
+.content-section h2 { color:#ffb099; font-style:italic; }
+#author img { border-radius:6% 6% 48% 48%; filter:sepia(.25); }
+#install { background:#30181c; }
+@media(max-width:700px) {
+  .show { min-height:540px; display:block; padding-top:5rem; }
+  .show h1 { font-size:clamp(4.1rem,14vw,6.7rem); }
+  .show p { max-width:30ch; }
+  .ticket { width:6.8rem; align-self:end; margin:1.5rem 1rem 0 auto; padding:.5rem; font-size:.7rem; }
+  .ticket strong { font-size:2.5rem; }
+  .seats { width:100%; }
+  .cinema::before { background:linear-gradient(105deg,#211015f5 10%,#211015da 49%,#21101564 100%); }
+}

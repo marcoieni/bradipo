@@ -1,0 +1,5 @@
+{
+  "name": "Workbench",
+  "description": "A desktop timer with a seven-segment display and three working interval keys.",
+  "sections": ["features", "install", "compare", "author"]
+}

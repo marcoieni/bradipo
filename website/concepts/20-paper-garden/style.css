@@ -1,0 +1,28 @@
+:root {
+  --paper:#fff1e0; --ink:#184631; --muted:#3d5f48; --accent:#174c34; --on-accent:#fff7e3; --panel:#fae3cb; --line:#c8caba;
+  --body-font:"DM Sans",sans-serif; --display-font:"Instrument Serif",Georgia,serif;
+}
+.garden-head { display:flex; align-items:center; justify-content:space-between; padding-block:.9rem; }
+.garden-logo { display:flex; align-items:center; gap:.4rem; font-size:1.65rem; font-weight:800; letter-spacing:-.08em; text-decoration:none; }
+.garden-head nav { display:flex; gap:1.2rem; font-size:.95rem; }
+.garden { padding-block:clamp(1.8rem,3.8vw,3.8rem) 2.8rem; }
+.garden-heading { display:grid; grid-template-columns:1.35fr 1fr; gap:2.5rem; align-items:center; padding:0 3% 2.1rem; }
+.garden-heading h1 { font:400 clamp(4.6rem,8vw,8.5rem)/.82 var(--display-font); letter-spacing:-.055em; margin:0; }
+.garden-heading h1 em { font-weight:400; color:#9e4b54; }
+.garden-intro { max-width:22rem; }
+.garden-intro p { margin:0 0 1.25rem; }
+.garden .button { border-radius:2rem; }
+.garden-art { border-radius:10rem 4rem 10rem 4rem; overflow:hidden; background:#eaa8b2; }
+.garden-art img { width:100%; height:clamp(240px,27vw,400px); display:block; object-fit:cover; object-position:50% 50%; }
+#features { background:#e6efd5; border:0; }
+#features .feature { border-color:#9bb49d; }
+#author { background:#f6ddd5; }
+#author img { border-radius:46% 52% 41% 47%; }
+#install .install-command { border-radius:2rem; }
+.content-section h2 { font-style:italic; }
+@media(max-width:650px) {
+  .garden-heading { grid-template-columns:1fr; gap:1.2rem; padding:0 0 1.4rem; }
+  .garden-heading h1 { font-size:clamp(4.1rem,16vw,6.3rem); }
+  .garden-art { border-radius:4rem 1.5rem 4rem 1.5rem; }
+  .garden-art img { height:220px; }
+}

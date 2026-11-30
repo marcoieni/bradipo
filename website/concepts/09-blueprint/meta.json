@@ -1,0 +1,5 @@
+{
+  "name": "Blueprint",
+  "description": "A cobalt engineering sheet explains the app with an annotated display drawing.",
+  "sections": ["compare", "features", "install", "author"]
+}

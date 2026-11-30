@@ -1,0 +1,5 @@
+{
+  "name": "Field Guide",
+  "description": "A naturalist’s handbook pairs a hand-colored sloth engraving with literary typography.",
+  "sections": ["features", "author", "compare", "install"]
+}

@@ -1,0 +1,33 @@
+:root {
+  --paper:#f4f0e1; --ink:#20221e; --muted:#485048; --accent:#20221e; --on-accent:#fff6ce;
+  --line:#b8baaa; --panel:#eae7d7; --body-font:"DM Sans",sans-serif; --display-font:"DM Sans",sans-serif;
+}
+.clock-head { display:flex; justify-content:space-between; align-items:center; padding:1.05rem 5%; border-bottom:1px solid var(--ink); }
+.clock-logo { display:flex; gap:.5rem; align-items:center; font-size:1.5rem; line-height:1; font-weight:800; letter-spacing:-.09em; text-decoration:none; }
+.clock-logo i { width:1.5rem; height:1.2rem; background:repeating-linear-gradient(#b84812 0 3px,transparent 3px 6px); transform:skew(-12deg); }
+.clock-head nav { display:flex; gap:1.6rem; font-size:.96rem; }
+.clock-hero { display:grid; grid-template-columns: 1fr 1fr; }
+.clock-hero figure { margin:0; min-height:0; background:#e2db32; position:relative; }
+.clock-hero figure img { width:100%; height:100%; position:absolute; object-fit:cover; object-position:50% 54%; }
+.clock-copy { padding:clamp(2rem,4vw,4.2rem) 8% clamp(3rem,5vw,5rem) 10%; }
+.clock-kicker,.timing-strip dt { font:400 .85rem/1.25 "Space Mono",monospace; }
+.clock-copy h1 { margin:1.4rem 0 1.1rem; font:800 clamp(5.2rem,9.5vw,10.2rem)/.83 var(--display-font); letter-spacing:-.095em; }
+.clock-copy h1 span { color:#c34e16; }
+.clock-copy p { max-width:34ch; font-size:1.05rem; }
+.clock-copy .button { margin-top:.5rem; }
+.timing-strip { margin:0; display:grid; grid-template-columns:repeat(3,1fr); background:#dfdfc9; border-block:1px solid var(--ink); }
+.timing-strip div { padding:1.2rem 15%; border-right:1px solid var(--ink); display:flex; flex-wrap:wrap; gap:.6rem 1.2rem; align-items:baseline; }
+.timing-strip div:last-child { border:0; }
+.timing-strip dd { margin:0; font-weight:800; font-size:1.8rem; letter-spacing:-.075em; }
+.timing-strip dd span { font: .85rem "Space Mono",monospace; letter-spacing:0; }
+.content-section h2 { font-weight:750; letter-spacing:-.075em; }
+#features { background:#dfdfc9; }
+#author img { border-radius:0; filter:grayscale(1); }
+@media(max-width:680px) {
+  .clock-hero { grid-template-columns:1fr; }
+  .clock-copy { padding:2.3rem 5%; }
+  .clock-copy h1 { font-size:clamp(5rem,15vw,7rem); }
+  .clock-hero figure { height:260px; }
+  .timing-strip div { padding:.9rem 10%; gap:.2rem; flex-direction:column; }
+  .timing-strip dt { font-size:.76rem; }
+}

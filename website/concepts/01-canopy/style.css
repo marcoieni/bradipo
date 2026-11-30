@@ -1,0 +1,96 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("assets/bricolage.woff2") format("woff2");
+  font-weight: 600 800;
+  font-display: swap;
+}
+:root {
+  --paper: #eff2e7;
+  --ink: #172a1e;
+  --muted: #475b49;
+  --accent: #244e32;
+  --on-accent: #f3fac7;
+  --line: #c4cfbf;
+  --panel: #e4e9dc;
+  --body-font: "Avenir Next", Avenir, Arial, sans-serif;
+  --display-font: "Bricolage Grotesque", Arial, sans-serif;
+}
+.cn-cover {
+  color: #fffef2;
+  background-color: #162a1b;
+  background-image: linear-gradient(180deg, rgb(5 22 11 / .63), transparent 22%), linear-gradient(90deg, rgb(9 26 15 / .7), rgb(9 26 15 / .25) 48%, transparent 76%), url("assets/canopy.jpg");
+  background-position: center, center, center 9%;
+  background-size: cover;
+}
+.cn-nav, .cn-hero, .cn-rhythm-inner {
+  width: min(100% - clamp(40px, 10vw, 160px), 1390px);
+  margin-inline: auto;
+}
+.cn-nav {
+  min-height: 84px;
+  padding-block: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(255 255 245 / .43);
+}
+.cn-cover a { color: inherit; text-decoration: none; }
+.cn-brand {
+  display: inline-flex; gap: 9px; align-items: center; font: 800 2.05rem/1 var(--display-font);
+  letter-spacing: -.075em;
+}
+.cn-brand img { width: 35px; filter: invert(1); }
+.cn-nav nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 44px); font-weight: 600; font-size: .94rem; }
+.cn-source { border: 1px solid currentColor; padding: 8px 18px; border-radius: 999px; }
+.cn-nav nav a:hover, .cn-nav nav a:focus-visible { text-decoration: underline; text-underline-offset: .3em; }
+.cn-hero { padding: clamp(60px, 6vw, 105px) 0 clamp(56px, 6.5vw, 105px); }
+.cn-eyebrow {
+  display: flex; align-items: center; gap: 12px; font-size: .88rem; font-weight: 600;
+  color: #e5edb6; margin: 0 0 21px;
+}
+.cn-eyebrow::before { content: ""; height: 1px; width: 31px; background: currentColor; }
+.cn-hero h1 {
+  margin: 0; font: 700 clamp(6.7rem, 11vw, 10.75rem)/.79 var(--display-font);
+  letter-spacing: -.082em; color: #fffef2; max-width: 7ch;
+}
+.cn-hero h1 em { font-style: normal; color: #d8ee88; }
+.cn-summary { max-width: 34ch; font-size: clamp(1.05rem, 1.35vw, 1.25rem); line-height: 1.48; margin: 29px 0 24px; color: #f1f3e7; }
+.cn-cover .cn-install {
+  display: inline-block; background: #d8ee88; color: #172a1e; padding: 13px 27px; border-radius: 30px;
+  font-weight: 700; transition: background-color .18s ease;
+}
+.cn-cover .cn-install:hover { background: #eafaab; }
+.cn-rhythm { background: #233d2c; color: #eff5e2; }
+.cn-rhythm-inner { display: grid; grid-template-columns: 1.32fr repeat(3, 1fr); align-items: center; padding-block: 25px; gap: 15px; }
+.cn-rhythm-inner p { margin: 0; font-size: 1rem; font-weight: 600; }
+.cn-rhythm-inner > div { display: flex; flex-direction: column; border-left: 1px solid #718373; padding-left: 24px; gap: 4px; }
+.cn-rhythm-inner strong { font: 600 1.85rem/1 var(--display-font); letter-spacing: -.04em; color: #d8ee88; }
+.cn-rhythm-inner strong span { font-size: 1.05rem; }
+.cn-rhythm-inner > div > span { font-size: .85rem; }
+.content-section h2 { letter-spacing: -.065em; }
+#features .features-grid { gap: 15px; }
+#features .feature { background: #e0e8d7; border-radius: 3px 28px 3px 3px; border: 0; padding: 25px; }
+#compare { background: #e6ecdf; }
+#author .author-layout img { border-radius: 50%; }
+#install { background: #213828; color: #f2f6e5; --ink: #f2f6e5; --muted: #d8e3cf; --accent: #d8ee88; --on-accent: #193322; --panel: #304d38; --line: #6a7d6b; }
+#install .install-command { border-radius: 8px; }
+@media (max-width: 650px) {
+  .cn-cover {
+    background-position: center, center, 77% center;
+    background-image: linear-gradient(180deg, rgb(5 22 11 / .6), transparent 22%), linear-gradient(90deg, rgb(5 23 11 / .85), rgb(9 26 15 / .29) 74%), url("assets/canopy.jpg");
+  }
+  .cn-nav { min-height: 68px; }
+  .cn-nav nav { gap: 14px; font-size: .85rem; }
+  .cn-source { padding: 6px 12px; }
+  .cn-brand { font-size: 1.6rem; gap: 5px; }
+  .cn-brand img { width: 26px; }
+  .cn-hero { padding: 83px 0 43px; }
+  .cn-hero h1 { font-size: clamp(5.5rem, 23vw, 7.5rem); }
+  .cn-summary { max-width: 27ch; }
+  .cn-rhythm-inner { grid-template-columns: repeat(3, 1fr); gap: 12px; padding-block: 18px; }
+  .cn-rhythm-inner p { grid-column: 1 / -1; }
+  .cn-rhythm-inner > div { padding-left: 12px; }
+  .cn-rhythm-inner > div:nth-child(2) { border: 0; padding-left: 0; }
+}
+@media (max-width: 350px) { .cn-nav nav { gap: 8px; } .cn-source { padding: 4px 8px; } }
+#install .install-command button { background: #425b49; }

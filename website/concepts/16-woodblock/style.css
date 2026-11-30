@@ -1,0 +1,28 @@
+:root {
+  --paper: #f5f0e2; --ink: #203d43; --muted: #4a5e5e; --accent: #aa382c; --on-accent: #fffaf0;
+  --line: #b6b7a5; --panel: #e9e5d7; --body-font: "DM Sans", sans-serif; --display-font: "Instrument Serif", Georgia, serif;
+}
+.wood-head { display:flex; align-items:center; justify-content:space-between; padding-block: 1.2rem; border-bottom: 1px solid var(--ink); }
+.wood-head .word { display:flex; align-items:center; gap:.6rem; font: 2rem/1 var(--display-font); text-decoration:none; }
+.word i { width: .9rem; height:.9rem; border-radius:50%; background:var(--accent); }
+.wood-head nav { display:flex; gap:1.75rem; font-size:.95rem; }
+.wood-hero { display:grid; grid-template-columns: 1.17fr 1fr; gap: clamp(2rem,7vw,7.5rem); align-items:center; padding-block: clamp(3rem,6.8vw,7rem); }
+.wood-hero figure { margin:0; }
+.wood-hero figure > img { display:block; width:100%; height: auto; aspect-ratio: 1.08; object-fit:cover; object-position: 54% 50%; border: .65rem solid #fbf8ed; outline:1px solid var(--line); }
+.wood-hero figcaption { margin-top:.85rem; font: italic 1.18rem var(--display-font); color:var(--muted); }
+.seal { display:grid; place-items:center; width:2.5rem; height:2.5rem; border: 2px solid var(--accent); border-radius: .2rem; transform:rotate(-5deg); }
+.seal img { width:78%; filter: brightness(0) saturate(100%) invert(26%) sepia(48%) saturate(1929%) hue-rotate(337deg); }
+.wood-copy h1 { margin: 1rem 0; font: 400 clamp(4.5rem,8vw,8.5rem)/.87 var(--display-font); letter-spacing:-.055em; }
+.wood-copy h1 em { font-weight:400; color:var(--accent); }
+.wood-copy p { max-width:32ch; margin-block:1.4rem; }
+.wood-copy .button { border-radius:2px; }
+#author { background:var(--panel); }
+#author img { border-radius:0; padding:6px; background:var(--paper); border:1px solid var(--line); }
+#install h2 { color:var(--accent); }
+@media (max-width:760px) {
+  .wood-hero { grid-template-columns:1fr; gap:1.75rem; padding-block:2rem 3rem; }
+  .wood-copy { grid-row:1; }
+  .seal { float:right; }
+  .wood-copy h1 { font-size:clamp(4.1rem,16vw,6.5rem); }
+  .wood-hero figure > img { aspect-ratio:1.7; }
+}

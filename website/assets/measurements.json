@@ -1,0 +1,77 @@
+{
+  "hardware": "Apple M1 Pro",
+  "system": "macOS 27.2.1 (26B131)",
+  "method": "Each native arm64 release was launched separately with the menu and settings closed. After a 20-second warmup, sample proc_pid_rusage(RUSAGE_INFO_V2) for the application and its descendants every 5 seconds for 60 seconds. RAM is the median summed ri_phys_footprint. CPU uses the difference between summed user and system times (including reaped children) at the endpoints, converted from Mach ticks with mach_timebase_info and divided by wall time. One fully occupied core is 100%.",
+  "conditions": "No user input or active break. First-run onboarding was skipped. Stretchly detected idle time and reported a failed macOS Focus-status lookup. These figures describe a single run on this Mac.",
+  "results": {
+    "Bradipo": {
+      "version": "0.1.3",
+      "disk_image_bytes": 725559,
+      "regular_bundle_file_bytes": 2094927,
+      "median_process_tree_footprint_bytes": 15696808,
+      "mean_cpu_percent_one_core": 0.000883,
+      "sample_seconds": 60.06,
+      "sampled_process_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "Stretchly": {
+      "version": "1.22.1",
+      "disk_image_bytes": 185170493,
+      "regular_bundle_file_bytes": 389566020,
+      "median_process_tree_footprint_bytes": 106615608,
+      "mean_cpu_percent_one_core": 1.32313,
+      "sample_seconds": 60.05,
+      "sampled_process_counts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "BreakTimer": {
+      "version": "2.0.3",
+      "disk_image_bytes": 209149567,
+      "regular_bundle_file_bytes": 479315689,
+      "median_process_tree_footprint_bytes": 109990160,
+      "mean_cpu_percent_one_core": 0.359346,
+      "sample_seconds": 60.058,
+      "sampled_process_counts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  }
+}

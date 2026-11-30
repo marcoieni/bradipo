@@ -1,0 +1,28 @@
+<section id="compare" class="content-section">
+  <div class="section-inner">
+    <h2>Compare break reminders.</h2>
+    <p class="section-lead">All three are free and open source. Bradipo is built specifically for the Mac. Stretchly and BreakTimer also run on Windows and Linux.</p>
+    <div class="table-scroll" role="region" aria-label="Break reminder comparison, scroll horizontally on small screens" tabindex="0">
+      <table aria-label="Bradipo, Stretchly and BreakTimer">
+        <thead><tr><th scope="col">At a glance</th><th scope="col">Bradipo</th><th scope="col">Stretchly</th><th scope="col">BreakTimer</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Price / license</th><td>Free · MIT</td><td>Free · BSD 2-Clause</td><td>Free · GPLv3</td></tr>
+          <tr><th scope="row">Platforms</th><td>macOS 26+ · Apple silicon release</td><td>macOS, Windows, Linux</td><td>macOS, Windows, Linux</td></tr>
+          <tr><th scope="row">App bundle</th><td>2.1 MB</td><td>390 MB</td><td>479 MB</td></tr>
+          <tr><th scope="row">Mac download (DMG)</th><td>0.73 MB</td><td>185 MB</td><td>209 MB</td></tr>
+          <tr><th scope="row">Idle RAM</th><td>16 MB</td><td>107 MB</td><td>110 MB</td></tr>
+          <tr><th scope="row">Idle CPU</th><td>&lt;0.1%</td><td>1.3%</td><td>0.4%</td></tr>
+          <tr><th scope="row">Break style</th><td>Border glow and movable sloth banner</td><td>Mini and long break windows</td><td>Notification or full-screen window</td></tr>
+          <tr><th scope="row">Default timing</th><td>20 min of work, then a 2 or 5 min break</td><td>20 sec mini breaks and 5 min long breaks</td><td>2 min breaks every 28 min</td></tr>
+          <tr><th scope="row">When to wait</th><td>Calls, selected apps, working hours</td><td>Idle time and Do Not Disturb</td><td>Working hours and idle reset</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="source-note"><summary>Sources and measurement notes</summary>
+      <p>One idle sample on an Apple M1 Pro running macOS 27.2.1. We launched each release separately with its menus closed, allowed 20 seconds to settle, then sampled for 60 seconds with no user input. RAM is the median summed physical footprint, sampled every five seconds. CPU is the change in user and system CPU time for the process tree, as a percentage of one core. Stretchly detected idle time and logged a failed macOS Focus-status lookup during this run. Usage varies with settings, hardware and activity. <a href="../../assets/measurements.json">View the measurement data</a>.</p>
+      <p>App bundle sizes sum regular file bytes and exclude symlinks. Downloads use the published disk images. Sizes use decimal MB. Bradipo and Stretchly use Apple silicon builds. The BreakTimer download also includes Intel code.</p>
+      <p>Measured releases include <a href="https://github.com/marcoieni/bradipo/releases/tag/v0.1.3">Bradipo 0.1.3</a>, <a href="https://github.com/hovancik/stretchly/releases/tag/v1.22.1">Stretchly 1.22.1</a>, <a href="https://github.com/tom-james-watson/breaktimer-app/releases/tag/v2.0.3">BreakTimer 2.0.3</a>.</p>
+      <p>Feature descriptions come from the <a href="https://github.com/marcoieni/bradipo/tree/v0.1.3#readme">Bradipo documentation</a>, <a href="https://github.com/hovancik/stretchly/tree/v1.22.1#readme">Stretchly documentation</a>, <a href="https://github.com/tom-james-watson/breaktimer-app/tree/v2.0.3#readme">BreakTimer documentation</a> and <a href="https://github.com/tom-james-watson/breaktimer-app/blob/v2.0.3/app/types/settings.ts">default settings</a>.</p>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,5 @@
+{
+  "name": "Terminal",
+  "description": "A phosphor-green shell with a text-mode sloth and a Homebrew install command.",
+  "sections": ["install", "features", "compare", "author"]
+}
