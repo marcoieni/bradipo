@@ -664,13 +664,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         snoozeLengths.addSnoozeLengths(of: clock, action: #selector(snoozeBreakForLength(_:)), target: self)
     }
 
-    /// On macOS 27.2, bradipo's request to take the keyboard from the app in front is granted when it's made right
-    /// away, as the action for a clicked menu item starts, and turned down when it's made later, such as after the
-    /// menu returns or after building a window. So the action asks at once, and Settings is built and shown once the
-    /// menu has returned, which clears the countdown's highlight. Choosing the item with the keyboard in the open menu
-    /// still isn't granted, and Settings then comes up in front without the keyboard.
+    /// Ask for the keyboard during the menu action, while macOS is handling the user's selection. Plain
+    /// `activate()` can leave it with the previous app on a keyboard selection. Defer only the window so the
+    /// menu highlight clears before Settings appears.
     @objc private func showSettings() {
-        NSApp.activate()
+        NSApp.activate(ignoringOtherApps: true)
         perform(#selector(presentSettings), with: nil, afterDelay: 0, inModes: [.default])
     }
 
@@ -709,9 +707,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc private func choosePauseEnd() {
-        // As for Settings, bradipo asks for the keyboard as the action starts, and builds and shows the alert once the
-        // menu has returned, so that the countdown isn't left highlighted behind it. A choice made with the keyboard
-        // in the open menu still isn't granted.
+        // Ask for the keyboard as the action starts, then show the alert after the menu returns so that the
+        // countdown isn't left highlighted. A choice made with the keyboard in the open menu still isn't granted.
         NSApp.activate()
         perform(#selector(askForPauseEnd), with: nil, afterDelay: 0, inModes: [.default])
     }
