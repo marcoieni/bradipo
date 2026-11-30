@@ -161,7 +161,7 @@ struct BreakCardPlacementTests {
         // its room.
         #expect(phraseCard(CGSize(width: 500, height: 60), on: screen).savedFrame
             == CGRect(x: 125, y: 270, width: 500, height: 60))
-        // So does a shorter phrase's card.
+        // So is a shorter phrase's card.
         #expect(phraseCard(CGSize(width: 150, height: 60), on: screen).savedFrame
             == CGRect(x: 212.5, y: 270, width: 150, height: 60))
     }
