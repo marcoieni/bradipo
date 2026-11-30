@@ -9,7 +9,7 @@ struct SlothPeek {
 
     init?(button: NSStatusBarButton) {
         guard !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion,
-              let sloth = NSImage(named: "Sloth.svg") else { return nil }
+              let sloth = NSImage(named: "MenuBarSloth.svg") else { return nil }
         self.button = button
         self.sloth = sloth
         title = button.attributedTitle
@@ -41,7 +41,7 @@ struct SlothPeek {
         }
         let lift = ease(from: 0, to: 0.28) * (1 - ease(from: 0.56, to: slothExit))
         let size = NSSize(width: ceil(title.size().width), height: 22)
-        button.image = NSImage(size: size, flipped: false) { [sloth] bounds in
+        let frame = NSImage(size: size, flipped: false) { [sloth] bounds in
             let width = bounds.height
             let height = width * sloth.size.height / sloth.size.width
             NSGraphicsContext.saveGraphicsState()
@@ -54,6 +54,8 @@ struct SlothPeek {
             NSGraphicsContext.restoreGraphicsState()
             return true
         }
+        frame.isTemplate = true
+        button.image = frame
         // The hidden title reserves the countdown's width during the peek.
         button.imagePosition = .imageOverlaps
         return true

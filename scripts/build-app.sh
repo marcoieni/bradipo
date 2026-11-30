@@ -47,7 +47,7 @@ if [ -n "$version" ]; then
     plutil -replace CFBundleShortVersionString -string "$version" "$contents/Info.plist"
     plutil -replace CFBundleVersion -string "$version" "$contents/Info.plist"
 fi
-cp Resources/Sloth.svg Resources/bradipo.icns "$contents/Resources/"
+cp Resources/Sloth.svg Resources/MenuBarSloth.svg Resources/bradipo.icns "$contents/Resources/"
 # bradipo's text is in BradipoCore's resources, which swift build puts in a bundle of their own. The code that it
 # generates to find them looks in the app's Resources, and stops bradipo if they aren't there. They're a folder like the
 # app's other resources, so the app's signature seals their files.
