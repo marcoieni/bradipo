@@ -33,15 +33,16 @@ public struct DurationDraft: Equatable, Sendable {
     /// What the row says when Return can't save the fields, or nil when it can. It names the shortest and longest
     /// lengths the fields take, 0:01 and 99:59, the same limits as `ScheduleLimits.seconds`.
     public var problem: String? {
-        duration == nil ? "Enter a length from 0:01 to 99:59." : nil
+        duration == nil ? String(bradipo: "Enter a length from 0:01 to 99:59.") : nil
     }
 
-    /// A length in the units of the fields, such as "7 min 30 sec", for the pop-up beside them.
-    public static func title(_ duration: Int) -> String {
+    /// A length in the units of the fields, such as "7 min 30 sec", for the pop-up beside them, in the language of
+    /// `locale`.
+    public static func title(_ duration: Int, in locale: Locale = .interface) -> String {
         switch (duration / 60, duration % 60) {
-        case let (0, seconds): "\(seconds) sec"
-        case let (minutes, 0): "\(minutes) min"
-        case let (minutes, seconds): "\(minutes) min \(seconds) sec"
+        case let (0, seconds): String(bradipo: "\(number: seconds) sec", locale: locale)
+        case let (minutes, 0): String(bradipo: "\(number: minutes) min", locale: locale)
+        case let (minutes, seconds): String(bradipo: "\(number: minutes) min \(number: seconds) sec", locale: locale)
         }
     }
 

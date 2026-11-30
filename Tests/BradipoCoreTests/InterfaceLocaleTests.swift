@@ -28,10 +28,10 @@ private func whenFriday(from date: Date, in locale: Locale) -> DayAndTime {
 @Test func aGermanRegionGetsEnglishNamesInItsOwnOrderAndClock() {
     let locale = interface("de_DE")
     // Not "Freitag".
-    #expect(whenFriday(from: wednesdayEvening, in: locale).day == "Friday")
+    #expect(whenFriday(from: wednesdayEvening, in: locale).day == .weekday("Friday"))
     // English as written in Germany puts the day first, with the full stop of German dates, as in "15. Januar".
-    #expect(whenFriday(from: tenDaysBefore, in: locale).day == "15. January")
-    #expect(whenFriday(from: newYearsEve, in: locale).day == "15. January 2027")
+    #expect(whenFriday(from: tenDaysBefore, in: locale).day == .date("15. January"))
+    #expect(whenFriday(from: newYearsEve, in: locale).day == .date("15. January 2027"))
     // The 24-hour clock, with no leading zero for the hour.
     #expect(whenFriday(from: wednesdayEvening, in: locale).time == "9:00")
     // The calendar of the day rows in Working Hours has the person's own locale, so it names the days in German. Its
@@ -45,8 +45,8 @@ private func whenFriday(from date: Date, in locale: Locale) -> DayAndTime {
 @Test func anItalianRegionKeepsItsClock() {
     let locale = interface("it_IT")
     // Not "venerdì" or "15 gennaio".
-    #expect(whenFriday(from: wednesdayEvening, in: locale).day == "Friday")
-    #expect(whenFriday(from: tenDaysBefore, in: locale).day == "15 January")
+    #expect(whenFriday(from: wednesdayEvening, in: locale).day == .weekday("Friday"))
+    #expect(whenFriday(from: tenDaysBefore, in: locale).day == .date("15 January"))
     // English on its own, without the region, would write "9:00 AM", as in the US.
     #expect(whenFriday(from: wednesdayEvening, in: locale).time == "9:00")
     var italian = rome
@@ -57,9 +57,9 @@ private func whenFriday(from date: Date, in locale: Locale) -> DayAndTime {
 
 @Test func englishInTheUSStaysAsItIs() {
     let locale = interface("en_US")
-    #expect(whenFriday(from: wednesdayEvening, in: locale).day == "Friday")
-    #expect(whenFriday(from: tenDaysBefore, in: locale).day == "January 15")
-    #expect(whenFriday(from: newYearsEve, in: locale).day == "January 15, 2027")
+    #expect(whenFriday(from: wednesdayEvening, in: locale).day == .weekday("Friday"))
+    #expect(whenFriday(from: tenDaysBefore, in: locale).day == .date("January 15"))
+    #expect(whenFriday(from: newYearsEve, in: locale).day == .date("January 15, 2027"))
     // A narrow space that doesn't break keeps "AM" on the line of the time.
     #expect(whenFriday(from: wednesdayEvening, in: locale).time == "9:00\u{202F}AM")
 }
@@ -68,14 +68,14 @@ private func whenFriday(from date: Date, in locale: Locale) -> DayAndTime {
     // Australian English writes "am" in lower case. Swapped for the bundle's "en", the language would write "AM".
     let locale = interface("en_AU")
     #expect(whenFriday(from: wednesdayEvening, in: locale).time == "9:00\u{202F}am")
-    #expect(whenFriday(from: tenDaysBefore, in: locale).day == "15 January")
+    #expect(whenFriday(from: tenDaysBefore, in: locale).day == .date("15 January"))
 }
 
 @Test func aRegionWithoutAnEnglishOrderOfItsOwnStillHasItsClock() {
     let locale = interface("ja_JP")
-    #expect(whenFriday(from: wednesdayEvening, in: locale).day == "Friday")
+    #expect(whenFriday(from: wednesdayEvening, in: locale).day == .weekday("Friday"))
     // English has no date order for Japan, so the month comes first, as in the US. Japanese writes "1月15日".
-    #expect(whenFriday(from: tenDaysBefore, in: locale).day == "January 15")
+    #expect(whenFriday(from: tenDaysBefore, in: locale).day == .date("January 15"))
     // The 24-hour clock of Japan, where English in the US has "9:00 AM".
     #expect(whenFriday(from: wednesdayEvening, in: locale).time == "9:00")
 }
@@ -90,7 +90,7 @@ private func whenFriday(from date: Date, in locale: Locale) -> DayAndTime {
     // language, it came out as "rg=419zzzz", which formats can't read: the time was empty and the date "January15".
     let locale = interface("es_419")
     #expect(whenFriday(from: tenDaysBefore, in: locale).time == "9:00\u{202F}AM")
-    #expect(whenFriday(from: tenDaysBefore, in: locale).day == "January 15")
+    #expect(whenFriday(from: tenDaysBefore, in: locale).day == .date("January 15"))
 }
 
 // On macOS 27.0, which CI runs, this time comes out as "9:00 PM". bradipo needs macOS 27.2.1, where it's "21:00".
@@ -104,7 +104,7 @@ func aClockThatComesFromTheLanguageCarriesOver() {
 @Test func aRegionChosenApartFromTheLanguageDecides() {
     // German, with the United States chosen as the region in System Settings.
     let locale = interface("de_DE@rg=uszzzz")
-    #expect(whenFriday(from: tenDaysBefore, in: locale).day == "January 15")
+    #expect(whenFriday(from: tenDaysBefore, in: locale).day == .date("January 15"))
     #expect(whenFriday(from: tenDaysBefore, in: locale).time == "9:00\u{202F}AM")
 }
 
@@ -120,5 +120,5 @@ func aClockThatComesFromTheLanguageCarriesOver() {
     let locale = interface("de_DE@hours=h12")
     #expect(whenFriday(from: tenDaysBefore, in: locale).time == "9:00\u{202F}AM")
     // The region's order of day and month still holds.
-    #expect(whenFriday(from: tenDaysBefore, in: locale).day == "15. January")
+    #expect(whenFriday(from: tenDaysBefore, in: locale).day == .date("15. January"))
 }

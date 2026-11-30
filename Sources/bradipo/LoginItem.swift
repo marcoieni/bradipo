@@ -1,4 +1,5 @@
 import AppKit
+import BradipoCore
 import Observation
 import ServiceManagement
 
@@ -35,10 +36,10 @@ final class LoginItem {
             }
         } catch {
             let alert = NSAlert()
-            alert.messageText = "Couldn’t change Launch at Login"
+            alert.messageText = String(bradipo: "Couldn’t change Launch at Login")
             alert.informativeText = error.localizedDescription
-            alert.addButton(withTitle: "OK")
-            alert.addButton(withTitle: "Open Login Items…")
+            alert.addButton(withTitle: String(bradipo: "OK"))
+            alert.addButton(withTitle: String(bradipo: "Open Login Items…"))
             NSApp.activate()
             if alert.runModal() == .alertSecondButtonReturn {
                 SMAppService.openSystemSettingsLoginItems()

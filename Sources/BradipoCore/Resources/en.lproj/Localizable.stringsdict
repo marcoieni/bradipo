@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- bradipo's text that counts short breaks, in English. A language has the forms of a count that it needs, such
+     as one and other in English. The count is a number that the code passes as an object, "%@", so that it's
+     written without the locale's digits and grouping, and the form for it is picked by its value all the same. -->
+<plist version="1.0">
+<dict>
+    <!-- Under the break action: how many short breaks come before the long break. -->
+    <key>%@ short breaks until the long break</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@breaks@ until the long break</string>
+        <key>breaks</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>@</string>
+            <key>one</key>
+            <string>%@ short break</string>
+            <key>other</key>
+            <string>%@ short breaks</string>
+        </dict>
+    </dict>
+    <!-- Under the action that stops a long break: how many short breaks the next cycle has. -->
+    <key>Next cycle · %@ short breaks</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>Next cycle · %#@breaks@</string>
+        <key>breaks</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>@</string>
+            <key>one</key>
+            <string>%@ short break</string>
+            <key>other</key>
+            <string>%@ short breaks</string>
+        </dict>
+    </dict>
+</dict>
+</plist>

@@ -7,7 +7,10 @@ public enum SettingsSearch {
         public let section: SettingsSection
         /// Nil for the section itself.
         public let setting: Setting?
-        public var title: String { setting?.title ?? section.title }
+        /// The place's name in the language of `locale`: its setting's title, or else its section's.
+        public func title(in locale: Locale = .interface) -> String {
+            setting?.title(in: locale) ?? section.title(in: locale)
+        }
 
         public init(section: SettingsSection, setting: Setting? = nil) {
             self.section = section
@@ -18,7 +21,7 @@ public enum SettingsSearch {
     /// A place that a search found.
     public struct Hit: Sendable {
         public let place: Place
-        /// The parts of the place's title that the query matched.
+        /// The parts of the place's title, in the language that the search was in, that the query matched.
         public let matches: [Range<String.Index>]
 
         public init(place: Place, matches: [Range<String.Index>] = []) {
@@ -27,16 +30,18 @@ public enum SettingsSearch {
         }
     }
 
-    /// The sections and then the settings that match a query, best match first.
+    /// The sections and then the settings that match a query, best match first. Their titles and keywords are in the
+    /// language of `locale`, which is the one the window shows them in.
     ///
     /// The window opens the first result as someone types. So a section is only listed when the query starts
     /// the words of its title: "in" finds Work interval rather than Meetings.
-    public static func results(for query: String) -> (sections: [Hit], settings: [Hit]) {
-        let sections = search(query, in: SettingsSection.allCases.map { Place(section: $0) }, title: \.title)
+    public static func results(for query: String, in locale: Locale = .interface)
+        -> (sections: [Hit], settings: [Hit]) {
+        let sections = search(query, in: SettingsSection.allCases.map { Place(section: $0) }) { $0.title(in: locale) }
             .filter(\.startsWords)
         let settings = search(query, in: SettingsSection.allCases.flatMap { section in
             section.groups.joined().map { Place(section: section, setting: $0) }
-        }, title: \.title) { $0.setting?.keywords ?? [] }
+        }, title: { $0.title(in: locale) }) { $0.setting?.keywords(in: locale) ?? [] }
         return (sections.map { Hit(place: $0.item, matches: $0.matches) },
                 settings.map { Hit(place: $0.item, matches: $0.matches) })
     }

@@ -1,3 +1,5 @@
+import Foundation
+
 /// When the menu bar shows the countdown. The rest of the time an icon takes its place, which is narrower and
 /// doesn't tick.
 public enum MenuBarCountdown: String, CaseIterable, Sendable {
@@ -16,12 +18,12 @@ public enum MenuBarCountdown: String, CaseIterable, Sendable {
         self = saved.flatMap(Self.init(rawValue:)) ?? .always
     }
 
-    /// What Settings calls the choice.
-    public var title: String {
+    /// What Settings calls the choice, in the language of `locale`.
+    public func title(in locale: Locale = .interface) -> String {
         switch self {
-        case .always: "Always"
-        case .nearBreaks: "Near and during breaks"
-        case .never: "Never"
+        case .always: String(bradipo: "Always", locale: locale)
+        case .nearBreaks: String(bradipo: "Near and during breaks", locale: locale)
+        case .never: String(bradipo: "Never", locale: locale)
         }
     }
 

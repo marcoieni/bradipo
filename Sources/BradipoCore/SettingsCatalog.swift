@@ -1,9 +1,12 @@
+import Foundation
+
 /// A section of the settings window, in sidebar order.
 public enum SettingsSection: CaseIterable, Hashable, Sendable {
     case rhythm, workingHours, breakScreen, sounds, automation, meetings, apps, general
 
-    public var title: String {
-        switch self {
+    /// The section's name in the language of `locale`, in the sidebar and above its form.
+    public func title(in locale: Locale = .interface) -> String {
+        let title: String.LocalizationValue = switch self {
         case .rhythm: "Rhythm"
         case .workingHours: "Working Hours"
         case .breakScreen: "Break Screen"
@@ -13,6 +16,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
         case .apps: "Apps"
         case .general: "General"
         }
+        return String(bradipo: title, locale: locale)
     }
 
     /// The section's settings in the order shown. Each inner array is one box of the form.
@@ -45,8 +49,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     case appsHoldingBreaks
     case launchAtLogin, menuBarCountdown, version, updates, sourceCode
 
-    public var title: String {
-        switch self {
+    /// The setting's name in the language of `locale`, beside its control and in the sidebar's search results.
+    public func title(in locale: Locale = .interface) -> String {
+        let title: String.LocalizationValue = switch self {
         case .workInterval: "Work interval"
         case .shortBreakLength: "Short break length"
         case .longBreaks: "Long breaks"
@@ -78,20 +83,20 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .updates: "Updates"
         case .sourceCode: "Source code"
         }
+        return String(bradipo: title, locale: locale)
     }
 
     /// Words besides the title that find the setting in a search: what its control says, what the menu called it
-    /// before the settings moved to a window, and related terms such as Desk View.
-    public var keywords: [String] {
-        switch self {
+    /// before the settings moved to a window, and related terms such as Desk View. They're in the language of
+    /// `locale`, which is the one the window shows and someone searches in.
+    public func keywords(in locale: Locale = .interface) -> [String] {
+        let keywords: [String.LocalizationValue] = switch self {
         case .workInterval, .shortBreakLength, .longBreakLength: ["Custom"]
         case .longBreakFrequency: ["Long break after", "Long break frequency"]
         case .snoozeLength: ["Postpone", "Delay", "Later", "Custom"]
         case .workingHoursOnly: ["Schedule"]
         // The rows are named after the days, each with its blocks of hours, and the days without any say Day off.
-        case .workingHours:
-            ["Schedule", "Blocks", "Start", "End", "Time", "Weekdays", "Weekends", "Day off", "Monday", "Tuesday",
-             "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+        case .workingHours: ["Schedule", "Blocks", "Start", "End", "Time", "Weekdays", "Weekends", "Day off"]
         case .bannerPlacement: ["Reset on All Displays"]
         case .shortBreakPhrases, .longBreakPhrases: ["Banner text", "Message", "Suggestions", "Ideas", "Exercises"]
         case .accentColor: ["Restore Default Green"]
@@ -110,17 +115,25 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .ignoredApps: ["Microphone", "Add App"]
         // What such an app is likely to be, where it holds breaks, and what the button says.
         case .appsHoldingBreaks: ["Games", "In front", "Add App"]
-        case .menuBarCountdown: MenuBarCountdown.allCases.map(\.title) + ["Icon", "Sloth", "Hide"]
+        case .menuBarCountdown: ["Icon", "Sloth", "Hide"]
         case .version: ["About bradipo"]
         case .updates: ["Check for Updates"]
         case .sourceCode: ["About bradipo", "GitHub", "Commit"]
         default: []
         }
+        // The days that the rows of hours are named after, and the choices in the pop-up, which have their own words
+        // in the language of `locale`.
+        let names: [String] = switch self {
+        case .workingHours: Calendar.current.weekdayNames(in: locale)
+        case .menuBarCountdown: MenuBarCountdown.allCases.map { $0.title(in: locale) }
+        default: []
+        }
+        return keywords.map { String(bradipo: $0, locale: locale) } + names
     }
 
-    /// Shown under the title where the title alone doesn't say what the setting does.
-    public var detail: String? {
-        switch self {
+    /// Shown under the title where the title alone doesn't say what the setting does, in the language of `locale`.
+    public func detail(in locale: Locale = .interface) -> String? {
+        let detail: String.LocalizationValue? = switch self {
         case .longBreaks: "Turn off to take only short breaks."
         case .snoozeLength:
             "Snoozing a break doesn't count it. A break of the same kind comes after the snooze length."
@@ -145,5 +158,6 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .updates: "bradipo never checks on its own."
         default: nil
         }
+        return detail.map { String(bradipo: $0, locale: locale) }
     }
 }

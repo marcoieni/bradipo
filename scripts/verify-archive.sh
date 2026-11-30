@@ -39,6 +39,32 @@ check_app() {
     # Installed copies only accept an update with their own identifier, so it
     # must never change.
     check_key CFBundleIdentifier identifier com.marcoieni.bradipo
+    check_strings
+}
+
+# Fails unless the app has the strings table of each language in
+# Sources/BradipoCore/Resources, in the bundle that scripts/build-app.sh copies
+# from swift build. Without the bundle, bradipo stops as it opens, and a
+# signature made without the bundle, or without a table in it, is still valid.
+check_strings() {
+    bundle=$app/Contents/Resources/bradipo_BradipoCore.bundle
+    if [ ! -d "$bundle" ]; then
+        echo "The app in $payload doesn't have bradipo_BradipoCore.bundle" >&2
+        exit 1
+    fi
+    for folder in Sources/BradipoCore/Resources/*.lproj; do
+        for table in Localizable.strings Localizable.stringsdict; do
+            name=${folder##*/}/$table
+            if [ ! -f "$bundle/Contents/Resources/$name" ]; then
+                echo "The app in $payload doesn't have $name" >&2
+                exit 1
+            fi
+            if ! plutil -lint -s "$bundle/Contents/Resources/$name" >&2; then
+                echo "The app in $payload has an unreadable $name" >&2
+                exit 1
+            fi
+        done
+    done
 }
 
 # Fails unless the key $1 in the app's Info.plist, called $2 in the message, is $3.

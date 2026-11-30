@@ -2,7 +2,8 @@ import Foundation
 
 extension Locale {
     /// The locale for words that bradipo writes into its own English text, such as the names of days and months, or
-    /// a length that VoiceOver reads.
+    /// a length that VoiceOver reads. Its language also picks the strings table that the text comes from (see
+    /// `String(bradipo:locale:)`).
     ///
     /// `Locale.current` follows the language set in System Settings, so a date formatted with it could make the menu
     /// read "Back Freitag at 9:00". This is worked out again at each use, so it follows changes to those settings.

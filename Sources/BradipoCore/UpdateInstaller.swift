@@ -16,26 +16,32 @@ public enum UpdateError: LocalizedError, Equatable {
 
     public var errorDescription: String? {
         switch self {
-        case .http(let status): "GitHub answered with HTTP status \(status). Try again later."
-        case .unexpectedTag(let tag): "The latest release has an unexpected tag, “\(tag)”."
+        case .http(let status): String(bradipo: "GitHub answered with HTTP status \(number: status). Try again later.")
+        case .unexpectedTag(let tag): String(bradipo: "The latest release has an unexpected tag, “\(tag)”.")
         case .noArchive(let version):
-            "bradipo \(version) is available, but you need to install it from the Releases page."
+            String(bradipo: """
+                bradipo \(version.description) is available, but you need to install it from the Releases page.
+                """)
         case .notReplaceable:
-            "This copy of bradipo can’t be replaced. "
-                + "Quit it, use Finder to copy it to a folder you can change, "
-                + "such as Applications in your home folder, and open the new copy."
-        case .damagedDownload: "The download is incomplete or damaged."
-        case .unreadableArchive: "The downloaded archive couldn’t be extracted."
-        case .invalidSignature: "The downloaded app’s code signature isn’t valid."
-        case .wrongApp: "The downloaded app isn’t the expected version of bradipo."
-        case .requiresMacOS(let version): "The update requires macOS \(version) or later."
+            String(bradipo: """
+                This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, \
+                such as Applications in your home folder, and open the new copy.
+                """)
+        case .damagedDownload: String(bradipo: "The download is incomplete or damaged.")
+        case .unreadableArchive: String(bradipo: "The downloaded archive couldn’t be extracted.")
+        case .invalidSignature: String(bradipo: "The downloaded app’s code signature isn’t valid.")
+        case .wrongApp: String(bradipo: "The downloaded app isn’t the expected version of bradipo.")
+        case .requiresMacOS(let version): String(bradipo: "The update requires macOS \(version) or later.")
         case .newerInstalled(let version):
-            "bradipo \(version) is already installed. Quit bradipo and open it again."
+            String(bradipo: "bradipo \(version.description) is already installed. Quit bradipo and open it again.")
+        // App Management denies with EPERM.
+        case .notReplaced(let code) where code == EPERM:
+            String(bradipo: """
+                macOS didn’t let bradipo replace itself: \(String(cString: strerror(code))). Check that System \
+                Settings > Privacy & Security > App Management allows bradipo.
+                """)
         case .notReplaced(let code):
-            "macOS didn’t let bradipo replace itself: \(String(cString: strerror(code)))."
-                // App Management denies with EPERM.
-                + (code == EPERM
-                    ? " Check that System Settings > Privacy & Security > App Management allows bradipo." : "")
+            String(bradipo: "macOS didn’t let bradipo replace itself: \(String(cString: strerror(code))).")
         }
     }
 }
