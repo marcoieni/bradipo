@@ -41,7 +41,7 @@ public struct BreakCardPlacement {
     /// - Parameters:
     ///   - cardSize: The card's natural size with what it says during this break.
     ///   - titleCardSize: The natural size of the title card: the card that saved sizes belong to, which the caller
-    ///     measures the same way for every break. Nil for that card itself.
+    ///     measures the same way for every break and in every language. Nil for that card itself.
     public init(displayID: String, visibleFrame: CGRect, cardSize: CGSize, titleCardSize: CGSize? = nil,
                 defaults: any Store = UserDefaults.standard) {
         self.defaults = defaults

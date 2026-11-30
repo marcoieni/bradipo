@@ -1,4 +1,5 @@
 import BradipoCore
+import Foundation
 import Testing
 
 @Test func draftSplitsALengthIntoMinutesAndSeconds() {
@@ -86,4 +87,12 @@ import Testing
 @Test func theLongestLengthIsTitledInFull() {
     // Minutes go past 59 rather than into hours, as in the minutes field.
     #expect(DurationDraft.title(99 * 60 + 59) == "99 min 59 sec")
+}
+
+@Test func anItalianTitleHasTheItalianUnits() {
+    // Italian writes seconds as "s", as macOS does in its own lengths.
+    let italian = Locale(identifier: "it_IT")
+    #expect(DurationDraft.title(20, in: italian) == "20 s")
+    #expect(DurationDraft.title(60, in: italian) == "1 min")
+    #expect(DurationDraft.title(450, in: italian) == "7 min 30 s")
 }

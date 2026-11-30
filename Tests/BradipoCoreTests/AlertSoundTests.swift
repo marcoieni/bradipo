@@ -35,3 +35,28 @@ import Testing
         #expect(files.contains("\(sound.fileName).aiff"), "No system sound is named \(sound.fileName)")
     }
 }
+
+/// The names that System Settings gives the alert sounds in each language, by file name, from its Sound pane.
+private let systemSoundNames = URL(
+    filePath: "/System/Library/ExtensionKit/Extensions/Sound.appex/Contents/Resources/AlertSounds.loctable")
+
+@Test(.enabled(if: FileManager.default.fileExists(atPath: systemSoundNames.path)), arguments: ["en", "it"])
+func eachSoundHasItsNameInSystemSettings(language: String) throws {
+    // The pop-up names the sounds as System Settings does in bradipo's language, but the names are copied by hand
+    // into the strings tables, so a misspelled or outdated one would name a sound that System Settings doesn't list.
+    let table = try PropertyListSerialization.propertyList(from: Data(contentsOf: systemSoundNames), format: nil)
+    let names = try #require((table as? [String: Any])?[language] as? [String: String])
+    for sound in AlertSound.all {
+        #expect(sound.title(in: Locale(identifier: language)) == names[sound.fileName], "\(sound.fileName)")
+    }
+}
+
+@Test func thePopUpListsTheSoundsInTheOrderOfTheirItalianNames() {
+    let italian = Locale(identifier: "it_IT")
+    #expect(AlertSound.sorted(in: italian).map { $0.title(in: italian) } == [
+        "Boop", "Brezza", "Ciottolo", "Cristallo", "Eroe", "Fumetto", "Funky", "Immersione", "Mezzo", "Pizzico", "Pong",
+        "Salto", "Sonar", "Sonumi",
+    ])
+    // In English, the order of `all`.
+    #expect(AlertSound.sorted(in: Locale(identifier: "en_GB")).map(\.fileName) == AlertSound.all.map(\.fileName))
+}

@@ -47,7 +47,8 @@ public enum SettingsSearch {
     }
 
     /// The items that every word of the query finds, in their title or else in one of their keywords,
-    /// ignoring case, accents and character width. Each comes with the ranges of its title that matched.
+    /// ignoring case, accents, character width and the kind of apostrophe. Each comes with the ranges of its title
+    /// that matched.
     ///
     /// Items whose title has a word starting with each word of the query come first, as someone looking for
     /// "in" more likely means "interval" than "login". Otherwise the items keep their order.
@@ -75,18 +76,29 @@ public enum SettingsSearch {
         return found.filter(\.startsWords) + found.filter { !$0.startsWords }
     }
 
-    /// The first place a word of the query starts a word of the text, or else the first place it occurs at all.
+    /// The first place a word of the query starts a word of the text, or else the first place it occurs at all. The
+    /// straight apostrophe that a keyboard types finds the typographic one of a title, as in "all’inizio", and the
+    /// other way round.
     private static func range(of word: Substring, in text: String) -> (range: Range<String.Index>, startsWord: Bool)? {
+        let searched = text.replacingOccurrences(of: "’", with: "'")
+        let word = word.replacingOccurrences(of: "’", with: "'")
+        // Each apostrophe is one UTF-16 unit, so a range of `searched` has the same UTF-16 offsets in the text.
+        func inText(_ range: Range<String.Index>) -> Range<String.Index> {
+            let offset = { searched.utf16.distance(from: searched.startIndex, to: $0) }
+            return text.utf16.index(text.startIndex, offsetBy: offset(range.lowerBound))
+                ..< text.utf16.index(text.startIndex, offsetBy: offset(range.upperBound))
+        }
         var first: Range<String.Index>?
-        var rest = text.startIndex..<text.endIndex
-        while let found = text.range(of: word, options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive],
-                                     range: rest) {
-            if found.lowerBound == text.startIndex || !text[text.index(before: found.lowerBound)].isLetter {
-                return (found, true)
+        var rest = searched.startIndex..<searched.endIndex
+        while let found = searched.range(of: word,
+                                         options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive],
+                                         range: rest) {
+            if found.lowerBound == searched.startIndex || !searched[searched.index(before: found.lowerBound)].isLetter {
+                return (inText(found), true)
             }
             first = first ?? found
-            rest = text.index(after: found.lowerBound)..<text.endIndex
+            rest = searched.index(after: found.lowerBound)..<searched.endIndex
         }
-        return first.map { ($0, false) }
+        return first.map { (inText($0), false) }
     }
 }

@@ -663,3 +663,81 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
     timer.tick(at: 5, activity: .active, withinWorkingHours: false)
     #expect(text(timer).snoozeActionSubtitle == "Waits for working hours")
 }
+
+/// Italian as written in Italy.
+private let italian = Locale(identifier: "it_IT")
+
+/// The text for `timer` in Rome at `date`, in Italian, as `text` gives it in British English.
+private func italianText(_ timer: BreakTimer, countdown: MenuBarCountdown = .always, meeting: MeetingCause? = nil,
+                         boundary: Date? = nil, at date: Date = mondayAfternoon) -> StatusText {
+    StatusText(for: timer, menuBarCountdown: countdown, meetingCause: meeting, nextWorkingHoursBoundary: boundary,
+               at: date, in: rome, locale: italian)
+}
+
+@Test func anItalianPauseSaysWhenItEndsWithTheWordsForItsDay() {
+    // Italian puts "a" before tomorrow and a weekday, "al giorno" before a date, and "alle ore" before a time.
+    #expect(italianText(paused(until: moment("2026-11-30T15:30:00+01:00"))).statusLine
+        == "Promemoria sospesi fino alle ore 15:30")
+    #expect(italianText(paused(until: moment("2026-12-01T09:00:00+01:00"))).statusLine
+        == "Promemoria sospesi fino a domani alle ore 9:00")
+    #expect(italianText(paused(until: moment("2026-11-30T09:00:00+01:00")), at: moment("2026-11-27T17:00:00+01:00"))
+        .statusLine == "Promemoria sospesi fino a lunedì alle ore 9:00")
+    #expect(italianText(paused(until: moment("2026-12-07T09:00:00+01:00"))).statusLine
+        == "Promemoria sospesi fino al giorno 7 dicembre alle ore 9:00")
+}
+
+@Test func anItalianPauseReadsRightOnEveryDayAndHour() {
+    // "al" and "alle" alone would need "all’" before the 8th, the 11th and 1 o'clock, as in "all’8 dicembre" and
+    // "all’1:05", while "al giorno" and "alle ore" suit them all.
+    #expect(italianText(paused(until: moment("2026-12-08T09:00:00+01:00"))).statusLine
+        == "Promemoria sospesi fino al giorno 8 dicembre alle ore 9:00")
+    #expect(italianText(paused(until: moment("2026-12-11T09:00:00+01:00"))).statusLine
+        == "Promemoria sospesi fino al giorno 11 dicembre alle ore 9:00")
+    #expect(italianText(paused(until: moment("2026-12-01T01:00:00+01:00"))).statusLine
+        == "Promemoria sospesi fino a domani alle ore 1:00")
+    #expect(italianText(paused(until: moment("2026-12-01T01:59:00+01:00"))).statusLine
+        == "Promemoria sospesi fino a domani alle ore 1:59")
+    // 1 PM on a 12-hour clock, for Italian in the US.
+    let twelveHours = StatusText(for: paused(until: moment("2026-12-01T13:05:00+01:00")), menuBarCountdown: .always,
+                                 meetingCause: nil, nextWorkingHoursBoundary: nil, at: mondayAfternoon, in: rome,
+                                 locale: .interface(current: Locale(identifier: "en_US"), localization: "it"))
+    #expect(twelveHours.statusLine == "Promemoria sospesi fino a domani alle ore 1:05\u{202F}PM")
+}
+
+@Test func italianWorkingHoursSayWhenRemindersAreBackWithTheWordsForTheDay() {
+    let fridayEvening = moment("2026-12-04T17:00:00+01:00")
+    #expect(italianText(outsideWorkingHours, boundary: moment("2026-12-07T09:00:00+01:00"), at: fridayEvening)
+        .statusLine == "Fuori dall’orario di lavoro · Si riprende lunedì alle ore 9:00")
+    let mondayEvening = moment("2026-11-30T17:00:00+01:00")
+    #expect(italianText(outsideWorkingHours, boundary: moment("2026-12-07T09:00:00+01:00"), at: mondayEvening)
+        .statusLine == "Fuori dall’orario di lavoro · Si riprende il giorno 7 dicembre alle ore 9:00")
+    #expect(italianText(outsideWorkingHours, boundary: moment("2026-12-08T09:00:00+01:00"), at: mondayEvening)
+        .statusLine == "Fuori dall’orario di lavoro · Si riprende il giorno 8 dicembre alle ore 9:00")
+    #expect(italianText(outsideWorkingHours, boundary: moment("2026-12-11T01:30:00+01:00"), at: mondayEvening)
+        .statusLine == "Fuori dall’orario di lavoro · Si riprende il giorno 11 dicembre alle ore 1:30")
+    #expect(italianText(outsideWorkingHours, boundary: moment("2026-12-01T01:00:00+01:00"), at: mondayEvening)
+        .statusLine == "Fuori dall’orario di lavoro · Si riprende domani alle ore 1:00")
+}
+
+@Test func italianBreakActionsCountTheShortBreaksInTheirForm() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 2, now: 0)
+    #expect(italianText(timer).breakActionTitle == "Fai una pausa breve")
+    #expect(italianText(timer).breakActionSubtitle == "2 pause brevi prima della pausa lunga")
+    timer.startBreak(at: 0, activity: .active)
+    #expect(italianText(timer).breakActionTitle == "Interrompi pausa breve")
+    #expect(italianText(timer).snoozeActionTitle == "Posticipa pausa breve")
+    #expect(italianText(timer).snoozeActionSubtitle == "Torna tra 2 min")
+    timer.endBreak(at: 5)
+    #expect(italianText(timer).breakActionSubtitle == "1 pausa breve prima della pausa lunga")
+}
+
+@Test func theItalianCountdownReadsInItalian() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 1, activity: .active)
+    #expect(italianText(timer, countdown: .never).statusLine == "Intervallo di lavoro · 19:59 rimanenti")
+    #expect(italianText(timer).toolTip == "bradipo · Intervallo di lavoro")
+    #expect(italianText(timer).accessibilityLabel
+        == "bradipo, Intervallo di lavoro, tempo rimanente: 19 minuti e 59 secondi")
+    #expect(italianText(shortBreakHeldByAMeeting, meeting: .camera).statusLine
+        == "Pausa breve in attesa · Fotocamera in uso")
+}

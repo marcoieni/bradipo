@@ -39,7 +39,11 @@ struct SettingsView: View {
                         }
                     }
                     .overlay {
-                        if navigation.places.isEmpty { ContentUnavailableView.search(text: navigation.query) }
+                        // SwiftUI's own words for no results are in the language of the view's locale, which is the
+                        // person's own here, so they get bradipo's language, as the rest of the window.
+                        if navigation.places.isEmpty {
+                            ContentUnavailableView.search(text: navigation.query).environment(\.locale, .interface)
+                        }
                     }
                     // The arrow keys move the selection from the search field, which doesn't scroll the list.
                     .onChange(of: navigation.selection) { list.scrollTo(navigation.selection) }
@@ -95,6 +99,9 @@ struct SettingsView: View {
         // cancels first. The search field does it for itself.
         .onExitCommand { navigation.query = "" }
         .onChange(of: navigation.selection) { mark() }
+        // The controls show and take times and numbers as the person writes them, such as 21:00 or "1.000" for one
+        // thousand, while the text is in bradipo's language. See `Locale.own`.
+        .environment(\.locale, .own)
     }
 
     private func chooseSelection() {
