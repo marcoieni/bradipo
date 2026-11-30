@@ -4,7 +4,9 @@ This directory contains 20 candidate single-page websites for [issue #86](https:
 
 ## Browse the gallery
 
-Run from the repository root with Python 3.8 or newer.
+For a ready-built copy, download [the gallery ZIP](review/gallery.zip), extract it, and open the index in a browser.
+
+To rebuild it, run from the repository root with Python 3.8 or newer.
 
 ```sh
 python3 website/build.py
@@ -27,6 +29,6 @@ The result is in `website/standalone/11-menu-bar/`. Serve that directory from an
 
 Each concept contains its hero markup, styling, gallery description, and any concept-specific artwork or interactions. The templates in `website/templates/` supply the features, comparison, installation instructions, and author section. The comparison links to the specific releases and describes the measurement method. Update shared product facts there and rebuild.
 
-The mascot and menu-bar mark come from the app’s `Resources/` directory. The author portrait comes from [Marco’s GitHub profile](https://github.com/marcoieni). Sunday Journal credits the [Art Institute of Chicago’s public-domain Seurat painting](https://www.artic.edu/artworks/27992/a-sunday-on-la-grande-jatte-1884). Other pictorial hero artwork was generated for these concepts. Font licenses are included beside their corresponding files.
+The mascot and menu-bar mark come from the app’s `Resources/` directory. The author portrait comes from [Marco’s GitHub profile](https://github.com/marcoieni). Sunday Journal credits the [Art Institute of Chicago’s public-domain Seurat painting](https://api.artic.edu/api/v1/artworks/27992). Other pictorial hero artwork was generated for these concepts. Font licenses are included beside their corresponding files.
 
 Gallery thumbnails are browser screenshots at 1280 × 800, reduced to 640 × 400 WebP. The review images show the README before the website work and all 20 proposed homepages.
