@@ -22,9 +22,11 @@
         <string>en</string>
         <string>es</string>
         <string>et</string>
+        <string>fa</string>
         <string>fi</string>
         <string>fil</string>
         <string>fr</string>
+        <string>gu</string>
         <string>he</string>
         <string>hi</string>
         <string>hr</string>
@@ -32,9 +34,12 @@
         <string>id</string>
         <string>it</string>
         <string>ja</string>
+        <string>kn</string>
         <string>ko</string>
         <string>lt</string>
         <string>lv</string>
+        <string>ml</string>
+        <string>mr</string>
         <string>ms</string>
         <string>nb</string>
         <string>nl</string>
@@ -46,10 +51,13 @@
         <string>sk</string>
         <string>sl</string>
         <string>sv</string>
+        <string>sw</string>
         <string>ta</string>
+        <string>te</string>
         <string>th</string>
         <string>tr</string>
         <string>uk</string>
+        <string>ur</string>
         <string>vi</string>
         <string>zh-Hans</string>
         <string>zh-Hant</string>

@@ -39,6 +39,13 @@ import Testing
     #expect(DurationDraft(minutes: "5\n", seconds: "0").duration == 300)
 }
 
+@Test func customLengthsAcceptDecimalDigitsFromTheKeyboard() {
+    #expect(DurationDraft(minutes: "۷", seconds: "۳۰").duration == 450)
+    #expect(DurationDraft(minutes: "૦", seconds: "૨૫").duration == 25)
+    // Other numeric characters, such as fractions, aren't whole minutes or seconds.
+    #expect(DurationDraft(minutes: "¼", seconds: "0").duration == nil)
+}
+
 @Test func zeroIsNotALength() {
     // The timer would run 0:00 as 0:01 and start a break at once, so the row keeps the saved length instead.
     #expect(DurationDraft(minutes: "0", seconds: "0").duration == nil)

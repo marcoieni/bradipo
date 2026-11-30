@@ -48,7 +48,14 @@ public struct DurationDraft: Equatable, Sendable {
 
     private static func number(_ text: String, in range: ClosedRange<Int>) -> Int? {
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let number = text.isEmpty ? 0 : Int(text) else { return nil }
+        // Int parses ASCII digits, while a keyboard can enter the same duration as ۷:۳۰.
+        let digits = text.unicodeScalars.map { scalar in
+            if scalar.properties.numericType == .decimal, let digit = scalar.properties.numericValue {
+                return String(Int(digit))
+            }
+            return String(scalar)
+        }.joined()
+        guard let number = digits.isEmpty ? 0 : Int(digits) else { return nil }
         return min(range.upperBound, max(range.lowerBound, number))
     }
 }
