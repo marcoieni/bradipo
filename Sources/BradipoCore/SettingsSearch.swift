@@ -9,7 +9,7 @@ public enum SettingsSearch {
         let hasMarks: Bool
 
         init(_ word: Substring) {
-            text = word.replacingOccurrences(of: "’", with: "'")
+            text = SettingsSearch.searchable(String(word))
             // Expose marks in composed letters such as “ã” and width variants such as the voicing mark in “ｶﾞ”.
             hasMarks = text.decomposedStringWithCompatibilityMapping.rangeOfCharacter(from: .nonBaseCharacters) != nil
         }
@@ -68,7 +68,7 @@ public enum SettingsSearch {
         }
 
         func normalized(_ text: String) -> String {
-            text.split(whereSeparator: \.isWhitespace).joined(separator: " ").replacingOccurrences(of: "’", with: "'")
+            searchable(text.split(whereSeparator: \.isWhitespace).joined(separator: " "))
         }
         let queryTitle = normalized(query)
         var exact: [Hit] = []
@@ -117,17 +117,30 @@ public enum SettingsSearch {
         return found.sorted { $0.rank > $1.rank }.map { ($0.item, $0.matches, $0.rank != .partial) }
     }
 
+    // Foundation's width-insensitive substring search can miss voiced kana across widths, e.g. ﾊﾞﾅｰ in バナー.
+    // Width folding and the apostrophe substitution preserve UTF-16 offsets into the displayed title.
+    private static func searchable(_ text: String) -> String {
+        text.folding(options: .widthInsensitive, locale: nil).replacingOccurrences(of: "’", with: "'")
+    }
+
+    private static func wholeCharacters(_ range: Range<String.Index>, in text: String) -> Range<String.Index> {
+        var start = range.lowerBound
+        while start.samePosition(in: text) == nil { text.utf16.formIndex(before: &start) }
+        var end = range.upperBound
+        while end.samePosition(in: text) == nil { text.utf16.formIndex(after: &end) }
+        return start..<end
+    }
+
     /// The first place a word starts with the query's spelling, then a folded word start, then any occurrence. The
     /// straight apostrophe that a keyboard types finds the typographic one of a title, as in "all’inizio", and the
     /// other way round.
     private static func range(of word: QueryWord, in text: String, locale: Locale)
         -> (range: Range<String.Index>, rank: MatchRank)? {
-        let searched = text.replacingOccurrences(of: "’", with: "'")
-        // Each apostrophe is one UTF-16 unit, so a range of `searched` has the same UTF-16 offsets in the text.
+        let searched = searchable(text)
         func inText(_ range: Range<String.Index>) -> Range<String.Index> {
-            let offset = { searched.utf16.distance(from: searched.startIndex, to: $0) }
-            return text.utf16.index(text.startIndex, offsetBy: offset(range.lowerBound))
-                ..< text.utf16.index(text.startIndex, offsetBy: offset(range.upperBound))
+            let start = String.Index(utf16Offset: range.lowerBound.utf16Offset(in: searched), in: text)
+            let end = String.Index(utf16Offset: range.upperBound.utf16Offset(in: searched), in: text)
+            return wholeCharacters(start..<end, in: text)
         }
         // Japanese and Chinese can start another word without a space, as in "休憩画面" (break screen).
         lazy var wordStarts: Set<String.Index> = {
@@ -143,24 +156,20 @@ public enum SettingsSearch {
         var rest = searched.startIndex..<searched.endIndex
         while !rest.isEmpty,
               let found = searched.range(of: word.text, options: comparison, range: rest, locale: locale), !found.isEmpty {
-            // A Foundation match may start or end inside a Swift Character, as in a Malayalam conjunct.
-            // Use Swift's boundaries for both the highlight and the next search position.
-            var start = found.lowerBound
-            while start.samePosition(in: searched) == nil { searched.utf16.formIndex(before: &start) }
-            var end = found.upperBound
-            while end.samePosition(in: searched) == nil { searched.utf16.formIndex(after: &end) }
-            let characters = start..<end
+            // A Foundation match may start inside a Swift Character, as in a Malayalam conjunct.
+            // Walk characters here. Expand the highlight in the original title, where the boundaries can differ.
+            let start = wholeCharacters(found, in: searched).lowerBound
             if found.lowerBound == start,
                start == searched.startIndex || !searched[searched.index(before: start)].isLetter
                 || wordStarts.contains(start) {
                 if !word.hasMarks || searched[found].compare(
                     word.text, options: comparison.subtracting(.diacriticInsensitive), locale: locale
                 ) == .orderedSame {
-                    return (inText(characters), .wordStart)
+                    return (inText(found), .wordStart)
                 }
-                foldedStart = foldedStart ?? characters
+                foldedStart = foldedStart ?? found
             }
-            first = first ?? characters
+            first = first ?? found
             rest = searched.index(after: start)..<searched.endIndex
         }
         if let foldedStart { return (inText(foldedStart), .foldedWordStart) }

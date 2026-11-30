@@ -80,6 +80,21 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(hits.map(\.item) == ["ｶﾞﾗｽ", "ｶｾｯﾄ"])
 }
 
+@Test func aHalfwidthBannerQueryFindsTheDisplayedJapaneseTitle() throws {
+    let japanese = Locale(identifier: "ja")
+    let results = SettingsSearch.results(for: "ﾊﾞﾅｰ", in: japanese)
+    let banner = try #require(results.settings.first { $0.place.setting == .bannerPlacement })
+    let title = banner.place.title(in: japanese)
+    #expect(banner.matches.map { String(title[$0]) } == ["バナー"])
+    #expect(SettingsSearch.results(for: "ﾊﾞﾅｰのサイズと位置", in: japanese).preview == banner.place)
+}
+
+@Test func aWidthFoldedHangulMatchHighlightsOnlyTheMatchingDisplayedLetter() {
+    // Width folding joins these two halfwidth jamo into one Swift Character.
+    #expect(highlights(of: "ﾡ", in: "ﾡￂ") == ["ﾡ"])
+    #expect(highlights(of: "ￂ", in: "ﾡￂ") == ["ￂ"])
+}
+
 @Test func searchFindsSectionWordsWithoutSpaces() {
     // A section is only offered for a word prefix. "Screen" and "time" both follow another word in these titles.
     let japanese = SettingsSearch.results(for: "画面", in: Locale(identifier: "ja"))
