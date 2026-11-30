@@ -84,20 +84,14 @@
 
 /* The phrases that a break's banner can show, until the list is edited in Settings */
 
-"Look at something far away" = "看看遠方";
-"Close your eyes" = "閉上眼睛";
-"Blink slowly a few times" = "慢慢眨幾下眼睛";
-"Take a few deep breaths" = "做幾次深呼吸";
-"Roll your shoulders" = "轉轉肩膀";
-"Stretch your arms above your head" = "雙手舉過頭頂，伸個懶腰";
-"Unclench your jaw" = "放鬆下巴";
-"Sit up straight" = "坐直身體";
-"Stand up and walk around" = "站起來走一走";
-"Stretch your back and legs" = "伸展背部和雙腿";
-"Get a glass of water" = "去倒杯水";
-"Make yourself a cup of tea" = "泡杯茶";
-"Step outside for some air" = "出門透透氣";
-"Look out of the window" = "看看窗外";
+"Walk around the room" = "在房間裡走一走";
+"Look into the distance and blink slowly" = "望向遠方，慢慢眨眼";
+"March in place at a comfortable pace" = "以舒服的節奏原地踏步";
+"Lift one knee at a time while seated" = "坐著輪流抬起膝蓋";
+"Take an easy walk away from your desk" = "離開書桌，輕鬆走一走";
+"Walk down the hall and back" = "沿著走廊走個來回";
+"Head outside for a short walk" = "出門散個步";
+"Move your arms and legs to a favorite song" = "跟著喜歡的歌曲活動手腳";
 
 /* The macOS alert sounds, by the names that System Settings gives them in this language */
 

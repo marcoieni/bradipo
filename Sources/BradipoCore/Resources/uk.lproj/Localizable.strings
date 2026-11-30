@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Інтервал роботи";
+"Short break" = "Коротка перерва";
+"Long break" = "Довга перерва";
+"Short break snoozed" = "Коротку перерву відкладено";
+"Long break snoozed" = "Довгу перерву відкладено";
+"%@ · %@ left" = "%@ · залишилося %@";
+"Short break due · %@" = "Час на коротку перерву · %@";
+"Long break due · %@" = "Час на довгу перерву · %@";
+"Paused · Mac is away" = "Призупинено · Mac неактивний";
+"Camera in use" = "Камера використовується";
+"Mic in use" = "Мікрофон використовується";
+"%@ is using the mic" = "%@ використовує мікрофон";
+"%@ is in front" = "%@ на передньому плані";
+"Outside working hours" = "Поза робочим часом";
+"Outside working hours · Back at %@" = "Поза робочим часом · Повернення о %@";
+"Outside working hours · Back tomorrow at %@" = "Поза робочим часом · Повернення завтра о %@";
+"Outside working hours · Back %@ at %@" = "Поза робочим часом · Повернення: %@, %@";
+"Outside working hours · Back %@ at %@ (date)" = "Поза робочим часом · Повернення %@ о %@";
+"Reminders paused" = "Нагадування призупинено";
+"Reminders paused until %@" = "Нагадування призупинено до %@";
+"Reminders paused until tomorrow at %@" = "Нагадування призупинено до завтра, %@";
+"Reminders paused until %@ at %@" = "Нагадування призупинено · Відновлення: %@, %@";
+"Reminders paused until %@ at %@ (date)" = "Нагадування призупинено · Відновлення %@ о %@";
+"Resume Reminders" = "Відновити нагадування";
+"Pause Reminders" = "Призупинити нагадування";
+"For 30 Minutes" = "На 30 хвилин";
+"For 1 Hour" = "На 1 годину";
+"For 2 Hours" = "На 2 години";
+"For 4 Hours" = "На 4 години";
+"Until…" = "До…";
+"Indefinitely" = "Безстроково";
+"Take a Short Break" = "Почати коротку перерву";
+"Take a Long Break" = "Почати довгу перерву";
+"Stop Short Break" = "Завершити коротку перерву";
+"Stop Long Break" = "Завершити довгу перерву";
+"Long break next" = "Наступна перерва буде довгою";
+"Starts a new cycle" = "Починає новий цикл";
+"Snooze Short Break" = "Відкласти коротку перерву";
+"Snooze Long Break" = "Відкласти довгу перерву";
+"Back in %@" = "Повернеться через %@";
+"Waits for working hours" = "Очікує на початок робочого часу";
+"Snooze Short Break For" = "Відкласти коротку перерву на";
+"Snooze Long Break For" = "Відкласти довгу перерву на";
+"Restart Timer" = "Перезапустити таймер";
+"Settings…" = "Параметри…";
+"Quit bradipo" = "Вийти з bradipo";
+"Starting work interval" = "Початок інтервалу роботи";
+"starting work interval" = "початок інтервалу роботи";
+"%@ remaining" = "Залишилося %@";
+"Pause reminders until" = "Призупинити нагадування до";
+"Pause" = "Призупинити";
+"Cancel" = "Скасувати";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "Коротка перерва закінчилася";
+"Long break over" = "Довга перерва закінчилася";
+
+/* The banner during a break */
+
+"Break reminder" = "Нагадування про перерву";
+"Drag an edge or corner to resize. Drag the center to move." = "Потягніть за край або кут, щоб змінити розмір. Щоб перемістити банер, потягніть за середину.";
+"Snooze %@" = "Відкласти на %@";
+"Snooze" = "Відкласти";
+"Stop" = "Завершити";
+"Snooze for another length" = "Відкласти на інший час";
+"Snooze for" = "Відкласти на";
+"End short break" = "Завершити коротку перерву";
+"End long break" = "Завершити довгу перерву";
+"Snooze for %@" = "Відкласти на %@";
+"Snooze until working hours" = "Відкласти до початку робочого часу";
+
+/* Lengths */
+
+"%@ sec" = "%@ с";
+"%@ min" = "%@ хв";
+"%@ min %@ sec" = "%@ хв %@ с";
+"min" = "хв";
+"sec" = "с";
+"Enter a length from 0:01 to 99:59." = "Введіть тривалість від 0:01 до 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Пройдіться кімнатою";
+"Look into the distance and blink slowly" = "Подивіться вдалину й повільно покліпайте";
+"March in place at a comfortable pace" = "Покрокуйте на місці в зручному темпі";
+"Lift one knee at a time while seated" = "Сидячи, по черзі піднімайте коліна";
+"Take an easy walk away from your desk" = "Відійдіть від столу й трохи прогуляйтеся";
+"Walk down the hall and back" = "Пройдіться коридором туди й назад";
+"Head outside for a short walk" = "Вийдіть на коротку прогулянку";
+"Move your arms and legs to a favorite song" = "Порухайте руками й ногами під улюблену пісню";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Тиць";
+"Breeze" = "Вітерець";
+"Bubble" = "Булька";
+"Crystal" = "Кришталь";
+"Funky" = "Модний";
+"Heroine" = "Героїня";
+"Jump" = "Стрибок";
+"Mezzo" = "Мецо";
+"Pebble" = "Галька";
+"Pluck" = "Щипок";
+"Pong" = "Понг";
+"Sonar" = "Сонар";
+"Sonumi" = "Повідомлення";
+"Submerge" = "Занурення";
+
+/* The sections of Settings */
+
+"Settings" = "Параметри";
+"Search" = "Пошук";
+"Rhythm" = "Ритм";
+"Working Hours" = "Робочий час";
+"Break Screen" = "Екран перерви";
+"Sounds" = "Звуки";
+"Automation" = "Автоматизація";
+"Meetings" = "Зустрічі";
+"Apps" = "Програми";
+"General" = "Загальні";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Тривалість короткої перерви";
+"Long breaks" = "Довгі перерви";
+"Turn off to take only short breaks." = "Вимкніть, щоб робити лише короткі перерви.";
+"Long break length" = "Тривалість довгої перерви";
+"Short breaks before a long break" = "Коротких перерв до довгої";
+"Snooze length" = "Час відкладення";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Відкладена перерва не зараховується. Після вказаного часу знову настане перерва того самого типу.";
+"Remind only during working hours" = "Нагадувати лише в робочий час";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Поза робочим часом перерви не настають, а таймер залишається на початковому значенні.";
+"Days and hours" = "Дні й години";
+"Show the break banner" = "Показувати банер перерви";
+"Without it, a break shows only the border glow." = "Якщо вимкнути, під час перерви світитимуться лише краї екрана.";
+"Banner size and position" = "Розмір і положення банера";
+"Drag the banner during a break to move or resize it." = "Під час перерви перетягніть банер, щоб перемістити його чи змінити розмір.";
+"Short break phrases" = "Фрази для коротких перерв";
+"One per line. Each short break shows one of them at random in the banner." = "По одній у рядку. Під час кожної короткої перерви на банері з’являється випадкова фраза зі списку.";
+"Long break phrases" = "Фрази для довгих перерв";
+"One per line. Each long break shows one of them at random in the banner." = "По одній у рядку. Під час кожної довгої перерви на банері з’являється випадкова фраза зі списку.";
+"Accent color" = "Колір акценту";
+"Colors the border glow and the banner." = "Задає колір підсвічування країв і банера.";
+"Border glow intensity" = "Яскравість підсвічування країв";
+"Previews on every display while you drag. At 0% the border disappears." = "Під час перетягування ефект видно на всіх дисплеях. За 0% підсвічування зникає.";
+"Show breaks in screen sharing" = "Показувати перерви під час поширення екрана";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Також у записах і знімках екрана. Деякі програми захоплення можуть показувати перерви незалежно від цього параметра.";
+"Play a sound when a break starts" = "Відтворювати звук на початку перерви";
+"Not when you start the break yourself." = "Крім випадків, коли ви самі починаєте перерву.";
+"Play a sound when a break ends" = "Відтворювати звук у кінці перерви";
+"Only after a break that runs its full length." = "Лише якщо перерва тривала весь відведений час.";
+"Run a script when a break starts" = "Запускати скрипт на початку перерви";
+"Run a script when a break ends" = "Запускати скрипт у кінці перерви";
+"Run a shortcut when a break starts" = "Запускати швидку команду на початку перерви";
+"Run a shortcut when a break ends" = "Запускати швидку команду в кінці перерви";
+"Also when you start the break yourself." = "Також коли ви самі починаєте перерву.";
+"Also when you stop or snooze the break, or time away ends it." = "Також коли ви завершуєте чи відкладаєте перерву або коли вона закінчується за вашої відсутності.";
+"Defer breaks during meetings" = "Відкладати перерви під час зустрічей";
+"A break that comes due waits while another app uses the microphone." = "Якщо настає час перерви, вона відкладається, поки інша програма використовує мікрофон.";
+"Camera holds breaks" = "Відкладати перерви під час використання камери";
+"Turn off to let only the microphone hold breaks." = "Вимкніть, щоб лише використання мікрофона відкладало перерви.";
+"Ignored apps" = "Ігноровані програми";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ці програми можуть використовувати мікрофон без відкладання перерв. Виняток не поширюється на камеру.";
+"Apps that hold breaks" = "Програми, що відкладають перерви";
+"A break that comes due waits while one of them is in front." = "Якщо настає час перерви, вона відкладається, поки одна з цих програм на передньому плані.";
+"Launch at login" = "Запускати при вході";
+"Show the countdown in the menu bar" = "Показувати зворотний відлік у смузі меню";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Інакше замість відліку з’являється лінивець. Перед перервою — це остання хвилина до її початку.";
+"Version" = "Версія";
+"Updates" = "Оновлення";
+"bradipo never checks on its own." = "bradipo не перевіряє наявність оновлень самостійно.";
+"Source code" = "Вихідний код";
+
+/* The controls of the settings */
+
+"Custom" = "Власна тривалість";
+"%@, minutes" = "%@, хвилини";
+"%@, seconds" = "%@, секунди";
+"Day off" = "Вихідний";
+"Add hours to %@" = "Додати робочі години (%@)";
+"Add hours" = "Додати години";
+"%@, block %@, start" = "%@, проміжок %@, початок";
+"%@, block %@, end" = "%@, проміжок %@, кінець";
+"Remove %@ block %@" = "Вилучити проміжок %2$@ (%1$@)";
+"Remove these hours" = "Вилучити ці години";
+"to" = "до";
+"Lasts 24 hours." = "Триває 24 години.";
+"Ends the next day." = "Закінчується наступного дня.";
+"Reset on All Displays" = "Скинути на всіх дисплеях";
+"Restore Mist Blue" = "Відновити туманно-блакитний";
+"%@, sound" = "%@, звук";
+"Choose…" = "Вибрати…";
+"%@, choose a file" = "%@, вибрати файл";
+"%@, remove the file" = "%@, вилучити файл";
+"Remove the file" = "Вилучити файл із налаштування";
+"Choose" = "Вибрати";
+"The file is missing." = "Файл не знайдено.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "Файл не має дозволу на виконання. Застосуйте до нього команду chmod +x у Терміналі.";
+"%@, shortcut" = "%@, швидка команда";
+"None" = "Немає";
+"The shortcut is missing." = "Швидку команду не знайдено.";
+"Add App…" = "Додати програму…";
+"Add App to %@" = "Додати програму до списку «%@»";
+"Add" = "Додати";
+"Using the microphone" = "Використовує мікрофон";
+"No apps are using the microphone" = "Жодна програма не використовує мікрофон";
+"Approve in System Settings…" = "Дозволити в Системних параметрах…";
+"Always" = "Завжди";
+"Near and during breaks" = "Перед перервами та під час них";
+"Never" = "Ніколи";
+"Check for Updates…" = "Перевірити наявність оновлень…";
+"Commit" = "Коміт";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Довга перерва після";
+"Long break frequency" = "Частота довгих перерв";
+"Postpone" = "Відкласти";
+"Delay" = "Затримка";
+"Later" = "Пізніше";
+"Schedule" = "Розклад";
+"Blocks" = "Проміжки";
+"Start" = "Початок";
+"End" = "Кінець";
+"Time" = "Час";
+"Weekdays" = "Будні";
+"Weekends" = "Вихідні";
+"Banner text" = "Текст банера";
+"Message" = "Повідомлення";
+"Suggestions" = "Пропозиції";
+"Ideas" = "Ідеї";
+"Exercises" = "Вправи";
+"Default color" = "Типовий колір";
+"Play Sound When Breaks Start" = "Відтворення звуку на початку перерв";
+"Play Sound When Breaks End" = "Відтворення звуку в кінці перерв";
+"Shell" = "Оболонка";
+"Command" = "Команда";
+"Program" = "Програма";
+"Executable" = "Виконуваний файл";
+"Hook" = "Хук";
+"Shortcuts" = "Команди";
+"Siri Shortcuts" = "Швидкі команди Siri";
+"Automator" = "Automator";
+"Microphone" = "Мікрофон";
+"Camera" = "Камера";
+"Desk View" = "Вид на стіл";
+"Virtual camera" = "Віртуальна камера";
+"Webcam" = "Вебкамера";
+"Microphone only" = "Лише мікрофон";
+"Add App" = "Додати програму";
+"Games" = "Ігри";
+"In front" = "На передньому плані";
+"Icon" = "Іконка";
+"Sloth" = "Лінивець";
+"Hide" = "Сховати";
+"About bradipo" = "Про bradipo";
+"Check for Updates" = "Перевірити наявність оновлень";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Перевірка наявності оновлень…";
+"bradipo %@ is available" = "Доступна версія bradipo %@";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Встановлено версію %@. Після перезапуску відлік почнеться заново, а безстроково призупинені нагадування відновляться. Якщо задано час відновлення, пауза продовжиться.";
+"Install and Relaunch" = "Інсталювати й перезапустити";
+"Installing bradipo %@…" = "Інсталювання bradipo %@…";
+"bradipo is up to date" = "У вас найновіша версія bradipo";
+"You have version %@." = "Встановлено версію %@.";
+"OK" = "Гаразд";
+"Update installed" = "Оновлення інстальовано";
+"Quit bradipo and open it again. %@" = "Закрийте bradipo й відкрийте його знову. %@";
+"Couldn’t update bradipo" = "Не вдалося оновити bradipo";
+"Open Releases Page" = "Відкрити сторінку випусків";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub повернув код стану HTTP %@. Спробуйте пізніше.";
+"The latest release has an unexpected tag, “%@”." = "Останній випуск має неочікуваний тег «%@».";
+"bradipo %@ is available, but you need to install it from the Releases page." = "Доступна версія bradipo %@. Її потрібно інсталювати зі сторінки випусків.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "Цю копію bradipo неможливо замінити. Закрийте bradipo, скопіюйте його у Finder до папки, яку ви можете змінювати, наприклад «Програми» у вашій домівці, і відкрийте нову копію.";
+"The download is incomplete or damaged." = "Завантаження неповне або пошкоджене.";
+"The downloaded archive couldn’t be extracted." = "Не вдалося розпакувати завантажений архів.";
+"The downloaded app’s code signature isn’t valid." = "Підпис коду завантаженої програми недійсний.";
+"The downloaded app isn’t the expected version of bradipo." = "Завантажена програма не є очікуваною версією bradipo.";
+"The update requires macOS %@ or later." = "Для оновлення потрібна macOS %@ або новіша.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ вже інстальовано. Закрийте bradipo й відкрийте його знову.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS не дозволила bradipo замінити власну копію: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS не дозволила bradipo замінити власну копію: %@. Перевірте дозвіл для bradipo в Системних параметрах у розділі «Приватність і безпека» > «Керування програмами».";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "Не вдалося змінити параметр запуску при вході";
+"Open Login Items…" = "Відкрити Початкові об’єкти…";

@@ -249,3 +249,12 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(SettingsSearch.results(for: "posticipa", in: Locale(identifier: "it_IT")).settings.map(\.place.setting)
         == [.snoozeLength])
 }
+
+@Test func aTurkishSearchMatchesTheUppercaseOfDotlessI() throws {
+    let turkish = Locale(identifier: "tr_TR")
+    // The uppercase of the dotless ı in “Çalışma” is I. Folding case in English would miss this section.
+    let hit = try #require(SettingsSearch.results(for: "ÇALIŞMA", in: turkish).sections.first)
+    #expect(hit.place.section == .workingHours)
+    let title = hit.place.title(in: turkish)
+    #expect(hit.matches.map { String(title[$0]) } == ["Çalışma"])
+}

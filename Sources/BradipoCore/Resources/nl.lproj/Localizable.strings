@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Werkinterval";
+"Short break" = "Korte pauze";
+"Long break" = "Lange pauze";
+"Short break snoozed" = "Korte pauze uitgesteld";
+"Long break snoozed" = "Lange pauze uitgesteld";
+"%@ · %@ left" = "%@ · nog %@";
+"Short break due · %@" = "Tijd voor een korte pauze · %@";
+"Long break due · %@" = "Tijd voor een lange pauze · %@";
+"Paused · Mac is away" = "Gepauzeerd · Mac niet in gebruik";
+"Camera in use" = "Camera in gebruik";
+"Mic in use" = "Microfoon in gebruik";
+"%@ is using the mic" = "%@ gebruikt de microfoon";
+"%@ is in front" = "%@ staat op de voorgrond";
+"Outside working hours" = "Buiten werktijd";
+"Outside working hours · Back at %@" = "Buiten werktijd · Terug om %@";
+"Outside working hours · Back tomorrow at %@" = "Buiten werktijd · Morgen terug om %@";
+"Outside working hours · Back %@ at %@" = "Buiten werktijd · %@ terug om %@";
+"Outside working hours · Back %@ at %@ (date)" = "Buiten werktijd · %@ terug om %@";
+"Reminders paused" = "Herinneringen gepauzeerd";
+"Reminders paused until %@" = "Herinneringen gepauzeerd tot %@";
+"Reminders paused until tomorrow at %@" = "Herinneringen gepauzeerd tot morgen om %@";
+"Reminders paused until %@ at %@" = "Herinneringen gepauzeerd tot %@ om %@";
+"Reminders paused until %@ at %@ (date)" = "Herinneringen gepauzeerd tot %@ om %@";
+"Resume Reminders" = "Hervat herinneringen";
+"Pause Reminders" = "Pauzeer herinneringen";
+"For 30 Minutes" = "30 minuten";
+"For 1 Hour" = "1 uur";
+"For 2 Hours" = "2 uur";
+"For 4 Hours" = "4 uur";
+"Until…" = "Tot…";
+"Indefinitely" = "Voor onbepaalde tijd";
+"Take a Short Break" = "Neem een korte pauze";
+"Take a Long Break" = "Neem een lange pauze";
+"Stop Short Break" = "Beëindig korte pauze";
+"Stop Long Break" = "Beëindig lange pauze";
+"Long break next" = "Hierna een lange pauze";
+"Starts a new cycle" = "Begint een nieuwe cyclus";
+"Snooze Short Break" = "Stel korte pauze uit";
+"Snooze Long Break" = "Stel lange pauze uit";
+"Back in %@" = "Terug over %@";
+"Waits for working hours" = "Wacht op werktijd";
+"Snooze Short Break For" = "Stel korte pauze uit met";
+"Snooze Long Break For" = "Stel lange pauze uit met";
+"Restart Timer" = "Start timer opnieuw";
+"Settings…" = "Instellingen…";
+"Quit bradipo" = "Stop bradipo";
+"Starting work interval" = "Werkinterval begint";
+"starting work interval" = "werkinterval begint";
+"%@ remaining" = "Nog %@";
+"Pause reminders until" = "Pauzeer herinneringen tot";
+"Pause" = "Pauzeer";
+"Cancel" = "Annuleer";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "Korte pauze voorbij";
+"Long break over" = "Lange pauze voorbij";
+
+/* The banner during a break */
+
+"Break reminder" = "Pauzeherinnering";
+"Drag an edge or corner to resize. Drag the center to move." = "Sleep een rand of hoek om de grootte te wijzigen. Sleep het midden om te verplaatsen.";
+"Snooze %@" = "Stel uit met %@";
+"Snooze" = "Stel uit";
+"Stop" = "Stop";
+"Snooze for another length" = "Kies een andere uitstelduur";
+"Snooze for" = "Stel uit met";
+"End short break" = "Beëindig korte pauze";
+"End long break" = "Beëindig lange pauze";
+"Snooze for %@" = "Stel uit met %@";
+"Snooze until working hours" = "Stel uit tot werktijd";
+
+/* Lengths */
+
+"%@ sec" = "%@ sec";
+"%@ min" = "%@ min";
+"%@ min %@ sec" = "%@ min %@ sec";
+"min" = "min";
+"sec" = "sec";
+"Enter a length from 0:01 to 99:59." = "Voer een duur in van 0:01 tot 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Loop een rondje door de kamer";
+"Look into the distance and blink slowly" = "Kijk in de verte en knipper langzaam met je ogen";
+"March in place at a comfortable pace" = "Stap op de plaats in een prettig tempo";
+"Lift one knee at a time while seated" = "Til zittend om de beurt je knieën op";
+"Take an easy walk away from your desk" = "Loop even rustig weg van je bureau";
+"Walk down the hall and back" = "Loop de gang op en neer";
+"Head outside for a short walk" = "Ga naar buiten voor een korte wandeling";
+"Move your arms and legs to a favorite song" = "Beweeg je armen en benen op een favoriet liedje";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Tik";
+"Breeze" = "Bries";
+"Bubble" = "Luchtbel";
+"Crystal" = "Kristal";
+"Funky" = "Funky";
+"Heroine" = "Heldin";
+"Jump" = "Sprong";
+"Mezzo" = "Mezzo";
+"Pebble" = "Kiezel";
+"Pluck" = "Pluk";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Onderzeeër";
+
+/* The sections of Settings */
+
+"Settings" = "Instellingen";
+"Search" = "Zoeken";
+"Rhythm" = "Ritme";
+"Working Hours" = "Werktijden";
+"Break Screen" = "Pauzescherm";
+"Sounds" = "Geluiden";
+"Automation" = "Automatisering";
+"Meetings" = "Vergaderingen";
+"Apps" = "Apps";
+"General" = "Algemeen";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Duur van korte pauzes";
+"Long breaks" = "Lange pauzes";
+"Turn off to take only short breaks." = "Schakel dit uit om alleen korte pauzes te nemen.";
+"Long break length" = "Duur van lange pauzes";
+"Short breaks before a long break" = "Korte pauzes vóór een lange pauze";
+"Snooze length" = "Uitstelduur";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Een uitgestelde pauze telt niet mee. Na de ingestelde tijd volgt een pauze van dezelfde soort.";
+"Remind only during working hours" = "Herinner alleen tijdens werktijden";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Buiten werktijd zijn er geen geplande pauzes en blijft de timer op de volledige duur staan.";
+"Days and hours" = "Dagen en tijden";
+"Show the break banner" = "Toon de pauzebanner";
+"Without it, a break shows only the border glow." = "Als dit uitstaat, lichten tijdens een pauze alleen de schermranden op.";
+"Banner size and position" = "Grootte en positie van de banner";
+"Drag the banner during a break to move or resize it." = "Versleep de banner tijdens een pauze om hem te verplaatsen of de grootte te wijzigen.";
+"Short break phrases" = "Teksten voor korte pauzes";
+"One per line. Each short break shows one of them at random in the banner." = "Eén per regel. Bij elke korte pauze toont de banner een willekeurige tekst.";
+"Long break phrases" = "Teksten voor lange pauzes";
+"One per line. Each long break shows one of them at random in the banner." = "Eén per regel. Bij elke lange pauze toont de banner een willekeurige tekst.";
+"Accent color" = "Accentkleur";
+"Colors the border glow and the banner." = "Bepaalt de kleur van de schermrand en de banner.";
+"Border glow intensity" = "Intensiteit van de oplichtende rand";
+"Previews on every display while you drag. At 0% the border disappears." = "Tijdens het slepen zie je het effect op elk scherm. Bij 0% verdwijnt de rand.";
+"Show breaks in screen sharing" = "Toon pauzes tijdens schermdelen";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Ook in opnamen en schermafbeeldingen. Sommige opname-apps tonen pauzes mogelijk altijd.";
+"Play a sound when a break starts" = "Speel een geluid af bij het begin van een pauze";
+"Not when you start the break yourself." = "Behalve als je zelf de pauze start.";
+"Play a sound when a break ends" = "Speel een geluid af aan het einde van een pauze";
+"Only after a break that runs its full length." = "Alleen als de pauze de volledige tijd heeft geduurd.";
+"Run a script when a break starts" = "Voer een script uit bij het begin van een pauze";
+"Run a script when a break ends" = "Voer een script uit aan het einde van een pauze";
+"Run a shortcut when a break starts" = "Voer een opdracht uit bij het begin van een pauze";
+"Run a shortcut when a break ends" = "Voer een opdracht uit aan het einde van een pauze";
+"Also when you start the break yourself." = "Ook als je de pauze zelf start.";
+"Also when you stop or snooze the break, or time away ends it." = "Ook als je de pauze beëindigt of uitstelt, of als die eindigt terwijl je weg bent.";
+"Defer breaks during meetings" = "Stel pauzes uit tijdens vergaderingen";
+"A break that comes due waits while another app uses the microphone." = "Een geplande pauze wacht zolang een andere app de microfoon gebruikt.";
+"Camera holds breaks" = "Stel pauzes uit bij cameragebruik";
+"Turn off to let only the microphone hold breaks." = "Schakel dit uit om pauzes alleen bij microfoongebruik uit te stellen.";
+"Ignored apps" = "Genegeerde apps";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Deze apps mogen de microfoon gebruiken zonder pauzes uit te stellen. De uitzondering geldt alleen voor de microfoon.";
+"Apps that hold breaks" = "Apps die pauzes uitstellen";
+"A break that comes due waits while one of them is in front." = "Een geplande pauze wacht zolang een van deze apps op de voorgrond staat.";
+"Launch at login" = "Open bij inloggen";
+"Show the countdown in the menu bar" = "Toon de resterende tijd in de menubalk";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Anders zie je de luiaard. Vlak voor een pauze betekent in de laatste minuut ervoor.";
+"Version" = "Versie";
+"Updates" = "Updates";
+"bradipo never checks on its own." = "bradipo zoekt nooit zelf naar updates.";
+"Source code" = "Broncode";
+
+/* The controls of the settings */
+
+"Custom" = "Aangepast";
+"%@, minutes" = "%@, minuten";
+"%@, seconds" = "%@, seconden";
+"Day off" = "Vrije dag";
+"Add hours to %@" = "Voeg werktijden toe aan %@";
+"Add hours" = "Voeg werktijden toe";
+"%@, block %@, start" = "%@, tijdvak %@, begin";
+"%@, block %@, end" = "%@, tijdvak %@, einde";
+"Remove %@ block %@" = "Verwijder tijdvak %2$@ van %1$@";
+"Remove these hours" = "Verwijder deze werktijden";
+"to" = "tot";
+"Lasts 24 hours." = "Duurt 24 uur.";
+"Ends the next day." = "Eindigt de volgende dag.";
+"Reset on All Displays" = "Herstel op alle beeldschermen";
+"Restore Mist Blue" = "Herstel mistblauw";
+"%@, sound" = "%@, geluid";
+"Choose…" = "Kies…";
+"%@, choose a file" = "%@, kies een bestand";
+"%@, remove the file" = "%@, verwijder het bestand";
+"Remove the file" = "Verwijder het bestand";
+"Choose" = "Kies";
+"The file is missing." = "Het bestand ontbreekt.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "Het bestand is niet uitvoerbaar. Voer in Terminal chmod +x uit op dit bestand.";
+"%@, shortcut" = "%@, opdracht";
+"None" = "Geen";
+"The shortcut is missing." = "De opdracht ontbreekt.";
+"Add App…" = "Voeg app toe…";
+"Add App to %@" = "Voeg app toe aan %@";
+"Add" = "Voeg toe";
+"Using the microphone" = "Gebruikt de microfoon";
+"No apps are using the microphone" = "Geen apps gebruiken de microfoon";
+"Approve in System Settings…" = "Geef toestemming in Systeeminstellingen…";
+"Always" = "Altijd";
+"Near and during breaks" = "Vlak voor en tijdens pauzes";
+"Never" = "Nooit";
+"Check for Updates…" = "Zoek naar updates…";
+"Commit" = "Commit";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Lange pauze na";
+"Long break frequency" = "Frequentie van lange pauzes";
+"Postpone" = "Uitstellen";
+"Delay" = "Vertragen";
+"Later" = "Later";
+"Schedule" = "Rooster";
+"Blocks" = "Tijdvakken";
+"Start" = "Begin";
+"End" = "Einde";
+"Time" = "Tijd";
+"Weekdays" = "Weekdagen";
+"Weekends" = "Weekenden";
+"Banner text" = "Bannertekst";
+"Message" = "Bericht";
+"Suggestions" = "Suggesties";
+"Ideas" = "Ideeën";
+"Exercises" = "Oefeningen";
+"Default color" = "Standaardkleur";
+"Play Sound When Breaks Start" = "Speel geluid af bij het begin van pauzes";
+"Play Sound When Breaks End" = "Speel geluid af aan het einde van pauzes";
+"Shell" = "Shell";
+"Command" = "Commando";
+"Program" = "Programma";
+"Executable" = "Uitvoerbaar bestand";
+"Hook" = "Hook";
+"Shortcuts" = "Opdrachten";
+"Siri Shortcuts" = "Siri-opdrachten";
+"Automator" = "Automator";
+"Microphone" = "Microfoon";
+"Camera" = "Camera";
+"Desk View" = "Bureauweergave";
+"Virtual camera" = "Virtuele camera";
+"Webcam" = "Webcam";
+"Microphone only" = "Alleen microfoon";
+"Add App" = "Voeg app toe";
+"Games" = "Games";
+"In front" = "Op de voorgrond";
+"Icon" = "Symbool";
+"Sloth" = "Luiaard";
+"Hide" = "Verberg";
+"About bradipo" = "Over bradipo";
+"Check for Updates" = "Zoek naar updates";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Zoeken naar updates…";
+"bradipo %@ is available" = "bradipo %@ is beschikbaar";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Je hebt versie %@. Bij opnieuw openen begint de timer opnieuw en worden voor onbepaalde tijd gepauzeerde herinneringen hervat. Een pauze met eindtijd loopt door.";
+"Install and Relaunch" = "Installeer en open opnieuw";
+"Installing bradipo %@…" = "bradipo %@ wordt geïnstalleerd…";
+"bradipo is up to date" = "bradipo is up-to-date";
+"You have version %@." = "Je hebt versie %@.";
+"OK" = "OK";
+"Update installed" = "Update geïnstalleerd";
+"Quit bradipo and open it again. %@" = "Stop bradipo en open het opnieuw. %@";
+"Couldn’t update bradipo" = "Bijwerken van bradipo mislukt";
+"Open Releases Page" = "Open releasepagina";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub gaf HTTP-status %@ terug. Probeer het later opnieuw.";
+"The latest release has an unexpected tag, “%@”." = "De nieuwste release heeft een onverwachte tag: ‘%@’.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "bradipo %@ is beschikbaar. Installeer deze versie vanaf de releasepagina.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "Dit exemplaar van bradipo kan niet worden vervangen. Stop bradipo, kopieer het met Finder naar een map die je kunt wijzigen, zoals Apps in je thuismap, en open de nieuwe kopie.";
+"The download is incomplete or damaged." = "De download is onvolledig of beschadigd.";
+"The downloaded archive couldn’t be extracted." = "Het gedownloade archief kon niet worden uitgepakt.";
+"The downloaded app’s code signature isn’t valid." = "De codehandtekening van de gedownloade app is ongeldig.";
+"The downloaded app isn’t the expected version of bradipo." = "De gedownloade app is niet de verwachte versie van bradipo.";
+"The update requires macOS %@ or later." = "De update vereist macOS %@ of nieuwer.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ is al geïnstalleerd. Stop bradipo en open het opnieuw.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS stond niet toe dat bradipo zichzelf verving: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS stond niet toe dat bradipo zichzelf verving: %@. Controleer in Systeeminstellingen > Privacy en beveiliging > Appbeheer of bradipo toestemming heeft.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "Open bij inloggen kon niet worden gewijzigd";
+"Open Login Items…" = "Open inlogonderdelen…";

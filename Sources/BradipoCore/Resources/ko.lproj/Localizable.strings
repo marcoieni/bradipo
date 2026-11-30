@@ -84,20 +84,14 @@
 
 /* The phrases that a break's banner can show, until the list is edited in Settings */
 
-"Look at something far away" = "먼 곳을 바라보세요";
-"Close your eyes" = "눈을 감아 보세요";
-"Blink slowly a few times" = "천천히 몇 번 눈을 깜빡이세요";
-"Take a few deep breaths" = "천천히 몇 번 심호흡하세요";
-"Roll your shoulders" = "어깨를 돌려 보세요";
-"Stretch your arms above your head" = "양팔을 머리 위로 쭉 뻗으세요";
-"Unclench your jaw" = "턱에 힘을 빼세요";
-"Sit up straight" = "허리를 펴고 앉으세요";
-"Stand up and walk around" = "일어나서 잠깐 걸으세요";
-"Stretch your back and legs" = "등과 다리를 쭉 펴세요";
-"Get a glass of water" = "물 한 잔을 마시세요";
-"Make yourself a cup of tea" = "차 한 잔을 준비하세요";
-"Step outside for some air" = "밖에 나가 바람을 쐬세요";
-"Look out of the window" = "창밖을 바라보세요";
+"Walk around the room" = "방 안을 한 바퀴 걸어 보세요";
+"Look into the distance and blink slowly" = "먼 곳을 바라보며 눈을 천천히 깜빡여 보세요";
+"March in place at a comfortable pace" = "편안한 속도로 제자리걸음을 해 보세요";
+"Lift one knee at a time while seated" = "앉은 채로 무릎을 번갈아 들어 보세요";
+"Take an easy walk away from your desk" = "책상에서 벗어나 여유롭게 걸어 보세요";
+"Walk down the hall and back" = "복도를 따라 걸어갔다 돌아오세요";
+"Head outside for a short walk" = "밖에 나가 잠시 산책해 보세요";
+"Move your arms and legs to a favorite song" = "좋아하는 노래에 맞춰 팔과 다리를 움직여 보세요";
 
 /* The macOS alert sounds, by the names that System Settings gives them in this language */
 

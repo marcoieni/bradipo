@@ -51,11 +51,11 @@ func pluralStrings(in language: String) throws -> [String: [String: Any]] {
 #endif
 
 @Test func aLanguageWithoutItsOwnStringsReadsEnglish() {
-    // Dutch has no strings table, so its reader gets English words, around Dutch units of time.
-    let dutch = Locale(identifier: "nl_NL")
-    #expect(String(bradipo: "Restart Timer", locale: dutch) == "Restart Timer")
-    #expect(BreakTimer.spoken(seconds: 120, locale: dutch) == "2 minuten")
-    #expect(DurationDraft.title(450, in: dutch) == "7 min 30 sec")
+    // Swedish has no strings table, so its reader gets English words, around Swedish units of time.
+    let swedish = Locale(identifier: "sv_SE")
+    #expect(String(bradipo: "Restart Timer", locale: swedish) == "Restart Timer")
+    #expect(BreakTimer.spoken(seconds: 120, locale: swedish) == "2 minuter")
+    #expect(DurationDraft.title(450, in: swedish) == "7 min 30 sec")
 }
 
 @Test func numbersAreWrittenInWesternDigitsWithoutGrouping() {
@@ -191,6 +191,8 @@ private func isBlank(_ text: String) -> Bool {
             #expect(forms["other"] != nil, "\(language): \(key)")
             for (form, text) in forms where !form.hasPrefix("NSString") {
                 #expect(["zero", "one", "two", "few", "many", "other"].contains(form), "\(language): \(key): \(form)")
+                // Arabic spells out zero, one and two in these phrases. The variable still selects the form.
+                if language == "ar", ["zero", "one", "two"].contains(form), arguments(of: text) == [:] { continue }
                 #expect(arguments(of: text) == arguments(of: englishForms[form] ?? englishForms["other"] ?? ""),
                         "\(language): \(key): \(form)")
             }
@@ -229,6 +231,21 @@ private func isBlank(_ text: String) -> Bool {
     #expect(nextCycle(5) == "Следующий цикл · 5 коротких перерывов")
     #expect(nextCycle(11) == "Следующий цикл · 11 коротких перерывов")
     #expect(nextCycle(21) == "Следующий цикл · 21 короткий перерыв")
+}
+
+@Test func arabicBreakCountsUseTheDualAndDistinguishThreeFromEleven() {
+    let arabic = Locale(identifier: "ar_SA")
+    func nextCycle(_ count: Int) -> String {
+        // Foundation can surround a Western number in Arabic text with invisible directionality isolates.
+        String(bradipo: "Next cycle · \(number: count) short breaks", locale: arabic)
+            .replacingOccurrences(of: "\u{2068}", with: "").replacingOccurrences(of: "\u{2069}", with: "")
+    }
+    #expect(nextCycle(0) == "الدورة التالية · لا استراحات قصيرة")
+    #expect(nextCycle(1) == "الدورة التالية · استراحة قصيرة واحدة")
+    #expect(nextCycle(2) == "الدورة التالية · استراحتان قصيرتان")
+    #expect(nextCycle(3) == "الدورة التالية · 3 استراحات قصيرة")
+    #expect(nextCycle(11) == "الدورة التالية · 11 استراحة قصيرة")
+    #expect(nextCycle(100) == "الدورة التالية · 100 استراحة قصيرة")
 }
 
 @Test func everySettingHasItsWordsInEachLanguage() throws {
