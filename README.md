@@ -204,7 +204,7 @@ To install it, drag the built `bradipo.app` into Applications.
 
 bradipo's text is in `Sources/BradipoCore/Resources`, in a strings table for each language, whose keys are the English text. `swift test` checks that the table of each other language has a string for each English one, with the same arguments. A new language needs its table there and its code in `CFBundleLocalizations` in `Resources/Info.plist`, which the tests also check.
 
-The sloth is drawn in `Resources/Sloth.svg`, which the app shows in the menu bar and on the break card. The app icon, `Resources/bradipo.icns`, is that drawing on a blue square. After changing the drawing, run `./scripts/make-icon.swift` to draw the icon again, and commit both files.
+The menu bar uses a monochrome sloth in `Resources/MenuBarSloth.svg`. macOS tints it to match the menu bar. The break card uses the color illustration in `Resources/Sloth.svg`. The app icon, `Resources/bradipo.icns`, is that illustration on a blue square. After changing the color illustration, run `./scripts/make-icon.swift` to draw the app icon again, and commit both files.
 
 ### Test
 

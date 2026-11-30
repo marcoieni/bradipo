@@ -52,7 +52,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let stateSymbol = ClickThroughImageView()
     /// The sloth as the icon that takes the countdown's place in the menu bar, and dimmed as the countdown is behind
     /// the state symbol. Nil without the image, as in a build run outside its app.
-    private let slothIcon = NSImage(named: "Sloth.svg").map {
+    private let slothIcon = NSImage(named: "MenuBarSloth.svg").map {
         (plain: $0.menuBarIcon(opacity: 1), dimmed: $0.menuBarIcon(opacity: 0.3))
     }
     /// What the status item last showed. Nil until the first render, so that it replaces all that the launch and the
@@ -847,10 +847,12 @@ private extension NSImage {
     func menuBarIcon(opacity: CGFloat) -> NSImage {
         let height: CGFloat = 18
         let size = NSSize(width: (height * self.size.width / self.size.height).rounded(), height: height)
-        return NSImage(size: size, flipped: false) { [self] bounds in
+        let icon = NSImage(size: size, flipped: false) { [self] bounds in
             draw(in: bounds, from: .zero, operation: .sourceOver, fraction: opacity)
             return true
         }
+        icon.isTemplate = true
+        return icon
     }
 }
 
