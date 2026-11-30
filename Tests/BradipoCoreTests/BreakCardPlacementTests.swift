@@ -101,13 +101,14 @@ struct BreakCardPlacementTests {
     }
 
     @Test(arguments: [
-        [2, 0.5, 1, 1], [0.5, -0.1, 1, 1], [0.5, 0.5, 0, 1], [0.5, 0.5, 1, -1],
-        [0.5, 0.5, .nan, 1], [0.5, 0.5, 1, .infinity], [0.5, 0.5, 1],
+        [2, 0.5, 2, 1], [0.5, -0.1, 1, 1], [.nan, 0.5, 1, 1],
+        [0.5, 0.5, 0, 1], [0.5, 0.5, 1, -1], [0.5, 0.5, .nan, 1], [0.5, 0.5, 1, .infinity],
+        [0.5, 0.5, 1],
     ] as [[Double]])
     func anInvalidSavedPlacementShowsTheDefaultAndLeavesNothingToReset(values: [Double]) {
         let screen = CGRect(x: 0, y: 0, width: 1000, height: 600)
-        // A place off the screen, a scale that isn't a positive number, or too few values: none of them is a
-        // placement the app saves.
+        // A place off the screen or not a number, a scale that isn't a finite positive number, or too few values: none
+        // of them is a placement the app saves.
         defaults.set(values, forKey: "breakCardPlacement.built-in")
         #expect(placement("built-in", on: screen).savedFrame == CGRect(x: 400, y: 22, width: 200, height: 60))
         #expect(!BreakCardPlacement.canReset(in: defaults))
