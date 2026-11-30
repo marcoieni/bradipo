@@ -8,8 +8,8 @@ public enum SettingsSearch {
         let text: String
         let hasMarks: Bool
 
-        init(_ word: Substring) {
-            text = SettingsSearch.searchable(String(word))
+        init(_ word: Substring, locale: Locale) {
+            text = SettingsSearch.searchable(String(word), in: locale)
             // Expose marks in composed letters such as “ã” and width variants such as the voicing mark in “ｶﾞ”.
             hasMarks = text.decomposedStringWithCompatibilityMapping.rangeOfCharacter(from: .nonBaseCharacters) != nil
         }
@@ -59,6 +59,8 @@ public enum SettingsSearch {
     /// Complete titles come first, followed by word starts and partial matches. Sections win ties and are only
     /// listed when the query starts the words of their title: "in" finds Work interval rather than Meetings.
     public static func results(for query: String, in locale: Locale = .interface) -> Results {
+        // The button labels use a typographic ellipsis. A keyboard can enter it as three periods.
+        let query = query.replacingOccurrences(of: "...", with: "…")
         let sections = SettingsSection.allCases.map { Place(section: $0) }
         let settings = SettingsSection.allCases.flatMap { section in
             section.groups.joined().map { Place(section: section, setting: $0) }
@@ -68,7 +70,7 @@ public enum SettingsSearch {
         }
 
         func normalized(_ text: String) -> String {
-            searchable(text.split(whereSeparator: \.isWhitespace).joined(separator: " "))
+            searchable(text.split(whereSeparator: \.isWhitespace).joined(separator: " "), in: locale)
         }
         let queryTitle = normalized(query)
         var exact: [Hit] = []
@@ -96,7 +98,7 @@ public enum SettingsSearch {
     public static func search<Item>(_ query: String, in items: [Item], locale: Locale = .interface, title: (Item) -> String,
                                     keywords: (Item) -> [String] = { _ in [] })
         -> [(item: Item, matches: [Range<String.Index>], startsWords: Bool)] {
-        let words = query.split(whereSeparator: \.isWhitespace).map(QueryWord.init)
+        let words = query.split(whereSeparator: \.isWhitespace).map { QueryWord($0, locale: locale) }
         guard !words.isEmpty else { return [] }
         var found: [(item: Item, matches: [Range<String.Index>], rank: MatchRank)] = []
         for item in items {
@@ -118,9 +120,19 @@ public enum SettingsSearch {
     }
 
     // Foundation's width-insensitive substring search can miss voiced kana across widths, e.g. ﾊﾞﾅｰ in バナー.
-    // Width folding and the apostrophe substitution preserve UTF-16 offsets into the displayed title.
-    private static func searchable(_ text: String) -> String {
-        text.folding(options: .widthInsensitive, locale: nil).replacingOccurrences(of: "’", with: "'")
+    private static func searchable(_ text: String, in locale: Locale, preservingOffsets: Bool = false) -> String {
+        let folded = text.folding(options: .widthInsensitive, locale: nil).replacingOccurrences(of: "’", with: "'")
+        // Foundation's diacritic-insensitive search strips the dot from İ before folding its case, so in Turkish
+        // RİTİM misses Ritim and finds dotless ı. Lowercase that letter first in the languages that distinguish them.
+        switch locale.language.languageCode {
+        case .turkish, .azerbaijani:
+            // In queries and spelling comparisons, both representations of İ become the same i.
+            // Only the text we locate ranges in needs to keep the combining dot's UTF-16 offset.
+            if !preservingOffsets { return folded.replacingOccurrences(of: "İ", with: "i") }
+            return folded.replacingOccurrences(of: "İ", with: "i", options: .literal)
+                .replacingOccurrences(of: "I\u{307}", with: "i\u{307}", options: .literal)
+        default: return folded
+        }
     }
 
     private static func wholeCharacters(_ range: Range<String.Index>, in text: String) -> Range<String.Index> {
@@ -136,7 +148,14 @@ public enum SettingsSearch {
     /// other way round.
     private static func range(of word: QueryWord, in text: String, locale: Locale)
         -> (range: Range<String.Index>, rank: MatchRank)? {
-        let searched = searchable(text)
+        let searched = searchable(text, in: locale, preservingOffsets: true)
+        func matchesSpelling(_ range: Range<String.Index>) -> Bool {
+            guard word.hasMarks else { return true }
+            let source = (text as NSString).substring(with: NSRange(range, in: searched))
+            return searchable(source, in: locale).compare(
+                word.text, options: comparison.subtracting(.diacriticInsensitive), locale: locale
+            ) == .orderedSame
+        }
         func inText(_ range: Range<String.Index>) -> Range<String.Index> {
             let start = String.Index(utf16Offset: range.lowerBound.utf16Offset(in: searched), in: text)
             let end = String.Index(utf16Offset: range.upperBound.utf16Offset(in: searched), in: text)
@@ -162,9 +181,7 @@ public enum SettingsSearch {
             if found.lowerBound == start,
                start == searched.startIndex || !searched[searched.index(before: start)].isLetter
                 || wordStarts.contains(start) {
-                if !word.hasMarks || searched[found].compare(
-                    word.text, options: comparison.subtracting(.diacriticInsensitive), locale: locale
-                ) == .orderedSame {
+                if matchesSpelling(found) {
                     return (inText(found), .wordStart)
                 }
                 foldedStart = foldedStart ?? found
