@@ -2,8 +2,6 @@ import SwiftUI
 
 struct BreakAccent: RawRepresentable, Equatable {
     static let mistBlue = Self(rawValue: 0x92B4CA)
-    /// Keep the original banner shades for people who saved the former green accent.
-    private static let green = Self(rawValue: 0x85C7AD)
     let rawValue: Int
 
     init(rawValue: Int) {
@@ -27,22 +25,20 @@ struct BreakAccent: RawRepresentable, Equatable {
     var glow: Color { Color(nsColor: color) }
 
     var background: Color {
-        if self == .green { return Color(red: 0.12, green: 0.19, blue: 0.16) }
-        return glow.mix(with: .black, by: self == .mistBlue ? 0.60 : 0.80)
+        glow.mix(with: .black, by: self == .mistBlue ? 0.60 : 0.80)
     }
 
     var divider: Color {
-        self == .green ? Color(red: 0.63, green: 0.78, blue: 0.61) : glow.mix(with: .white, by: 0.40)
+        glow.mix(with: .white, by: 0.40)
     }
 
     var countdown: Color {
-        self == .green ? Color(red: 0.80, green: 0.87, blue: 0.71) : glow.mix(with: .white, by: 0.75)
+        glow.mix(with: .white, by: 0.75)
     }
 
     /// The lighter shade that drains from the banner as a break runs. Over the background of a dark accent, which
-    /// is nearly black, the accent itself wouldn't show, so another accent than the green is lightened first, as it
-    /// is for the divider.
+    /// is nearly black, lightening the accent keeps the tide visible.
     var tide: Color {
-        (self == .green ? glow : divider).opacity(0.26)
+        divider.opacity(0.26)
     }
 }

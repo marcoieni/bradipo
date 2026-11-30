@@ -857,7 +857,7 @@ private struct BannerReset: View {
     }
 
     private func refresh() {
-        canReset = host.overlay.canResetBanners()
+        canReset = BreakCardPlacement.canReset()
     }
 }
 
