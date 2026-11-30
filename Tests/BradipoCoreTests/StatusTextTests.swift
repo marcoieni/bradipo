@@ -9,8 +9,7 @@ private let mondayAfternoon = moment("2026-11-30T14:00:00+01:00")
 private let british = Locale(identifier: "en_GB")
 
 /// The text for `timer` in Rome at `date`, in British English. `boundary` is the next working-hours boundary, which the
-/// app works out from the hours chosen in Settings. `countdown` is when the menu bar shows the countdown, which is
-/// always unless Settings chooses otherwise.
+/// app works out from the hours chosen in Settings. These tests use the always-visible countdown unless specified.
 private func text(_ timer: BreakTimer, countdown: MenuBarCountdown = .always, meeting: MeetingCause? = nil,
                   boundary: Date? = nil, at date: Date = mondayAfternoon) -> StatusText {
     StatusText(for: timer, menuBarCountdown: countdown, meetingCause: meeting, nextWorkingHoursBoundary: boundary,
