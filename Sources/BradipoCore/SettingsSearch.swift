@@ -2,6 +2,8 @@ import Foundation
 
 /// Finds sections and settings of the settings window by the words in their titles.
 public enum SettingsSearch {
+    private static let comparison: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]
+
     /// A place in the window: a section, or one setting in its section.
     public struct Place: Hashable, Sendable {
         public let section: SettingsSection
@@ -30,21 +32,47 @@ public enum SettingsSearch {
         }
     }
 
+    /// The sidebar keeps sections and settings in separate groups. A complete setting title can be the best
+    /// preview even when a section listed above it starts with the same words.
+    public struct Results: Sendable {
+        public let sections: [Hit]
+        public let settings: [Hit]
+        public let preview: Place?
+    }
+
     /// The sections and then the settings that match a query, best match first. Their titles and keywords are in the
     /// language of `locale`, which is the one the window shows them in.
     ///
-    /// The window opens the first result as someone types. So a section is only listed when the query starts
-    /// the words of its title: "in" finds Work interval rather than Meetings.
-    public static func results(for query: String, in locale: Locale = .interface)
-        -> (sections: [Hit], settings: [Hit]) {
-        let sections = search(query, in: SettingsSection.allCases.map { Place(section: $0) }, locale: locale) {
+    /// Without a complete title, the window previews the first result. A section is only listed when the query
+    /// starts the words of its title: "in" finds Work interval rather than Meetings.
+    public static func results(for query: String, in locale: Locale = .interface) -> Results {
+        func normalized(_ text: String) -> String {
+            text.split(whereSeparator: \.isWhitespace).joined(separator: " ").replacingOccurrences(of: "’", with: "'")
+        }
+        let queryTitle = normalized(query)
+        func hits(_ found: [(item: Place, matches: [Range<String.Index>], startsWords: Bool)])
+            -> (rows: [Hit], exact: Place?) {
+            var exact: [Hit] = []
+            var partial: [Hit] = []
+            for match in found {
+                let title = match.item.title(in: locale)
+                if normalized(title).compare(queryTitle, options: comparison, locale: locale) == .orderedSame {
+                    exact.append(Hit(place: match.item, matches: [title.startIndex..<title.endIndex]))
+                } else {
+                    partial.append(Hit(place: match.item, matches: match.matches))
+                }
+            }
+            return (exact + partial, exact.first?.place)
+        }
+
+        let sections = hits(search(query, in: SettingsSection.allCases.map { Place(section: $0) }, locale: locale) {
             $0.title(in: locale)
-        }.filter(\.startsWords)
-        let settings = search(query, in: SettingsSection.allCases.flatMap { section in
+        }.filter(\.startsWords))
+        let settings = hits(search(query, in: SettingsSection.allCases.flatMap { section in
             section.groups.joined().map { Place(section: section, setting: $0) }
-        }, locale: locale, title: { $0.title(in: locale) }) { $0.setting?.keywords(in: locale) ?? [] }
-        return (sections.map { Hit(place: $0.item, matches: $0.matches) },
-                settings.map { Hit(place: $0.item, matches: $0.matches) })
+        }, locale: locale, title: { $0.title(in: locale) }) { $0.setting?.keywords(in: locale) ?? [] })
+        let preview = sections.exact ?? settings.exact ?? sections.rows.first?.place ?? settings.rows.first?.place
+        return Results(sections: sections.rows, settings: settings.rows, preview: preview)
     }
 
     /// The items that every word of the query finds, in their title or else in one of their keywords,
@@ -101,9 +129,7 @@ public enum SettingsSearch {
         }()
         var first: Range<String.Index>?
         var rest = searched.startIndex..<searched.endIndex
-        while let found = searched.range(of: word,
-                                         options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive],
-                                         range: rest, locale: locale) {
+        while let found = searched.range(of: word, options: comparison, range: rest, locale: locale) {
             if found.lowerBound == searched.startIndex || !searched[searched.index(before: found.lowerBound)].isLetter
                 || wordStarts.contains(found.lowerBound) {
                 return (inText(found), true)

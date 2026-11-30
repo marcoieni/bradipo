@@ -103,7 +103,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .startSound: ["Play Sound When Breaks Start"]
         case .endSound: ["Play Sound When Breaks End"]
         // What the button says, and other words for a script and for what it's for.
-        case .startScript, .endScript: ["Choose", "Shell", "Command", "Program", "Executable", "Hook"]
+        case .startScript, .endScript: ["Choose…", "Choose", "Shell", "Command", "Program", "Executable", "Hook"]
         // The app that the shortcuts come from, what it was called before, and the app it took over from. A keyword
         // matches anywhere in it, so none holds a common word: "Workflow", the app's first name, would list the
         // shortcuts for "work", and "Shortcuts app" for "app".
@@ -112,12 +112,12 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         // What keeps the camera on all day, another name for the camera, and what turning the switch off leaves.
         case .cameraHoldsBreaks: ["Desk View", "Virtual camera", "Webcam", "Microphone only"]
         // What ignoring covers, and what the button says.
-        case .ignoredApps: ["Microphone", "Add App"]
+        case .ignoredApps: ["Microphone", "Add App…"]
         // What such an app is likely to be, where it holds breaks, and what the button says.
-        case .appsHoldingBreaks: ["Games", "In front", "Add App"]
+        case .appsHoldingBreaks: ["Games", "In front", "Add App…"]
         case .menuBarCountdown: ["Icon", "Sloth", "Hide"]
         case .version: ["About bradipo"]
-        case .updates: ["Check for Updates"]
+        case .updates: ["Check for Updates…"]
         case .sourceCode: ["About bradipo", "GitHub", "Commit"]
         default: []
         }

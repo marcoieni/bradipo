@@ -144,6 +144,49 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(SettingsSearch.results(for: "add app").settings.map(\.place.setting) == [.ignoredApps, .appsHoldingBreaks])
 }
 
+@Test func searchFindsTheWordsAndPunctuationOnButtons() {
+    #expect(SettingsSearch.results(for: "Check for Updates…").settings.map(\.place.setting) == [.updates])
+    #expect(SettingsSearch.results(for: "Add App…").settings.map(\.place.setting) == [.ignoredApps, .appsHoldingBreaks])
+    // In Filipino, the script row's button and the file panel's confirmation use different words.
+    let filipino = Locale(identifier: "fil")
+    #expect(SettingsSearch.results(for: "Pumili…", in: filipino).settings.map(\.place.setting) == [.startScript, .endScript])
+    #expect(SettingsSearch.results(for: "Piliin", in: filipino).settings.map(\.place.setting) == [.startScript, .endScript])
+}
+
+@Test func aCompleteSwedishTitleShowsTheCorrectBreakLength() throws {
+    // Accent folding also finds “lång” in “Längd”, so both length settings match every word.
+    let title = "Längd på lång paus"
+    let found = SettingsSearch.results(for: title, in: Locale(identifier: "sv"))
+    #expect(found.preview?.setting == .longBreakLength)
+    let first = try #require(found.settings.first)
+    #expect(first.place.setting == .longBreakLength)
+    #expect(first.matches.map { String(title[$0]) } == [title])
+}
+
+@Test func aCompleteBengaliSettingTitlePreviewsAheadOfAPartialSection() {
+    let found = SettingsSearch.results(for: "কাজের সময়", in: Locale(identifier: "bn"))
+    #expect(found.preview?.setting == .workInterval)
+    #expect(found.sections.first?.place.section == .workingHours)
+}
+
+@Test func whitespaceBetweenTitleWordsPreservesThePreviewAndHighlight() throws {
+    let swedish = Locale(identifier: "sv")
+    let found = SettingsSearch.results(for: "  Längd  på\tlång paus ", in: swedish)
+    #expect(found.preview?.setting == .longBreakLength)
+    let first = try #require(found.settings.first)
+    let title = first.place.title(in: swedish)
+    #expect(first.matches.map { String(title[$0]) } == ["Längd på lång paus"])
+
+    let bengali = SettingsSearch.results(for: "কাজের  সময়", in: Locale(identifier: "bn"))
+    #expect(bengali.preview?.setting == .workInterval)
+}
+
+@Test func theFilipinoWorkIntervalAndWorkingHoursHaveDistinctSearches() {
+    let filipino = Locale(identifier: "fil")
+    #expect(SettingsSearch.results(for: "Tagal ng trabaho", in: filipino).preview?.setting == .workInterval)
+    #expect(SettingsSearch.results(for: "Oras ng trabaho", in: filipino).preview == .init(section: .workingHours))
+}
+
 @Test func searchFindsTheWorkingHoursAsASchedule() {
     #expect(SettingsSearch.results(for: "schedule").settings.map(\.place.setting) == [.workingHoursOnly, .workingHours])
     #expect(SettingsSearch.results(for: "weekends").settings.map(\.place.setting) == [.workingHours])
