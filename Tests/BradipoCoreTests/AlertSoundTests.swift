@@ -40,14 +40,19 @@ import Testing
 private let systemSoundNames = URL(
     filePath: "/System/Library/ExtensionKit/Extensions/Sound.appex/Contents/Resources/AlertSounds.loctable")
 
-@Test(.enabled(if: FileManager.default.fileExists(atPath: systemSoundNames.path)), arguments: ["en", "it"])
-func eachSoundHasItsNameInSystemSettings(language: String) throws {
+@Test(.enabled(if: FileManager.default.fileExists(atPath: systemSoundNames.path)))
+func eachSoundHasItsNameInSystemSettings() throws {
     // The pop-up names the sounds as System Settings does in bradipo's language, but the names are copied by hand
     // into the strings tables, so a misspelled or outdated one would name a sound that System Settings doesn't list.
     let table = try PropertyListSerialization.propertyList(from: Data(contentsOf: systemSoundNames), format: nil)
-    let names = try #require((table as? [String: Any])?[language] as? [String: String])
-    for sound in AlertSound.all {
-        #expect(sound.title(in: Locale(identifier: language)) == names[sound.fileName], "\(sound.fileName)")
+    // The Sound pane keys these three sets of names by region.
+    let systemKeys = ["pt-BR": "pt_BR", "zh-Hans": "zh_CN", "zh-Hant": "zh_TW"]
+    for language in try languages() {
+        let key = systemKeys[language] ?? language
+        let names = try #require((table as? [String: Any])?[key] as? [String: String])
+        for sound in AlertSound.all {
+            #expect(sound.title(in: Locale(identifier: language)) == names[sound.fileName], "\(language): \(sound.fileName)")
+        }
     }
 }
 

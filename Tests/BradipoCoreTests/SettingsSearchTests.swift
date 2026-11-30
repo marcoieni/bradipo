@@ -75,6 +75,14 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(titles(matching: "ＧＬＯＷ", in: ["Border glow intensity"]) == ["Border glow intensity"])
 }
 
+@Test func searchFindsSectionWordsWithoutSpaces() {
+    // A section is only offered for a word prefix. "Screen" and "time" both follow another word in these titles.
+    let japanese = SettingsSearch.results(for: "画面", in: Locale(identifier: "ja"))
+    #expect(japanese.sections.map(\.place.section) == [.breakScreen])
+    let chinese = SettingsSearch.results(for: "时间", in: Locale(identifier: "zh-Hans"))
+    #expect(chinese.sections.map(\.place.section) == [.workingHours])
+}
+
 @Test func searchFindsASettingAndItsSection() {
     let results = SettingsSearch.results(for: "glow")
     #expect(results.sections.isEmpty)

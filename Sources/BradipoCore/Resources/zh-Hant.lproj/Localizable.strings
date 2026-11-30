@@ -1,0 +1,300 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "工作時段";
+"Short break" = "短休息";
+"Long break" = "長休息";
+"Short break snoozed" = "短休息已延後";
+"Long break snoozed" = "長休息已延後";
+"%@ · %@ left" = "%@ · 剩餘 %@";
+"Short break due · %@" = "該短休息了 · %@";
+"Long break due · %@" = "該長休息了 · %@";
+"Paused · Mac is away" = "已暫停 · Mac 閒置中";
+"Camera in use" = "相機使用中";
+"Mic in use" = "麥克風使用中";
+"%@ is using the mic" = "%@ 正在使用麥克風";
+"%@ is in front" = "%@ 位於最前方";
+"Outside working hours" = "非工作時間";
+"Outside working hours · Back at %@" = "非工作時間 · %@ 恢復";
+"Outside working hours · Back tomorrow at %@" = "非工作時間 · 明天 %@ 恢復";
+"Outside working hours · Back %@ at %@" = "非工作時間 · %@ %@ 恢復";
+"Outside working hours · Back %@ at %@ (date)" = "非工作時間 · %@ %@ 恢復";
+"Reminders paused" = "提醒已暫停";
+"Reminders paused until %@" = "提醒已暫停至 %@";
+"Reminders paused until tomorrow at %@" = "提醒已暫停至明天 %@";
+"Reminders paused until %@ at %@" = "提醒已暫停至%@ %@";
+"Reminders paused until %@ at %@ (date)" = "提醒已暫停至%@ %@";
+"Resume Reminders" = "恢復提醒";
+"Pause Reminders" = "暫停提醒";
+"For 30 Minutes" = "30 分鐘";
+"For 1 Hour" = "1 小時";
+"For 2 Hours" = "2 小時";
+"For 4 Hours" = "4 小時";
+"Until…" = "指定結束時間…";
+"Indefinitely" = "無限期";
+"Take a Short Break" = "開始短休息";
+"Take a Long Break" = "開始長休息";
+"Stop Short Break" = "結束短休息";
+"Stop Long Break" = "結束長休息";
+"Long break next" = "下次為長休息";
+"Starts a new cycle" = "開始新一輪循環";
+"Snooze Short Break" = "延後短休息";
+"Snooze Long Break" = "延後長休息";
+"Back in %@" = "%@後恢復";
+"Waits for working hours" = "等到工作時間開始";
+"Snooze Short Break For" = "短休息延後時間";
+"Snooze Long Break For" = "長休息延後時間";
+"Restart Timer" = "重新開始計時";
+"Settings…" = "設定…";
+"Quit bradipo" = "結束 bradipo";
+"Starting work interval" = "開始工作時段";
+"starting work interval" = "開始工作時段";
+"%@ remaining" = "還剩%@";
+"Pause reminders until" = "暫停提醒至";
+"Pause" = "暫停";
+"Cancel" = "取消";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@。%@";
+"Short break over" = "短休息已結束";
+"Long break over" = "長休息已結束";
+
+/* The banner during a break */
+
+"Break reminder" = "休息提醒";
+"Drag an edge or corner to resize. Drag the center to move." = "拖移邊緣或角落可調整大小，拖移中央可移動橫幅。";
+"Snooze %@" = "延後%@";
+"Snooze" = "延後";
+"Stop" = "結束";
+"Snooze for another length" = "選擇其他延後時間";
+"Snooze for" = "延後時間";
+"End short break" = "結束短休息";
+"End long break" = "結束長休息";
+"Snooze for %@" = "延後%@";
+"Snooze until working hours" = "延後至工作時間";
+
+/* Lengths */
+
+"%@ sec" = "%@ 秒";
+"%@ min" = "%@ 分鐘";
+"%@ min %@ sec" = "%@ 分 %@ 秒";
+"min" = "分";
+"sec" = "秒";
+"Enter a length from 0:01 to 99:59." = "請輸入 0:01 到 99:59 之間的時間長度。";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Look at something far away" = "看看遠方";
+"Close your eyes" = "閉上眼睛";
+"Blink slowly a few times" = "慢慢眨幾下眼睛";
+"Take a few deep breaths" = "做幾次深呼吸";
+"Roll your shoulders" = "轉轉肩膀";
+"Stretch your arms above your head" = "雙手舉過頭頂，伸個懶腰";
+"Unclench your jaw" = "放鬆下巴";
+"Sit up straight" = "坐直身體";
+"Stand up and walk around" = "站起來走一走";
+"Stretch your back and legs" = "伸展背部和雙腿";
+"Get a glass of water" = "去倒杯水";
+"Make yourself a cup of tea" = "泡杯茶";
+"Step outside for some air" = "出門透透氣";
+"Look out of the window" = "看看窗外";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "設定";
+"Search" = "搜尋";
+"Rhythm" = "休息節奏";
+"Working Hours" = "工作時間";
+"Break Screen" = "休息畫面";
+"Sounds" = "聲音";
+"Automation" = "自動化";
+"Meetings" = "會議";
+"Apps" = "App";
+"General" = "一般";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "短休息長度";
+"Long breaks" = "長休息";
+"Turn off to take only short breaks." = "關閉後只會安排短休息。";
+"Long break length" = "長休息長度";
+"Short breaks before a long break" = "長休息前的短休息次數";
+"Snooze length" = "延後時間";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "延後的休息不計入次數。延後時間結束後，會再安排同一類型的休息。";
+"Remind only during working hours" = "只在工作時間提醒";
+"Outside them, no break comes due, and the countdown waits at its full length." = "非工作時間不安排休息，倒數計時會停在初始值。";
+"Days and hours" = "日期與時段";
+"Show the break banner" = "顯示休息橫幅";
+"Without it, a break shows only the border glow." = "關閉後，休息時只有螢幕邊緣會發光。";
+"Banner size and position" = "橫幅大小與位置";
+"Drag the banner during a break to move or resize it." = "休息時可拖移橫幅來移動位置或調整大小。";
+"Short break phrases" = "短休息提示語";
+"One per line. Each short break shows one of them at random in the banner." = "每行一句。每次短休息時，橫幅會隨機顯示其中一句。";
+"Long break phrases" = "長休息提示語";
+"One per line. Each long break shows one of them at random in the banner." = "每行一句。每次長休息時，橫幅會隨機顯示其中一句。";
+"Accent color" = "強調顏色";
+"Colors the border glow and the banner." = "套用至螢幕邊緣的光暈和橫幅。";
+"Border glow intensity" = "邊緣光暈強度";
+"Previews on every display while you drag. At 0% the border disappears." = "拖移時可在所有顯示器上預覽。設為 0% 時邊緣光暈會消失。";
+"Show breaks in screen sharing" = "共享螢幕時顯示休息畫面";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "也適用於螢幕錄影和截圖。部分擷取工具可能仍會顯示休息畫面。";
+"Play a sound when a break starts" = "休息開始時播放聲音";
+"Not when you start the break yourself." = "手動開始休息時不會播放。";
+"Play a sound when a break ends" = "休息結束時播放聲音";
+"Only after a break that runs its full length." = "只在休息時間自然結束時播放。";
+"Run a script when a break starts" = "休息開始時執行指令稿";
+"Run a script when a break ends" = "休息結束時執行指令稿";
+"Run a shortcut when a break starts" = "休息開始時執行捷徑";
+"Run a shortcut when a break ends" = "休息結束時執行捷徑";
+"Also when you start the break yourself." = "手動開始休息時也會執行。";
+"Also when you stop or snooze the break, or time away ends it." = "手動結束或延後休息，或因離開電腦而結束休息時也會執行。";
+"Defer breaks during meetings" = "會議期間暫緩休息";
+"A break that comes due waits while another app uses the microphone." = "其他 App 使用麥克風時，已到時間的休息會暫緩開始。";
+"Camera holds breaks" = "相機使用期間暫緩休息";
+"Turn off to let only the microphone hold breaks." = "關閉後，只有使用麥克風時才會暫緩休息。";
+"Ignored apps" = "略過的 App";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "這些 App 使用麥克風時不會暫緩休息。此例外不適用於相機。";
+"Apps that hold breaks" = "暫緩休息的 App";
+"A break that comes due waits while one of them is in front." = "這些 App 中有一個位於最前方時，已到時間的休息會暫緩開始。";
+"Launch at login" = "登入時開啟";
+"Show the countdown in the menu bar" = "在選單列顯示倒數計時";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "不顯示倒數計時時，該位置會顯示樹懶。「休息前」是指休息開始前的一分鐘。";
+"Version" = "版本";
+"Updates" = "更新";
+"bradipo never checks on its own." = "bradipo 不會自動檢查更新。";
+"Source code" = "原始碼";
+
+/* The controls of the settings */
+
+"Custom" = "自訂";
+"%@, minutes" = "%@，分";
+"%@, seconds" = "%@，秒";
+"Day off" = "休息日";
+"Add hours to %@" = "為%@加入時段";
+"Add hours" = "加入時段";
+"%@, block %@, start" = "%@，時段 %@，開始";
+"%@, block %@, end" = "%@，時段 %@，結束";
+"Remove %@ block %@" = "移除%@的時段 %@";
+"Remove these hours" = "移除此時段";
+"to" = "至";
+"Lasts 24 hours." = "持續 24 小時。";
+"Ends the next day." = "於隔天結束。";
+"Reset on All Displays" = "在所有顯示器上重置";
+"Restore Mist Blue" = "還原霧藍色";
+"%@, sound" = "%@，聲音";
+"Choose…" = "選擇…";
+"%@, choose a file" = "%@，選擇檔案";
+"%@, remove the file" = "%@，移除檔案";
+"Remove the file" = "移除檔案";
+"Choose" = "選擇";
+"The file is missing." = "找不到檔案。";
+"The file isn't executable. Run chmod +x on it in Terminal." = "檔案沒有執行權限。請在「終端機」中使用 chmod +x 加入執行權限。";
+"%@, shortcut" = "%@，捷徑";
+"None" = "無";
+"The shortcut is missing." = "找不到捷徑。";
+"Add App…" = "加入 App…";
+"Add App to %@" = "將 App 加入「%@」";
+"Add" = "加入";
+"Using the microphone" = "正在使用麥克風";
+"No apps are using the microphone" = "目前沒有 App 使用麥克風";
+"Approve in System Settings…" = "在「系統設定」中允許…";
+"Always" = "一律顯示";
+"Near and during breaks" = "休息前及休息時";
+"Never" = "永不";
+"Check for Updates…" = "檢查更新…";
+"Commit" = "提交";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "多久後長休息";
+"Long break frequency" = "長休息頻率";
+"Postpone" = "延後";
+"Delay" = "延遲";
+"Later" = "稍後";
+"Schedule" = "排程";
+"Blocks" = "時段";
+"Start" = "開始";
+"End" = "結束";
+"Time" = "時間";
+"Weekdays" = "平日";
+"Weekends" = "週末";
+"Banner text" = "橫幅文字";
+"Message" = "訊息";
+"Suggestions" = "建議";
+"Ideas" = "點子";
+"Exercises" = "運動";
+"Default color" = "預設顏色";
+"Play Sound When Breaks Start" = "休息開始提示音";
+"Play Sound When Breaks End" = "休息結束提示音";
+"Shell" = "Shell";
+"Command" = "指令";
+"Program" = "程式";
+"Executable" = "執行檔";
+"Hook" = "掛鉤";
+"Shortcuts" = "捷徑";
+"Siri Shortcuts" = "Siri 捷徑";
+"Automator" = "Automator";
+"Microphone" = "麥克風";
+"Camera" = "相機";
+"Desk View" = "桌上視角";
+"Virtual camera" = "虛擬相機";
+"Webcam" = "網路攝影機";
+"Microphone only" = "僅麥克風";
+"Add App" = "加入 App";
+"Games" = "遊戲";
+"In front" = "最前方";
+"Icon" = "圖像";
+"Sloth" = "樹懶";
+"Hide" = "隱藏";
+"About bradipo" = "關於 bradipo";
+"Check for Updates" = "檢查更新";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "正在檢查更新…";
+"bradipo %@ is available" = "bradipo %@ 已推出";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "目前版本為 %@。重新啟動後，計時器會重置，無限期暫停的提醒將恢復。設有結束時間的暫停會繼續生效。";
+"Install and Relaunch" = "安裝並重新啟動";
+"Installing bradipo %@…" = "正在安裝 bradipo %@…";
+"bradipo is up to date" = "bradipo 已是最新版本";
+"You have version %@." = "目前版本為 %@。";
+"OK" = "好";
+"Update installed" = "更新已安裝";
+"Quit bradipo and open it again. %@" = "請結束 bradipo 並重新開啟。%@";
+"Couldn’t update bradipo" = "無法更新 bradipo";
+"Open Releases Page" = "開啟版本發布頁面";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub 傳回 HTTP 狀態碼 %@。請稍後再試。";
+"The latest release has an unexpected tag, “%@”." = "最新版本的標籤「%@」與預期不符。";
+"bradipo %@ is available, but you need to install it from the Releases page." = "bradipo %@ 已推出，請從版本發布頁面安裝。";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "無法取代此 bradipo 副本。請結束 App，使用 Finder 將其拷貝到可修改的檔案夾（例如個人專屬檔案夾中的「應用程式」），然後開啟新的副本。";
+"The download is incomplete or damaged." = "下載的檔案不完整或已損毀。";
+"The downloaded archive couldn’t be extracted." = "無法解壓縮下載的封存檔。";
+"The downloaded app’s code signature isn’t valid." = "下載的 App 程式碼簽章無效。";
+"The downloaded app isn’t the expected version of bradipo." = "下載的 App 並非預期的 bradipo 版本。";
+"The update requires macOS %@ or later." = "此更新需要 macOS %@ 或以上版本。";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ 已安裝。請結束後重新開啟。";
+"macOS didn’t let bradipo replace itself: %@." = "macOS 不允許 bradipo 取代自身：%@。";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS 不允許 bradipo 取代自身：%@。請前往「系統設定」>「隱私權與安全性」>「App 管理」，確認已允許 bradipo。";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "無法更改「登入時開啟」設定";
+"Open Login Items…" = "開啟登入項目…";

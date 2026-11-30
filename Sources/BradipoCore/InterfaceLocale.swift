@@ -25,10 +25,10 @@ extension Locale {
     /// Settings, if they chose one. It's for the controls that show or take times and numbers, such as the time
     /// pickers and the count of short breaks in Settings, so that they keep the person's conventions while the text
     /// around them is in bradipo's language. macOS gives `Locale.current` bradipo's language in the person's region,
-    /// whose conventions can be another language's: someone who reads French in Canada gets "en_CA", whose 12-hour
-    /// clock shows 21:00 as "9:00 PM", and someone who reads Greek in Cyprus gets "en_CY", which groups thousands with
-    /// a comma, so that "1.000", one thousand in Greek, would read as 1. This is worked out again at each use, so it
-    /// follows changes to those settings.
+    /// whose conventions can be another language's. Choosing English for bradipo on a French Canadian Mac gives it
+    /// "en_CA", whose 12-hour clock shows 21:00 as "9:00 PM". On a Greek Mac in Cyprus, "en_CY" groups thousands
+    /// with a comma, so that "1.000", one thousand in Greek, would read as 1. This is worked out again at each use,
+    /// so it follows changes to those settings.
     public static var own: Locale {
         own(current: .current, own: UserDefaults.standard.string(forKey: ownLocaleKey))
     }
@@ -44,13 +44,16 @@ extension Locale {
     /// person's language, as it is outside the app.
     public static func interface(current: Locale, own: String? = nil, localization: String) -> Locale {
         let current = Locale.own(current: current, own: own)
-        var language = Language.Components(identifier: localization)
         // Someone who reads that language already keeps their own variant of it, such as "9:00 am" in Australian
-        // English.
-        guard current.language.languageCode != language.languageCode else { return current }
+        // English. A per-app choice of Traditional Chinese still takes effect on a Simplified Chinese Mac.
+        let selected = Language(identifier: localization)
+        if current.language.languageCode == selected.languageCode, current.language.script == selected.script {
+            return current
+        }
         // In the language, as in "en_DE", the region brings the form that English has for it. Set on its own, the
         // region would be written as a keyword, as in "rg=dezzzz", which can't hold a number such as Latin America's
         // 419: dates would then lose their spaces, and times would be empty.
+        var language = Language.Components(identifier: localization)
         language.region = current.region
         var components = Components(locale: current)
         components.languageComponents = language
@@ -72,7 +75,10 @@ extension Locale {
         // blank one would make a locale with the 12-hour clock of English in the US, which shows 21:00 as "9:00 PM".
         guard language.languageCode != nil else { return current }
         // Where macOS gave the app the person's own language, `current` is their locale already.
-        guard language.languageCode != current.language.languageCode else { return current }
+        let ownLanguage = Language(identifier: own)
+        if ownLanguage.languageCode == current.language.languageCode, ownLanguage.script == current.language.script {
+            return current
+        }
         var components = Components(locale: current)
         components.languageComponents = language
         return Locale(components: components)

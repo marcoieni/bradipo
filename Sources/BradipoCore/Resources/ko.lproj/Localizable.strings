@@ -1,0 +1,300 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "작업 시간";
+"Short break" = "짧은 휴식";
+"Long break" = "긴 휴식";
+"Short break snoozed" = "짧은 휴식 미룸";
+"Long break snoozed" = "긴 휴식 미룸";
+"%@ · %@ left" = "%@ · %@ 남음";
+"Short break due · %@" = "짧은 휴식 대기 중 · %@";
+"Long break due · %@" = "긴 휴식 대기 중 · %@";
+"Paused · Mac is away" = "일시 정지됨 · Mac 사용 중이 아님";
+"Camera in use" = "카메라 사용 중";
+"Mic in use" = "마이크 사용 중";
+"%@ is using the mic" = "%@에서 마이크 사용 중";
+"%@ is in front" = "%@ 실행 창이 맨 앞에 있음";
+"Outside working hours" = "근무 시간 외";
+"Outside working hours · Back at %@" = "근무 시간 외 · %@에 재개";
+"Outside working hours · Back tomorrow at %@" = "근무 시간 외 · 내일 %@에 재개";
+"Outside working hours · Back %@ at %@" = "근무 시간 외 · %@ %@에 재개";
+"Outside working hours · Back %@ at %@ (date)" = "근무 시간 외 · %@ %@에 재개";
+"Reminders paused" = "알림 일시 정지됨";
+"Reminders paused until %@" = "%@까지 알림 일시 정지";
+"Reminders paused until tomorrow at %@" = "내일 %@까지 알림 일시 정지";
+"Reminders paused until %@ at %@" = "%@ %@까지 알림 일시 정지";
+"Reminders paused until %@ at %@ (date)" = "%@ %@까지 알림 일시 정지";
+"Resume Reminders" = "알림 재개";
+"Pause Reminders" = "알림 일시 정지";
+"For 30 Minutes" = "30분 동안";
+"For 1 Hour" = "1시간 동안";
+"For 2 Hours" = "2시간 동안";
+"For 4 Hours" = "4시간 동안";
+"Until…" = "종료 시각 지정…";
+"Indefinitely" = "무기한";
+"Take a Short Break" = "짧은 휴식 시작";
+"Take a Long Break" = "긴 휴식 시작";
+"Stop Short Break" = "짧은 휴식 종료";
+"Stop Long Break" = "긴 휴식 종료";
+"Long break next" = "다음은 긴 휴식";
+"Starts a new cycle" = "새 주기를 시작합니다";
+"Snooze Short Break" = "짧은 휴식 미루기";
+"Snooze Long Break" = "긴 휴식 미루기";
+"Back in %@" = "%@ 후 재개";
+"Waits for working hours" = "근무 시간까지 대기";
+"Snooze Short Break For" = "짧은 휴식을 미룰 시간";
+"Snooze Long Break For" = "긴 휴식을 미룰 시간";
+"Restart Timer" = "타이머 다시 시작";
+"Settings…" = "설정…";
+"Quit bradipo" = "bradipo 종료";
+"Starting work interval" = "작업 시간 시작";
+"starting work interval" = "작업 시간 시작";
+"%@ remaining" = "%@ 남음";
+"Pause reminders until" = "알림을 재개할 시각";
+"Pause" = "일시 정지";
+"Cancel" = "취소";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "짧은 휴식이 끝났습니다";
+"Long break over" = "긴 휴식이 끝났습니다";
+
+/* The banner during a break */
+
+"Break reminder" = "휴식 알림";
+"Drag an edge or corner to resize. Drag the center to move." = "가장자리나 모서리를 드래그하여 크기를 조절하세요. 가운데를 드래그하여 이동하세요.";
+"Snooze %@" = "%@ 미루기";
+"Snooze" = "미루기";
+"Stop" = "종료";
+"Snooze for another length" = "다른 시간만큼 미루기";
+"Snooze for" = "미룰 시간";
+"End short break" = "짧은 휴식 종료";
+"End long break" = "긴 휴식 종료";
+"Snooze for %@" = "%@ 동안 미루기";
+"Snooze until working hours" = "근무 시간까지 미루기";
+
+/* Lengths */
+
+"%@ sec" = "%@초";
+"%@ min" = "%@분";
+"%@ min %@ sec" = "%@분 %@초";
+"min" = "분";
+"sec" = "초";
+"Enter a length from 0:01 to 99:59." = "0:01에서 99:59 사이의 시간을 입력하세요.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Look at something far away" = "먼 곳을 바라보세요";
+"Close your eyes" = "눈을 감아 보세요";
+"Blink slowly a few times" = "천천히 몇 번 눈을 깜빡이세요";
+"Take a few deep breaths" = "천천히 몇 번 심호흡하세요";
+"Roll your shoulders" = "어깨를 돌려 보세요";
+"Stretch your arms above your head" = "양팔을 머리 위로 쭉 뻗으세요";
+"Unclench your jaw" = "턱에 힘을 빼세요";
+"Sit up straight" = "허리를 펴고 앉으세요";
+"Stand up and walk around" = "일어나서 잠깐 걸으세요";
+"Stretch your back and legs" = "등과 다리를 쭉 펴세요";
+"Get a glass of water" = "물 한 잔을 마시세요";
+"Make yourself a cup of tea" = "차 한 잔을 준비하세요";
+"Step outside for some air" = "밖에 나가 바람을 쐬세요";
+"Look out of the window" = "창밖을 바라보세요";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "설정";
+"Search" = "검색";
+"Rhythm" = "휴식 주기";
+"Working Hours" = "근무 시간";
+"Break Screen" = "휴식 화면";
+"Sounds" = "사운드";
+"Automation" = "자동화";
+"Meetings" = "회의";
+"Apps" = "앱";
+"General" = "일반";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "짧은 휴식 시간";
+"Long breaks" = "긴 휴식";
+"Turn off to take only short breaks." = "끄면 짧은 휴식만 취합니다.";
+"Long break length" = "긴 휴식 시간";
+"Short breaks before a long break" = "긴 휴식 전 짧은 휴식 횟수";
+"Snooze length" = "미루는 시간";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "미룬 휴식은 횟수에 포함되지 않습니다. 지정한 시간이 지나면 같은 종류의 휴식이 시작됩니다.";
+"Remind only during working hours" = "근무 시간에만 알림";
+"Outside them, no break comes due, and the countdown waits at its full length." = "근무 시간 외에는 휴식이 시작되지 않으며 타이머는 처음 설정한 시간으로 대기합니다.";
+"Days and hours" = "요일 및 시간";
+"Show the break banner" = "휴식 배너 표시";
+"Without it, a break shows only the border glow." = "끄면 휴식 중에 화면 테두리만 빛납니다.";
+"Banner size and position" = "배너 크기 및 위치";
+"Drag the banner during a break to move or resize it." = "휴식 중에 배너를 드래그하여 위치나 크기를 변경하세요.";
+"Short break phrases" = "짧은 휴식 문구";
+"One per line. Each short break shows one of them at random in the banner." = "한 줄에 하나씩 입력하세요. 짧은 휴식마다 임의의 문구 하나가 배너에 표시됩니다.";
+"Long break phrases" = "긴 휴식 문구";
+"One per line. Each long break shows one of them at random in the banner." = "한 줄에 하나씩 입력하세요. 긴 휴식마다 임의의 문구 하나가 배너에 표시됩니다.";
+"Accent color" = "강조 색상";
+"Colors the border glow and the banner." = "테두리의 빛과 배너에 적용됩니다.";
+"Border glow intensity" = "테두리 밝기";
+"Previews on every display while you drag. At 0% the border disappears." = "드래그하는 동안 모든 디스플레이에 미리 보기가 표시됩니다. 0%에서는 테두리가 사라집니다.";
+"Show breaks in screen sharing" = "화면 공유 시 휴식 표시";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "화면 기록과 스크린샷에도 적용됩니다. 일부 캡처 앱에서는 이 설정과 관계없이 휴식이 보일 수 있습니다.";
+"Play a sound when a break starts" = "휴식 시작 시 사운드 재생";
+"Not when you start the break yourself." = "직접 휴식을 시작할 때는 재생하지 않습니다.";
+"Play a sound when a break ends" = "휴식 종료 시 사운드 재생";
+"Only after a break that runs its full length." = "휴식 시간이 모두 지났을 때만 재생합니다.";
+"Run a script when a break starts" = "휴식 시작 시 스크립트 실행";
+"Run a script when a break ends" = "휴식 종료 시 스크립트 실행";
+"Run a shortcut when a break starts" = "휴식 시작 시 단축어 실행";
+"Run a shortcut when a break ends" = "휴식 종료 시 단축어 실행";
+"Also when you start the break yourself." = "직접 휴식을 시작할 때도 실행합니다.";
+"Also when you stop or snooze the break, or time away ends it." = "직접 휴식을 끝내거나 미룬 경우, 또는 자리를 비워 휴식이 끝난 경우에도 실행합니다.";
+"Defer breaks during meetings" = "회의 중 휴식 보류";
+"A break that comes due waits while another app uses the microphone." = "다른 앱이 마이크를 사용하는 동안에는 예정된 휴식을 보류합니다.";
+"Camera holds breaks" = "카메라 사용 중 휴식 보류";
+"Turn off to let only the microphone hold breaks." = "끄면 마이크를 사용할 때만 휴식을 보류합니다.";
+"Ignored apps" = "제외할 앱";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "제외한 앱이 마이크를 사용해도 휴식은 보류되지 않습니다. 이 예외는 카메라에 적용되지 않습니다.";
+"Apps that hold breaks" = "휴식을 보류하는 앱";
+"A break that comes due waits while one of them is in front." = "이 앱 중 하나가 맨 앞에 있는 동안에는 예정된 휴식을 보류합니다.";
+"Launch at login" = "로그인 시 열기";
+"Show the countdown in the menu bar" = "메뉴 막대에 남은 시간 표시";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "남은 시간이 숨겨지면 나무늘보가 표시됩니다. 휴식 직전은 휴식 시작 1분 전부터입니다.";
+"Version" = "버전";
+"Updates" = "업데이트";
+"bradipo never checks on its own." = "bradipo는 업데이트를 자동으로 확인하지 않습니다.";
+"Source code" = "소스 코드";
+
+/* The controls of the settings */
+
+"Custom" = "사용자 설정";
+"%@, minutes" = "%@, 분";
+"%@, seconds" = "%@, 초";
+"Day off" = "휴무일";
+"Add hours to %@" = "%@에 시간 추가";
+"Add hours" = "시간 추가";
+"%@, block %@, start" = "%@, 시간대 %@, 시작";
+"%@, block %@, end" = "%@, 시간대 %@, 종료";
+"Remove %@ block %@" = "%@ 시간대 %@ 삭제";
+"Remove these hours" = "이 시간대 삭제";
+"to" = "~";
+"Lasts 24 hours." = "24시간 동안 지속됩니다.";
+"Ends the next day." = "다음 날 끝납니다.";
+"Reset on All Displays" = "모든 디스플레이에서 재설정";
+"Restore Mist Blue" = "안개빛 파란색으로 복원";
+"%@, sound" = "%@, 사운드";
+"Choose…" = "선택…";
+"%@, choose a file" = "%@, 파일 선택";
+"%@, remove the file" = "%@, 파일 제거";
+"Remove the file" = "파일 제거";
+"Choose" = "선택";
+"The file is missing." = "파일을 찾을 수 없습니다.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "파일을 실행할 수 없습니다. 터미널에서 chmod +x로 실행 권한을 부여하세요.";
+"%@, shortcut" = "%@, 단축어";
+"None" = "없음";
+"The shortcut is missing." = "단축어를 찾을 수 없습니다.";
+"Add App…" = "앱 추가…";
+"Add App to %@" = "%@에 앱 추가";
+"Add" = "추가";
+"Using the microphone" = "마이크 사용 중";
+"No apps are using the microphone" = "마이크를 사용하는 앱이 없습니다";
+"Approve in System Settings…" = "시스템 설정에서 승인…";
+"Always" = "항상";
+"Near and during breaks" = "휴식 직전 및 휴식 중";
+"Never" = "안 함";
+"Check for Updates…" = "업데이트 확인…";
+"Commit" = "커밋";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "긴 휴식까지 남은 횟수";
+"Long break frequency" = "긴 휴식 빈도";
+"Postpone" = "미루기";
+"Delay" = "연기";
+"Later" = "나중에";
+"Schedule" = "일정";
+"Blocks" = "시간대";
+"Start" = "시작";
+"End" = "종료";
+"Time" = "시간";
+"Weekdays" = "평일";
+"Weekends" = "주말";
+"Banner text" = "배너 텍스트";
+"Message" = "메시지";
+"Suggestions" = "제안";
+"Ideas" = "아이디어";
+"Exercises" = "운동";
+"Default color" = "기본 색상";
+"Play Sound When Breaks Start" = "휴식 시작음";
+"Play Sound When Breaks End" = "휴식 종료음";
+"Shell" = "셸";
+"Command" = "명령어";
+"Program" = "프로그램";
+"Executable" = "실행 파일";
+"Hook" = "훅";
+"Shortcuts" = "단축어";
+"Siri Shortcuts" = "Siri 단축어";
+"Automator" = "Automator";
+"Microphone" = "마이크";
+"Camera" = "카메라";
+"Desk View" = "데스크뷰";
+"Virtual camera" = "가상 카메라";
+"Webcam" = "웹캠";
+"Microphone only" = "마이크만";
+"Add App" = "앱 추가";
+"Games" = "게임";
+"In front" = "맨 앞";
+"Icon" = "아이콘";
+"Sloth" = "나무늘보";
+"Hide" = "가리기";
+"About bradipo" = "bradipo에 관하여";
+"Check for Updates" = "업데이트 확인";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "업데이트 확인 중…";
+"bradipo %@ is available" = "bradipo %@ 업데이트 사용 가능";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "현재 버전은 %@입니다. 앱을 다시 열면 타이머가 다시 시작되고 무기한 정지한 알림이 재개됩니다. 종료 시각을 지정한 일시 정지는 계속 유지됩니다.";
+"Install and Relaunch" = "설치 후 다시 열기";
+"Installing bradipo %@…" = "bradipo %@ 설치 중…";
+"bradipo is up to date" = "bradipo가 최신 버전입니다";
+"You have version %@." = "현재 버전은 %@입니다.";
+"OK" = "확인";
+"Update installed" = "업데이트가 설치되었습니다";
+"Quit bradipo and open it again. %@" = "bradipo를 종료한 후 다시 여세요. %@";
+"Couldn’t update bradipo" = "bradipo를 업데이트할 수 없습니다";
+"Open Releases Page" = "릴리스 페이지 열기";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub 응답의 HTTP 상태 코드는 %@입니다. 나중에 다시 시도하세요.";
+"The latest release has an unexpected tag, “%@”." = "최신 릴리스의 태그 형식이 예상과 다릅니다(‘%@’).";
+"bradipo %@ is available, but you need to install it from the Releases page." = "bradipo %@ 버전은 릴리스 페이지에서 설치해야 합니다.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "이 bradipo 사본을 교체할 수 없습니다. 앱을 종료한 후 Finder에서 홈 폴더의 응용 프로그램 폴더와 같이 수정할 수 있는 폴더로 복사하고 새 사본을 여세요.";
+"The download is incomplete or damaged." = "다운로드한 파일이 불완전하거나 손상되었습니다.";
+"The downloaded archive couldn’t be extracted." = "다운로드한 압축 파일을 풀 수 없습니다.";
+"The downloaded app’s code signature isn’t valid." = "다운로드한 앱의 코드 서명이 유효하지 않습니다.";
+"The downloaded app isn’t the expected version of bradipo." = "다운로드한 앱이 예상한 bradipo 버전과 다릅니다.";
+"The update requires macOS %@ or later." = "업데이트하려면 macOS %@ 이상이 필요합니다.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ 버전이 이미 설치되어 있습니다. 앱을 종료한 후 다시 여세요.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS가 bradipo의 자체 교체를 허용하지 않았습니다. %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS가 bradipo의 자체 교체를 허용하지 않았습니다. %@. 시스템 설정 > 개인정보 보호 및 보안 > 앱 관리에서 bradipo에 권한이 있는지 확인하세요.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "로그인 시 열기 설정을 변경할 수 없습니다";
+"Open Login Items…" = "로그인 항목 열기…";

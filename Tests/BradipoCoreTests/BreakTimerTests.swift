@@ -1486,7 +1486,7 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     #expect(timer.spokenRemainingTime(locale: locale) == "4 minutes, 47 seconds remaining")
     // The units follow the locale they're given, which is why the app passes the interface locale rather than the
     // person's own.
-    #expect(timer.spokenRemainingTime(locale: Locale(identifier: "de_DE")) == "4 Minuten und 47 Sekunden remaining")
+    #expect(timer.spokenRemainingTime(locale: Locale(identifier: "de_DE")) == "Noch 4 Minuten und 47 Sekunden")
     // Half a second left shows as 0:01, and it's one second, not "1 seconds".
     timer.tick(at: 300.5, activity: .active)
     #expect(timer.spokenRemainingTime(locale: locale) == "1 second remaining")
