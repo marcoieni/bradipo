@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%@ short breaks until the long break</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>సుదీర్ఘ విరామానికి ముందు %#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ చిన్న విరామం</string>
+			<key>other</key>
+			<string>%@ చిన్న విరామాలు</string>
+		</dict>
+	</dict>
+	<key>Next cycle · %@ short breaks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>తదుపరి చక్రం · %#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ చిన్న విరామం</string>
+			<key>other</key>
+			<string>%@ చిన్న విరామాలు</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

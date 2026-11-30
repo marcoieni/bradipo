@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "कामाचा कालावधी";
+"Short break" = "लहान विश्रांती";
+"Long break" = "मोठी विश्रांती";
+"Short break snoozed" = "लहान विश्रांती पुढे ढकलली आहे";
+"Long break snoozed" = "मोठी विश्रांती पुढे ढकलली आहे";
+"%@ · %@ left" = "%@ · %@ बाकी";
+"Short break due · %@" = "लहान विश्रांतीची वेळ झाली · %@";
+"Long break due · %@" = "मोठ्या विश्रांतीची वेळ झाली · %@";
+"Paused · Mac is away" = "थांबवले आहे · तुम्ही Mac पासून दूर आहात";
+"Camera in use" = "कॅमेरा वापरात आहे";
+"Mic in use" = "मायक्रोफोन वापरात आहे";
+"%@ is using the mic" = "%@ मायक्रोफोन वापरत आहे";
+"%@ is in front" = "%@ समोर आहे";
+"Outside working hours" = "कामाच्या वेळेबाहेर";
+"Outside working hours · Back at %@" = "कामाच्या वेळेबाहेर · %@ वाजता पुन्हा सुरू";
+"Outside working hours · Back tomorrow at %@" = "कामाच्या वेळेबाहेर · उद्या %@ वाजता पुन्हा सुरू";
+"Outside working hours · Back %@ at %@" = "कामाच्या वेळेबाहेर · %@, %@ वाजता पुन्हा सुरू";
+"Outside working hours · Back %@ at %@ (date)" = "कामाच्या वेळेबाहेर · %@, %@ वाजता पुन्हा सुरू";
+"Reminders paused" = "स्मरणपत्रे थांबवली आहेत";
+"Reminders paused until %@" = "%@ वाजेपर्यंत स्मरणपत्रे थांबवली आहेत";
+"Reminders paused until tomorrow at %@" = "उद्या %@ वाजेपर्यंत स्मरणपत्रे थांबवली आहेत";
+"Reminders paused until %@ at %@" = "%@, %@ वाजेपर्यंत स्मरणपत्रे थांबवली आहेत";
+"Reminders paused until %@ at %@ (date)" = "%@, %@ वाजेपर्यंत स्मरणपत्रे थांबवली आहेत";
+"Resume Reminders" = "स्मरणपत्रे पुन्हा सुरू करा";
+"Pause Reminders" = "स्मरणपत्रे थांबवा";
+"For 30 Minutes" = "३० मिनिटांसाठी";
+"For 1 Hour" = "१ तासासाठी";
+"For 2 Hours" = "२ तासांसाठी";
+"For 4 Hours" = "४ तासांसाठी";
+"Until…" = "या वेळेपर्यंत…";
+"Indefinitely" = "अनिश्चित काळासाठी";
+"Take a Short Break" = "लहान विश्रांती घ्या";
+"Take a Long Break" = "मोठी विश्रांती घ्या";
+"Stop Short Break" = "लहान विश्रांती संपवा";
+"Stop Long Break" = "मोठी विश्रांती संपवा";
+"Long break next" = "पुढची विश्रांती मोठी असेल";
+"Starts a new cycle" = "नवीन चक्र सुरू होईल";
+"Snooze Short Break" = "लहान विश्रांती पुढे ढकला";
+"Snooze Long Break" = "मोठी विश्रांती पुढे ढकला";
+"Back in %@" = "%@ नंतर पुन्हा सुरू";
+"Waits for working hours" = "कामाची वेळ सुरू होईपर्यंत थांबेल";
+"Snooze Short Break For" = "लहान विश्रांती इतका वेळ पुढे ढकला";
+"Snooze Long Break For" = "मोठी विश्रांती इतका वेळ पुढे ढकला";
+"Restart Timer" = "टायमर पुन्हा सुरू करा";
+"Settings…" = "सेटिंग्ज…";
+"Quit bradipo" = "bradipo बंद करा";
+"Starting work interval" = "कामाचा कालावधी सुरू होत आहे";
+"starting work interval" = "कामाचा कालावधी सुरू होत आहे";
+"%@ remaining" = "%@ बाकी";
+"Pause reminders until" = "या वेळेपर्यंत स्मरणपत्रे थांबवा";
+"Pause" = "थांबवा";
+"Cancel" = "रद्द करा";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "लहान विश्रांती संपली";
+"Long break over" = "मोठी विश्रांती संपली";
+
+/* The banner during a break */
+
+"Break reminder" = "विश्रांतीचे स्मरणपत्र";
+"Drag an edge or corner to resize. Drag the center to move." = "आकार बदलण्यासाठी कड किंवा कोपरा ओढा. जागा बदलण्यासाठी मध्यभाग ओढा.";
+"Snooze %@" = "%@ पुढे ढकला";
+"Snooze" = "पुढे ढकला";
+"Stop" = "संपवा";
+"Snooze for another length" = "पुढे ढकलण्यासाठी दुसरा कालावधी निवडा";
+"Snooze for" = "इतका वेळ पुढे ढकला";
+"End short break" = "लहान विश्रांती संपवा";
+"End long break" = "मोठी विश्रांती संपवा";
+"Snooze for %@" = "%@ पुढे ढकला";
+"Snooze until working hours" = "कामाची वेळ होईपर्यंत पुढे ढकला";
+
+/* Lengths */
+
+"%@ sec" = "%@ से";
+"%@ min" = "%@ मि";
+"%@ min %@ sec" = "%@ मि %@ से";
+"min" = "मि";
+"sec" = "से";
+"Enter a length from 0:01 to 99:59." = "०:०१ ते ९९:५९ यांमधील कालावधी द्या.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "खोलीत थोडे फिरा";
+"Look into the distance and blink slowly" = "दूरवर पाहा आणि सावकाश पापण्या मिटून उघडा";
+"March in place at a comfortable pace" = "जागच्या जागी सहज जमेल अशा गतीने पावले टाका";
+"Lift one knee at a time while seated" = "बसल्या जागी एकावेळी एक गुडघा वर उचला";
+"Take an easy walk away from your desk" = "टेबलापासून दूर जाऊन निवांत चक्कर मारा";
+"Walk down the hall and back" = "मार्गिकेच्या टोकापर्यंत जाऊन परत या";
+"Head outside for a short walk" = "छोटा फेरफटका मारण्यासाठी बाहेर जा";
+"Move your arms and legs to a favorite song" = "आवडत्या गाण्याच्या तालावर हातपाय हलवा";
+
+/* The macOS alert sounds, using their English names because macOS has no sound names in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "सेटिंग्ज";
+"Search" = "शोधा";
+"Rhythm" = "काम आणि विश्रांती";
+"Working Hours" = "कामाच्या वेळा";
+"Break Screen" = "विश्रांतीचा स्क्रीन";
+"Sounds" = "आवाज";
+"Automation" = "स्वयंचलन";
+"Meetings" = "बैठका";
+"Apps" = "अ‍ॅप्स";
+"General" = "सर्वसाधारण";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "लहान विश्रांतीचा कालावधी";
+"Long breaks" = "मोठ्या विश्रांती";
+"Turn off to take only short breaks." = "फक्त लहान विश्रांती घेण्यासाठी हे बंद करा.";
+"Long break length" = "मोठ्या विश्रांतीचा कालावधी";
+"Short breaks before a long break" = "मोठ्या विश्रांतीपूर्वी लहान विश्रांतींची संख्या";
+"Snooze length" = "पुढे ढकलण्याचा कालावधी";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "पुढे ढकललेली विश्रांती मोजली जात नाही. हा कालावधी संपल्यावर त्याच प्रकारची विश्रांती येते.";
+"Remind only during working hours" = "फक्त कामाच्या वेळेत आठवण द्या";
+"Outside them, no break comes due, and the countdown waits at its full length." = "इतर वेळी विश्रांती सुरू होत नाही आणि उलटगणती पूर्ण कालावधीवर थांबलेली असते.";
+"Days and hours" = "दिवस आणि वेळा";
+"Show the break banner" = "विश्रांतीचा बॅनर दाखवा";
+"Without it, a break shows only the border glow." = "हे बंद केल्यास विश्रांतीत फक्त कडेचा प्रकाश दिसतो.";
+"Banner size and position" = "बॅनरचा आकार आणि जागा";
+"Drag the banner during a break to move or resize it." = "विश्रांतीदरम्यान बॅनर ओढून त्याची जागा किंवा आकार बदला.";
+"Short break phrases" = "लहान विश्रांतीसाठी वाक्ये";
+"One per line. Each short break shows one of them at random in the banner." = "प्रत्येक ओळीवर एक वाक्य लिहा. प्रत्येक लहान विश्रांतीत त्यांपैकी एखादे वाक्य बॅनरवर दिसते.";
+"Long break phrases" = "मोठ्या विश्रांतीसाठी वाक्ये";
+"One per line. Each long break shows one of them at random in the banner." = "प्रत्येक ओळीवर एक वाक्य लिहा. प्रत्येक मोठ्या विश्रांतीत त्यांपैकी एखादे वाक्य बॅनरवर दिसते.";
+"Accent color" = "उठावाचा रंग";
+"Colors the border glow and the banner." = "कडेचा प्रकाश आणि बॅनर यांचा रंग ठरवतो.";
+"Border glow intensity" = "कडेच्या प्रकाशाची तीव्रता";
+"Previews on every display while you drag. At 0% the border disappears." = "स्लायडर ओढताना बदल प्रत्येक डिस्प्लेवर दिसतो. ०% वर कड दिसत नाही.";
+"Show breaks in screen sharing" = "स्क्रीन शेअर करताना विश्रांती दाखवा";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "रेकॉर्डिंग आणि स्क्रीनशॉटमध्येही दिसेल. काही अ‍ॅप्समध्ये हे बंद असतानाही विश्रांती दिसू शकते.";
+"Play a sound when a break starts" = "विश्रांती सुरू होताना आवाज वाजवा";
+"Not when you start the break yourself." = "तुम्ही स्वतः विश्रांती सुरू करता तेव्हा आवाज वाजत नाही.";
+"Play a sound when a break ends" = "विश्रांती संपताना आवाज वाजवा";
+"Only after a break that runs its full length." = "विश्रांतीचा पूर्ण कालावधी संपल्यावरच.";
+"Run a script when a break starts" = "विश्रांती सुरू होताना स्क्रिप्ट चालवा";
+"Run a script when a break ends" = "विश्रांती संपताना स्क्रिप्ट चालवा";
+"Run a shortcut when a break starts" = "विश्रांती सुरू होताना शॉर्टकट चालवा";
+"Run a shortcut when a break ends" = "विश्रांती संपताना शॉर्टकट चालवा";
+"Also when you start the break yourself." = "तुम्ही स्वतः विश्रांती सुरू करता तेव्हाही.";
+"Also when you stop or snooze the break, or time away ends it." = "तुम्ही विश्रांती संपवता किंवा पुढे ढकलता तेव्हा, तसेच Mac पासून दूर असल्यामुळे ती संपते तेव्हाही.";
+"Defer breaks during meetings" = "बैठकीदरम्यान विश्रांती पुढे ढकला";
+"A break that comes due waits while another app uses the microphone." = "विश्रांतीची वेळ झाली असताना दुसरे अ‍ॅप मायक्रोफोन वापरत असेल तर विश्रांती थांबून राहते.";
+"Camera holds breaks" = "कॅमेरा वापरात असताना विश्रांती पुढे ढकला";
+"Turn off to let only the microphone hold breaks." = "हे बंद केल्यास फक्त मायक्रोफोन वापरात असतानाच विश्रांती पुढे ढकलली जाईल.";
+"Ignored apps" = "दुर्लक्षित अ‍ॅप्स";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "या अ‍ॅप्सनी मायक्रोफोन वापरला तरी विश्रांती पुढे ढकलली जात नाही. ही सूट कॅमेऱ्यासाठी नाही.";
+"Apps that hold breaks" = "विश्रांती पुढे ढकलणारी अ‍ॅप्स";
+"A break that comes due waits while one of them is in front." = "विश्रांतीची वेळ झाली असताना यांपैकी एखादे अ‍ॅप समोर असेल तर विश्रांती थांबून राहते.";
+"Launch at login" = "लॉगिन करताना उघडा";
+"Show the countdown in the menu bar" = "मेन्यू बारमध्ये उलटगणती दाखवा";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "इतर वेळी त्याऐवजी स्लॉथचे चिन्ह दिसते. विश्रांती जवळ आली म्हणजे ती सुरू होण्याआधीचे एक मिनिट.";
+"Version" = "आवृत्ती";
+"Updates" = "अपडेट्स";
+"bradipo never checks on its own." = "bradipo स्वतःहून अपडेट्स तपासत नाही.";
+"Source code" = "स्रोत कोड";
+
+/* The controls of the settings */
+
+"Custom" = "सानुकूल";
+"%@, minutes" = "%@, मिनिटे";
+"%@, seconds" = "%@, सेकंद";
+"Day off" = "सुट्टी";
+"Add hours to %@" = "%@ साठी कामाच्या वेळा जोडा";
+"Add hours" = "कामाच्या वेळा जोडा";
+"%@, block %@, start" = "%@, कालखंड %@, सुरुवात";
+"%@, block %@, end" = "%@, कालखंड %@, शेवट";
+"Remove %@ block %@" = "%@ मधील कालखंड %@ काढा";
+"Remove these hours" = "या वेळा काढा";
+"to" = "ते";
+"Lasts 24 hours." = "२४ तास चालते.";
+"Ends the next day." = "दुसऱ्या दिवशी संपते.";
+"Reset on All Displays" = "सर्व डिस्प्लेवर मूळ स्थिती आणा";
+"Restore Mist Blue" = "मूळ धूसर निळा रंग परत आणा";
+"%@, sound" = "%@, आवाज";
+"Choose…" = "निवडा…";
+"%@, choose a file" = "%@, फाइल निवडा";
+"%@, remove the file" = "%@, फाइल काढा";
+"Remove the file" = "फाइल काढा";
+"Choose" = "निवडा";
+"The file is missing." = "फाइल सापडत नाही.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "ही फाइल चालवता येत नाही. Terminal मध्ये त्या फाइलवर chmod +x चालवा.";
+"%@, shortcut" = "%@, शॉर्टकट";
+"None" = "काहीही नाही";
+"The shortcut is missing." = "शॉर्टकट सापडत नाही.";
+"Add App…" = "अ‍ॅप जोडा…";
+"Add App to %@" = "%@ मध्ये अ‍ॅप जोडा";
+"Add" = "जोडा";
+"Using the microphone" = "मायक्रोफोन वापरत आहे";
+"No apps are using the microphone" = "कोणतेही अ‍ॅप मायक्रोफोन वापरत नाही";
+"Approve in System Settings…" = "सिस्टम सेटिंग्जमध्ये परवानगी द्या…";
+"Always" = "नेहमी";
+"Near and during breaks" = "विश्रांतीच्या थोडे आधी आणि विश्रांतीदरम्यान";
+"Never" = "कधीही नाही";
+"Check for Updates…" = "अपडेट्स तपासा…";
+"Commit" = "कमिट";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "इतक्या विश्रांतींनंतर मोठी विश्रांती";
+"Long break frequency" = "मोठ्या विश्रांतीची वारंवारता";
+"Postpone" = "पुढे ढकला";
+"Delay" = "विलंब";
+"Later" = "नंतर";
+"Schedule" = "वेळापत्रक";
+"Blocks" = "कालखंड";
+"Start" = "सुरुवात";
+"End" = "शेवट";
+"Time" = "वेळ";
+"Weekdays" = "आठवड्यातील कामाचे दिवस";
+"Weekends" = "आठवड्याची सुट्टी";
+"Banner text" = "बॅनरचा मजकूर";
+"Message" = "संदेश";
+"Suggestions" = "सूचना";
+"Ideas" = "कल्पना";
+"Exercises" = "व्यायाम";
+"Default color" = "मूळ रंग";
+"Play Sound When Breaks Start" = "विश्रांती सुरू होताना आवाज वाजवा";
+"Play Sound When Breaks End" = "विश्रांती संपताना आवाज वाजवा";
+"Shell" = "शेल";
+"Command" = "कमांड";
+"Program" = "प्रोग्राम";
+"Executable" = "चालवण्यायोग्य फाइल";
+"Hook" = "हुक";
+"Shortcuts" = "शॉर्टकट्स";
+"Siri Shortcuts" = "Siri शॉर्टकट्स";
+"Automator" = "Automator";
+"Microphone" = "मायक्रोफोन";
+"Camera" = "कॅमेरा";
+"Desk View" = "डेस्क व्ह्यू";
+"Virtual camera" = "आभासी कॅमेरा";
+"Webcam" = "वेबकॅम";
+"Microphone only" = "फक्त मायक्रोफोन";
+"Add App" = "अ‍ॅप जोडा";
+"Games" = "खेळ";
+"In front" = "समोर";
+"Icon" = "चिन्ह";
+"Sloth" = "स्लॉथ";
+"Hide" = "लपवा";
+"About bradipo" = "bradipo बद्दल";
+"Check for Updates" = "अपडेट्स तपासा";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "अपडेट्स तपासत आहे…";
+"bradipo %@ is available" = "bradipo %@ उपलब्ध आहे";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "तुमच्याकडे %@ आवृत्ती आहे. पुन्हा उघडल्यावर टायमर नव्याने सुरू होतो आणि अनिश्चित काळासाठी थांबवलेली स्मरणपत्रे पुन्हा सुरू होतात. ठरावीक वेळेपर्यंत थांबवलेली स्मरणपत्रे तशीच राहतात.";
+"Install and Relaunch" = "इन्स्टॉल करून पुन्हा उघडा";
+"Installing bradipo %@…" = "bradipo %@ इन्स्टॉल होत आहे…";
+"bradipo is up to date" = "bradipo अद्ययावत आहे";
+"You have version %@." = "तुमच्याकडे %@ आवृत्ती आहे.";
+"OK" = "ठीक आहे";
+"Update installed" = "अपडेट इन्स्टॉल झाले";
+"Quit bradipo and open it again. %@" = "bradipo बंद करून पुन्हा उघडा. %@";
+"Couldn’t update bradipo" = "bradipo अपडेट करता आले नाही";
+"Open Releases Page" = "प्रकाशित आवृत्त्यांचे पृष्ठ उघडा";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub कडून HTTP स्थिती %@ आली. नंतर पुन्हा प्रयत्न करा.";
+"The latest release has an unexpected tag, “%@”." = "नवीनतम आवृत्तीचा टॅग अनपेक्षित आहे: “%@”.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "bradipo %@ उपलब्ध आहे. ते प्रकाशित आवृत्त्यांच्या पृष्ठावरून इन्स्टॉल करा.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "bradipo ची ही प्रत बदलता येत नाही. ती बंद करा. Finder वापरून ती तुम्हाला बदल करता येतील अशा फोल्डरमध्ये कॉपी करा, जसे की तुमच्या होम फोल्डरमधील Applications, आणि नवीन प्रत उघडा.";
+"The download is incomplete or damaged." = "डाउनलोड अपूर्ण किंवा खराब आहे.";
+"The downloaded archive couldn’t be extracted." = "डाउनलोड केलेल्या संग्रहातील फाइल्स बाहेर काढता आल्या नाहीत.";
+"The downloaded app’s code signature isn’t valid." = "डाउनलोड केलेल्या अ‍ॅपची कोड स्वाक्षरी वैध नाही.";
+"The downloaded app isn’t the expected version of bradipo." = "डाउनलोड केलेले अ‍ॅप ही bradipo ची अपेक्षित आवृत्ती नाही.";
+"The update requires macOS %@ or later." = "या अपडेटसाठी macOS %@ किंवा नंतरची आवृत्ती आवश्यक आहे.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ आधीच इन्स्टॉल आहे. bradipo बंद करून पुन्हा उघडा.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS ने bradipo ला स्वतःची प्रत बदलण्याची परवानगी दिली नाही: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS ने bradipo ला स्वतःची प्रत बदलण्याची परवानगी दिली नाही: %@. सिस्टम सेटिंग्जमध्ये गोपनीयता आणि सुरक्षा उघडा आणि अ‍ॅप व्यवस्थापनात bradipo ला परवानगी आहे का ते तपासा.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "लॉगिन करताना उघडण्याची सेटिंग बदलता आली नाही";
+"Open Login Items…" = "लॉगिन आयटम उघडा…";

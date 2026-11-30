@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "పని వ్యవధి";
+"Short break" = "చిన్న విరామం";
+"Long break" = "సుదీర్ఘ విరామం";
+"Short break snoozed" = "చిన్న విరామం వాయిదా పడింది";
+"Long break snoozed" = "సుదీర్ఘ విరామం వాయిదా పడింది";
+"%@ · %@ left" = "%@ · %@ మిగిలింది";
+"Short break due · %@" = "చిన్న విరామానికి సమయమైంది · %@";
+"Long break due · %@" = "సుదీర్ఘ విరామానికి సమయమైంది · %@";
+"Paused · Mac is away" = "నిలిపివేయబడింది · మీరు Mac దగ్గర లేరు";
+"Camera in use" = "కెమెరా వాడుకలో ఉంది";
+"Mic in use" = "మైక్రోఫోన్ వాడుకలో ఉంది";
+"%@ is using the mic" = "%@ మైక్రోఫోన్‌ను ఉపయోగిస్తోంది";
+"%@ is in front" = "%@ ముందుభాగంలో ఉంది";
+"Outside working hours" = "పని వేళలకు వెలుపల";
+"Outside working hours · Back at %@" = "పని వేళలకు వెలుపల · %@కి మళ్లీ మొదలవుతుంది";
+"Outside working hours · Back tomorrow at %@" = "పని వేళలకు వెలుపల · రేపు %@కి మళ్లీ మొదలవుతుంది";
+"Outside working hours · Back %@ at %@" = "పని వేళలకు వెలుపల · %@, %@కి మళ్లీ మొదలవుతుంది";
+"Outside working hours · Back %@ at %@ (date)" = "పని వేళలకు వెలుపల · %@, %@కి మళ్లీ మొదలవుతుంది";
+"Reminders paused" = "రిమైండర్‌లు నిలిపివేయబడ్డాయి";
+"Reminders paused until %@" = "%@ వరకు రిమైండర్‌లు నిలిపివేయబడ్డాయి";
+"Reminders paused until tomorrow at %@" = "రేపు %@ వరకు రిమైండర్‌లు నిలిపివేయబడ్డాయి";
+"Reminders paused until %@ at %@" = "%@, %@ వరకు రిమైండర్‌లు నిలిపివేయబడ్డాయి";
+"Reminders paused until %@ at %@ (date)" = "%@, %@ వరకు రిమైండర్‌లు నిలిపివేయబడ్డాయి";
+"Resume Reminders" = "రిమైండర్‌లను తిరిగి ప్రారంభించు";
+"Pause Reminders" = "రిమైండర్‌లను నిలిపివేయి";
+"For 30 Minutes" = "30 నిమిషాల పాటు";
+"For 1 Hour" = "1 గంట పాటు";
+"For 2 Hours" = "2 గంటల పాటు";
+"For 4 Hours" = "4 గంటల పాటు";
+"Until…" = "ఈ సమయం వరకు…";
+"Indefinitely" = "నిరవధికంగా";
+"Take a Short Break" = "చిన్న విరామం తీసుకోండి";
+"Take a Long Break" = "సుదీర్ఘ విరామం తీసుకోండి";
+"Stop Short Break" = "చిన్న విరామాన్ని ముగించు";
+"Stop Long Break" = "సుదీర్ఘ విరామాన్ని ముగించు";
+"Long break next" = "తదుపరిది సుదీర్ఘ విరామం";
+"Starts a new cycle" = "కొత్త చక్రం మొదలవుతుంది";
+"Snooze Short Break" = "చిన్న విరామాన్ని వాయిదా వేయి";
+"Snooze Long Break" = "సుదీర్ఘ విరామాన్ని వాయిదా వేయి";
+"Back in %@" = "%@ తర్వాత మళ్లీ వస్తుంది";
+"Waits for working hours" = "పని వేళల వరకు వేచి ఉంటుంది";
+"Snooze Short Break For" = "చిన్న విరామాన్ని ఇంతసేపు వాయిదా వేయి";
+"Snooze Long Break For" = "సుదీర్ఘ విరామాన్ని ఇంతసేపు వాయిదా వేయి";
+"Restart Timer" = "టైమర్‌ను మళ్లీ ప్రారంభించు";
+"Settings…" = "సెట్టింగ్‌లు…";
+"Quit bradipo" = "bradipo నుండి నిష్క్రమించు";
+"Starting work interval" = "పని వ్యవధి మొదలవుతోంది";
+"starting work interval" = "పని వ్యవధి మొదలవుతోంది";
+"%@ remaining" = "%@ మిగిలింది";
+"Pause reminders until" = "ఈ సమయం వరకు రిమైండర్‌లను నిలిపివేయి";
+"Pause" = "నిలిపివేయి";
+"Cancel" = "రద్దు చేయి";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "చిన్న విరామం ముగిసింది";
+"Long break over" = "సుదీర్ఘ విరామం ముగిసింది";
+
+/* The banner during a break */
+
+"Break reminder" = "విరామం రిమైండర్";
+"Drag an edge or corner to resize. Drag the center to move." = "పరిమాణం మార్చడానికి అంచును లేదా మూలను లాగండి. జరపడానికి మధ్యలో పట్టుకుని లాగండి.";
+"Snooze %@" = "%@ వాయిదా వేయి";
+"Snooze" = "వాయిదా వేయి";
+"Stop" = "ముగించు";
+"Snooze for another length" = "వాయిదా వేయడానికి మరో వ్యవధిని ఎంచుకోండి";
+"Snooze for" = "ఇంతసేపు వాయిదా వేయి";
+"End short break" = "చిన్న విరామాన్ని ముగించు";
+"End long break" = "సుదీర్ఘ విరామాన్ని ముగించు";
+"Snooze for %@" = "%@ పాటు వాయిదా వేయి";
+"Snooze until working hours" = "పని వేళల వరకు వాయిదా వేయి";
+
+/* Lengths */
+
+"%@ sec" = "%@ సె.";
+"%@ min" = "%@ నిమి.";
+"%@ min %@ sec" = "%@ నిమి. %@ సె.";
+"min" = "నిమి.";
+"sec" = "సె.";
+"Enter a length from 0:01 to 99:59." = "0:01 నుండి 99:59 మధ్య వ్యవధిని నమోదు చేయండి.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "గదిలో కాసేపు నడవండి";
+"Look into the distance and blink slowly" = "దూరంగా చూస్తూ నెమ్మదిగా కనురెప్పలు ఆడించండి";
+"March in place at a comfortable pace" = "ఉన్నచోటే సౌకర్యమైన వేగంతో అడుగులు వేయండి";
+"Lift one knee at a time while seated" = "కూర్చున్నచోటే ఒక్కో మోకాలిని పైకి ఎత్తండి";
+"Take an easy walk away from your desk" = "బల్ల దగ్గర నుంచి లేచి హాయిగా కాసేపు నడవండి";
+"Walk down the hall and back" = "నడవా చివరి వరకు నడిచి తిరిగి రండి";
+"Head outside for a short walk" = "కాసేపు నడవడానికి బయటకు వెళ్లండి";
+"Move your arms and legs to a favorite song" = "నచ్చిన పాటకు అనుగుణంగా కాళ్లూ చేతులూ కదపండి";
+
+/* The macOS alert sounds, using their English names because macOS has no sound names in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "సెట్టింగ్‌లు";
+"Search" = "వెతకండి";
+"Rhythm" = "పని, విరామాలు";
+"Working Hours" = "పని వేళలు";
+"Break Screen" = "విరామ తెర";
+"Sounds" = "శబ్దాలు";
+"Automation" = "ఆటోమేషన్";
+"Meetings" = "సమావేశాలు";
+"Apps" = "యాప్‌లు";
+"General" = "సాధారణం";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "చిన్న విరామం వ్యవధి";
+"Long breaks" = "సుదీర్ఘ విరామాలు";
+"Turn off to take only short breaks." = "చిన్న విరామాలు మాత్రమే తీసుకోవాలంటే దీన్ని ఆఫ్ చేయండి.";
+"Long break length" = "సుదీర్ఘ విరామం వ్యవధి";
+"Short breaks before a long break" = "సుదీర్ఘ విరామానికి ముందున్న చిన్న విరామాల సంఖ్య";
+"Snooze length" = "వాయిదా వ్యవధి";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "వాయిదా వేసిన విరామం లెక్కలోకి రాదు. ఈ వ్యవధి ముగిశాక అదే రకమైన విరామం వస్తుంది.";
+"Remind only during working hours" = "పని వేళల్లో మాత్రమే గుర్తుచేయి";
+"Outside them, no break comes due, and the countdown waits at its full length." = "ఇతర సమయాల్లో విరామం మొదలవదు. టైమర్ పూర్తి వ్యవధి దగ్గరే ఆగి ఉంటుంది.";
+"Days and hours" = "రోజులు, వేళలు";
+"Show the break banner" = "విరామ బ్యానర్ చూపు";
+"Without it, a break shows only the border glow." = "దీన్ని ఆఫ్ చేస్తే విరామంలో అంచుల వెలుగు మాత్రమే కనిపిస్తుంది.";
+"Banner size and position" = "బ్యానర్ పరిమాణం, స్థానం";
+"Drag the banner during a break to move or resize it." = "స్థానం లేదా పరిమాణం మార్చడానికి విరామంలో బ్యానర్‌ను లాగండి.";
+"Short break phrases" = "చిన్న విరామం కోసం వాక్యాలు";
+"One per line. Each short break shows one of them at random in the banner." = "ఒక్కో పంక్తిలో ఒక వాక్యం రాయండి. ప్రతి చిన్న విరామంలో వీటిలో ఏదో ఒకటి బ్యానర్‌లో కనిపిస్తుంది.";
+"Long break phrases" = "సుదీర్ఘ విరామం కోసం వాక్యాలు";
+"One per line. Each long break shows one of them at random in the banner." = "ఒక్కో పంక్తిలో ఒక వాక్యం రాయండి. ప్రతి సుదీర్ఘ విరామంలో వీటిలో ఏదో ఒకటి బ్యానర్‌లో కనిపిస్తుంది.";
+"Accent color" = "ప్రధాన రంగు";
+"Colors the border glow and the banner." = "అంచుల వెలుగుకు, బ్యానర్‌కు ఈ రంగు వర్తిస్తుంది.";
+"Border glow intensity" = "అంచుల వెలుగు తీవ్రత";
+"Previews on every display while you drag. At 0% the border disappears." = "స్లైడర్‌ను లాగుతున్నప్పుడు అన్ని తెరలపైనా మార్పు కనిపిస్తుంది. 0% వద్ద అంచులు కనిపించవు.";
+"Show breaks in screen sharing" = "స్క్రీన్ షేర్ చేస్తున్నప్పుడు విరామాలు చూపు";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "రికార్డింగ్‌లలో, స్క్రీన్‌షాట్‌లలో కూడా చూపుతుంది. దీన్ని ఆఫ్ చేసినా కొన్ని యాప్‌లు విరామాలను చూపవచ్చు.";
+"Play a sound when a break starts" = "విరామం మొదలైనప్పుడు శబ్దం ప్లే చేయి";
+"Not when you start the break yourself." = "మీరే విరామం మొదలుపెడితే శబ్దం రాదు.";
+"Play a sound when a break ends" = "విరామం ముగిసినప్పుడు శబ్దం ప్లే చేయి";
+"Only after a break that runs its full length." = "విరామం పూర్తి వ్యవధి గడిచినప్పుడు మాత్రమే.";
+"Run a script when a break starts" = "విరామం మొదలైనప్పుడు స్క్రిప్ట్‌ను అమలు చేయి";
+"Run a script when a break ends" = "విరామం ముగిసినప్పుడు స్క్రిప్ట్‌ను అమలు చేయి";
+"Run a shortcut when a break starts" = "విరామం మొదలైనప్పుడు షార్ట్‌కట్‌ను అమలు చేయి";
+"Run a shortcut when a break ends" = "విరామం ముగిసినప్పుడు షార్ట్‌కట్‌ను అమలు చేయి";
+"Also when you start the break yourself." = "మీరే విరామం మొదలుపెట్టినప్పుడు కూడా.";
+"Also when you stop or snooze the break, or time away ends it." = "మీరు విరామాన్ని ముగించినా, వాయిదా వేసినా లేదా Macకి దూరంగా ఉన్నందున విరామం ముగిసినా అమలవుతుంది.";
+"Defer breaks during meetings" = "సమావేశాల్లో విరామాలు వాయిదా వేయి";
+"A break that comes due waits while another app uses the microphone." = "విరామానికి సమయమైనప్పుడు మరో యాప్ మైక్రోఫోన్‌ను ఉపయోగిస్తుంటే విరామం వాయిదా పడుతుంది.";
+"Camera holds breaks" = "కెమెరా వాడుకలో ఉంటే విరామాలు వాయిదా వేయి";
+"Turn off to let only the microphone hold breaks." = "దీన్ని ఆఫ్ చేస్తే మైక్రోఫోన్ వాడుకలో ఉన్నప్పుడు మాత్రమే విరామాలు వాయిదా పడతాయి.";
+"Ignored apps" = "విస్మరించిన యాప్‌లు";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "ఈ యాప్‌లు మైక్రోఫోన్‌ను ఉపయోగించినా విరామాలు వాయిదా పడవు. ఈ మినహాయింపు కెమెరాకు వర్తించదు.";
+"Apps that hold breaks" = "విరామాలను వాయిదా వేసే యాప్‌లు";
+"A break that comes due waits while one of them is in front." = "విరామానికి సమయమైనప్పుడు వీటిలో ఏదైనా యాప్ ముందుభాగంలో ఉంటే విరామం వేచి ఉంటుంది.";
+"Launch at login" = "లాగిన్ అయినప్పుడు తెరువు";
+"Show the countdown in the menu bar" = "మెనూ బార్‌లో మిగిలిన సమయం చూపు";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "మిగతా సమయాల్లో దాని స్థానంలో స్లాత్ చిహ్నం కనిపిస్తుంది. విరామం సమీపంలో అంటే విరామానికి ముందు ఒక నిమిషం.";
+"Version" = "వెర్షన్";
+"Updates" = "అప్‌డేట్‌లు";
+"bradipo never checks on its own." = "bradipo దానంతట అదే అప్‌డేట్‌ల కోసం చూడదు.";
+"Source code" = "సోర్స్ కోడ్";
+
+/* The controls of the settings */
+
+"Custom" = "అనుకూల వ్యవధి";
+"%@, minutes" = "%@, నిమిషాలు";
+"%@, seconds" = "%@, సెకన్లు";
+"Day off" = "సెలవు రోజు";
+"Add hours to %@" = "%@ కోసం పని వేళలు జోడించు";
+"Add hours" = "పని వేళలు జోడించు";
+"%@, block %@, start" = "%@, వ్యవధి %@, ప్రారంభం";
+"%@, block %@, end" = "%@, వ్యవధి %@, ముగింపు";
+"Remove %@ block %@" = "%@ నాటి %@వ వ్యవధిని తీసివేయి";
+"Remove these hours" = "ఈ వేళలను తీసివేయి";
+"to" = "నుండి";
+"Lasts 24 hours." = "24 గంటలు ఉంటుంది.";
+"Ends the next day." = "మరుసటి రోజు ముగుస్తుంది.";
+"Reset on All Displays" = "అన్ని తెరలపై అసలు స్థితికి మార్చు";
+"Restore Mist Blue" = "అసలు పొగమంచు నీలి రంగును పునరుద్ధరించు";
+"%@, sound" = "%@, శబ్దం";
+"Choose…" = "ఎంచుకోండి…";
+"%@, choose a file" = "%@, ఫైల్‌ను ఎంచుకోండి";
+"%@, remove the file" = "%@, ఫైల్‌ను తీసివేయండి";
+"Remove the file" = "ఫైల్‌ను తీసివేయి";
+"Choose" = "ఎంచుకోండి";
+"The file is missing." = "ఫైల్ కనిపించలేదు.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "ఈ ఫైల్‌ను అమలు చేయలేరు. Terminalలో ఈ ఫైల్‌పై chmod +x అమలు చేయండి.";
+"%@, shortcut" = "%@, షార్ట్‌కట్";
+"None" = "ఏదీ లేదు";
+"The shortcut is missing." = "షార్ట్‌కట్ కనిపించలేదు.";
+"Add App…" = "యాప్ జోడించు…";
+"Add App to %@" = "%@లో యాప్ జోడించు";
+"Add" = "జోడించు";
+"Using the microphone" = "మైక్రోఫోన్‌ను ఉపయోగిస్తోంది";
+"No apps are using the microphone" = "ఏ యాప్ కూడా మైక్రోఫోన్‌ను ఉపయోగించడం లేదు";
+"Approve in System Settings…" = "సిస్టమ్ సెట్టింగ్‌లలో అనుమతించండి…";
+"Always" = "ఎల్లప్పుడూ";
+"Near and during breaks" = "విరామాలకు కొద్దిగా ముందు, విరామ సమయంలో";
+"Never" = "ఎప్పుడూ వద్దు";
+"Check for Updates…" = "అప్‌డేట్‌ల కోసం చూడు…";
+"Commit" = "కమిట్";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "ఇన్ని విరామాల తర్వాత సుదీర్ఘ విరామం";
+"Long break frequency" = "సుదీర్ఘ విరామం ఎంత తరచుగా";
+"Postpone" = "వాయిదా వేయి";
+"Delay" = "ఆలస్యం";
+"Later" = "తర్వాత";
+"Schedule" = "షెడ్యూల్";
+"Blocks" = "సమయ విభాగాలు";
+"Start" = "ప్రారంభం";
+"End" = "ముగింపు";
+"Time" = "సమయం";
+"Weekdays" = "పని దినాలు";
+"Weekends" = "వారాంతాలు";
+"Banner text" = "బ్యానర్ వచనం";
+"Message" = "సందేశం";
+"Suggestions" = "సూచనలు";
+"Ideas" = "ఆలోచనలు";
+"Exercises" = "వ్యాయామాలు";
+"Default color" = "డిఫాల్ట్ రంగు";
+"Play Sound When Breaks Start" = "విరామాలు మొదలైనప్పుడు శబ్దం ప్లే చేయి";
+"Play Sound When Breaks End" = "విరామాలు ముగిసినప్పుడు శబ్దం ప్లే చేయి";
+"Shell" = "షెల్";
+"Command" = "కమాండ్";
+"Program" = "ప్రోగ్రామ్";
+"Executable" = "అమలు చేయదగిన ఫైల్";
+"Hook" = "హుక్";
+"Shortcuts" = "షార్ట్‌కట్‌లు";
+"Siri Shortcuts" = "Siri షార్ట్‌కట్‌లు";
+"Automator" = "Automator";
+"Microphone" = "మైక్రోఫోన్";
+"Camera" = "కెమెరా";
+"Desk View" = "డెస్క్ వ్యూ";
+"Virtual camera" = "వర్చువల్ కెమెరా";
+"Webcam" = "వెబ్‌క్యామ్";
+"Microphone only" = "మైక్రోఫోన్ మాత్రమే";
+"Add App" = "యాప్ జోడించు";
+"Games" = "గేమ్‌లు";
+"In front" = "ముందుభాగంలో";
+"Icon" = "చిహ్నం";
+"Sloth" = "స్లాత్";
+"Hide" = "దాచు";
+"About bradipo" = "bradipo గురించి";
+"Check for Updates" = "అప్‌డేట్‌ల కోసం చూడు";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "అప్‌డేట్‌ల కోసం చూస్తోంది…";
+"bradipo %@ is available" = "bradipo %@ అందుబాటులో ఉంది";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "మీ వద్ద %@ వెర్షన్ ఉంది. మళ్లీ తెరిస్తే టైమర్ మొదటి నుంచి మొదలై, నిరవధికంగా నిలిపివేసిన రిమైండర్‌లు తిరిగి ప్రారంభమవుతాయి. నిర్ణీత సమయం వరకు నిలిపివేసినవి అప్పటివరకు ఆగి ఉంటాయి.";
+"Install and Relaunch" = "ఇన్‌స్టాల్ చేసి మళ్లీ తెరువు";
+"Installing bradipo %@…" = "bradipo %@ ఇన్‌స్టాల్ అవుతోంది…";
+"bradipo is up to date" = "bradipo తాజా వెర్షన్‌లో ఉంది";
+"You have version %@." = "మీ వద్ద %@ వెర్షన్ ఉంది.";
+"OK" = "సరే";
+"Update installed" = "అప్‌డేట్ ఇన్‌స్టాల్ అయింది";
+"Quit bradipo and open it again. %@" = "bradipo మూసివేసి మళ్లీ తెరవండి. %@";
+"Couldn’t update bradipo" = "bradipo అప్‌డేట్ కాలేదు";
+"Open Releases Page" = "విడుదలల పేజీ తెరువు";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub నుంచి HTTP స్థితి %@ వచ్చింది. తర్వాత మళ్లీ ప్రయత్నించండి.";
+"The latest release has an unexpected tag, “%@”." = "తాజా విడుదల ట్యాగ్ ఊహించినది కాదు: “%@”.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "bradipo %@ అందుబాటులో ఉంది. విడుదలల పేజీ నుంచి దాన్ని ఇన్‌స్టాల్ చేయాలి.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "bradipo ఈ కాపీని భర్తీ చేయలేకపోయింది. యాప్‌ను మూసివేసి, Finder సాయంతో మీ హోమ్ ఫోల్డర్‌లోని Applications వంటి, మీరు మార్చగలిగే ఫోల్డర్‌కు కాపీ చేసి కొత్త కాపీని తెరవండి.";
+"The download is incomplete or damaged." = "డౌన్‌లోడ్ అసంపూర్ణంగా ఉంది లేదా పాడైంది.";
+"The downloaded archive couldn’t be extracted." = "డౌన్‌లోడ్ చేసిన ఆర్కైవ్ నుంచి ఫైళ్లను వెలికితీయలేకపోయింది.";
+"The downloaded app’s code signature isn’t valid." = "డౌన్‌లోడ్ చేసిన యాప్ కోడ్ సంతకం చెల్లదు.";
+"The downloaded app isn’t the expected version of bradipo." = "డౌన్‌లోడ్ చేసిన యాప్ ఊహించిన bradipo వెర్షన్ కాదు.";
+"The update requires macOS %@ or later." = "ఈ అప్‌డేట్‌కు macOS %@ లేదా తర్వాతి వెర్షన్ అవసరం.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ ఇప్పటికే ఇన్‌స్టాల్ అయింది. bradipo మూసివేసి మళ్లీ తెరవండి.";
+"macOS didn’t let bradipo replace itself: %@." = "bradipo తన కాపీని భర్తీ చేయడానికి macOS అనుమతించలేదు: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "bradipo తన కాపీని భర్తీ చేయడానికి macOS అనుమతించలేదు: %@. సిస్టమ్ సెట్టింగ్‌లలో గోప్యత, భద్రత విభాగంలో యాప్ నిర్వహణను తెరిచి bradipoకి అనుమతి ఉందో లేదో చూడండి.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "లాగిన్ అయినప్పుడు తెరిచే సెట్టింగ్‌ను మార్చలేకపోయింది";
+"Open Login Items…" = "లాగిన్ అంశాలను తెరువు…";

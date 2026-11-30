@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Muda wa kazi";
+"Short break" = "Mapumziko mafupi";
+"Long break" = "Mapumziko marefu";
+"Short break snoozed" = "Mapumziko mafupi yameahirishwa";
+"Long break snoozed" = "Mapumziko marefu yameahirishwa";
+"%@ · %@ left" = "%@ · imebaki %@";
+"Short break due · %@" = "Ni wakati wa mapumziko mafupi · %@";
+"Long break due · %@" = "Ni wakati wa mapumziko marefu · %@";
+"Paused · Mac is away" = "Imesitishwa · Uko mbali na Mac";
+"Camera in use" = "Kamera inatumika";
+"Mic in use" = "Maikrofoni inatumika";
+"%@ is using the mic" = "%@ inatumia maikrofoni";
+"%@ is in front" = "%@ iko mbele";
+"Outside working hours" = "Nje ya saa za kazi";
+"Outside working hours · Back at %@" = "Nje ya saa za kazi · Kazi itaendelea saa %@";
+"Outside working hours · Back tomorrow at %@" = "Nje ya saa za kazi · Kazi itaendelea kesho saa %@";
+"Outside working hours · Back %@ at %@" = "Nje ya saa za kazi · Kazi itaendelea %@ saa %@";
+"Outside working hours · Back %@ at %@ (date)" = "Nje ya saa za kazi · Kazi itaendelea tarehe %@ saa %@";
+"Reminders paused" = "Vikumbusho vimesitishwa";
+"Reminders paused until %@" = "Vikumbusho vimesitishwa hadi saa %@";
+"Reminders paused until tomorrow at %@" = "Vikumbusho vimesitishwa hadi kesho saa %@";
+"Reminders paused until %@ at %@" = "Vikumbusho vimesitishwa hadi %@ saa %@";
+"Reminders paused until %@ at %@ (date)" = "Vikumbusho vimesitishwa hadi tarehe %@ saa %@";
+"Resume Reminders" = "Endelea na vikumbusho";
+"Pause Reminders" = "Sitisha vikumbusho";
+"For 30 Minutes" = "Kwa dakika 30";
+"For 1 Hour" = "Kwa saa 1";
+"For 2 Hours" = "Kwa saa 2";
+"For 4 Hours" = "Kwa saa 4";
+"Until…" = "Hadi…";
+"Indefinitely" = "Bila kikomo cha muda";
+"Take a Short Break" = "Pumzika kwa muda mfupi";
+"Take a Long Break" = "Pumzika kwa muda mrefu";
+"Stop Short Break" = "Maliza mapumziko mafupi";
+"Stop Long Break" = "Maliza mapumziko marefu";
+"Long break next" = "Yajayo ni mapumziko marefu";
+"Starts a new cycle" = "Huanza mzunguko mpya";
+"Snooze Short Break" = "Ahirisha mapumziko mafupi";
+"Snooze Long Break" = "Ahirisha mapumziko marefu";
+"Back in %@" = "Yatarudi baada ya %@";
+"Waits for working hours" = "Yanasubiri saa za kazi";
+"Snooze Short Break For" = "Ahirisha mapumziko mafupi kwa";
+"Snooze Long Break For" = "Ahirisha mapumziko marefu kwa";
+"Restart Timer" = "Anzisha kipima muda upya";
+"Settings…" = "Mipangilio…";
+"Quit bradipo" = "Funga bradipo";
+"Starting work interval" = "Kipindi cha kazi kinaanza";
+"starting work interval" = "kipindi cha kazi kinaanza";
+"%@ remaining" = "Muda uliobaki ni %@";
+"Pause reminders until" = "Sitisha vikumbusho hadi";
+"Pause" = "Sitisha";
+"Cancel" = "Ghairi";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "Mapumziko mafupi yameisha";
+"Long break over" = "Mapumziko marefu yameisha";
+
+/* The banner during a break */
+
+"Break reminder" = "Kikumbusho cha mapumziko";
+"Drag an edge or corner to resize. Drag the center to move." = "Buruta ukingo au kona ili kubadili ukubwa. Buruta katikati ili kuhamisha.";
+"Snooze %@" = "Ahirisha kwa %@";
+"Snooze" = "Ahirisha";
+"Stop" = "Maliza";
+"Snooze for another length" = "Chagua muda mwingine wa kuahirisha";
+"Snooze for" = "Ahirisha kwa";
+"End short break" = "Maliza mapumziko mafupi";
+"End long break" = "Maliza mapumziko marefu";
+"Snooze for %@" = "Ahirisha kwa %@";
+"Snooze until working hours" = "Ahirisha hadi saa za kazi";
+
+/* Lengths */
+
+"%@ sec" = "Sekunde %@";
+"%@ min" = "Dakika %@";
+"%@ min %@ sec" = "Dakika %@ na sekunde %@";
+"min" = "dak";
+"sec" = "sek";
+"Enter a length from 0:01 to 99:59." = "Weka muda kati ya 0:01 na 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Tembea kidogo ndani ya chumba";
+"Look into the distance and blink slowly" = "Tazama mbali na upepese macho polepole";
+"March in place at a comfortable pace" = "Piga hatua palepale kwa mwendo unaokufaa";
+"Lift one knee at a time while seated" = "Ukiwa umeketi, inua goti moja baada ya jingine";
+"Take an easy walk away from your desk" = "Ondoka kwenye dawati lako na utembee taratibu";
+"Walk down the hall and back" = "Tembea hadi mwisho wa korido kisha urudi";
+"Head outside for a short walk" = "Toka nje utembee kidogo";
+"Move your arms and legs to a favorite song" = "Sogeza mikono na miguu kwa kufuata wimbo unaoupenda";
+
+/* The macOS alert sounds, using their English names because macOS has no sound names in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "Mipangilio";
+"Search" = "Tafuta";
+"Rhythm" = "Kazi na mapumziko";
+"Working Hours" = "Saa za kazi";
+"Break Screen" = "Skrini ya mapumziko";
+"Sounds" = "Sauti";
+"Automation" = "Uendeshaji otomatiki";
+"Meetings" = "Mikutano";
+"Apps" = "Programu";
+"General" = "Jumla";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Muda wa mapumziko mafupi";
+"Long breaks" = "Mapumziko marefu";
+"Turn off to take only short breaks." = "Zima ili uwe na mapumziko mafupi pekee.";
+"Long break length" = "Muda wa mapumziko marefu";
+"Short breaks before a long break" = "Idadi ya mapumziko mafupi kabla ya marefu";
+"Snooze length" = "Muda wa kuahirisha";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Mapumziko yaliyoahirishwa hayahesabiwi. Muda wa kuahirisha ukiisha, utapata mapumziko ya aina ileile.";
+"Remind only during working hours" = "Nikumbushe wakati wa saa za kazi pekee";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Nje ya saa hizo, hakuna mapumziko yanayoanza na kipima muda hubaki kwenye muda wake kamili.";
+"Days and hours" = "Siku na saa";
+"Show the break banner" = "Onyesha bango la mapumziko";
+"Without it, a break shows only the border glow." = "Ukizima bango, utaona mwangaza wa ukingo pekee wakati wa mapumziko.";
+"Banner size and position" = "Ukubwa na mahali pa bango";
+"Drag the banner during a break to move or resize it." = "Buruta bango wakati wa mapumziko ili kulihamisha au kubadili ukubwa wake.";
+"Short break phrases" = "Ujumbe wa mapumziko mafupi";
+"One per line. Each short break shows one of them at random in the banner." = "Weka ujumbe mmoja kwa kila mstari. Kwa kila mapumziko mafupi, bango huonyesha mmoja uliochaguliwa bila mpangilio.";
+"Long break phrases" = "Ujumbe wa mapumziko marefu";
+"One per line. Each long break shows one of them at random in the banner." = "Weka ujumbe mmoja kwa kila mstari. Kwa kila mapumziko marefu, bango huonyesha mmoja uliochaguliwa bila mpangilio.";
+"Accent color" = "Rangi ya kuangazia";
+"Colors the border glow and the banner." = "Hubadili rangi ya mwangaza wa ukingo na ya bango.";
+"Border glow intensity" = "Kiwango cha mwangaza wa ukingo";
+"Previews on every display while you drag. At 0% the border disappears." = "Ukiburuta, utaona matokeo kwenye kila skrini. Ukiweka 0%, ukingo hutoweka.";
+"Show breaks in screen sharing" = "Onyesha mapumziko wakati wa kushiriki skrini";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Pia kwenye rekodi na picha za skrini. Baadhi ya programu za kunasa skrini zinaweza kuonyesha mapumziko hata ukizima chaguo hili.";
+"Play a sound when a break starts" = "Cheza sauti mapumziko yanapoanza";
+"Not when you start the break yourself." = "Sauti haitachezwa ukianzisha mapumziko mwenyewe.";
+"Play a sound when a break ends" = "Cheza sauti mapumziko yanapoisha";
+"Only after a break that runs its full length." = "Sauti huchezwa ikiwa tu mapumziko yamedumu kwa muda wake wote.";
+"Run a script when a break starts" = "Endesha hati mapumziko yanapoanza";
+"Run a script when a break ends" = "Endesha hati mapumziko yanapoisha";
+"Run a shortcut when a break starts" = "Endesha njia ya mkato mapumziko yanapoanza";
+"Run a shortcut when a break ends" = "Endesha njia ya mkato mapumziko yanapoisha";
+"Also when you start the break yourself." = "Pia ukianzisha mapumziko mwenyewe.";
+"Also when you stop or snooze the break, or time away ends it." = "Pia ukimaliza au kuahirisha mapumziko, au yakiisha unapokuwa mbali na Mac.";
+"Defer breaks during meetings" = "Ahirisha mapumziko wakati wa mikutano";
+"A break that comes due waits while another app uses the microphone." = "Wakati wa mapumziko ukifika, yatasubiri ikiwa programu nyingine inatumia maikrofoni.";
+"Camera holds breaks" = "Ahirisha mapumziko kamera inapotumika";
+"Turn off to let only the microphone hold breaks." = "Zima ili matumizi ya maikrofoni pekee yaweze kuahirisha mapumziko.";
+"Ignored apps" = "Programu zinazopuuzwa";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Programu inayopuuzwa inaweza kutumia maikrofoni bila kuahirisha mapumziko. Hii haihusu kamera.";
+"Apps that hold breaks" = "Programu zinazoahirisha mapumziko";
+"A break that comes due waits while one of them is in front." = "Wakati wa mapumziko ukifika, yatasubiri ikiwa mojawapo ya programu hizi iko mbele.";
+"Launch at login" = "Fungua unapoingia";
+"Show the countdown in the menu bar" = "Onyesha muda uliobaki kwenye upau wa menyu";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Wakati mwingine utaona ikoni ya mnyama sloth badala yake. Karibu na mapumziko ni dakika moja kabla yake.";
+"Version" = "Toleo";
+"Updates" = "Masasisho";
+"bradipo never checks on its own." = "bradipo haitafuti masasisho yenyewe.";
+"Source code" = "Msimbo chanzo";
+
+/* The controls of the settings */
+
+"Custom" = "Muda maalumu";
+"%@, minutes" = "%@, dakika";
+"%@, seconds" = "%@, sekunde";
+"Day off" = "Siku ya mapumziko";
+"Add hours to %@" = "Ongeza saa za kazi kwa %@";
+"Add hours" = "Ongeza saa za kazi";
+"%@, block %@, start" = "%@, kipindi %@, mwanzo";
+"%@, block %@, end" = "%@, kipindi %@, mwisho";
+"Remove %@ block %@" = "Ondoa kipindi cha %2$@ cha %1$@";
+"Remove these hours" = "Ondoa saa hizi";
+"to" = "hadi";
+"Lasts 24 hours." = "Hudumu saa 24.";
+"Ends the next day." = "Huisha siku inayofuata.";
+"Reset on All Displays" = "Rejesha hali ya awali kwenye skrini zote";
+"Restore Mist Blue" = "Rejesha rangi ya samawati ya ukungu";
+"%@, sound" = "%@, sauti";
+"Choose…" = "Chagua…";
+"%@, choose a file" = "%@, chagua faili";
+"%@, remove the file" = "%@, ondoa faili";
+"Remove the file" = "Ondoa faili";
+"Choose" = "Chagua";
+"The file is missing." = "Faili haipatikani.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "Faili haiwezi kutekelezwa. Tumia chmod +x kwenye faili hiyo katika Terminal.";
+"%@, shortcut" = "%@, njia ya mkato";
+"None" = "Hakuna";
+"The shortcut is missing." = "Njia ya mkato haipatikani.";
+"Add App…" = "Ongeza programu…";
+"Add App to %@" = "Ongeza programu kwenye %@";
+"Add" = "Ongeza";
+"Using the microphone" = "Inatumia maikrofoni";
+"No apps are using the microphone" = "Hakuna programu inayotumia maikrofoni";
+"Approve in System Settings…" = "Idhinisha katika Mipangilio ya Mfumo…";
+"Always" = "Daima";
+"Near and during breaks" = "Karibu na mapumziko na wakati wake";
+"Never" = "Kamwe";
+"Check for Updates…" = "Tafuta masasisho…";
+"Commit" = "Commit";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Mapumziko marefu baada ya";
+"Long break frequency" = "Marudio ya mapumziko marefu";
+"Postpone" = "Ahirisha";
+"Delay" = "Chelewesha";
+"Later" = "Baadaye";
+"Schedule" = "Ratiba";
+"Blocks" = "Vipindi";
+"Start" = "Mwanzo";
+"End" = "Mwisho";
+"Time" = "Muda";
+"Weekdays" = "Siku za kazi";
+"Weekends" = "Mwisho wa wiki";
+"Banner text" = "Maandishi ya bango";
+"Message" = "Ujumbe";
+"Suggestions" = "Mapendekezo";
+"Ideas" = "Mawazo";
+"Exercises" = "Mazoezi";
+"Default color" = "Rangi chaguomsingi";
+"Play Sound When Breaks Start" = "Cheza sauti mapumziko yanapoanza";
+"Play Sound When Breaks End" = "Cheza sauti mapumziko yanapoisha";
+"Shell" = "Shell";
+"Command" = "Amri";
+"Program" = "Programu";
+"Executable" = "Faili inayotekelezeka";
+"Hook" = "Hook";
+"Shortcuts" = "Njia za mkato";
+"Siri Shortcuts" = "Njia za mkato za Siri";
+"Automator" = "Automator";
+"Microphone" = "Maikrofoni";
+"Camera" = "Kamera";
+"Desk View" = "Mwonekano wa dawati";
+"Virtual camera" = "Kamera pepe";
+"Webcam" = "Kamera ya wavuti";
+"Microphone only" = "Maikrofoni pekee";
+"Add App" = "Ongeza programu";
+"Games" = "Michezo";
+"In front" = "Mbele";
+"Icon" = "Ikoni";
+"Sloth" = "Sloth";
+"Hide" = "Ficha";
+"About bradipo" = "Kuhusu bradipo";
+"Check for Updates" = "Tafuta masasisho";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Inatafuta masasisho…";
+"bradipo %@ is available" = "bradipo %@ inapatikana";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Una toleo la %@. Ukifungua programu tena, kipima muda kitaanza upya na vikumbusho vilivyosimamishwa bila kikomo vitarejea. Vilivyosimamishwa hadi wakati maalumu vitaendelea kusubiri.";
+"Install and Relaunch" = "Sakinisha na ufungue tena";
+"Installing bradipo %@…" = "Inasakinisha bradipo %@…";
+"bradipo is up to date" = "Una toleo jipya zaidi la bradipo";
+"You have version %@." = "Una toleo la %@.";
+"OK" = "Sawa";
+"Update installed" = "Sasisho limesakinishwa";
+"Quit bradipo and open it again. %@" = "Funga bradipo kisha uifungue tena. %@";
+"Couldn’t update bradipo" = "Imeshindikana kusasisha bradipo";
+"Open Releases Page" = "Fungua ukurasa wa matoleo";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub imerejesha msimbo wa hali ya HTTP %@. Jaribu tena baadaye.";
+"The latest release has an unexpected tag, “%@”." = "Toleo jipya zaidi lina lebo isiyotarajiwa, “%@”.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "bradipo %@ inapatikana. Unahitaji kuisakinisha kutoka kwenye ukurasa wa matoleo.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "Nakala hii ya bradipo haiwezi kubadilishwa. Ifunge, kisha utumie Finder kuinakili kwenye folda unayoweza kuhariri, kama vile Applications katika folda yako ya nyumbani. Fungua nakala mpya.";
+"The download is incomplete or damaged." = "Upakuaji haujakamilika au faili imeharibika.";
+"The downloaded archive couldn’t be extracted." = "Imeshindikana kufungua jalada lililopakuliwa ili kutoa faili zake.";
+"The downloaded app’s code signature isn’t valid." = "Sahihi ya msimbo wa programu iliyopakuliwa si halali.";
+"The downloaded app isn’t the expected version of bradipo." = "Programu iliyopakuliwa si toleo la bradipo lililotarajiwa.";
+"The update requires macOS %@ or later." = "Sasisho hili linahitaji macOS %@ au toleo jipya zaidi.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ tayari imesakinishwa. Funga bradipo kisha uifungue tena.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS haikuruhusu bradipo kujibadilisha: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS haikuruhusu bradipo kujibadilisha: %@. Katika Mipangilio ya Mfumo, fungua Faragha na Usalama, kisha Udhibiti wa Programu, na uhakikishe kuwa bradipo imeruhusiwa.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "Imeshindikana kubadili mpangilio wa kufungua unapoingia";
+"Open Login Items…" = "Fungua vipengee vya kuingia…";

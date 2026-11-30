@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "ജോലി സമയം";
+"Short break" = "ചെറിയ ഇടവേള";
+"Long break" = "നീണ്ട ഇടവേള";
+"Short break snoozed" = "ചെറിയ ഇടവേള മാറ്റിവച്ചു";
+"Long break snoozed" = "നീണ്ട ഇടവേള മാറ്റിവച്ചു";
+"%@ · %@ left" = "%@ · %@ ബാക്കി";
+"Short break due · %@" = "ചെറിയ ഇടവേളയ്ക്കുള്ള സമയമായി · %@";
+"Long break due · %@" = "നീണ്ട ഇടവേളയ്ക്കുള്ള സമയമായി · %@";
+"Paused · Mac is away" = "നിർത്തിവച്ചു · നിങ്ങൾ Mac-ന് അടുത്തില്ല";
+"Camera in use" = "ക്യാമറ ഉപയോഗത്തിലാണ്";
+"Mic in use" = "മൈക്രോഫോൺ ഉപയോഗത്തിലാണ്";
+"%@ is using the mic" = "%@ മൈക്രോഫോൺ ഉപയോഗിക്കുന്നു";
+"%@ is in front" = "%@ മുൻനിരയിലാണ്";
+"Outside working hours" = "ജോലിസമയത്തിന് പുറത്ത്";
+"Outside working hours · Back at %@" = "ജോലിസമയത്തിന് പുറത്ത് · %@-ന് വീണ്ടും തുടങ്ങും";
+"Outside working hours · Back tomorrow at %@" = "ജോലിസമയത്തിന് പുറത്ത് · നാളെ %@-ന് വീണ്ടും തുടങ്ങും";
+"Outside working hours · Back %@ at %@" = "ജോലിസമയത്തിന് പുറത്ത് · %@, %@-ന് വീണ്ടും തുടങ്ങും";
+"Outside working hours · Back %@ at %@ (date)" = "ജോലിസമയത്തിന് പുറത്ത് · %@, %@-ന് വീണ്ടും തുടങ്ങും";
+"Reminders paused" = "ഓർമ്മപ്പെടുത്തലുകൾ നിർത്തിവച്ചു";
+"Reminders paused until %@" = "%@ വരെ ഓർമ്മപ്പെടുത്തലുകൾ നിർത്തിവച്ചു";
+"Reminders paused until tomorrow at %@" = "നാളെ %@ വരെ ഓർമ്മപ്പെടുത്തലുകൾ നിർത്തിവച്ചു";
+"Reminders paused until %@ at %@" = "%@, %@ വരെ ഓർമ്മപ്പെടുത്തലുകൾ നിർത്തിവച്ചു";
+"Reminders paused until %@ at %@ (date)" = "%@, %@ വരെ ഓർമ്മപ്പെടുത്തലുകൾ നിർത്തിവച്ചു";
+"Resume Reminders" = "ഓർമ്മപ്പെടുത്തലുകൾ പുനരാരംഭിക്കുക";
+"Pause Reminders" = "ഓർമ്മപ്പെടുത്തലുകൾ നിർത്തിവയ്ക്കുക";
+"For 30 Minutes" = "30 മിനിറ്റ് നേരത്തേക്ക്";
+"For 1 Hour" = "1 മണിക്കൂർ നേരത്തേക്ക്";
+"For 2 Hours" = "2 മണിക്കൂർ നേരത്തേക്ക്";
+"For 4 Hours" = "4 മണിക്കൂർ നേരത്തേക്ക്";
+"Until…" = "ഈ സമയം വരെ…";
+"Indefinitely" = "അനിശ്ചിതകാലത്തേക്ക്";
+"Take a Short Break" = "ചെറിയ ഇടവേള എടുക്കുക";
+"Take a Long Break" = "നീണ്ട ഇടവേള എടുക്കുക";
+"Stop Short Break" = "ചെറിയ ഇടവേള അവസാനിപ്പിക്കുക";
+"Stop Long Break" = "നീണ്ട ഇടവേള അവസാനിപ്പിക്കുക";
+"Long break next" = "അടുത്തത് നീണ്ട ഇടവേള";
+"Starts a new cycle" = "പുതിയ ചക്രം തുടങ്ങും";
+"Snooze Short Break" = "ചെറിയ ഇടവേള മാറ്റിവയ്ക്കുക";
+"Snooze Long Break" = "നീണ്ട ഇടവേള മാറ്റിവയ്ക്കുക";
+"Back in %@" = "%@ കഴിഞ്ഞ് വീണ്ടും വരും";
+"Waits for working hours" = "ജോലിസമയം വരെ കാത്തിരിക്കും";
+"Snooze Short Break For" = "ചെറിയ ഇടവേള ഇത്ര നേരത്തേക്ക് മാറ്റിവയ്ക്കുക";
+"Snooze Long Break For" = "നീണ്ട ഇടവേള ഇത്ര നേരത്തേക്ക് മാറ്റിവയ്ക്കുക";
+"Restart Timer" = "ടൈമർ വീണ്ടും തുടങ്ങുക";
+"Settings…" = "ക്രമീകരണങ്ങൾ…";
+"Quit bradipo" = "bradipo അടയ്ക്കുക";
+"Starting work interval" = "ജോലി സമയം തുടങ്ങുന്നു";
+"starting work interval" = "ജോലി സമയം തുടങ്ങുന്നു";
+"%@ remaining" = "%@ ബാക്കിയുണ്ട്";
+"Pause reminders until" = "ഈ സമയം വരെ ഓർമ്മപ്പെടുത്തലുകൾ നിർത്തിവയ്ക്കുക";
+"Pause" = "നിർത്തിവയ്ക്കുക";
+"Cancel" = "റദ്ദാക്കുക";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "ചെറിയ ഇടവേള അവസാനിച്ചു";
+"Long break over" = "നീണ്ട ഇടവേള അവസാനിച്ചു";
+
+/* The banner during a break */
+
+"Break reminder" = "ഇടവേള ഓർമ്മപ്പെടുത്തൽ";
+"Drag an edge or corner to resize. Drag the center to move." = "വലുപ്പം മാറ്റാൻ അരികിലോ മൂലയിലോ പിടിച്ചു വലിക്കുക. സ്ഥാനം മാറ്റാൻ നടുവിൽ പിടിച്ചു വലിക്കുക.";
+"Snooze %@" = "%@ നേരത്തേക്ക് മാറ്റിവയ്ക്കുക";
+"Snooze" = "മാറ്റിവയ്ക്കുക";
+"Stop" = "അവസാനിപ്പിക്കുക";
+"Snooze for another length" = "മാറ്റിവയ്ക്കാൻ മറ്റൊരു ദൈർഘ്യം തിരഞ്ഞെടുക്കുക";
+"Snooze for" = "ഇത്ര നേരത്തേക്ക് മാറ്റിവയ്ക്കുക";
+"End short break" = "ചെറിയ ഇടവേള അവസാനിപ്പിക്കുക";
+"End long break" = "നീണ്ട ഇടവേള അവസാനിപ്പിക്കുക";
+"Snooze for %@" = "%@ നേരത്തേക്ക് മാറ്റിവയ്ക്കുക";
+"Snooze until working hours" = "ജോലിസമയം വരെ മാറ്റിവയ്ക്കുക";
+
+/* Lengths */
+
+"%@ sec" = "%@ സെക്കൻഡ്";
+"%@ min" = "%@ മിനിറ്റ്";
+"%@ min %@ sec" = "%@ മിനിറ്റ് %@ സെക്കൻഡ്";
+"min" = "മിനിറ്റ്";
+"sec" = "സെക്കൻഡ്";
+"Enter a length from 0:01 to 99:59." = "0:01 മുതൽ 99:59 വരെയുള്ള ഒരു ദൈർഘ്യം നൽകുക.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "മുറിയിലൂടെ അല്പം നടക്കൂ";
+"Look into the distance and blink slowly" = "ദൂരേക്ക് നോക്കി പതുക്കെ കണ്ണ് ചിമ്മൂ";
+"March in place at a comfortable pace" = "നിന്നിടത്തുനിന്ന് സൗകര്യപ്രദമായ വേഗത്തിൽ ചുവടുവയ്ക്കൂ";
+"Lift one knee at a time while seated" = "ഇരുന്നുകൊണ്ട് ഓരോ കാൽമുട്ടും മാറിമാറി ഉയർത്തൂ";
+"Take an easy walk away from your desk" = "മേശയ്ക്കരികിൽനിന്ന് മാറി അല്പം നടക്കൂ";
+"Walk down the hall and back" = "ഇടനാഴിയുടെ അറ്റം വരെ നടന്ന് തിരിച്ചുവരൂ";
+"Head outside for a short walk" = "ചെറുതായി നടക്കാൻ പുറത്തേക്കിറങ്ങൂ";
+"Move your arms and legs to a favorite song" = "ഇഷ്ടപ്പെട്ട പാട്ടിന്റെ താളത്തിൽ കൈകാലുകൾ ചലിപ്പിക്കൂ";
+
+/* The macOS alert sounds, using their English names because macOS has no sound names in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "ക്രമീകരണങ്ങൾ";
+"Search" = "തിരയുക";
+"Rhythm" = "ജോലിയും ഇടവേളയും";
+"Working Hours" = "ജോലിസമയം";
+"Break Screen" = "ഇടവേളാ സ്ക്രീൻ";
+"Sounds" = "ശബ്ദങ്ങൾ";
+"Automation" = "ഓട്ടോമേഷൻ";
+"Meetings" = "യോഗങ്ങൾ";
+"Apps" = "ആപ്പുകൾ";
+"General" = "പൊതുവായത്";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "ചെറിയ ഇടവേളയുടെ ദൈർഘ്യം";
+"Long breaks" = "നീണ്ട ഇടവേളകൾ";
+"Turn off to take only short breaks." = "ചെറിയ ഇടവേളകൾ മാത്രം മതിയെങ്കിൽ ഇത് ഓഫാക്കുക.";
+"Long break length" = "നീണ്ട ഇടവേളയുടെ ദൈർഘ്യം";
+"Short breaks before a long break" = "നീണ്ട ഇടവേളയ്ക്കു മുമ്പുള്ള ചെറിയ ഇടവേളകളുടെ എണ്ണം";
+"Snooze length" = "മാറ്റിവയ്ക്കുന്ന ദൈർഘ്യം";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "മാറ്റിവച്ച ഇടവേള എണ്ണത്തിൽ ഉൾപ്പെടില്ല. ഈ സമയം കഴിഞ്ഞാൽ അതേ തരത്തിലുള്ള ഇടവേള വരും.";
+"Remind only during working hours" = "ജോലിസമയത്ത് മാത്രം ഓർമ്മപ്പെടുത്തുക";
+"Outside them, no break comes due, and the countdown waits at its full length." = "മറ്റു സമയങ്ങളിൽ ഇടവേളകൾ തുടങ്ങില്ല. ടൈമർ മുഴുവൻ സമയവും ബാക്കിയുള്ള നിലയിൽ കാത്തിരിക്കും.";
+"Days and hours" = "ദിവസങ്ങളും സമയവും";
+"Show the break banner" = "ഇടവേളാ ബാനർ കാണിക്കുക";
+"Without it, a break shows only the border glow." = "ഇത് ഓഫാക്കിയാൽ ഇടവേളയിൽ അരികിലെ തിളക്കം മാത്രം കാണും.";
+"Banner size and position" = "ബാനറിന്റെ വലുപ്പവും സ്ഥാനവും";
+"Drag the banner during a break to move or resize it." = "ഇടവേളയിൽ ബാനർ വലിച്ച് അതിന്റെ സ്ഥാനമോ വലുപ്പമോ മാറ്റാം.";
+"Short break phrases" = "ചെറിയ ഇടവേളയിലെ വാക്യങ്ങൾ";
+"One per line. Each short break shows one of them at random in the banner." = "ഓരോ വരിയിലും ഒരു വാക്യം എഴുതുക. ഓരോ ചെറിയ ഇടവേളയിലും ഇവയിൽ ഏതെങ്കിലും ഒന്ന് ബാനറിൽ കാണിക്കും.";
+"Long break phrases" = "നീണ്ട ഇടവേളയിലെ വാക്യങ്ങൾ";
+"One per line. Each long break shows one of them at random in the banner." = "ഓരോ വരിയിലും ഒരു വാക്യം എഴുതുക. ഓരോ നീണ്ട ഇടവേളയിലും ഇവയിൽ ഏതെങ്കിലും ഒന്ന് ബാനറിൽ കാണിക്കും.";
+"Accent color" = "പ്രധാന നിറം";
+"Colors the border glow and the banner." = "അരികിലെ തിളക്കത്തിനും ബാനറിനും ഈ നിറം നൽകും.";
+"Border glow intensity" = "അരികിലെ തിളക്കത്തിന്റെ തീവ്രത";
+"Previews on every display while you drag. At 0% the border disappears." = "സ്ലൈഡർ വലിക്കുമ്പോൾ മാറ്റം എല്ലാ ഡിസ്പ്ലേകളിലും കാണാം. 0% ആക്കിയാൽ അരിക് അപ്രത്യക്ഷമാകും.";
+"Show breaks in screen sharing" = "സ്ക്രീൻ പങ്കിടുമ്പോൾ ഇടവേളകൾ കാണിക്കുക";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "റെക്കോർഡിങ്ങുകളിലും സ്ക്രീൻഷോട്ടുകളിലും കാണിക്കും. ഇത് ഓഫാക്കിയാലും ചില ആപ്പുകൾ ഇടവേളകൾ പകർത്തിയേക്കാം.";
+"Play a sound when a break starts" = "ഇടവേള തുടങ്ങുമ്പോൾ ശബ്ദം കേൾപ്പിക്കുക";
+"Not when you start the break yourself." = "നിങ്ങൾ സ്വയം ഇടവേള തുടങ്ങിയാൽ ശബ്ദം കേൾപ്പിക്കില്ല.";
+"Play a sound when a break ends" = "ഇടവേള അവസാനിക്കുമ്പോൾ ശബ്ദം കേൾപ്പിക്കുക";
+"Only after a break that runs its full length." = "ഇടവേള അതിന്റെ മുഴുവൻ ദൈർഘ്യവും പൂർത്തിയാക്കിയാൽ മാത്രം.";
+"Run a script when a break starts" = "ഇടവേള തുടങ്ങുമ്പോൾ സ്ക്രിപ്റ്റ് പ്രവർത്തിപ്പിക്കുക";
+"Run a script when a break ends" = "ഇടവേള അവസാനിക്കുമ്പോൾ സ്ക്രിപ്റ്റ് പ്രവർത്തിപ്പിക്കുക";
+"Run a shortcut when a break starts" = "ഇടവേള തുടങ്ങുമ്പോൾ കുറുക്കുവഴി പ്രവർത്തിപ്പിക്കുക";
+"Run a shortcut when a break ends" = "ഇടവേള അവസാനിക്കുമ്പോൾ കുറുക്കുവഴി പ്രവർത്തിപ്പിക്കുക";
+"Also when you start the break yourself." = "നിങ്ങൾ സ്വയം ഇടവേള തുടങ്ങുമ്പോഴും പ്രവർത്തിക്കും.";
+"Also when you stop or snooze the break, or time away ends it." = "നിങ്ങൾ ഇടവേള അവസാനിപ്പിക്കുകയോ മാറ്റിവയ്ക്കുകയോ ചെയ്യുമ്പോഴും Mac-ൽ നിന്ന് അകന്നതുകൊണ്ട് ഇടവേള അവസാനിക്കുമ്പോഴും പ്രവർത്തിക്കും.";
+"Defer breaks during meetings" = "യോഗങ്ങൾ നടക്കുമ്പോൾ ഇടവേളകൾ മാറ്റിവയ്ക്കുക";
+"A break that comes due waits while another app uses the microphone." = "ഇടവേളയ്ക്കുള്ള സമയത്തും മറ്റൊരു ആപ്പ് മൈക്രോഫോൺ ഉപയോഗിക്കുന്നുണ്ടെങ്കിൽ ഇടവേള കാത്തിരിക്കും.";
+"Camera holds breaks" = "ക്യാമറ ഉപയോഗിക്കുമ്പോൾ ഇടവേള മാറ്റിവയ്ക്കുക";
+"Turn off to let only the microphone hold breaks." = "ഇത് ഓഫാക്കിയാൽ മൈക്രോഫോണിന്റെ ഉപയോഗം മാത്രമേ ഇടവേളകളെ മാറ്റിവയ്ക്കൂ.";
+"Ignored apps" = "ഒഴിവാക്കിയ ആപ്പുകൾ";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "ഈ ആപ്പുകൾ മൈക്രോഫോൺ ഉപയോഗിച്ചാലും ഇടവേളകൾ മാറ്റിവയ്ക്കില്ല. ഈ ഇളവ് ക്യാമറയ്ക്ക് ബാധകമല്ല.";
+"Apps that hold breaks" = "ഇടവേളകൾ മാറ്റിവയ്ക്കുന്ന ആപ്പുകൾ";
+"A break that comes due waits while one of them is in front." = "ഇടവേളയ്ക്കുള്ള സമയത്ത് ഇവയിലൊന്ന് മുൻനിരയിലാണെങ്കിൽ ഇടവേള കാത്തിരിക്കും.";
+"Launch at login" = "ലോഗിൻ ചെയ്യുമ്പോൾ തുറക്കുക";
+"Show the countdown in the menu bar" = "മെനു ബാറിൽ ശേഷിക്കുന്ന സമയം കാണിക്കുക";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "മറ്റു സമയങ്ങളിൽ പകരം സ്ലോത്തിന്റെ ചിഹ്നം കാണും. ഇടവേളയ്ക്ക് തൊട്ടുമുമ്പ് എന്നാൽ അത് തുടങ്ങുന്നതിനു മുമ്പുള്ള ഒരു മിനിറ്റ്.";
+"Version" = "പതിപ്പ്";
+"Updates" = "അപ്ഡേറ്റുകൾ";
+"bradipo never checks on its own." = "bradipo തനിയെ അപ്ഡേറ്റുകൾ പരിശോധിക്കില്ല.";
+"Source code" = "സോഴ്സ് കോഡ്";
+
+/* The controls of the settings */
+
+"Custom" = "ഇഷ്ടാനുസൃതം";
+"%@, minutes" = "%@, മിനിറ്റ്";
+"%@, seconds" = "%@, സെക്കൻഡ്";
+"Day off" = "അവധി";
+"Add hours to %@" = "%@ ദിവസത്തേക്ക് ജോലി സമയം ചേർക്കുക";
+"Add hours" = "ജോലി സമയം ചേർക്കുക";
+"%@, block %@, start" = "%@, സമയഖണ്ഡം %@, തുടക്കം";
+"%@, block %@, end" = "%@, സമയഖണ്ഡം %@, അവസാനം";
+"Remove %@ block %@" = "%@ ദിവസത്തിലെ സമയഖണ്ഡം %@ നീക്കുക";
+"Remove these hours" = "ഈ ജോലി സമയം നീക്കുക";
+"to" = "മുതൽ";
+"Lasts 24 hours." = "24 മണിക്കൂർ നീളും.";
+"Ends the next day." = "അടുത്ത ദിവസം അവസാനിക്കും.";
+"Reset on All Displays" = "എല്ലാ ഡിസ്പ്ലേകളിലും പഴയ നിലയിലാക്കുക";
+"Restore Mist Blue" = "മങ്ങിയ നീല നിറം പുനഃസ്ഥാപിക്കുക";
+"%@, sound" = "%@, ശബ്ദം";
+"Choose…" = "തിരഞ്ഞെടുക്കുക…";
+"%@, choose a file" = "%@, ഫയൽ തിരഞ്ഞെടുക്കുക";
+"%@, remove the file" = "%@, ഫയൽ നീക്കുക";
+"Remove the file" = "ഫയൽ നീക്കുക";
+"Choose" = "തിരഞ്ഞെടുക്കുക";
+"The file is missing." = "ഫയൽ കണ്ടെത്തിയില്ല.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "ഫയൽ പ്രവർത്തിപ്പിക്കാനാവില്ല. Terminal ഉപയോഗിച്ച് ഈ ഫയലിൽ chmod +x പ്രവർത്തിപ്പിക്കുക.";
+"%@, shortcut" = "%@, കുറുക്കുവഴി";
+"None" = "ഒന്നുമില്ല";
+"The shortcut is missing." = "കുറുക്കുവഴി കണ്ടെത്തിയില്ല.";
+"Add App…" = "ആപ്പ് ചേർക്കുക…";
+"Add App to %@" = "%@ എന്നതിലേക്ക് ആപ്പ് ചേർക്കുക";
+"Add" = "ചേർക്കുക";
+"Using the microphone" = "മൈക്രോഫോൺ ഉപയോഗിക്കുന്നു";
+"No apps are using the microphone" = "ആപ്പുകളൊന്നും മൈക്രോഫോൺ ഉപയോഗിക്കുന്നില്ല";
+"Approve in System Settings…" = "സിസ്റ്റം ക്രമീകരണങ്ങളിൽ അനുമതി നൽകുക…";
+"Always" = "എപ്പോഴും";
+"Near and during breaks" = "ഇടവേളയ്ക്ക് തൊട്ടുമുമ്പും ഇടവേളയിലും";
+"Never" = "ഒരിക്കലുമില്ല";
+"Check for Updates…" = "അപ്ഡേറ്റുകൾ പരിശോധിക്കുക…";
+"Commit" = "കമ്മിറ്റ്";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "ഇത്ര കഴിഞ്ഞ് നീണ്ട ഇടവേള";
+"Long break frequency" = "നീണ്ട ഇടവേള എത്ര തവണ";
+"Postpone" = "മാറ്റിവയ്ക്കുക";
+"Delay" = "വൈകിക്കുക";
+"Later" = "പിന്നീട്";
+"Schedule" = "സമയക്രമം";
+"Blocks" = "സമയഖണ്ഡങ്ങൾ";
+"Start" = "തുടക്കം";
+"End" = "അവസാനം";
+"Time" = "സമയം";
+"Weekdays" = "പ്രവൃത്തിദിനങ്ങൾ";
+"Weekends" = "വാരാന്ത്യങ്ങൾ";
+"Banner text" = "ബാനറിലെ എഴുത്ത്";
+"Message" = "സന്ദേശം";
+"Suggestions" = "നിർദേശങ്ങൾ";
+"Ideas" = "ആശയങ്ങൾ";
+"Exercises" = "വ്യായാമങ്ങൾ";
+"Default color" = "സ്ഥിര നിറം";
+"Play Sound When Breaks Start" = "ഇടവേള തുടങ്ങുമ്പോൾ ശബ്ദം കേൾപ്പിക്കുക";
+"Play Sound When Breaks End" = "ഇടവേള അവസാനിക്കുമ്പോൾ ശബ്ദം കേൾപ്പിക്കുക";
+"Shell" = "ഷെൽ";
+"Command" = "കമാൻഡ്";
+"Program" = "പ്രോഗ്രാം";
+"Executable" = "പ്രവർത്തിപ്പിക്കാവുന്ന ഫയൽ";
+"Hook" = "ഹുക്ക്";
+"Shortcuts" = "കുറുക്കുവഴികൾ";
+"Siri Shortcuts" = "Siri കുറുക്കുവഴികൾ";
+"Automator" = "Automator";
+"Microphone" = "മൈക്രോഫോൺ";
+"Camera" = "ക്യാമറ";
+"Desk View" = "ഡെസ്ക് വ്യൂ";
+"Virtual camera" = "വെർച്വൽ ക്യാമറ";
+"Webcam" = "വെബ്ക്യാം";
+"Microphone only" = "മൈക്രോഫോൺ മാത്രം";
+"Add App" = "ആപ്പ് ചേർക്കുക";
+"Games" = "ഗെയിമുകൾ";
+"In front" = "മുൻനിരയിൽ";
+"Icon" = "ചിഹ്നം";
+"Sloth" = "സ്ലോത്ത്";
+"Hide" = "മറയ്ക്കുക";
+"About bradipo" = "bradipo സംബന്ധിച്ച്";
+"Check for Updates" = "അപ്ഡേറ്റുകൾ പരിശോധിക്കുക";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "അപ്ഡേറ്റുകൾ പരിശോധിക്കുന്നു…";
+"bradipo %@ is available" = "bradipo %@ ലഭ്യമാണ്";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "നിങ്ങളുടെ പതിപ്പ് %@ ആണ്. വീണ്ടും തുറക്കുമ്പോൾ ടൈമർ ആദ്യം മുതൽ തുടങ്ങുകയും അനിശ്ചിതകാലത്തേക്ക് നിർത്തിവച്ച ഓർമ്മപ്പെടുത്തലുകൾ പുനരാരംഭിക്കുകയും ചെയ്യും. നിശ്ചിത സമയം വരെ നിർത്തിവച്ചവ അതുവരെ കാത്തിരിക്കും.";
+"Install and Relaunch" = "ഇൻസ്റ്റാൾ ചെയ്ത് വീണ്ടും തുറക്കുക";
+"Installing bradipo %@…" = "bradipo %@ ഇൻസ്റ്റാൾ ചെയ്യുന്നു…";
+"bradipo is up to date" = "bradipo ഏറ്റവും പുതിയ പതിപ്പിലാണ്";
+"You have version %@." = "നിങ്ങളുടെ പതിപ്പ് %@ ആണ്.";
+"OK" = "ശരി";
+"Update installed" = "അപ്ഡേറ്റ് ഇൻസ്റ്റാൾ ചെയ്തു";
+"Quit bradipo and open it again. %@" = "bradipo അടച്ചശേഷം വീണ്ടും തുറക്കുക. %@";
+"Couldn’t update bradipo" = "bradipo അപ്ഡേറ്റ് ചെയ്യാനായില്ല";
+"Open Releases Page" = "പതിപ്പുകളുടെ പേജ് തുറക്കുക";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub നൽകിയ HTTP സ്റ്റാറ്റസ് %@ ആണ്. പിന്നീട് വീണ്ടും ശ്രമിക്കുക.";
+"The latest release has an unexpected tag, “%@”." = "ഏറ്റവും പുതിയ പതിപ്പിന്റെ ടാഗ് പ്രതീക്ഷിച്ചതല്ല: “%@”.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "bradipo %@ ലഭ്യമാണ്. പതിപ്പുകളുടെ പേജിൽ നിന്ന് അത് ഇൻസ്റ്റാൾ ചെയ്യണം.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "bradipo-യുടെ ഈ പകർപ്പ് മാറ്റിസ്ഥാപിക്കാനാവില്ല. അത് അടയ്ക്കുക. Finder ഉപയോഗിച്ച് നിങ്ങളുടെ ഹോം ഫോൾഡറിലെ Applications പോലുള്ള, നിങ്ങൾക്ക് മാറ്റങ്ങൾ വരുത്താവുന്ന ഒരു ഫോൾഡറിലേക്ക് പകർത്തി പുതിയ പകർപ്പ് തുറക്കുക.";
+"The download is incomplete or damaged." = "ഡൗൺലോഡ് അപൂർണ്ണമാണ് അല്ലെങ്കിൽ ഫയലിന് കേടുപാടുണ്ട്.";
+"The downloaded archive couldn’t be extracted." = "ഡൗൺലോഡ് ചെയ്ത ആർക്കൈവിൽ നിന്ന് ഫയലുകൾ വേർതിരിക്കാനായില്ല.";
+"The downloaded app’s code signature isn’t valid." = "ഡൗൺലോഡ് ചെയ്ത ആപ്പിന്റെ കോഡ് ഒപ്പ് അസാധുവാണ്.";
+"The downloaded app isn’t the expected version of bradipo." = "ഡൗൺലോഡ് ചെയ്ത ആപ്പ് പ്രതീക്ഷിച്ച bradipo പതിപ്പല്ല.";
+"The update requires macOS %@ or later." = "ഈ അപ്ഡേറ്റിന് macOS %@ അല്ലെങ്കിൽ അതിനു ശേഷമുള്ള പതിപ്പ് ആവശ്യമാണ്.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ ഇതിനകം ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട്. bradipo അടച്ചശേഷം വീണ്ടും തുറക്കുക.";
+"macOS didn’t let bradipo replace itself: %@." = "സ്വന്തം പകർപ്പ് മാറ്റിസ്ഥാപിക്കാൻ macOS bradipo-യെ അനുവദിച്ചില്ല: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "സ്വന്തം പകർപ്പ് മാറ്റിസ്ഥാപിക്കാൻ macOS bradipo-യെ അനുവദിച്ചില്ല: %@. സിസ്റ്റം ക്രമീകരണങ്ങളിൽ സ്വകാര്യതയും സുരക്ഷയും തുറന്ന് ആപ്പ് മാനേജ്മെന്റിൽ bradipo-യ്ക്ക് അനുമതിയുണ്ടെന്ന് ഉറപ്പാക്കുക.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "ലോഗിൻ ചെയ്യുമ്പോൾ തുറക്കാനുള്ള ക്രമീകരണം മാറ്റാനായില്ല";
+"Open Login Items…" = "ലോഗിൻ ഇനങ്ങൾ തുറക്കുക…";

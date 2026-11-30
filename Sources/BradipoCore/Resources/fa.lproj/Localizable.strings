@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "بازهٔ کار";
+"Short break" = "استراحت کوتاه";
+"Long break" = "استراحت طولانی";
+"Short break snoozed" = "استراحت کوتاه به تعویق افتاد";
+"Long break snoozed" = "استراحت طولانی به تعویق افتاد";
+"%@ · %@ left" = "%@ · %@ مانده";
+"Short break due · %@" = "وقت استراحت کوتاه است · %@";
+"Long break due · %@" = "وقت استراحت طولانی است · %@";
+"Paused · Mac is away" = "متوقف است · از مک دورید";
+"Camera in use" = "دوربین در حال استفاده است";
+"Mic in use" = "میکروفون در حال استفاده است";
+"%@ is using the mic" = "%@ از میکروفون استفاده می‌کند";
+"%@ is in front" = "%@ در پیش‌زمینه است";
+"Outside working hours" = "خارج از ساعت کاری";
+"Outside working hours · Back at %@" = "خارج از ساعت کاری · شروع دوباره ساعت %@";
+"Outside working hours · Back tomorrow at %@" = "خارج از ساعت کاری · شروع دوباره فردا ساعت %@";
+"Outside working hours · Back %@ at %@" = "خارج از ساعت کاری · شروع دوباره %@ ساعت %@";
+"Outside working hours · Back %@ at %@ (date)" = "خارج از ساعت کاری · شروع دوباره %@ ساعت %@";
+"Reminders paused" = "یادآورها متوقف شده‌اند";
+"Reminders paused until %@" = "یادآورها تا ساعت %@ متوقف‌اند";
+"Reminders paused until tomorrow at %@" = "یادآورها تا فردا ساعت %@ متوقف‌اند";
+"Reminders paused until %@ at %@" = "یادآورها تا %@ ساعت %@ متوقف‌اند";
+"Reminders paused until %@ at %@ (date)" = "یادآورها تا %@ ساعت %@ متوقف‌اند";
+"Resume Reminders" = "ازسرگیری یادآورها";
+"Pause Reminders" = "توقف یادآورها";
+"For 30 Minutes" = "برای ۳۰ دقیقه";
+"For 1 Hour" = "برای ۱ ساعت";
+"For 2 Hours" = "برای ۲ ساعت";
+"For 4 Hours" = "برای ۴ ساعت";
+"Until…" = "تا…";
+"Indefinitely" = "تا اطلاع بعدی";
+"Take a Short Break" = "شروع استراحت کوتاه";
+"Take a Long Break" = "شروع استراحت طولانی";
+"Stop Short Break" = "پایان استراحت کوتاه";
+"Stop Long Break" = "پایان استراحت طولانی";
+"Long break next" = "استراحت بعدی طولانی است";
+"Starts a new cycle" = "چرخهٔ تازه‌ای آغاز می‌شود";
+"Snooze Short Break" = "تعویق استراحت کوتاه";
+"Snooze Long Break" = "تعویق استراحت طولانی";
+"Back in %@" = "%@ دیگر";
+"Waits for working hours" = "تا شروع ساعت کاری صبر می‌کند";
+"Snooze Short Break For" = "تعویق استراحت کوتاه به مدت";
+"Snooze Long Break For" = "تعویق استراحت طولانی به مدت";
+"Restart Timer" = "شروع دوبارهٔ زمان‌سنج";
+"Settings…" = "تنظیمات…";
+"Quit bradipo" = "خروج از bradipo";
+"Starting work interval" = "در حال شروع بازهٔ کار";
+"starting work interval" = "در حال شروع بازهٔ کار";
+"%@ remaining" = "%@ مانده";
+"Pause reminders until" = "توقف یادآورها تا";
+"Pause" = "توقف";
+"Cancel" = "لغو";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "استراحت کوتاه تمام شد";
+"Long break over" = "استراحت طولانی تمام شد";
+
+/* The banner during a break */
+
+"Break reminder" = "یادآور استراحت";
+"Drag an edge or corner to resize. Drag the center to move." = "برای تغییر اندازه، لبه یا گوشه را بکشید. برای جابه‌جایی، از وسط بکشید.";
+"Snooze %@" = "%@ تعویق";
+"Snooze" = "تعویق";
+"Stop" = "پایان";
+"Snooze for another length" = "انتخاب مدت دیگری برای تعویق";
+"Snooze for" = "تعویق به مدت";
+"End short break" = "پایان استراحت کوتاه";
+"End long break" = "پایان استراحت طولانی";
+"Snooze for %@" = "تعویق به مدت %@";
+"Snooze until working hours" = "تعویق تا شروع ساعت کاری";
+
+/* Lengths */
+
+"%@ sec" = "%@ ثانیه";
+"%@ min" = "%@ دقیقه";
+"%@ min %@ sec" = "%@ دقیقه و %@ ثانیه";
+"min" = "دقیقه";
+"sec" = "ثانیه";
+"Enter a length from 0:01 to 99:59." = "مدتی بین ۰:۰۱ و ۹۹:۵۹ وارد کنید.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "کمی در اتاق قدم بزنید";
+"Look into the distance and blink slowly" = "به دوردست نگاه کنید و آرام پلک بزنید";
+"March in place at a comfortable pace" = "با سرعتی که برایتان راحت است، درجا قدم بزنید";
+"Lift one knee at a time while seated" = "نشسته، زانوهایتان را یکی‌یکی بالا بیاورید";
+"Take an easy walk away from your desk" = "از میزتان فاصله بگیرید و کمی قدم بزنید";
+"Walk down the hall and back" = "تا انتهای راهرو بروید و برگردید";
+"Head outside for a short walk" = "برای پیاده‌روی کوتاهی بیرون بروید";
+"Move your arms and legs to a favorite song" = "با آهنگ دلخواهتان دست‌ها و پاهایتان را حرکت دهید";
+
+/* The macOS alert sounds, using their English names because macOS has no sound names in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "تنظیمات";
+"Search" = "جست‌وجو";
+"Rhythm" = "ریتم کار";
+"Working Hours" = "ساعت کاری";
+"Break Screen" = "نمای استراحت";
+"Sounds" = "صداها";
+"Automation" = "خودکارسازی";
+"Meetings" = "جلسه‌ها";
+"Apps" = "برنامه‌ها";
+"General" = "عمومی";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "مدت استراحت کوتاه";
+"Long breaks" = "استراحت‌های طولانی";
+"Turn off to take only short breaks." = "برای داشتن فقط استراحت‌های کوتاه، این گزینه را خاموش کنید.";
+"Long break length" = "مدت استراحت طولانی";
+"Short breaks before a long break" = "تعداد استراحت‌های کوتاه پیش از استراحت طولانی";
+"Snooze length" = "مدت تعویق";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "استراحت به‌تعویق‌افتاده شمرده نمی‌شود. پس از این مدت، استراحت دیگری از همان نوع شروع می‌شود.";
+"Remind only during working hours" = "یادآوری فقط در ساعت کاری";
+"Outside them, no break comes due, and the countdown waits at its full length." = "خارج از ساعت کاری، موعد استراحت نمی‌رسد و شمارش معکوس روی مدت کامل می‌ماند.";
+"Days and hours" = "روزها و ساعت‌ها";
+"Show the break banner" = "نمایش نوار یادآور استراحت";
+"Without it, a break shows only the border glow." = "با خاموش کردن این گزینه، هنگام استراحت فقط حاشیهٔ نورانی دیده می‌شود.";
+"Banner size and position" = "اندازه و جای نوار یادآور";
+"Drag the banner during a break to move or resize it." = "هنگام استراحت، نوار را بکشید تا جایش یا اندازه‌اش را تغییر دهید.";
+"Short break phrases" = "عبارت‌های استراحت کوتاه";
+"One per line. Each short break shows one of them at random in the banner." = "هر عبارت در یک خط. در هر استراحت کوتاه، یکی از آن‌ها به‌تصادف روی نوار نمایش داده می‌شود.";
+"Long break phrases" = "عبارت‌های استراحت طولانی";
+"One per line. Each long break shows one of them at random in the banner." = "هر عبارت در یک خط. در هر استراحت طولانی، یکی از آن‌ها به‌تصادف روی نوار نمایش داده می‌شود.";
+"Accent color" = "رنگ تأکیدی";
+"Colors the border glow and the banner." = "رنگ حاشیهٔ نورانی و نوار یادآور را تعیین می‌کند.";
+"Border glow intensity" = "شدت نور حاشیه";
+"Previews on every display while you drag. At 0% the border disappears." = "هنگام کشیدن، نتیجه را روی همهٔ نمایشگرها می‌بینید. در ۰٪ حاشیه ناپدید می‌شود.";
+"Show breaks in screen sharing" = "نمایش استراحت‌ها هنگام اشتراک‌گذاری صفحه";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "در ضبط و عکس صفحه نیز نمایش داده می‌شوند. برخی برنامه‌ها ممکن است در هر صورت استراحت‌ها را ثبت کنند.";
+"Play a sound when a break starts" = "پخش صدا در آغاز استراحت";
+"Not when you start the break yourself." = "وقتی خودتان استراحت را شروع می‌کنید، صدایی پخش نمی‌شود.";
+"Play a sound when a break ends" = "پخش صدا در پایان استراحت";
+"Only after a break that runs its full length." = "فقط وقتی استراحت به پایان زمان تعیین‌شده برسد.";
+"Run a script when a break starts" = "اجرای اسکریپت در آغاز استراحت";
+"Run a script when a break ends" = "اجرای اسکریپت در پایان استراحت";
+"Run a shortcut when a break starts" = "اجرای میان‌بر در آغاز استراحت";
+"Run a shortcut when a break ends" = "اجرای میان‌بر در پایان استراحت";
+"Also when you start the break yourself." = "وقتی خودتان استراحت را شروع می‌کنید نیز اجرا می‌شود.";
+"Also when you stop or snooze the break, or time away ends it." = "وقتی استراحت را پایان می‌دهید یا به تعویق می‌اندازید، یا دوری از مک آن را پایان می‌دهد نیز اجرا می‌شود.";
+"Defer breaks during meetings" = "تعویق استراحت‌ها هنگام جلسه";
+"A break that comes due waits while another app uses the microphone." = "اگر برنامهٔ دیگری از میکروفون استفاده کند، استراحت تا آزاد شدن آن به تعویق می‌افتد.";
+"Camera holds breaks" = "تعویق استراحت هنگام استفاده از دوربین";
+"Turn off to let only the microphone hold breaks." = "این گزینه را خاموش کنید تا فقط میکروفون باعث تعویق استراحت شود.";
+"Ignored apps" = "برنامه‌های نادیده‌گرفته‌شده";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "استفادهٔ این برنامه‌ها از میکروفون باعث تعویق استراحت نمی‌شود. این استثنا شامل دوربین نیست.";
+"Apps that hold breaks" = "برنامه‌هایی که استراحت را به تعویق می‌اندازند";
+"A break that comes due waits while one of them is in front." = "اگر یکی از این برنامه‌ها در پیش‌زمینه باشد، استراحتِ موعدرسیده به تعویق می‌افتد.";
+"Launch at login" = "اجرا هنگام ورود";
+"Show the countdown in the menu bar" = "نمایش شمارش معکوس در نوار منو";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "در زمان‌های دیگر، نماد تنبل نمایش داده می‌شود. نزدیک استراحت یعنی یک دقیقه پیش از آن.";
+"Version" = "نسخه";
+"Updates" = "به‌روزرسانی‌ها";
+"bradipo never checks on its own." = "bradipo هرگز خودکار به‌روزرسانی‌ها را بررسی نمی‌کند.";
+"Source code" = "کد منبع";
+
+/* The controls of the settings */
+
+"Custom" = "سفارشی";
+"%@, minutes" = "%@، دقیقه";
+"%@, seconds" = "%@، ثانیه";
+"Day off" = "روز تعطیل";
+"Add hours to %@" = "افزودن ساعت کاری به %@";
+"Add hours" = "افزودن ساعت کاری";
+"%@, block %@, start" = "%@، بازهٔ %@، آغاز";
+"%@, block %@, end" = "%@، بازهٔ %@، پایان";
+"Remove %@ block %@" = "حذف بازهٔ %2$@ از %1$@";
+"Remove these hours" = "حذف این ساعت‌ها";
+"to" = "تا";
+"Lasts 24 hours." = "۲۴ ساعت طول می‌کشد.";
+"Ends the next day." = "روز بعد پایان می‌یابد.";
+"Reset on All Displays" = "بازنشانی در همهٔ نمایشگرها";
+"Restore Mist Blue" = "بازگرداندن آبی مه‌آلود";
+"%@, sound" = "%@، صدا";
+"Choose…" = "انتخاب…";
+"%@, choose a file" = "%@، انتخاب فایل";
+"%@, remove the file" = "%@، حذف فایل";
+"Remove the file" = "حذف فایل";
+"Choose" = "انتخاب";
+"The file is missing." = "فایل پیدا نشد.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "فایل قابل اجرا نیست. در Terminal دستور chmod +x را روی آن اجرا کنید.";
+"%@, shortcut" = "%@، میان‌بر";
+"None" = "هیچ‌کدام";
+"The shortcut is missing." = "میان‌بر پیدا نشد.";
+"Add App…" = "افزودن برنامه…";
+"Add App to %@" = "افزودن برنامه به %@";
+"Add" = "افزودن";
+"Using the microphone" = "در حال استفاده از میکروفون";
+"No apps are using the microphone" = "هیچ برنامه‌ای از میکروفون استفاده نمی‌کند";
+"Approve in System Settings…" = "تأیید در تنظیمات سیستم…";
+"Always" = "همیشه";
+"Near and during breaks" = "نزدیک و هنگام استراحت";
+"Never" = "هرگز";
+"Check for Updates…" = "بررسی به‌روزرسانی‌ها…";
+"Commit" = "کامیت";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "استراحت طولانی پس از";
+"Long break frequency" = "بسامد استراحت طولانی";
+"Postpone" = "به تعویق انداختن";
+"Delay" = "تأخیر";
+"Later" = "بعداً";
+"Schedule" = "زمان‌بندی";
+"Blocks" = "بازه‌ها";
+"Start" = "آغاز";
+"End" = "پایان";
+"Time" = "زمان";
+"Weekdays" = "روزهای کاری هفته";
+"Weekends" = "آخر هفته";
+"Banner text" = "متن نوار یادآور";
+"Message" = "پیام";
+"Suggestions" = "پیشنهادها";
+"Ideas" = "ایده‌ها";
+"Exercises" = "تمرین‌ها";
+"Default color" = "رنگ پیش‌فرض";
+"Play Sound When Breaks Start" = "پخش صدا در آغاز استراحت‌ها";
+"Play Sound When Breaks End" = "پخش صدا در پایان استراحت‌ها";
+"Shell" = "شل";
+"Command" = "فرمان";
+"Program" = "برنامه";
+"Executable" = "فایل اجرایی";
+"Hook" = "هوک";
+"Shortcuts" = "میان‌برها";
+"Siri Shortcuts" = "میان‌برهای Siri";
+"Automator" = "Automator";
+"Microphone" = "میکروفون";
+"Camera" = "دوربین";
+"Desk View" = "نمای میز";
+"Virtual camera" = "دوربین مجازی";
+"Webcam" = "وب‌کم";
+"Microphone only" = "فقط میکروفون";
+"Add App" = "افزودن برنامه";
+"Games" = "بازی‌ها";
+"In front" = "در پیش‌زمینه";
+"Icon" = "نماد";
+"Sloth" = "تنبل";
+"Hide" = "پنهان کردن";
+"About bradipo" = "دربارهٔ bradipo";
+"Check for Updates" = "بررسی به‌روزرسانی‌ها";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "در حال بررسی به‌روزرسانی‌ها…";
+"bradipo %@ is available" = "نسخهٔ %@ از bradipo در دسترس است";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "نسخهٔ شما %@ است. اجرای دوباره، زمان‌سنج را از نو شروع می‌کند و یادآورهایی را که بدون زمان پایان متوقف شده‌اند از سر می‌گیرد. توقف زمان‌دار ادامه می‌یابد.";
+"Install and Relaunch" = "نصب و اجرای دوباره";
+"Installing bradipo %@…" = "در حال نصب نسخهٔ %@ از bradipo…";
+"bradipo is up to date" = "bradipo به‌روز است";
+"You have version %@." = "نسخهٔ شما %@ است.";
+"OK" = "تأیید";
+"Update installed" = "به‌روزرسانی نصب شد";
+"Quit bradipo and open it again. %@" = "از bradipo خارج شوید و دوباره آن را باز کنید. %@";
+"Couldn’t update bradipo" = "به‌روزرسانی bradipo ممکن نشد";
+"Open Releases Page" = "باز کردن صفحهٔ انتشارها";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub وضعیت HTTP %@ را برگرداند. بعداً دوباره امتحان کنید.";
+"The latest release has an unexpected tag, “%@”." = "برچسب آخرین انتشار غیرمنتظره است: «%@».";
+"bradipo %@ is available, but you need to install it from the Releases page." = "نسخهٔ %@ از bradipo در دسترس است. آن را از صفحهٔ انتشارها نصب کنید.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "امکان جایگزینی این نسخهٔ bradipo وجود ندارد. از آن خارج شوید، با Finder آن را به پوشه‌ای که می‌توانید تغییر دهید (مانند Applications در پوشهٔ خانگی‌تان) کپی کنید و نسخهٔ تازه را باز کنید.";
+"The download is incomplete or damaged." = "بارگیری ناقص یا آسیب‌دیده است.";
+"The downloaded archive couldn’t be extracted." = "استخراج بایگانی بارگیری‌شده ممکن نشد.";
+"The downloaded app’s code signature isn’t valid." = "امضای کد برنامهٔ بارگیری‌شده معتبر نیست.";
+"The downloaded app isn’t the expected version of bradipo." = "برنامهٔ بارگیری‌شده نسخهٔ مورد انتظار bradipo نیست.";
+"The update requires macOS %@ or later." = "این به‌روزرسانی به macOS %@ یا جدیدتر نیاز دارد.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "نسخهٔ %@ از bradipo از قبل نصب شده است. از bradipo خارج شوید و دوباره آن را باز کنید.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS اجازهٔ جایگزینی bradipo را نداد: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS اجازهٔ جایگزینی bradipo را نداد: %@. در تنظیمات سیستم، بخش «حریم خصوصی و امنیت»، بررسی کنید که در «مدیریت برنامه‌ها» به bradipo اجازه داده شده باشد.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "تغییر تنظیم اجرا هنگام ورود ممکن نشد";
+"Open Login Items…" = "باز کردن موارد ورود…";
