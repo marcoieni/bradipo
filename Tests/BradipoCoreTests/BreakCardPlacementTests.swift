@@ -202,7 +202,8 @@ struct BreakCardPlacementTests {
         // The drag saved one and a half times the natural width and five thirds of the natural height, so the 200 by 60
         // card is 300 by 100.
         #expect(placement("built-in", on: screen).savedFrame.size == CGSize(width: 300, height: 100))
-        // A card of another natural height, such as a phrase on two lines, scales its height by five thirds too.
+        // A card of another natural height scales its height by five thirds too, rather than taking the drag's
+        // 100 points.
         #expect(phraseCard(CGSize(width: 200, height: 90), on: screen).savedFrame.size
             == CGSize(width: 300, height: 150))
     }
