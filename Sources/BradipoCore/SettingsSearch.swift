@@ -4,6 +4,17 @@ import Foundation
 public enum SettingsSearch {
     private static let comparison: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]
 
+    private struct QueryWord {
+        let text: String
+        let hasMarks: Bool
+
+        init(_ word: Substring) {
+            text = word.replacingOccurrences(of: "’", with: "'")
+            // Expose marks in composed letters such as “ã” and width variants such as the voicing mark in “ｶﾞ”.
+            hasMarks = text.decomposedStringWithCompatibilityMapping.rangeOfCharacter(from: .nonBaseCharacters) != nil
+        }
+    }
+
     private enum MatchRank: Int, Comparable {
         case partial, foldedWordStart, wordStart
 
@@ -85,7 +96,7 @@ public enum SettingsSearch {
     public static func search<Item>(_ query: String, in items: [Item], locale: Locale = .interface, title: (Item) -> String,
                                     keywords: (Item) -> [String] = { _ in [] })
         -> [(item: Item, matches: [Range<String.Index>], startsWords: Bool)] {
-        let words = query.split(whereSeparator: \.isWhitespace)
+        let words = query.split(whereSeparator: \.isWhitespace).map(QueryWord.init)
         guard !words.isEmpty else { return [] }
         var found: [(item: Item, matches: [Range<String.Index>], rank: MatchRank)] = []
         for item in items {
@@ -109,10 +120,9 @@ public enum SettingsSearch {
     /// The first place a word starts with the query's spelling, then a folded word start, then any occurrence. The
     /// straight apostrophe that a keyboard types finds the typographic one of a title, as in "all’inizio", and the
     /// other way round.
-    private static func range(of word: Substring, in text: String, locale: Locale)
+    private static func range(of word: QueryWord, in text: String, locale: Locale)
         -> (range: Range<String.Index>, rank: MatchRank)? {
         let searched = text.replacingOccurrences(of: "’", with: "'")
-        let word = word.replacingOccurrences(of: "’", with: "'")
         // Each apostrophe is one UTF-16 unit, so a range of `searched` has the same UTF-16 offsets in the text.
         func inText(_ range: Range<String.Index>) -> Range<String.Index> {
             let offset = { searched.utf16.distance(from: searched.startIndex, to: $0) }
@@ -131,17 +141,27 @@ public enum SettingsSearch {
         var first: Range<String.Index>?
         var foldedStart: Range<String.Index>?
         var rest = searched.startIndex..<searched.endIndex
-        while let found = searched.range(of: word, options: comparison, range: rest, locale: locale) {
-            if found.lowerBound == searched.startIndex || !searched[searched.index(before: found.lowerBound)].isLetter
-                || wordStarts.contains(found.lowerBound) {
-                if searched[found].compare(word, options: comparison.subtracting(.diacriticInsensitive),
-                                           locale: locale) == .orderedSame {
-                    return (inText(found), .wordStart)
+        while !rest.isEmpty,
+              let found = searched.range(of: word.text, options: comparison, range: rest, locale: locale), !found.isEmpty {
+            // A Foundation match may start or end inside a Swift Character, as in a Malayalam conjunct.
+            // Use Swift's boundaries for both the highlight and the next search position.
+            var start = found.lowerBound
+            while start.samePosition(in: searched) == nil { searched.utf16.formIndex(before: &start) }
+            var end = found.upperBound
+            while end.samePosition(in: searched) == nil { searched.utf16.formIndex(after: &end) }
+            let characters = start..<end
+            if found.lowerBound == start,
+               start == searched.startIndex || !searched[searched.index(before: start)].isLetter
+                || wordStarts.contains(start) {
+                if !word.hasMarks || searched[found].compare(
+                    word.text, options: comparison.subtracting(.diacriticInsensitive), locale: locale
+                ) == .orderedSame {
+                    return (inText(characters), .wordStart)
                 }
-                foldedStart = foldedStart ?? found
+                foldedStart = foldedStart ?? characters
             }
-            first = first ?? found
-            rest = searched.index(after: found.lowerBound)..<searched.endIndex
+            first = first ?? characters
+            rest = searched.index(after: start)..<searched.endIndex
         }
         if let foldedStart { return (inText(foldedStart), .foldedWordStart) }
         return first.map { (inText($0), .partial) }

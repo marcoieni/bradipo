@@ -75,6 +75,11 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(titles(matching: "ＧＬＯＷ", in: ["Border glow intensity"]) == ["Border glow intensity"])
 }
 
+@Test func aHalfwidthVoicingMarkPrefersTheVoicedKana() {
+    let hits = SettingsSearch.search("ｶﾞ", in: ["ｶｾｯﾄ", "ｶﾞﾗｽ"], locale: Locale(identifier: "ja")) { $0 }
+    #expect(hits.map(\.item) == ["ｶﾞﾗｽ", "ｶｾｯﾄ"])
+}
+
 @Test func searchFindsSectionWordsWithoutSpaces() {
     // A section is only offered for a word prefix. "Screen" and "time" both follow another word in these titles.
     let japanese = SettingsSearch.results(for: "画面", in: Locale(identifier: "ja"))
@@ -188,6 +193,38 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(code.preview?.setting == .sourceCode)
     // With the section's own accent, its word start wins instead.
     #expect(SettingsSearch.results(for: "Mà", in: vietnamese).preview == .init(section: .breakScreen))
+}
+
+@Test func omittingAccentsKeepsTheUsualWordStartOrder() {
+    let french = Locale(identifier: "fr")
+    #expect(SettingsSearch.results(for: "re", in: french).preview == .init(section: .meetings))
+    #expect(SettingsSearch.results(for: "pe", in: french).preview?.setting == .workInterval)
+    // The typed letter also begins the longer first character of the Marathi Apps title.
+    #expect(SettingsSearch.results(for: "अ", in: Locale(identifier: "mr")).preview == .init(section: .apps))
+}
+
+@Test func aMalayalamMatchInsideAConjunctHighlightsTheWholeCharacter() throws {
+    let title = "സ്ക്രീൻ"
+    let hit = try #require(SettingsSearch.search("കാ", in: [title], locale: Locale(identifier: "ml"),
+                                                 title: { $0 }).first)
+    #expect(!hit.startsWords)
+    #expect(hit.matches.map { String(title[$0]) } == ["സ്ക്രീ"])
+}
+
+@Test func aTeluguSearchCanPassAConjunctToReachTheNextWord() throws {
+    let title = "స్క్రీన్ కాగితం"
+    let hit = try #require(SettingsSearch.search("కా", in: [title], locale: Locale(identifier: "te"),
+                                                 title: { $0 }).first)
+    #expect(hit.startsWords)
+    #expect(hit.matches.map { String(title[$0]) } == ["కా"])
+}
+
+@Test func aKannadaPartialMatchAdvancesPastItsFirstCharacter() throws {
+    let title = "ಶಾರ್ಟ್‌ಕಟ್"
+    let hit = try #require(SettingsSearch.search("ಟ", in: [title], locale: Locale(identifier: "kn"),
+                                                 title: { $0 }).first)
+    // The first ಟ is followed by a virama and a zero-width non-joiner in the same Swift Character.
+    #expect(hit.matches.map { String(title[$0]) } == ["ಟ್\u{200C}"])
 }
 
 @Test func whitespaceBetweenTitleWordsPreservesThePreviewAndHighlight() throws {
