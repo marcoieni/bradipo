@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "פרק עבודה";
+"Short break" = "הפסקה קצרה";
+"Long break" = "הפסקה ארוכה";
+"Short break snoozed" = "ההפסקה הקצרה נדחתה";
+"Long break snoozed" = "ההפסקה הארוכה נדחתה";
+"%@ · %@ left" = "%@ · נותרו %@";
+"Short break due · %@" = "הגיע הזמן להפסקה קצרה · %@";
+"Long break due · %@" = "הגיע הזמן להפסקה ארוכה · %@";
+"Paused · Mac is away" = "מושהה · ה‑Mac אינו בשימוש";
+"Camera in use" = "המצלמה בשימוש";
+"Mic in use" = "המיקרופון בשימוש";
+"%@ is using the mic" = "המיקרופון בשימוש על ידי %@";
+"%@ is in front" = "בחזית: %@";
+"Outside working hours" = "מחוץ לשעות העבודה";
+"Outside working hours · Back at %@" = "מחוץ לשעות העבודה · חזרה בשעה %@";
+"Outside working hours · Back tomorrow at %@" = "מחוץ לשעות העבודה · חזרה מחר בשעה %@";
+"Outside working hours · Back %@ at %@" = "מחוץ לשעות העבודה · חזרה: %@ בשעה %@";
+"Outside working hours · Back %@ at %@ (date)" = "מחוץ לשעות העבודה · חזרה ב־%@ בשעה %@";
+"Reminders paused" = "התזכורות מושהות";
+"Reminders paused until %@" = "התזכורות מושהות עד השעה %@";
+"Reminders paused until tomorrow at %@" = "התזכורות מושהות עד מחר בשעה %@";
+"Reminders paused until %@ at %@" = "חידוש התזכורות: %@ בשעה %@";
+"Reminders paused until %@ at %@ (date)" = "התזכורות מושהות עד %@ בשעה %@";
+"Resume Reminders" = "חידוש התזכורות";
+"Pause Reminders" = "השהיית התזכורות";
+"For 30 Minutes" = "למשך 30 דקות";
+"For 1 Hour" = "למשך שעה";
+"For 2 Hours" = "למשך שעתיים";
+"For 4 Hours" = "למשך 4 שעות";
+"Until…" = "עד…";
+"Indefinitely" = "ללא הגבלת זמן";
+"Take a Short Break" = "התחלת הפסקה קצרה";
+"Take a Long Break" = "התחלת הפסקה ארוכה";
+"Stop Short Break" = "סיום ההפסקה הקצרה";
+"Stop Long Break" = "סיום ההפסקה הארוכה";
+"Long break next" = "ההפסקה הבאה ארוכה";
+"Starts a new cycle" = "מתחיל מחזור חדש";
+"Snooze Short Break" = "דחיית ההפסקה הקצרה";
+"Snooze Long Break" = "דחיית ההפסקה הארוכה";
+"Back in %@" = "חזרה בעוד %@";
+"Waits for working hours" = "ממתין לתחילת שעות העבודה";
+"Snooze Short Break For" = "דחיית ההפסקה הקצרה למשך";
+"Snooze Long Break For" = "דחיית ההפסקה הארוכה למשך";
+"Restart Timer" = "הפעלה מחדש של הטיימר";
+"Settings…" = "הגדרות…";
+"Quit bradipo" = "יציאה מ‑bradipo";
+"Starting work interval" = "פרק העבודה מתחיל";
+"starting work interval" = "פרק העבודה מתחיל";
+"%@ remaining" = "הזמן שנותר: %@";
+"Pause reminders until" = "השהיית התזכורות עד";
+"Pause" = "השהיה";
+"Cancel" = "ביטול";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "ההפסקה הקצרה הסתיימה";
+"Long break over" = "ההפסקה הארוכה הסתיימה";
+
+/* The banner during a break */
+
+"Break reminder" = "תזכורת להפסקה";
+"Drag an edge or corner to resize. Drag the center to move." = "כדי לשנות את הגודל, יש לגרור קצה או פינה. כדי להזיז, יש לגרור את המרכז.";
+"Snooze %@" = "דחייה ב־%@";
+"Snooze" = "דחייה";
+"Stop" = "סיום";
+"Snooze for another length" = "בחירת משך דחייה אחר";
+"Snooze for" = "דחייה למשך";
+"End short break" = "סיום ההפסקה הקצרה";
+"End long break" = "סיום ההפסקה הארוכה";
+"Snooze for %@" = "דחייה למשך %@";
+"Snooze until working hours" = "דחייה עד תחילת שעות העבודה";
+
+/* Lengths */
+
+"%@ sec" = "%@ שנ׳";
+"%@ min" = "%@ דק׳";
+"%@ min %@ sec" = "%@ דק׳ %@ שנ׳";
+"min" = "דק׳";
+"sec" = "שנ׳";
+"Enter a length from 0:01 to 99:59." = "יש להזין משך זמן בין 0:01 ל־99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "אפשר לעשות סיבוב בחדר";
+"Look into the distance and blink slowly" = "כדאי להביט למרחק ולמצמץ לאט";
+"March in place at a comfortable pace" = "אפשר לצעוד במקום בקצב נוח";
+"Lift one knee at a time while seated" = "בישיבה, אפשר להרים ברך אחת בכל פעם";
+"Take an easy walk away from your desk" = "אפשר להתרחק מהשולחן להליכה נינוחה";
+"Walk down the hall and back" = "אפשר ללכת עד קצה המסדרון ובחזרה";
+"Head outside for a short walk" = "אפשר לצאת להליכה קצרה בחוץ";
+"Move your arms and legs to a favorite song" = "אפשר להזיז את הידיים והרגליים לצלילי שיר אהוב";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "בופ";
+"Breeze" = "בריזה";
+"Bubble" = "בועה";
+"Crystal" = "קריסטל";
+"Funky" = "צלילי פאנק";
+"Heroine" = "גיבורים";
+"Jump" = "דילוג";
+"Mezzo" = "מזו";
+"Pebble" = "חלוק נחל";
+"Pluck" = "פריטה";
+"Pong" = "פונג";
+"Sonar" = "סונאר";
+"Sonumi" = "סוסומי";
+"Submerge" = "צוללת";
+
+/* The sections of Settings */
+
+"Settings" = "הגדרות";
+"Search" = "חיפוש";
+"Rhythm" = "קצב";
+"Working Hours" = "שעות עבודה";
+"Break Screen" = "מסך ההפסקה";
+"Sounds" = "צלילים";
+"Automation" = "אוטומציה";
+"Meetings" = "פגישות";
+"Apps" = "יישומים";
+"General" = "כללי";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "משך הפסקה קצרה";
+"Long breaks" = "הפסקות ארוכות";
+"Turn off to take only short breaks." = "יש לכבות אפשרות זו כדי לקבל הפסקות קצרות בלבד.";
+"Long break length" = "משך הפסקה ארוכה";
+"Short breaks before a long break" = "מספר ההפסקות הקצרות לפני הפסקה ארוכה";
+"Snooze length" = "משך הדחייה";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "הפסקה שנדחתה אינה נספרת. בתום הדחייה תגיע הפסקה מאותו סוג.";
+"Remind only during working hours" = "תזכורות בשעות העבודה בלבד";
+"Outside them, no break comes due, and the countdown waits at its full length." = "מחוץ לשעות העבודה אין הפסקות מתוכננות, והטיימר ממתין כשמלוא הזמן נותר בו.";
+"Days and hours" = "ימים ושעות";
+"Show the break banner" = "הצגת כרזת ההפסקה";
+"Without it, a break shows only the border glow." = "בלעדיה, בזמן ההפסקה יופיע רק הזוהר בשולי המסך.";
+"Banner size and position" = "גודל הכרזה ומיקומה";
+"Drag the banner during a break to move or resize it." = "כדי להזיז את הכרזה או לשנות את גודלה, יש לגרור אותה בזמן הפסקה.";
+"Short break phrases" = "משפטים להפסקות קצרות";
+"One per line. Each short break shows one of them at random in the banner." = "משפט אחד בכל שורה. בכל הפסקה קצרה יופיע בכרזה משפט שייבחר באקראי.";
+"Long break phrases" = "משפטים להפסקות ארוכות";
+"One per line. Each long break shows one of them at random in the banner." = "משפט אחד בכל שורה. בכל הפסקה ארוכה יופיע בכרזה משפט שייבחר באקראי.";
+"Accent color" = "צבע הדגשה";
+"Colors the border glow and the banner." = "קובע את צבע הכרזה והזוהר בשולי המסך.";
+"Border glow intensity" = "עוצמת הזוהר בשולי המסך";
+"Previews on every display while you drag. At 0% the border disappears." = "בעת הגרירה תוצג תצוגה מקדימה בכל הצגים. ב־0% הזוהר נעלם.";
+"Show breaks in screen sharing" = "הצגת הפסקות בשיתוף מסך";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "חל גם על הקלטות וצילומי מסך. יישומי לכידה מסוימים עשויים להציג הפסקות בכל מקרה.";
+"Play a sound when a break starts" = "השמעת צליל בתחילת הפסקה";
+"Not when you start the break yourself." = "הצליל לא יושמע בהפסקה שהתחלת ידנית.";
+"Play a sound when a break ends" = "השמעת צליל בסיום הפסקה";
+"Only after a break that runs its full length." = "רק כשההפסקה נמשכה עד תום הזמן שנקבע.";
+"Run a script when a break starts" = "הפעלת סקריפט בתחילת הפסקה";
+"Run a script when a break ends" = "הפעלת סקריפט בסיום הפסקה";
+"Run a shortcut when a break starts" = "הפעלת קיצור בתחילת הפסקה";
+"Run a shortcut when a break ends" = "הפעלת קיצור בסיום הפסקה";
+"Also when you start the break yourself." = "גם בהפסקה שהתחלת ידנית.";
+"Also when you stop or snooze the break, or time away ends it." = "גם בסיום ידני או בדחייה של ההפסקה, או כשהיא מסתיימת עקב היעדרות.";
+"Defer breaks during meetings" = "דחיית הפסקות בזמן פגישות";
+"A break that comes due waits while another app uses the microphone." = "כשהגיע הזמן להפסקה, היא תידחה כל עוד יישום אחר משתמש במיקרופון.";
+"Camera holds breaks" = "דחיית הפסקות כשהמצלמה בשימוש";
+"Turn off to let only the microphone hold breaks." = "יש לכבות אפשרות זו כדי שרק השימוש במיקרופון ידחה הפסקות.";
+"Ignored apps" = "יישומים שהוגדרו כחריגים";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "יישום שהוגדר כחריג יכול להשתמש במיקרופון בלי לדחות הפסקות. החריגה אינה חלה על המצלמה.";
+"Apps that hold breaks" = "יישומים שדוחים הפסקות";
+"A break that comes due waits while one of them is in front." = "כשהגיע הזמן להפסקה, היא תידחה כל עוד אחד היישומים האלה נמצא בחזית.";
+"Launch at login" = "פתיחה בעת התחברות";
+"Show the countdown in the menu bar" = "הצגת הספירה לאחור בשורת התפריטים";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "אחרת יופיע העצלן במקומה. סמוך להפסקה פירושו בדקה שלפני תחילתה.";
+"Version" = "גרסה";
+"Updates" = "עדכונים";
+"bradipo never checks on its own." = "bradipo אינו מחפש עדכונים אוטומטית.";
+"Source code" = "קוד מקור";
+
+/* The controls of the settings */
+
+"Custom" = "בהתאמה אישית";
+"%@, minutes" = "%@, דקות";
+"%@, seconds" = "%@, שניות";
+"Day off" = "יום חופשי";
+"Add hours to %@" = "הוספת שעות: %@";
+"Add hours" = "הוספת שעות";
+"%@, block %@, start" = "%@, מקטע %@, התחלה";
+"%@, block %@, end" = "%@, מקטע %@, סיום";
+"Remove %@ block %@" = "הסרת מקטע %2$@ עבור %1$@";
+"Remove these hours" = "הסרת השעות האלה";
+"to" = "עד";
+"Lasts 24 hours." = "נמשך 24 שעות.";
+"Ends the next day." = "מסתיים למחרת.";
+"Reset on All Displays" = "איפוס בכל הצגים";
+"Restore Mist Blue" = "שחזור הצבע כחול ערפילי";
+"%@, sound" = "%@, צליל";
+"Choose…" = "בחירה…";
+"%@, choose a file" = "%@, בחירת קובץ";
+"%@, remove the file" = "%@, הסרת הקובץ";
+"Remove the file" = "הסרת הקובץ";
+"Choose" = "בחירה";
+"The file is missing." = "הקובץ חסר.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "אין לקובץ הרשאת הרצה. יש להעניק לו הרשאה באמצעות chmod +x ב״מסוף״.";
+"%@, shortcut" = "%@, קיצור";
+"None" = "ללא";
+"The shortcut is missing." = "הקיצור חסר.";
+"Add App…" = "הוספת יישום…";
+"Add App to %@" = "הוספת יישום לרשימה %@";
+"Add" = "הוספה";
+"Using the microphone" = "משתמש במיקרופון";
+"No apps are using the microphone" = "אין יישומים שמשתמשים במיקרופון";
+"Approve in System Settings…" = "אישור ב״הגדרות המערכת״…";
+"Always" = "תמיד";
+"Near and during breaks" = "סמוך להפסקות ובמהלכן";
+"Never" = "אף פעם";
+"Check for Updates…" = "חיפוש עדכונים…";
+"Commit" = "קומיט";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "הפסקה ארוכה אחרי";
+"Long break frequency" = "תדירות הפסקות ארוכות";
+"Postpone" = "דחייה";
+"Delay" = "השהיה";
+"Later" = "אחר כך";
+"Schedule" = "לוח זמנים";
+"Blocks" = "מקטעים";
+"Start" = "התחלה";
+"End" = "סיום";
+"Time" = "שעה";
+"Weekdays" = "ימי חול";
+"Weekends" = "סופי שבוע";
+"Banner text" = "טקסט הכרזה";
+"Message" = "הודעה";
+"Suggestions" = "הצעות";
+"Ideas" = "רעיונות";
+"Exercises" = "תרגילים";
+"Default color" = "צבע ברירת המחדל";
+"Play Sound When Breaks Start" = "צליל בתחילת הפסקות";
+"Play Sound When Breaks End" = "צליל בסוף הפסקות";
+"Shell" = "מעטפת";
+"Command" = "פקודה";
+"Program" = "תוכנית";
+"Executable" = "קובץ הפעלה";
+"Hook" = "הוק";
+"Shortcuts" = "קיצורים";
+"Siri Shortcuts" = "קיצורי Siri";
+"Automator" = "Automator";
+"Microphone" = "מיקרופון";
+"Camera" = "מצלמה";
+"Desk View" = "תצוגת שולחן";
+"Virtual camera" = "מצלמה וירטואלית";
+"Webcam" = "מצלמת רשת";
+"Microphone only" = "מיקרופון בלבד";
+"Add App" = "הוספת יישום";
+"Games" = "משחקים";
+"In front" = "בחזית";
+"Icon" = "צלמית";
+"Sloth" = "עצלן";
+"Hide" = "הסתרה";
+"About bradipo" = "אודות bradipo";
+"Check for Updates" = "חיפוש עדכונים";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "מתבצע חיפוש עדכונים…";
+"bradipo %@ is available" = "גרסה %@ של bradipo זמינה";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "הגרסה המותקנת היא %@. פתיחה מחדש מאתחלת את הטיימר ומחדשת תזכורות שהושהו ללא הגבלת זמן. השהיה שנקבע לה מועד סיום תימשך.";
+"Install and Relaunch" = "התקנה ופתיחה מחדש";
+"Installing bradipo %@…" = "מתבצעת התקנה של bradipo %@…";
+"bradipo is up to date" = "bradipo מעודכן";
+"You have version %@." = "הגרסה המותקנת היא %@.";
+"OK" = "אישור";
+"Update installed" = "העדכון הותקן";
+"Quit bradipo and open it again. %@" = "יש לצאת מ‑bradipo ולפתוח אותו מחדש. %@";
+"Couldn’t update bradipo" = "לא ניתן היה לעדכן את bradipo";
+"Open Releases Page" = "פתיחת דף הגרסאות";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub החזיר קוד מצב HTTP %@. אפשר לנסות שוב מאוחר יותר.";
+"The latest release has an unexpected tag, “%@”." = "לגרסה האחרונה יש תגית לא צפויה: ״%@״.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "גרסה %@ של bradipo זמינה, אך יש להתקין אותה מדף הגרסאות.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "לא ניתן להחליף עותק זה של bradipo. יש לצאת מהיישום ולהשתמש ב‑Finder כדי להעתיק אותו לתיקייה שאפשר לשנות, למשל תיקיית היישומים שבתיקיית הבית. לאחר מכן יש לפתוח את העותק החדש.";
+"The download is incomplete or damaged." = "הקובץ שהורד אינו שלם או שהוא פגום.";
+"The downloaded archive couldn’t be extracted." = "לא ניתן היה לחלץ את הארכיון שהורד.";
+"The downloaded app’s code signature isn’t valid." = "חתימת הקוד של היישום שהורד אינה תקפה.";
+"The downloaded app isn’t the expected version of bradipo." = "היישום שהורד אינו הגרסה הצפויה של bradipo.";
+"The update requires macOS %@ or later." = "העדכון דורש macOS %@ ואילך.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ כבר מותקן. יש לצאת מ‑bradipo ולפתוח אותו מחדש.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS לא אפשר ל‑bradipo להחליף את העותק שלו: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS לא אפשר ל‑bradipo להחליף את העותק שלו: %@. יש לוודא שניתנה ל‑bradipo הרשאה תחת הגדרות המערכת > פרטיות ואבטחה > ניהול יישומים.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "לא ניתן היה לשנות את הגדרת הפתיחה בעת התחברות";
+"Open Login Items…" = "פתיחת פריטי התחברות…";

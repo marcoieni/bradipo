@@ -45,8 +45,8 @@ func eachSoundHasItsNameInSystemSettings() throws {
     // The pop-up names the sounds as System Settings does in bradipo's language, but the names are copied by hand
     // into the strings tables, so a misspelled or outdated one would name a sound that System Settings doesn't list.
     let table = try PropertyListSerialization.propertyList(from: Data(contentsOf: systemSoundNames), format: nil)
-    // The Sound pane keys these three sets of names by region.
-    let systemKeys = ["pt-BR": "pt_BR", "zh-Hans": "zh_CN", "zh-Hant": "zh_TW"]
+    // The Sound pane uses region codes for Chinese and Portuguese, and “no” for Norwegian Bokmål.
+    let systemKeys = ["nb": "no", "pt-BR": "pt_BR", "pt-PT": "pt_PT", "zh-Hans": "zh_CN", "zh-Hant": "zh_TW"]
     for language in try languages() {
         let key = systemKeys[language] ?? language
         let names = try #require((table as? [String: Any])?[key] as? [String: String])

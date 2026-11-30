@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Περίοδος εργασίας";
+"Short break" = "Σύντομο διάλειμμα";
+"Long break" = "Μεγάλο διάλειμμα";
+"Short break snoozed" = "Το σύντομο διάλειμμα αναβλήθηκε";
+"Long break snoozed" = "Το μεγάλο διάλειμμα αναβλήθηκε";
+"%@ · %@ left" = "%@ · Απομένουν %@";
+"Short break due · %@" = "Ώρα για σύντομο διάλειμμα · %@";
+"Long break due · %@" = "Ώρα για μεγάλο διάλειμμα · %@";
+"Paused · Mac is away" = "Σε παύση · Το Mac δεν χρησιμοποιείται";
+"Camera in use" = "Κάμερα σε χρήση";
+"Mic in use" = "Μικρόφωνο σε χρήση";
+"%@ is using the mic" = "Χρήση μικροφώνου από %@";
+"%@ is in front" = "Στο προσκήνιο: %@";
+"Outside working hours" = "Εκτός ωραρίου εργασίας";
+"Outside working hours · Back at %@" = "Εκτός ωραρίου · Επιστροφή στις %@";
+"Outside working hours · Back tomorrow at %@" = "Εκτός ωραρίου · Επιστροφή αύριο στις %@";
+"Outside working hours · Back %@ at %@" = "Εκτός ωραρίου · Επιστροφή: %@ στις %@";
+"Outside working hours · Back %@ at %@ (date)" = "Εκτός ωραρίου · Επιστροφή %@ στις %@";
+"Reminders paused" = "Υπομνήσεις σε παύση";
+"Reminders paused until %@" = "Υπομνήσεις σε παύση μέχρι τις %@";
+"Reminders paused until tomorrow at %@" = "Υπομνήσεις σε παύση μέχρι αύριο στις %@";
+"Reminders paused until %@ at %@" = "Συνέχιση υπομνήσεων: %@ στις %@";
+"Reminders paused until %@ at %@ (date)" = "Συνέχιση υπομνήσεων %@ στις %@";
+"Resume Reminders" = "Συνέχιση υπομνήσεων";
+"Pause Reminders" = "Παύση υπομνήσεων";
+"For 30 Minutes" = "Για 30 λεπτά";
+"For 1 Hour" = "Για 1 ώρα";
+"For 2 Hours" = "Για 2 ώρες";
+"For 4 Hours" = "Για 4 ώρες";
+"Until…" = "Μέχρι…";
+"Indefinitely" = "Επ’ αόριστον";
+"Take a Short Break" = "Έναρξη σύντομου διαλείμματος";
+"Take a Long Break" = "Έναρξη μεγάλου διαλείμματος";
+"Stop Short Break" = "Τερματισμός σύντομου διαλείμματος";
+"Stop Long Break" = "Τερματισμός μεγάλου διαλείμματος";
+"Long break next" = "Ακολουθεί μεγάλο διάλειμμα";
+"Starts a new cycle" = "Ξεκινά νέος κύκλος";
+"Snooze Short Break" = "Αναβολή σύντομου διαλείμματος";
+"Snooze Long Break" = "Αναβολή μεγάλου διαλείμματος";
+"Back in %@" = "Επιστροφή σε %@";
+"Waits for working hours" = "Αναμονή μέχρι την έναρξη του ωραρίου";
+"Snooze Short Break For" = "Αναβολή σύντομου διαλείμματος για";
+"Snooze Long Break For" = "Αναβολή μεγάλου διαλείμματος για";
+"Restart Timer" = "Επανεκκίνηση χρονομέτρου";
+"Settings…" = "Ρυθμίσεις…";
+"Quit bradipo" = "Τερματισμός bradipo";
+"Starting work interval" = "Έναρξη περιόδου εργασίας";
+"starting work interval" = "έναρξη περιόδου εργασίας";
+"%@ remaining" = "Χρόνος που απομένει: %@";
+"Pause reminders until" = "Παύση υπομνήσεων μέχρι";
+"Pause" = "Παύση";
+"Cancel" = "Ακύρωση";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "Το σύντομο διάλειμμα τελείωσε";
+"Long break over" = "Το μεγάλο διάλειμμα τελείωσε";
+
+/* The banner during a break */
+
+"Break reminder" = "Υπόμνηση διαλείμματος";
+"Drag an edge or corner to resize. Drag the center to move." = "Σύρετε μια ακμή ή γωνία για αλλαγή μεγέθους. Σύρετε το κέντρο για μετακίνηση.";
+"Snooze %@" = "Αναβολή για %@";
+"Snooze" = "Αναβολή";
+"Stop" = "Τέλος";
+"Snooze for another length" = "Επιλογή άλλης διάρκειας αναβολής";
+"Snooze for" = "Αναβολή για";
+"End short break" = "Τερματισμός σύντομου διαλείμματος";
+"End long break" = "Τερματισμός μεγάλου διαλείμματος";
+"Snooze for %@" = "Αναβολή για %@";
+"Snooze until working hours" = "Αναβολή μέχρι το ωράριο εργασίας";
+
+/* Lengths */
+
+"%@ sec" = "%@ δευτ.";
+"%@ min" = "%@ λεπ.";
+"%@ min %@ sec" = "%@ λεπ. %@ δευτ.";
+"min" = "λεπ.";
+"sec" = "δευτ.";
+"Enter a length from 0:01 to 99:59." = "Εισαγάγετε διάρκεια από 0:01 έως 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Περπατήστε λίγο μέσα στο δωμάτιο";
+"Look into the distance and blink slowly" = "Κοιτάξτε μακριά και ανοιγοκλείστε αργά τα μάτια";
+"March in place at a comfortable pace" = "Κάντε βάδην επιτόπου με άνετο ρυθμό";
+"Lift one knee at a time while seated" = "Σηκώστε εναλλάξ τα γόνατά σας ενώ κάθεστε";
+"Take an easy walk away from your desk" = "Απομακρυνθείτε από το γραφείο για έναν χαλαρό περίπατο";
+"Walk down the hall and back" = "Περπατήστε ως την άκρη του διαδρόμου και επιστρέψτε";
+"Head outside for a short walk" = "Βγείτε έξω για έναν σύντομο περίπατο";
+"Move your arms and legs to a favorite song" = "Κουνήστε χέρια και πόδια στον ρυθμό ενός αγαπημένου τραγουδιού";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Μπουπ";
+"Breeze" = "Ασθενής άνεμος";
+"Bubble" = "Φούσκα";
+"Crystal" = "Κρύσταλλο";
+"Funky" = "Φάνκι";
+"Heroine" = "Ηρωίδα";
+"Jump" = "Μεταπήδηση";
+"Mezzo" = "Μέτζο";
+"Pebble" = "Χαλίκι";
+"Pluck" = "Χορδή";
+"Pong" = "Σήματα Μορς";
+"Sonar" = "Σόναρ";
+"Sonumi" = "Ξυλόφωνο";
+"Submerge" = "Κατάδυση";
+
+/* The sections of Settings */
+
+"Settings" = "Ρυθμίσεις";
+"Search" = "Αναζήτηση";
+"Rhythm" = "Ρυθμός";
+"Working Hours" = "Ωράριο εργασίας";
+"Break Screen" = "Οθόνη διαλείμματος";
+"Sounds" = "Ήχοι";
+"Automation" = "Αυτοματισμοί";
+"Meetings" = "Συναντήσεις";
+"Apps" = "Εφαρμογές";
+"General" = "Γενικά";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Διάρκεια σύντομου διαλείμματος";
+"Long breaks" = "Μεγάλα διαλείμματα";
+"Turn off to take only short breaks." = "Απενεργοποιήστε το για να κάνετε μόνο σύντομα διαλείμματα.";
+"Long break length" = "Διάρκεια μεγάλου διαλείμματος";
+"Short breaks before a long break" = "Σύντομα διαλείμματα πριν από το μεγάλο";
+"Snooze length" = "Διάρκεια αναβολής";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Ένα διάλειμμα που αναβάλλεται δεν προσμετράται. Μετά την αναβολή ακολουθεί διάλειμμα του ίδιου τύπου.";
+"Remind only during working hours" = "Υπομνήσεις μόνο εντός ωραρίου εργασίας";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Εκτός ωραρίου δεν ξεκινούν διαλείμματα και η αντίστροφη μέτρηση περιμένει στην αρχική της τιμή.";
+"Days and hours" = "Ημέρες και ώρες";
+"Show the break banner" = "Εμφάνιση πλαισίου διαλείμματος";
+"Without it, a break shows only the border glow." = "Χωρίς αυτό, στο διάλειμμα φωτίζεται μόνο το περίγραμμα της οθόνης.";
+"Banner size and position" = "Μέγεθος και θέση πλαισίου";
+"Drag the banner during a break to move or resize it." = "Σύρετε το πλαίσιο στη διάρκεια ενός διαλείμματος για μετακίνηση ή αλλαγή μεγέθους.";
+"Short break phrases" = "Φράσεις σύντομων διαλειμμάτων";
+"One per line. Each short break shows one of them at random in the banner." = "Μία ανά γραμμή. Σε κάθε σύντομο διάλειμμα εμφανίζεται τυχαία μία από αυτές στο πλαίσιο.";
+"Long break phrases" = "Φράσεις μεγάλων διαλειμμάτων";
+"One per line. Each long break shows one of them at random in the banner." = "Μία ανά γραμμή. Σε κάθε μεγάλο διάλειμμα εμφανίζεται τυχαία μία από αυτές στο πλαίσιο.";
+"Accent color" = "Χρώμα έμφασης";
+"Colors the border glow and the banner." = "Καθορίζει το χρώμα του φωτεινού περιγράμματος και του πλαισίου.";
+"Border glow intensity" = "Ένταση φωτισμού περιγράμματος";
+"Previews on every display while you drag. At 0% the border disappears." = "Η προεπισκόπηση εμφανίζεται σε όλες τις οθόνες όσο σύρετε. Στο 0% το περίγραμμα εξαφανίζεται.";
+"Show breaks in screen sharing" = "Εμφάνιση διαλειμμάτων στην κοινή χρήση οθόνης";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Ισχύει επίσης για εγγραφές και στιγμιότυπα οθόνης. Ορισμένες εφαρμογές καταγραφής ενδέχεται να δείχνουν τα διαλείμματα ούτως ή άλλως.";
+"Play a sound when a break starts" = "Αναπαραγωγή ήχου στην αρχή του διαλείμματος";
+"Not when you start the break yourself." = "Όχι όταν ξεκινάτε εσείς το διάλειμμα.";
+"Play a sound when a break ends" = "Αναπαραγωγή ήχου στο τέλος του διαλείμματος";
+"Only after a break that runs its full length." = "Μόνο αν το διάλειμμα διαρκέσει μέχρι το τέλος του.";
+"Run a script when a break starts" = "Εκτέλεση σκριπτ στην αρχή του διαλείμματος";
+"Run a script when a break ends" = "Εκτέλεση σκριπτ στο τέλος του διαλείμματος";
+"Run a shortcut when a break starts" = "Εκτέλεση συντόμευσης στην αρχή του διαλείμματος";
+"Run a shortcut when a break ends" = "Εκτέλεση συντόμευσης στο τέλος του διαλείμματος";
+"Also when you start the break yourself." = "Και όταν ξεκινάτε εσείς το διάλειμμα.";
+"Also when you stop or snooze the break, or time away ends it." = "Και όταν τερματίζετε ή αναβάλλετε το διάλειμμα ή όταν τελειώνει όσο λείπετε.";
+"Defer breaks during meetings" = "Αναβολή διαλειμμάτων κατά τις συναντήσεις";
+"A break that comes due waits while another app uses the microphone." = "Το προγραμματισμένο διάλειμμα περιμένει όσο μια άλλη εφαρμογή χρησιμοποιεί το μικρόφωνο.";
+"Camera holds breaks" = "Αναβολή διαλειμμάτων όταν χρησιμοποιείται η κάμερα";
+"Turn off to let only the microphone hold breaks." = "Απενεργοποιήστε το για να αναβάλλονται τα διαλείμματα μόνο λόγω χρήσης του μικροφώνου.";
+"Ignored apps" = "Εφαρμογές που αγνοούνται";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Μια εφαρμογή που αγνοείται μπορεί να χρησιμοποιεί το μικρόφωνο χωρίς να αναβάλλει τα διαλείμματα. Η εξαίρεση δεν ισχύει για την κάμερα.";
+"Apps that hold breaks" = "Εφαρμογές που αναβάλλουν τα διαλείμματα";
+"A break that comes due waits while one of them is in front." = "Το προγραμματισμένο διάλειμμα περιμένει όσο μία από αυτές είναι στο προσκήνιο.";
+"Launch at login" = "Άνοιγμα κατά την είσοδο";
+"Show the countdown in the menu bar" = "Εμφάνιση αντίστροφης μέτρησης στη γραμμή μενού";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Διαφορετικά εμφανίζεται ο βραδύποδας. «Λίγο πριν» σημαίνει ένα λεπτό πριν από το διάλειμμα.";
+"Version" = "Έκδοση";
+"Updates" = "Ενημερώσεις";
+"bradipo never checks on its own." = "Το bradipo δεν ελέγχει ποτέ αυτόματα για ενημερώσεις.";
+"Source code" = "Πηγαίος κώδικας";
+
+/* The controls of the settings */
+
+"Custom" = "Προσαρμογή";
+"%@, minutes" = "%@, λεπτά";
+"%@, seconds" = "%@, δευτερόλεπτα";
+"Day off" = "Ρεπό";
+"Add hours to %@" = "Προσθήκη ωρών: %@";
+"Add hours" = "Προσθήκη ωρών";
+"%@, block %@, start" = "%@, διάστημα %@, αρχή";
+"%@, block %@, end" = "%@, διάστημα %@, τέλος";
+"Remove %@ block %@" = "Αφαίρεση διαστήματος %2$@ για %1$@";
+"Remove these hours" = "Αφαίρεση αυτών των ωρών";
+"to" = "έως";
+"Lasts 24 hours." = "Διαρκεί 24 ώρες.";
+"Ends the next day." = "Τελειώνει την επόμενη ημέρα.";
+"Reset on All Displays" = "Επαναφορά σε όλες τις οθόνες";
+"Restore Mist Blue" = "Επαναφορά γαλάζιου της ομίχλης";
+"%@, sound" = "%@, ήχος";
+"Choose…" = "Επιλογή…";
+"%@, choose a file" = "%@, επιλογή αρχείου";
+"%@, remove the file" = "%@, αφαίρεση αρχείου";
+"Remove the file" = "Αφαίρεση αρχείου";
+"Choose" = "Επιλογή";
+"The file is missing." = "Το αρχείο λείπει.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "Το αρχείο δεν είναι εκτελέσιμο. Εκτελέστε chmod +x για το αρχείο στο Τερματικό.";
+"%@, shortcut" = "%@, συντόμευση";
+"None" = "Καμία";
+"The shortcut is missing." = "Η συντόμευση λείπει.";
+"Add App…" = "Προσθήκη εφαρμογής…";
+"Add App to %@" = "Προσθήκη εφαρμογής στη λίστα %@";
+"Add" = "Προσθήκη";
+"Using the microphone" = "Χρησιμοποιεί το μικρόφωνο";
+"No apps are using the microphone" = "Καμία εφαρμογή δεν χρησιμοποιεί το μικρόφωνο";
+"Approve in System Settings…" = "Έγκριση στις Ρυθμίσεις συστήματος…";
+"Always" = "Πάντα";
+"Near and during breaks" = "Λίγο πριν και κατά τα διαλείμματα";
+"Never" = "Ποτέ";
+"Check for Updates…" = "Έλεγχος για ενημερώσεις…";
+"Commit" = "Commit";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Μεγάλο διάλειμμα μετά από";
+"Long break frequency" = "Συχνότητα μεγάλων διαλειμμάτων";
+"Postpone" = "Αναβολή";
+"Delay" = "Καθυστέρηση";
+"Later" = "Αργότερα";
+"Schedule" = "Πρόγραμμα";
+"Blocks" = "Διαστήματα";
+"Start" = "Έναρξη";
+"End" = "Τέλος";
+"Time" = "Ώρα";
+"Weekdays" = "Καθημερινές";
+"Weekends" = "Σαββατοκύριακα";
+"Banner text" = "Κείμενο πλαισίου";
+"Message" = "Μήνυμα";
+"Suggestions" = "Προτάσεις";
+"Ideas" = "Ιδέες";
+"Exercises" = "Ασκήσεις";
+"Default color" = "Προεπιλεγμένο χρώμα";
+"Play Sound When Breaks Start" = "Ήχος στην αρχή των διαλειμμάτων";
+"Play Sound When Breaks End" = "Ήχος στο τέλος των διαλειμμάτων";
+"Shell" = "Κέλυφος";
+"Command" = "Εντολή";
+"Program" = "Πρόγραμμα";
+"Executable" = "Εκτελέσιμο";
+"Hook" = "Άγκιστρο";
+"Shortcuts" = "Συντομεύσεις";
+"Siri Shortcuts" = "Συντομεύσεις Siri";
+"Automator" = "Automator";
+"Microphone" = "Μικρόφωνο";
+"Camera" = "Κάμερα";
+"Desk View" = "Προβολή γραφείου";
+"Virtual camera" = "Εικονική κάμερα";
+"Webcam" = "Κάμερα Ιστού";
+"Microphone only" = "Μόνο μικρόφωνο";
+"Add App" = "Προσθήκη εφαρμογής";
+"Games" = "Παιχνίδια";
+"In front" = "Στο προσκήνιο";
+"Icon" = "Εικονίδιο";
+"Sloth" = "Βραδύποδας";
+"Hide" = "Απόκρυψη";
+"About bradipo" = "Πληροφορίες για το bradipo";
+"Check for Updates" = "Έλεγχος για ενημερώσεις";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Έλεγχος για ενημερώσεις…";
+"bradipo %@ is available" = "Το bradipo %@ είναι διαθέσιμο";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Έχετε την έκδοση %@. Όταν ανοίξει ξανά η εφαρμογή, το χρονόμετρο θα ξεκινήσει από την αρχή και οι υπομνήσεις που ήταν σε παύση επ’ αόριστον θα συνεχιστούν. Μια παύση με ώρα λήξης παραμένει ενεργή.";
+"Install and Relaunch" = "Εγκατάσταση και εκ νέου άνοιγμα";
+"Installing bradipo %@…" = "Εγκατάσταση του bradipo %@…";
+"bradipo is up to date" = "Το bradipo είναι ενημερωμένο";
+"You have version %@." = "Έχετε την έκδοση %@.";
+"OK" = "ΟΚ";
+"Update installed" = "Η ενημέρωση εγκαταστάθηκε";
+"Quit bradipo and open it again. %@" = "Τερματίστε το bradipo και ανοίξτε το ξανά. %@";
+"Couldn’t update bradipo" = "Δεν ήταν δυνατή η ενημέρωση του bradipo";
+"Open Releases Page" = "Άνοιγμα σελίδας εκδόσεων";
+"GitHub answered with HTTP status %@. Try again later." = "Το GitHub επέστρεψε κωδικό κατάστασης HTTP %@. Δοκιμάστε ξανά αργότερα.";
+"The latest release has an unexpected tag, “%@”." = "Η τελευταία έκδοση έχει μη αναμενόμενη ετικέτα: «%@».";
+"bradipo %@ is available, but you need to install it from the Releases page." = "Το bradipo %@ είναι διαθέσιμο, αλλά πρέπει να το εγκαταστήσετε από τη σελίδα εκδόσεων.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "Δεν είναι δυνατή η αντικατάσταση αυτού του αντιγράφου του bradipo. Τερματίστε την εφαρμογή και χρησιμοποιήστε το Finder για να την αντιγράψετε σε έναν φάκελο που μπορείτε να τροποποιήσετε, όπως οι Εφαρμογές στον φάκελο αφετηρίας σας. Έπειτα ανοίξτε το νέο αντίγραφο.";
+"The download is incomplete or damaged." = "Η λήψη είναι ελλιπής ή κατεστραμμένη.";
+"The downloaded archive couldn’t be extracted." = "Δεν ήταν δυνατή η αποσυμπίεση του αρχείου που λήφθηκε.";
+"The downloaded app’s code signature isn’t valid." = "Η υπογραφή κώδικα της εφαρμογής που λήφθηκε δεν είναι έγκυρη.";
+"The downloaded app isn’t the expected version of bradipo." = "Η εφαρμογή που λήφθηκε δεν είναι η αναμενόμενη έκδοση του bradipo.";
+"The update requires macOS %@ or later." = "Η ενημέρωση απαιτεί macOS %@ ή μεταγενέστερο.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "Το bradipo %@ είναι ήδη εγκατεστημένο. Τερματίστε το bradipo και ανοίξτε το ξανά.";
+"macOS didn’t let bradipo replace itself: %@." = "Το macOS δεν επέτρεψε στο bradipo να αντικαταστήσει τον εαυτό του: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "Το macOS δεν επέτρεψε στο bradipo να αντικαταστήσει τον εαυτό του: %@. Βεβαιωθείτε ότι το bradipo έχει άδεια στις Ρυθμίσεις συστήματος > Απόρρητο και ασφάλεια > Διαχείριση εφαρμογών.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "Δεν ήταν δυνατή η αλλαγή της ρύθμισης ανοίγματος κατά την είσοδο";
+"Open Login Items…" = "Άνοιγμα στοιχείων εισόδου…";

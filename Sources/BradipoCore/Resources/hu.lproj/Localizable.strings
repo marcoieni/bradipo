@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Munkaszakasz";
+"Short break" = "Rövid szünet";
+"Long break" = "Hosszú szünet";
+"Short break snoozed" = "Rövid szünet elhalasztva";
+"Long break snoozed" = "Hosszú szünet elhalasztva";
+"%@ · %@ left" = "%@ · Hátralévő idő: %@";
+"Short break due · %@" = "Rövid szünet esedékes · %@";
+"Long break due · %@" = "Hosszú szünet esedékes · %@";
+"Paused · Mac is away" = "Szüneteltetve · A Mac nincs használatban";
+"Camera in use" = "A kamera használatban van";
+"Mic in use" = "A mikrofon használatban van";
+"%@ is using the mic" = "A mikrofont használja: %@";
+"%@ is in front" = "Előtérben: %@";
+"Outside working hours" = "Munkaidőn kívül";
+"Outside working hours · Back at %@" = "Munkaidőn kívül · Folytatás ekkor: %@";
+"Outside working hours · Back tomorrow at %@" = "Munkaidőn kívül · Folytatás holnap ekkor: %@";
+"Outside working hours · Back %@ at %@" = "Munkaidőn kívül · Folytatás: %@, %@";
+"Outside working hours · Back %@ at %@ (date)" = "Munkaidőn kívül · Folytatás: %@, %@";
+"Reminders paused" = "Emlékeztetők szüneteltetve";
+"Reminders paused until %@" = "Az emlékeztetők ekkor folytatódnak: %@";
+"Reminders paused until tomorrow at %@" = "Az emlékeztetők holnap ekkor folytatódnak: %@";
+"Reminders paused until %@ at %@" = "Az emlékeztetők folytatása: %@, %@";
+"Reminders paused until %@ at %@ (date)" = "Az emlékeztetők folytatása: %@, %@";
+"Resume Reminders" = "Emlékeztetők folytatása";
+"Pause Reminders" = "Emlékeztetők szüneteltetése";
+"For 30 Minutes" = "30 percre";
+"For 1 Hour" = "1 órára";
+"For 2 Hours" = "2 órára";
+"For 4 Hours" = "4 órára";
+"Until…" = "Időpontig…";
+"Indefinitely" = "Határozatlan időre";
+"Take a Short Break" = "Rövid szünet indítása";
+"Take a Long Break" = "Hosszú szünet indítása";
+"Stop Short Break" = "Rövid szünet befejezése";
+"Stop Long Break" = "Hosszú szünet befejezése";
+"Long break next" = "Hosszú szünet következik";
+"Starts a new cycle" = "Új ciklust indít";
+"Snooze Short Break" = "Rövid szünet elhalasztása";
+"Snooze Long Break" = "Hosszú szünet elhalasztása";
+"Back in %@" = "Újra esedékes ennyi idő múlva: %@";
+"Waits for working hours" = "A munkaidő kezdetére vár";
+"Snooze Short Break For" = "Rövid szünet elhalasztása ennyivel";
+"Snooze Long Break For" = "Hosszú szünet elhalasztása ennyivel";
+"Restart Timer" = "Időzítő újraindítása";
+"Settings…" = "Beállítások…";
+"Quit bradipo" = "Kilépés a bradipóból";
+"Starting work interval" = "A munkaszakasz kezdődik";
+"starting work interval" = "a munkaszakasz kezdődik";
+"%@ remaining" = "Hátralévő idő: %@";
+"Pause reminders until" = "Emlékeztetők szüneteltetése eddig";
+"Pause" = "Szüneteltetés";
+"Cancel" = "Mégse";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "A rövid szünet véget ért";
+"Long break over" = "A hosszú szünet véget ért";
+
+/* The banner during a break */
+
+"Break reminder" = "Szünetemlékeztető";
+"Drag an edge or corner to resize. Drag the center to move." = "A méret módosításához húzza a szegélyt vagy valamelyik sarkot. Az áthelyezéshez húzza a közepét.";
+"Snooze %@" = "Halasztás: %@";
+"Snooze" = "Halasztás";
+"Stop" = "Befejezés";
+"Snooze for another length" = "Másik halasztási idő választása";
+"Snooze for" = "Halasztás ennyivel";
+"End short break" = "Rövid szünet befejezése";
+"End long break" = "Hosszú szünet befejezése";
+"Snooze for %@" = "Halasztás ennyivel: %@";
+"Snooze until working hours" = "Halasztás a munkaidő kezdetéig";
+
+/* Lengths */
+
+"%@ sec" = "%@ mp";
+"%@ min" = "%@ p";
+"%@ min %@ sec" = "%@ p %@ mp";
+"min" = "p";
+"sec" = "mp";
+"Enter a length from 0:01 to 99:59." = "Adjon meg egy időtartamot 0:01 és 99:59 között.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Sétáljon egyet a szobában";
+"Look into the distance and blink slowly" = "Nézzen a távolba, és pislogjon lassan";
+"March in place at a comfortable pace" = "Lépegessen helyben kényelmes tempóban";
+"Lift one knee at a time while seated" = "Ülve emelje fel felváltva a térdeit";
+"Take an easy walk away from your desk" = "Álljon fel az íróasztaltól, és sétáljon egyet kényelmesen";
+"Walk down the hall and back" = "Sétáljon végig a folyosón, majd vissza";
+"Head outside for a short walk" = "Menjen ki egy rövid sétára";
+"Move your arms and legs to a favorite song" = "Mozgassa karját és lábát egy kedvenc dala ritmusára";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Koppantás";
+"Breeze" = "Szellő";
+"Bubble" = "Buborék";
+"Crystal" = "Kristály";
+"Funky" = "Funky";
+"Heroine" = "Hősnő";
+"Jump" = "Ugrás";
+"Mezzo" = "Mezzo";
+"Pebble" = "Kavics";
+"Pluck" = "Pengetés";
+"Pong" = "Pong";
+"Sonar" = "Szonár";
+"Sonumi" = "Sonumi";
+"Submerge" = "Alámerülés";
+
+/* The sections of Settings */
+
+"Settings" = "Beállítások";
+"Search" = "Keresés";
+"Rhythm" = "Ütemezés";
+"Working Hours" = "Munkaidő";
+"Break Screen" = "Szünetképernyő";
+"Sounds" = "Hangok";
+"Automation" = "Automatizálás";
+"Meetings" = "Értekezletek";
+"Apps" = "Appok";
+"General" = "Általános";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Rövid szünet hossza";
+"Long breaks" = "Hosszú szünetek";
+"Turn off to take only short breaks." = "Kapcsolja ki, ha csak rövid szüneteket szeretne.";
+"Long break length" = "Hosszú szünet hossza";
+"Short breaks before a long break" = "Rövid szünetek száma hosszú szünet előtt";
+"Snooze length" = "Halasztás hossza";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Az elhalasztott szünet nem számít bele a ciklusba. A halasztás után azonos típusú szünet következik.";
+"Remind only during working hours" = "Emlékeztetés csak munkaidőben";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Munkaidőn kívül nincs esedékes szünet, a visszaszámláló a teljes időtartamon várakozik.";
+"Days and hours" = "Napok és órák";
+"Show the break banner" = "Szünetjelző sáv megjelenítése";
+"Without it, a break shows only the border glow." = "Enélkül a szünetet csak a képernyő szélének fénye jelzi.";
+"Banner size and position" = "A sáv mérete és helyzete";
+"Drag the banner during a break to move or resize it." = "A sáv húzással mozgatható vagy méretezhető a szünet alatt.";
+"Short break phrases" = "Rövid szünetek üzenetei";
+"One per line. Each short break shows one of them at random in the banner." = "Soronként egy üzenet. Minden rövid szünetben egy véletlenszerűen kiválasztott üzenet jelenik meg a sávban.";
+"Long break phrases" = "Hosszú szünetek üzenetei";
+"One per line. Each long break shows one of them at random in the banner." = "Soronként egy üzenet. Minden hosszú szünetben egy véletlenszerűen kiválasztott üzenet jelenik meg a sávban.";
+"Accent color" = "Kiemelőszín";
+"Colors the border glow and the banner." = "A képernyő szélének és a sávnak a színét adja meg.";
+"Border glow intensity" = "Szegélyfény erőssége";
+"Previews on every display while you drag. At 0% the border disappears." = "Húzás közben az összes kijelzőn látható az előnézet. 0%-nál a szegély eltűnik.";
+"Show breaks in screen sharing" = "Szünetek megjelenítése képernyőmegosztáskor";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "A felvételekre és képernyőfotókra is vonatkozik. Egyes rögzítőappok ettől függetlenül is megjeleníthetik a szüneteket.";
+"Play a sound when a break starts" = "Hang lejátszása a szünet kezdetén";
+"Not when you start the break yourself." = "Kézzel indított szünetnél nem szól.";
+"Play a sound when a break ends" = "Hang lejátszása a szünet végén";
+"Only after a break that runs its full length." = "Csak ha a szünet a teljes időtartamig tartott.";
+"Run a script when a break starts" = "Szkript futtatása a szünet kezdetén";
+"Run a script when a break ends" = "Szkript futtatása a szünet végén";
+"Run a shortcut when a break starts" = "Parancs futtatása a szünet kezdetén";
+"Run a shortcut when a break ends" = "Parancs futtatása a szünet végén";
+"Also when you start the break yourself." = "Kézzel indított szünetnél is.";
+"Also when you stop or snooze the break, or time away ends it." = "Akkor is, ha befejezi vagy elhalasztja a szünetet, illetve ha az a távollétében ér véget.";
+"Defer breaks during meetings" = "Szünetek elhalasztása értekezlet alatt";
+"A break that comes due waits while another app uses the microphone." = "Az esedékes szünet vár, amíg egy másik app használja a mikrofont.";
+"Camera holds breaks" = "Halasztás a kamera használatakor";
+"Turn off to let only the microphone hold breaks." = "Kapcsolja ki, ha csak a mikrofon használata miatt szeretné elhalasztani a szüneteket.";
+"Ignored apps" = "Figyelmen kívül hagyott appok";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ezek az appok a szünet elhalasztása nélkül használhatják a mikrofont. A kivétel a kamerára nem vonatkozik.";
+"Apps that hold breaks" = "Szüneteket késleltető appok";
+"A break that comes due waits while one of them is in front." = "Az esedékes szünet vár, amíg valamelyikük az előtérben van.";
+"Launch at login" = "Megnyitás bejelentkezéskor";
+"Show the countdown in the menu bar" = "Visszaszámlálás megjelenítése a menüsoron";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Egyébként a lajhár jelenik meg. A szünet előtti időszak a kezdés előtti egy perc.";
+"Version" = "Verzió";
+"Updates" = "Frissítések";
+"bradipo never checks on its own." = "A bradipo soha nem keres automatikusan frissítéseket.";
+"Source code" = "Forráskód";
+
+/* The controls of the settings */
+
+"Custom" = "Egyéni";
+"%@, minutes" = "%@, perc";
+"%@, seconds" = "%@, másodperc";
+"Day off" = "Szabadnap";
+"Add hours to %@" = "Munkaidő hozzáadása: %@";
+"Add hours" = "Munkaidő hozzáadása";
+"%@, block %@, start" = "%@, %@. idősáv kezdete";
+"%@, block %@, end" = "%@, %@. idősáv vége";
+"Remove %@ block %@" = "%@, %@. idősáv eltávolítása";
+"Remove these hours" = "Idősáv eltávolítása";
+"to" = "–";
+"Lasts 24 hours." = "24 órán át tart.";
+"Ends the next day." = "Másnap ér véget.";
+"Reset on All Displays" = "Visszaállítás minden kijelzőn";
+"Restore Mist Blue" = "Ködkék visszaállítása";
+"%@, sound" = "%@, hang";
+"Choose…" = "Kiválasztás…";
+"%@, choose a file" = "%@, fájl kiválasztása";
+"%@, remove the file" = "%@, fájl eltávolítása";
+"Remove the file" = "Fájl eltávolítása";
+"Choose" = "Kiválasztás";
+"The file is missing." = "A fájl nem található.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "A fájl nem futtatható. Adjon neki futtatási jogot a Terminalban a chmod +x paranccsal.";
+"%@, shortcut" = "%@, parancs";
+"None" = "Nincs";
+"The shortcut is missing." = "A parancs nem található.";
+"Add App…" = "App hozzáadása…";
+"Add App to %@" = "App hozzáadása ehhez: %@";
+"Add" = "Hozzáadás";
+"Using the microphone" = "Használja a mikrofont";
+"No apps are using the microphone" = "Egyik app sem használja a mikrofont";
+"Approve in System Settings…" = "Engedélyezés a Rendszerbeállításokban…";
+"Always" = "Mindig";
+"Near and during breaks" = "Közvetlenül a szünet előtt és alatt";
+"Never" = "Soha";
+"Check for Updates…" = "Frissítések keresése…";
+"Commit" = "Véglegesítés";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Hosszú szünet ennyi után";
+"Long break frequency" = "Hosszú szünetek gyakorisága";
+"Postpone" = "Halasztás";
+"Delay" = "Késleltetés";
+"Later" = "Később";
+"Schedule" = "Időrend";
+"Blocks" = "Idősávok";
+"Start" = "Kezdet";
+"End" = "Vége";
+"Time" = "Idő";
+"Weekdays" = "Hétköznapok";
+"Weekends" = "Hétvégék";
+"Banner text" = "Sáv szövege";
+"Message" = "Üzenet";
+"Suggestions" = "Javaslatok";
+"Ideas" = "Ötletek";
+"Exercises" = "Gyakorlatok";
+"Default color" = "Alapértelmezett szín";
+"Play Sound When Breaks Start" = "Hangjelzés a szünet elején";
+"Play Sound When Breaks End" = "Hangjelzés a szünet végén";
+"Shell" = "Parancsértelmező";
+"Command" = "Utasítás";
+"Program" = "Program";
+"Executable" = "Futtatható";
+"Hook" = "Hook";
+"Shortcuts" = "Parancsok";
+"Siri Shortcuts" = "Siri-parancsok";
+"Automator" = "Automator";
+"Microphone" = "Mikrofon";
+"Camera" = "Kamera";
+"Desk View" = "Íróasztal nézet";
+"Virtual camera" = "Virtuális kamera";
+"Webcam" = "Webkamera";
+"Microphone only" = "Csak mikrofon";
+"Add App" = "App hozzáadása";
+"Games" = "Játékok";
+"In front" = "Előtérben";
+"Icon" = "Ikon";
+"Sloth" = "Lajhár";
+"Hide" = "Elrejtés";
+"About bradipo" = "A bradipo névjegye";
+"Check for Updates" = "Frissítések keresése";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Frissítések keresése…";
+"bradipo %@ is available" = "Elérhető a bradipo %@ verziója";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "A telepített verzió: %@. Újraindításkor az időzítő elölről indul, és a határozatlan időre szüneteltetett emlékeztetők folytatódnak. Az időzített szüneteltetés érvényben marad.";
+"Install and Relaunch" = "Telepítés és újraindítás";
+"Installing bradipo %@…" = "A bradipo %@ telepítése…";
+"bradipo is up to date" = "A bradipo naprakész";
+"You have version %@." = "A telepített verzió: %@.";
+"OK" = "OK";
+"Update installed" = "A frissítés telepítve";
+"Quit bradipo and open it again. %@" = "Lépjen ki a bradipóból, majd nyissa meg újra. %@";
+"Couldn’t update bradipo" = "A bradipo frissítése sikertelen";
+"Open Releases Page" = "Kiadások oldalának megnyitása";
+"GitHub answered with HTTP status %@. Try again later." = "A GitHub a következő HTTP-állapotkódot adta vissza: %@. Próbálja meg később.";
+"The latest release has an unexpected tag, “%@”." = "A legújabb kiadás címkéje szokatlan: „%@”.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "Elérhető a bradipo %@ verziója. A kiadások oldaláról telepítheti.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "A bradipo ezen példánya nem cserélhető le. Lépjen ki az appból, majd a Finderben másolja egy módosítható mappába, például a saját mappáján belüli Alkalmazások mappába. Nyissa meg az új példányt.";
+"The download is incomplete or damaged." = "A letöltött fájl hiányos vagy sérült.";
+"The downloaded archive couldn’t be extracted." = "A letöltött archívum kicsomagolása sikertelen.";
+"The downloaded app’s code signature isn’t valid." = "A letöltött app kódaláírása érvénytelen.";
+"The downloaded app isn’t the expected version of bradipo." = "A letöltött app nem a bradipo várt verziója.";
+"The update requires macOS %@ or later." = "A frissítéshez macOS %@ vagy újabb rendszer szükséges.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "A bradipo %@ már telepítve van. Lépjen ki a bradipóból, majd nyissa meg újra.";
+"macOS didn’t let bradipo replace itself: %@." = "A macOS nem engedte, hogy a bradipo lecserélje magát: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "A macOS nem engedte, hogy a bradipo lecserélje magát: %@. Ellenőrizze az engedélyét a Rendszerbeállítások > Adatvédelem és biztonság > Appfelügyelet alatt.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "A bejelentkezéskori megnyitás módosítása sikertelen";
+"Open Login Items…" = "Bejelentkezési elemek megnyitása…";

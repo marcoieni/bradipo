@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%@ short breaks until the long break</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@ do dlhej prestávky</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ krátka prestávka</string>
+			<key>few</key>
+			<string>%@ krátke prestávky</string>
+			<key>other</key>
+			<string>%@ krátkych prestávok</string>
+		</dict>
+	</dict>
+	<key>Next cycle · %@ short breaks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Ďalší cyklus · %#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ krátka prestávka</string>
+			<key>few</key>
+			<string>%@ krátke prestávky</string>
+			<key>other</key>
+			<string>%@ krátkych prestávok</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

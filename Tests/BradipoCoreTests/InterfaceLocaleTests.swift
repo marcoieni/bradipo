@@ -151,6 +151,19 @@ func aClockThatComesFromTheLanguageCarriesOver() {
     #expect(String(bradipo: "Settings", locale: simplified) == "设置")
 }
 
+@Test func thePortugueseTableFollowsTheAppLanguageAcrossRegions() {
+    let brazil = Locale(identifier: "pt_BR")
+    let portugal = Locale(identifier: "pt_PT")
+    let european = Locale.interface(current: brazil, localization: "pt-PT")
+    let brazilian = Locale.interface(current: portugal, localization: "pt-BR")
+    #expect(String(bradipo: "Settings", locale: european) == "Definições")
+    #expect(String(bradipo: "Settings", locale: brazilian) == "Ajustes")
+
+    // Dates on a Brazilian Mac keep the same conventions even with the European translation selected.
+    let dates = Locale.interface(current: brazil, localization: "pt-PT", forDates: true)
+    #expect(dates == brazil)
+}
+
 @Test func anItalianReaderElsewhereGetsItalianNamesInTheirRegionsClock() {
     // Italian in the US, as when bradipo is chosen to be Italian on a Mac set to English in the US.
     let locale = Locale.interface(current: Locale(identifier: "en_US"), localization: "it")

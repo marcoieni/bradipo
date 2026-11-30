@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Interval de feina";
+"Short break" = "Pausa curta";
+"Long break" = "Pausa llarga";
+"Short break snoozed" = "Pausa curta ajornada";
+"Long break snoozed" = "Pausa llarga ajornada";
+"%@ · %@ left" = "%@ · Temps restant: %@";
+"Short break due · %@" = "Toca una pausa curta · %@";
+"Long break due · %@" = "Toca una pausa llarga · %@";
+"Paused · Mac is away" = "En pausa · El Mac no es fa servir";
+"Camera in use" = "Càmera en ús";
+"Mic in use" = "Micròfon en ús";
+"%@ is using the mic" = "%@ fa servir el micròfon";
+"%@ is in front" = "%@ és en primer pla";
+"Outside working hours" = "Fora de l’horari laboral";
+"Outside working hours · Back at %@" = "Fora de l’horari laboral · Represa a les %@";
+"Outside working hours · Back tomorrow at %@" = "Fora de l’horari laboral · Represa demà a les %@";
+"Outside working hours · Back %@ at %@" = "Fora de l’horari laboral · Represa %@ a les %@";
+"Outside working hours · Back %@ at %@ (date)" = "Fora de l’horari laboral · Represa el %@ a les %@";
+"Reminders paused" = "Recordatoris en pausa";
+"Reminders paused until %@" = "Recordatoris en pausa fins a les %@";
+"Reminders paused until tomorrow at %@" = "Recordatoris en pausa fins demà a les %@";
+"Reminders paused until %@ at %@" = "Recordatoris en pausa fins %@ a les %@";
+"Reminders paused until %@ at %@ (date)" = "Recordatoris en pausa fins al %@ a les %@";
+"Resume Reminders" = "Reprèn els recordatoris";
+"Pause Reminders" = "Posa els recordatoris en pausa";
+"For 30 Minutes" = "Durant 30 minuts";
+"For 1 Hour" = "Durant 1 hora";
+"For 2 Hours" = "Durant 2 hores";
+"For 4 Hours" = "Durant 4 hores";
+"Until…" = "Fins a…";
+"Indefinitely" = "Indefinidament";
+"Take a Short Break" = "Fes una pausa curta";
+"Take a Long Break" = "Fes una pausa llarga";
+"Stop Short Break" = "Acaba la pausa curta";
+"Stop Long Break" = "Acaba la pausa llarga";
+"Long break next" = "La propera pausa és llarga";
+"Starts a new cycle" = "Comença un cicle nou";
+"Snooze Short Break" = "Ajorna la pausa curta";
+"Snooze Long Break" = "Ajorna la pausa llarga";
+"Back in %@" = "Torna d’aquí a %@";
+"Waits for working hours" = "Espera que comenci l’horari laboral";
+"Snooze Short Break For" = "Ajorna la pausa curta durant";
+"Snooze Long Break For" = "Ajorna la pausa llarga durant";
+"Restart Timer" = "Reinicia el temporitzador";
+"Settings…" = "Configuració…";
+"Quit bradipo" = "Surt del bradipo";
+"Starting work interval" = "Comença l’interval de feina";
+"starting work interval" = "comença l’interval de feina";
+"%@ remaining" = "Temps restant: %@";
+"Pause reminders until" = "Posa els recordatoris en pausa fins a";
+"Pause" = "Posa en pausa";
+"Cancel" = "Cancel·la";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "S’ha acabat la pausa curta";
+"Long break over" = "S’ha acabat la pausa llarga";
+
+/* The banner during a break */
+
+"Break reminder" = "Recordatori de pausa";
+"Drag an edge or corner to resize. Drag the center to move." = "Arrossega una vora o un cantó per canviar la mida. Arrossega el centre per moure el bàner.";
+"Snooze %@" = "Ajorna %@";
+"Snooze" = "Ajorna";
+"Stop" = "Acaba";
+"Snooze for another length" = "Tria una altra durada per ajornar";
+"Snooze for" = "Ajorna durant";
+"End short break" = "Acaba la pausa curta";
+"End long break" = "Acaba la pausa llarga";
+"Snooze for %@" = "Ajorna durant %@";
+"Snooze until working hours" = "Ajorna fins a l’horari laboral";
+
+/* Lengths */
+
+"%@ sec" = "%@ s";
+"%@ min" = "%@ min";
+"%@ min %@ sec" = "%@ min %@ s";
+"min" = "min";
+"sec" = "s";
+"Enter a length from 0:01 to 99:59." = "Introdueix una durada entre 0:01 i 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Fes una volta per l’habitació";
+"Look into the distance and blink slowly" = "Mira a la llunyania i parpelleja a poc a poc";
+"March in place at a comfortable pace" = "Camina sense moure’t de lloc a un ritme còmode";
+"Lift one knee at a time while seated" = "Seu i aixeca els genolls d’un en un";
+"Take an easy walk away from your desk" = "Allunya’t de l’escriptori i passeja sense pressa";
+"Walk down the hall and back" = "Recorre el passadís d’anada i tornada";
+"Head outside for a short walk" = "Surt a fer una passejada curta";
+"Move your arms and legs to a favorite song" = "Mou els braços i les cames al ritme d’una cançó que t’agradi";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Destapar";
+"Breeze" = "Brisa";
+"Bubble" = "Bombolla";
+"Crystal" = "Vidre";
+"Funky" = "Funk";
+"Heroine" = "Heroïna";
+"Jump" = "Salt";
+"Mezzo" = "Mezzo";
+"Pebble" = "Còdol";
+"Pluck" = "Estrebada";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Immersió";
+
+/* The sections of Settings */
+
+"Settings" = "Configuració";
+"Search" = "Cerca";
+"Rhythm" = "Ritme";
+"Working Hours" = "Horari laboral";
+"Break Screen" = "Pantalla de pausa";
+"Sounds" = "Sons";
+"Automation" = "Automatització";
+"Meetings" = "Reunions";
+"Apps" = "Apps";
+"General" = "General";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Durada de la pausa curta";
+"Long breaks" = "Pauses llargues";
+"Turn off to take only short breaks." = "Desactiva-ho per fer només pauses curtes.";
+"Long break length" = "Durada de la pausa llarga";
+"Short breaks before a long break" = "Pauses curtes abans d’una de llarga";
+"Snooze length" = "Durada de l’ajornament";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Les pauses ajornades no compten. Quan s’acaba l’ajornament, torna una pausa del mateix tipus.";
+"Remind only during working hours" = "Recorda les pauses només en horari laboral";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Fora d’aquest horari no toca cap pausa i el compte enrere espera amb tot l’interval disponible.";
+"Days and hours" = "Dies i hores";
+"Show the break banner" = "Mostra el bàner de pausa";
+"Without it, a break shows only the border glow." = "Sense el bàner, durant la pausa només s’il·lumina la vora de la pantalla.";
+"Banner size and position" = "Mida i posició del bàner";
+"Drag the banner during a break to move or resize it." = "Arrossega el bàner durant una pausa per moure’l o canviar-ne la mida.";
+"Short break phrases" = "Frases per a pauses curtes";
+"One per line. Each short break shows one of them at random in the banner." = "Una per línia. A cada pausa curta el bàner en mostra una a l’atzar.";
+"Long break phrases" = "Frases per a pauses llargues";
+"One per line. Each long break shows one of them at random in the banner." = "Una per línia. A cada pausa llarga el bàner en mostra una a l’atzar.";
+"Accent color" = "Color de contrast";
+"Colors the border glow and the banner." = "Dona color a la vora il·luminada i al bàner.";
+"Border glow intensity" = "Intensitat de la vora il·luminada";
+"Previews on every display while you drag. At 0% the border disappears." = "Mentre arrossegues el control, veus l’efecte a totes les pantalles. Al 0 % la vora desapareix.";
+"Show breaks in screen sharing" = "Mostra les pauses en compartir la pantalla";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "També en gravacions i captures de pantalla. Algunes apps de captura poden mostrar les pauses igualment.";
+"Play a sound when a break starts" = "Reprodueix un so quan comenci una pausa";
+"Not when you start the break yourself." = "No sona si comences la pausa manualment.";
+"Play a sound when a break ends" = "Reprodueix un so quan acabi una pausa";
+"Only after a break that runs its full length." = "Només si la pausa ha durat tot el temps previst.";
+"Run a script when a break starts" = "Executa un script quan comenci una pausa";
+"Run a script when a break ends" = "Executa un script quan acabi una pausa";
+"Run a shortcut when a break starts" = "Executa una drecera quan comenci una pausa";
+"Run a shortcut when a break ends" = "Executa una drecera quan acabi una pausa";
+"Also when you start the break yourself." = "També si comences la pausa manualment.";
+"Also when you stop or snooze the break, or time away ends it." = "També si acabes o ajornes la pausa, o si s’acaba mentre ets fora.";
+"Defer breaks during meetings" = "Ajorna les pauses durant les reunions";
+"A break that comes due waits while another app uses the microphone." = "Quan toca fer una pausa, s’espera mentre una altra app fa servir el micròfon.";
+"Camera holds breaks" = "Ajorna les pauses si la càmera està en ús";
+"Turn off to let only the microphone hold breaks." = "Desactiva-ho perquè només l’ús del micròfon ajorni les pauses.";
+"Ignored apps" = "Apps ignorades";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Una app ignorada pot fer servir el micròfon sense ajornar les pauses. L’excepció no s’aplica a la càmera.";
+"Apps that hold breaks" = "Apps que ajornen les pauses";
+"A break that comes due waits while one of them is in front." = "Quan toca fer una pausa, s’espera mentre una d’aquestes apps és en primer pla.";
+"Launch at login" = "Obre en iniciar la sessió";
+"Show the countdown in the menu bar" = "Mostra el compte enrere a la barra de menús";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Si no es mostra, hi veuràs el peresós. Just abans d’una pausa vol dir el minut previ.";
+"Version" = "Versió";
+"Updates" = "Actualitzacions";
+"bradipo never checks on its own." = "El bradipo no cerca mai actualitzacions automàticament.";
+"Source code" = "Codi font";
+
+/* The controls of the settings */
+
+"Custom" = "Personalitzat";
+"%@, minutes" = "%@, minuts";
+"%@, seconds" = "%@, segons";
+"Day off" = "Dia lliure";
+"Add hours to %@" = "Afegeix hores: %@";
+"Add hours" = "Afegeix hores";
+"%@, block %@, start" = "%@, bloc %@, inici";
+"%@, block %@, end" = "%@, bloc %@, final";
+"Remove %@ block %@" = "Elimina el bloc %2$@ de %1$@";
+"Remove these hours" = "Elimina aquestes hores";
+"to" = "a";
+"Lasts 24 hours." = "Dura 24 hores.";
+"Ends the next day." = "Acaba l’endemà.";
+"Reset on All Displays" = "Restableix en totes les pantalles";
+"Restore Mist Blue" = "Recupera el blau boira";
+"%@, sound" = "%@, so";
+"Choose…" = "Tria…";
+"%@, choose a file" = "%@, tria un arxiu";
+"%@, remove the file" = "%@, elimina l’arxiu";
+"Remove the file" = "Elimina l’arxiu";
+"Choose" = "Tria";
+"The file is missing." = "No s’ha trobat l’arxiu.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "L’arxiu no és executable. Dona-li permís d’execució amb chmod +x al Terminal.";
+"%@, shortcut" = "%@, drecera";
+"None" = "Cap";
+"The shortcut is missing." = "No s’ha trobat la drecera.";
+"Add App…" = "Afegeix una app…";
+"Add App to %@" = "Afegeix una app a %@";
+"Add" = "Afegeix";
+"Using the microphone" = "Fa servir el micròfon";
+"No apps are using the microphone" = "Cap app fa servir el micròfon";
+"Approve in System Settings…" = "Autoritza a la Configuració del Sistema…";
+"Always" = "Sempre";
+"Near and during breaks" = "Just abans i durant les pauses";
+"Never" = "Mai";
+"Check for Updates…" = "Cerca actualitzacions…";
+"Commit" = "Commit";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Pausa llarga després de";
+"Long break frequency" = "Freqüència de les pauses llargues";
+"Postpone" = "Ajorna";
+"Delay" = "Retarda";
+"Later" = "Més tard";
+"Schedule" = "Horari";
+"Blocks" = "Blocs";
+"Start" = "Inici";
+"End" = "Final";
+"Time" = "Hora";
+"Weekdays" = "Dies feiners";
+"Weekends" = "Caps de setmana";
+"Banner text" = "Text del bàner";
+"Message" = "Missatge";
+"Suggestions" = "Suggeriments";
+"Ideas" = "Idees";
+"Exercises" = "Exercicis";
+"Default color" = "Color per omissió";
+"Play Sound When Breaks Start" = "Reprodueix un so a l’inici de les pauses";
+"Play Sound When Breaks End" = "Reprodueix un so al final de les pauses";
+"Shell" = "Intèrpret d’ordres";
+"Command" = "Ordre";
+"Program" = "Programa";
+"Executable" = "Executable";
+"Hook" = "Hook";
+"Shortcuts" = "Dreceres";
+"Siri Shortcuts" = "Dreceres de Siri";
+"Automator" = "Automator";
+"Microphone" = "Micròfon";
+"Camera" = "Càmera";
+"Desk View" = "Vista de l’Escriptori";
+"Virtual camera" = "Càmera virtual";
+"Webcam" = "Càmera web";
+"Microphone only" = "Només micròfon";
+"Add App" = "Afegeix una app";
+"Games" = "Jocs";
+"In front" = "En primer pla";
+"Icon" = "Icona";
+"Sloth" = "Peresós";
+"Hide" = "Oculta";
+"About bradipo" = "Quant al bradipo";
+"Check for Updates" = "Cerca actualitzacions";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "S’estan cercant actualitzacions…";
+"bradipo %@ is available" = "El bradipo %@ està disponible";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Tens la versió %@. En tornar a obrir l’app, el temporitzador torna a començar i es reprenen els recordatoris posats en pausa indefinidament. Les pauses amb una hora de fi es mantenen.";
+"Install and Relaunch" = "Instal·la i torna a obrir";
+"Installing bradipo %@…" = "S’està instal·lant el bradipo %@…";
+"bradipo is up to date" = "El bradipo està al dia";
+"You have version %@." = "Tens la versió %@.";
+"OK" = "D’acord";
+"Update installed" = "S’ha instal·lat l’actualització";
+"Quit bradipo and open it again. %@" = "Surt del bradipo i torna’l a obrir. %@";
+"Couldn’t update bradipo" = "No s’ha pogut actualitzar el bradipo";
+"Open Releases Page" = "Obre la pàgina de versions";
+"GitHub answered with HTTP status %@. Try again later." = "El GitHub ha respost amb el codi HTTP %@. Torna-ho a provar més tard.";
+"The latest release has an unexpected tag, “%@”." = "La darrera versió té una etiqueta inesperada: «%@».";
+"bradipo %@ is available, but you need to install it from the Releases page." = "El bradipo %@ està disponible, però l’has d’instal·lar des de la pàgina de versions.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "No es pot substituir aquesta còpia del bradipo. Surt de l’app i fes servir el Finder per copiar-la en una carpeta que puguis modificar, com ara Aplicacions dins de la teva carpeta d’inici. Obre la còpia nova.";
+"The download is incomplete or damaged." = "La descàrrega és incompleta o està malmesa.";
+"The downloaded archive couldn’t be extracted." = "No s’ha pogut descomprimir l’arxiu baixat.";
+"The downloaded app’s code signature isn’t valid." = "La signatura de codi de l’app baixada no és vàlida.";
+"The downloaded app isn’t the expected version of bradipo." = "L’app baixada no és la versió esperada del bradipo.";
+"The update requires macOS %@ or later." = "L’actualització requereix el macOS %@ o posterior.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "El bradipo %@ ja està instal·lat. Surt del bradipo i torna’l a obrir.";
+"macOS didn’t let bradipo replace itself: %@." = "El macOS no ha permès que el bradipo se substitueixi a si mateix: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "El macOS no ha permès que el bradipo se substitueixi a si mateix: %@. Comprova que el bradipo té permís a Configuració del Sistema > Privacitat i seguretat > Gestió d’apps.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "No s’ha pogut canviar l’opció d’obrir en iniciar la sessió";
+"Open Login Items…" = "Obre els ítems d’inici de sessió…";

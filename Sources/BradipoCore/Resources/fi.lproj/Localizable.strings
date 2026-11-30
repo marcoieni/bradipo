@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Työjakso";
+"Short break" = "Lyhyt tauko";
+"Long break" = "Pitkä tauko";
+"Short break snoozed" = "Lyhyt tauko siirretty";
+"Long break snoozed" = "Pitkä tauko siirretty";
+"%@ · %@ left" = "%@ · %@ jäljellä";
+"Short break due · %@" = "Lyhyen tauon aika · %@";
+"Long break due · %@" = "Pitkän tauon aika · %@";
+"Paused · Mac is away" = "Keskeytetty · Mac ei ole käytössä";
+"Camera in use" = "Kamera on käytössä";
+"Mic in use" = "Mikrofoni on käytössä";
+"%@ is using the mic" = "%@ käyttää mikrofonia";
+"%@ is in front" = "%@ on etualalla";
+"Outside working hours" = "Työajan ulkopuolella";
+"Outside working hours · Back at %@" = "Työajan ulkopuolella · Jatkuu klo %@";
+"Outside working hours · Back tomorrow at %@" = "Työajan ulkopuolella · Jatkuu huomenna klo %@";
+"Outside working hours · Back %@ at %@" = "Työajan ulkopuolella · Seuraava työpäivä: %@ klo %@";
+"Outside working hours · Back %@ at %@ (date)" = "Työajan ulkopuolella · Jatkuu %@ klo %@";
+"Reminders paused" = "Muistutukset keskeytetty";
+"Reminders paused until %@" = "Muistutukset jatkuvat klo %@";
+"Reminders paused until tomorrow at %@" = "Muistutukset jatkuvat huomenna klo %@";
+"Reminders paused until %@ at %@" = "Muistutusten jatkumisaika: %@ klo %@";
+"Reminders paused until %@ at %@ (date)" = "Muistutukset jatkuvat %@ klo %@";
+"Resume Reminders" = "Jatka muistutuksia";
+"Pause Reminders" = "Keskeytä muistutukset";
+"For 30 Minutes" = "30 minuutiksi";
+"For 1 Hour" = "1 tunniksi";
+"For 2 Hours" = "2 tunniksi";
+"For 4 Hours" = "4 tunniksi";
+"Until…" = "Valitse päättymisaika…";
+"Indefinitely" = "Toistaiseksi";
+"Take a Short Break" = "Pidä lyhyt tauko";
+"Take a Long Break" = "Pidä pitkä tauko";
+"Stop Short Break" = "Lopeta lyhyt tauko";
+"Stop Long Break" = "Lopeta pitkä tauko";
+"Long break next" = "Seuraava tauko on pitkä";
+"Starts a new cycle" = "Aloittaa uuden jakson";
+"Snooze Short Break" = "Siirrä lyhyttä taukoa";
+"Snooze Long Break" = "Siirrä pitkää taukoa";
+"Back in %@" = "Taukoon on aikaa %@";
+"Waits for working hours" = "Odottaa työajan alkua";
+"Snooze Short Break For" = "Siirrä lyhyttä taukoa ajalla";
+"Snooze Long Break For" = "Siirrä pitkää taukoa ajalla";
+"Restart Timer" = "Käynnistä ajastin uudelleen";
+"Settings…" = "Asetukset…";
+"Quit bradipo" = "Lopeta bradipo";
+"Starting work interval" = "Työjakso alkaa";
+"starting work interval" = "työjakso alkaa";
+"%@ remaining" = "%@ jäljellä";
+"Pause reminders until" = "Muistutusten jatkumisaika";
+"Pause" = "Keskeytä";
+"Cancel" = "Peruuta";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "Lyhyt tauko päättyi";
+"Long break over" = "Pitkä tauko päättyi";
+
+/* The banner during a break */
+
+"Break reminder" = "Taukomuistutus";
+"Drag an edge or corner to resize. Drag the center to move." = "Muuta kokoa vetämällä reunasta tai kulmasta. Siirrä vetämällä keskeltä.";
+"Snooze %@" = "Siirrä %@";
+"Snooze" = "Siirrä";
+"Stop" = "Lopeta";
+"Snooze for another length" = "Valitse toinen lykkäysaika";
+"Snooze for" = "Lykkäysaika";
+"End short break" = "Lopeta lyhyt tauko";
+"End long break" = "Lopeta pitkä tauko";
+"Snooze for %@" = "Siirrä taukoa: %@";
+"Snooze until working hours" = "Siirrä työajan alkuun";
+
+/* Lengths */
+
+"%@ sec" = "%@ s";
+"%@ min" = "%@ min";
+"%@ min %@ sec" = "%@ min %@ s";
+"min" = "min";
+"sec" = "s";
+"Enter a length from 0:01 to 99:59." = "Anna kesto väliltä 0:01–99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Kävele huoneen ympäri";
+"Look into the distance and blink slowly" = "Katso kauas ja räpyttele silmiä hitaasti";
+"March in place at a comfortable pace" = "Marssi paikallasi mukavaan tahtiin";
+"Lift one knee at a time while seated" = "Nosta istuen polvia vuorotellen";
+"Take an easy walk away from your desk" = "Lähde rauhalliselle kävelylle pois työpöydän äärestä";
+"Walk down the hall and back" = "Kävele käytävän päähän ja takaisin";
+"Head outside for a short walk" = "Käy lyhyellä kävelyllä ulkona";
+"Move your arms and legs to a favorite song" = "Liikuta käsiä ja jalkoja lempikappaleesi tahtiin";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "Asetukset";
+"Search" = "Haku";
+"Rhythm" = "Rytmi";
+"Working Hours" = "Työaika";
+"Break Screen" = "Taukonäkymä";
+"Sounds" = "Äänet";
+"Automation" = "Automaatio";
+"Meetings" = "Kokoukset";
+"Apps" = "Apit";
+"General" = "Yleiset";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Lyhyen tauon kesto";
+"Long breaks" = "Pitkät tauot";
+"Turn off to take only short breaks." = "Poista käytöstä, jos haluat pitää vain lyhyitä taukoja.";
+"Long break length" = "Pitkän tauon kesto";
+"Short breaks before a long break" = "Lyhyitä taukoja ennen pitkää taukoa";
+"Snooze length" = "Lykkäyksen kesto";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Siirrettyä taukoa ei lasketa pidetyksi. Lykkäyksen jälkeen alkaa samantyyppinen tauko.";
+"Remind only during working hours" = "Muistuta vain työaikana";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Työajan ulkopuolella taukoja ei tule ja ajastin odottaa täydessä ajassaan.";
+"Days and hours" = "Päivät ja kellonajat";
+"Show the break banner" = "Näytä taukopalkki";
+"Without it, a break shows only the border glow." = "Muuten tauon aikana näkyy vain näytön reunan hohde.";
+"Banner size and position" = "Palkin koko ja sijainti";
+"Drag the banner during a break to move or resize it." = "Siirrä palkkia tai muuta sen kokoa vetämällä tauon aikana.";
+"Short break phrases" = "Lyhyen tauon tekstit";
+"One per line. Each short break shows one of them at random in the banner." = "Yksi teksti riville. Jokaisella lyhyellä tauolla palkissa näkyy yksi satunnaisesti valittu teksti.";
+"Long break phrases" = "Pitkän tauon tekstit";
+"One per line. Each long break shows one of them at random in the banner." = "Yksi teksti riville. Jokaisella pitkällä tauolla palkissa näkyy yksi satunnaisesti valittu teksti.";
+"Accent color" = "Korostusväri";
+"Colors the border glow and the banner." = "Määrittää reunan hohteen ja palkin värin.";
+"Border glow intensity" = "Reunan hohteen voimakkuus";
+"Previews on every display while you drag. At 0% the border disappears." = "Esikatselu näkyy kaikissa näytöissä vetämisen aikana. Arvolla 0 % hohde katoaa.";
+"Show breaks in screen sharing" = "Näytä tauot näytönjaossa";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Koskee myös tallenteita ja näyttökuvia. Jotkin tallennusapit saattavat silti näyttää tauot.";
+"Play a sound when a break starts" = "Toista ääni tauon alkaessa";
+"Not when you start the break yourself." = "Ääntä ei toisteta, kun aloitat tauon itse.";
+"Play a sound when a break ends" = "Toista ääni tauon päättyessä";
+"Only after a break that runs its full length." = "Vain kun tauko on kestänyt loppuun asti.";
+"Run a script when a break starts" = "Suorita skripti tauon alkaessa";
+"Run a script when a break ends" = "Suorita skripti tauon päättyessä";
+"Run a shortcut when a break starts" = "Suorita pikakomento tauon alkaessa";
+"Run a shortcut when a break ends" = "Suorita pikakomento tauon päättyessä";
+"Also when you start the break yourself." = "Myös kun aloitat tauon itse.";
+"Also when you stop or snooze the break, or time away ends it." = "Myös kun lopetat tauon, siirrät sitä tai tauko päättyy poissaolosi aikana.";
+"Defer breaks during meetings" = "Siirrä taukoja kokousten aikana";
+"A break that comes due waits while another app uses the microphone." = "Tauko odottaa, kun toinen appi käyttää mikrofonia.";
+"Camera holds breaks" = "Siirrä taukoja kameran ollessa käytössä";
+"Turn off to let only the microphone hold breaks." = "Jos poistat tämän käytöstä, vain mikrofonin käyttö siirtää taukoja.";
+"Ignored apps" = "Ohitettavat apit";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ohitettava appi voi käyttää mikrofonia siirtämättä taukoja. Poikkeus ei koske kameraa.";
+"Apps that hold breaks" = "Taukoja siirtävät apit";
+"A break that comes due waits while one of them is in front." = "Tauko odottaa, kun jokin näistä apeista on etualalla.";
+"Launch at login" = "Avaa sisäänkirjauduttaessa";
+"Show the countdown in the menu bar" = "Näytä jäljellä oleva aika valikkorivillä";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Muulloin näkyy laiskiainen. Juuri ennen taukoa tarkoittaa taukoa edeltävää minuuttia.";
+"Version" = "Versio";
+"Updates" = "Päivitykset";
+"bradipo never checks on its own." = "bradipo ei etsi päivityksiä automaattisesti.";
+"Source code" = "Lähdekoodi";
+
+/* The controls of the settings */
+
+"Custom" = "Mukautettu";
+"%@, minutes" = "%@, minuutit";
+"%@, seconds" = "%@, sekunnit";
+"Day off" = "Vapaapäivä";
+"Add hours to %@" = "Lisää työaika: %@";
+"Add hours" = "Lisää työaika";
+"%@, block %@, start" = "%@, jakso %@, alku";
+"%@, block %@, end" = "%@, jakso %@, loppu";
+"Remove %@ block %@" = "%@, poista jakso %@";
+"Remove these hours" = "Poista tämä työaika";
+"to" = "–";
+"Lasts 24 hours." = "Kestää 24 tuntia.";
+"Ends the next day." = "Päättyy seuraavana päivänä.";
+"Reset on All Displays" = "Nollaa kaikilla näytöillä";
+"Restore Mist Blue" = "Palauta usvansininen";
+"%@, sound" = "%@, ääni";
+"Choose…" = "Valitse…";
+"%@, choose a file" = "%@, valitse tiedosto";
+"%@, remove the file" = "%@, poista tiedosto";
+"Remove the file" = "Poista tiedosto";
+"Choose" = "Valitse";
+"The file is missing." = "Tiedosto puuttuu.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "Tiedostoa ei voi suorittaa. Anna sille suoritusoikeus Päätteessä komennolla chmod +x.";
+"%@, shortcut" = "%@, pikakomento";
+"None" = "Ei mitään";
+"The shortcut is missing." = "Pikakomento puuttuu.";
+"Add App…" = "Lisää appi…";
+"Add App to %@" = "Lisää appi luetteloon %@";
+"Add" = "Lisää";
+"Using the microphone" = "Käyttää mikrofonia";
+"No apps are using the microphone" = "Mikään appi ei käytä mikrofonia";
+"Approve in System Settings…" = "Hyväksy Järjestelmäasetuksissa…";
+"Always" = "Aina";
+"Near and during breaks" = "Juuri ennen taukoa ja sen aikana";
+"Never" = "Ei koskaan";
+"Check for Updates…" = "Etsi päivityksiä…";
+"Commit" = "Commit";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Pitkä tauko tämän jälkeen";
+"Long break frequency" = "Pitkien taukojen tiheys";
+"Postpone" = "Siirrä";
+"Delay" = "Lykkää";
+"Later" = "Myöhemmin";
+"Schedule" = "Aikataulu";
+"Blocks" = "Jaksot";
+"Start" = "Alku";
+"End" = "Loppu";
+"Time" = "Aika";
+"Weekdays" = "Arkipäivät";
+"Weekends" = "Viikonloput";
+"Banner text" = "Palkin teksti";
+"Message" = "Viesti";
+"Suggestions" = "Ehdotukset";
+"Ideas" = "Ideat";
+"Exercises" = "Harjoitukset";
+"Default color" = "Oletusväri";
+"Play Sound When Breaks Start" = "Ääni tauon alussa";
+"Play Sound When Breaks End" = "Ääni tauon lopussa";
+"Shell" = "Komentotulkki";
+"Command" = "Komento";
+"Program" = "Ohjelma";
+"Executable" = "Suoritustiedosto";
+"Hook" = "Koukku";
+"Shortcuts" = "Pikakomennot";
+"Siri Shortcuts" = "Siri-pikakomennot";
+"Automator" = "Automator";
+"Microphone" = "Mikrofoni";
+"Camera" = "Kamera";
+"Desk View" = "Työpöytänäkymä";
+"Virtual camera" = "Virtuaalikamera";
+"Webcam" = "Verkkokamera";
+"Microphone only" = "Vain mikrofoni";
+"Add App" = "Lisää appi";
+"Games" = "Pelit";
+"In front" = "Etualalla";
+"Icon" = "Kuvake";
+"Sloth" = "Laiskiainen";
+"Hide" = "Kätke";
+"About bradipo" = "Tietoja bradiposta";
+"Check for Updates" = "Etsi päivityksiä";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Etsitään päivityksiä…";
+"bradipo %@ is available" = "bradipo %@ on saatavilla";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Käytössä on versio %@. Kun appi avataan uudelleen, ajastin alkaa alusta ja toistaiseksi keskeytetyt muistutukset jatkuvat. Määräaikainen keskeytys pysyy voimassa.";
+"Install and Relaunch" = "Asenna ja avaa uudelleen";
+"Installing bradipo %@…" = "Asennetaan bradipon versiota %@…";
+"bradipo is up to date" = "bradipo on ajan tasalla";
+"You have version %@." = "Käytössä on versio %@.";
+"OK" = "OK";
+"Update installed" = "Päivitys asennettu";
+"Quit bradipo and open it again. %@" = "Lopeta bradipo ja avaa se uudelleen. %@";
+"Couldn’t update bradipo" = "bradipon päivitys epäonnistui";
+"Open Releases Page" = "Avaa julkaisusivu";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub palautti HTTP-tilakoodin %@. Yritä myöhemmin uudelleen.";
+"The latest release has an unexpected tag, “%@”." = "Uusimmalla julkaisulla on odottamaton tunniste ”%@”.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "bradipo %@ on saatavilla. Asenna se julkaisusivulta.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "Tätä bradipon kopiota ei voida korvata. Lopeta appi. Kopioi se Finderissa kansioon, jota voit muokata, esimerkiksi kotikansiosi Apit-kansioon. Avaa uusi kopio.";
+"The download is incomplete or damaged." = "Ladattu tiedosto on keskeneräinen tai vioittunut.";
+"The downloaded archive couldn’t be extracted." = "Ladattua arkistoa ei voitu purkaa.";
+"The downloaded app’s code signature isn’t valid." = "Ladatun apin koodiallekirjoitus ei kelpaa.";
+"The downloaded app isn’t the expected version of bradipo." = "Ladattu appi ei ole odotettu bradipon versio.";
+"The update requires macOS %@ or later." = "Päivitys vaatii macOS-version %@ tai uudemman.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ on jo asennettu. Lopeta bradipo ja avaa se uudelleen.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS esti bradipoa korvaamasta itseään: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS esti bradipoa korvaamasta itseään: %@. Varmista kohdassa Järjestelmäasetukset > Tietosuoja ja suojaus > Appien hallinta, että bradipolla on lupa.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "Avaamista sisäänkirjauduttaessa ei voitu muuttaa";
+"Open Login Items…" = "Avaa kirjautumiskohteet…";

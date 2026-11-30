@@ -1,0 +1,294 @@
+/* The menu of the countdown in the menu bar */
+
+"Work interval" = "Arbejdsinterval";
+"Short break" = "Kort pause";
+"Long break" = "Lang pause";
+"Short break snoozed" = "Kort pause udsat";
+"Long break snoozed" = "Lang pause udsat";
+"%@ · %@ left" = "%@ · %@ tilbage";
+"Short break due · %@" = "Tid til en kort pause · %@";
+"Long break due · %@" = "Tid til en lang pause · %@";
+"Paused · Mac is away" = "Sat på pause · Mac er ikke i brug";
+"Camera in use" = "Kameraet er i brug";
+"Mic in use" = "Mikrofonen er i brug";
+"%@ is using the mic" = "%@ bruger mikrofonen";
+"%@ is in front" = "%@ er forrest";
+"Outside working hours" = "Uden for arbejdstid";
+"Outside working hours · Back at %@" = "Uden for arbejdstid · Tilbage kl. %@";
+"Outside working hours · Back tomorrow at %@" = "Uden for arbejdstid · Tilbage i morgen kl. %@";
+"Outside working hours · Back %@ at %@" = "Uden for arbejdstid · Tilbage %@ kl. %@";
+"Outside working hours · Back %@ at %@ (date)" = "Uden for arbejdstid · Tilbage %@ kl. %@";
+"Reminders paused" = "Påmindelser sat på pause";
+"Reminders paused until %@" = "Påmindelser sat på pause indtil kl. %@";
+"Reminders paused until tomorrow at %@" = "Påmindelser sat på pause indtil i morgen kl. %@";
+"Reminders paused until %@ at %@" = "Påmindelser sat på pause indtil %@ kl. %@";
+"Reminders paused until %@ at %@ (date)" = "Påmindelser sat på pause indtil %@ kl. %@";
+"Resume Reminders" = "Genoptag påmindelser";
+"Pause Reminders" = "Sæt påmindelser på pause";
+"For 30 Minutes" = "I 30 minutter";
+"For 1 Hour" = "I 1 time";
+"For 2 Hours" = "I 2 timer";
+"For 4 Hours" = "I 4 timer";
+"Until…" = "Indtil…";
+"Indefinitely" = "På ubestemt tid";
+"Take a Short Break" = "Hold en kort pause";
+"Take a Long Break" = "Hold en lang pause";
+"Stop Short Break" = "Afslut kort pause";
+"Stop Long Break" = "Afslut lang pause";
+"Long break next" = "Næste pause er lang";
+"Starts a new cycle" = "Starter en ny cyklus";
+"Snooze Short Break" = "Udsæt kort pause";
+"Snooze Long Break" = "Udsæt lang pause";
+"Back in %@" = "Tilbage om %@";
+"Waits for working hours" = "Venter på arbejdstidens start";
+"Snooze Short Break For" = "Udsæt kort pause med";
+"Snooze Long Break For" = "Udsæt lang pause med";
+"Restart Timer" = "Genstart timeren";
+"Settings…" = "Indstillinger…";
+"Quit bradipo" = "Slut bradipo";
+"Starting work interval" = "Arbejdsintervallet starter";
+"starting work interval" = "arbejdsintervallet starter";
+"%@ remaining" = "%@ tilbage";
+"Pause reminders until" = "Sæt påmindelser på pause indtil";
+"Pause" = "Sæt på pause";
+"Cancel" = "Annuller";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "Kort pause slut";
+"Long break over" = "Lang pause slut";
+
+/* The banner during a break */
+
+"Break reminder" = "Pausepåmindelse";
+"Drag an edge or corner to resize. Drag the center to move." = "Træk i en kant eller et hjørne for at ændre størrelsen. Træk i midten for at flytte banneret.";
+"Snooze %@" = "Udsæt %@";
+"Snooze" = "Udsæt";
+"Stop" = "Afslut";
+"Snooze for another length" = "Vælg en anden udsættelse";
+"Snooze for" = "Udsæt med";
+"End short break" = "Afslut kort pause";
+"End long break" = "Afslut lang pause";
+"Snooze for %@" = "Udsæt med %@";
+"Snooze until working hours" = "Udsæt til arbejdstidens start";
+
+/* Lengths */
+
+"%@ sec" = "%@ sek.";
+"%@ min" = "%@ min.";
+"%@ min %@ sec" = "%@ min. %@ sek.";
+"min" = "min.";
+"sec" = "sek.";
+"Enter a length from 0:01 to 99:59." = "Skriv en varighed fra 0:01 til 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Gå en tur rundt i rummet";
+"Look into the distance and blink slowly" = "Se ud i det fjerne og blink langsomt";
+"March in place at a comfortable pace" = "Gå på stedet i et behageligt tempo";
+"Lift one knee at a time while seated" = "Løft ét knæ ad gangen, mens du sidder ned";
+"Take an easy walk away from your desk" = "Gå en rolig tur væk fra skrivebordet";
+"Walk down the hall and back" = "Gå en tur ned ad gangen og tilbage";
+"Head outside for a short walk" = "Gå udenfor en lille tur";
+"Move your arms and legs to a favorite song" = "Bevæg arme og ben til en af dine yndlingssange";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Boble";
+"Crystal" = "Krystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Hop";
+"Mezzo" = "Mezzo";
+"Pebble" = "Småsten";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "Indstillinger";
+"Search" = "Søg";
+"Rhythm" = "Rytme";
+"Working Hours" = "Arbejdstid";
+"Break Screen" = "Pauseskærm";
+"Sounds" = "Lyde";
+"Automation" = "Automatisering";
+"Meetings" = "Møder";
+"Apps" = "Apps";
+"General" = "Generelt";
+
+/* The settings, and the line under some of them */
+
+"Short break length" = "Længde på kort pause";
+"Long breaks" = "Lange pauser";
+"Turn off to take only short breaks." = "Slå fra for kun at holde korte pauser.";
+"Long break length" = "Længde på lang pause";
+"Short breaks before a long break" = "Korte pauser før en lang pause";
+"Snooze length" = "Udsættelsens længde";
+"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "En udsat pause tæller ikke med. Efter udsættelsen kommer en pause af samme type.";
+"Remind only during working hours" = "Mind kun om pauser i arbejdstiden";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Uden for arbejdstid starter ingen pauser, og nedtællingen venter med hele tiden tilbage.";
+"Days and hours" = "Dage og tider";
+"Show the break banner" = "Vis pausebanneret";
+"Without it, a break shows only the border glow." = "Uden banneret lyser kun skærmens kant under pausen.";
+"Banner size and position" = "Bannerets størrelse og placering";
+"Drag the banner during a break to move or resize it." = "Træk i banneret under en pause for at flytte det eller ændre dets størrelse.";
+"Short break phrases" = "Tekster til korte pauser";
+"One per line. Each short break shows one of them at random in the banner." = "Én pr. linje. Ved hver kort pause viser banneret en tilfældig tekst fra listen.";
+"Long break phrases" = "Tekster til lange pauser";
+"One per line. Each long break shows one of them at random in the banner." = "Én pr. linje. Ved hver lang pause viser banneret en tilfældig tekst fra listen.";
+"Accent color" = "Accentfarve";
+"Colors the border glow and the banner." = "Bestemmer farven på kantlyset og banneret.";
+"Border glow intensity" = "Kantlysets styrke";
+"Previews on every display while you drag. At 0% the border disappears." = "Vises på alle skærme, mens du trækker. Ved 0 % forsvinder kanten.";
+"Show breaks in screen sharing" = "Vis pauser ved skærmdeling";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Gælder også optagelser og skærmbilleder. Nogle optagelsesapps kan vise pauserne alligevel.";
+"Play a sound when a break starts" = "Afspil en lyd, når en pause starter";
+"Not when you start the break yourself." = "Ikke når du selv starter pausen.";
+"Play a sound when a break ends" = "Afspil en lyd, når en pause slutter";
+"Only after a break that runs its full length." = "Kun efter en pause, der har varet den fulde tid.";
+"Run a script when a break starts" = "Kør et script, når en pause starter";
+"Run a script when a break ends" = "Kør et script, når en pause slutter";
+"Run a shortcut when a break starts" = "Kør en genvej, når en pause starter";
+"Run a shortcut when a break ends" = "Kør en genvej, når en pause slutter";
+"Also when you start the break yourself." = "Også når du selv starter pausen.";
+"Also when you stop or snooze the break, or time away ends it." = "Også når du afslutter eller udsætter pausen, eller når den slutter, mens du er væk.";
+"Defer breaks during meetings" = "Udsæt pauser under møder";
+"A break that comes due waits while another app uses the microphone." = "En planlagt pause venter, mens en anden app bruger mikrofonen.";
+"Camera holds breaks" = "Udsæt pauser, når kameraet er i brug";
+"Turn off to let only the microphone hold breaks." = "Slå fra, hvis kun mikrofonen skal udsætte pauser.";
+"Ignored apps" = "Ignorerede apps";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "En ignoreret app kan bruge mikrofonen uden at udsætte pauser. Undtagelsen gælder ikke kameraet.";
+"Apps that hold breaks" = "Apps, der udsætter pauser";
+"A break that comes due waits while one of them is in front." = "En planlagt pause venter, mens en af dem er forrest.";
+"Launch at login" = "Åbn ved login";
+"Show the countdown in the menu bar" = "Vis nedtællingen på menulinjen";
+"Without it, the sloth takes its place. Near a break means the minute before it." = "Ellers vises dovendyret. Lige før en pause betyder minuttet inden den starter.";
+"Version" = "Version";
+"Updates" = "Opdateringer";
+"bradipo never checks on its own." = "bradipo søger aldrig automatisk.";
+"Source code" = "Kildekode";
+
+/* The controls of the settings */
+
+"Custom" = "Tilpasset";
+"%@, minutes" = "%@, minutter";
+"%@, seconds" = "%@, sekunder";
+"Day off" = "Fridag";
+"Add hours to %@" = "Tilføj arbejdstid: %@";
+"Add hours" = "Tilføj arbejdstid";
+"%@, block %@, start" = "%@, blok %@, start";
+"%@, block %@, end" = "%@, blok %@, slut";
+"Remove %@ block %@" = "Fjern blok %2$@ for %1$@";
+"Remove these hours" = "Fjern dette tidsrum";
+"to" = "til";
+"Lasts 24 hours." = "Varer 24 timer.";
+"Ends the next day." = "Slutter næste dag.";
+"Reset on All Displays" = "Nulstil på alle skærme";
+"Restore Mist Blue" = "Gendan tågeblå";
+"%@, sound" = "%@, lyd";
+"Choose…" = "Vælg…";
+"%@, choose a file" = "%@, vælg et arkiv";
+"%@, remove the file" = "%@, fjern arkivet";
+"Remove the file" = "Fjern arkivet";
+"Choose" = "Vælg";
+"The file is missing." = "Arkivet mangler.";
+"The file isn't executable. Run chmod +x on it in Terminal." = "Arkivet kan ikke køres. Kør chmod +x på det i Terminal.";
+"%@, shortcut" = "%@, genvej";
+"None" = "Ingen";
+"The shortcut is missing." = "Genvejen mangler.";
+"Add App…" = "Tilføj app…";
+"Add App to %@" = "Føj app til %@";
+"Add" = "Tilføj";
+"Using the microphone" = "Bruger mikrofonen";
+"No apps are using the microphone" = "Ingen apps bruger mikrofonen";
+"Approve in System Settings…" = "Godkend i Systemindstillinger…";
+"Always" = "Altid";
+"Near and during breaks" = "Lige før og under pauser";
+"Never" = "Aldrig";
+"Check for Updates…" = "Søg efter opdateringer…";
+"Commit" = "Commit";
+
+/* Other words that find a setting in a search of Settings */
+
+"Long break after" = "Lang pause efter";
+"Long break frequency" = "Hyppighed af lange pauser";
+"Postpone" = "Udsæt";
+"Delay" = "Forsink";
+"Later" = "Senere";
+"Schedule" = "Tidsplan";
+"Blocks" = "Blokke";
+"Start" = "Start";
+"End" = "Slut";
+"Time" = "Tid";
+"Weekdays" = "Hverdage";
+"Weekends" = "Weekender";
+"Banner text" = "Bannertekst";
+"Message" = "Besked";
+"Suggestions" = "Forslag";
+"Ideas" = "Idéer";
+"Exercises" = "Øvelser";
+"Default color" = "Standardfarve";
+"Play Sound When Breaks Start" = "Afspil lyd ved pausestart";
+"Play Sound When Breaks End" = "Afspil lyd ved pauseslut";
+"Shell" = "Shell";
+"Command" = "Kommando";
+"Program" = "Program";
+"Executable" = "Eksekverbart arkiv";
+"Hook" = "Hook";
+"Shortcuts" = "Genveje";
+"Siri Shortcuts" = "Siri-genveje";
+"Automator" = "Automator";
+"Microphone" = "Mikrofon";
+"Camera" = "Kamera";
+"Desk View" = "Visning af skrivebord";
+"Virtual camera" = "Virtuelt kamera";
+"Webcam" = "Webkamera";
+"Microphone only" = "Kun mikrofon";
+"Add App" = "Tilføj app";
+"Games" = "Spil";
+"In front" = "Forrest";
+"Icon" = "Symbol";
+"Sloth" = "Dovendyr";
+"Hide" = "Skjul";
+"About bradipo" = "Om bradipo";
+"Check for Updates" = "Søg efter opdateringer";
+"GitHub" = "GitHub";
+
+/* Updates */
+
+"Checking for Updates…" = "Søger efter opdateringer…";
+"bradipo %@ is available" = "bradipo %@ er tilgængelig";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Du har version %@. Når appen åbner igen, starter timeren forfra, og påmindelser sat på pause på ubestemt tid genoptages. En tidsbestemt pause fortsætter.";
+"Install and Relaunch" = "Installer og åbn igen";
+"Installing bradipo %@…" = "Installerer bradipo %@…";
+"bradipo is up to date" = "bradipo er ajour";
+"You have version %@." = "Du har version %@.";
+"OK" = "OK";
+"Update installed" = "Opdateringen er installeret";
+"Quit bradipo and open it again. %@" = "Slut bradipo, og åbn appen igen. %@";
+"Couldn’t update bradipo" = "bradipo kunne ikke opdateres";
+"Open Releases Page" = "Åbn siden med udgivelser";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub svarede med HTTP-status %@. Prøv igen senere.";
+"The latest release has an unexpected tag, “%@”." = "Den nyeste udgivelse har et uventet tag: ”%@”.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "bradipo %@ er tilgængelig, men skal installeres fra siden med udgivelser.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "Denne kopi af bradipo kan ikke erstattes. Slut appen, og brug Finder til at kopiere den til en mappe, du kan ændre, f.eks. Apps i din hjemmemappe. Åbn derefter den nye kopi.";
+"The download is incomplete or damaged." = "Det hentede arkiv er ufuldstændigt eller beskadiget.";
+"The downloaded archive couldn’t be extracted." = "Det hentede arkiv kunne ikke pakkes ud.";
+"The downloaded app’s code signature isn’t valid." = "Den hentede apps kodesignatur er ugyldig.";
+"The downloaded app isn’t the expected version of bradipo." = "Den hentede app er ikke den forventede version af bradipo.";
+"The update requires macOS %@ or later." = "Opdateringen kræver macOS %@ eller en nyere version.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ er allerede installeret. Slut bradipo, og åbn appen igen.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS tillod ikke bradipo at erstatte sig selv: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS tillod ikke bradipo at erstatte sig selv: %@. Kontrollér, at bradipo har tilladelse under Systemindstillinger > Anonymitet & sikkerhed > Appadministration.";
+
+/* Launch at login */
+
+"Couldn’t change Launch at Login" = "Kunne ikke ændre Åbn ved login";
+"Open Login Items…" = "Åbn Loginemner…";
