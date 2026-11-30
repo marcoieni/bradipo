@@ -5,7 +5,7 @@
 <section class="mac-hero" id="mac-top" aria-labelledby="mac-heading">
   <div class="mac-copy">
     <h1 id="mac-heading">Your Mac’s<br><em>pause button.</em></h1>
-    <p>A little sloth lives in your menu bar. Every 20 minutes, it reminds you to look up, stretch, or take a short walk.</p>
+    <p>A little sloth reminds you to look up or stretch. When your mic or camera is busy on a call, <a class="meeting-link" href="#meeting-detection">meeting detection</a> holds your next break.</p>
     <div class="mac-actions"><a class="mac-install" href="#install">Install for Mac</a><a class="mac-link" href="https://github.com/marcoieni/bradipo">View source</a></div>
     <p class="mac-platform">Free and open source · macOS 26+ · Apple silicon</p>
   </div>
@@ -13,13 +13,21 @@
     <div class="mac-screen" data-mode="break">
       <div class="mac-ridge ridge-one"></div><div class="mac-ridge ridge-two"></div><div class="mac-ridge ridge-three"></div>
       <div class="mac-menubar"><span class="mac-finder">Finder</span><span class="mac-files">File&nbsp;&nbsp; Edit&nbsp;&nbsp; View</span><span class="mac-tray"><img src="../../assets/menu-sloth.svg" width="17" height="17" alt="Bradipo in the menu bar"><span>Tue 9:20</span></span></div>
-      <div class="mac-popover" hidden>
-        <strong>Work interval · 4:47 left</strong><span>Take a Short Break</span><span>Take a Long Break</span><span>Pause Reminders</span>
+      <div class="mac-popover" data-preview="work" hidden>
+        <strong>Work interval · 4:47 left</strong><span>Pause Reminders</span><span>Take a Short Break</span><span>Take a Long Break</span>
       </div>
-      <div class="mac-break-card"><img src="../../assets/sloth.svg" alt="" width="50" height="50"><span>Look into the distance<br>and blink slowly</span></div>
+      <div class="mac-popover" data-preview="meeting" hidden>
+        <strong>Short break due · Discord is using the mic</strong>
+        <span>Pause Reminders</span><span class="held-action">Take a Short Break</span><span class="held-action">Take a Long Break</span>
+      </div>
+      <div class="mac-break-card" data-preview="break"><img src="../../assets/sloth.svg" alt="" width="50" height="50"><span>Look into the distance<br>and blink slowly</span></div>
     </div>
     <figcaption class="mac-caption"><span>Menu bar preview</span>
-      <div class="mac-toggle" role="group" aria-label="Preview state" hidden><button type="button" data-mode="work" aria-pressed="false">Work</button><button type="button" data-mode="break" aria-pressed="true">Break</button></div>
+      <div class="mac-toggle" role="group" aria-label="Preview state" hidden>
+        <button type="button" data-mode="work" aria-pressed="false">Work</button>
+        <button type="button" data-mode="meeting" aria-pressed="false">Meeting</button>
+        <button type="button" data-mode="break" aria-pressed="true">Break</button>
+      </div>
     </figcaption>
   </figure>
 </section>

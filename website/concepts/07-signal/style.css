@@ -56,7 +56,7 @@
   .sg-hero { grid-template-columns: minmax(0,1fr) minmax(0,.66fr); gap: 0; align-items: start; padding-block: 2rem; }
   .sg-statement { display: contents; }
   .sg-category { grid-column: 1/-1; }
-  .sg-statement h1 { grid-column: 1; font-size: clamp(4.5rem,16.3vw,6.8rem); margin-block: .2rem 1.4rem; }
+  .sg-statement h1 { grid-column: 1; font-size: clamp(4.25rem,16.3vw,6.8rem); margin-block: .2rem 1.4rem; }
   .sg-graphic { margin-bottom: 1.1rem; grid-column: 2; grid-row: 2; align-self: center; margin-left: -.1rem; }
   .sg-intro { grid-column: 1/-1; max-width: 28rem; margin-bottom: 1.3rem; }
   .sg-get { grid-column: 1/-1; justify-self: start; }

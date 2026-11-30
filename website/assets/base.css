@@ -16,6 +16,11 @@ button, summary { cursor: pointer; }
 .feature { border-top: 1px solid var(--line); padding-block: 1.5rem 0; }
 .feature h3 { font: 600 1.25rem/1.2 var(--body-font); margin: .25rem 0 .7rem; }
 .feature p { margin: 0; color: var(--muted); }
+p a.meeting-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; }
+#meeting-detection { scroll-margin-block-start: 1.5rem; }
+.meeting-settings { margin-top: .9rem; }
+.meeting-settings summary { width: fit-content; font-weight: 600; }
+.meeting-settings[open] summary { margin-bottom: .6rem; }
 .table-scroll { overflow: auto; overscroll-behavior-x: contain; }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: .99rem; }
 th, td { padding: .87rem clamp(.65rem,1.5vw,1.3rem); border-bottom: 1px solid var(--line); vertical-align: top; }

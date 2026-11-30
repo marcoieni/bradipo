@@ -6,8 +6,9 @@ switcher.addEventListener("click", event => {
   if (!button) return;
   const mode = button.dataset.mode;
   desktop.dataset.mode = mode;
-  desktop.querySelector(".mac-break-card").hidden = mode === "work";
-  desktop.querySelector(".mac-popover").hidden = mode === "break";
+  for (const panel of desktop.querySelectorAll("[data-preview]")) {
+    panel.hidden = panel.dataset.preview !== mode;
+  }
   for (const option of switcher.querySelectorAll("button")) {
     option.setAttribute("aria-pressed", String(option === button));
   }
