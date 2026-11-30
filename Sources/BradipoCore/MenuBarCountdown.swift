@@ -8,6 +8,8 @@ public enum MenuBarCountdown: String, CaseIterable, Sendable {
     case nearBreaks
     case never
 
+    public static let `default` = Self.never
+
     /// How many seconds before a break `nearBreaks` brings the countdown in, which then reads 1:00. The app wakes for
     /// that moment rather than ticking every second before it (see `BreakTimer.timeUntilNextTick`).
     static let nearBreaksLead = 60
@@ -15,7 +17,7 @@ public enum MenuBarCountdown: String, CaseIterable, Sendable {
     /// The choice that a saved raw value stands for. Nothing saved is the default, and so is text that isn't a
     /// choice, as a preference edited by hand can hold.
     public init(saved: String?) {
-        self = saved.flatMap(Self.init(rawValue:)) ?? .always
+        self = saved.flatMap(Self.init(rawValue:)) ?? .default
     }
 
     /// What Settings calls the choice, in the language of `locale`.

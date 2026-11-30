@@ -1087,7 +1087,7 @@ private struct LoginToggle: View {
 
 private struct MenuBarCountdownPicker: View {
     let apply: () -> Void
-    @AppStorage(DefaultsKey.menuBarCountdown) private var saved = MenuBarCountdown.always
+    @AppStorage(DefaultsKey.menuBarCountdown) private var saved = MenuBarCountdown.default
 
     var body: some View {
         LabeledContent {

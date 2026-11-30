@@ -47,6 +47,6 @@ enum DefaultsKey {
     /// The `Date` at which a timed pause ends. Absent while there's none, as it is while reminders are paused
     /// indefinitely, which a relaunch resumes.
     static let pauseEnd = "pauseEnd"
-    /// The raw value of `MenuBarCountdown`. Absent until a choice is made, which leaves the countdown always shown.
+    /// The raw value of `MenuBarCountdown`. Absent until a choice is made.
     static let menuBarCountdown = "menuBarCountdown"
 }

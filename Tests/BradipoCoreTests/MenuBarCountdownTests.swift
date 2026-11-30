@@ -9,14 +9,13 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
     return timer
 }
 
-@Test func untilSomeoneChoosesTheCountdownAlwaysShows() {
-    // Nothing is saved before the first choice.
-    #expect(MenuBarCountdown(saved: nil) == .always)
-    #expect(MenuBarCountdown.always.isShown(for: workInterval(left: 15 * 60)))
+@Test func untilSomeoneChoosesTheMenuBarShowsTheSloth() {
+    let countdown = MenuBarCountdown(saved: nil)
+    #expect(countdown == .never)
+    #expect(!countdown.isShown(for: workInterval(left: 15 * 60)))
 }
 
 @Test func alwaysKeepsTheCountdownWhateverHoldsItAndDuringABreak() {
-    // Someone who never touched the setting mustn't find the sloth in the countdown's place.
     var paused = workInterval(left: 15 * 60)
     paused.setManuallyPaused(true, at: 5 * 60)
     #expect(paused.pauseReason == .manual)
@@ -57,8 +56,8 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
 
 @Test func savedTextThatIsNotAChoiceReadsAsTheDefault() {
     // A preference edited by hand can hold anything.
-    #expect(MenuBarCountdown(saved: "sometimes") == .always)
-    #expect(MenuBarCountdown(saved: "") == .always)
+    #expect(MenuBarCountdown(saved: "sometimes") == .never)
+    #expect(MenuBarCountdown(saved: "") == .never)
 }
 
 @Test func nearBreaksTheCountdownShowsFromAMinuteBeforeABreak() {
