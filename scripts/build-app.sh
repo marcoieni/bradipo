@@ -15,7 +15,10 @@ commit=
 if [ -e .git ]; then
     commit=$(git rev-parse --verify 'HEAD^{commit}')
 fi
-swift build -c release --product bradipo
+# Pass the SDK to Clang when linking so AppKit can enable behavior for apps built
+# with that SDK. Otherwise SwiftPM records the deployment target as the SDK too.
+swift build -c release --product bradipo \
+    -Xswiftc -Xclang-linker -Xswiftc "-isysroot$(xcrun --sdk macosx --show-sdk-path)"
 bin_dir=$(swift build -c release --show-bin-path)
 app=.build/bradipo.app
 contents="$app/Contents"
