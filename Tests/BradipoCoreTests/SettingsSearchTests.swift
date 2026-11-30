@@ -75,6 +75,26 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(titles(matching: "ＧＬＯＷ", in: ["Border glow intensity"]) == ["Border glow intensity"])
 }
 
+@Test func aHalfwidthVoicingMarkPrefersTheVoicedKana() {
+    let hits = SettingsSearch.search("ｶﾞ", in: ["ｶｾｯﾄ", "ｶﾞﾗｽ"], locale: Locale(identifier: "ja")) { $0 }
+    #expect(hits.map(\.item) == ["ｶﾞﾗｽ", "ｶｾｯﾄ"])
+}
+
+@Test func aHalfwidthBannerQueryFindsTheDisplayedJapaneseTitle() throws {
+    let japanese = Locale(identifier: "ja")
+    let results = SettingsSearch.results(for: "ﾊﾞﾅｰ", in: japanese)
+    let banner = try #require(results.settings.first { $0.place.setting == .bannerPlacement })
+    let title = banner.place.title(in: japanese)
+    #expect(banner.matches.map { String(title[$0]) } == ["バナー"])
+    #expect(SettingsSearch.results(for: "ﾊﾞﾅｰのサイズと位置", in: japanese).preview == banner.place)
+}
+
+@Test func aWidthFoldedHangulMatchHighlightsOnlyTheMatchingDisplayedLetter() {
+    // Width folding joins these two halfwidth jamo into one Swift Character.
+    #expect(highlights(of: "ﾡ", in: "ﾡￂ") == ["ﾡ"])
+    #expect(highlights(of: "ￂ", in: "ﾡￂ") == ["ￂ"])
+}
+
 @Test func searchFindsSectionWordsWithoutSpaces() {
     // A section is only offered for a word prefix. "Screen" and "time" both follow another word in these titles.
     let japanese = SettingsSearch.results(for: "画面", in: Locale(identifier: "ja"))
@@ -142,6 +162,102 @@ private func highlights(of query: String, in title: String) -> [String]? {
 @Test func searchFindsTheAppListsByTheirButton() {
     // Someone looking to add an app that isn't open or using the microphone looks for what the button says.
     #expect(SettingsSearch.results(for: "add app").settings.map(\.place.setting) == [.ignoredApps, .appsHoldingBreaks])
+}
+
+@Test func searchFindsTheWordsAndPunctuationOnButtons() {
+    #expect(SettingsSearch.results(for: "Check for Updates…").settings.map(\.place.setting) == [.updates])
+    #expect(SettingsSearch.results(for: "Add App…").settings.map(\.place.setting) == [.ignoredApps, .appsHoldingBreaks])
+    // In Filipino, the script row's button and the file panel's confirmation use different words.
+    let filipino = Locale(identifier: "fil")
+    #expect(SettingsSearch.results(for: "Pumili…", in: filipino).settings.map(\.place.setting) == [.startScript, .endScript])
+    #expect(SettingsSearch.results(for: "Piliin", in: filipino).settings.map(\.place.setting) == [.startScript, .endScript])
+}
+
+@Test func aCompleteSwedishTitleShowsTheCorrectBreakLength() throws {
+    // Accent folding also finds “lång” in “Längd”, so both length settings match every word.
+    let title = "Längd på lång paus"
+    let found = SettingsSearch.results(for: title, in: Locale(identifier: "sv"))
+    #expect(found.preview?.setting == .longBreakLength)
+    let first = try #require(found.settings.first)
+    #expect(first.place.setting == .longBreakLength)
+    #expect(first.matches.map { String(title[$0]) } == [title])
+}
+
+@Test func aSwedishLongBreakSearchPrefersWordsWithTheTypedAccent() throws {
+    let swedish = Locale(identifier: "sv")
+    let found = SettingsSearch.results(for: "lång paus", in: swedish)
+    #expect(found.preview?.setting == .longBreaks)
+    let length = try #require(found.settings.first { $0.place.setting == .longBreakLength })
+    let title = length.place.title(in: swedish)
+    #expect(length.matches.map { String(title[$0]) } == ["lång", "paus"])
+    // The accent-folded match in “Längd på kort paus” is still available below the long-break settings.
+    #expect(found.settings.contains { $0.place.setting == .shortBreakLength })
+}
+
+@Test func aCompleteBengaliSettingTitlePreviewsAheadOfAPartialSection() {
+    let found = SettingsSearch.results(for: "কাজের সময়", in: Locale(identifier: "bn"))
+    #expect(found.preview?.setting == .workInterval)
+    #expect(found.sections.first?.place.section == .workingHours)
+}
+
+@Test func vietnameseAccentsChooseTheBestPreviewAcrossGroups() {
+    let vietnamese = Locale(identifier: "vi")
+    let code = SettingsSearch.results(for: "Mã", in: vietnamese)
+    // The Break Screen section, “Màn hình nghỉ”, matches only after removing the accents.
+    #expect(code.sections.first?.place.section == .breakScreen)
+    #expect(code.preview?.setting == .sourceCode)
+    // With the section's own accent, its word start wins instead.
+    #expect(SettingsSearch.results(for: "Mà", in: vietnamese).preview == .init(section: .breakScreen))
+}
+
+@Test func omittingAccentsKeepsTheUsualWordStartOrder() {
+    let french = Locale(identifier: "fr")
+    #expect(SettingsSearch.results(for: "re", in: french).preview == .init(section: .meetings))
+    #expect(SettingsSearch.results(for: "pe", in: french).preview?.setting == .workInterval)
+    // The typed letter also begins the longer first character of the Marathi Apps title.
+    #expect(SettingsSearch.results(for: "अ", in: Locale(identifier: "mr")).preview == .init(section: .apps))
+}
+
+@Test func aMalayalamMatchInsideAConjunctHighlightsTheWholeCharacter() throws {
+    let title = "സ്ക്രീൻ"
+    let hit = try #require(SettingsSearch.search("കാ", in: [title], locale: Locale(identifier: "ml"),
+                                                 title: { $0 }).first)
+    #expect(!hit.startsWords)
+    #expect(hit.matches.map { String(title[$0]) } == ["സ്ക്രീ"])
+}
+
+@Test func aTeluguSearchCanPassAConjunctToReachTheNextWord() throws {
+    let title = "స్క్రీన్ కాగితం"
+    let hit = try #require(SettingsSearch.search("కా", in: [title], locale: Locale(identifier: "te"),
+                                                 title: { $0 }).first)
+    #expect(hit.startsWords)
+    #expect(hit.matches.map { String(title[$0]) } == ["కా"])
+}
+
+@Test func aKannadaPartialMatchAdvancesPastItsFirstCharacter() throws {
+    let title = "ಶಾರ್ಟ್‌ಕಟ್"
+    let hit = try #require(SettingsSearch.search("ಟ", in: [title], locale: Locale(identifier: "kn"),
+                                                 title: { $0 }).first)
+    // The first ಟ is followed by a virama and a zero-width non-joiner in the same Swift Character.
+    #expect(hit.matches.map { String(title[$0]) } == ["ಟ್\u{200C}"])
+}
+
+@Test func whitespaceBetweenTitleWordsPreservesThePreviewAndHighlight() throws {
+    let swedish = Locale(identifier: "sv")
+    let found = SettingsSearch.results(for: "  Längd  på\tlång paus ", in: swedish)
+    #expect(found.preview?.setting == .longBreakLength)
+    let first = try #require(found.settings.first)
+    let title = first.place.title(in: swedish)
+    #expect(first.matches.map { String(title[$0]) } == ["Längd på lång paus"])
+
+    let bengali = SettingsSearch.results(for: "কাজের  সময়", in: Locale(identifier: "bn"))
+    #expect(bengali.preview?.setting == .workInterval)
+}
+
+@Test func theFilipinoWorkIntervalAndWorkingHoursHaveDistinctSearches() {
+    let filipino = Locale(identifier: "fil")
+    #expect(SettingsSearch.results(for: "Tagal ng trabaho", in: filipino).preview?.setting == .workInterval)
+    #expect(SettingsSearch.results(for: "Oras ng trabaho", in: filipino).preview == .init(section: .workingHours))
 }
 
 @Test func searchFindsTheWorkingHoursAsASchedule() {

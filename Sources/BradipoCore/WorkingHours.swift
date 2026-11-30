@@ -159,9 +159,11 @@ extension WorkingHours: RawRepresentable {
         let days = (try? JSONSerialization.jsonObject(with: Data(rawValue.utf8))) as? [Any] ?? []
         for (index, day) in days.prefix(7).enumerated() {
             week[index] = (day as? [Any] ?? []).compactMap { block in
-                // A number with a fraction, or one too large for an `Int`, makes the cast fail too.
-                guard let times = block as? [Int], times.count == 2 else { return nil }
-                return Block(start: ScheduleLimits.timeOfDay(times[0]), end: ScheduleLimits.timeOfDay(times[1]))
+                // JSON booleans also bridge to Int as 0 and 1. A block needs two actual numbers.
+                guard let times = block as? [NSNumber], times.count == 2,
+                      times.allSatisfy({ CFGetTypeID($0) != CFBooleanGetTypeID() }),
+                      let start = times[0] as? Int, let end = times[1] as? Int else { return nil }
+                return Block(start: ScheduleLimits.timeOfDay(start), end: ScheduleLimits.timeOfDay(end))
             }
         }
         if blockCount == 0 { self = .default }
@@ -175,7 +177,7 @@ extension Calendar {
     ///
     /// `Calendar.date(bySettingHour:…)` can't stand in: for a time the clocks skip, it can answer with a moment on
     /// a later day, such as the Monday after Lord Howe Island's clocks jump from 2:00 to 2:30 on a Sunday.
-    func firstMoment(showing seconds: Int, onDayOf day: Date) -> Date? {
+    func firstMoment(showing seconds: Int, fraction: TimeInterval = 0, onDayOf day: Date) -> Date? {
         guard let dayInterval = dateInterval(of: .day, for: day) else { return nil }
         let target = TimeInterval(seconds)
         var from = dayInterval.start
@@ -185,10 +187,13 @@ extension Calendar {
             // `nextDaylightSavingTimeTransition` reports any change of offset, such as a time zone's new standard time.
             let clock = dateComponents([.hour, .minute, .second], from: from)
             let shown = TimeInterval((clock.hour ?? 0) * 3600 + (clock.minute ?? 0) * 60 + (clock.second ?? 0))
-            let moment = from.addingTimeInterval(max(0, target - shown))
+            if target < shown { return from }
+            let moment = from.addingTimeInterval(target - shown)
             // Not `change <= moment`: `Date`'s `<=` is new in macOS 27.2, and CI tests on an older macOS.
             guard let change = timeZone.nextDaylightSavingTimeTransition(after: from), !(change > moment) else {
-                return min(moment, dayInterval.end)
+                // Resolve the whole second first: rounding its fraction onto a clock change mustn't move it
+                // into a repeated hour. A second skipped by a jump has no fraction to add.
+                return min(moment.addingTimeInterval(fraction), dayInterval.end)
             }
             from = change
         }
