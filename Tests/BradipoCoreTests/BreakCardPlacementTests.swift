@@ -39,7 +39,7 @@ struct BreakCardPlacementTests {
         BreakCardPlacement(displayID: display, visibleFrame: screen, cardSize: size, defaults: defaults)
     }
 
-    /// A card that says a phrase, where the title card is the 200 by 60 one above.
+    /// A card on the built-in display whose phrase gives it a natural size other than `size`.
     private func phraseCard(_ cardSize: CGSize, on screen: CGRect) -> BreakCardPlacement {
         BreakCardPlacement(displayID: "built-in", visibleFrame: screen, cardSize: cardSize, defaults: defaults)
     }
@@ -146,7 +146,7 @@ struct BreakCardPlacementTests {
         // Moving leaves the scale at one. Each phrase fills its natural width a quarter of the way across.
         #expect(phraseCard(CGSize(width: 500, height: 60), on: screen).savedFrame
             == CGRect(x: 125, y: 270, width: 500, height: 60))
-        // Nor does a shorter phrase float in them.
+        // So does a shorter phrase's card.
         #expect(phraseCard(CGSize(width: 150, height: 60), on: screen).savedFrame
             == CGRect(x: 212.5, y: 270, width: 150, height: 60))
     }
@@ -156,7 +156,8 @@ struct BreakCardPlacementTests {
         let phrase = phraseCard(CGSize(width: 500, height: 60), on: screen)
         #expect(phrase.move(to: CGPoint(x: 125, y: 270)) == CGPoint(x: 125, y: 270))
 
-        // The phrase's 500 points of width weren't what was saved, so the title card doesn't float in them.
+        // The move saved a scale of one rather than the phrase's 500 points, so the 200 by 60 card is its natural
+        // size a quarter of the way across, and so is a shorter phrase's card.
         #expect(placement("built-in", on: screen).savedFrame == CGRect(x: 200, y: 270, width: 200, height: 60))
         #expect(phraseCard(CGSize(width: 150, height: 60), on: screen).savedFrame
             == CGRect(x: 212.5, y: 270, width: 150, height: 60))
@@ -169,8 +170,8 @@ struct BreakCardPlacementTests {
         let enlarged = title.resize(title.savedFrame, from: .topRight, by: CGVector(dx: 200, dy: 60))
         #expect(enlarged.size == CGSize(width: 400, height: 120))
 
-        // A phrase's card is twice its own size then, rather than fitted into the title card's 400 points,
-        // which would draw a long phrase smaller than the break's name.
+        // That saves a scale of two, so a phrase's card is twice its own natural size too. Fitting it into the
+        // 400 points the drag left would draw a long phrase smaller than the break's name.
         #expect(phraseCard(CGSize(width: 300, height: 60), on: screen).savedFrame.size == CGSize(width: 600, height: 120))
         #expect(phraseCard(CGSize(width: 150, height: 60), on: screen).savedFrame.size == CGSize(width: 300, height: 120))
     }
@@ -202,11 +203,11 @@ struct BreakCardPlacementTests {
 
     @Test func aCardThatShowsAPhraseStaysReadableAndOnTheScreen() {
         let screen = CGRect(x: 0, y: 0, width: 1000, height: 600)
-        // The title card shrunk as far as it goes, to three quarters of its size.
+        // A scale of three quarters, as far as a card shrinks, makes a 400 by 60 phrase's card 300 by 45.
         defaults.set([0.5, 0.5, 0.75, 0.75], forKey: "breakCardPlacement.built-in")
         #expect(phraseCard(CGSize(width: 400, height: 60), on: screen).savedFrame.size == CGSize(width: 300, height: 45))
 
-        // The title card three times as wide. A phrase's card would be 1200 points wide at that scale, on a
+        // Three times the natural width. A 400-point phrase's card would be 1200 points wide at that scale, on a
         // screen of 1000.
         defaults.set([0.5, 0.5, 3.0, 1.0], forKey: "breakCardPlacement.built-in")
         #expect(phraseCard(CGSize(width: 400, height: 60), on: screen).savedFrame
@@ -215,7 +216,8 @@ struct BreakCardPlacementTests {
 
     @Test func aPhraseCardFittedToTheScreenKeepsItsScaleAndPlaceWhenMoved() {
         let screen = CGRect(x: 0, y: 0, width: 1000, height: 600)
-        // The title card's right edge dragged as far as it goes: three times as wide, at the right of the screen.
+        // The 200 by 60 card's right edge dragged as far as it goes: three times its natural width, at the right of
+        // the screen.
         let title = placement("built-in", on: screen)
         #expect(title.resize(title.savedFrame, from: .right, by: CGVector(dx: 400, dy: 0))
             == CGRect(x: 400, y: 22, width: 600, height: 60))
@@ -228,8 +230,8 @@ struct BreakCardPlacementTests {
         #expect(phraseCard(CGSize(width: 400, height: 60), on: screen).savedFrame
             == CGRect(x: 0, y: 405, width: 1000, height: 60))
         // The 1000 points it was fitted to aren't the scale it was dragged to, and filling the screen's width, it
-        // had no place across to save. So the title card is still three times as wide, at the right, and so is a
-        // shorter phrase's card.
+        // had no place across to save. So the 200 by 60 card is still three times its natural width, at the right,
+        // and so is a shorter phrase's card.
         #expect(placement("built-in", on: screen).savedFrame == CGRect(x: 400, y: 405, width: 600, height: 60))
         #expect(phraseCard(CGSize(width: 150, height: 60), on: screen).savedFrame
             == CGRect(x: 550, y: 405, width: 450, height: 60))
@@ -237,16 +239,16 @@ struct BreakCardPlacementTests {
 
     @Test func aPhraseCardFittedToTheScreenKeepsItsWidthScaleAndPlaceWhenACornerIsDraggedStraightUp() {
         let screen = CGRect(x: 0, y: 0, width: 1000, height: 600)
-        // The title card three times as wide, three quarters of the way across, makes a 400-point phrase's card
-        // 1200 wide, fitted to the screen's 1000.
+        // Three times the natural width, three quarters of the way across, makes a 400-point phrase's card 1200
+        // wide, fitted to the screen's 1000.
         defaults.set([0.75, 0.5, 3.0, 1.0], forKey: "breakCardPlacement.built-in")
         let phrase = phraseCard(CGSize(width: 400, height: 60), on: screen)
         let taller = phrase.resize(phrase.savedFrame, from: .topRight, by: CGVector(dx: 0, dy: 30))
         #expect(taller == CGRect(x: 0, y: 270, width: 1000, height: 90))
 
         // The drag left the width as it was, so the width keeps its scale rather than the one the screen left it.
-        // Filling the screen's width, the card had no place across to save, so the title card keeps its own. The
-        // height is saved as the drag made it.
+        // Filling the screen's width, the card had no place across to save, so the 200 by 60 card stays three
+        // quarters of the way across. The drag made the height one and a half times the natural height.
         let title = placement("built-in", on: screen).savedFrame
         #expect(title.minX == 300)
         #expect(title.size == CGSize(width: 600, height: 90))
@@ -254,20 +256,21 @@ struct BreakCardPlacementTests {
 
     @Test func aPhraseCardFittedToTheScreenKeepsItsScaleWhenPushedAgainstTheScreenEdge() {
         let screen = CGRect(x: 0, y: 0, width: 1000, height: 600)
-        // The title card three times as wide makes a 400-point phrase's card 1200 wide, fitted to the screen's 1000.
+        // Three times the natural width makes a 400-point phrase's card 1200 wide, fitted to the screen's 1000.
         defaults.set([0.5, 0.5, 3.0, 1.0], forKey: "breakCardPlacement.built-in")
         let phrase = phraseCard(CGSize(width: 400, height: 60), on: screen)
         // The right edge is already at the screen's edge, so the card can't grow.
         let pushed = phrase.resize(phrase.savedFrame, from: .right, by: CGVector(dx: 50, dy: 0))
         #expect(pushed == CGRect(x: 0, y: 270, width: 1000, height: 60))
 
-        // Trying to make it wider didn't make it narrower: the title card is still three times as wide.
+        // Trying to make it wider didn't make it narrower: the scale is still three times the natural width, so the
+        // 200 by 60 card is 600 points wide.
         #expect(placement("built-in", on: screen).savedFrame.size == CGSize(width: 600, height: 60))
     }
 
-    @Test func aPhraseCardTooWideForTheScreenMovedBeforeAnyResizeLeavesTheTitleCardItsSize() {
+    @Test func aPhraseCardTooWideForTheScreenMovedBeforeAnyResizeKeepsTheScaleAtOne() {
         let screen = CGRect(x: 0, y: 0, width: 1000, height: 600)
-        // A card that doesn't fit on the screen even at its natural size, six times as wide as the title card.
+        // A phrase's card that doesn't fit on the screen even at its natural size, 1200 points wide.
         let phrase = phraseCard(CGSize(width: 1200, height: 60), on: screen)
         #expect(phrase.move(to: CGPoint(x: 0, y: 135)) == CGPoint(x: 0, y: 135))
 
@@ -277,15 +280,16 @@ struct BreakCardPlacementTests {
 
     @Test func aPhraseCardWithLessThanAPointOfRoomAcrossKeepsItsPlaceWhenMoved() {
         let screen = CGRect(x: 0, y: 0, width: 1000, height: 600)
-        // A title card dragged to 499.75 points wide, at the right of the screen. A 400-point phrase's card, twice
-        // the title card's natural 200 points, is then 999.5 wide, with half a point of room across.
+        // 2.49875 times the natural width, at the right of the screen, makes a 400-point phrase's card 999.5 wide,
+        // with half a point of room across.
         defaults.set([1.0, 0.5, 2.49875, 1.0], forKey: "breakCardPlacement.built-in")
         let phrase = phraseCard(CGSize(width: 400, height: 60), on: screen)
         #expect(phrase.savedFrame.matches(CGRect(x: 0.5, y: 270, width: 999.5, height: 60)))
         // Moved up, and a quarter point to the left: halfway across its room.
         #expect(phrase.move(to: CGPoint(x: 0.25, y: 405)) == CGPoint(x: 0.25, y: 405))
 
-        // Half a point of room is too little to place a card by: the title card stays at the right.
+        // Half a point of room is too little to place a card by, so the place stays at the right. The scale stays
+        // too, which makes the 200 by 60 card 499.75 points wide.
         #expect(placement("built-in", on: screen).savedFrame.matches(CGRect(x: 500.25, y: 405,
                                                                            width: 499.75, height: 60)))
     }
