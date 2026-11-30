@@ -4,6 +4,12 @@ import Foundation
 public enum SettingsSearch {
     private static let comparison: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]
 
+    private enum MatchRank: Int, Comparable {
+        case partial, foldedWordStart, wordStart
+
+        static func < (lhs: Self, rhs: Self) -> Bool { lhs.rawValue < rhs.rawValue }
+    }
+
     /// A place in the window: a section, or one setting in its section.
     public struct Place: Hashable, Sendable {
         public let section: SettingsSection
@@ -80,36 +86,37 @@ public enum SettingsSearch {
     /// that matched.
     ///
     /// Items whose title has a word starting with each word of the query come first, as someone looking for
-    /// "in" more likely means "interval" than "login". Otherwise the items keep their order.
+    /// "in" more likely means "interval" than "login". Word starts that preserve the query's accents come before
+    /// those found only by folding them. Ties keep their original order.
     public static func search<Item>(_ query: String, in items: [Item], locale: Locale = .interface, title: (Item) -> String,
                                     keywords: (Item) -> [String] = { _ in [] })
         -> [(item: Item, matches: [Range<String.Index>], startsWords: Bool)] {
         let words = query.split(whereSeparator: \.isWhitespace)
         guard !words.isEmpty else { return [] }
-        var found: [(item: Item, matches: [Range<String.Index>], startsWords: Bool)] = []
+        var found: [(item: Item, matches: [Range<String.Index>], rank: MatchRank)] = []
         for item in items {
             let title = title(item)
             var matches: [Range<String.Index>] = []
-            var startsWords = true
+            var rank = MatchRank.wordStart
             let everyWordFound = words.allSatisfy { word in
                 if let match = range(of: word, in: title, locale: locale) {
                     matches.append(match.range)
-                    startsWords = startsWords && match.startsWord
+                    rank = min(rank, match.rank)
                     return true
                 }
-                startsWords = false
+                rank = .partial
                 return keywords(item).contains { range(of: word, in: $0, locale: locale) != nil }
             }
-            if everyWordFound { found.append((item, matches, startsWords)) }
+            if everyWordFound { found.append((item, matches, rank)) }
         }
-        return found.filter(\.startsWords) + found.filter { !$0.startsWords }
+        return found.sorted { $0.rank > $1.rank }.map { ($0.item, $0.matches, $0.rank != .partial) }
     }
 
-    /// The first place a word of the query starts a word of the text, or else the first place it occurs at all. The
+    /// The first place a word starts with the query's spelling, then a folded word start, then any occurrence. The
     /// straight apostrophe that a keyboard types finds the typographic one of a title, as in "all’inizio", and the
     /// other way round.
     private static func range(of word: Substring, in text: String, locale: Locale)
-        -> (range: Range<String.Index>, startsWord: Bool)? {
+        -> (range: Range<String.Index>, rank: MatchRank)? {
         let searched = text.replacingOccurrences(of: "’", with: "'")
         let word = word.replacingOccurrences(of: "’", with: "'")
         // Each apostrophe is one UTF-16 unit, so a range of `searched` has the same UTF-16 offsets in the text.
@@ -128,15 +135,21 @@ public enum SettingsSearch {
             return starts
         }()
         var first: Range<String.Index>?
+        var foldedStart: Range<String.Index>?
         var rest = searched.startIndex..<searched.endIndex
         while let found = searched.range(of: word, options: comparison, range: rest, locale: locale) {
             if found.lowerBound == searched.startIndex || !searched[searched.index(before: found.lowerBound)].isLetter
                 || wordStarts.contains(found.lowerBound) {
-                return (inText(found), true)
+                if searched[found].compare(word, options: comparison.subtracting(.diacriticInsensitive),
+                                           locale: locale) == .orderedSame {
+                    return (inText(found), .wordStart)
+                }
+                foldedStart = foldedStart ?? found
             }
             first = first ?? found
             rest = searched.index(after: found.lowerBound)..<searched.endIndex
         }
-        return first.map { (inText($0), false) }
+        if let foldedStart { return (inText(foldedStart), .foldedWordStart) }
+        return first.map { (inText($0), .partial) }
     }
 }

@@ -163,6 +163,17 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(first.matches.map { String(title[$0]) } == [title])
 }
 
+@Test func aSwedishLongBreakSearchPrefersWordsWithTheTypedAccent() throws {
+    let swedish = Locale(identifier: "sv")
+    let found = SettingsSearch.results(for: "lång paus", in: swedish)
+    #expect(found.preview?.setting == .longBreaks)
+    let length = try #require(found.settings.first { $0.place.setting == .longBreakLength })
+    let title = length.place.title(in: swedish)
+    #expect(length.matches.map { String(title[$0]) } == ["lång", "paus"])
+    // The accent-folded match in “Längd på kort paus” is still available below the long-break settings.
+    #expect(found.settings.contains { $0.place.setting == .shortBreakLength })
+}
+
 @Test func aCompleteBengaliSettingTitlePreviewsAheadOfAPartialSection() {
     let found = SettingsSearch.results(for: "কাজের সময়", in: Locale(identifier: "bn"))
     #expect(found.preview?.setting == .workInterval)
