@@ -199,7 +199,7 @@ struct BreakCardPlacementTests {
 
         // The next break with a phrase this long gets the frame the drag left.
         #expect(phraseCard(CGSize(width: 300, height: 60), on: screen).savedFrame == resized)
-        // That saves one and a half times the natural width and five thirds of the natural height, so the 200 by 60
+        // The drag saved one and a half times the natural width and five thirds of the natural height, so the 200 by 60
         // card is 300 by 100.
         #expect(placement("built-in", on: screen).savedFrame.size == CGSize(width: 300, height: 100))
     }
