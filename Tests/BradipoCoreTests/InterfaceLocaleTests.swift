@@ -93,7 +93,7 @@ private func whenFriday(from date: Date, in locale: Locale) -> DayAndTime {
     #expect(whenFriday(from: tenDaysBefore, in: locale).day == .date("January 15"))
 }
 
-// On macOS 27.0, which CI runs, this time comes out as "9:00 PM". bradipo needs macOS 27.2.1, where it's "21:00".
+// On macOS 27.0, which CI runs, this time comes out as "9:00 PM". On macOS 27.2.1 it comes out as "21:00".
 @Test(.enabled(if: ProcessInfo.processInfo.isOperatingSystemAtLeast(
     OperatingSystemVersion(majorVersion: 27, minorVersion: 2, patchVersion: 1))))
 func aClockThatComesFromTheLanguageCarriesOver() {

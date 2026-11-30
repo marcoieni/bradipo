@@ -152,7 +152,7 @@ Links can only run these actions. They can't change settings or quit bradipo, an
 
 ### Install
 
-bradipo requires macOS 27.2.1 or later. To install the latest release, run this in Terminal:
+bradipo runs on macOS 26 or later. Releases through 0.1.2 require macOS 27.2.1 or later. Release builds are for Apple silicon. To install the latest release, run this in Terminal:
 
 ```sh
 curl -fL https://github.com/marcoieni/bradipo/releases/latest/download/bradipo.tar.gz -o "$TMPDIR/bradipo.tar.gz" &&
@@ -193,7 +193,7 @@ If your copy came from anywhere else, move it to the Trash and download it again
 
 ### Build and run
 
-Requires macOS 27.2.1 or later and Swift 6.4 from Xcode or the Command Line Tools. The app uses Apple frameworks and builds without downloading any packages.
+Building requires a Mac with Swift 6.4 from Xcode or the Command Line Tools. The app uses Apple frameworks and builds without downloading any packages.
 
 ```sh
 ./scripts/build-app.sh
