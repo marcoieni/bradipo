@@ -619,11 +619,14 @@ private struct BreakCard: View {
             if let naturalSize {
                 GeometryReader { area in
                     let scale = min(area.size.width / naturalSize.width, area.size.height / naturalSize.height)
+                    // Font widths needn't change in proportion to their point size. Keep the phrase wrapping
+                    // within the scaled row, even if it would now fit on one line at the wider phrase limit.
                     label(scale: scale)
+                        .frame(width: naturalSize.width * scale)
                         .frame(width: area.size.width, height: area.size.height)
                 }
             } else {
-                label(scale: 1)
+                label(scale: 1).fixedSize()
             }
         }
         .background {
@@ -670,7 +673,8 @@ private struct BreakCard: View {
         return countdown.phrase == countdown.timer.breakKind.title() ? remaining : "\(countdown.phrase), \(remaining)"
     }
 
-    /// Lay out the label at its displayed size so text and symbols render at the screen's resolution.
+    /// Draws text and symbols at their displayed size so they stay sharp as the banner grows.
+    /// - Parameter scale: The displayed size as a multiple of the label's natural size.
     private func label(scale: CGFloat) -> some View {
         HStack(spacing: 12 * scale) {
             if let sloth = Self.sloth {
@@ -705,11 +709,11 @@ private struct BreakCard: View {
             Text(verbatim: countdown.timer.formattedBreakTime)
                 .font(.system(size: 14 * scale, weight: .medium, design: .monospaced))
                 .foregroundStyle(accent.countdown)
+                .fixedSize()
         }
         .padding(.leading, (Self.sloth == nil ? 20 : 8) * scale)
         .padding(.trailing, 20 * scale)
         .frame(height: 58 * scale)
-        .fixedSize()
     }
 
     private func buttons(scale: CGFloat) -> some View {
@@ -746,6 +750,8 @@ private struct BreakCard: View {
                 .overlay { Capsule().strokeBorder(cream.opacity(increasesContrast ? 1 : 0.26), lineWidth: scale) }
         }
         .font(.system(size: 13 * scale, weight: .semibold, design: .rounded))
+        .lineLimit(1)
+        .minimumScaleFactor(0.75)
     }
 
     /// Whether Increase Contrast is on, which makes the buttons' edges solid and lights up the one at the pointer.
