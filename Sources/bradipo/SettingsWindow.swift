@@ -18,7 +18,7 @@ struct SettingsHost {
 @MainActor
 final class SettingsWindow: NSWindow {
     init(host: SettingsHost) {
-        super.init(contentRect: .zero, styleMask: [.titled, .closable, .fullSizeContentView],
+        super.init(contentRect: .zero, styleMask: [.titled, .closable, .resizable, .fullSizeContentView],
                    backing: .buffered, defer: true)
         isReleasedWhenClosed = false
         let content = NSHostingController(rootView: SettingsView(host: host))
