@@ -174,6 +174,10 @@
 "Updates" = "Обновявания";
 "bradipo never checks on its own." = "bradipo проверява за обновявания само по ваша заявка.";
 "Source code" = "Изходен код";
+"Reset all settings" = "Нулиране на всички настройки";
+"Restore Defaults" = "Възстанови по подразбиране";
+"Restore all settings to their defaults?" = "Да се възстановят ли стойностите по подразбиране на всички настройки?";
+"Your custom schedules, break phrases, and automation choices will be cleared." = "Персонализираните ви графици, послания за почивки и настройки за автоматизация ще бъдат изчистени.";
 
 /* The controls of the settings */
 

@@ -174,6 +174,10 @@
 "Updates" = "업데이트";
 "bradipo never checks on its own." = "bradipo는 업데이트를 자동으로 확인하지 않습니다.";
 "Source code" = "소스 코드";
+"Reset all settings" = "모든 설정 재설정";
+"Restore Defaults" = "기본값 복원";
+"Restore all settings to their defaults?" = "모든 설정을 기본값으로 복원할까요?";
+"Your custom schedules, break phrases, and automation choices will be cleared." = "사용자 지정 일정, 휴식 문구 및 자동화 선택 사항이 지워집니다.";
 
 /* The controls of the settings */
 

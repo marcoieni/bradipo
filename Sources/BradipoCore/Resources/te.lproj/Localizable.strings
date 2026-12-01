@@ -174,6 +174,10 @@
 "Updates" = "అప్‌డేట్‌లు";
 "bradipo never checks on its own." = "bradipo దానంతట అదే అప్‌డేట్‌ల కోసం చూడదు.";
 "Source code" = "సోర్స్ కోడ్";
+"Reset all settings" = "అన్ని సెట్టింగ్‌లను రీసెట్ చేయి";
+"Restore Defaults" = "డిఫాల్ట్‌లను పునరుద్ధరించు";
+"Restore all settings to their defaults?" = "అన్ని సెట్టింగ్‌లను వాటి డిఫాల్ట్ విలువలకు మార్చాలా?";
+"Your custom schedules, break phrases, and automation choices will be cleared." = "మీ అనుకూల షెడ్యూల్‌లు, విరామ వాక్యాలు మరియు ఆటోమేషన్ కోసం మీరు ఎంచుకున్న ఎంపికలు తీసివేయబడతాయి.";
 
 /* The controls of the settings */
 

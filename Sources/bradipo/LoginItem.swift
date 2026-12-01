@@ -21,13 +21,15 @@ final class LoginItem {
         // The switch can show a status older than a change made in System Settings.
         // Then the login item may already be as asked, and flipping it would do the opposite.
         refresh()
-        guard enabled != (status == .enabled) else { return }
         defer { refresh() }
         do {
             guard enabled else {
+                // A registration awaiting approval can still be enabled later in System Settings.
+                guard status == .enabled || status == .requiresApproval else { return }
                 try service.unregister()
                 return
             }
+            guard status != .enabled else { return }
             if status != .requiresApproval {
                 try service.register()
             }

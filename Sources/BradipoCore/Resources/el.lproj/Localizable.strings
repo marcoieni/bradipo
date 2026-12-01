@@ -174,6 +174,10 @@
 "Updates" = "Ενημερώσεις";
 "bradipo never checks on its own." = "Το bradipo δεν ελέγχει ποτέ αυτόματα για ενημερώσεις.";
 "Source code" = "Πηγαίος κώδικας";
+"Reset all settings" = "Επαναφορά όλων των ρυθμίσεων";
+"Restore Defaults" = "Επαναφορά προεπιλογών";
+"Restore all settings to their defaults?" = "Να επανέλθουν όλες οι ρυθμίσεις στις προεπιλεγμένες τιμές τους;";
+"Your custom schedules, break phrases, and automation choices will be cleared." = "Τα προσαρμοσμένα προγράμματα, οι φράσεις διαλειμμάτων και οι επιλογές αυτοματισμών σας θα διαγραφούν.";
 
 /* The controls of the settings */
 

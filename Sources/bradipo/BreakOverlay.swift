@@ -73,8 +73,9 @@ final class BreakOverlay: NSObject {
         updatePanels()
     }
 
-    /// Applies the saved banner and screen-sharing settings to a break or preview that's on screen.
+    /// Applies the saved glow, banner and screen-sharing settings to a break or preview that's on screen.
     func applySettings() {
+        intensity.value = BorderGlowIntensity.savedValue
         updatePanels()
         for panel in glows + banners { panel.sharingType = sharingType }
     }
@@ -83,6 +84,7 @@ final class BreakOverlay: NSObject {
         guard value != intensity.value else { return }
         let wasOff = intensity.value == 0
         intensity.value = value
+        UserDefaults.standard.set(value, forKey: DefaultsKey.borderGlowIntensity)
         if wasOff || value == 0 { updatePanels() }
         // The slider tracks the mouse in a nested run loop. Flush the other
         // windows' SwiftUI layout and layer updates before the next drag event.

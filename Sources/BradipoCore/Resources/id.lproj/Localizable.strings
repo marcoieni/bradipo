@@ -174,6 +174,10 @@
 "Updates" = "Pembaruan";
 "bradipo never checks on its own." = "bradipo tidak pernah memeriksa pembaruan secara otomatis.";
 "Source code" = "Kode sumber";
+"Reset all settings" = "Atur ulang semua pengaturan";
+"Restore Defaults" = "Pulihkan Pengaturan Default";
+"Restore all settings to their defaults?" = "Pulihkan semua pengaturan ke nilai default?";
+"Your custom schedules, break phrases, and automation choices will be cleared." = "Jadwal khusus, pesan istirahat, dan pilihan automasi Anda akan dihapus.";
 
 /* The controls of the settings */
 
