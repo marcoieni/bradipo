@@ -66,6 +66,9 @@ public enum UpdateInstaller {
         guard try run("/usr/bin/codesign", "--verify", "--strict", update.path) else {
             throw UpdateError.invalidSignature
         }
+        // The signature covers the program's bytes but not its execute permissions.
+        guard let executable = Bundle(url: update)?.executableURL,
+              FileManager.default.isExecutableFile(atPath: executable.path) else { throw UpdateError.damagedDownload }
         let info = try Info(of: update)
         let installed = try Info(of: app)
         guard info.identifier == installed.identifier, Version(info.version) == version else {

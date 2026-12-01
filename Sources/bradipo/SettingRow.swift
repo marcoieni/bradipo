@@ -993,9 +993,10 @@ private struct AppList: View {
         .onAppear(perform: refresh)
         .onReceive(windowFocus) { _ in refresh() }
         .onChange(of: isEnabled) { refresh() }
-        ForEach(candidatesFirst ? apps.candidates + apps.chosen : apps.chosen + apps.candidates, id: \.self) { app in
-            AppToggle(app: app, detail: apps.candidates.contains(app) ? candidateDetail : nil, chosen: $chosen,
-                      onChange: refresh)
+        // Keep this snapshot while switches are used, so a second click reaches the same app even if it closed.
+        // Reopening the list, returning to the window, or adding an app refreshes the groups.
+        ForEach(candidatesFirst ? apps.candidates + apps.chosen : apps.chosen + apps.candidates, id: \.id) { app in
+            AppToggle(app: app, detail: apps.candidates.contains(app) ? candidateDetail : nil, chosen: $chosen)
         }
         if let emptyText, isEnabled && apps.candidates.isEmpty && apps.chosen.isEmpty {
             Text(emptyText)
@@ -1039,13 +1040,10 @@ private struct AppToggle: View {
     let detail: String?
     /// The chosen apps, as names by identifier.
     @Binding var chosen: [String: String]
-    /// Called after a change, for the list to move the app between the chosen apps and the ones to choose from.
-    let onChange: () -> Void
 
     var body: some View {
         Toggle(isOn: Binding { chosen[app.id] != nil } set: { isChosen in
             chosen[app.id] = isChosen ? app.name : nil
-            onChange()
         }) {
             Label {
                 RowLabel(title: app.name, detail: detail)

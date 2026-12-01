@@ -1,3 +1,5 @@
+import Foundation
+
 /// Where the settings window is, and where its search takes it.
 ///
 /// Typing only previews: the best match shows at once, and emptying the query goes back to the section chosen
@@ -9,11 +11,18 @@ public struct SettingsNavigation: Sendable {
     private var home = SettingsSection.rhythm
     /// What the query finds. Nil while there's no search.
     private var results: SettingsSearch.Results?
+    private var search: SettingsSearch?
     public var query = "" {
         didSet {
             // The search field reports its text again a moment after typing stops, which mustn't undo a choice.
             guard query != oldValue else { return }
-            results = query.allSatisfy(\.isWhitespace) ? nil : SettingsSearch.results(for: query)
+            if query.allSatisfy(\.isWhitespace) {
+                results = nil
+            } else {
+                let locale = Locale.interface
+                if search?.locale != locale { search = SettingsSearch(in: locale) }
+                results = search?.results(for: query)
+            }
             selection = results == nil ? .init(section: home) : results?.preview ?? selection
         }
     }

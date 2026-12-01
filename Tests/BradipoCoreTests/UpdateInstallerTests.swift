@@ -9,6 +9,7 @@ final class UpdateInstallerTests {
         var version = "0.2.0"
         var minimumSystemVersion = "1.0"
         var versionAfterSigning: String?
+        var executablePermissions = 0o755
 
         func build(in folder: URL) throws -> URL {
             let app = folder.appending(path: "bradipo.app")
@@ -18,7 +19,7 @@ final class UpdateInstallerTests {
             // codesign signs a script through extended attributes, which the archive leaves out.
             let binary = try Data(contentsOf: URL(filePath: "/usr/bin/true"))
             #expect(FileManager.default.createFile(atPath: executable.path, contents: binary,
-                                                   attributes: [.posixPermissions: 0o755]))
+                                                   attributes: [.posixPermissions: executablePermissions]))
             try writeInfo(version: version, to: app)
             try run("/usr/bin/codesign", "--force", "--sign", "-", app.path)
             if let versionAfterSigning { try writeInfo(version: versionAfterSigning, to: app) }
@@ -77,6 +78,8 @@ final class UpdateInstallerTests {
         (App(version: "0.1.9"), .wrongApp),
         (App(minimumSystemVersion: "999.0"), .requiresMacOS("999.0")),
         (App(version: "0.1.9", versionAfterSigning: "0.2.0"), .invalidSignature),
+        // The signature covers the executable's contents but not its execute permissions.
+        (App(executablePermissions: 0o644), .damagedDownload),
     ])
     func unsuitableAppIsRejected(update: App, error: UpdateError) throws {
         try expectRejection(error) { try install(archive(update)) }

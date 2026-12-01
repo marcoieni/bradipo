@@ -12,10 +12,10 @@ let tickDate = moment("2026-11-30T14:00:00+01:00")
 /// A time it's compared with is written `as TimeInterval` when it's a product such as `15 * 60`: `#expect` would
 /// otherwise compute it as an `Int`, which never equals the optional `TimeInterval`.
 func timeUntilNextTick(of timer: BreakTimer, countdown: MenuBarCountdown, menuIsOpen: Bool = false,
-                       voiceOverIsRunning: Bool = false, at date: Date = tickDate,
+                       voiceOverIsRunning: Bool = false, showsBreakBanner: Bool = true, at date: Date = tickDate,
                        boundary: Date? = nil) -> TimeInterval? {
     timer.timeUntilNextTick(menuBarCountdown: countdown, menuIsOpen: menuIsOpen, voiceOverIsRunning: voiceOverIsRunning,
-                            at: date, nextWorkingHoursBoundary: boundary)
+                            showsBreakBanner: showsBreakBanner, at: date, nextWorkingHoursBoundary: boundary)
 }
 
 /// The 20-minute work interval that bradipo starts with, when `seconds` of it are left.
@@ -42,6 +42,26 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
     timer.tick(at: 5.25, activity: .active)
     // The banner counts down whatever the menu bar shows: from 0:15 to 0:14 in three quarters of a second.
     #expect(timeUntilNextTick(of: timer, countdown: .never) == 0.75)
+}
+
+@Test func aBreakWithItsCountdownHiddenSleepsUntilItFinishes() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 5 * 60, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.tick(at: 5.25, activity: .active)
+    #expect(timeUntilNextTick(of: timer, countdown: .never, showsBreakBanner: false) == 294.75)
+    #expect(timer.tick(at: 300, activity: .active) == .finished)
+}
+
+@Test func aBreakWithItsBannerHiddenTicksForOtherCountdowns() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 5 * 60, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    // Sample partway through a second to check when each countdown needs its next update.
+    timer.tick(at: 130.25, activity: .active)
+    #expect(timer.formattedRemainingTime == "2:50")
+    #expect(timeUntilNextTick(of: timer, countdown: .never, menuIsOpen: true, showsBreakBanner: false) == 0.75)
+    #expect(timeUntilNextTick(of: timer, countdown: .never, voiceOverIsRunning: true, showsBreakBanner: false) == 0.75)
+    #expect(timeUntilNextTick(of: timer, countdown: .always, showsBreakBanner: false) == 0.75)
+    #expect(timeUntilNextTick(of: timer, countdown: .nearBreaks, showsBreakBanner: false) == 0.75)
 }
 
 @Test func neverTheOpenMenuTicksWithEachSecondOfItsFirstLine() {

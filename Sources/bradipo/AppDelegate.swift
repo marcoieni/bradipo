@@ -485,7 +485,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // usual wakes. A sleeping Mac holds the timer back, and waking ticks, which ends a pause that's over.
         guard let delay = clock.timeUntilNextTick(
             menuBarCountdown: menuBarCountdown, menuIsOpen: isOpeningOrTrackingMenu,
-            voiceOverIsRunning: NSWorkspace.shared.isVoiceOverEnabled, at: date, nextWorkingHoursBoundary: boundary
+            voiceOverIsRunning: NSWorkspace.shared.isVoiceOverEnabled,
+            showsBreakBanner: defaults.bool(forKey: DefaultsKey.showBreakBanner), at: date,
+            nextWorkingHoursBoundary: boundary
         ) else {
             timer = nil
             return

@@ -44,6 +44,7 @@ jobs:
               rm -rf "$TMPDIR/bradipo.app" &&
               tar -xzf "$TMPDIR/bradipo.tar.gz" -C "$TMPDIR" &&
               codesign --verify --strict "$TMPDIR/bradipo.app" &&
+              test -x "$TMPDIR/bradipo.app/Contents/MacOS/bradipo" &&
               rm -rf /Applications/bradipo.app &&
               mv "$TMPDIR/bradipo.app" /Applications
           }
@@ -60,8 +61,13 @@ jobs:
           tar -xzf .build/bradipo.tar.gz -C "$RUNNER_TEMP/damaged"
           rm "$RUNNER_TEMP/damaged/bradipo.app/Contents/Resources/Sloth.svg"
           tar --no-mac-metadata --no-xattrs -czf "$RUNNER_TEMP/damaged.tar.gz" -C "$RUNNER_TEMP/damaged" bradipo.app
+          # Removing the execute bit keeps the signature valid but prevents launch.
+          mkdir "$RUNNER_TEMP/nonexecutable"
+          tar -xzf .build/bradipo.tar.gz -C "$RUNNER_TEMP/nonexecutable"
+          chmod -x "$RUNNER_TEMP/nonexecutable/bradipo.app/Contents/MacOS/bradipo"
+          tar --no-mac-metadata --no-xattrs -czf "$RUNNER_TEMP/nonexecutable.tar.gz" -C "$RUNNER_TEMP/nonexecutable" bradipo.app
           : > "$RUNNER_TEMP/empty.tar.gz"
-          for archive in truncated damaged empty; do
+          for archive in truncated damaged nonexecutable empty; do
             # A valid copy left by an earlier run mustn't be installed instead.
             ditto /Applications/bradipo.app "$TMPDIR/bradipo.app"
             if install_from "file://$RUNNER_TEMP/$archive.tar.gz"; then

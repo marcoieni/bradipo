@@ -39,7 +39,9 @@ public struct Release: Sendable {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         let response = try decoder.decode(Response.self, from: json)
-        guard response.tagName.hasPrefix("v"), let version = Version(response.tagName.dropFirst()) else {
+        // Release tags always have three unsigned components, even though macOS versions can omit trailing zeros.
+        guard let tag = response.tagName.wholeMatch(of: /v([0-9]+\.[0-9]+\.[0-9]+)/),
+              let version = Version(tag.1) else {
             throw UpdateError.unexpectedTag(response.tagName)
         }
         self.version = version
