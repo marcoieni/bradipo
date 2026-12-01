@@ -619,7 +619,7 @@ private struct BreakCard: View {
             if let naturalSize {
                 GeometryReader { area in
                     let scale = min(area.size.width / naturalSize.width, area.size.height / naturalSize.height)
-                    label(scale: scale).scaleEffect(scale)
+                    label(scale: scale)
                         .frame(width: area.size.width, height: area.size.height)
                 }
             } else {
@@ -670,19 +670,15 @@ private struct BreakCard: View {
         return countdown.phrase == countdown.timer.breakKind.title() ? remaining : "\(countdown.phrase), \(remaining)"
     }
 
-    /// - Parameter scale: How much larger than its natural size the card shows the label.
+    /// Lay out the label at its displayed size so text and symbols render at the screen's resolution.
     private func label(scale: CGFloat) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 12 * scale) {
             if let sloth = Self.sloth {
                 Image(nsImage: sloth)
                     .resizable()
                     .scaledToFit()
-                    // SwiftUI draws a vector image once, at the size it's laid out at, and scales the pixels with the
-                    // card, which would blur the sloth in an enlarged card. So the sloth is laid out at the size it's
-                    // shown at, and scaled back to its 36 points of the label.
                     .frame(width: 36 * scale, height: 36 * scale)
-                    .scaleEffect(scale > 0 ? 1 / scale : 1)
-                    .frame(width: 42, height: 42)
+                    .frame(width: 42 * scale, height: 42 * scale)
                     .background(sky, in: Circle())
             }
             // The buttons take the phrase's place once the pointer has moved onto the banner. The banner is as wide
@@ -693,49 +689,50 @@ private struct BreakCard: View {
                 // shrink its text to fit. So a phrase wider than this goes on to a second line, which the banner
                 // is tall enough for, and ends in an ellipsis if it's longer still. A line takes about 60 Latin
                 // letters, and fewer of wider characters.
-                WidthLimit(width: 480) {
+                WidthLimit(width: 480 * scale) {
                     Text(verbatim: countdown.phrase)
-                        .font(.system(size: 16, weight: .semibold, design: .rounded))
+                        .font(.system(size: 16 * scale, weight: .semibold, design: .rounded))
                         .foregroundStyle(cream)
                         .lineLimit(2)
                 }
                 .opacity(pointer.state.isOver ? 0 : 1)
-                buttons.opacity(pointer.state.isOver ? 1 : 0)
+                buttons(scale: scale).opacity(pointer.state.isOver ? 1 : 0)
             }
             .animation(.easeOut(duration: 0.18), value: pointer.state.isOver)
             Rectangle()
                 .fill(accent.divider.opacity(0.40))
-                .frame(width: 1, height: 18)
+                .frame(width: scale, height: 18 * scale)
             Text(verbatim: countdown.timer.formattedBreakTime)
-                .font(.system(size: 14, weight: .medium, design: .monospaced))
+                .font(.system(size: 14 * scale, weight: .medium, design: .monospaced))
                 .foregroundStyle(accent.countdown)
         }
-        .padding(.leading, Self.sloth == nil ? 20 : 8)
-        .padding(.trailing, 20)
-        .frame(height: 58)
+        .padding(.leading, (Self.sloth == nil ? 20 : 8) * scale)
+        .padding(.trailing, 20 * scale)
+        .frame(height: 58 * scale)
         .fixedSize()
     }
 
-    private var buttons: some View {
-        HStack(spacing: 6) {
+    private func buttons(scale: CGFloat) -> some View {
+        HStack(spacing: 6 * scale) {
             HStack(spacing: 0) {
-                button(.snooze) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "zzz").font(.system(size: 11, weight: .bold))
+                button(.snooze, scale: scale) {
+                    HStack(spacing: 6 * scale) {
+                        Image(systemName: "zzz").font(.system(size: 11 * scale, weight: .bold))
                         // Outside working hours, a snoozed break waits for them, however long that is.
                         Text(verbatim: countdown.timer.snoozeLength.map {
                             String(bradipo: "Snooze \(DurationDraft.title(Int($0)))")
                         } ?? String(bradipo: "Snooze"))
                     }
-                    .padding(.horizontal, 13)
+                    .padding(.horizontal, 13 * scale)
                 }
                 // The arrow's menu is for another length than the button's own, so it needs one to offer.
                 if countdown.timer.hasSnoozeChoice {
-                    Rectangle().fill(cream.opacity(increasesContrast ? 1 : 0.17)).frame(width: 1, height: 34)
-                    button(.snoozeFor) {
-                        Image(systemName: "chevron.down").font(.system(size: 10, weight: .bold))
-                            .padding(.leading, 8)
-                            .padding(.trailing, 10)
+                    Rectangle().fill(cream.opacity(increasesContrast ? 1 : 0.17))
+                        .frame(width: scale, height: 34 * scale)
+                    button(.snoozeFor, scale: scale) {
+                        Image(systemName: "chevron.down").font(.system(size: 10 * scale, weight: .bold))
+                            .padding(.leading, 8 * scale)
+                            .padding(.trailing, 10 * scale)
                     }
                     .help(String(bradipo: "Snooze for another length"))
                 }
@@ -743,12 +740,12 @@ private struct BreakCard: View {
             .background(cream.opacity(0.11))
             .clipShape(Capsule())
             // With Increase Contrast, the edges are solid cream, as faint ones don't stand out from the banner.
-            .overlay { if increasesContrast { Capsule().strokeBorder(cream, lineWidth: 1) } }
-            button(.stop) { Text(verbatim: String(bradipo: "Stop")).padding(.horizontal, 13) }
+            .overlay { if increasesContrast { Capsule().strokeBorder(cream, lineWidth: scale) } }
+            button(.stop, scale: scale) { Text(verbatim: String(bradipo: "Stop")).padding(.horizontal, 13 * scale) }
                 .clipShape(Capsule())
-                .overlay { Capsule().strokeBorder(cream.opacity(increasesContrast ? 1 : 0.26), lineWidth: 1) }
+                .overlay { Capsule().strokeBorder(cream.opacity(increasesContrast ? 1 : 0.26), lineWidth: scale) }
         }
-        .font(.system(size: 13, weight: .semibold, design: .rounded))
+        .font(.system(size: 13 * scale, weight: .semibold, design: .rounded))
     }
 
     /// Whether Increase Contrast is on, which makes the buttons' edges solid and lights up the one at the pointer.
@@ -759,11 +756,12 @@ private struct BreakCard: View {
     ///
     /// With Increase Contrast, the button at the pointer turns cream, with its label in the banner's color, and dims a
     /// little while it's pressed. A lighter shade that stood out from the banner would leave cream text hard to read.
-    private func button(_ button: BreakCardPointer.Button, @ViewBuilder label: () -> some View) -> some View {
+    private func button(_ button: BreakCardPointer.Button, scale: CGFloat,
+                        @ViewBuilder label: () -> some View) -> some View {
         let highlight = pointer.state.pressed == button ? (increasesContrast ? 0.8 : 0.24)
             : pointer.state.hovered == button ? (increasesContrast ? 1 : 0.1) : 0
         return label()
-            .frame(height: 34)
+            .frame(height: 34 * scale)
             .foregroundStyle(increasesContrast && highlight > 0 ? accent.background : cream)
             .background(cream.opacity(highlight), in: Rectangle())
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.space)) } action: {
