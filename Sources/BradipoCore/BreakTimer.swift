@@ -145,7 +145,7 @@ public struct BreakTimer: Sendable {
     /// ticks, such as resuming from the menu.
     ///
     /// A countdown that runs ticks with each second it shows, wherever it can be seen or heard: in the menu bar as
-    /// `menuBarCountdown` chooses, on the banner during a break, in the first line of the open menu, and in what
+    /// `menuBarCountdown` chooses, on a visible break banner, in the first line of the open menu, and in what
     /// VoiceOver reads, which it can read at any moment. Otherwise, with the sloth in its place, a tick every second
     /// would only wake the Mac, so the app wakes for what changes instead: the break coming due, the countdown that
     /// `nearBreaks` brings in a minute before it, and the next working-hours boundary, as the end of the hours starts
@@ -162,6 +162,7 @@ public struct BreakTimer: Sendable {
     ///   - nextWorkingHoursBoundary: As for `StatusText`. It's only read when the app can wake for it, as finding it
     ///     goes through two weeks of working hours, and a tick every second notices the hours begin or end.
     public func timeUntilNextTick(menuBarCountdown: MenuBarCountdown, menuIsOpen: Bool, voiceOverIsRunning: Bool,
+                                  showsBreakBanner: Bool = true,
                                   at date: Date, nextWorkingHoursBoundary: @autoclosure () -> Date?) -> TimeInterval? {
         switch pauseReason {
         // A call can end without a device notification, so a due break rechecks every second. An ignored app, such as
@@ -179,7 +180,8 @@ public struct BreakTimer: Sendable {
         case .manual, .outsideWorkingHours, .unavailable, .appInFront:
             return [nextWorkingHoursBoundary(), pauseEnd].compactMap { $0?.timeIntervalSince(date) }.min()
         case nil:
-            if phase == .resting || menuIsOpen || voiceOverIsRunning || menuBarCountdown.isShown(for: self) {
+            if (phase == .resting && showsBreakBanner) || menuIsOpen || voiceOverIsRunning
+                || menuBarCountdown.isShown(for: self) {
                 return timeUntilNextDisplayedSecond
             }
             let countdownComesIn = menuBarCountdown == .nearBreaks

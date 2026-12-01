@@ -39,7 +39,7 @@ func releaseWithoutAVerifiableArchiveStillHasAVersion(assets: String) throws {
     #expect(release.archive == nil)
 }
 
-@Test(arguments: ["0.2.0", "v0.2.0-beta", "nightly"])
+@Test(arguments: ["0.2.0", "v0.2.0-beta", "v2", "v1.2", "v+2.0.0", "v1.-0.0", "nightly"])
 func releaseWithAnotherKindOfTagIsRejected(tag: String) {
     #expect(throws: UpdateError.unexpectedTag(tag)) { try release(tag: tag, assets: "") }
 }

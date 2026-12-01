@@ -35,6 +35,11 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(titles(matching: "   ", in: ["Keyboard"]) == [])
 }
 
+@Test func repeatedSearchWordsHighlightEachMatchOnce() {
+    // Pasting repeated words should take the same path through the titles as typing each distinct word once.
+    #expect(highlights(of: "break length break", in: "Long break length") == ["break", "length"])
+}
+
 @Test func matchesAtTheStartOfAWordComeFirst() {
     // "login" only contains "in", while "interval" and "in" start with it.
     #expect(titles(matching: "in", in: ["Launch at login", "Work interval", "Show breaks in screen sharing"])

@@ -33,6 +33,10 @@ check_app() {
         echo "The app in $payload doesn't have a valid signature" >&2
         exit 1
     fi
+    if [ ! -x "$app/Contents/MacOS/bradipo" ]; then
+        echo "The program in $payload isn't executable" >&2
+        exit 1
+    fi
     check_key CFBundleShortVersionString version "$version"
     # Settings links to this commit, and an app left from another build has another.
     check_key BradipoGitCommit commit "$commit"

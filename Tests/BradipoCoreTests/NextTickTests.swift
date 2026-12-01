@@ -44,6 +44,27 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
     #expect(timeUntilNextTick(of: timer, countdown: .never) == 0.75)
 }
 
+@Test func aBreakWithItsCountdownHiddenSleepsUntilItFinishes() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 5 * 60, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.tick(at: 5.25, activity: .active)
+    let delay = timer.timeUntilNextTick(menuBarCountdown: .never, menuIsOpen: false, voiceOverIsRunning: false,
+                                        showsBreakBanner: false, at: tickDate, nextWorkingHoursBoundary: nil)
+    #expect(delay == 294.75)
+    #expect(timer.tick(at: 300, activity: .active) == .finished)
+}
+
+@Test func openingTheMenuShowsTheCurrentTimeDuringABreakWithItsBannerHidden() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 5 * 60, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    // Opening the menu ticks immediately, even after several minutes with the countdown out of sight.
+    timer.tick(at: 130.25, activity: .active)
+    #expect(timer.formattedRemainingTime == "2:50")
+    let delay = timer.timeUntilNextTick(menuBarCountdown: .never, menuIsOpen: true, voiceOverIsRunning: false,
+                                        showsBreakBanner: false, at: tickDate, nextWorkingHoursBoundary: nil)
+    #expect(delay == 0.75)
+}
+
 @Test func neverTheOpenMenuTicksWithEachSecondOfItsFirstLine() {
     // The first line says how much time is left, and keeps counting while the menu is open.
     #expect(timeUntilNextTick(of: workInterval(left: 15 * 60 - 0.75), countdown: .never, menuIsOpen: true) == 0.25)

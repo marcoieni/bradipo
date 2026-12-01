@@ -1,7 +1,7 @@
 import Foundation
 
 /// Finds sections and settings of the settings window by the words in their titles.
-public enum SettingsSearch {
+public struct SettingsSearch: Sendable {
     private static let comparison: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]
 
     private struct QueryWord {
@@ -56,29 +56,47 @@ public enum SettingsSearch {
         public let preview: Place?
     }
 
-    /// Complete titles come first, followed by word starts and partial matches. Sections win ties and are only
-    /// listed when the query starts the words of their title: "in" finds Work interval rather than Meetings.
-    public static func results(for query: String, in locale: Locale = .interface) -> Results {
+    private struct Entry: Sendable {
+        let place: Place
+        let title: String
+        let keywords: [String]
+    }
+
+    let locale: Locale
+    private let entries: [Entry]
+
+    /// Resolve the labels once per locale for the settings window. Looking them up on every keystroke can stall typing.
+    init(in locale: Locale) {
+        self.locale = locale
         let sections = SettingsSection.allCases.map { Place(section: $0) }
         let settings = SettingsSection.allCases.flatMap { section in
             section.groups.joined().map { Place(section: section, setting: $0) }
         }
-        let found = search(query, in: sections + settings, locale: locale, title: { $0.title(in: locale) }) {
-            $0.setting?.keywords(in: locale) ?? []
+        entries = (sections + settings).map {
+            Entry(place: $0, title: $0.title(in: locale), keywords: $0.setting?.keywords(in: locale) ?? [])
         }
+    }
 
+    /// Complete titles come first, followed by word starts and partial matches. Sections win ties and are only
+    /// listed when the query starts the words of their title: "in" finds Work interval rather than Meetings.
+    public static func results(for query: String, in locale: Locale = .interface) -> Results {
+        Self(in: locale).results(for: query)
+    }
+
+    func results(for query: String) -> Results {
+        let found = Self.search(query, in: entries, locale: locale, title: \.title, keywords: \.keywords)
         func normalized(_ text: String) -> String {
-            searchable(text.split(whereSeparator: \.isWhitespace).joined(separator: " "), in: locale)
+            Self.searchable(text.split(whereSeparator: \.isWhitespace).joined(separator: " "), in: locale)
         }
         let queryTitle = normalized(query)
         var exact: [Hit] = []
         var partial: [Hit] = []
-        for match in found where match.item.setting != nil || match.startsWords {
-            let title = match.item.title(in: locale)
-            if normalized(title).compare(queryTitle, options: comparison, locale: locale) == .orderedSame {
-                exact.append(Hit(place: match.item, matches: [title.startIndex..<title.endIndex]))
+        for match in found where match.item.place.setting != nil || match.startsWords {
+            let title = match.item.title
+            if normalized(title).compare(queryTitle, options: Self.comparison, locale: locale) == .orderedSame {
+                exact.append(Hit(place: match.item.place, matches: [title.startIndex..<title.endIndex]))
             } else {
-                partial.append(Hit(place: match.item, matches: match.matches))
+                partial.append(Hit(place: match.item.place, matches: match.matches))
             }
         }
         let hits = exact + partial
@@ -96,7 +114,9 @@ public enum SettingsSearch {
     public static func search<Item>(_ query: String, in items: [Item], locale: Locale = .interface, title: (Item) -> String,
                                     keywords: (Item) -> [String] = { _ in [] })
         -> [(item: Item, matches: [Range<String.Index>], startsWords: Bool)] {
-        let words = query.split(whereSeparator: \.isWhitespace).map { QueryWord($0, locale: locale) }
+        var seen: Set<Substring> = []
+        let words = query.split(whereSeparator: \.isWhitespace).filter { seen.insert($0).inserted }
+            .map { QueryWord($0, locale: locale) }
         guard !words.isEmpty else { return [] }
         var found: [(item: Item, matches: [Range<String.Index>], rank: MatchRank)] = []
         for item in items {
