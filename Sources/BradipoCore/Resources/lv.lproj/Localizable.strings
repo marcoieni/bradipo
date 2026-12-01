@@ -211,6 +211,7 @@
 "Approve in System Settings…" = "Atļaut sistēmas iestatījumos…";
 "Always" = "Vienmēr";
 "Near and during breaks" = "Pirms pārtraukuma un tā laikā";
+"During breaks" = "Pārtraukumu laikā";
 "Never" = "Nekad";
 "Check for Updates…" = "Meklēt atjauninājumus…";
 "Commit" = "Git komits";

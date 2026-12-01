@@ -211,6 +211,7 @@
 "Approve in System Settings…" = "Autoritza a la Configuració del Sistema…";
 "Always" = "Sempre";
 "Near and during breaks" = "Just abans i durant les pauses";
+"During breaks" = "Durant les pauses";
 "Never" = "Mai";
 "Check for Updates…" = "Cerca actualitzacions…";
 "Commit" = "Commit";

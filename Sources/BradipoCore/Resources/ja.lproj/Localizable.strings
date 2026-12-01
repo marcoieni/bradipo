@@ -211,6 +211,7 @@
 "Approve in System Settings…" = "システム設定で許可…";
 "Always" = "常に表示";
 "Near and during breaks" = "休憩の直前と休憩中";
+"During breaks" = "休憩中";
 "Never" = "表示しない";
 "Check for Updates…" = "アップデートを確認…";
 "Commit" = "コミット";

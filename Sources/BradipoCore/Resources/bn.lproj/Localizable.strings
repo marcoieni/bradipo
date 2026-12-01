@@ -211,6 +211,7 @@
 "Approve in System Settings…" = "সিস্টেম সেটিংসে অনুমতি দিন…";
 "Always" = "সব সময়";
 "Near and during breaks" = "বিরতির ঠিক আগে ও বিরতির সময়";
+"During breaks" = "বিরতির সময়";
 "Never" = "কখনো নয়";
 "Check for Updates…" = "আপডেট খুঁজুন…";
 "Commit" = "কমিট";

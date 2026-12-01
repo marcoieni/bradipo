@@ -6,6 +6,7 @@ public enum MenuBarCountdown: String, CaseIterable, Sendable {
     case always
     /// During a break, and from a minute before one.
     case nearBreaks
+    case duringBreaks
     case never
 
     public static let `default` = Self.never
@@ -25,6 +26,7 @@ public enum MenuBarCountdown: String, CaseIterable, Sendable {
         switch self {
         case .always: String(bradipo: "Always", locale: locale)
         case .nearBreaks: String(bradipo: "Near and during breaks", locale: locale)
+        case .duringBreaks: String(bradipo: "During breaks", locale: locale)
         case .never: String(bradipo: "Never", locale: locale)
         }
     }
@@ -33,6 +35,7 @@ public enum MenuBarCountdown: String, CaseIterable, Sendable {
     public func isShown(for timer: BreakTimer) -> Bool {
         switch self {
         case .always: true
+        case .duringBreaks: timer.phase == .resting
         case .never: false
         case .nearBreaks:
             switch timer.pauseReason {

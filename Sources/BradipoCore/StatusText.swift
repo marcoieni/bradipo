@@ -7,9 +7,7 @@ public struct StatusText: Sendable {
     /// "Short break due · Camera in use", or else the time left, such as "Work interval · 4:47 left" or
     /// "Short break · 0:12 left", unless the menu bar always shows the countdown. Nil while the menu has no such line.
     ///
-    /// Whether the time left is there follows the choice, not what the menu bar shows at the moment. With
-    /// `nearBreaks`, the countdown comes and goes while the menu can be open, and a line that went with it would move
-    /// the menu's items under the pointer.
+    /// Keeping this line while the countdown comes and goes prevents the menu's items from moving under the pointer.
     public let statusLine: String?
     /// The countdown's tooltip, such as "bradipo · Work interval", "bradipo · Short break snoozed" or
     /// "bradipo · Reminders paused until 15:30".

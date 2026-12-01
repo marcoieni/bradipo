@@ -211,6 +211,7 @@
 "Approve in System Settings…" = "Hyväksy Järjestelmäasetuksissa…";
 "Always" = "Aina";
 "Near and during breaks" = "Juuri ennen taukoa ja sen aikana";
+"During breaks" = "Taukojen aikana";
 "Never" = "Ei koskaan";
 "Check for Updates…" = "Etsi päivityksiä…";
 "Commit" = "Commit";

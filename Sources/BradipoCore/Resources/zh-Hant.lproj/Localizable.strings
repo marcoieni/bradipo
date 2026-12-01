@@ -211,6 +211,7 @@
 "Approve in System Settings…" = "在「系統設定」中允許…";
 "Always" = "一律顯示";
 "Near and during breaks" = "休息前及休息時";
+"During breaks" = "休息時";
 "Never" = "永不";
 "Check for Updates…" = "檢查更新…";
 "Commit" = "提交";

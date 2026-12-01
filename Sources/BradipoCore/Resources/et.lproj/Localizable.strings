@@ -211,6 +211,7 @@
 "Approve in System Settings…" = "Luba süsteemiseadetes…";
 "Always" = "Alati";
 "Near and during breaks" = "Enne pausi ja pausi ajal";
+"During breaks" = "Pausi ajal";
 "Never" = "Mitte kunagi";
 "Check for Updates…" = "Otsi värskendusi…";
 "Commit" = "Koodimuudatus";

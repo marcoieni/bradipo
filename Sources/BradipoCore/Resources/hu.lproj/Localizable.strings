@@ -211,6 +211,7 @@
 "Approve in System Settings…" = "Engedélyezés a Rendszerbeállításokban…";
 "Always" = "Mindig";
 "Near and during breaks" = "Közvetlenül a szünet előtt és alatt";
+"During breaks" = "Szünetek alatt";
 "Never" = "Soha";
 "Check for Updates…" = "Frissítések keresése…";
 "Commit" = "Véglegesítés";

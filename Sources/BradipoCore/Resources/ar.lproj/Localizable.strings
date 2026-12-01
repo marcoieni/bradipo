@@ -211,6 +211,7 @@
 "Approve in System Settings…" = "السماح في إعدادات النظام…";
 "Always" = "دائمًا";
 "Near and during breaks" = "قرب موعد الاستراحة وأثناءها";
+"During breaks" = "أثناء الاستراحات";
 "Never" = "أبدًا";
 "Check for Updates…" = "التحقق من وجود تحديثات…";
 "Commit" = "إيداع Git";

@@ -211,6 +211,7 @@
 "Approve in System Settings…" = "시스템 설정에서 승인…";
 "Always" = "항상";
 "Near and during breaks" = "휴식 직전 및 휴식 중";
+"During breaks" = "휴식 중";
 "Never" = "안 함";
 "Check for Updates…" = "업데이트 확인…";
 "Commit" = "커밋";

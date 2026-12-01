@@ -211,6 +211,7 @@
 "Approve in System Settings…" = "Leisti sistemos nuostatose…";
 "Always" = "Visada";
 "Near and during breaks" = "Prieš pertrauką ir per ją";
+"During breaks" = "Per pertraukas";
 "Never" = "Niekada";
 "Check for Updates…" = "Ieškoti naujinių…";
 "Commit" = "Kodo pakeitimas";
