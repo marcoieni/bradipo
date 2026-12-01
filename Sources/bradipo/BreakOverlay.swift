@@ -702,6 +702,7 @@ private struct BreakCard: View {
                 .opacity(pointer.state.isOver ? 0 : 1)
                 buttons(scale: scale).opacity(pointer.state.isOver ? 1 : 0)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .animation(.easeOut(duration: 0.18), value: pointer.state.isOver)
             Rectangle()
                 .fill(accent.divider.opacity(0.40))
