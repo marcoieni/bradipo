@@ -126,7 +126,8 @@ public enum BreakShortcut {
                 }
             }
         }
-        return (printed, said)
+        // poll rounds its wait up to a millisecond and can report the final EOF after the deadline.
+        return DispatchTime.now() < deadline ? (printed, said) : nil
     }
 
     /// What a shortcut is given as its input: a JSON dictionary with the event and the kind of break, in the words that
