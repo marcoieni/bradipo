@@ -3,16 +3,16 @@ import Observation
 
 @Observable @MainActor
 final class BorderGlowIntensity {
-    var value = savedValue
+    /// Draws the original glow (opacity 0.52, 22 pt line, 12 pt blur).
+    static let defaultValue = 0.26
+    var value = savedValue()
 
-    static var savedValue: Double {
-        let saved = UserDefaults.standard.object(forKey: DefaultsKey.borderGlowIntensity) as? Double
+    static func savedValue(in defaults: UserDefaults = .standard) -> Double {
+        let saved = defaults.object(forKey: DefaultsKey.borderGlowIntensity) as? Double
         if let saved, saved.isFinite {
             return min(1, max(0, saved))
         } else {
-            // 0.26 draws the original glow (opacity 0.52, 22 pt line, 12 pt blur).
-            // The first half of the slider changes only its opacity.
-            return 0.26
+            return defaultValue
         }
     }
 

@@ -766,11 +766,6 @@ private extension UserDefaults {
     var shortBreaks: Int {
         ScheduleLimits.shortBreaks(integer(forKey: DefaultsKey.shortBreaksBeforeLongBreak))
     }
-
-    /// The apps chosen in a list in Settings, as names by identifier.
-    func appNames(forKey key: String) -> [String: String] {
-        dictionary(forKey: key)?.compactMapValues { $0 as? String } ?? [:]
-    }
 }
 
 private extension BreakTimer {
