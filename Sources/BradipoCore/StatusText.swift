@@ -49,8 +49,7 @@ public struct StatusText: Sendable {
     ///   - meetingCause: What made the last sample a meeting, which the text names while a meeting holds a due break or
     ///     keeps one from starting by hand.
     ///   - nextWorkingHoursBoundary: The next moment at which working hours begin or end, if there is one. Outside
-    ///     them, it's when reminders are back. It's only read then, as finding it goes through two weeks of working
-    ///     hours.
+    ///     them, it's when reminders are back. It's only read then.
     ///   - date: The moment the wall clock reads, from which the text says when a pause ends or reminders are back.
     ///   - calendar: Days and times are in its time zone and its calendar.
     ///   - locale: An explicit locale for both text and dates. By default the text uses the app's translation
