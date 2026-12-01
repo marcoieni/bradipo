@@ -189,19 +189,24 @@ final class BreakShortcutCommandTests {
         // command printed, which ends only as it exits, would wait forever, as the command would wait for room in the
         // pipe to say the rest.
         let listed = try listToTheEnd("""
-            yes 'Error: Something went wrong' | head -c 200000 >&2
+            printf '%04096d' 0 >&2
+            yes 'further diagnostics' | head -c 200000 >&2
             exit 1
             """)
-        #expect(throws: BreakShortcut.Failure.self) { try listed.get() }
+        let error = #expect(throws: BreakShortcut.Failure.self) { try listed.get() }
+        // Only the first 4 KB belong in the log, even though the rest had to be drained.
+        #expect(error?.errorDescription == String(repeating: "0", count: 4096))
     }
 
     @Test func aListThatDoesNotAnswerIsStopped() throws {
         // Settings starts no list while one is under way, so a command that never answered would keep it from ever
         // listing the shortcuts again. The stand-in ignores SIGTERM, so only a signal that it can't ignore stops it.
+        // Both pipes reach EOF before the command exits, so waiting for the exit needs the same deadline.
         // It waits in short sleeps, so that nothing it started outlives it for long, as a long `sleep` would go on
         // after the stand-in is killed. It gives up after some 30 seconds, so a regression doesn't leave it running,
         // but the test has failed by then.
         let listed = try listToTheEnd("""
+            exec 1>&- 2>&-
             trap '' TERM
             i=0
             while [ $i -lt 300 ]; do sleep 0.1; i=$((i + 1)); done
@@ -253,10 +258,36 @@ final class BreakShortcutCommandTests {
         // The program is still running, so the pipes were still open as the list came back. Had it ended sooner, they
         // would have closed with it, and the test could pass with a list that waits for them.
         #expect(kill(program, 0) == 0)
-        // While the program still holds the first list's pipes, which are left to close as it ends, the next list
-        // has pipes of its own and works.
+        // While the program still holds its write ends, Settings can refresh again.
         let listedAgain = try listToTheEnd("echo 'Pause Music (3)'")
         #expect(try listedAgain.get().map(\.name) == ["Pause Music"])
+    }
+
+    @Test static func repeatedTimeoutsReleaseTheirPipesWhileDescendantsAreAlive() async {
+        // Count descriptors in a fresh process, where other tests cannot open or close files between measurements.
+        await #expect(processExitsWith: .success) {
+            let fixture = try BreakShortcutCommandTests()
+            _ = try BreakShortcut.list(tool: fixture.tool("exit 0"))
+            let record = fixture.folder.appending(path: "descendants")
+            let tool = fixture.tool("""
+                sleep 30 &
+                echo $! >> '\(record.path)'
+                exit 0
+                """)
+            let before = try openFiles()
+            // Even a successful command leaves an incomplete list if its pipes never reach EOF.
+            let timeout = BreakShortcut.Failure(errorDescription: "shortcuts didn't list the shortcuts within 0.5 seconds.")
+            for _ in 0..<4 {
+                #expect(throws: timeout) { try BreakShortcut.list(tool: tool, timeout: 0.5) }
+            }
+            let descendants = try String(contentsOf: record, encoding: .utf8).split(whereSeparator: \.isWhitespace)
+                .compactMap { pid_t($0) }
+            defer { for pid in descendants { kill(pid, SIGTERM) } }
+            #expect(descendants.count == 4)
+            for pid in descendants { #expect(kill(pid, 0) == 0) }
+            let after = try openFiles()
+            #expect(after <= before)
+        }
     }
 
     @Test func aListThatFailsThrowsWhatTheCommandSaid() throws {

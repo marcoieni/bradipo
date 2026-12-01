@@ -1,3 +1,4 @@
+import Darwin
 import Foundation
 
 /// Runs the shortcut that Settings chooses for a break that starts or ends, and lists the shortcuts to choose from.
@@ -41,16 +42,14 @@ public enum BreakShortcut {
     }
 
     /// The shortcuts in the Shortcuts app, in the order of their names. It waits for `shortcuts list`, which can be
-    /// slow to answer, so call it off the main thread. A command that hasn't finished after `timeout` seconds is
-    /// killed, and the list fails.
+    /// slow to answer, so call it off the main thread. If the command or its output pipes haven't finished after
+    /// `timeout` seconds, the list fails and a still-running command is killed.
     ///
     /// - Throws: A `Failure` with what the command said or that it took too long, or else what `Process` reports for a
-    ///   launch that fails.
+    ///   launch that fails, or a pipe read error.
     public static func list(tool: URL = tool, timeout: TimeInterval = 10) throws -> [Shortcut] {
-        // Handing the pipes to the process autoreleases them on the thread that lists, as freeing the process can,
-        // which keeps their files open until the thread empties its pool. A thread that lists again and again, such as
-        // a dispatch queue's running block after block, can go long without emptying it, so the list has a pool of its
-        // own, emptied as it returns.
+        // A thread can list repeatedly without emptying its autorelease pool. Release Foundation's Process and
+        // Pipe objects at the end of each list.
         try autoreleasepool {
             let process = Process()
             process.executableURL = tool
@@ -62,43 +61,72 @@ public enum BreakShortcut {
             process.standardError = errors
             let exited = exitSignal(of: process)
             try process.run()
-            // Waited for on a thread of its own, so that this one can stop waiting at the deadline. A dispatch queue's
-            // thread could be long in coming: the queues start no more threads while some dozens of theirs wait, or
-            // while as many as there are processors are busy, which happens sooner on a machine with few of them.
-            nonisolated(unsafe) var finished: (output: Data, failure: Failure?) = (Data(), nil)
-            let done = DispatchSemaphore(value: 0)
-            Thread {
-                // Written before `done` signals, and read only after it has.
-                finished = finish(process, output: output, errors: errors, exited: exited)
-                done.signal()
-            }.start()
-            if done.wait(timeout: .now() + timeout) == .timedOut {
-                // Settings starts no list while one is under way, so a command that never answered would keep it from
-                // listing the shortcuts again until bradipo relaunches. Killed, it fails the list, and the next one
-                // tries again. It's SIGKILL, as a command can ignore SIGTERM and go on, or exit with success on it,
-                // having listed nothing.
+            let deadline = DispatchTime.now() + timeout
+            let listed: (output: Data, errors: Data)
+            do {
+                guard let data = try readList(output: output.fileHandleForReading, errors: errors.fileHandleForReading,
+                                              until: deadline),
+                      exited.wait(timeout: deadline) == .success else {
+                    // A partial list would make Settings take the shortcuts left out for deleted.
+                    let seconds = String(format: "%g", timeout)
+                    throw Failure(errorDescription: "shortcuts didn't list the shortcuts within \(seconds) seconds.")
+                }
+                listed = data
+            } catch {
+                // A command can ignore SIGTERM. Reap the direct command before Settings starts another list.
                 if process.isRunning { kill(process.processIdentifier, SIGKILL) }
-                // The list ends only once its command has, as it does when the command answers in time, so that
-                // Settings never has two running. That's the command's exit, not the end of its pipes: a program that
-                // the command started gets them as well, and can hold them open long after the command has gone. The
-                // threads that read them are left to finish as they close, which frees them. A program that never
-                // closes them keeps them and the threads until bradipo quits, so each list that times out this way
-                // leaves its own pipes and threads behind, rather than keeping Settings from listing the shortcuts
-                // again.
                 exited.wait()
-                // Passed on, as `exitSignal(of:)` explains.
-                exited.signal()
-                // However the command ended, what it listed by then may be short of the shortcuts, and Settings would
-                // take the ones left out for deleted.
-                // `String(format:)` has no locale, so the number reads as in the rest of the log's English,
-                // such as 0.5.
-                let seconds = String(format: "%g", timeout)
-                throw Failure(errorDescription: "shortcuts didn't list the shortcuts within \(seconds) seconds.")
+                throw error
             }
-            if let failure = finished.failure { throw failure }
-            return shortcuts(listedIn: String(decoding: finished.output, as: UTF8.self))
+            if let failure = failure(of: process, said: listed.errors) { throw failure }
+            return shortcuts(listedIn: String(decoding: listed.output, as: UTF8.self))
                 .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
         }
+    }
+
+    /// Drains both pipes on the listing thread. A descendant can inherit either write end, so EOF has the same
+    /// deadline as the command. Closing our read ends on return releases them even if the descendant lives on.
+    private static func readList(output: FileHandle, errors: FileHandle,
+                                 until deadline: DispatchTime) throws -> (output: Data, errors: Data)? {
+        defer {
+            try? output.close()
+            try? errors.close()
+        }
+        var pipes = [output, errors].map { pollfd(fd: $0.fileDescriptor, events: Int16(POLLIN), revents: 0) }
+        var buffer = [UInt8](repeating: 0, count: 65536)
+        var printed = Data()
+        var said = Data()
+        let end = deadline.uptimeNanoseconds
+        while pipes.contains(where: { $0.fd >= 0 }) {
+            let now = DispatchTime.now().uptimeNanoseconds
+            guard now < end else { return nil }
+            let remaining = end - now
+            let milliseconds = Int32(clamping: (remaining - 1) / 1_000_000 + 1)
+            if poll(&pipes, nfds_t(pipes.count), milliseconds) < 0 {
+                let code = errno
+                if code == EINTR { continue }
+                throw NSError(domain: NSPOSIXErrorDomain, code: Int(code))
+            }
+            // This thread is the only reader, so data reported ready stays ready for read(). Take one chunk per
+            // pipe to give both writers room and revisit the deadline even under continuous output. A hangup can
+            // arrive with bytes still buffered, so only a read of zero marks EOF.
+            for index in pipes.indices where pipes[index].revents != 0 {
+                let count = read(pipes[index].fd, &buffer, buffer.count)
+                if count < 0 {
+                    let code = errno
+                    if code == EINTR { continue }
+                    throw NSError(domain: NSPOSIXErrorDomain, code: Int(code))
+                }
+                if count == 0 {
+                    pipes[index].fd = -1 // poll ignores this pipe from now on.
+                } else if index == 0 {
+                    printed.append(buffer, count: count)
+                } else {
+                    said.append(buffer, count: min(count, errorLimit - said.count))
+                }
+            }
+        }
+        return (printed, said)
     }
 
     /// What a shortcut is given as its input: a JSON dictionary with the event and the kind of break, in the words that
@@ -137,13 +165,15 @@ public enum BreakShortcut {
         try process.run()
         // On a thread of its own rather than a dispatch queue's, as it waits for as long as the shortcut runs. The
         // dispatch queues share some dozens of threads, which shortcuts that never finish could otherwise use up.
-        Thread { finished(finish(process, output: nil, errors: errors, exited: exited).failure) }.start()
+        Thread {
+            let said = start(of: errors.fileHandleForReading)
+            exited.wait()
+            finished(failure(of: process, said: said))
+        }.start()
         return process
     }
 
-    /// Signals once `process`, which hasn't started yet, has exited, by when its status is final. Each wait for it
-    /// passes the signal on, by signalling again, so that both `list` and the thread that reads its command can wait
-    /// for the one exit.
+    /// Signals once `process`, which hasn't started yet, has exited, by when its status is final.
     ///
     /// `Process` calls its termination handler on a queue that starts a thread whenever one is needed. Without one, it
     /// announces the exit on the run loop of the thread that started the command instead, which keeps the command and
@@ -156,42 +186,18 @@ public enum BreakShortcut {
         return exited
     }
 
-    /// Waits for `process`, which has started, to finish, as `exited` from `exitSignal(of:)` signals, and returns what
-    /// it printed to `output` and what went wrong. The pipes are read as the process prints, `output` on another
-    /// thread. A process that has filled a pipe waits for room to print more, so one that filled `errors` while
-    /// `output` was read to its end would never finish.
-    private static func finish(_ process: Process, output: Pipe?, errors: Pipe,
-                               exited: DispatchSemaphore) -> (output: Data, failure: Failure?) {
-        // Written on the other thread before it leaves the group, and read only once the group has been left.
-        nonisolated(unsafe) var printed = Data()
-        let reading = DispatchGroup()
-        if let output {
-            reading.enter()
-            // On a thread of its own rather than a dispatch queue's, which could be long in coming, as `list` explains.
-            Thread {
-                printed = output.fileHandleForReading.readDataToEndOfFile()
-                reading.leave()
-            }.start()
-        }
-        let said = start(of: errors.fileHandleForReading)
-        reading.wait()
-        exited.wait()
-        // Passed on, as `exitSignal(of:)` explains.
-        exited.signal()
-        return (printed, failure(of: process, said: said))
-    }
+    private static let errorLimit = 4096
 
     /// The first few kilobytes that come through `handle`, which is read to its end, so that its writer never waits
     /// for room. That's far more than the line or two that `shortcuts` says when something goes wrong, and a shortcut
     /// that says much more doesn't fill the log.
     private static func start(of handle: FileHandle) -> Data {
-        let limit = 4096
         var kept = Data()
         // Each chunk read is autoreleased, and a thread such as the one that `run` waits on empties its pool only as it
         // ends. A pool for each read frees the chunk once it's been looked at, rather than holding all that a shortcut
         // says until it finishes.
         while let chunk = autoreleasepool(invoking: { try? handle.read(upToCount: 65536) }), !chunk.isEmpty {
-            kept.append(chunk.prefix(max(0, limit - kept.count)))
+            kept.append(chunk.prefix(errorLimit - kept.count))
         }
         return kept
     }
