@@ -765,7 +765,7 @@ private struct BreakCard: View {
         return label()
             .frame(height: 34)
             .foregroundStyle(increasesContrast && highlight > 0 ? accent.background : cream)
-            .background(cream.opacity(highlight))
+            .background(cream.opacity(highlight), in: Rectangle())
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.space)) } action: {
                 pointer.frames[button] = $0
             }
