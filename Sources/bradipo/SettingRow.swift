@@ -449,7 +449,7 @@ private final class ShortcutLibrary {
                 covered = refreshes
                 // Not in a detached task, for the reason that `ScriptRow` doesn't look at its file in one: a command
                 // that's slow to answer keeps its thread. Nor on a dispatch queue, whose thread could be long in
-                // coming, as `BreakShortcut.list` explains. Only one list runs at a time, so it's one thread at most.
+                // coming if other work occupies its threads. Only one list runs at a time, so it's one thread at most.
                 let result = await withCheckedContinuation { answer in
                     let listing = Thread { answer.resume(returning: Result { try BreakShortcut.list() }) }
                     listing.qualityOfService = .userInitiated
