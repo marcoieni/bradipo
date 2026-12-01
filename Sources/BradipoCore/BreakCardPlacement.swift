@@ -66,9 +66,11 @@ public struct BreakCardPlacement {
 
     /// A drag back to the default removes the placement. Any saved one can be reset, even on a disconnected display.
     public static func canReset(in defaults: any Store = UserDefaults.standard) -> Bool {
-        defaults.dictionaryRepresentation().contains { key, value in
-            key.hasPrefix(keyPrefix) && SavedPlacement(value) != nil
-        }
+        defaults.dictionaryRepresentation().contains(where: isSavedPlacement)
+    }
+
+    public static func isSavedPlacement(key: String, value: Any) -> Bool {
+        key.hasPrefix(keyPrefix) && SavedPlacement(value) != nil
     }
 
     public var savedFrame: CGRect {

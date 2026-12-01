@@ -12,6 +12,9 @@ final class LoginItem {
         status = service.status
     }
 
+    /// A registration awaiting approval can still be enabled later in System Settings.
+    var isRegistered: Bool { status == .enabled || status == .requiresApproval }
+
     /// The person can approve or remove the login item in System Settings while bradipo runs.
     func refresh() {
         status = service.status
@@ -24,8 +27,7 @@ final class LoginItem {
         defer { refresh() }
         do {
             guard enabled else {
-                // A registration awaiting approval can still be enabled later in System Settings.
-                guard status == .enabled || status == .requiresApproval else { return }
+                guard isRegistered else { return }
                 try service.unregister()
                 return
             }

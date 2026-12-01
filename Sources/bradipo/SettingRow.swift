@@ -99,7 +99,7 @@ struct SettingRow: View {
                 RowLabel(setting)
             }
         case .restoreDefaults:
-            RestoreDefaults(restore: host.restoreDefaults)
+            RestoreDefaults(host: host)
         case .sourceCode:
             LabeledContent {
                 VStack(alignment: .trailing, spacing: 2) {
@@ -1104,20 +1104,29 @@ private struct MenuBarCountdownPicker: View {
 }
 
 private struct RestoreDefaults: View {
-    let restore: () -> Void
+    let host: SettingsHost
     @ViewState private var confirming = false
+    @ViewState private var hasSavedChanges = false
 
     var body: some View {
         LabeledContent {
             Button(String(bradipo: "Restore Defaults")) { confirming = true }
+                .disabled(!hasSavedChanges && !host.login.isRegistered)
                 .alert(String(bradipo: "Restore all settings to their defaults?"), isPresented: $confirming) {
                     Button(String(bradipo: "Cancel"), role: .cancel) {}
-                    Button(String(bradipo: "Restore Defaults"), role: .destructive, action: restore)
+                    Button(String(bradipo: "Restore Defaults"), role: .destructive, action: host.restoreDefaults)
                 } message: {
                     Text(String(bradipo: "Your custom schedules, break phrases, and automation choices will be cleared."))
                 }
         } label: {
             RowLabel(.restoreDefaults)
         }
+        .onAppear(perform: refresh)
+        .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)) { _ in refresh() }
+        .onReceive(windowFocus) { _ in refresh() }
+    }
+
+    private func refresh() {
+        hasSavedChanges = DefaultsKey.hasCustomSettings()
     }
 }

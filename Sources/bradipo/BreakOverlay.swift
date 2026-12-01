@@ -75,7 +75,7 @@ final class BreakOverlay: NSObject {
 
     /// Applies the saved glow, banner and screen-sharing settings to a break or preview that's on screen.
     func applySettings() {
-        intensity.value = BorderGlowIntensity.savedValue
+        intensity.value = BorderGlowIntensity.savedValue()
         updatePanels()
         for panel in glows + banners { panel.sharingType = sharingType }
     }
