@@ -134,6 +134,15 @@ private let splitThursday = WorkingHours([
         == moment("2026-12-10T08:00:00+01:00"))
 }
 
+@Test func theNextBoundaryCanComeFromTheLastBlockAdded() {
+    let hours = WorkingHours([5: [
+        Block(start: 14 * 60, end: 18 * 60), Block(start: 8 * 60, end: 12 * 60),
+    ]])
+    // On Thursday morning, the earlier block comes last in Settings.
+    #expect(hours.nextBoundary(after: moment("2026-12-03T07:00:00+01:00"), in: rome)
+        == moment("2026-12-03T08:00:00+01:00"))
+}
+
 @Test func eachDayHasItsOwnHours() {
     // Monday from 9:00 to 17:00, and Tuesday from 13:00 to 20:00.
     let hours = WorkingHours([
@@ -182,6 +191,13 @@ private let splitThursday = WorkingHours([
     #expect(hours.contains(moment("2026-12-05T04:59:00+01:00"), in: rome))
     #expect(hours.contains(moment("2026-12-05T05:00:00+01:00"), in: rome))
     #expect(hours.contains(moment("2026-12-05T05:30:00+01:00"), in: rome))
+    // From Friday night, Saturday's start comes before Friday's overnight end. Both are boundaries.
+    #expect(hours.nextBoundary(after: moment("2026-12-04T23:00:00+01:00"), in: rome)
+        == moment("2026-12-05T05:00:00+01:00"))
+    #expect(hours.nextBoundary(after: moment("2026-12-05T04:59:00+01:00"), in: rome)
+        == moment("2026-12-05T05:00:00+01:00"))
+    #expect(hours.nextBoundary(after: moment("2026-12-05T05:00:00+01:00"), in: rome)
+        == moment("2026-12-05T06:00:00+01:00"))
     // Once Friday's block ends, Saturday's goes on.
     #expect(hours.contains(moment("2026-12-05T06:00:00+01:00"), in: rome))
     #expect(hours.contains(moment("2026-12-05T08:59:00+01:00"), in: rome))
@@ -360,6 +376,9 @@ private let splitThursday = WorkingHours([
     let hours = WorkingHours(start: 2 * 60 + 5, end: 2 * 60 + 35, days: .sunday)
     #expect(!hours.contains(moment("2026-03-29T03:00:00+02:00"), in: rome))
     #expect(hours.nextBoundary(after: moment("2026-03-28T22:00:00+01:00"), in: rome)
+        == moment("2026-04-05T02:05:00+02:00"))
+    // Just after the previous Sunday's block, the first boundary is on the last day of the search.
+    #expect(hours.nextBoundary(after: moment("2026-03-22T02:35:00+01:00"), in: rome)
         == moment("2026-04-05T02:05:00+02:00"))
 }
 

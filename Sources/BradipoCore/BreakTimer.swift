@@ -160,8 +160,8 @@ public struct BreakTimer: Sendable {
     /// - Parameters:
     ///   - showsBreakBanner: Whether a break shows its remaining time on the banner.
     ///   - date: The moment the wall clock read for the tick, which working hours and a timed pause go by.
-    ///   - nextWorkingHoursBoundary: As for `StatusText`. It's only read when the app can wake for it, as finding it
-    ///     goes through two weeks of working hours, and a tick every second notices the hours begin or end.
+    ///   - nextWorkingHoursBoundary: As for `StatusText`. It's only read when the app can wake for it. A tick every
+    ///     second already notices the hours begin or end.
     public func timeUntilNextTick(menuBarCountdown: MenuBarCountdown, menuIsOpen: Bool, voiceOverIsRunning: Bool,
                                   showsBreakBanner: Bool = true,
                                   at date: Date, nextWorkingHoursBoundary: @autoclosure () -> Date?) -> TimeInterval? {

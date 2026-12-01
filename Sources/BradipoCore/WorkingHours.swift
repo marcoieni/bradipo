@@ -46,9 +46,11 @@ public struct WorkingHours: Equatable, Sendable {
             self.end = end
         }
 
+        fileprivate var runsOvernight: Bool { end <= start }
+
         /// The block as it happens when it starts on the day of `day`, unless the clocks skip it.
         fileprivate func interval(startingOn day: Date, in calendar: Calendar) -> Range<Date>? {
-            guard let endDay = end > start ? day : calendar.date(byAdding: .day, value: 1, to: day),
+            guard let endDay = runsOvernight ? calendar.date(byAdding: .day, value: 1, to: day) : day,
                   let from = calendar.firstMoment(showing: start * 60, onDayOf: day),
                   let to = calendar.firstMoment(showing: end * 60, onDayOf: endDay), from < to else { return nil }
             return from..<to
@@ -110,12 +112,10 @@ public struct WorkingHours: Equatable, Sendable {
     }
 
     public func contains(_ date: Date, in calendar: Calendar) -> Bool {
-        // Blocks end by the next day, so only those that start on the date's day or the day before can contain it.
         let today = calendar.startOfDay(for: date)
-        return [-1, 0].contains { offset in
-            calendar.date(byAdding: .day, value: offset, to: today)
-                .map { intervals(startingOn: $0, in: calendar).contains { $0.contains(date) } } == true
-        }
+        if intervals(startingOn: today, in: calendar).contains(where: { $0.contains(date) }) { return true }
+        guard let yesterday = calendar.date(byAdding: .day, value: -1, to: today) else { return false }
+        return intervals(startingOn: yesterday, in: calendar, overnightOnly: true).contains { $0.contains(date) }
     }
 
     /// The first moment after `date` at which a block begins or ends, or nil if there are none in the next two weeks.
@@ -128,16 +128,31 @@ public struct WorkingHours: Equatable, Sendable {
         let today = calendar.startOfDay(for: date)
         // The blocks that began yesterday can still be going on. A week with a single block can have none one week,
         // when a clock change swallows it, so the search reaches the week after.
-        return (-1...14).compactMap { calendar.date(byAdding: .day, value: $0, to: today) }
-            .flatMap { intervals(startingOn: $0, in: calendar) }
-            .flatMap { [$0.lowerBound, $0.upperBound] }
-            .filter { $0 > date }
-            .min()
+        var next: Date?
+        for offset in -1...14 {
+            guard let day = offset == 0 ? today : calendar.date(byAdding: .day, value: offset, to: today) else {
+                continue
+            }
+            let intervals = intervals(startingOn: day, in: calendar, overnightOnly: offset == -1)
+            for interval in intervals where interval.upperBound > date {
+                let boundary = interval.lowerBound > date ? interval.lowerBound : interval.upperBound
+                next = min(next ?? boundary, boundary)
+            }
+            // A later day's blocks can beat an overnight end, but they can't begin before this day ends.
+            if let next, let endOfDay = calendar.dateInterval(of: .day, for: day)?.end, !(next > endOfDay) {
+                return next
+            }
+        }
+        return next
     }
 
     /// The blocks that start on the day of `day`, as they happen that day.
-    private func intervals(startingOn day: Date, in calendar: Calendar) -> [Range<Date>] {
-        self[weekday: calendar.component(.weekday, from: day)].compactMap { $0.interval(startingOn: day, in: calendar) }
+    private func intervals(startingOn day: Date, in calendar: Calendar,
+                           overnightOnly: Bool = false) -> some Sequence<Range<Date>> {
+        self[weekday: calendar.component(.weekday, from: day)].lazy.compactMap { block in
+            guard !overnightOnly || block.runsOvernight else { return nil }
+            return block.interval(startingOn: day, in: calendar)
+        }
     }
 }
 

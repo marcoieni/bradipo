@@ -94,9 +94,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard defaults.bool(forKey: DefaultsKey.workingHoursOnly) else { return nil }
         return WorkingHours(rawValue: defaults.string(forKey: DefaultsKey.workingHours) ?? "")
     }
-    private func withinWorkingHours(at date: Date) -> Bool {
-        workingHours?.contains(date, in: calendar) ?? true
-    }
     private let calendar = Calendar.autoupdatingCurrent
     private var clock: BreakTimer {
         didSet {
@@ -202,7 +199,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             clock.setManuallyPaused(true, until: end, at: start)
             clock.resumeIfPauseEnded(by: date, at: start)
         }
-        clock.tick(at: start, activity: state, withinWorkingHours: withinWorkingHours(at: date),
+        let hours = workingHours
+        clock.tick(at: start, activity: state, withinWorkingHours: hours?.contains(date, in: calendar) ?? true,
                    continuousTime: continuousTime)
         activity.onChange = { [weak self] in self?.tick() }
         // VoiceOver can read the time left as soon as it starts, which with the sloth in the countdown's place could
@@ -211,7 +209,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             // KVO reports a change on the thread that made it, which needn't be the main one.
             Task { @MainActor in self?.tick() }
         }
-        render(at: date)
+        render(at: date, workingHours: hours)
         links.forEach(run)
         // A link during the peek brings bradipo to the front, as one does later. One that launches bradipo doesn't.
         if !links.isEmpty { returnKeyboard() }
@@ -409,7 +407,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let date = Date()
         // A timed pause that's over ends first, so the tick goes on as it does after resuming from the menu.
         clock.resumeIfPauseEnded(by: date, at: time)
-        let within = withinWorkingHours(at: date)
+        let hours = workingHours
+        let within = hours?.contains(date, in: calendar) ?? true
         let isBreakDue = clock.isBreakDue(at: time, withinWorkingHours: within, continuousTime: continuousTime)
         let state = sampleActivity(readDevices: isBreakDue || isOpeningOrTrackingMenu)
         // The break that the tick starts or finishes. Once a break finishes, `breakKind` is the next one. The tick that
@@ -417,7 +416,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let kind = clock.breakKind
         let transition = clock.tick(at: time, activity: state, withinWorkingHours: within,
                                     continuousTime: continuousTime)
-        render(at: date)
+        render(at: date, workingHours: hours)
         if let transition {
             announce(transition, of: kind)
             // Both sounds are off until turned on in Settings. They mark only the changes `BreakTimer.tick` reports,
@@ -435,11 +434,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// `date` is the moment the tick before it read the clock, which it reads after `now`, the clock the countdown
     /// runs on. The next tick is timed from `date`, and timed from an earlier moment, it could come just before what
     /// it's for and find nothing changed.
-    private func render(at date: Date) {
+    private func render(at date: Date, workingHours: WorkingHours?) {
         let resting = clock.phase == .resting
-        // Finding the next working-hours boundary goes through two weeks of them, so it's lazy: the timer never needs
-        // it on a tick that comes every second, and the text needs it only outside working hours, where that's every
-        // second only while the menu is open. `StatusText` and `BreakTimer.timeUntilNextTick` say when they read it.
+        // The text needs the next boundary only outside working hours. The timer needs it only when it can wake
+        // for it. Share the search when both need it.
         lazy var boundary = workingHours?.nextBoundary(after: date, in: calendar)
         let text = StatusText(for: clock, menuBarCountdown: menuBarCountdown, meetingCause: activity.meetingCause,
                               nextWorkingHoursBoundary: boundary, at: date, in: calendar)
@@ -614,10 +612,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard clock.phase == .working else { return }
         let time = now
         let date = Date()
+        let hours = workingHours
         clock.startBreak(long ? .long : nil, at: time,
                          activity: sampleActivity(readDevices: true),
-                         withinWorkingHours: withinWorkingHours(at: date), continuousTime: continuousTime)
-        render(at: date)
+                         withinWorkingHours: hours?.contains(date, in: calendar) ?? true, continuousTime: continuousTime)
+        render(at: date, workingHours: hours)
     }
 
     /// The timer turns a restart down for a break that has run out, which the tick then finishes as usual.
