@@ -1,14 +1,14 @@
 # bradipo
 
-<img src="Resources/Sloth.svg" alt="bradipo logo" width="240" align="right">
-
-bradipo is a menu-bar break reminder for macOS. When it’s time for a break, a sleeping sloth appears and a soft mist-blue glow frames each display.
+bradipo is a menu-bar break reminder for macOS. When it's time for a break, a sleeping sloth appears and a soft mist-blue glow frames each display.
 
 [Install bradipo](#install)
 
 ## Using bradipo
 
-Click the sloth in the menu bar to see the time until your next break, or [show a countdown in its place](#settings). By default, breaks start after 20 minutes of work. The first two breaks last 2 minutes each and the third lasts 5 minutes. The cycle then repeats.
+<img src="Resources/Sloth.svg" alt="bradipo logo" width="240" align="right">
+
+Click the sloth in the menu bar to see the time until your next break, or [show a countdown in its place](#settings). The default cycle gives you a break after every 20 minutes of work. The first two breaks last 2 minutes each and the third lasts 5 minutes. The cycle then repeats.
 
 You can keep typing or clicking elsewhere on the screen. Drag the center of the sloth card to move it. Drag an edge to change its width or height, or a corner to change both. Bradipo remembers its size and position on each display for future breaks. As the break runs, a lighter shade drains from the card, so you can see how much of the break is left. Move the pointer onto the card for two buttons: **Stop** ends the break early and starts a fresh work interval, and **Snooze 2 min** puts it off for the snooze length instead. A click anywhere else on the card does nothing, so a stray click doesn't end a break. With Increase Contrast enabled, the buttons have solid outlines, and the button or arrow under the pointer shows dark on light.
 
