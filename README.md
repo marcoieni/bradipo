@@ -2,7 +2,15 @@
 
 <img src="Resources/Sloth.svg" alt="bradipo logo" width="240" align="right">
 
-bradipo is a menu-bar break reminder for macOS. Click the sloth in the menu bar to see the time until your next break, or [show a countdown in its place](#settings). After each 20 minutes of work, a soft mist-blue glow frames each display and a sleeping sloth reminds you to take a break. By default, the first two breaks last 2 minutes each and the third lasts 5 minutes. The cycle then repeats. You can keep typing or clicking elsewhere on the screen. Drag the center of the sloth card to move it. Drag an edge to change its width or height, or a corner to change both. Bradipo remembers its size and position on each display for future breaks. As the break runs, a lighter shade drains from the card, so you can see how much of the break is left. Move the pointer onto the card for two buttons: **Stop** ends the break early and starts a fresh work interval, and **Snooze 2 min** puts it off for the snooze length instead. A click anywhere else on the card does nothing, so a stray click doesn't end a break. With Increase Contrast enabled, the buttons have solid outlines, and the button or arrow under the pointer shows dark on light.
+bradipo is a menu-bar break reminder for macOS. When it’s time for a break, a sleeping sloth appears and a soft mist-blue glow frames each display.
+
+[Install bradipo](#install)
+
+## Using bradipo
+
+Click the sloth in the menu bar to see the time until your next break, or [show a countdown in its place](#settings). By default, breaks start after 20 minutes of work. The first two breaks last 2 minutes each and the third lasts 5 minutes. The cycle then repeats.
+
+You can keep typing or clicking elsewhere on the screen. Drag the center of the sloth card to move it. Drag an edge to change its width or height, or a corner to change both. Bradipo remembers its size and position on each display for future breaks. As the break runs, a lighter shade drains from the card, so you can see how much of the break is left. Move the pointer onto the card for two buttons: **Stop** ends the break early and starts a fresh work interval, and **Snooze 2 min** puts it off for the snooze length instead. A click anywhere else on the card does nothing, so a stray click doesn't end a break. With Increase Contrast enabled, the buttons have solid outlines, and the button or arrow under the pointer shows dark on light.
 
 The short breaks give you time for an easy walk or a change of posture. In lab studies, short walking breaks during long periods of sitting reduced the rise in blood glucose after meals. The longer break gives you time away from the screen after an hour of accumulated work. You can adjust all three lengths and the number of short breaks in [Settings](#settings). [2026 research review](https://doi.org/10.1111/obr.70152) · [UK Health and Safety Executive guidance on screen breaks](https://www.hse.gov.uk/msd/dse/work-routine.htm)
 
@@ -150,7 +158,7 @@ open -g "bradipo://pause?minutes=30"
 
 Links can only run these actions. They can't change settings or quit bradipo, and they don't send anything back. So a link can't choose or change the [scripts](#run-a-script-when-a-break-starts-or-ends) and [shortcuts](#run-a-shortcut-when-a-break-starts-or-ends) that run when a break starts or ends. But a link that starts, stops or snoozes a break runs the script and the shortcut you've chosen for that, as the menu does. Web pages can open links too, and so make your own script or shortcut run, but browsers usually ask you first, unless you've let the site open such links without asking.
 
-### Install
+## Install
 
 bradipo runs on macOS 26 or later. Releases through 0.1.2 require macOS 27.2.1 or later. Release builds are for Apple silicon. To install the latest release, run this in Terminal:
 
@@ -168,7 +176,7 @@ Then open bradipo from Applications. To update, choose **Check for Updates…** 
 
 Releases aren't notarized by Apple, so macOS blocks copies downloaded with a browser until you allow them. Files downloaded with `curl` or **Check for Updates…** aren't quarantined, so macOS skips that check. Install and update this way only if you trust this repository.
 
-#### Install with Homebrew
+### Install with Homebrew
 
 If bradipo is already in Applications and you installed it without Homebrew, quit it and move it to the Trash first. You keep your settings, though you might need to turn Launch at login back on. Then run:
 
@@ -180,7 +188,7 @@ The cask removes the quarantine that Homebrew adds, so macOS skips its check, as
 
 To update, run `brew upgrade --cask marcoieni/tap/bradipo`. With the short name, Homebrew can take a day to notice a new release. To uninstall, run `brew uninstall --cask bradipo`, or add `--zap` to delete your settings too.
 
-#### Install from the disk image
+### Install from the disk image
 
 Download `bradipo-<version>.dmg` from the [latest release](https://github.com/marcoieni/bradipo/releases/latest), open it, and drag bradipo into Applications.
 
@@ -192,7 +200,7 @@ xattr -dr com.apple.quarantine /Applications/bradipo.app
 
 If your copy came from anywhere else, move it to the Trash and download it again from the Releases page. If you update from a new disk image, allow that version the same way. Versions installed with **Check for Updates…** don't need this step.
 
-### Build and run
+## Build and run
 
 Building requires a Mac with Swift 6.4 from Xcode or the Command Line Tools. The app uses Apple frameworks and builds without downloading any packages.
 
@@ -207,7 +215,7 @@ bradipo's text is in `Sources/BradipoCore/Resources`, in a strings table for eac
 
 The menu bar uses a monochrome sloth in `Resources/MenuBarSloth.svg`. macOS tints it to match the menu bar. The break card uses the color illustration in `Resources/Sloth.svg`. The app icon, `Resources/bradipo.icns`, is that illustration on a blue square. After changing the color illustration, run `./scripts/make-icon.swift` to draw the app icon again, and commit both files.
 
-### Test
+## Test
 
 Run `swift test` with Xcode selected. With the standalone Command Line Tools, supply the bundled Swift Testing plug-in path.
 
@@ -215,7 +223,7 @@ Run `swift test` with Xcode selected. With the standalone Command Line Tools, su
 swift test -Xswiftc -plugin-path -Xswiftc "$(xcode-select -p)/usr/lib/swift/host/plugins/testing"
 ```
 
-### Release
+## Release
 
 Push a tag of the form `vMAJOR.MINOR.PATCH`:
 
