@@ -62,14 +62,17 @@ public enum BreakShortcut {
             let exited = exitSignal(of: process)
             try process.run()
             let deadline = DispatchTime.now() + timeout
+            var timeoutFailure: Failure {
+                let seconds = String(format: "%g", timeout)
+                return Failure(errorDescription: "shortcuts didn't list the shortcuts within \(seconds) seconds.")
+            }
             let listed: (output: Data, errors: Data)
             do {
                 guard let data = try readList(output: output.fileHandleForReading, errors: errors.fileHandleForReading,
                                               until: deadline),
                       exited.wait(timeout: deadline) == .success else {
                     // A partial list would make Settings take the shortcuts left out for deleted.
-                    let seconds = String(format: "%g", timeout)
-                    throw Failure(errorDescription: "shortcuts didn't list the shortcuts within \(seconds) seconds.")
+                    throw timeoutFailure
                 }
                 listed = data
             } catch {
@@ -78,6 +81,9 @@ public enum BreakShortcut {
                 exited.wait()
                 throw error
             }
+            // poll rounds up to milliseconds, and a timed wait can succeed after its deadline if the command
+            // already exited. Both pipes and the command are done now, so a late result needs no cleanup.
+            guard DispatchTime.now() < deadline else { throw timeoutFailure }
             if let failure = failure(of: process, said: listed.errors) { throw failure }
             return shortcuts(listedIn: String(decoding: listed.output, as: UTF8.self))
                 .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
@@ -126,8 +132,7 @@ public enum BreakShortcut {
                 }
             }
         }
-        // poll rounds its wait up to a millisecond and can report the final EOF after the deadline.
-        return DispatchTime.now() < deadline ? (printed, said) : nil
+        return (printed, said)
     }
 
     /// What a shortcut is given as its input: a JSON dictionary with the event and the kind of break, in the words that
