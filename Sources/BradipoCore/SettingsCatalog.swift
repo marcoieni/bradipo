@@ -33,7 +33,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
         case .automation: [[.startScript, .endScript], [.startShortcut, .endShortcut]]
         case .meetings: [[.deferDuringMeetings, .cameraHoldsBreaks], [.ignoredApps]]
         case .apps: [[.appsHoldingBreaks]]
-        case .general: [[.launchAtLogin], [.menuBarCountdown], [.version, .updates, .sourceCode]]
+        case .general: [[.launchAtLogin], [.menuBarCountdown], [.version, .updates, .sourceCode], [.restoreDefaults]]
         }
     }
 }
@@ -47,7 +47,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     case startScript, endScript, startShortcut, endShortcut
     case deferDuringMeetings, cameraHoldsBreaks, ignoredApps
     case appsHoldingBreaks
-    case launchAtLogin, menuBarCountdown, version, updates, sourceCode
+    case launchAtLogin, menuBarCountdown, version, updates, sourceCode, restoreDefaults
 
     /// The setting's name in the language of `locale`, beside its control and in the sidebar's search results.
     public func title(in locale: Locale = .interface) -> String {
@@ -82,6 +82,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .version: "Version"
         case .updates: "Updates"
         case .sourceCode: "Source code"
+        case .restoreDefaults: "Reset all settings"
         }
         return String(bradipo: title, locale: locale)
     }
@@ -119,6 +120,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .version: ["About bradipo"]
         case .updates: ["Check for Updates…"]
         case .sourceCode: ["About bradipo", "GitHub", "Commit"]
+        case .restoreDefaults: ["Restore Defaults"]
         default: []
         }
         // The days that the rows of hours are named after, and the choices in the pop-up, which have their own words

@@ -174,6 +174,10 @@
 "Updates" = "Värskendused";
 "bradipo never checks on its own." = "bradipo ei otsi ise värskendusi.";
 "Source code" = "Lähtekood";
+"Reset all settings" = "Lähtesta kõik seaded";
+"Restore Defaults" = "Taasta vaikeseaded";
+"Restore all settings to their defaults?" = "Kas taastada kõigi seadete vaikeväärtused?";
+"Your custom schedules, break phrases, and automation choices will be cleared." = "Sinu kohandatud ajakavad, pauside sõnumid ja automaatika valikud kustutatakse.";
 
 /* The controls of the settings */
 

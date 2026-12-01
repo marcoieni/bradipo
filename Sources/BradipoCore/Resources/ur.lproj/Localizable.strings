@@ -174,6 +174,10 @@
 "Updates" = "اپ ڈیٹس";
 "bradipo never checks on its own." = "bradipo کبھی خود اپ ڈیٹس کی جانچ نہیں کرتا۔";
 "Source code" = "سورس کوڈ";
+"Reset all settings" = "تمام ترتیبات ری سیٹ کریں";
+"Restore Defaults" = "طے شدہ ترتیبات بحال کریں";
+"Restore all settings to their defaults?" = "کیا تمام ترتیبات کو ان کی طے شدہ حالت میں بحال کرنا ہے؟";
+"Your custom schedules, break phrases, and automation choices will be cleared." = "آپ کے حسبِ ضرورت شیڈول، وقفوں کے جملے اور خودکاری کے لیے منتخب کردہ اختیارات صاف ہو جائیں گے۔";
 
 /* The controls of the settings */
 

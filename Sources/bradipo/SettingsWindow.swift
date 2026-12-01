@@ -13,6 +13,7 @@ struct SettingsHost {
     let appsHoldingBreaks: Binding<[String: String]>
     /// Call after saving a change, so the timer and a break on screen pick it up.
     let apply: () -> Void
+    let restoreDefaults: () -> Void
 }
 
 @MainActor

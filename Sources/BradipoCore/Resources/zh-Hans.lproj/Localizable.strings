@@ -174,6 +174,10 @@
 "Updates" = "更新";
 "bradipo never checks on its own." = "bradipo 不会自动检查更新。";
 "Source code" = "源代码";
+"Reset all settings" = "重置所有设置";
+"Restore Defaults" = "恢复默认值";
+"Restore all settings to their defaults?" = "将所有设置恢复为默认值？";
+"Your custom schedules, break phrases, and automation choices will be cleared." = "你的自定义日程、休息提示语和自动化选项将被清除。";
 
 /* The controls of the settings */
 

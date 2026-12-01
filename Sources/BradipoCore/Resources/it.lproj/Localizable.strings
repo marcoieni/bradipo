@@ -214,6 +214,10 @@
 "Updates" = "Aggiornamenti";
 "bradipo never checks on its own." = "bradipo non verifica mai da solo.";
 "Source code" = "Codice sorgente";
+"Reset all settings" = "Ripristina tutte le impostazioni";
+"Restore Defaults" = "Ripristina valori predefiniti";
+"Restore all settings to their defaults?" = "Ripristinare i valori predefiniti di tutte le impostazioni?";
+"Your custom schedules, break phrases, and automation choices will be cleared." = "Gli orari personalizzati, le frasi delle pause e le automazioni selezionate verranno rimossi.";
 
 
 /* The controls of the settings */

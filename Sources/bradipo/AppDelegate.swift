@@ -23,15 +23,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// Its submenu chooses when the pause ends. It stays in the menu while reminders are paused, to choose another end.
     private let pause = NSMenuItem(title: String(bradipo: "Pause Reminders"), action: nil, keyEquivalent: "")
     private lazy var settings = SettingsWindow(host: SettingsHost(
-        overlay: overlay, login: LoginItem(), updater: Updater(),
+        overlay: overlay, login: login, updater: Updater(),
         ignoredApps: Binding { @MainActor [weak self] in self?.ignoredApps ?? [:] } set: { @MainActor [weak self] in
             self?.ignoredApps = $0
         },
         appsHoldingBreaks: Binding { @MainActor [weak self] in self?.appsHoldingBreaks ?? [:] } set: {
             @MainActor [weak self] in self?.appsHoldingBreaks = $0
         },
-        apply: { [weak self] in self?.applySettings() }
+        apply: { [weak self] in self?.applySettings() },
+        restoreDefaults: { [weak self] in self?.restoreDefaults() }
     ))
+    private lazy var login = LoginItem()
     private lazy var overlay = BreakOverlay(onEndBreak: { [weak self] in self?.endBreak() },
                                             onSnoozeBreak: { [weak self] in self?.snoozeBreak(for: $0) })
     private let activity = ActivityMonitor()
@@ -114,22 +116,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var continuousTime: TimeInterval { Double(clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)) / 1_000_000_000 }
 
     override init() {
-        defaults.register(defaults: [
-            DefaultsKey.workSeconds: Int(BreakTimer.defaultWorkDuration),
-            DefaultsKey.breakSeconds: Int(BreakTimer.defaultShortBreakDuration),
-            DefaultsKey.longBreaksEnabled: true, DefaultsKey.longBreakSeconds: Int(BreakTimer.defaultLongBreakDuration),
-            DefaultsKey.shortBreaksBeforeLongBreak: BreakTimer.defaultShortBreaksBeforeLongBreak,
-            DefaultsKey.snoozeSeconds: Int(BreakTimer.defaultSnoozeDuration),
-            DefaultsKey.showBreakBanner: true,
-            DefaultsKey.deferBreaksDuringMeetings: true, DefaultsKey.cameraHoldsBreaks: true,
-            // Registered rather than saved, so a list that's never been edited is in the language of the rest of the
-            // text, even after that language changes.
-            DefaultsKey.shortBreakPhrases: BreakPhrases.initialText(for: .short),
-            DefaultsKey.longBreakPhrases: BreakPhrases.initialText(for: .long),
-            DefaultsKey.workingHours: WorkingHours.default.rawValue,
-        ])
+        DefaultsKey.registerSettings(in: defaults)
         clock = BreakTimer(savedIn: defaults, now: BreakTimer.now)
         super.init()
+        applyAppLists()
+    }
+
+    private func applyAppLists() {
         activity.ignoredMicrophoneApps = Set(ignoredApps.keys)
         activity.appsHoldingBreaks = Set(appsHoldingBreaks.keys)
     }
@@ -381,7 +374,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // Over a window that waits for an answer, an item that acts at once, such as For 30 Minutes, would act while
         // it waits. So the window comes forward instead, as `presentFromMenuBar` describes. After a click on the
         // countdown, macOS 27.2 leaves the keyboard with the app in front until the window is clicked.
-        if let waiting = NSApp.modalWindow {
+        // Settings presents its restore confirmation as a sheet on the window.
+        if let waiting = NSApp.modalWindow ?? NSApp.windows.first(where: { $0.isVisible && $0.attachedSheet != nil }) {
             waiting.presentFromMenuBar()
             return
         }
@@ -746,6 +740,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         guard alert.runModal() == .alertFirstButtonReturn else { return }
         pause(until: picker.dateValue)
+    }
+
+    private func restoreDefaults() {
+        DefaultsKey.restoreSettings(in: defaults)
+        applyAppLists()
+        overlay.resetBanners()
+        applySettings()
+        login.setEnabled(false)
     }
 
     /// Settings saves a change before asking for it to be applied.

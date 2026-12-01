@@ -10,6 +10,6 @@ let package = Package(
         // The strings tables of both targets are in its resources, so tests can check them all.
         .target(name: "BradipoCore", resources: [.process("Resources")]),
         .executableTarget(name: "bradipo", dependencies: ["BradipoCore"]),
-        .testTarget(name: "BradipoCoreTests", dependencies: ["BradipoCore"]),
+        .testTarget(name: "BradipoCoreTests", dependencies: ["BradipoCore", "bradipo"]),
     ]
 )

@@ -98,6 +98,8 @@ struct SettingRow: View {
             } label: {
                 RowLabel(setting)
             }
+        case .restoreDefaults:
+            RestoreDefaults(restore: host.restoreDefaults)
         case .sourceCode:
             LabeledContent {
                 VStack(alignment: .trailing, spacing: 2) {
@@ -1098,5 +1100,24 @@ private struct MenuBarCountdownPicker: View {
             RowLabel(.menuBarCountdown)
         }
         .onChange(of: saved) { apply() }
+    }
+}
+
+private struct RestoreDefaults: View {
+    let restore: () -> Void
+    @ViewState private var confirming = false
+
+    var body: some View {
+        LabeledContent {
+            Button(String(bradipo: "Restore Defaults")) { confirming = true }
+                .alert(String(bradipo: "Restore all settings to their defaults?"), isPresented: $confirming) {
+                    Button(String(bradipo: "Cancel"), role: .cancel) {}
+                    Button(String(bradipo: "Restore Defaults"), role: .destructive, action: restore)
+                } message: {
+                    Text(String(bradipo: "Your custom schedules, break phrases, and automation choices will be cleared."))
+                }
+        } label: {
+            RowLabel(.restoreDefaults)
+        }
     }
 }
