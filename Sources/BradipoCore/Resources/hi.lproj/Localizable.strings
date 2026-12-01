@@ -211,6 +211,7 @@
 "Approve in System Settings…" = "सिस्टम सेटिंग में अनुमति दें…";
 "Always" = "हमेशा";
 "Near and during breaks" = "ब्रेक से ठीक पहले और उसके दौरान";
+"During breaks" = "ब्रेक के दौरान";
 "Never" = "कभी नहीं";
 "Check for Updates…" = "अपडेट जाँचें…";
 "Commit" = "कमिट";

@@ -211,6 +211,7 @@
 "Approve in System Settings…" = "Разрешить в Системных настройках…";
 "Always" = "Всегда";
 "Near and during breaks" = "Перед перерывами и во время них";
+"During breaks" = "Во время перерывов";
 "Never" = "Никогда";
 "Check for Updates…" = "Проверить обновления…";
 "Commit" = "Коммит";

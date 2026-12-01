@@ -211,6 +211,7 @@
 "Approve in System Settings…" = "Дозволити в Системних параметрах…";
 "Always" = "Завжди";
 "Near and during breaks" = "Перед перервами та під час них";
+"During breaks" = "Під час перерв";
 "Never" = "Ніколи";
 "Check for Updates…" = "Перевірити наявність оновлень…";
 "Commit" = "Коміт";

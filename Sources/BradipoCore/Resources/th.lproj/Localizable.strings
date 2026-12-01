@@ -211,6 +211,7 @@
 "Approve in System Settings…" = "อนุญาตในการตั้งค่าระบบ…";
 "Always" = "เสมอ";
 "Near and during breaks" = "ก่อนและระหว่างพัก";
+"During breaks" = "ระหว่างพัก";
 "Never" = "ไม่เลย";
 "Check for Updates…" = "ตรวจหารายการอัปเดต…";
 "Commit" = "คอมมิต";

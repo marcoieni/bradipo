@@ -327,6 +327,13 @@ private func wakesForAWorkIntervalAndItsBreak(countdown: MenuBarCountdown)
     #expect(nearBreaks.breakStart == 20 * 60 as TimeInterval)
 }
 
+@Test func duringBreaksTheAppSleepsUntilTheBreakAndTicksEachSecondOfIt() {
+    let duringBreaks = wakesForAWorkIntervalAndItsBreak(countdown: .duringBreaks)
+    // One wake starts the break, then each of its 120 seconds updates the countdown.
+    #expect(duringBreaks.wakes == 121)
+    #expect(duringBreaks.breakStart == 20 * 60 as TimeInterval)
+}
+
 @Test func neverTheAppWakesForTheBreakAndEachSecondOfIt() {
     // One wake as the break comes due, and 120 for the seconds of the banner.
     let never = wakesForAWorkIntervalAndItsBreak(countdown: .never)

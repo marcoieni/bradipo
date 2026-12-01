@@ -51,6 +51,7 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
     // The cases' names are what's saved, so renaming one would forget the choice of everyone who made it.
     #expect(MenuBarCountdown(saved: "always") == .always)
     #expect(MenuBarCountdown(saved: "nearBreaks") == .nearBreaks)
+    #expect(MenuBarCountdown(saved: "duringBreaks") == .duringBreaks)
     #expect(MenuBarCountdown(saved: "never") == .never)
 }
 
@@ -124,6 +125,26 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
     #expect(!MenuBarCountdown.nearBreaks.isShown(for: timer))
     timer.tick(at: 20, activity: .unavailable)
     #expect(!MenuBarCountdown.nearBreaks.isShown(for: timer))
+}
+
+@Test func duringBreaksShowsTheCountdownFromTheActualStartOfABreakUntilItEnds() {
+    var timer = workInterval(left: 1)
+    #expect(!MenuBarCountdown.duringBreaks.isShown(for: timer))
+    // The deadline passes during a meeting. The break starts as soon as the meeting ends.
+    timer.tick(at: 20 * 60, activity: .meeting)
+    #expect(!MenuBarCountdown.duringBreaks.isShown(for: timer))
+    timer.tick(at: 20 * 60 + 1, activity: .active)
+    #expect(MenuBarCountdown.duringBreaks.isShown(for: timer))
+    timer.tick(at: 20 * 60 + 21, activity: .active)
+    #expect(!MenuBarCountdown.duringBreaks.isShown(for: timer))
+}
+
+@Test func duringBreaksShowsAManuallyStartedLongBreakUntilItIsSnoozed() {
+    var timer = workInterval(left: 15 * 60)
+    timer.startBreak(.long, at: 5 * 60, activity: .active)
+    #expect(MenuBarCountdown.duringBreaks.isShown(for: timer))
+    timer.snoozeBreak(for: 20, at: 5 * 60 + 1)
+    #expect(!MenuBarCountdown.duringBreaks.isShown(for: timer))
 }
 
 @Test func neverHidesTheCountdownDuringABreakToo() {

@@ -265,6 +265,7 @@
 "Approve in System Settings…" = "Approva in Impostazioni di Sistema…";
 "Always" = "Sempre";
 "Near and during breaks" = "Prima e durante le pause";
+"During breaks" = "Durante le pause";
 "Never" = "Mai";
 "Check for Updates…" = "Verifica aggiornamenti…";
 /* Before the commit that bradipo was built from. */
