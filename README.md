@@ -2,9 +2,11 @@
 
 <img src="Resources/Sloth.svg" alt="bradipo logo" width="240" align="right">
 
-bradipo is a menu-bar app for macOS that reminds you to take breaks from work. A break doesn't block your Mac: a glow around the screen and a small banner show it, and clicks and keystrokes keep reaching your apps.
+bradipo is a macOS menu-bar app that reminds you to take breaks. Breaks never interrupt your work — a screen glow and a small banner appear while your clicks and typing still reach your apps.
 
-By default, a break comes every 20 minutes. Two breaks of 2 minutes are followed by one of 5 minutes, and the cycle repeats. The short breaks are for a walk or a change of posture, and the long one for time away from the screen: see this [2026 research review](https://doi.org/10.1111/obr.70152) and the [UK Health and Safety Executive guidance on screen breaks](https://www.hse.gov.uk/msd/dse/work-routine.htm).
+By default, you get a break every 20 minutes. There are two 2-minute breaks, then one 5-minute break, and the cycle repeats.
+
+## Features
 
 - **Menu bar.** Click the sloth to see the time until the next break, pause reminders, take a break now, or restart the timer. A countdown can take the sloth's place.
 - **Breaks.** The banner shows a phrase from a list you can edit, such as **Look into the distance and blink slowly** for a short break or **Take an easy walk away from your desk** for a long one. Move the pointer onto it to stop or snooze the break.
@@ -26,7 +28,18 @@ Change any of it in **Settings…** in the menu, where each row says what it doe
 
 ## Install
 
-bradipo runs on macOS 26 or later. Release builds are for Apple silicon. To install the latest release, run this in Terminal:
+bradipo runs on macOS 26 or later.
+
+### Install with Homebrew (recommended)
+
+```sh
+brew install --cask marcoieni/tap/bradipo
+```
+
+- **Update:** Run `brew upgrade --cask marcoieni/tap/bradipo`.
+- **Uninstall:** Run `brew uninstall --cask bradipo`. Add `--zap` to delete your settings too.
+
+### Install without Homebrew
 
 ```sh
 curl -fL https://github.com/marcoieni/bradipo/releases/latest/download/bradipo.tar.gz -o "$TMPDIR/bradipo.tar.gz" &&
@@ -38,32 +51,15 @@ curl -fL https://github.com/marcoieni/bradipo/releases/latest/download/bradipo.t
   mv "$TMPDIR/bradipo.app" /Applications
 ```
 
-Then open bradipo from Applications. To update, choose **Check for Updates…** in the General section of Settings, or quit bradipo and run the command again. If the download is incomplete or the app in it is damaged, the command leaves your installed copy in place.
-
-Releases aren't notarized by Apple, so macOS blocks copies downloaded with a browser until you allow them. Files downloaded with `curl` or **Check for Updates…** aren't quarantined, so macOS skips that check. Install and update this way only if you trust this repository.
-
-### Install with Homebrew
-
-If bradipo is already in Applications and you installed it without Homebrew, quit it and move it to the Trash first. You keep your settings, though you might need to turn **Launch at login** back on. Then run:
-
-```sh
-brew install --cask marcoieni/tap/bradipo
-```
-
-The cask removes the quarantine that Homebrew adds, so install it only if you trust this repository and [the tap](https://github.com/marcoieni/homebrew-tap).
-
-To update, run `brew upgrade --cask marcoieni/tap/bradipo`. With the short name, Homebrew can take a day to notice a new release. To uninstall, run `brew uninstall --cask bradipo`, or add `--zap` to delete your settings too.
+To update, choose **Check for Updates…** in **Settings > General**, or quit bradipo and run the command again.
 
 ### Install from the disk image
 
 Download `bradipo-<version>.dmg` from the [latest release](https://github.com/marcoieni/bradipo/releases/latest), open it, and drag bradipo into Applications.
 
-macOS blocks bradipo the first time you open each version you download this way. In the warning, click **Done**, not **Move to Trash**. Then open **System Settings > Privacy & Security**, click **Open Anyway** next to the message about bradipo, and confirm. Versions installed with **Check for Updates…** don't need this step.
+Since bradipo isn't notarized by Apple, macOS blocks it when you download this way.
+To open it:
 
-If macOS reports that bradipo is damaged instead, and you downloaded it from this repository's [Releases](https://github.com/marcoieni/bradipo/releases) page, remove the download quarantine in Terminal:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/bradipo.app
-```
-
-If your copy came from anywhere else, move it to the Trash and download it again from the Releases page.
+1. Click **Done** in the warning (not **Move to Trash**).
+2. Open **System Settings > Privacy & Security**.
+3. Click **Open Anyway** next to the bradipo message and confirm.
