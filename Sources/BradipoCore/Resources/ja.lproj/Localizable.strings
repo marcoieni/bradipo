@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "会議中は休憩を保留";
 "A break that comes due waits while another app uses the microphone." = "ほかのアプリがマイクを使用している間は、休憩時間になっても待機します。";
 "Camera holds breaks" = "カメラ使用中も休憩を保留";
-"Turn off to let only the microphone hold breaks." = "オフにすると、マイクの使用中のみ休憩を保留します。";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "仮想カメラやデスクビューでカメラが一日中オンのままになる場合は、オフにしてください。";
 "Ignored apps" = "対象外のアプリ";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "対象外のアプリがマイクを使用しても休憩は保留されません。カメラの使用は対象外にできません。";
 "Apps that hold breaks" = "休憩を保留するアプリ";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "すべての設定をデフォルトに戻しますか？";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "カスタムスケジュール、休憩のメッセージ、オートメーションの選択内容が消去されます。";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "次が長い休憩のときに、この長さ以上 Mac から離れていると、その離席が長い休憩として扱われ、新しいサイクルが始まります。画面がロックされている間、スクリーンセーバが動作している間、Mac またはディスプレイがスリープしている間、ほかのユーザに切り替わっている間は、離席中と見なされます。";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "ファイルには実行権限が必要です。スクリプトの場合は、`#!/bin/sh` のようにインタプリタを指定する行で始めてください。スクリプトには 2 つの環境変数が渡されます。`BRADIPO_EVENT` は `break-start` または `break-end`、`BRADIPO_BREAK` は `short` または `long` です。";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "ショートカットには入力として辞書が渡されます。`event` は `break-start` または `break-end`、`break` は `short` または `long` です。";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "macOS の共有サービスを通じて録音するアプリがあります。たとえば Safari は `com.apple.WebKit.GPU` を使います。こうしたアプリを対象外にするには、アプリがマイクを使用している間に、ここでそのサービスをオンにしてください。そのサービスを通じて録音するすべてのアプリが対象外になります。";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "最前面になれるのは、Dock にアイコンがあるアプリだけです。メニューバーのアプリやランチャーの Raycast など、Dock にアイコンがないアプリは、ここに追加しても休憩を保留しません。";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@、詳しい情報";
 "Custom" = "カスタム";
 "%@, minutes" = "%@、分";
 "%@, seconds" = "%@、秒";

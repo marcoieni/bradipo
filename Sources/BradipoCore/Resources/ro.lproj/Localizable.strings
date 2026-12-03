@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "Amână pauzele în timpul întâlnirilor";
 "A break that comes due waits while another app uses the microphone." = "Pauza programată așteaptă cât timp o altă aplicație utilizează microfonul.";
 "Camera holds breaks" = "Amână pauzele când este utilizată camera";
-"Turn off to let only the microphone hold breaks." = "Dezactivează pentru ca doar utilizarea microfonului să amâne pauzele.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Dezactivează dacă o cameră virtuală sau Vizualizare birou ține camera pornită toată ziua.";
 "Ignored apps" = "Aplicații ignorate";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "O aplicație ignorată poate folosi microfonul fără a amâna pauzele. Excepția nu se aplică și camerei.";
 "Apps that hold breaks" = "Aplicații care amână pauzele";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "Restabilești valorile implicite pentru toate configurările?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Orarele personalizate, mesajele pentru pauze și opțiunile de automatizare alese vor fi șterse.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Dacă urmează pauza lungă și lipsești de la Mac cel puțin atât timp, absența contează drept pauza lungă și începe un ciclu nou. Se consideră că lipsești cât timp ecranul este blocat, economizorul de ecran este activ, Mac-ul ori afișajul său este în repaus sau Mac-ul a trecut la alt utilizator.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Fișierul trebuie să fie executabil, iar un script trebuie să înceapă cu o linie care îi indică interpretorul, de exemplu `#!/bin/sh`. Primește două variabile de mediu: `BRADIPO_EVENT` este `break-start` sau `break-end`, iar `BRADIPO_BREAK` este `short` sau `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Scurtătura primește un dicționar ca intrare: `event` este `break-start` sau `break-end`, iar `break` este `short` sau `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Unele aplicații înregistrează printr-un serviciu macOS partajat, așa cum face Safari prin `com.apple.WebKit.GPU`. Pentru a ignora o astfel de aplicație, activează aici acel serviciu cât timp aplicația utilizează microfonul. Astfel sunt ignorate toate aplicațiile care înregistrează prin acel serviciu.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Doar o aplicație cu pictogramă în Dock poate fi în prim-plan. O aplicație fără pictogramă în Dock, cum ar fi o aplicație din bara de meniu sau lansatorul Raycast, nu amână niciodată pauzele, chiar dacă o adaugi aici.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, mai multe informații";
 "Custom" = "Personalizat";
 "%@, minutes" = "%@, minute";
 "%@, seconds" = "%@, secunde";

@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "Utsett pauser under møter";
 "A break that comes due waits while another app uses the microphone." = "En planlagt pause venter mens en annen app bruker mikrofonen.";
 "Camera holds breaks" = "Utsett pauser når kameraet er i bruk";
-"Turn off to let only the microphone hold breaks." = "Slå av hvis bare mikrofonen skal utsette pauser.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Slå av hvis et virtuelt kamera eller Bordvisning holder kameraet på hele dagen.";
 "Ignored apps" = "Ignorerte apper";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "En ignorert app kan bruke mikrofonen uten å utsette pauser. Unntaket gjelder ikke kameraet.";
 "Apps that hold breaks" = "Apper som utsetter pauser";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "Vil du gjenopprette standardverdiene for alle innstillinger?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Dine tilpassede tidsplaner, pausetekster og valg for automatisering blir fjernet.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Hvis den lange pausen er den neste og du er borte fra Macen i minst så lang tid, teller fraværet som den lange pausen, og en ny syklus starter. Du er borte mens skjermen er låst, skjermspareren er på, Macen eller skjermen er i dvale, eller Macen har byttet til en annen bruker.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Filen må være kjørbar, og et skript må begynne med en linje som angir tolkeren, for eksempel `#!/bin/sh`. Det får to miljøvariabler: `BRADIPO_EVENT` er `break-start` eller `break-end`, og `BRADIPO_BREAK` er `short` eller `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Snarveien får en ordbok som inndata: `event` er `break-start` eller `break-end`, og `break` er `short` eller `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Noen apper tar opp lyd gjennom en delt macOS-tjeneste, slik Safari gjør gjennom `com.apple.WebKit.GPU`. For å ignorere en slik app slår du på tjenesten her mens appen bruker mikrofonen. Da ignoreres alle apper som tar opp gjennom tjenesten.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Bare en app med et symbol i Dock kan være i forgrunnen. En app uten symbol der, for eksempel en menylinjeapp eller appstarteren Raycast, utsetter aldri pauser, selv om du legger den til her.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, mer informasjon";
 "Custom" = "Tilpasset";
 "%@, minutes" = "%@, minutter";
 "%@, seconds" = "%@, sekunder";

@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "சந்திப்புகளின்போது இடைவேளைகளை ஒத்திவை";
 "A break that comes due waits while another app uses the microphone." = "இடைவேளைக்கான நேரம் வந்தாலும் மற்றொரு செயலி மைக்ரோஃபோனைப் பயன்படுத்தும்வரை இடைவேளை காத்திருக்கும்.";
 "Camera holds breaks" = "கேமரா பயன்பாட்டில் இருந்தால் இடைவேளைகளை ஒத்திவை";
-"Turn off to let only the microphone hold breaks." = "மைக்ரோஃபோன் பயன்பாட்டை மட்டும் கணக்கில் கொள்ள இதை அணைக்கவும்.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "மெய்நிகர் கேமரா அல்லது மேசைக் காட்சி கேமராவை நாள் முழுவதும் இயக்கத்தில் வைத்திருந்தால் இதை அணைக்கவும்.";
 "Ignored apps" = "புறக்கணிக்கப்படும் செயலிகள்";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "இந்தச் செயலிகள் மைக்ரோஃபோனைப் பயன்படுத்தினாலும் இடைவேளைகள் தள்ளிப்போகாது. இந்த விலக்கு கேமராவுக்குப் பொருந்தாது.";
 "Apps that hold breaks" = "இடைவேளைகளைத் தள்ளிப்போடும் செயலிகள்";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "எல்லா அமைப்புகளையும் அவற்றின் இயல்புநிலைக்கு மீட்டமைக்கவா?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "உங்கள் தனிப்பயன் அட்டவணைகள், இடைவேளைச் செய்திகள் மற்றும் தானியக்கத் தேர்வுகள் அழிக்கப்படும்.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "அடுத்தது நீண்ட இடைவேளையாக இருந்து, நீங்கள் குறைந்தது இவ்வளவு நேரம் Mac-ஐ விட்டு விலகியிருந்தால், அந்த நேரம் நீண்ட இடைவேளையாகக் கணக்கிடப்பட்டு புதிய சுற்று தொடங்கும். திரை பூட்டப்பட்டிருக்கும்போதும், ஸ்கிரீன் சேவர் இயங்கும்போதும், Mac அல்லது அதன் டிஸ்ப்ளே உறக்கநிலையில் இருக்கும்போதும், Mac வேறொரு பயனருக்கு மாறியிருக்கும்போதும் நீங்கள் விலகியிருப்பதாகக் கருதப்படும்.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "கோப்பு இயக்கக்கூடியதாக இருக்க வேண்டும்; ஸ்கிரிப்ட் அதன் இன்டர்ப்ரெட்டரைக் குறிப்பிடும் வரியுடன் தொடங்க வேண்டும், எடுத்துக்காட்டாக `#!/bin/sh`. அதற்கு இரண்டு சூழல் மாறிகள் கிடைக்கும்: `BRADIPO_EVENT` என்பது `break-start` அல்லது `break-end`, `BRADIPO_BREAK` என்பது `short` அல்லது `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "குறுக்குவழிக்கு உள்ளீடாக ஒரு டிக்ஷனரி கிடைக்கும்: `event` என்பது `break-start` அல்லது `break-end`, `break` என்பது `short` அல்லது `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "சில செயலிகள் macOS-இன் பகிரப்பட்ட சேவை வழியாகப் பதிவு செய்கின்றன; எடுத்துக்காட்டாக Safari `com.apple.WebKit.GPU` வழியாகப் பதிவு செய்கிறது. அத்தகைய செயலியைப் புறக்கணிக்க, அந்தச் செயலி மைக்ரோஃபோனைப் பயன்படுத்தும்போது அந்தச் சேவையை இங்கே இயக்கவும். அப்போது அந்தச் சேவை வழியாகப் பதிவு செய்யும் எல்லாச் செயலிகளும் புறக்கணிக்கப்படும்.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Dock-இல் ஐகான் உள்ள செயலி மட்டுமே முன்புலத்தில் இருக்க முடியும். மெனு பட்டைச் செயலி அல்லது Raycast லாஞ்சர் போன்று அங்கே ஐகான் இல்லாத செயலி, இங்கே சேர்த்தாலும் இடைவேளைகளை ஒருபோதும் தள்ளிப்போடாது.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, கூடுதல் தகவல்";
 "Custom" = "விருப்ப அளவு";
 "%@, minutes" = "%@, நிமிடங்கள்";
 "%@, seconds" = "%@, விநாடிகள்";

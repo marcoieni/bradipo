@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "דחיית הפסקות בזמן פגישות";
 "A break that comes due waits while another app uses the microphone." = "כשהגיע הזמן להפסקה, היא תידחה כל עוד יישום אחר משתמש במיקרופון.";
 "Camera holds breaks" = "דחיית הפסקות כשהמצלמה בשימוש";
-"Turn off to let only the microphone hold breaks." = "יש לכבות אפשרות זו כדי שרק השימוש במיקרופון ידחה הפסקות.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "יש לכבות אפשרות זו אם מצלמה וירטואלית או ״תצוגת שולחן״ משאירות את המצלמה פעילה כל היום.";
 "Ignored apps" = "יישומים שהוגדרו כחריגים";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "יישום שהוגדר כחריג יכול להשתמש במיקרופון בלי לדחות הפסקות. החריגה אינה חלה על המצלמה.";
 "Apps that hold breaks" = "יישומים שדוחים הפסקות";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "לשחזר את כל ההגדרות לברירות המחדל שלהן?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "לוחות הזמנים המותאמים אישית, המשפטים להפסקות ובחירות האוטומציה שלך יימחקו.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "אם ההפסקה הארוכה היא הבאה בתור ולא נמצאים ליד ה‑Mac למשך זמן כזה לפחות, ההיעדרות נחשבת להפסקה הארוכה ומתחיל מחזור חדש. היעדרות נמשכת כל עוד המסך נעול, שומר המסך פועל, ה‑Mac או הצג שלו במצב שינה, או שה‑Mac עבר למשתמש אחר.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "הקובץ חייב להיות בעל הרשאת הרצה, וסקריפט חייב להתחיל בשורה שמציינת את המפרש שלו, למשל ‎`#!/bin/sh`. הוא מקבל שני משתני סביבה: הערך של `BRADIPO_EVENT` הוא `break-start` או `break-end`, והערך של `BRADIPO_BREAK` הוא `short` או `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "הקיצור מקבל מילון כקלט: הערך של `event` הוא `break-start` או `break-end`, והערך של `break` הוא `short` או `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "יש יישומים שמקליטים דרך שירות משותף של macOS, כמו Safari דרך `com.apple.WebKit.GPU`. כדי להגדיר יישום כזה כחריג, יש להפעיל כאן את השירות הזה בזמן שהיישום משתמש במיקרופון. כך יוגדרו כחריגים כל היישומים שמקליטים דרך השירות.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "רק יישום שיש לו צלמית ב‑Dock יכול להיות בחזית. יישום שאין לו צלמית שם, כמו יישום של שורת התפריטים או המפעיל Raycast, לעולם אינו דוחה הפסקות, גם אם מוסיפים אותו כאן.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, מידע נוסף";
 "Custom" = "בהתאמה אישית";
 "%@, minutes" = "%@, דקות";
 "%@, seconds" = "%@, שניות";

@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "會議期間暫緩休息";
 "A break that comes due waits while another app uses the microphone." = "其他 App 使用麥克風時，已到時間的休息會暫緩開始。";
 "Camera holds breaks" = "相機使用期間暫緩休息";
-"Turn off to let only the microphone hold breaks." = "關閉後，只有使用麥克風時才會暫緩休息。";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "如果虛擬相機或桌上視角讓相機整天保持開啟，請關閉此項。";
 "Ignored apps" = "略過的 App";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "這些 App 使用麥克風時不會暫緩休息。此例外不適用於相機。";
 "Apps that hold breaks" = "暫緩休息的 App";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "要將所有設定還原為預設值嗎？";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "你的自訂排程、休息提示語和自動化選項將會清除。";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "如果接下來是長休息，而離開 Mac 的時間不少於此長度，這段離開時間會算作長休息，並開始新一輪循環。螢幕鎖定、螢幕保護程式執行中、Mac 或顯示器進入睡眠，或者 Mac 切換到其他使用者時，都視為離開。";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "檔案必須具有執行權限，指令稿還必須以指定直譯器的一行開頭，例如 `#!/bin/sh`。指令稿會收到兩個環境變數：`BRADIPO_EVENT` 為 `break-start` 或 `break-end`，`BRADIPO_BREAK` 為 `short` 或 `long`。";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "捷徑會收到一個辭典作為輸入：`event` 為 `break-start` 或 `break-end`，`break` 為 `short` 或 `long`。";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "部分 App 透過共享的 macOS 服務錄音，例如 Safari 透過 `com.apple.WebKit.GPU`。若要略過這類 App，請在該 App 使用麥克風時於此處開啟這項服務。這樣會略過所有透過該服務錄音的 App。";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "只有在 Dock 中有圖像的 App 才能位於最前方。在 Dock 中沒有圖像的 App（例如選單列 App 或啟動器 Raycast）即使加到這裡，也不會暫緩休息。";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@，更多資訊";
 "Custom" = "自訂";
 "%@, minutes" = "%@，分";
 "%@, seconds" = "%@，秒";

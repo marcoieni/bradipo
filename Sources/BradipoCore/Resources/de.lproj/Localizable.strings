@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "Pausen bei Besprechungen zurückstellen";
 "A break that comes due waits while another app uses the microphone." = "Eine fällige Pause wartet, solange eine andere App das Mikrofon verwendet.";
 "Camera holds breaks" = "Pausen bei Kameranutzung zurückstellen";
-"Turn off to let only the microphone hold breaks." = "Ausschalten, wenn nur das Mikrofon Pausen zurückstellen soll.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Ausschalten, wenn eine virtuelle Kamera oder die Schreibtischansicht die Kamera den ganzen Tag eingeschaltet lässt.";
 "Ignored apps" = "Ignorierte Apps";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ignorierte Apps können das Mikrofon verwenden, ohne Pausen zurückzustellen. Für die Kamera gilt diese Ausnahme nicht.";
 "Apps that hold breaks" = "Apps, die Pausen zurückstellen";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "Alle Einstellungen auf ihre Standardwerte zurücksetzen?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Deine eigenen Zeitpläne, Pausensprüche und ausgewählten Automationen werden entfernt.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Wenn als Nächstes die lange Pause ansteht und du mindestens so lange nicht am Mac bist, zählt die Abwesenheit als lange Pause und ein neuer Zyklus beginnt. Abwesend bist du, solange der Bildschirm gesperrt ist, der Bildschirmschoner läuft, der Mac oder sein Display im Ruhezustand ist oder zu einem anderen Benutzer gewechselt wurde.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Die Datei muss ausführbar sein, und ein Skript muss mit einer Zeile beginnen, die seinen Interpreter angibt, zum Beispiel `#!/bin/sh`. Es erhält zwei Umgebungsvariablen: `BRADIPO_EVENT` ist `break-start` oder `break-end`, und `BRADIPO_BREAK` ist `short` oder `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Der Kurzbefehl erhält ein Wörterbuch als Eingabe: `event` ist `break-start` oder `break-end`, und `break` ist `short` oder `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Manche Apps nehmen über einen gemeinsam genutzten macOS-Dienst auf, etwa Safari über `com.apple.WebKit.GPU`. Um eine solche App zu ignorieren, schalte hier diesen Dienst ein, während die App das Mikrofon verwendet. Damit werden alle Apps ignoriert, die über den Dienst aufnehmen.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Nur eine App mit einem Symbol im Dock kann im Vordergrund sein. Eine App ohne Symbol im Dock, etwa eine Menüleisten-App oder der Launcher Raycast, stellt Pausen nie zurück, auch wenn du sie hier hinzufügst.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, weitere Informationen";
 "Custom" = "Eigene Dauer";
 "%@, minutes" = "%@, Minuten";
 "%@, seconds" = "%@, Sekunden";

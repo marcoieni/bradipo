@@ -157,7 +157,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .startScript, .startShortcut: "Also when you start the break yourself."
         case .endScript, .endShortcut: "Also when you stop or snooze the break, or time away ends it."
         case .deferDuringMeetings: "A break that comes due waits while another app uses the microphone."
-        case .cameraHoldsBreaks: "Turn off to let only the microphone hold breaks."
+        case .cameraHoldsBreaks: "Turn off if a virtual camera or Desk View keeps the camera on all day."
         case .ignoredApps: "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera."
         case .appsHoldingBreaks: "A break that comes due waits while one of them is in front."
         case .menuBarCountdown: "Without it, the sloth takes its place. Near a break means the minute before it."
@@ -165,5 +165,43 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         default: nil
         }
         return detail.map { String(bradipo: $0, locale: locale) }
+    }
+
+    /// More than the detail has room for, in the language of `locale`, which the button after the title shows: what
+    /// someone needs to know to use the setting and can't find out by trying it, such as what a script is told. Few
+    /// settings have any. It's inline Markdown, whose backticks mark code, such as the name of an environment variable.
+    public func info(in locale: Locale = .interface) -> String? {
+        let info: String.LocalizationValue? = switch self {
+        case .longBreakLength:
+            """
+            If the long break is next and you're away from the Mac for at least this long, the time away counts as \
+            the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, \
+            the Mac or its display is asleep, or the Mac is switched to another user.
+            """
+        case .startScript, .endScript:
+            """
+            The file must be executable, and a script must start with a line that names its interpreter, such as \
+            `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and \
+            `BRADIPO_BREAK` is `short` or `long`.
+            """
+        case .startShortcut, .endShortcut:
+            """
+            The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is \
+            `short` or `long`.
+            """
+        case .ignoredApps:
+            """
+            Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To \
+            ignore one, turn on that service here while the app uses the microphone. That ignores every app that \
+            records through the service.
+            """
+        case .appsHoldingBreaks:
+            """
+            Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or \
+            the Raycast launcher, never holds breaks, even if you add it here.
+            """
+        default: nil
+        }
+        return info.map { String(bradipo: $0, locale: locale) }
     }
 }

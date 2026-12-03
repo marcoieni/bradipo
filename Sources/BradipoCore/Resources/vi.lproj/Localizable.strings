@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "Hoãn nghỉ khi đang họp";
 "A break that comes due waits while another app uses the microphone." = "Nếu đến giờ nghỉ khi ứng dụng khác đang dùng micrô, giờ nghỉ sẽ được hoãn.";
 "Camera holds breaks" = "Hoãn nghỉ khi camera đang được dùng";
-"Turn off to let only the microphone hold breaks." = "Tắt để chỉ hoãn nghỉ khi micrô đang được dùng.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Tắt nếu camera ảo hoặc Desk View khiến camera bật cả ngày.";
 "Ignored apps" = "Ứng dụng được bỏ qua";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Các ứng dụng này có thể dùng micrô mà không hoãn giờ nghỉ. Ngoại lệ không áp dụng cho camera.";
 "Apps that hold breaks" = "Ứng dụng làm hoãn giờ nghỉ";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "Khôi phục tất cả cài đặt về giá trị mặc định?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Lịch tùy chỉnh, thông điệp khi nghỉ và các lựa chọn tự động hóa của bạn sẽ bị xóa.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Nếu lượt nghỉ tiếp theo là nghỉ dài và bạn rời máy Mac trong ít nhất khoảng thời gian này, thời gian rời máy được tính là nghỉ dài và một chu kỳ mới bắt đầu. Bạn được coi là rời máy khi màn hình bị khóa, trình bảo vệ màn hình đang bật, máy Mac hay màn hình của máy đang ở chế độ ngủ, hoặc máy Mac được chuyển sang người dùng khác.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Tệp phải có quyền thực thi và tập lệnh phải bắt đầu bằng một dòng chỉ định trình thông dịch, chẳng hạn như `#!/bin/sh`. Tập lệnh nhận hai biến môi trường: `BRADIPO_EVENT` là `break-start` hoặc `break-end`, còn `BRADIPO_BREAK` là `short` hoặc `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Phím tắt nhận một từ điển làm đầu vào: `event` là `break-start` hoặc `break-end`, còn `break` là `short` hoặc `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Một số ứng dụng ghi âm thông qua một dịch vụ dùng chung của macOS, chẳng hạn Safari ghi qua `com.apple.WebKit.GPU`. Để bỏ qua ứng dụng như vậy, hãy bật dịch vụ đó tại đây trong lúc ứng dụng đang dùng micrô. Khi đó, mọi ứng dụng ghi âm qua dịch vụ này đều được bỏ qua.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Chỉ ứng dụng có biểu tượng trên Dock mới có thể ở phía trước. Ứng dụng không có biểu tượng ở đó, chẳng hạn như ứng dụng trên thanh menu hoặc trình khởi chạy Raycast, không bao giờ làm hoãn giờ nghỉ, kể cả khi bạn thêm vào đây.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, thông tin thêm";
 "Custom" = "Tùy chỉnh";
 "%@, minutes" = "%@, phút";
 "%@, seconds" = "%@, giây";

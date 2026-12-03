@@ -5,7 +5,7 @@ import Testing
 /// 30 November 2026 is a Monday.
 private let mondayAfternoon = moment("2026-11-30T14:00:00+01:00")
 
-/// English as written in Britain, which orders day and month and keeps the clock as the README's examples do.
+/// English as written in Britain, which puts the day before the month and keeps a 24-hour clock.
 private let british = Locale(identifier: "en_GB")
 
 /// The text for `timer` in Rome at `date`, in British English. `boundary` is the next working-hours boundary, which the

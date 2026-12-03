@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "Отлагай почивките по време на срещи";
 "A break that comes due waits while another app uses the microphone." = "Когато е време за почивка, тя изчаква, докато друго приложение използва микрофона.";
 "Camera holds breaks" = "Отлагай почивките при включена камера";
-"Turn off to let only the microphone hold breaks." = "Изключете, за да се отлагат почивките само при използване на микрофона.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Изключете, ако виртуална камера или Изглед на бюрото държи камерата включена цял ден.";
 "Ignored apps" = "Пренебрегвани приложения";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Тези приложения могат да използват микрофона, без да отлагат почивките. Изключението не важи за камерата.";
 "Apps that hold breaks" = "Приложения, които отлагат почивките";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "Да се възстановят ли стойностите по подразбиране на всички настройки?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Персонализираните ви графици, послания за почивки и настройки за автоматизация ще бъдат изчистени.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Ако следва дългата почивка и не сте пред Mac поне толкова време, отсъствието се зачита за дългата почивка и започва нов цикъл. Отсъствате, докато екранът е заключен, скрийнсейвърът е включен, Mac или дисплеят му е в режим на сън или Mac е превключен към друг потребител.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Файлът трябва да е изпълним, а скриптът трябва да започва с ред, който посочва интерпретатора му, например `#!/bin/sh`. Той получава две променливи на средата: `BRADIPO_EVENT` е `break-start` или `break-end`, а `BRADIPO_BREAK` е `short` или `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Бързата команда получава речник като входни данни: `event` е `break-start` или `break-end`, а `break` е `short` или `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Някои приложения записват чрез споделена услуга на macOS, както Safari чрез `com.apple.WebKit.GPU`. За да пренебрегнете такова приложение, включете тук тази услуга, докато приложението използва микрофона. Така се пренебрегват всички приложения, които записват чрез услугата.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "На преден план може да е само приложение с икона в Dock. Приложение без такава икона, например приложение от лентата с менюта или стартерът Raycast, никога не отлага почивките, дори да го добавите тук.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, още информация";
 "Custom" = "По избор";
 "%@, minutes" = "%@, минути";
 "%@, seconds" = "%@, секунди";

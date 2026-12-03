@@ -87,7 +87,7 @@ private let mondayAfternoon = moment("2026-11-30T14:00:00+01:00")
     #expect(RelativeDay(of: moment("2027-03-28T09:00:00-01:00"), from: fridayNight, in: nuuk) == .weekday)
 }
 
-/// English as written in Britain, which orders day and month and keeps the clock as the README's examples do.
+/// English as written in Britain, which puts the day before the month and keeps a 24-hour clock.
 private let british = Locale(identifier: "en_GB")
 
 @Test func aMomentLaterTheSameDayGoesByItsTimeAlone() {

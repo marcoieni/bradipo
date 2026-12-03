@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "Ipagpaliban ang mga pahinga habang may pulong";
 "A break that comes due waits while another app uses the microphone." = "Maghihintay ang nakatakdang pahinga habang may ibang app na gumagamit ng mikropono.";
 "Camera holds breaks" = "Ipagpaliban ang pahinga kapag ginagamit ang camera";
-"Turn off to let only the microphone hold breaks." = "I-off para paggamit lang ng mikropono ang magpaliban ng pahinga.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "I-off kung pinapanatiling naka-on ng virtual na camera o ng Tanaw sa mesa ang camera buong araw.";
 "Ignored apps" = "Mga app na hindi isinasaalang-alang";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Magagamit ng mga app na ito ang mikropono nang hindi ipinagpapaliban ang pahinga. Hindi kasama sa pagbubukod ang camera.";
 "Apps that hold breaks" = "Mga app na nagpapaliban ng pahinga";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "Ibalik sa default ang lahat ng setting?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Maaalis ang iyong mga pasadyang iskedyul, mensahe sa pahinga, at mga pinili para sa awtomasyon.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Kung mahabang pahinga ang susunod at malayo ka sa Mac nang kahit ganito katagal, ibibilang ang panahong iyon bilang mahabang pahinga at magsisimula ang bagong siklo. Itinuturing kang malayo habang naka-lock ang screen, naka-on ang screen saver, naka-sleep ang Mac o ang display nito, o nakalipat ang Mac sa ibang user.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Dapat puwedeng patakbuhin ang file, at dapat magsimula ang script sa linyang tumutukoy sa interpreter nito, gaya ng `#!/bin/sh`. Tumatanggap ito ng dalawang environment variable: `break-start` o `break-end` ang `BRADIPO_EVENT`, at `short` o `long` ang `BRADIPO_BREAK`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Tumatanggap ang shortcut ng dictionary bilang input: `break-start` o `break-end` ang `event`, at `short` o `long` ang `break`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "May mga app na nagre-record sa pamamagitan ng shared na serbisyo ng macOS, gaya ng Safari sa pamamagitan ng `com.apple.WebKit.GPU`. Para hindi isaalang-alang ang ganitong app, i-on dito ang serbisyong iyon habang ginagamit ng app ang mikropono. Sa gayon, hindi isasaalang-alang ang lahat ng app na nagre-record sa pamamagitan ng serbisyong iyon.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Ang app lang na may icon sa Dock ang puwedeng nasa harapan. Hindi kailanman nagpapaliban ng pahinga ang app na walang icon doon, gaya ng app sa menu bar o ng launcher na Raycast, kahit idagdag mo ito rito.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, higit pang impormasyon";
 "Custom" = "Pasadya";
 "%@, minutes" = "%@, minuto";
 "%@, seconds" = "%@, segundo";

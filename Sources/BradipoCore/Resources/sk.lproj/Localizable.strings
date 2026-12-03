@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "Odkladať prestávky počas stretnutí";
 "A break that comes due waits while another app uses the microphone." = "Ak iná apka používa mikrofón, prestávka počká.";
 "Camera holds breaks" = "Odkladať prestávky pri používaní kamery";
-"Turn off to let only the microphone hold breaks." = "Po vypnutí sa prestávky odložia len pri používaní mikrofónu.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Vypnite, ak virtuálna kamera alebo Pohľad na stôl necháva kameru zapnutú celý deň.";
 "Ignored apps" = "Ignorované apky";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ignorovaná apka môže používať mikrofón bez odloženia prestávok. Výnimka sa nevzťahuje na kameru.";
 "Apps that hold breaks" = "Apky odkladajúce prestávky";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "Obnoviť predvolené hodnoty všetkých nastavení?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Vaše vlastné rozvrhy, texty prestávok a voľby automatizácie sa vymažú.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Ak je na rade dlhá prestávka a ste od Macu preč aspoň takto dlho, neprítomnosť sa počíta ako dlhá prestávka a začne sa nový cyklus. Neprítomní ste, keď je obrazovka zamknutá, beží šetrič obrazovky, je Mac či jeho displej uspatý alebo je Mac prepnutý na iného užívateľa.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Súbor musí byť spustiteľný a skript sa musí začínať riadkom, ktorý určuje jeho interpreter, napríklad `#!/bin/sh`. Dostane dve premenné prostredia: `BRADIPO_EVENT` je `break-start` alebo `break-end` a `BRADIPO_BREAK` je `short` alebo `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Skratka dostane ako vstup slovník: `event` je `break-start` alebo `break-end` a `break` je `short` alebo `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Niektoré apky nahrávajú cez zdieľanú službu macOS, ako Safari cez `com.apple.WebKit.GPU`. Ak chcete takú apku ignorovať, zapnite tu túto službu, kým apka používa mikrofón. Ignorujú sa potom všetky apky, ktoré cez túto službu nahrávajú.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "V popredí môže byť len apka, ktorá má ikonu v Docku. Apka bez nej, napríklad apka z lišty alebo spúšťač Raycast, prestávky nikdy neodkladá, ani keď ju sem pridáte.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, ďalšie informácie";
 "Custom" = "Vlastné";
 "%@, minutes" = "%@, minúty";
 "%@, seconds" = "%@, sekundy";

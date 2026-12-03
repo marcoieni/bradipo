@@ -203,7 +203,7 @@
 "Defer breaks during meetings" = "Defer breaks during meetings";
 "A break that comes due waits while another app uses the microphone." = "A break that comes due waits while another app uses the microphone.";
 "Camera holds breaks" = "Camera holds breaks";
-"Turn off to let only the microphone hold breaks." = "Turn off to let only the microphone hold breaks.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Turn off if a virtual camera or Desk View keeps the camera on all day.";
 "Ignored apps" = "Ignored apps";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera.";
 "Apps that hold breaks" = "Apps that hold breaks";
@@ -221,8 +221,26 @@
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Your custom schedules, break phrases, and automation choices will be cleared.";
 
 
+/* More about a setting, which the button after its title shows. It's inline Markdown: the words between backticks
+   are code, which shows in a monospaced font without them and is the same in every language. */
+
+/* Long break length. */
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user.";
+/* The script that runs when a break starts, and the one that runs when it ends. */
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`.";
+/* The shortcut that runs when a break starts, and the one that runs when it ends. */
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`.";
+/* Ignored apps. */
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service.";
+/* Apps that hold breaks. */
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here.";
+
+
 /* The controls of the settings */
 
+/* The name of a setting, such as "Long break length", for VoiceOver to read with the button that shows more about
+   it. */
+"%@, more information" = "%@, more information";
 "Custom" = "Custom";
 /* The name of a setting, such as "Work interval", for VoiceOver to read with one of its fields. */
 "%@, minutes" = "%@, minutes";

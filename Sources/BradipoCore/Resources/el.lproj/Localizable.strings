@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "Αναβολή διαλειμμάτων κατά τις συναντήσεις";
 "A break that comes due waits while another app uses the microphone." = "Το προγραμματισμένο διάλειμμα περιμένει όσο μια άλλη εφαρμογή χρησιμοποιεί το μικρόφωνο.";
 "Camera holds breaks" = "Αναβολή διαλειμμάτων όταν χρησιμοποιείται η κάμερα";
-"Turn off to let only the microphone hold breaks." = "Απενεργοποιήστε το για να αναβάλλονται τα διαλείμματα μόνο λόγω χρήσης του μικροφώνου.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Απενεργοποιήστε το αν μια εικονική κάμερα ή η Προβολή γραφείου κρατά την κάμερα ενεργή όλη μέρα.";
 "Ignored apps" = "Εφαρμογές που αγνοούνται";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Μια εφαρμογή που αγνοείται μπορεί να χρησιμοποιεί το μικρόφωνο χωρίς να αναβάλλει τα διαλείμματα. Η εξαίρεση δεν ισχύει για την κάμερα.";
 "Apps that hold breaks" = "Εφαρμογές που αναβάλλουν τα διαλείμματα";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "Να επανέλθουν όλες οι ρυθμίσεις στις προεπιλεγμένες τιμές τους;";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Τα προσαρμοσμένα προγράμματα, οι φράσεις διαλειμμάτων και οι επιλογές αυτοματισμών σας θα διαγραφούν.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Αν ακολουθεί το μεγάλο διάλειμμα και λείπετε από το Mac για τουλάχιστον τόσο χρόνο, η απουσία μετρά ως το μεγάλο διάλειμμα και ξεκινά νέος κύκλος. Θεωρείται ότι λείπετε όσο η οθόνη είναι κλειδωμένη, η προφύλαξη οθόνης είναι ενεργή, το Mac ή η οθόνη του είναι σε ύπνο ή το Mac έχει μεταβεί σε άλλον χρήστη.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Το αρχείο πρέπει να είναι εκτελέσιμο και ένα σκριπτ πρέπει να ξεκινά με μια γραμμή που ορίζει τον διερμηνέα του, όπως `#!/bin/sh`. Λαμβάνει δύο μεταβλητές περιβάλλοντος: η `BRADIPO_EVENT` είναι `break-start` ή `break-end` και η `BRADIPO_BREAK` είναι `short` ή `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Η συντόμευση λαμβάνει ένα λεξικό ως είσοδο: το `event` είναι `break-start` ή `break-end` και το `break` είναι `short` ή `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Ορισμένες εφαρμογές ηχογραφούν μέσω μιας κοινόχρηστης υπηρεσίας του macOS, όπως το Safari μέσω της `com.apple.WebKit.GPU`. Για να αγνοήσετε μια τέτοια εφαρμογή, ενεργοποιήστε εδώ αυτήν την υπηρεσία όσο η εφαρμογή χρησιμοποιεί το μικρόφωνο. Έτσι αγνοούνται όλες οι εφαρμογές που ηχογραφούν μέσω της υπηρεσίας.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Μόνο μια εφαρμογή με εικονίδιο στο Dock μπορεί να είναι στο προσκήνιο. Μια εφαρμογή χωρίς εικονίδιο εκεί, όπως μια εφαρμογή της γραμμής μενού ή ο εκκινητής Raycast, δεν αναβάλλει ποτέ τα διαλείμματα, ακόμη κι αν την προσθέσετε εδώ.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, περισσότερες πληροφορίες";
 "Custom" = "Προσαρμογή";
 "%@, minutes" = "%@, λεπτά";
 "%@, seconds" = "%@, δευτερόλεπτα";

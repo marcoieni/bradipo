@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "Ajorna les pauses durant les reunions";
 "A break that comes due waits while another app uses the microphone." = "Quan toca fer una pausa, s’espera mentre una altra app fa servir el micròfon.";
 "Camera holds breaks" = "Ajorna les pauses si la càmera està en ús";
-"Turn off to let only the microphone hold breaks." = "Desactiva-ho perquè només l’ús del micròfon ajorni les pauses.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Desactiva-ho si una càmera virtual o la Vista de l’Escriptori manté la càmera encesa tot el dia.";
 "Ignored apps" = "Apps ignorades";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Una app ignorada pot fer servir el micròfon sense ajornar les pauses. L’excepció no s’aplica a la càmera.";
 "Apps that hold breaks" = "Apps que ajornen les pauses";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "Vols restablir tota la configuració als valors per omissió?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "S’esborraran els horaris personalitzats, les frases de les pauses i les opcions d’automatització que hagis triat.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Si la pausa següent és la llarga i ets fora del Mac durant almenys aquest temps, l’absència compta com a pausa llarga i comença un cicle nou. Ets fora mentre la pantalla està bloquejada, l’estalvi de pantalla està actiu, el Mac o la seva pantalla estan en repòs o el Mac ha canviat a un altre usuari.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "L’arxiu ha de ser executable, i un script ha de començar amb una línia que n’indiqui l’intèrpret, com ara `#!/bin/sh`. Rep dues variables d’entorn: `BRADIPO_EVENT` és `break-start` o `break-end`, i `BRADIPO_BREAK` és `short` o `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "La drecera rep un diccionari com a entrada: `event` és `break-start` o `break-end`, i `break` és `short` o `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Algunes apps graven a través d’un servei compartit del macOS, com fa el Safari amb `com.apple.WebKit.GPU`. Per ignorar-ne una, activa aquí aquest servei mentre l’app fa servir el micròfon. Així s’ignoren totes les apps que graven a través del servei.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Només una app amb icona al Dock pot ser en primer pla. Una app que no en té, com ara una app de la barra de menús o el llançador Raycast, no ajorna mai les pauses, encara que l’afegeixis aquí.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, més informació";
 "Custom" = "Personalitzat";
 "%@, minutes" = "%@, minuts";
 "%@, seconds" = "%@, segons";

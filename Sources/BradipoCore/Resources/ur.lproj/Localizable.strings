@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "میٹنگ کے دوران وقفے ملتوی کریں";
 "A break that comes due waits while another app uses the microphone." = "اگر کوئی دوسری ایپ مائیکروفون استعمال کر رہی ہو تو وقفہ مؤخر ہو جاتا ہے۔";
 "Camera holds breaks" = "کیمرے کے استعمال پر وقفے روکیں";
-"Turn off to let only the microphone hold breaks." = "اسے بند کرنے پر صرف مائیکروفون کا استعمال وقفے کو روکے گا۔";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "اگر ورچوئل کیمرہ یا میز کا منظر کیمرے کو سارا دن آن رکھتا ہے تو اسے بند کر دیں۔";
 "Ignored apps" = "نظر انداز کی گئی ایپس";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "یہ ایپس وقفہ روکے بغیر مائیکروفون استعمال کر سکتی ہیں۔ یہ رعایت کیمرے پر لاگو نہیں ہوتی۔";
 "Apps that hold breaks" = "وقفے روکنے والی ایپس";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "کیا تمام ترتیبات کو ان کی طے شدہ حالت میں بحال کرنا ہے؟";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "آپ کے حسبِ ضرورت شیڈول، وقفوں کے جملے اور خودکاری کے لیے منتخب کردہ اختیارات صاف ہو جائیں گے۔";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "اگر اگلا وقفہ طویل ہو اور آپ کم از کم اتنی دیر Mac سے دور رہیں تو یہ دوری طویل وقفہ شمار ہوتی ہے اور نیا چکر شروع ہو جاتا ہے۔ جب تک اسکرین لاک ہو، اسکرین سیور چل رہا ہو، Mac یا اس کا ڈسپلے سلیپ میں ہو یا Mac کسی دوسرے صارف پر منتقل ہو، آپ دور شمار ہوتے ہیں۔";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "فائل کا چلانے کے قابل ہونا ضروری ہے، اور اسکرپٹ ایسی سطر سے شروع ہونی چاہیے جو اس کا انٹرپریٹر بتائے، جیسے ‎`#!/bin/sh`۔ اسے دو انوائرمنٹ ویری ایبلز ملتے ہیں: `BRADIPO_EVENT` کی قدر `break-start` یا `break-end` ہوتی ہے، اور `BRADIPO_BREAK` کی قدر `short` یا `long`۔";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "شارٹ کٹ کو اِن پٹ کے طور پر ایک ڈکشنری ملتی ہے: `event` کی قدر `break-start` یا `break-end` ہوتی ہے، اور `break` کی قدر `short` یا `long`۔";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "کچھ ایپس macOS کی ایک مشترکہ سروس کے ذریعے ریکارڈ کرتی ہیں، جیسے Safari `com.apple.WebKit.GPU` کے ذریعے۔ ایسی ایپ کو نظر انداز کرنے کے لیے، جب ایپ مائیکروفون استعمال کر رہی ہو تو یہاں وہ سروس آن کریں۔ اس سے وہ تمام ایپس نظر انداز ہو جاتی ہیں جو اس سروس کے ذریعے ریکارڈ کرتی ہیں۔";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "صرف وہی ایپ سامنے ہو سکتی ہے جس کا Dock میں آئیکن ہو۔ جس ایپ کا وہاں آئیکن نہیں، جیسے مینو بار کی ایپ یا Raycast لانچر، وہ کبھی وقفے نہیں روکتی، چاہے آپ اسے یہاں شامل کر دیں۔";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@، مزید معلومات";
 "Custom" = "حسبِ ضرورت";
 "%@, minutes" = "%@، منٹ";
 "%@, seconds" = "%@، سیکنڈ";

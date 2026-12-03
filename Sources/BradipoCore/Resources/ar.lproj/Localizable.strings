@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "تأجيل الاستراحات أثناء الاجتماعات";
 "A break that comes due waits while another app uses the microphone." = "إذا حان موعد الاستراحة، فإنها تنتظر ما دام تطبيق آخر يستخدم الميكروفون.";
 "Camera holds breaks" = "تأجيل الاستراحات عند استخدام الكاميرا";
-"Turn off to let only the microphone hold breaks." = "أوقف هذا الخيار ليؤجل استخدام الميكروفون وحده الاستراحات.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "أوقف هذا الخيار إذا كانت كاميرا افتراضية أو العرض الرأسي تُبقي الكاميرا قيد التشغيل طوال اليوم.";
 "Ignored apps" = "التطبيقات المستثناة";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "يمكن للتطبيق المستثنى استخدام الميكروفون دون تأجيل الاستراحات. لا يشمل الاستثناء الكاميرا.";
 "Apps that hold breaks" = "تطبيقات تؤجل الاستراحات";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "هل تريد استعادة القيم الافتراضية لجميع الإعدادات؟";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "ستُمسح جداولك المخصصة وعبارات الاستراحة وخيارات الأتمتة.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "إذا كانت الاستراحة الطويلة هي التالية وابتعدت عن جهاز Mac لهذه المدة على الأقل، يُحتسب ابتعادك استراحةً طويلة وتبدأ دورة جديدة. تُعدّ مبتعدًا ما دامت الشاشة مقفلة أو شاشة التوقف تعمل أو كان جهاز Mac أو شاشته في وضع الإسبات أو انتقل جهاز Mac إلى مستخدم آخر.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "يجب أن يكون الملف قابلًا للتنفيذ، وأن يبدأ البرنامج النصي بسطر يحدد مفسّره، مثل ‎`#!/bin/sh`. يتلقى متغيّري بيئة: قيمة `BRADIPO_EVENT` هي `break-start` أو `break-end`، وقيمة `BRADIPO_BREAK` هي `short` أو `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "يتلقى الاختصار قاموسًا كمُدخل: قيمة `event` هي `break-start` أو `break-end`، وقيمة `break` هي `short` أو `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "تسجّل بعض التطبيقات الصوت عبر خدمة مشتركة في macOS، كما يفعل Safari عبر `com.apple.WebKit.GPU`. لاستثناء تطبيق كهذا، شغّل تلك الخدمة هنا أثناء استخدام التطبيق للميكروفون. يستثني ذلك كل التطبيقات التي تسجّل عبر هذه الخدمة.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "لا يكون في الواجهة إلا تطبيق له أيقونة في Dock. التطبيق الذي ليست له أيقونة هناك، مثل تطبيقات شريط القائمة أو مشغّل Raycast، لا يؤجل الاستراحات أبدًا حتى لو أضفته هنا.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@، معلومات إضافية";
 "Custom" = "مخصص";
 "%@, minutes" = "%@، الدقائق";
 "%@, seconds" = "%@، الثواني";

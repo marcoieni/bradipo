@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "Atlikt pārtraukumus sapulču laikā";
 "A break that comes due waits while another app uses the microphone." = "Kad pienāk pārtraukuma laiks, tas nogaida, kamēr cita lietotne izmanto mikrofonu.";
 "Camera holds breaks" = "Atlikt pārtraukumus, ja izmanto kameru";
-"Turn off to let only the microphone hold breaks." = "Izslēdziet, lai pārtraukumus atliktu tikai mikrofona lietošanas laikā.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Izslēdziet, ja virtuālā kamera vai Galda skats tur kameru ieslēgtu visu dienu.";
 "Ignored apps" = "Ignorētās lietotnes";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Šīs lietotnes var izmantot mikrofonu, neaizkavējot pārtraukumus. Izņēmums neattiecas uz kameru.";
 "Apps that hold breaks" = "Lietotnes, kas aizkavē pārtraukumus";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "Vai atjaunot visu iestatījumu noklusējuma vērtības?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Jūsu pielāgotie grafiki, pārtraukumu teksti un automatizācijas izvēles tiks dzēstas.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Ja nākamais ir garais pārtraukums un esat prom no Mac datora vismaz tik ilgi, prombūtne tiek ieskaitīta kā garais pārtraukums un sākas jauns cikls. Jūs esat prom, kamēr ekrāns ir bloķēts, darbojas ekrānsaudzētājs, Mac dators vai tā displejs ir miega režīmā vai Mac datorā ir pārslēgts cits lietotājs.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Failam jābūt izpildāmam, un skriptam jāsākas ar rindu, kas norāda tā interpretatoru, piemēram, `#!/bin/sh`. Tas saņem divus vides mainīgos: `BRADIPO_EVENT` ir `break-start` vai `break-end`, bet `BRADIPO_BREAK` ir `short` vai `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Saīsne kā ievadi saņem vārdnīcu: `event` ir `break-start` vai `break-end`, bet `break` ir `short` vai `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Dažas lietotnes ieraksta, izmantojot koplietotu macOS pakalpojumu, piemēram, Safari izmanto `com.apple.WebKit.GPU`. Lai ignorētu šādu lietotni, ieslēdziet šeit šo pakalpojumu, kamēr lietotne izmanto mikrofonu. Tad tiek ignorētas visas lietotnes, kas ieraksta, izmantojot šo pakalpojumu.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Priekšplānā var būt tikai lietotne, kurai ir ikona joslā Dock. Lietotne bez ikonas, piemēram, izvēļņu joslas lietotne vai palaidējs Raycast, nekad neaizkavē pārtraukumus, pat ja to šeit pievienojat.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, plašāka informācija";
 "Custom" = "Pielāgots";
 "%@, minutes" = "%@, minūtes";
 "%@, seconds" = "%@, sekundes";

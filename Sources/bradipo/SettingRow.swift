@@ -118,25 +118,32 @@ struct SettingRow: View {
     }
 }
 
-/// A row's title, with a line of detail under it where there's something to add.
+/// A row's title, with a line of detail under it where there's something to add, and a button after the title that
+/// shows more about a setting that has more to say.
 private struct RowLabel: View {
     let title: String
     let detail: String?
+    let info: String?
 
-    init(title: String, detail: String?) {
+    init(title: String, detail: String?, info: String? = nil) {
         self.title = title
         self.detail = detail
+        self.info = info
     }
 
     /// Labels a setting with the catalog's words. A detail given here replaces the catalog's.
     init(_ setting: Setting, detail: String? = nil) {
-        self.init(title: setting.title(), detail: detail ?? setting.detail())
+        self.init(title: setting.title(), detail: detail ?? setting.detail(), info: setting.info())
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(title)
-                .rowTextStyle(.primary)
+            // On the title's baseline, where the button doesn't make the line taller and so move the row's control.
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(title)
+                    .rowTextStyle(.primary)
+                if let info { InfoButton(title: title, info: info) }
+            }
             if let detail {
                 Text(detail)
                     .font(.subheadline)
@@ -144,6 +151,41 @@ private struct RowLabel: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
+    }
+}
+
+/// The button after a row's title that shows more about its setting in a popover. Resting the pointer on the button
+/// shows the same words as its tooltip.
+private struct InfoButton: View {
+    /// The row's title. Several rows have this button, and VoiceOver can read a button's label without its row's.
+    let title: String
+    /// The catalog's info for the setting, which is inline Markdown.
+    let info: String
+    @ViewState private var isShown = false
+
+    var body: some View {
+        Button(String(bradipo: "\(title), more information"), systemImage: "info.circle") { isShown.toggle() }
+            .labelStyle(.iconOnly)
+            .buttonStyle(.borderless)
+            // The popover says it while it's open. A tooltip is plain text.
+            .help(isShown ? "" : String(words.characters))
+            .popover(isPresented: $isShown, arrowEdge: .bottom) {
+                Text(words)
+                    // An environment variable's name is for pasting into a script.
+                    .textSelection(.enabled)
+                    .frame(width: 300, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(14)
+            }
+            // A row that's greyed out can still say what it's for.
+            .environment(\.isEnabled, true)
+    }
+
+    /// The info with its code marked as code, which shows in a monospaced font. Info that isn't Markdown shows as it
+    /// is.
+    private var words: AttributedString {
+        let inline = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
+        return (try? AttributedString(markdown: info, options: inline)) ?? AttributedString(info)
     }
 }
 

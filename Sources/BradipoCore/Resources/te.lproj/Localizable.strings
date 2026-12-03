@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "సమావేశాల్లో విరామాలు వాయిదా వేయి";
 "A break that comes due waits while another app uses the microphone." = "విరామానికి సమయమైనప్పుడు మరో యాప్ మైక్రోఫోన్‌ను ఉపయోగిస్తుంటే విరామం వాయిదా పడుతుంది.";
 "Camera holds breaks" = "కెమెరా వాడుకలో ఉంటే విరామాలు వాయిదా వేయి";
-"Turn off to let only the microphone hold breaks." = "దీన్ని ఆఫ్ చేస్తే మైక్రోఫోన్ వాడుకలో ఉన్నప్పుడు మాత్రమే విరామాలు వాయిదా పడతాయి.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "వర్చువల్ కెమెరా లేదా డెస్క్ వ్యూ కెమెరాను రోజంతా ఆన్‌లో ఉంచుతుంటే దీన్ని ఆఫ్ చేయండి.";
 "Ignored apps" = "విస్మరించిన యాప్‌లు";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "ఈ యాప్‌లు మైక్రోఫోన్‌ను ఉపయోగించినా విరామాలు వాయిదా పడవు. ఈ మినహాయింపు కెమెరాకు వర్తించదు.";
 "Apps that hold breaks" = "విరామాలను వాయిదా వేసే యాప్‌లు";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "అన్ని సెట్టింగ్‌లను వాటి డిఫాల్ట్ విలువలకు మార్చాలా?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "మీ అనుకూల షెడ్యూల్‌లు, విరామ వాక్యాలు మరియు ఆటోమేషన్ కోసం మీరు ఎంచుకున్న ఎంపికలు తీసివేయబడతాయి.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "తదుపరిది సుదీర్ఘ విరామం అయి, మీరు కనీసం ఇంత సేపు Macకి దూరంగా ఉంటే, ఆ సమయం సుదీర్ఘ విరామంగా లెక్కించబడుతుంది, కొత్త చక్రం మొదలవుతుంది. స్క్రీన్ లాక్ అయి ఉన్నప్పుడు, స్క్రీన్ సేవర్ నడుస్తున్నప్పుడు, Mac గానీ దాని డిస్‌ప్లే గానీ స్లీప్‌లో ఉన్నప్పుడు లేదా Mac వేరే యూజర్‌కు మారినప్పుడు మీరు దూరంగా ఉన్నట్టు పరిగణించబడుతుంది.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "ఫైల్ అమలు చేయగలిగేదై ఉండాలి, స్క్రిప్ట్ దాని ఇంటర్‌ప్రెటర్‌ను సూచించే లైన్‌తో మొదలవ్వాలి, ఉదాహరణకు `#!/bin/sh`. దానికి రెండు ఎన్విరాన్‌మెంట్ వేరియబుల్‌లు అందుతాయి: `BRADIPO_EVENT` విలువ `break-start` లేదా `break-end`, `BRADIPO_BREAK` విలువ `short` లేదా `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "షార్ట్‌కట్‌కు ఇన్‌పుట్‌గా ఒక డిక్షనరీ అందుతుంది: `event` విలువ `break-start` లేదా `break-end`, `break` విలువ `short` లేదా `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "కొన్ని యాప్‌లు macOS షేర్డ్ సర్వీస్ ద్వారా రికార్డ్ చేస్తాయి, ఉదాహరణకు Safari `com.apple.WebKit.GPU` ద్వారా. అలాంటి యాప్‌ను విస్మరించడానికి, ఆ యాప్ మైక్రోఫోన్‌ను ఉపయోగిస్తున్నప్పుడు ఇక్కడ ఆ సర్వీస్‌ను ఆన్ చేయండి. అప్పుడు ఆ సర్వీస్ ద్వారా రికార్డ్ చేసే అన్ని యాప్‌లు విస్మరించబడతాయి.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Dock‌లో ఐకాన్ ఉన్న యాప్ మాత్రమే ముందుభాగంలో ఉండగలదు. అక్కడ ఐకాన్ లేని యాప్, ఉదాహరణకు మెనూ బార్ యాప్ లేదా Raycast లాంచర్, ఇక్కడ జోడించినా విరామాలను ఎప్పుడూ వాయిదా వేయదు.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, మరింత సమాచారం";
 "Custom" = "అనుకూల వ్యవధి";
 "%@, minutes" = "%@, నిమిషాలు";
 "%@, seconds" = "%@, సెకన్లు";

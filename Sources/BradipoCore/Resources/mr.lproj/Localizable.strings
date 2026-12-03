@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "बैठकीदरम्यान विश्रांती पुढे ढकला";
 "A break that comes due waits while another app uses the microphone." = "विश्रांतीची वेळ झाली असताना दुसरे अ‍ॅप मायक्रोफोन वापरत असेल तर विश्रांती थांबून राहते.";
 "Camera holds breaks" = "कॅमेरा वापरात असताना विश्रांती पुढे ढकला";
-"Turn off to let only the microphone hold breaks." = "हे बंद केल्यास फक्त मायक्रोफोन वापरात असतानाच विश्रांती पुढे ढकलली जाईल.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "आभासी कॅमेरा किंवा डेस्क व्ह्यू कॅमेरा दिवसभर चालू ठेवत असेल तर हे बंद करा.";
 "Ignored apps" = "दुर्लक्षित अ‍ॅप्स";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "या अ‍ॅप्सनी मायक्रोफोन वापरला तरी विश्रांती पुढे ढकलली जात नाही. ही सूट कॅमेऱ्यासाठी नाही.";
 "Apps that hold breaks" = "विश्रांती पुढे ढकलणारी अ‍ॅप्स";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "सर्व सेटिंग्जची मूळ मूल्ये परत आणायची आहेत का?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "तुमची सानुकूल वेळापत्रके, विश्रांतीची वाक्ये आणि स्वयंचलनासाठी केलेल्या निवडी काढून टाकल्या जातील.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "पुढची विश्रांती मोठी असेल आणि तुम्ही किमान एवढा वेळ Mac पासून दूर असाल, तर तो वेळ मोठी विश्रांती म्हणून धरला जातो आणि नवीन चक्र सुरू होते. स्क्रीन लॉक असताना, स्क्रीन सेव्हर चालू असताना, Mac अथवा त्याचा डिस्प्ले स्लीपमध्ये असताना किंवा Mac दुसऱ्या वापरकर्त्याकडे स्विच केलेला असताना तुम्ही दूर आहात असे मानले जाते.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "फाइल चालवता येण्याजोगी असली पाहिजे आणि स्क्रिप्टची सुरुवात तिचा इंटरप्रिटर सांगणाऱ्या ओळीने झाली पाहिजे, उदा. `#!/bin/sh`. तिला दोन एन्व्हायर्नमेंट व्हेरिएबल्स मिळतात: `BRADIPO_EVENT` चे मूल्य `break-start` किंवा `break-end` असते आणि `BRADIPO_BREAK` चे मूल्य `short` किंवा `long` असते.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "शॉर्टकटला इनपुट म्हणून एक डिक्शनरी मिळते: `event` चे मूल्य `break-start` किंवा `break-end` असते आणि `break` चे मूल्य `short` किंवा `long` असते.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "काही अ‍ॅप्स macOS च्या सामायिक सेवेमार्फत रेकॉर्ड करतात, जसे Safari `com.apple.WebKit.GPU` मार्फत करते. अशा अ‍ॅपकडे दुर्लक्ष करण्यासाठी, ते अ‍ॅप मायक्रोफोन वापरत असताना ती सेवा येथे चालू करा. त्यामुळे त्या सेवेमार्फत रेकॉर्ड करणाऱ्या सर्व अ‍ॅप्सकडे दुर्लक्ष केले जाते.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "फक्त Dock मध्ये आयकॉन असलेले अ‍ॅप समोर असू शकते. आयकॉन नसलेले अ‍ॅप, जसे की मेन्यू बारमधील अ‍ॅप किंवा Raycast लाँचर, कधीही विश्रांती पुढे ढकलत नाही, तुम्ही ते इथे जोडले तरीही.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, अधिक माहिती";
 "Custom" = "सानुकूल";
 "%@, minutes" = "%@, मिनिटे";
 "%@, seconds" = "%@, सेकंद";
