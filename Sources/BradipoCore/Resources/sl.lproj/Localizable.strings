@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "Preloži odmore med sestanki";
 "A break that comes due waits while another app uses the microphone." = "Če druga aplikacija uporablja mikrofon, odmor počaka.";
 "Camera holds breaks" = "Preloži odmore med uporabo kamere";
-"Turn off to let only the microphone hold breaks." = "Izklopite, če želite odlog le pri uporabi mikrofona.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Izklopite, če navidezna kamera ali Pogled pisalne mize pusti kamero vklopljeno ves dan.";
 "Ignored apps" = "Prezrte aplikacije";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Prezrta aplikacija lahko uporablja mikrofon brez odloga odmorov. Izjema ne velja za kamero.";
 "Apps that hold breaks" = "Aplikacije, ki preložijo odmore";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "Želite obnoviti privzete vrednosti vseh nastavitev?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Vaši urniki po meri, besedila za odmore in izbire za avtomatizacijo bodo izbrisani.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Če je naslednji dolgi odmor in ste od Maca odsotni vsaj toliko časa, se odsotnost šteje kot dolgi odmor in začne se nov cikel. Odsotni ste, ko je zaslon zaklenjen, ko deluje ohranjevalnik zaslona, ko je Mac ali njegov zaslon v stanju spanja ali ko je Mac preklopljen na drugega uporabnika.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Datoteka mora biti izvršljiva, skript pa se mora začeti z vrstico, ki določa njegov tolmač, na primer `#!/bin/sh`. Prejme dve spremenljivki okolja: `BRADIPO_EVENT` je `break-start` ali `break-end`, `BRADIPO_BREAK` pa `short` ali `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Bližnjica kot vhod prejme slovar: `event` je `break-start` ali `break-end`, `break` pa `short` ali `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Nekatere aplikacije snemajo prek skupne storitve sistema macOS, na primer Safari prek `com.apple.WebKit.GPU`. Če želite tako aplikacijo prezreti, tukaj vklopite to storitev, medtem ko aplikacija uporablja mikrofon. S tem so prezrte vse aplikacije, ki snemajo prek te storitve.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "V ospredju je lahko samo aplikacija, ki ima ikono v Docku. Aplikacija brez nje, na primer aplikacija iz menijske vrstice ali zaganjalnik Raycast, odmorov nikoli ne preloži, tudi če jo dodate sem.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, več informacij";
 "Custom" = "Po meri";
 "%@, minutes" = "%@, minute";
 "%@, seconds" = "%@, sekunde";

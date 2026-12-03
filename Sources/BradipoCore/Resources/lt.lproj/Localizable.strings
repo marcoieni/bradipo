@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "Atidėti pertraukas per susitikimus";
 "A break that comes due waits while another app uses the microphone." = "Atėjus pertraukos laikui palaukiama, kol kita programa baigs naudoti mikrofoną.";
 "Camera holds breaks" = "Atidėti pertraukas naudojant kamerą";
-"Turn off to let only the microphone hold breaks." = "Išjunkite, jei pertraukos turėtų būti atidedamos tik dėl mikrofono.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Išjunkite, jei virtuali kamera arba Stalo vaizdas visą dieną laiko kamerą įjungtą.";
 "Ignored apps" = "Nepaisomos programos";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Šios programos gali naudoti mikrofoną neatidėdamos pertraukų. Kamerai ši išimtis netaikoma.";
 "Apps that hold breaks" = "Pertraukas atidedančios programos";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "Atkurti visų nuostatų numatytąsias reikšmes?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Jūsų pasirinktiniai tvarkaraščiai, pertraukų žinutės ir automatizavimo parinktys bus išvalyti.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Jei kita pertrauka yra ilgoji ir bent tiek laiko esate pasitraukę nuo „Mac“, šis laikas įskaitomas kaip ilgoji pertrauka ir pradedamas naujas ciklas. Laikoma, kad esate pasitraukę, kol ekranas užrakintas, veikia ekrano užsklanda, „Mac“ ar jo ekranas veikia miego režimu arba „Mac“ perjungtas kitam naudotojui.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Failas turi būti vykdomasis, o scenarijus turi prasidėti eilute, nurodančia jo interpretatorių, pavyzdžiui, `#!/bin/sh`. Jis gauna du aplinkos kintamuosius: `BRADIPO_EVENT` yra `break-start` arba `break-end`, o `BRADIPO_BREAK` yra `short` arba `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Sparčioji komanda kaip įvestį gauna žodyną: `event` yra `break-start` arba `break-end`, o `break` yra `short` arba `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Kai kurios programos įrašo per bendrą „macOS“ tarnybą, pavyzdžiui, „Safari“ – per `com.apple.WebKit.GPU`. Jei norite nepaisyti tokios programos, įjunkite čia šią tarnybą, kol programa naudoja mikrofoną. Tada nepaisoma visų programų, kurios įrašo per šią tarnybą.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Pirmame plane gali būti tik programa, turinti piktogramą „Dock“ juostoje. Programa be piktogramos, pavyzdžiui, meniu juostos programa arba paleidyklė „Raycast“, niekada neatideda pertraukų, net jei ją čia pridėsite.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, daugiau informacijos";
 "Custom" = "Pasirinktinė";
 "%@, minutes" = "%@, minutės";
 "%@, seconds" = "%@, sekundės";

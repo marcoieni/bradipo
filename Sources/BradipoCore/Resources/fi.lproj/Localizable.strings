@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "Siirrä taukoja kokousten aikana";
 "A break that comes due waits while another app uses the microphone." = "Tauko odottaa, kun toinen appi käyttää mikrofonia.";
 "Camera holds breaks" = "Siirrä taukoja kameran ollessa käytössä";
-"Turn off to let only the microphone hold breaks." = "Jos poistat tämän käytöstä, vain mikrofonin käyttö siirtää taukoja.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Poista käytöstä, jos virtuaalikamera tai Työpöytänäkymä pitää kameran päällä koko päivän.";
 "Ignored apps" = "Ohitettavat apit";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ohitettava appi voi käyttää mikrofonia siirtämättä taukoja. Poikkeus ei koske kameraa.";
 "Apps that hold breaks" = "Taukoja siirtävät apit";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "Palautetaanko kaikkien asetusten oletusarvot?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Omat aikataulusi, taukotekstisi ja automaatiovalintasi poistetaan.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Jos seuraavana on pitkä tauko ja olet poissa Macin ääreltä vähintään tämän ajan, poissaolo lasketaan pitkäksi tauoksi ja uusi jakso alkaa. Olet poissa, kun näyttö on lukittu, näytönsäästäjä on päällä, Mac tai sen näyttö on lepotilassa tai Macissa on vaihdettu toiseen käyttäjään.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Tiedoston on oltava suoritettava, ja skriptin on alettava rivillä, joka kertoo sen tulkin, esimerkiksi `#!/bin/sh`. Se saa kaksi ympäristömuuttujaa: `BRADIPO_EVENT` on `break-start` tai `break-end`, ja `BRADIPO_BREAK` on `short` tai `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Pikakomento saa syötteenä sanakirjan: `event` on `break-start` tai `break-end`, ja `break` on `short` tai `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Jotkin apit äänittävät jaetun macOS-palvelun kautta, kuten Safari palvelun `com.apple.WebKit.GPU` kautta. Jos haluat ohittaa tällaisen apin, ota palvelu käyttöön tässä, kun appi käyttää mikrofonia. Silloin ohitetaan kaikki apit, jotka äänittävät palvelun kautta.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Vain appi, jolla on kuvake Dockissa, voi olla etualalla. Appi, jolla ei ole kuvaketta, kuten valikkorivin appi tai Raycast-käynnistin, ei koskaan siirrä taukoja, vaikka lisäisit sen tähän.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, lisätietoja";
 "Custom" = "Mukautettu";
 "%@, minutes" = "%@, minuutit";
 "%@, seconds" = "%@, sekunnit";

@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "Szünetek elhalasztása értekezlet alatt";
 "A break that comes due waits while another app uses the microphone." = "Az esedékes szünet vár, amíg egy másik app használja a mikrofont.";
 "Camera holds breaks" = "Halasztás a kamera használatakor";
-"Turn off to let only the microphone hold breaks." = "Kapcsolja ki, ha csak a mikrofon használata miatt szeretné elhalasztani a szüneteket.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Kapcsolja ki, ha egy virtuális kamera vagy az Íróasztal nézet egész nap bekapcsolva tartja a kamerát.";
 "Ignored apps" = "Figyelmen kívül hagyott appok";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ezek az appok a szünet elhalasztása nélkül használhatják a mikrofont. A kivétel a kamerára nem vonatkozik.";
 "Apps that hold breaks" = "Szüneteket késleltető appok";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "Visszaállítja az összes beállítást az alapértelmezett értékére?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Az egyéni időrendek, szünetüzenetek és automatizálási beállítások törlődnek.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Ha a hosszú szünet következik, és legalább ennyi ideig távol van a Mactől, a távollét hosszú szünetnek számít, és új ciklus indul. Távollétnek számít, amíg a képernyő zárolva van, a képernyővédő fut, a Mac, illetve a kijelzője alvó állapotban van, vagy a Mac másik felhasználóra váltott.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "A fájlnak futtathatónak kell lennie, a szkriptnek pedig olyan sorral kell kezdődnie, amely megadja az értelmezőjét, például `#!/bin/sh`. Két környezeti változót kap: a `BRADIPO_EVENT` értéke `break-start` vagy `break-end`, a `BRADIPO_BREAK` értéke `short` vagy `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "A parancs bemenetként egy szótárat kap: az `event` értéke `break-start` vagy `break-end`, a `break` értéke `short` vagy `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Egyes appok egy megosztott macOS-szolgáltatáson keresztül rögzítenek hangot, ahogy a Safari a `com.apple.WebKit.GPU` szolgáltatáson keresztül. Ha figyelmen kívül szeretne hagyni egy ilyen appot, kapcsolja be itt ezt a szolgáltatást, amíg az app használja a mikrofont. Ezzel minden olyan app figyelmen kívül marad, amely ezen a szolgáltatáson keresztül rögzít.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Csak olyan app lehet az előtérben, amelynek van ikonja a Dockban. Az olyan app, amelynek nincs, például egy menüsoron futó app vagy a Raycast indító, soha nem késlelteti a szüneteket, akkor sem, ha hozzáadja ide.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, további információk";
 "Custom" = "Egyéni";
 "%@, minutes" = "%@, perc";
 "%@, seconds" = "%@, másodperc";

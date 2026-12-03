@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "মিটিং চলাকালে বিরতি পেছান";
 "A break that comes due waits while another app uses the microphone." = "অন্য অ্যাপ মাইক্রোফোন ব্যবহার করলে বিরতির সময় হলেও সেটি অপেক্ষা করবে।";
 "Camera holds breaks" = "ক্যামেরা চালু থাকলে বিরতি পেছান";
-"Turn off to let only the microphone hold breaks." = "শুধু মাইক্রোফোন ব্যবহারের সময় বিরতি পেছাতে এটি বন্ধ করুন।";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "ভার্চুয়াল ক্যামেরা বা ডেস্ক ভিউ সারাদিন ক্যামেরা চালু রাখলে এটি বন্ধ করুন।";
 "Ignored apps" = "উপেক্ষিত অ্যাপ";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "এই অ্যাপগুলি মাইক্রোফোন ব্যবহার করলেও বিরতি পিছোবে না। ক্যামেরার ক্ষেত্রে এই ছাড় প্রযোজ্য নয়।";
 "Apps that hold breaks" = "যেসব অ্যাপ বিরতি পেছায়";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "সব সেটিংস ডিফল্ট অবস্থায় ফেরাবেন?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "আপনার নিজস্ব সময়সূচি, বিরতির বার্তা এবং স্বয়ংক্রিয় কাজের পছন্দগুলি মুছে যাবে।";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "পরের বিরতিটি দীর্ঘ বিরতি হলে এবং আপনি অন্তত এতক্ষণ Mac থেকে দূরে থাকলে, সেই সময়টিকে দীর্ঘ বিরতি হিসেবে ধরা হয় এবং নতুন চক্র শুরু হয়। স্ক্রিন লক থাকলে, স্ক্রিন সেভার চালু থাকলে, Mac বা তার ডিসপ্লে স্লিপে থাকলে অথবা Mac অন্য ব্যবহারকারীতে সুইচ করা থাকলে আপনাকে দূরে ধরা হয়।";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "ফাইলটি চালানোর উপযোগী হতে হবে, আর স্ক্রিপ্ট এমন একটি লাইন দিয়ে শুরু হতে হবে যা তার ইন্টারপ্রেটার জানায়, যেমন `#!/bin/sh`। এটি দুটি এনভায়রনমেন্ট ভেরিয়েবল পায়: `BRADIPO_EVENT`-এর মান `break-start` বা `break-end`, আর `BRADIPO_BREAK`-এর মান `short` বা `long`।";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "শর্টকাটটি ইনপুট হিসেবে একটি ডিকশনারি পায়: `event`-এর মান `break-start` বা `break-end`, আর `break`-এর মান `short` বা `long`।";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "কিছু অ্যাপ macOS-এর একটি শেয়ার্ড সার্ভিসের মাধ্যমে রেকর্ড করে, যেমন Safari করে `com.apple.WebKit.GPU`-এর মাধ্যমে। এমন অ্যাপকে উপেক্ষা করতে, অ্যাপটি মাইক্রোফোন ব্যবহার করার সময় এখানে সেই সার্ভিসটি চালু করুন। এতে ওই সার্ভিসের মাধ্যমে রেকর্ড করা সব অ্যাপই উপেক্ষিত হয়।";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "শুধু Dock-এ আইকন আছে এমন অ্যাপই সামনে থাকতে পারে। আইকন নেই এমন অ্যাপ, যেমন মেনু বারের অ্যাপ বা Raycast লঞ্চার, কখনো বিরতি পেছায় না, এখানে যোগ করলেও না।";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, আরও তথ্য";
 "Custom" = "নিজের পছন্দমতো";
 "%@, minutes" = "%@, মিনিট";
 "%@, seconds" = "%@, সেকেন্ড";

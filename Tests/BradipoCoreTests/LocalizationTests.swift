@@ -275,8 +275,8 @@ private func isBlank(_ text: String) -> Bool {
 
 @Test func everySettingHasItsWordsInEachLanguage() throws {
     // The lookup stops a debug build at text whose key the English table lacks, but only at text that a test looks
-    // up. Settings shows the title of each section and setting, and a detail under some, and finds them by their
-    // keywords too.
+    // up. Settings shows the title of each section and setting, a detail under some, and more about a few behind a
+    // button, and finds them by their keywords too.
     let english = Locale(identifier: "en")
     for language in try languages() {
         let locale = Locale(identifier: language)
@@ -288,6 +288,8 @@ private func isBlank(_ text: String) -> Bool {
         for setting in Setting.allCases {
             #expect(setting.title(in: locale) == table[setting.title(in: english)], "\(language): \(setting)")
             #expect(setting.detail(in: locale) == setting.detail(in: english).flatMap { table[$0] },
+                    "\(language): \(setting)")
+            #expect(setting.info(in: locale) == setting.info(in: english).flatMap { table[$0] },
                     "\(language): \(setting)")
             _ = setting.keywords(in: locale)
         }

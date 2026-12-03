@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "Ahirisha mapumziko wakati wa mikutano";
 "A break that comes due waits while another app uses the microphone." = "Wakati wa mapumziko ukifika, yatasubiri ikiwa programu nyingine inatumia maikrofoni.";
 "Camera holds breaks" = "Ahirisha mapumziko kamera inapotumika";
-"Turn off to let only the microphone hold breaks." = "Zima ili matumizi ya maikrofoni pekee yaweze kuahirisha mapumziko.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Zima ikiwa kamera pepe au Mwonekano wa dawati huiacha kamera ikiwa imewashwa siku nzima.";
 "Ignored apps" = "Programu zinazopuuzwa";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Programu inayopuuzwa inaweza kutumia maikrofoni bila kuahirisha mapumziko. Hii haihusu kamera.";
 "Apps that hold breaks" = "Programu zinazoahirisha mapumziko";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "Ungependa kurejesha mipangilio yote kwenye thamani zake chaguomsingi?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Ratiba zako maalum, ujumbe wa mapumziko na chaguo zako za uendeshaji otomatiki zitafutwa.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Ikiwa mapumziko marefu ndiyo yanayofuata na uko mbali na Mac kwa angalau muda huu, muda huo huhesabiwa kuwa mapumziko marefu na mzunguko mpya huanza. Unahesabiwa kuwa mbali skrini ikiwa imefungwa, kihifadhi skrini kikiwa kinatumika, Mac au skrini yake ikiwa katika hali ya kulala, au Mac ikiwa imebadilishwa kwenda kwa mtumiaji mwingine.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Faili lazima iweze kutekelezwa, na hati lazima ianze kwa mstari unaotaja kifasiri chake, kama vile `#!/bin/sh`. Hati hupewa vigeu viwili vya mazingira: `BRADIPO_EVENT` huwa `break-start` au `break-end`, na `BRADIPO_BREAK` huwa `short` au `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Njia ya mkato hupewa kamusi kama ingizo: `event` huwa `break-start` au `break-end`, na `break` huwa `short` au `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Baadhi ya programu hurekodi kupitia huduma ya macOS inayoshirikiwa, kama Safari inavyofanya kupitia `com.apple.WebKit.GPU`. Ili kupuuza programu kama hiyo, washa huduma hiyo hapa wakati programu inatumia maikrofoni. Hilo hupuuza kila programu inayorekodi kupitia huduma hiyo.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Ni programu yenye aikoni kwenye Dock pekee inayoweza kuwa mbele. Programu isiyo na aikoni hapo, kama programu ya upau wa menyu au kizinduzi cha Raycast, haiahirishi mapumziko kamwe, hata ukiiongeza hapa.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, maelezo zaidi";
 "Custom" = "Muda maalumu";
 "%@, minutes" = "%@, dakika";
 "%@, seconds" = "%@, sekunde";

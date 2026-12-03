@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "Tangguhkan rehat semasa mesyuarat";
 "A break that comes due waits while another app uses the microphone." = "Rehat yang dijadualkan menunggu selagi app lain menggunakan mikrofon.";
 "Camera holds breaks" = "Tangguhkan rehat semasa kamera digunakan";
-"Turn off to let only the microphone hold breaks." = "Matikan supaya hanya penggunaan mikrofon menangguhkan rehat.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Matikan jika kamera maya atau Pandangan Meja membiarkan kamera hidup sepanjang hari.";
 "Ignored apps" = "App yang diabaikan";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "App yang diabaikan boleh menggunakan mikrofon tanpa menangguhkan rehat. Pengecualian ini tidak meliputi kamera.";
 "Apps that hold breaks" = "App yang menangguhkan rehat";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "Pulihkan semua seting kepada nilai lalainya?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Jadual tersuai, frasa rehat dan pilihan automasi anda akan dikosongkan.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Jika rehat seterusnya ialah rehat panjang dan anda tiada di Mac sekurang-kurangnya selama tempoh ini, masa tersebut dikira sebagai rehat panjang dan kitaran baharu bermula. Anda dianggap tiada semasa skrin dikunci, penyelamat skrin aktif, Mac atau paparannya sedang tidur, atau Mac ditukar kepada pengguna lain.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Fail mesti boleh dilaksanakan, dan skrip mesti bermula dengan baris yang menyatakan pentafsirnya, contohnya `#!/bin/sh`. Skrip menerima dua pemboleh ubah persekitaran: `BRADIPO_EVENT` bernilai `break-start` atau `break-end`, dan `BRADIPO_BREAK` bernilai `short` atau `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Pintasan menerima kamus sebagai input: `event` bernilai `break-start` atau `break-end`, dan `break` bernilai `short` atau `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Sesetengah app merakam melalui perkhidmatan macOS yang dikongsi, seperti Safari melalui `com.apple.WebKit.GPU`. Untuk mengabaikan app sebegini, hidupkan perkhidmatan itu di sini semasa app sedang menggunakan mikrofon. Dengan itu, semua app yang merakam melalui perkhidmatan tersebut diabaikan.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Hanya app yang mempunyai ikon dalam Dock boleh berada di hadapan. App tanpa ikon di situ, seperti app bar menu atau pelancar Raycast, tidak sekali-kali menangguhkan rehat, walaupun anda menambahnya di sini.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, maklumat lanjut";
 "Custom" = "Tersuai";
 "%@, minutes" = "%@, minit";
 "%@, seconds" = "%@, saat";

@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "Odkładaj przerwy podczas spotkań";
 "A break that comes due waits while another app uses the microphone." = "Przerwa poczeka, dopóki inna aplikacja używa mikrofonu.";
 "Camera holds breaks" = "Odkładaj przerwy przy użyciu kamery";
-"Turn off to let only the microphone hold breaks." = "Wyłącz, aby tylko użycie mikrofonu wstrzymywało przerwy.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Wyłącz, jeśli kamera wirtualna lub Widok blatu utrzymuje kamerę włączoną przez cały dzień.";
 "Ignored apps" = "Ignorowane aplikacje";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Użycie mikrofonu przez ignorowaną aplikację nie wstrzymuje przerw. Wyjątek nie obejmuje kamery.";
 "Apps that hold breaks" = "Aplikacje wstrzymujące przerwy";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "Przywrócić wartości domyślne wszystkich ustawień?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Twoje własne harmonogramy, teksty przerw i wybrane opcje automatyzacji zostaną usunięte.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Jeśli następna jest długa przerwa, a nieobecność przy Macu trwa co najmniej tyle, liczy się ona jako długa przerwa i zaczyna się nowy cykl. Nieobecność trwa, gdy ekran jest zablokowany, działa wygaszacz ekranu, Mac lub jego wyświetlacz jest uśpiony albo Mac został przełączony na innego użytkownika.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Plik musi być wykonywalny, a skrypt musi zaczynać się od wiersza wskazującego interpreter, na przykład `#!/bin/sh`. Otrzymuje dwie zmienne środowiskowe: `BRADIPO_EVENT` ma wartość `break-start` lub `break-end`, a `BRADIPO_BREAK` ma wartość `short` lub `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Skrót otrzymuje na wejściu słownik: `event` ma wartość `break-start` lub `break-end`, a `break` ma wartość `short` lub `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Niektóre aplikacje nagrywają przez współdzieloną usługę macOS, tak jak Safari przez `com.apple.WebKit.GPU`. Aby zignorować taką aplikację, włącz tutaj tę usługę, gdy aplikacja używa mikrofonu. Ignorowane są wtedy wszystkie aplikacje, które nagrywają przez tę usługę.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Na pierwszym planie może być tylko aplikacja, która ma ikonę w Docku. Aplikacja bez ikony w Docku, na przykład aplikacja z paska menu albo launcher Raycast, nigdy nie wstrzymuje przerw, nawet jeśli ją tutaj dodasz.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, więcej informacji";
 "Custom" = "Własny czas";
 "%@, minutes" = "%@, minuty";
 "%@, seconds" = "%@, sekundy";

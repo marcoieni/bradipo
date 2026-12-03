@@ -162,7 +162,7 @@
 "Defer breaks during meetings" = "Stel pauzes uit tijdens vergaderingen";
 "A break that comes due waits while another app uses the microphone." = "Een geplande pauze wacht zolang een andere app de microfoon gebruikt.";
 "Camera holds breaks" = "Stel pauzes uit bij cameragebruik";
-"Turn off to let only the microphone hold breaks." = "Schakel dit uit om pauzes alleen bij microfoongebruik uit te stellen.";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Schakel dit uit als een virtuele camera of Bureauweergave de camera de hele dag aan laat staan.";
 "Ignored apps" = "Genegeerde apps";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Deze apps mogen de microfoon gebruiken zonder pauzes uit te stellen. De uitzondering geldt alleen voor de microfoon.";
 "Apps that hold breaks" = "Apps die pauzes uitstellen";
@@ -179,8 +179,17 @@
 "Restore all settings to their defaults?" = "Alle instellingen terugzetten naar de standaardwaarden?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Je aangepaste roosters, pauzeteksten en automatiseringskeuzes worden gewist.";
 
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Als de lange pauze de volgende is en je minstens zo lang weg bent van de Mac, telt die afwezigheid als de lange pauze en begint er een nieuwe cyclus. Je bent weg zolang het scherm vergrendeld is, de schermbeveiliging actief is, de Mac of het beeldscherm in de sluimerstand staat of er naar een andere gebruiker is overgeschakeld.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Het bestand moet uitvoerbaar zijn, en een script moet beginnen met een regel die de interpreter aangeeft, zoals `#!/bin/sh`. Het krijgt twee omgevingsvariabelen: `BRADIPO_EVENT` is `break-start` of `break-end`, en `BRADIPO_BREAK` is `short` of `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "De opdracht krijgt een woordenboek als invoer: `event` is `break-start` of `break-end`, en `break` is `short` of `long`.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Sommige apps nemen op via een gedeelde macOS-service, zoals Safari via `com.apple.WebKit.GPU`. Om zo’n app te negeren, schakel je die service hier in terwijl de app de microfoon gebruikt. Daarmee worden alle apps genegeerd die via die service opnemen.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Alleen een app met een symbool in het Dock kan op de voorgrond staan. Een app zonder symbool in het Dock, zoals een menubalk-app of de launcher Raycast, stelt pauzes nooit uit, ook niet als je die hier toevoegt.";
+
 /* The controls of the settings */
 
+"%@, more information" = "%@, meer informatie";
 "Custom" = "Aangepast";
 "%@, minutes" = "%@, minuten";
 "%@, seconds" = "%@, seconden";
