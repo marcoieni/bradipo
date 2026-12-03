@@ -32,7 +32,7 @@ Change any of it in **Settings…** in the menu, where each row says what it doe
 
 ### Settings
 
-<img src="docs/screenshots/settings.png" alt="The Rhythm settings show a 20-minute work interval, 2-minute short breaks, and a 5-minute long break after two short breaks." width="720">
+<img src="docs/screenshots/settings.png" alt="The Rhythm settings show a 20-minute work interval, 2-minute short breaks, and a 5-minute long break after two short breaks." width="760">
 
 ## Documentation
 
