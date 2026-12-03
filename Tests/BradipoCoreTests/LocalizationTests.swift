@@ -306,3 +306,9 @@ private func isBlank(_ text: String) -> Bool {
     // The language of someone who reads none of them.
     #expect(info["CFBundleDevelopmentRegion"] as? String == "en")
 }
+
+@Test func theReadmeCountsTheLanguagesOfTheStringsTables() throws {
+    // The README says how many languages bradipo comes in, which a new table would leave one short.
+    let readme = try String(contentsOf: package.appending(path: "README.md"), encoding: .utf8)
+    #expect(readme.contains("\(try languages().count) languages"))
+}
