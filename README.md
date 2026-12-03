@@ -28,11 +28,13 @@ Change any of it in **Settings…** in the menu, where each row says what it doe
 
 ### Menu bar
 
-<img src="docs/screenshots/menu-bar.png" alt="The sloth’s menu shows time until the next break and options to pause reminders, take a short or long break, restart the timer, or open Settings." width="296">
+<img src="docs/screenshots/menu-bar.png#gh-light-mode-only" alt="The sloth’s menu shows time until the next break and options to pause reminders, take a short or long break, restart the timer, or open Settings." width="296">
+<img src="docs/screenshots/menu-bar-dark.png#gh-dark-mode-only" alt="The sloth’s menu shows time until the next break and options to pause reminders, take a short or long break, restart the timer, or open Settings." width="296">
 
 ### Settings
 
-<img src="docs/screenshots/settings.png" alt="The Rhythm settings show a 20-minute work interval, 2-minute short breaks, and a 5-minute long break after two short breaks." width="760">
+<img src="docs/screenshots/settings.png#gh-light-mode-only" alt="The Rhythm settings show a 20-minute work interval, 2-minute short breaks, and a 5-minute long break after two short breaks." width="832">
+<img src="docs/screenshots/settings-dark.png#gh-dark-mode-only" alt="The Rhythm settings show a 20-minute work interval, 2-minute short breaks, and a 5-minute long break after two short breaks." width="832">
 
 ## Documentation
 
