@@ -20,10 +20,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let snoozeLengths = NSMenu()
     private let takeLongBreak = NSMenuItem(title: String(bradipo: "Take a Long Break"),
                                            action: #selector(startBreak(_:)), keyEquivalent: "")
-    private let resume = NSMenuItem(title: String(bradipo: "Resume Reminders"), action: #selector(resumeReminders),
-                                    keyEquivalent: "")
-    /// Also available during a manual pause, to choose another end.
-    private var pauseChoices: [NSMenuItem] = []
     private lazy var settings = SettingsWindow(host: SettingsHost(
         overlay: overlay, login: login, updater: Updater(),
         ignoredApps: Binding { @MainActor [weak self] in self?.ignoredApps ?? [:] } set: { @MainActor [weak self] in
@@ -286,33 +282,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func buildMenu() {
         menu.delegate = self
         menu.autoenablesItems = false
-        menu.addItem(timerHeader)
+        timerHeader.add(to: menu)
         menu.addItem(statusLine)
-        let timerActions = NSMenu()
-        timerActions.autoenablesItems = false
-        statusLine.submenu = timerActions
-        resume.target = self
-        timerActions.addItem(resume)
-        timerActions.addItem(.sectionHeader(title: String(bradipo: "Pause Reminders")))
+        let pauseDurations = NSMenu()
+        statusLine.submenu = pauseDurations
+        pauseDurations.addItem(.sectionHeader(title: String(bradipo: "Pause Reminders")))
         let lengths: [(String.LocalizationValue, Int)] = [
             ("For 30 Minutes", 30), ("For 1 Hour", 60), ("For 2 Hours", 120), ("For 4 Hours", 240),
         ]
-        pauseChoices = lengths.map { title, minutes in
-            let item = NSMenuItem(title: String(bradipo: title), action: #selector(pauseForMinutes), keyEquivalent: "")
+        for (title, minutes) in lengths {
+            let item = pauseDurations.addItem(withTitle: String(bradipo: title), action: #selector(pauseForMinutes),
+                                              keyEquivalent: "")
             item.tag = minutes
-            return item
-        }
-        pauseChoices.append(NSMenuItem(title: String(bradipo: "Until…"), action: #selector(choosePauseEnd),
-                                       keyEquivalent: ""))
-        pauseChoices.append(NSMenuItem(title: String(bradipo: "Indefinitely"), action: #selector(pauseIndefinitely),
-                                       keyEquivalent: ""))
-        for item in pauseChoices {
             item.target = self
-            timerActions.addItem(item)
         }
-        timerActions.addItem(.separator())
-        timerActions.addItem(withTitle: String(bradipo: "Restart Timer"), action: #selector(restartTimer),
-                            keyEquivalent: "").target = self
+        pauseDurations.addItem(withTitle: String(bradipo: "Until…"), action: #selector(choosePauseEnd),
+                               keyEquivalent: "").target = self
         menu.addItem(.separator())
         takeBreak.target = self
         menu.addItem(takeBreak)
@@ -445,7 +430,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         lazy var boundary = workingHours?.nextBoundary(after: date, in: calendar)
         let text = StatusText(for: clock, meetingCause: activity.meetingCause,
                               nextWorkingHoursBoundary: boundary, at: date, in: calendar)
-        let paused = clock.isManuallyPaused
         let symbol: StatusItemLook.Symbol? = switch clock.pauseReason {
         case .manual: .init(name: "pause.fill", size: NSFont.systemFontSize)
         // At the text's size the moon would be wider than the pause symbol and cover the digits beside the colon.
@@ -461,6 +445,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             timerHeader.update(timer: clock, text: text)
         }
         statusLine.title = text.statusLine
+        statusLine.isEnabled = !resting
         takeBreak.title = text.breakActionTitle
         takeBreak.subtitle = text.breakActionSubtitle
         takeBreak.action = resting ? #selector(endBreak) : #selector(startBreak(_:))
@@ -474,8 +459,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         takeLongBreak.isHidden = resting || !clock.longBreaksEnabled || clock.breakKind == .long
         takeLongBreak.subtitle = text.longBreakActionSubtitle
         takeLongBreak.isEnabled = clock.canStartBreak
-        resume.isHidden = !paused
-        for choice in pauseChoices { choice.isEnabled = !resting }
         if resting {
             overlay.show(timer: clock)
         } else {
@@ -698,10 +681,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func pauseForMinutes(_ sender: NSMenuItem) {
         pause(until: BreakTimer.endOfPause(lasting: sender.tag, from: Date(), in: calendar))
-    }
-
-    @objc private func pauseIndefinitely() {
-        pause(until: nil)
     }
 
     /// Pauses until `end` on the wall clock, or until resumed if it's nil.

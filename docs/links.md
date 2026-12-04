@@ -2,20 +2,20 @@
 
 Other apps can run the actions in bradipo's menu by opening a `bradipo://` link. That way you can give them keyboard shortcuts in Raycast or Shortcuts, or run them from a script. If bradipo isn't running, the link opens it first.
 
-The buttons next to the countdown pause or resume reminders and restart the timer. Open the status below the countdown, such as **Work interval**, for these actions by keyboard. Its **Pause Reminders** section lets you choose or change when a pause ends.
+With the menu open, press **⌘P** to pause or resume reminders and **⌘R** to restart the timer. Open the status below the countdown, such as **Work interval**, to choose or change when a pause ends.
 
 | Link | Menu action |
 | --- | --- |
-| `bradipo://pause` | The pause button, or **Indefinitely** |
+| `bradipo://pause` | The pause button |
 | `bradipo://pause?minutes=30` | **For 30 Minutes**, for 1 to 10080 minutes |
 | `bradipo://pause?until=17:30` | **Until…** |
-| `bradipo://resume` | The play button, or **Resume Reminders** |
+| `bradipo://resume` | The play button |
 | `bradipo://toggle-pause` | The pause or play button. The link can also set a pause end with `minutes` or `until`. |
 | `bradipo://take-break` | **Take a Short Break** or **Take a Long Break**, whichever is next |
 | `bradipo://take-long-break` | **Take a Long Break** |
 | `bradipo://stop-break` | **Stop Short Break** or **Stop Long Break** |
 | `bradipo://snooze-break` | **Snooze Short Break** or **Snooze Long Break** |
-| `bradipo://restart-timer` | The restart button, or **Restart Timer** |
+| `bradipo://restart-timer` | The restart button |
 | `bradipo://settings` | **Settings…** |
 
 An action that the menu doesn't offer at the moment does nothing, such as pausing during a break, or taking a break while reminders are paused.
