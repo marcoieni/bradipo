@@ -145,7 +145,7 @@ public struct BreakTimer: Sendable {
     /// ticks, such as resuming from the menu.
     ///
     /// A countdown that runs ticks with each second it shows, wherever it can be seen or heard: in the menu bar as
-    /// `menuBarCountdown` chooses, on a visible break banner, in the first line of the open menu, and in what
+    /// `menuBarCountdown` chooses, on a visible break banner, in the open menu, and in what
     /// VoiceOver reads, which it can read at any moment. Otherwise, with the sloth in its place, a tick every second
     /// would only wake the Mac, so the app wakes for what changes instead: the break coming due, the countdown that
     /// `nearBreaks` brings in a minute before it, and the next working-hours boundary, as the end of the hours starts

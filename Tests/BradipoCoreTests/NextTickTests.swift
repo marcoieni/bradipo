@@ -64,8 +64,7 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
     #expect(timeUntilNextTick(of: timer, countdown: .nearBreaks, showsBreakBanner: false) == 0.75)
 }
 
-@Test func neverTheOpenMenuTicksWithEachSecondOfItsFirstLine() {
-    // The first line says how much time is left, and keeps counting while the menu is open.
+@Test func theOpenMenuTicksWithEachSecondEvenWhenTheMenuBarNeverShowsTheCountdown() {
     #expect(timeUntilNextTick(of: workInterval(left: 15 * 60 - 0.75), countdown: .never, menuIsOpen: true) == 0.25)
 }
 

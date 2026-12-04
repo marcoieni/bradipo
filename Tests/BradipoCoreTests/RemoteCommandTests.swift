@@ -316,7 +316,7 @@ private var paused: BreakTimer {
 }
 
 @Test func pauseDuringABreakDoesNothing() {
-    // The menu greys out Pause Reminders during a break, which the timer wouldn't hold for a pause anyway.
+    // The menu greys out the pause choices during a break, which the timer wouldn't hold for a pause anyway.
     #expect(RemoteCommand.pause(until: nil).action(for: resting) == nil)
 }
 
