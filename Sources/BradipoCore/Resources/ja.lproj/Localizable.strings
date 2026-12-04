@@ -5,7 +5,6 @@
 "Long break" = "長い休憩";
 "Short break snoozed" = "短い休憩を延期中";
 "Long break snoozed" = "長い休憩を延期中";
-"%@ · %@ left" = "%@ · 残り%@";
 "Short break due · %@" = "短い休憩の時間 · %@";
 "Long break due · %@" = "長い休憩の時間 · %@";
 "Paused · Mac is away" = "一時停止中 · 離席中";

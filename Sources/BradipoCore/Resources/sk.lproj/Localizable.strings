@@ -5,7 +5,6 @@
 "Long break" = "Dlhá prestávka";
 "Short break snoozed" = "Krátka prestávka odložená";
 "Long break snoozed" = "Dlhá prestávka odložená";
-"%@ · %@ left" = "%@ · zostáva %@";
 "Short break due · %@" = "Čas na krátku prestávku · %@";
 "Long break due · %@" = "Čas na dlhú prestávku · %@";
 "Paused · Mac is away" = "Pozastavené · Mac sa nepoužíva";

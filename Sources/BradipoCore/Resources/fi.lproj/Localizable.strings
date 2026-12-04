@@ -5,7 +5,6 @@
 "Long break" = "Pitkä tauko";
 "Short break snoozed" = "Lyhyt tauko siirretty";
 "Long break snoozed" = "Pitkä tauko siirretty";
-"%@ · %@ left" = "%@ · %@ jäljellä";
 "Short break due · %@" = "Lyhyen tauon aika · %@";
 "Long break due · %@" = "Pitkän tauon aika · %@";
 "Paused · Mac is away" = "Keskeytetty · Mac ei ole käytössä";

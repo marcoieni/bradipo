@@ -5,7 +5,6 @@
 "Long break" = "Hosszú szünet";
 "Short break snoozed" = "Rövid szünet elhalasztva";
 "Long break snoozed" = "Hosszú szünet elhalasztva";
-"%@ · %@ left" = "%@ · Hátralévő idő: %@";
 "Short break due · %@" = "Rövid szünet esedékes · %@";
 "Long break due · %@" = "Hosszú szünet esedékes · %@";
 "Paused · Mac is away" = "Szüneteltetve · A Mac nincs használatban";

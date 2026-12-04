@@ -12,8 +12,6 @@
 "Long break" = "Long break";
 "Short break snoozed" = "Short break snoozed";
 "Long break snoozed" = "Long break snoozed";
-/* The line at the top of the menu: what's counting down, such as "Work interval", and the time left, such as "4:47". */
-"%@ · %@ left" = "%@ · %@ left";
 /* A break that's due, held by what the second part names, such as "Discord is using the mic". */
 "Short break due · %@" = "Short break due · %@";
 "Long break due · %@" = "Long break due · %@";

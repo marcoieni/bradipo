@@ -1,14 +1,10 @@
 import Foundation
 
 /// The words that go with the countdown in the menu bar, for the state of its timer: the countdown's tooltip and what
-/// VoiceOver reads for it, and, in its menu, the break actions, the snooze actions and the line at the top.
+/// VoiceOver reads for it, and, in its menu, the break actions, the snooze actions and the timer's status.
 public struct StatusText: Sendable {
-    /// The line at the top of the menu: what holds the countdown, such as "Reminders paused until 15:30" or
-    /// "Short break due · Camera in use", or else the time left, such as "Work interval · 4:47 left" or
-    /// "Short break · 0:12 left", unless the menu bar always shows the countdown. Nil while the menu has no such line.
-    ///
-    /// Keeping this line while the countdown comes and goes prevents the menu's items from moving under the pointer.
-    public let statusLine: String?
+    /// What the timer in the menu is counting down, or what holds it, such as "Reminders paused until 15:30".
+    public let statusLine: String
     /// The countdown's tooltip, such as "bradipo · Work interval", "bradipo · Short break snoozed" or
     /// "bradipo · Reminders paused until 15:30".
     public let toolTip: String
@@ -29,7 +25,7 @@ public struct StatusText: Sendable {
     ///
     /// While a meeting or an app in front keeps a break from starting by hand, it says what does instead, such as
     /// "Discord is using the mic", "Camera in use" or "Factorio is in front". The item is greyed out then, also before
-    /// a break is due or outside working hours, when the line at the top doesn't say why.
+    /// a break is due or outside working hours, when the timer's status doesn't say why.
     public let breakActionSubtitle: String?
     /// What the item that takes a long break while a short one is next says under its title: "Starts a new cycle", or
     /// what keeps it from starting one, as for `breakActionSubtitle`.
@@ -45,7 +41,6 @@ public struct StatusText: Sendable {
     public let snoozeChoicesTitle: String
 
     /// - Parameters:
-    ///   - menuBarCountdown: When the menu bar shows the countdown, as chosen in Settings.
     ///   - meetingCause: What made the last sample a meeting, which the text names while a meeting holds a due break or
     ///     keeps one from starting by hand.
     ///   - nextWorkingHoursBoundary: The next moment at which working hours begin or end, if there is one. Outside
@@ -54,7 +49,7 @@ public struct StatusText: Sendable {
     ///   - calendar: Days and times are in its time zone and its calendar.
     ///   - locale: An explicit locale for both text and dates. By default the text uses the app's translation
     ///     and dates use that language with the Mac's regional conventions.
-    public init(for timer: BreakTimer, menuBarCountdown: MenuBarCountdown, meetingCause: MeetingCause?,
+    public init(for timer: BreakTimer, meetingCause: MeetingCause?,
                 nextWorkingHoursBoundary: @autoclosure () -> Date?, at date: Date, in calendar: Calendar,
                 locale suppliedLocale: Locale? = nil) {
         let locale = suppliedLocale ?? .interface
@@ -84,18 +79,10 @@ public struct StatusText: Sendable {
         // down to a snoozed break.
         let interval = timer.isSnoozed ? forKind("Short break snoozed", "Long break snoozed")
             : String(bradipo: "Work interval", locale: locale)
-        let description = pauseStatus ?? (timer.phase == .resting ? kind.title(in: locale) : interval)
-        if pauseStatus == nil, menuBarCountdown != .always {
-            // The menu bar pads the minutes, as in "04:47", to keep the countdown's width. A line of text has no need.
-            let seconds = timer.remainingSeconds
-            let left = String(format: "%d:%02d", seconds / 60, seconds % 60)
-            statusLine = String(bradipo: "\(description) · \(left) left", locale: locale)
-        } else {
-            statusLine = pauseStatus
-        }
-        toolTip = "bradipo · \(description)"
+        statusLine = pauseStatus ?? (timer.phase == .resting ? kind.title(in: locale) : interval)
+        toolTip = "bradipo · \(statusLine)"
         accessibilityLabel = pauseStatus == nil
-            ? "bradipo, \(description), \(timer.spokenRemainingTime(locale: locale))" : "bradipo, \(description)"
+            ? "bradipo, \(statusLine), \(timer.spokenRemainingTime(locale: locale))" : "bradipo, \(statusLine)"
         breakActionTitle = timer.phase == .resting ? forKind("Stop Short Break", "Stop Long Break")
             : forKind("Take a Short Break", "Take a Long Break")
         // A meeting or an app in front keeps a break from starting by hand, also outside working hours, where one can
@@ -112,7 +99,7 @@ public struct StatusText: Sendable {
     }
 
     /// What a meeting or an app in front that holds breaks is doing, such as "Discord is using the mic", "Mic in use",
-    /// "Camera in use" or "Factorio is in front", which the line at the top says of a break it holds and the break
+    /// "Camera in use" or "Factorio is in front", which the timer's status says of a break it holds and the break
     /// actions say while it keeps them from starting one. Nil for any other activity.
     private static func activityDescription(_ activity: ActivityState, meetingCause: MeetingCause?,
                                             locale: Locale) -> String? {

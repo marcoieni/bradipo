@@ -5,7 +5,6 @@
 "Long break" = "Garais pārtraukums";
 "Short break snoozed" = "Īsais pārtraukums atlikts";
 "Long break snoozed" = "Garais pārtraukums atlikts";
-"%@ · %@ left" = "%@ · atlicis %@";
 "Short break due · %@" = "Laiks īsajam pārtraukumam · %@";
 "Long break due · %@" = "Laiks garajam pārtraukumam · %@";
 "Paused · Mac is away" = "Apturēts · Mac netiek lietots";

@@ -5,7 +5,6 @@
 "Long break" = "Pauză lungă";
 "Short break snoozed" = "Pauză scurtă amânată";
 "Long break snoozed" = "Pauză lungă amânată";
-"%@ · %@ left" = "%@ · Timp rămas: %@";
 "Short break due · %@" = "Este timpul pentru o pauză scurtă · %@";
 "Long break due · %@" = "Este timpul pentru o pauză lungă · %@";
 "Paused · Mac is away" = "În pauză · Mac-ul nu este utilizat";

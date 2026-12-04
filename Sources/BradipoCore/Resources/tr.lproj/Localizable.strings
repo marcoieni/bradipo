@@ -5,7 +5,6 @@
 "Long break" = "Uzun mola";
 "Short break snoozed" = "Kısa mola ertelendi";
 "Long break snoozed" = "Uzun mola ertelendi";
-"%@ · %@ left" = "%@ · kalan %@";
 "Short break due · %@" = "Kısa mola zamanı · %@";
 "Long break due · %@" = "Uzun mola zamanı · %@";
 "Paused · Mac is away" = "Duraklatıldı · Mac kullanılmıyor";

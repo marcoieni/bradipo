@@ -5,7 +5,6 @@
 "Long break" = "طویل وقفہ";
 "Short break snoozed" = "مختصر وقفہ ملتوی ہے";
 "Long break snoozed" = "طویل وقفہ ملتوی ہے";
-"%@ · %@ left" = "%@ · %@ باقی";
 "Short break due · %@" = "مختصر وقفے کا وقت ہے · %@";
 "Long break due · %@" = "طویل وقفے کا وقت ہے · %@";
 "Paused · Mac is away" = "موقوف · آپ Mac سے دور ہیں";

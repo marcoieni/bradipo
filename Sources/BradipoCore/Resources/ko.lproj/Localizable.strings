@@ -5,7 +5,6 @@
 "Long break" = "긴 휴식";
 "Short break snoozed" = "짧은 휴식 미룸";
 "Long break snoozed" = "긴 휴식 미룸";
-"%@ · %@ left" = "%@ · %@ 남음";
 "Short break due · %@" = "짧은 휴식 대기 중 · %@";
 "Long break due · %@" = "긴 휴식 대기 중 · %@";
 "Paused · Mac is away" = "일시 정지됨 · Mac 사용 중이 아님";

@@ -5,7 +5,6 @@
 "Long break" = "הפסקה ארוכה";
 "Short break snoozed" = "ההפסקה הקצרה נדחתה";
 "Long break snoozed" = "ההפסקה הארוכה נדחתה";
-"%@ · %@ left" = "%@ · נותרו %@";
 "Short break due · %@" = "הגיע הזמן להפסקה קצרה · %@";
 "Long break due · %@" = "הגיע הזמן להפסקה ארוכה · %@";
 "Paused · Mac is away" = "מושהה · ה‑Mac אינו בשימוש";

@@ -5,7 +5,6 @@
 "Long break" = "พักยาว";
 "Short break snoozed" = "เลื่อนการพักสั้นแล้ว";
 "Long break snoozed" = "เลื่อนการพักยาวแล้ว";
-"%@ · %@ left" = "%@ · เหลือ %@";
 "Short break due · %@" = "ถึงเวลาพักสั้น · %@";
 "Long break due · %@" = "ถึงเวลาพักยาว · %@";
 "Paused · Mac is away" = "หยุดชั่วคราว · ไม่ได้ใช้งาน Mac";

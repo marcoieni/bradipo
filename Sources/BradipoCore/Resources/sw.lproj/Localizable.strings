@@ -5,7 +5,6 @@
 "Long break" = "Mapumziko marefu";
 "Short break snoozed" = "Mapumziko mafupi yameahirishwa";
 "Long break snoozed" = "Mapumziko marefu yameahirishwa";
-"%@ · %@ left" = "%@ · imebaki %@";
 "Short break due · %@" = "Ni wakati wa mapumziko mafupi · %@";
 "Long break due · %@" = "Ni wakati wa mapumziko marefu · %@";
 "Paused · Mac is away" = "Imesitishwa · Uko mbali na Mac";
