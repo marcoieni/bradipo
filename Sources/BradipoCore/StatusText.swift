@@ -3,7 +3,7 @@ import Foundation
 /// The words that go with the countdown in the menu bar, for the state of its timer: the countdown's tooltip and what
 /// VoiceOver reads for it, and, in its menu, the break actions, the snooze actions and the timer's status.
 public struct StatusText: Sendable {
-    /// What the timer in the menu is counting down, or what holds it, such as "Reminders paused until 15:30".
+    /// What the timer is counting down to, or what holds it. The menu shows this during a break, snooze or hold.
     public let statusLine: String
     /// The countdown's tooltip, such as "bradipo · Until short break", "bradipo · Short break snoozed" or
     /// "bradipo · Reminders paused until 15:30".
