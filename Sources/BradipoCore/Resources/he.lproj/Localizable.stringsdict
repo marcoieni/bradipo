@@ -56,6 +56,37 @@
 			<string>%@ הפסקות</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks · %@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>היום: %#@breaks@ · %#@snoozed@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>הפסקה אחת</string>
+			<key>two</key>
+			<string>שתי הפסקות</string>
+			<key>other</key>
+			<string>%@ הפסקות</string>
+		</dict>
+		<key>snoozed</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>הפסקה אחת נדחתה</string>
+			<key>two</key>
+			<string>שתי הפסקות נדחו</string>
+			<key>other</key>
+			<string>%@ הפסקות נדחו</string>
+		</dict>
+	</dict>
 	<key>%@ ran their full length</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

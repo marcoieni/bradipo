@@ -62,6 +62,41 @@
 			<string>%@ перерыва</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks · %@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Сегодня: %#@breaks@ · %#@snoozed@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ перерыв</string>
+			<key>few</key>
+			<string>%@ перерыва</string>
+			<key>many</key>
+			<string>%@ перерывов</string>
+			<key>other</key>
+			<string>%@ перерыва</string>
+		</dict>
+		<key>snoozed</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ отложен</string>
+			<key>few</key>
+			<string>%@ отложены</string>
+			<key>many</key>
+			<string>%@ отложены</string>
+			<key>other</key>
+			<string>%@ отложены</string>
+		</dict>
+	</dict>
 	<key>%@ ran their full length</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -93,13 +128,13 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>@</string>
 			<key>one</key>
-			<string>%@ закончен</string>
+			<string>%@ закончен досрочно</string>
 			<key>few</key>
-			<string>%@ закончены</string>
+			<string>%@ закончены досрочно</string>
 			<key>many</key>
-			<string>%@ закончены</string>
+			<string>%@ закончены досрочно</string>
 			<key>other</key>
-			<string>%@ закончены</string>
+			<string>%@ закончены досрочно</string>
 		</dict>
 	</dict>
 	<key>%@ snoozed</key>

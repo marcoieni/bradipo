@@ -56,6 +56,37 @@
 			<string>%@ přestávek</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks · %@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Dnes: %#@breaks@ · %#@snoozed@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ přestávka</string>
+			<key>few</key>
+			<string>%@ přestávky</string>
+			<key>other</key>
+			<string>%@ přestávek</string>
+		</dict>
+		<key>snoozed</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ odložena</string>
+			<key>few</key>
+			<string>%@ odloženy</string>
+			<key>other</key>
+			<string>%@ odloženo</string>
+		</dict>
+	</dict>
 	<key>%@ ran their full length</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -85,11 +116,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>@</string>
 			<key>one</key>
-			<string>%@ ukončena</string>
+			<string>%@ ukončena předčasně</string>
 			<key>few</key>
-			<string>%@ ukončeny</string>
+			<string>%@ ukončeny předčasně</string>
 			<key>other</key>
-			<string>%@ ukončeno</string>
+			<string>%@ ukončeno předčasně</string>
 		</dict>
 	</dict>
 	<key>%@ snoozed</key>

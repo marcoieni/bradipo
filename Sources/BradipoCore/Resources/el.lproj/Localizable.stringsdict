@@ -50,6 +50,33 @@
 			<string>%@ διαλείμματα</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks · %@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Σήμερα: %#@breaks@ · %#@snoozed@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ διάλειμμα</string>
+			<key>other</key>
+			<string>%@ διαλείμματα</string>
+		</dict>
+		<key>snoozed</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ αναβλήθηκε</string>
+			<key>other</key>
+			<string>%@ αναβλήθηκαν</string>
+		</dict>
+	</dict>
 	<key>%@ ran their full length</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -77,9 +104,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>@</string>
 			<key>one</key>
-			<string>%@ τερματίστηκε</string>
+			<string>%@ τερματίστηκε πρόωρα</string>
 			<key>other</key>
-			<string>%@ τερματίστηκαν</string>
+			<string>%@ τερματίστηκαν πρόωρα</string>
 		</dict>
 	</dict>
 	<key>%@ snoozed</key>

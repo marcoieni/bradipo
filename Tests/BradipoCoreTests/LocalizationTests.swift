@@ -30,12 +30,16 @@ func pluralStrings(in language: String) throws -> [String: [String: Any]] {
 }
 
 @Test func theEnglishOfEachCountIsItsKey() throws {
-    // The key is the English for any count other than one, with the count put in.
+    // The key is the English for any counts other than one, with the counts put in.
     for (key, entry) in try pluralStrings(in: "en") {
         let format = try #require(entry["NSStringLocalizedFormatKey"] as? String)
-        let variable = try #require(format.firstMatch(of: /%#@(\w+)@/))
-        let forms = try #require(entry[String(variable.1)] as? [String: String])
-        #expect(format.replacingOccurrences(of: String(variable.0), with: forms["other"] ?? "") == key)
+        var english = format
+        for variable in format.matches(of: /%#@(\w+)@/) {
+            let forms = try #require(entry[String(variable.1)] as? [String: String])
+            english = english.replacingOccurrences(of: String(variable.0), with: forms["other"] ?? "")
+        }
+        #expect(format.contains("%#@"), "\(key)")
+        #expect(english == key)
     }
 }
 
@@ -170,33 +174,57 @@ private func isBlank(_ text: String) -> Bool {
     }
 }
 
+/// The variables that put the counts in a format, by the position of the count that each takes, such as
+/// [1: "breaks", 2: "snoozed"] for "Today: %#@breaks@ · %#@snoozed@". A position such as "%2$#@snoozed@" puts a count
+/// elsewhere in a sentence.
+private func variables(of format: String) -> [Int: String] {
+    var next = 0
+    var variables: [Int: String] = [:]
+    for match in format.matches(of: /%(?:(\d+)\$)?#@(\w+)@/) {
+        if let given = match.1 {
+            variables[Int(given) ?? 0] = String(match.2)
+        } else {
+            next += 1
+            variables[next] = String(match.2)
+        }
+    }
+    return variables
+}
+
 @Test func eachTranslatedCountTakesTheArgumentsOfItsEnglish() throws {
     let english = try pluralStrings(in: "en")
     for language in try translations() {
         for (key, entry) in try pluralStrings(in: language) {
             let format = try #require(entry["NSStringLocalizedFormatKey"] as? String)
-            // The count is the only argument, and the variable puts it in.
-            #expect(format.contains("%#@breaks@"), "\(language): \(key)")
-            #expect(arguments(of: format.replacingOccurrences(of: "%#@breaks@", with: "")) == [:],
+            let englishEntry = try #require(english[key])
+            // The counts are the only arguments, and each is put in by the variable that puts it in in English, as the
+            // code passes them in the order of the English. A translation can still put them in another order, by
+            // their positions.
+            let counts = variables(of: format)
+            #expect(counts == variables(of: englishEntry["NSStringLocalizedFormatKey"] as? String ?? ""),
                     "\(language): \(key)")
-            let forms = try #require(entry["breaks"] as? [String: String])
-            let englishForms = try #require(english[key]?["breaks"] as? [String: String])
-            // The rule, and the type that the code passes the count as.
-            #expect(forms["NSStringFormatSpecTypeKey"] == englishForms["NSStringFormatSpecTypeKey"],
-                    "\(language): \(key)")
-            #expect(forms["NSStringFormatValueTypeKey"] == englishForms["NSStringFormatValueTypeKey"],
-                    "\(language): \(key)")
-            // A language has the forms of a count that it needs, which can be others than English's one and other,
-            // such as few and many, but always has other.
-            #expect(forms["other"] != nil, "\(language): \(key)")
-            for (form, text) in forms where !form.hasPrefix("NSString") {
-                #expect(["zero", "one", "two", "few", "many", "other"].contains(form), "\(language): \(key): \(form)")
-                // Both languages spell out one and two here. Arabic also spells out zero.
-                let spelledOut = (["ar", "he"].contains(language) && ["one", "two"].contains(form))
-                    || (language == "ar" && form == "zero")
-                if spelledOut && arguments(of: text) == [:] { continue }
-                #expect(arguments(of: text) == arguments(of: englishForms[form] ?? englishForms["other"] ?? ""),
-                        "\(language): \(key): \(form)")
+            #expect(arguments(of: format.replacing(/%(?:\d+\$)?#@\w+@/, with: "")) == [:], "\(language): \(key)")
+            for name in Set(counts.values) {
+                let forms = try #require(entry[name] as? [String: String], "\(language): \(key): \(name)")
+                let englishForms = try #require(englishEntry[name] as? [String: String])
+                // The rule, and the type that the code passes the count as.
+                #expect(forms["NSStringFormatSpecTypeKey"] == englishForms["NSStringFormatSpecTypeKey"],
+                        "\(language): \(key): \(name)")
+                #expect(forms["NSStringFormatValueTypeKey"] == englishForms["NSStringFormatValueTypeKey"],
+                        "\(language): \(key): \(name)")
+                // A language has the forms of a count that it needs, which can be others than English's one and
+                // other, such as few and many, but always has other.
+                #expect(forms["other"] != nil, "\(language): \(key): \(name)")
+                for (form, text) in forms where !form.hasPrefix("NSString") {
+                    #expect(["zero", "one", "two", "few", "many", "other"].contains(form),
+                            "\(language): \(key): \(name): \(form)")
+                    // Both languages spell out one and two here. Arabic also spells out zero.
+                    let spelledOut = (["ar", "he"].contains(language) && ["one", "two"].contains(form))
+                        || (language == "ar" && form == "zero")
+                    if spelledOut && arguments(of: text) == [:] { continue }
+                    #expect(arguments(of: text) == arguments(of: englishForms[form] ?? englishForms["other"] ?? ""),
+                            "\(language): \(key): \(name): \(form)")
+                }
             }
         }
     }

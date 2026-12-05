@@ -46,17 +46,19 @@ public struct BreakHistoryText: Sendable {
         self.counts = said.isEmpty ? [String(bradipo: "No breaks", locale: locale)] : said
     }
 
-    /// The line under the timer in the menu, such as "Today: 6 breaks · 1 snoozed", or nil while no break has started
-    /// today, when there's nothing to say.
+    /// The line under the timer in the menu, such as "Today: 6 breaks · 1 snoozed", or nil until a break that started
+    /// today has ended, when there's nothing to say.
     ///
-    /// It counts the breaks that started today, however each ended, as `BreakHistory.Day.breaks` does, and how many
-    /// of them were snoozed, if any. A snoozed break comes back as a break of its own, so they're why the count can be
-    /// more than the breaks someone remembers. Time away that counted as the long break isn't a break that ran, so it
-    /// isn't among them.
+    /// It counts the breaks that started today and have ended, however each ended, as `BreakHistory.Day.breaks` does,
+    /// and how many of them were snoozed, if any. The history records a break as it ends, so the one that's running
+    /// counts only then. A snoozed break comes back as a break of its own, so they're why the count can be more than
+    /// the breaks someone remembers. Time away that counted as the long break isn't a break that ran, so it isn't
+    /// among them.
     public static func menuLine(for today: BreakHistory.Day, locale: Locale = .interface) -> String? {
         guard today.breaks > 0 else { return nil }
-        let breaks = String(bradipo: "Today: \(number: today.breaks) breaks", locale: locale)
-        guard today.snoozed > 0 else { return breaks }
-        return "\(breaks) · \(String(bradipo: "\(number: today.snoozed) snoozed", locale: locale))"
+        guard today.snoozed > 0 else { return String(bradipo: "Today: \(number: today.breaks) breaks", locale: locale) }
+        // One string for both counts, so a language can put them in its own order and join them its own way.
+        return String(bradipo: "Today: \(number: today.breaks) breaks · \(number: today.snoozed) snoozed",
+                      locale: locale)
     }
 }

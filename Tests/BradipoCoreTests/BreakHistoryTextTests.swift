@@ -62,6 +62,8 @@ private func text(daysAgo: Int, of entries: [Entry] = [], locale: Locale = engli
         shortBreak(at: "2026-11-30T09:22:00", ended: .ranFullLength),
     ])[0]
     #expect(BreakHistoryText.menuLine(for: today, locale: english) == "Today: 2 breaks · 1 snoozed")
+    // Word for word as the screenshots of the menu show it, now that one string of the table says both counts.
+    #expect(menuLine(5, snoozed: 1, locale: english) == "Today: 6 breaks · 1 snoozed")
 }
 
 @Test func theMenuSaysOneBreakInTheSingular() {
@@ -162,9 +164,11 @@ private func menuLine(_ count: Int, snoozed: Int = 0, locale: Locale) -> String?
     #expect(menuLine(3, locale: russian) == "Сегодня: 3 перерыва")
     #expect(menuLine(5, locale: russian) == "Сегодня: 5 перерывов")
     #expect(menuLine(21, locale: russian) == "Сегодня: 21 перерыв")
-    // The snoozed breaks are among the day's breaks, and agree with the word for them that the line leaves out.
+    // The snoozed breaks are among the day's breaks, and agree with the word for them that the line leaves out. Each
+    // count takes its own form, though one string says both.
     #expect(menuLine(1, snoozed: 1, locale: russian) == "Сегодня: 2 перерыва · 1 отложен")
     #expect(menuLine(1, snoozed: 2, locale: russian) == "Сегодня: 3 перерыва · 2 отложены")
+    #expect(menuLine(4, snoozed: 1, locale: russian) == "Сегодня: 5 перерывов · 1 отложен")
 }
 
 @Test func arabicCountsOfBreaksSpellOutOneAndTwo() {

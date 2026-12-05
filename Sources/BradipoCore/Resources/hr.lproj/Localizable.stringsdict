@@ -56,6 +56,37 @@
 			<string>%@ stanki</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks · %@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Danas: %#@breaks@ · %#@snoozed@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ stanka</string>
+			<key>few</key>
+			<string>%@ stanke</string>
+			<key>other</key>
+			<string>%@ stanki</string>
+		</dict>
+		<key>snoozed</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ odgođena</string>
+			<key>few</key>
+			<string>%@ odgođene</string>
+			<key>other</key>
+			<string>%@ odgođenih</string>
+		</dict>
+	</dict>
 	<key>%@ ran their full length</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -85,11 +116,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>@</string>
 			<key>one</key>
-			<string>%@ završena</string>
+			<string>%@ prijevremeno završena</string>
 			<key>few</key>
-			<string>%@ završene</string>
+			<string>%@ prijevremeno završene</string>
 			<key>other</key>
-			<string>%@ završenih</string>
+			<string>%@ prijevremeno završenih</string>
 		</dict>
 	</dict>
 	<key>%@ snoozed</key>

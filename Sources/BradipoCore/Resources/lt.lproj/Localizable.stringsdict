@@ -56,6 +56,37 @@
 			<string>%@ pertraukų</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks · %@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Šiandien: %#@breaks@ · %#@snoozed@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ pertrauka</string>
+			<key>few</key>
+			<string>%@ pertraukos</string>
+			<key>other</key>
+			<string>%@ pertraukų</string>
+		</dict>
+		<key>snoozed</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ atidėta</string>
+			<key>few</key>
+			<string>%@ atidėtos</string>
+			<key>other</key>
+			<string>%@ atidėtų</string>
+		</dict>
+	</dict>
 	<key>%@ ran their full length</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -85,11 +116,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>@</string>
 			<key>one</key>
-			<string>%@ baigta</string>
+			<string>%@ baigta anksčiau laiko</string>
 			<key>few</key>
-			<string>%@ baigtos</string>
+			<string>%@ baigtos anksčiau laiko</string>
 			<key>other</key>
-			<string>%@ baigtų</string>
+			<string>%@ baigtų anksčiau laiko</string>
 		</dict>
 	</dict>
 	<key>%@ snoozed</key>

@@ -74,6 +74,49 @@
 			<string>%@ استراحة</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks · %@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>اليوم: %#@breaks@ · %#@snoozed@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>zero</key>
+			<string>لا استراحات</string>
+			<key>one</key>
+			<string>استراحة واحدة</string>
+			<key>two</key>
+			<string>استراحتان</string>
+			<key>few</key>
+			<string>%@ استراحات</string>
+			<key>many</key>
+			<string>%@ استراحة</string>
+			<key>other</key>
+			<string>%@ استراحة</string>
+		</dict>
+		<key>snoozed</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>zero</key>
+			<string>لا استراحات مؤجلة</string>
+			<key>one</key>
+			<string>استراحة واحدة مؤجلة</string>
+			<key>two</key>
+			<string>استراحتان مؤجلتان</string>
+			<key>few</key>
+			<string>%@ استراحات مؤجلة</string>
+			<key>many</key>
+			<string>%@ استراحة مؤجلة</string>
+			<key>other</key>
+			<string>%@ استراحة مؤجلة</string>
+		</dict>
+	</dict>
 	<key>%@ ran their full length</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -109,17 +152,17 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>@</string>
 			<key>zero</key>
-			<string>لا استراحات أنهيتها</string>
+			<string>لا استراحات أنهيتها مبكرًا</string>
 			<key>one</key>
-			<string>استراحة واحدة أنهيتها</string>
+			<string>استراحة واحدة أنهيتها مبكرًا</string>
 			<key>two</key>
-			<string>استراحتان أنهيتهما</string>
+			<string>استراحتان أنهيتهما مبكرًا</string>
 			<key>few</key>
-			<string>%@ استراحات أنهيتها</string>
+			<string>%@ استراحات أنهيتها مبكرًا</string>
 			<key>many</key>
-			<string>%@ استراحة أنهيتها</string>
+			<string>%@ استراحة أنهيتها مبكرًا</string>
 			<key>other</key>
-			<string>%@ استراحة أنهيتها</string>
+			<string>%@ استراحة أنهيتها مبكرًا</string>
 		</dict>
 	</dict>
 	<key>%@ snoozed</key>

@@ -50,6 +50,33 @@
 			<string>%@ విరామాలు</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks · %@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>ఈరోజు: %#@breaks@ · %#@snoozed@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ విరామం</string>
+			<key>other</key>
+			<string>%@ విరామాలు</string>
+		</dict>
+		<key>snoozed</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ వాయిదా పడింది</string>
+			<key>other</key>
+			<string>%@ వాయిదా పడ్డాయి</string>
+		</dict>
+	</dict>
 	<key>%@ ran their full length</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -77,9 +104,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>@</string>
 			<key>one</key>
-			<string>%@ మీరు ముగించారు</string>
+			<string>%@ మీరు ముందుగానే ముగించారు</string>
 			<key>other</key>
-			<string>%@ మీరు ముగించారు</string>
+			<string>%@ మీరు ముందుగానే ముగించారు</string>
 		</dict>
 	</dict>
 	<key>%@ snoozed</key>
