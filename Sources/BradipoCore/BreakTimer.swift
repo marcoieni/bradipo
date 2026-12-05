@@ -83,28 +83,18 @@ public struct BreakTimer: Sendable {
     private func snoozeLength(for length: TimeInterval) -> TimeInterval? {
         outsideWorkingHours ? nil : min(length, workDuration)
     }
-    /// The lengths that the banner and the menu offer to snooze a break for, shortest first.
-    ///
-    /// During a break, they're `snoozeLength` and the presets that are no longer than the work interval, which is as
-    /// long as a snooze lasts. There's none outside working hours, where no snooze has a length.
-    ///
-    /// Between breaks, there are some only in the minute before a break, while the countdown runs down to it (see
-    /// `isBreakNear`), and only those longer than that minute: however much of the minute is left, the break then
-    /// comes later than it would have. A shorter one, such as the 20 seconds of a snooze length set that short, could
-    /// bring it sooner. A work interval of a minute or less leaves none, as no snooze lasts longer than the interval.
+    /// The lengths that the banner and the menu offer to snooze a break for during one, shortest first: `snoozeLength`,
+    /// and the presets that are no longer than the work interval, which is as long as a snooze lasts. There's none
+    /// outside working hours, where no snooze has a length, nor between breaks, where the menu offers only to snooze
+    /// for `snoozeLength`, in the minute before one (see `canSnooze`).
     public var snoozeChoices: [TimeInterval] {
-        guard let snoozeLength, phase == .resting || isBreakNear else { return [] }
-        let lengths = Set(Self.snoozePresets.filter { $0 <= workDuration } + [snoozeLength])
-        return lengths.filter { phase == .resting || Self.putsBreakOff($0) }.sorted()
+        guard let snoozeLength, phase == .resting else { return [] }
+        return Set(Self.snoozePresets.filter { $0 <= workDuration } + [snoozeLength]).sorted()
     }
-    /// Whether `snoozeChoices` has a length besides `snoozeLength`, for the arrow on the banner's snooze button and the
-    /// item below the menu's snooze action to offer during a break. A work interval shorter than every other preset
+    /// Whether there's a choice of snooze lengths: one besides `snoozeLength`, for the arrow on the banner's snooze
+    /// button and the item below the menu's snooze action to offer. A work interval shorter than every other preset
     /// leaves none.
-    ///
-    /// Before a break, the countdown's row in the menu offers a snooze control while there's such a length or
-    /// `canSnooze`. A snooze length of a minute or less isn't among the lengths then, so the control's button is off,
-    /// and its chevron offers the longer lengths alone.
-    public var hasSnoozeChoice: Bool { snoozeChoices.contains { $0 != snoozeLength } }
+    public var hasSnoozeChoice: Bool { snoozeChoices.count > 1 }
     /// Whether the work countdown is running down to a break of the kind that was snoozed, which is next, whether it
     /// was snoozed as it ran or before it started. A countdown that starts over, as after time away, ends the snooze,
     /// and so does a break that starts.
@@ -114,11 +104,12 @@ public struct BreakTimer: Sendable {
     /// banner's snooze button during a break.
     ///
     /// It does during a break. Between breaks, it does in the minute before one, while the countdown runs down to it,
-    /// as an alarm can be snoozed before it rings, if the snooze length is among the `snoozeChoices` then, which are
-    /// longer than that minute. `hasSnoozeChoice` says whether the menu offers other lengths, which it can do also
-    /// when it doesn't offer this one.
+    /// as an alarm can be snoozed before it rings, if the snooze length is longer than that minute: however much of
+    /// the minute is left, the break then comes later than it would have. A shorter one, such as the 20 seconds of a
+    /// snooze length set that short, could bring it sooner. A work interval of a minute or less leaves none, as no
+    /// snooze lasts longer than the interval.
     public var canSnooze: Bool {
-        phase == .resting || snoozeLength.map { snoozeChoices.contains($0) } ?? false
+        phase == .resting || isBreakNear && snoozeLength.map(Self.putsBreakOff) ?? false
     }
     /// Whether the countdown is running down to a break that's at most a minute away: in the minute in which "Near and
     /// during breaks" brings the countdown into the menu bar, and in which the menu offers to snooze the break before

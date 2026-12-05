@@ -418,15 +418,14 @@ private var paused: BreakTimer {
 @Test func snoozeBreakSnoozesABreakInTheMinuteBeforeItStarts() {
     var timer = working
     timer.tick(at: 20 * 60 - 45, activity: .active)
-    // The menu offers the snooze button then, which snoozes for the 2 minutes set, as the link does.
+    // The menu's countdown row offers the snooze button then, which snoozes for the 2 minutes set, as the link does.
     #expect(RemoteCommand.snoozeBreak.action(for: timer) == .snoozeBreak)
 }
 
 @Test func snoozeBreakBeforeABreakDoesNothingWithASnoozeLengthOfAMinuteOrLess() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 20, now: 0)
     timer.tick(at: 20 * 60 - 45, activity: .active)
-    // Snoozing for 20 seconds would bring the break 25 seconds sooner, so the menu offers only longer lengths, in
-    // the list that the link can't choose from.
+    // Snoozing for 20 seconds would bring the break 25 seconds sooner, so the menu doesn't offer to snooze it.
     #expect(RemoteCommand.snoozeBreak.action(for: timer) == nil)
 }
 

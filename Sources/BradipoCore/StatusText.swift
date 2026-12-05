@@ -34,15 +34,13 @@ public struct StatusText: Sendable {
     /// the snooze button in the countdown's row, which snoozes the one that's next in the minute before it starts, as
     /// `BreakTimer.canSnooze` says.
     public let snoozeActionTitle: String
-    /// When a break of the kind that's snoozed comes, such as "Back in 2 min" during a break, or "Starts in 2 min",
-    /// which the snooze button's tooltip says, for one that hasn't started yet. Outside working hours a break that's
+    /// When a break of the kind that's snoozed comes, such as "Back in 2 min" during a break, or "Starts in 2 min" for
+    /// one that hasn't started yet, which the snooze button's tooltip says. Outside working hours a break that's
     /// snoozed waits for them, which the subtitle says instead. No break comes due then, so none is near enough to
     /// snooze before it starts.
     public let snoozeActionSubtitle: String
     /// "Snooze Short Break For" or "Snooze Long Break For", for the item whose submenu lists the lengths to snooze the
-    /// break that's running for, which the menu shows only while there's a choice of lengths, as
-    /// `BreakTimer.hasSnoozeChoice` says. Before a break starts, it names the lengths that the chevron of the snooze
-    /// control in the countdown's row lists.
+    /// break that's running for. The menu shows it only during a break, and only while there's a choice of lengths.
     public let snoozeChoicesTitle: String
 
     /// - Parameters:
