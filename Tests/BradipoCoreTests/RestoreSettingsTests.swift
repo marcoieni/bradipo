@@ -195,3 +195,25 @@ import Testing
     DefaultsKey.forgetDefaultPhrases(for: .short, in: defaults, domain: suite)
     #expect(saved() == nil)
 }
+
+@MainActor @Test func theBreakHistoryIsntASettingButKeepingItIs() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    DefaultsKey.registerSettings(in: defaults)
+    #expect(defaults.bool(forKey: DefaultsKey.keepBreakHistory))
+    let store = BreakHistoryStore(defaults: defaults, notifications: NotificationCenter())
+    store.recordBreak(at: Date(timeIntervalSince1970: 2_000_000_000))
+    // A history leaves nothing to restore, so it doesn't turn on Restore Defaults.
+    #expect(defaults.object(forKey: DefaultsKey.breakHistory) != nil)
+    #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
+
+    // Turning the history off is a change like any other in Settings, and restoring settings turns it back on.
+    defaults.set(false, forKey: DefaultsKey.keepBreakHistory)
+    #expect(DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
+    DefaultsKey.restoreSettings(in: defaults)
+    #expect(defaults.bool(forKey: DefaultsKey.keepBreakHistory))
+    #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
+    // The history is still there for the next launch.
+    #expect(BreakHistoryStore(defaults: defaults, notifications: NotificationCenter()).history.entries.count == 1)
+}

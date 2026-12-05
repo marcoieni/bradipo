@@ -48,9 +48,14 @@ enum DefaultsKey {
     static let pauseEnd = "pauseEnd"
     /// The raw value of `MenuBarCountdown`.
     static let menuBarCountdown = "menuBarCountdown"
+    /// Whether breaks are added to the history. Turning it off leaves what's there.
+    static let keepBreakHistory = "keepBreakHistory"
+    /// The break history, as `BreakHistory.savedData`. It isn't a setting, so restoring settings keeps it, and it
+    /// doesn't count as a change that there is to restore.
+    static let breakHistory = "breakHistory"
 
     /// The preferences shown in Settings and their values on a fresh install.
-    /// The pause deadline is timer state and survives restoring settings.
+    /// The pause deadline is timer state and survives restoring settings, and so does the break history.
     @MainActor private static let settings: [String: Any] = [
         workSeconds: Int(BreakTimer.defaultWorkDuration), breakSeconds: Int(BreakTimer.defaultShortBreakDuration),
         longBreaksEnabled: true, longBreakSeconds: Int(BreakTimer.defaultLongBreakDuration),
@@ -68,6 +73,7 @@ enum DefaultsKey {
         breakStartShortcutName: "", breakEndShortcutName: "",
         deferBreaksDuringMeetings: true, cameraHoldsBreaks: true, ignoredMeetingApps: [:], appsHoldingBreaks: [:],
         menuBarCountdown: MenuBarCountdown.default.rawValue,
+        keepBreakHistory: true,
     ]
 
     @MainActor static func registerSettings(in defaults: UserDefaults,
