@@ -7,7 +7,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     let pauseDurations = NSMenu()
     private let countdown = NSTextField(labelWithString: "")
     private let status = NSTextField(labelWithString: "")
-    private let statusItem = NSMenuItem.sectionHeader(title: "")
+    private let statusLine = NSMenuItem.sectionHeader(title: "")
     private let toggle = TimerMenuButton()
     private let durations = TimerMenuButton()
     private let split = PauseButtonGroup()
@@ -83,7 +83,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         statusRow.edgeInsets = NSEdgeInsets(top: 0, left: 14, bottom: 4, right: 14)
         status.textColor = .labelColor
         statusRow.setViews([status], in: .leading)
-        statusItem.view = statusRow
+        statusLine.view = statusRow
     }
 
     required init(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
@@ -92,7 +92,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         menu.addItem(self)
         menu.addItem(toggleShortcut)
         menu.addItem(restartShortcut)
-        menu.addItem(statusItem)
+        menu.addItem(statusLine)
     }
 
     // A native submenu opens automatically on hovering anywhere in its item's frame. During pointer
@@ -149,9 +149,9 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         countdown.stringValue = timer.formattedRemainingTime
         if status.stringValue != text.statusLine {
             status.stringValue = text.statusLine
-            statusItem.title = text.statusLine
+            statusLine.title = text.statusLine
             // A long translated status can be wider than every command in the menu.
-            statusItem.view?.setFrameSize(NSSize(width: ceil(status.intrinsicContentSize.width) + 28,
+            statusLine.view?.setFrameSize(NSSize(width: ceil(status.intrinsicContentSize.width) + 28,
                                                  height: ceil(status.intrinsicContentSize.height) + 4))
         }
         countdown.setAccessibilityLabel(text.accessibilityLabel)
@@ -164,7 +164,6 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         let canPause = timer.phase == .working
         if isEnabled != canPause {
             isEnabled = canPause
-            submenu = canPause ? pauseDurations : nil
             split.showsMenuFocus = false
         }
         toggle.isEnabled = canPause
@@ -185,7 +184,8 @@ private final class PauseButtonGroup: NSStackView {
     var suppressesSubmenu: Bool {
         guard !presentingChoices, window != nil else { return false }
         switch NSApp.currentEvent?.type {
-        case .mouseMoved, .mouseEntered, .leftMouseDragged, .leftMouseDown: return true
+        case .mouseMoved, .mouseEntered, .leftMouseDown, .leftMouseDragged, .rightMouseDown, .rightMouseDragged:
+            return true
         default: return false
         }
     }
