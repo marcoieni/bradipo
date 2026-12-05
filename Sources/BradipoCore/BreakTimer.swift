@@ -98,17 +98,20 @@ public struct BreakTimer: Sendable {
         return lengths.filter { phase == .resting || Self.putsBreakOff($0) }.sorted()
     }
     /// Whether `snoozeChoices` has a length besides `snoozeLength`, for the arrow on the banner's snooze button and the
-    /// item below the menu's snooze action to offer. A work interval shorter than every other preset leaves none.
+    /// item below the menu's snooze action to offer during a break. A work interval shorter than every other preset
+    /// leaves none.
     ///
-    /// Before a break, a snooze length of a minute or less isn't among them, and the menu has no snooze action for it
-    /// (see `canSnooze`), so the item offers the longer lengths alone.
+    /// Before a break, the countdown's row in the menu offers a snooze control while there's such a length or
+    /// `canSnooze`. A snooze length of a minute or less isn't among the lengths then, so the control's button is off,
+    /// and its chevron offers the longer lengths alone.
     public var hasSnoozeChoice: Bool { snoozeChoices.contains { $0 != snoozeLength } }
     /// Whether the work countdown is running down to a break of the kind that was snoozed, which is next, whether it
     /// was snoozed as it ran or before it started. A countdown that starts over, as after time away, ends the snooze,
     /// and so does a break that starts.
     public private(set) var isSnoozed = false
-    /// Whether the menu offers to snooze the break for `snoozeLength`, as its snooze action and the `snooze-break` link
-    /// do, and the banner's snooze button during a break.
+    /// Whether the menu offers to snooze the break for `snoozeLength`: with its snooze action during a break, and with
+    /// the snooze button in the countdown's row before one. The `snooze-break` link does the same, and so does the
+    /// banner's snooze button during a break.
     ///
     /// It does during a break. Between breaks, it does in the minute before one, while the countdown runs down to it,
     /// as an alarm can be snoozed before it rings, if the snooze length is among the `snoozeChoices` then, which are

@@ -10,14 +10,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var isOpeningOrTrackingMenu = false
     private lazy var timerHeader = TimerMenuHeader(target: self, togglePause: #selector(togglePause),
                                                     restart: #selector(restartTimer), addMinute: #selector(addMinute),
-                                                    removeMinute: #selector(removeMinute))
+                                                    removeMinute: #selector(removeMinute),
+                                                    snooze: #selector(snoozeBreak(_:)),
+                                                    snoozeForLength: #selector(snoozeBreakForLength(_:)))
     private let takeBreak = NSMenuItem()
-    /// Shown during a break, and in the minute before one while the snooze length is longer than that minute, as
-    /// `BreakTimer.canSnooze` says.
+    /// Shown during a break. In the minute before one, the countdown's row offers the snooze instead.
     private let snooze = NSMenuItem(title: "", action: #selector(snoozeBreak(_:)), keyEquivalent: "")
     /// Shown during a break while there's another length to snooze it for. Its submenu lists the lengths, as the arrow
-    /// on the banner does, for someone who uses the keyboard, which the banner can't take. It's shown in the minute
-    /// before a break too, with the lengths longer than that minute, also when `snooze` isn't.
+    /// on the banner does, for someone who uses the keyboard, which the banner can't take.
     private let snoozeFor = NSMenuItem(title: "", action: nil, keyEquivalent: "")
     private let snoozeLengths = NSMenu()
     private let takeLongBreak = NSMenuItem(title: String(bradipo: "Take a Long Break"),
@@ -465,11 +465,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         takeBreak.subtitle = text.breakActionSubtitle
         takeBreak.action = resting ? #selector(endBreak) : #selector(startBreak(_:))
         takeBreak.isEnabled = resting || clock.canStartBreak
-        snooze.isHidden = !clock.canSnooze
+        // Before a break, the countdown's row offers the snooze (see `TimerMenuHeader`).
+        snooze.isHidden = !resting
         snooze.title = text.snoozeActionTitle
         snooze.subtitle = text.snoozeActionSubtitle
-        // Before a break, a snooze length of a minute or less hides the snooze action, but not the longer lengths.
-        snoozeFor.isHidden = !clock.hasSnoozeChoice
+        snoozeFor.isHidden = !resting || !clock.hasSnoozeChoice
         snoozeFor.title = text.snoozeChoicesTitle
         // While a long break is next, the break action already offers it.
         takeLongBreak.isHidden = resting || !clock.longBreaksEnabled || clock.breakKind == .long
@@ -666,16 +666,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         tick()
     }
 
-    @objc private func snoozeBreak(_ sender: NSMenuItem) {
+    /// For the menu's snooze item, and before a break, the snooze button in the countdown's row and its ⌘S.
+    @objc private func snoozeBreak(_ sender: Any?) {
         snoozeBreak(for: nil)
     }
 
-    /// Snoozes the break for the length that the chosen item holds as its tag, in seconds. The submenu can outlive its
-    /// item: AppKit leaves it open as the item hides, when the break ends or working hours do, or before a break when
-    /// a pause by hand stops its countdown, or the break comes due and a meeting holds it. A length that's no longer
-    /// offered then is turned down with a beep, as a pause's end that has gone by is, rather than doing nothing or
-    /// having the break wait for working hours. A break that starts while the submenu is open before it is snoozed as
-    /// it runs, as a click on the snooze action would snooze it then.
+    /// Snoozes the break for the length that the chosen item holds as its tag, in seconds, from the menu's list of
+    /// lengths during a break, or the countdown row's before one. The list can outlive what offers it: AppKit leaves
+    /// it open as the item or the control hides, when the break ends or working hours do, or before a break when a
+    /// pause by hand stops its countdown, a snooze puts the break more than a minute off, or the break comes due and a
+    /// meeting holds it. A length that's no longer offered then is turned down with a beep, as a pause's end that has
+    /// gone by is, rather than doing nothing or having the break wait for working hours. A break that starts while the
+    /// list is open before it is snoozed as it runs, as a click on the snooze action would snooze it then.
     @objc private func snoozeBreakForLength(_ sender: NSMenuItem) {
         let length = TimeInterval(sender.tag)
         // `snoozeChoices` lists only the lengths that are offered at the moment, during a break or before one.

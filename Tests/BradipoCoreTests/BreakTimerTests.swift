@@ -2159,8 +2159,8 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
 @Test func beforeABreakASnoozeLengthShorterThanAMinuteIsNotOffered() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 20, now: 0)
     timer.tick(at: 20 * 60 - 60, activity: .active)
-    // 20 seconds from now is 40 seconds before the break would come, so the menu has no snooze action for the length
-    // set.
+    // 20 seconds from now is 40 seconds before the break would come, so the menu's snooze button, which snoozes for
+    // the length set, is off.
     #expect(!timer.canSnooze)
     // It offers the presets longer than a minute instead, which put the break off however much of the minute is left.
     #expect(timer.snoozeChoices == [120, 300, 600])
@@ -2185,8 +2185,8 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     timer.tick(at: 120, activity: .active)
     // Of the presets no longer than the 150 seconds of the work interval, only 2 minutes is longer than a minute.
     #expect(timer.snoozeChoices == [120])
-    // The 20 seconds set aren't among the lengths offered, so the menu has no snooze action, and the list of lengths,
-    // with that one length in it, is the only way to snooze the break.
+    // The 20 seconds set aren't among the lengths offered, so the menu's snooze button is off, and the list of lengths
+    // beside it, with that one length in it, is the only way to snooze the break.
     #expect(!timer.canSnooze)
     #expect(timer.hasSnoozeChoice)
 }

@@ -418,7 +418,7 @@ private var paused: BreakTimer {
 @Test func snoozeBreakSnoozesABreakInTheMinuteBeforeItStarts() {
     var timer = working
     timer.tick(at: 20 * 60 - 45, activity: .active)
-    // The menu offers the snooze action then, which snoozes for the 2 minutes set, as the link does.
+    // The menu offers the snooze button then, which snoozes for the 2 minutes set, as the link does.
     #expect(RemoteCommand.snoozeBreak.action(for: timer) == .snoozeBreak)
 }
 
