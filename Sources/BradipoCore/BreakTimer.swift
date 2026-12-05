@@ -99,16 +99,17 @@ public struct BreakTimer: Sendable {
     public private(set) var isSnoozed = false
     /// Whether the menu and the banner offer to snooze, which they do during a break.
     public var canSnooze: Bool { phase == .resting }
-    /// How the running break started, or nil between breaks, for the break history.
-    public var runningBreakStart: BreakStart? { activeBreak?.start }
-    /// How the last break ended, or nil until one has, for the break history. Each call that ends a break sets it, so
-    /// the timer before and after a call tell how a break that the call ended did, which the phase alone can't tell:
-    /// outside working hours, a snoozed break leaves no snooze, just as a stopped one doesn't.
-    public private(set) var lastBreakEnd: BreakEnd?
+    /// How the running break started, or nil between breaks, for the break history's recorder.
+    var runningBreakStart: BreakStart? { activeBreak?.start }
+    /// How the last break ended, or nil until one has, for the break history's recorder. Every way to end a break
+    /// goes through `endActiveBreak(as:)`, which sets it, so the timer before and after a call tell how a break that
+    /// the call ended did, which the phase alone can't tell: outside working hours, a snoozed break leaves no snooze,
+    /// just as a stopped one doesn't.
+    private(set) var lastBreakEnd: BreakEnd?
     /// The last time away that counted as the long break (see `tick`), or nil until there's been one, for the break
-    /// history. Each one ends at a later moment than the one before, so the timer before and after a call tell
-    /// whether the call counted one.
-    public private(set) var lastTimeAwayCountedAsLongBreak: TimeAway?
+    /// history's recorder. Each one ends at a later moment than the one before, so the timer before and after a call
+    /// tell whether the call counted one.
+    private(set) var lastTimeAwayCountedAsLongBreak: TimeAway?
     public var remainingSeconds: Int { Int(ceil(remaining)) }
     public var formattedRemainingTime: String {
         Self.formatted(seconds: remainingSeconds, duration: activeBreak?.duration ?? workDuration)
@@ -243,7 +244,7 @@ public struct BreakTimer: Sendable {
     /// past a lowered `shortBreaksBeforeLongBreak`. Snoozing it puts that count back. A long break loses it once long
     /// breaks are turned off, as turning them on again starts a new cycle, so snoozing it then leaves every short
     /// break of that cycle to come. A short break has none: snoozing one takes it off the count as it is then.
-    /// `start` is how the break started.
+    /// `start` is how the break started. A break ends only through `endActiveBreak(as:)`, which notes how.
     private var activeBreak: (kind: BreakKind, duration: TimeInterval, cycleEnd: Int?, start: BreakStart)?
     private func length(of kind: BreakKind) -> TimeInterval { kind == .long ? longBreakDuration : breakDuration }
     private var remaining: TimeInterval
@@ -323,9 +324,8 @@ public struct BreakTimer: Sendable {
         case .resting:
             remaining -= elapsed
             guard remaining <= 0 || activity == .unavailable else { return nil }
-            activeBreak = nil
+            endActiveBreak(as: activity == .unavailable ? .timeAway : .ranFullLength)
             restart(at: now)
-            lastBreakEnd = activity == .unavailable ? .timeAway : .ranFullLength
             return activity == .unavailable ? nil : .finished
         }
     }
@@ -350,9 +350,8 @@ public struct BreakTimer: Sendable {
     /// Like snoozing, it reports no transition, as stopping a break plays no sound.
     public mutating func endBreak(at now: TimeInterval) {
         guard phase == .resting, breakLeft(at: now) > 0 else { return }
-        activeBreak = nil
+        endActiveBreak(as: .stopped)
         restart(at: now)
-        lastBreakEnd = .stopped
     }
 
     /// Adds `seconds` to the countdown, or takes them from it if they're negative. Between breaks, the next break
@@ -439,7 +438,7 @@ public struct BreakTimer: Sendable {
         precondition(length.map { $0 >= 1 } ?? true)
         guard canSnooze, let snoozed = activeBreak, breakLeft(at: now) > 0 else { return }
         let snooze = snoozeLength(for: length ?? snoozeDuration)
-        activeBreak = nil
+        endActiveBreak(as: .snoozed)
         // Starting the break counted it, so this undoes that. A long break started a new cycle, so the count goes back
         // to where the long break ended the one before, and raising `shortBreaksBeforeLongBreak` since then can make a
         // short break next. If long breaks were turned off during it, the count stays at 0: that started a new cycle.
@@ -449,7 +448,6 @@ public struct BreakTimer: Sendable {
         remaining = snooze ?? workDuration
         lastTick = now
         isSnoozed = snooze != nil
-        lastBreakEnd = .snoozed
     }
 
     /// A pause lasts until `end`, or until it's resumed if there's none. Pausing while already paused only changes
@@ -536,6 +534,13 @@ public struct BreakTimer: Sendable {
         remaining = duration
         lastTick = now
         isSnoozed = false
+    }
+
+    /// Ends the running break and notes `end`, how it ended, for the break history, as one step, so that no way to
+    /// end a break can leave `lastBreakEnd` telling of the break before.
+    private mutating func endActiveBreak(as end: BreakEnd) {
+        activeBreak = nil
+        lastBreakEnd = end
     }
 
     /// Starts the work interval over at its full length. A snooze that was running ends, and its break stays next.

@@ -1,4 +1,5 @@
-import BradipoCore
+// Testable, for how the timer says the running break started, which only the recorder reads.
+@testable import BradipoCore
 import Foundation
 import Testing
 
@@ -56,6 +57,40 @@ private struct Recorded {
     #expect(recorded.entry(at: wallClock(80)) { $0.tick(at: 80, activity: .active) }
         == Entry(start: wallClock(20), end: wallClock(80),
                  outcome: .break(.long, started: .byHand, ended: .ranFullLength)))
+}
+
+@Test func aBreakStartedByHandDuringASnoozeIsRecordedAsStartedByHand() {
+    var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, snoozeDuration: 10, now: 0))
+    recorded.entry(at: wallClock(20)) { $0.tick(at: 20, activity: .active) }
+    recorded.entry(at: wallClock(22)) { $0.snoozeBreak(at: 22) }
+    // Someone takes the break 3 seconds into the snooze, before it would come back on its own.
+    recorded.entry(at: wallClock(25)) { $0.startBreak(at: 25, activity: .active) }
+    #expect(recorded.entry(at: wallClock(30)) { $0.tick(at: 30, activity: .active) }
+        == Entry(start: wallClock(25), end: wallClock(30),
+                 outcome: .break(.short, started: .byHand, ended: .ranFullLength)))
+}
+
+@Test func aLongBreakAskedForWhileLongBreaksAreOffLeavesTheBreakThatComesDueThenRecordedAsDue() {
+    var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, longBreaksEnabled: false, now: 0))
+    // The request's own sample reaches the deadline, so the scheduled short break starts. The timer turns down the
+    // long break that was asked for, so nobody started this one by hand.
+    recorded.entry(at: wallClock(20)) { $0.startBreak(.long, at: 20, activity: .active) }
+    #expect(recorded.entry(at: wallClock(25)) { $0.tick(at: 25, activity: .active) }
+        == Entry(start: wallClock(20), end: wallClock(25),
+                 outcome: .break(.short, started: .due, ended: .ranFullLength)))
+}
+
+@Test func aSnoozedBreakThatAMeetingHoldsAsItComesBackIsStillRecordedAsBackAfterTheSnooze() {
+    var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, snoozeDuration: 10, now: 0))
+    recorded.entry(at: wallClock(20)) { $0.tick(at: 20, activity: .active) }
+    recorded.entry(at: wallClock(22)) { $0.snoozeBreak(at: 22) }
+    // The snooze runs out during a call, which holds the break until the call ends, as it holds one that comes due.
+    recorded.entry(at: wallClock(32)) { $0.tick(at: 32, activity: .meeting) }
+    #expect(recorded.timer.pauseReason == .meeting)
+    recorded.entry(at: wallClock(40)) { $0.tick(at: 40, activity: .active) }
+    #expect(recorded.entry(at: wallClock(45)) { $0.tick(at: 45, activity: .active) }
+        == Entry(start: wallClock(40), end: wallClock(45),
+                 outcome: .break(.short, started: .afterSnooze, ended: .ranFullLength)))
 }
 
 @Test func aSnoozedBreakAndTheOneThatComesBackAfterTheSnoozeAreRecordedEach() {
@@ -384,6 +419,42 @@ private func shortBreak(_ start: String, _ end: String, ended: BreakEnd) -> Entr
         shortBreak("2027-01-15T09:00:00Z", "2027-01-15T09:02:00Z", ended: .snoozed),
         new,
     ])
+}
+
+@Test func anEntryThatStartedMoreThan90DaysBeforeIsNotAddedEither() {
+    var history = BreakHistory()
+    // Time away that began 91 days before the return, as the timer counts it as the long break only on return. So
+    // can a break during which the clock is set months ahead.
+    let away = Entry(start: moment("2026-08-31T11:00:00Z"), end: moment("2026-11-30T11:00:00Z"),
+                     outcome: .timeAwayCountedAsLongBreak)
+    history.add(away, at: moment("2026-11-30T11:00:00Z"))
+    #expect(history.entries.isEmpty)
+    // Exactly 90 times 24 hours before the change, it's kept, as an entry that's already there would be.
+    let kept = Entry(start: moment("2026-09-01T11:00:00Z"), end: moment("2026-11-30T11:00:00Z"),
+                     outcome: .timeAwayCountedAsLongBreak)
+    history.add(kept, at: moment("2026-11-30T11:00:00Z"))
+    #expect(history.entries == [kept])
+}
+
+@Test func addingAnEntryPastTheMostThatTheHistoryKeepsLeavesOutTheOneAddedEarliest() {
+    // A break after every 20 minutes of work, around the clock for 90 days, fits with room to spare.
+    #expect(BreakHistory.maximumEntryCount > Int(BreakHistory.retention / BreakTimer.defaultWorkDuration))
+    // As many breaks as it keeps, one every 2 seconds, as a second of work and a second of break add them, all
+    // within the last 90 days.
+    let first = moment("2026-11-30T09:00:00Z")
+    let full = (0..<BreakHistory.maximumEntryCount).map { index in
+        let start = first.addingTimeInterval(Double(index) * 2)
+        return Entry(start: start, end: start.addingTimeInterval(1),
+                     outcome: .break(.short, started: .due, ended: .ranFullLength))
+    }
+    var history = BreakHistory(entries: full)
+    // Added last, though it starts before every other, as after the clock was set back. It's the order they were
+    // added in that counts, so the entry that goes is the one added first.
+    let new = shortBreak("2026-11-30T08:00:00Z", "2026-11-30T08:02:00Z", ended: .stopped)
+    history.add(new, at: moment("2026-12-01T09:00:00Z"))
+    #expect(history.entries.count == BreakHistory.maximumEntryCount)
+    #expect(history.entries.first == full[1])
+    #expect(history.entries.last == new)
 }
 
 // MARK: - Saving

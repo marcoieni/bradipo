@@ -24,10 +24,10 @@ public enum BreakEnd: String, Sendable {
 }
 
 /// Time away from the Mac, on the clock that `BreakTimer.tick` measures it on.
-public struct TimeAway: Equatable, Sendable {
-    public let start: TimeInterval
-    public let end: TimeInterval
-    public var length: TimeInterval { end - start }
+struct TimeAway: Equatable, Sendable {
+    let start: TimeInterval
+    let end: TimeInterval
+    var length: TimeInterval { end - start }
 }
 
 /// What bradipo's reminder did with each break: when a break started and ended, its kind, and how it started and
@@ -138,6 +138,13 @@ public struct BreakHistory: Equatable, Sendable {
     /// shorter or longer moves the cutoff by that hour, which doesn't matter here.
     public static let retention: TimeInterval = 90 * 24 * 60 * 60
 
+    /// How many entries the history keeps at most, whatever their dates. Lengths can be as short as a second, so a
+    /// second of work and a second of break, with long breaks off, add over 40,000 breaks a day, and each break that
+    /// ends saves the whole history again, so its size has a bound of its own. The default schedule, a break after
+    /// each 20 minutes of work, adds at most 72 a day even around the clock, about 6,500 in 90 days, well under this.
+    /// Saved, this many entries take about 450 KB, and half a megabyte at most.
+    public static let maximumEntryCount = 10_000
+
     /// In the order they were added, which needn't be the order of their dates.
     public private(set) var entries: [Entry]
 
@@ -146,12 +153,16 @@ public struct BreakHistory: Equatable, Sendable {
     }
 
     /// Adds `entry`, and leaves out the entries that started more than `retention` before `date`, the moment of the
-    /// change. Those that start after `date`, as after the clock was set back, stay. A change while the clock is
-    /// set far ahead leaves out what it would leave out at that time.
+    /// change, `entry` too, such as time away that began that long before the return. Those that start after `date`,
+    /// as after the clock was set back, stay. A change while the clock is set far ahead leaves out what it would
+    /// leave out at that time. Past `maximumEntryCount`, the entries added earliest are left out, whatever their dates.
     public mutating func add(_ entry: Entry, at date: Date) {
         let cutoff = date.addingTimeInterval(-Self.retention)
         entries.removeAll { $0.start < cutoff }
+        // Not `entry.start >= cutoff`: `Date`'s `>=` is new in macOS 27.2, and CI tests on an older macOS.
+        guard !(entry.start < cutoff) else { return }
         entries.append(entry)
+        entries.removeFirst(max(0, entries.count - Self.maximumEntryCount))
     }
 
     /// The day of `date` and the days before it, `count` in all and newest first, so the first is today's when
