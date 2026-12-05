@@ -110,6 +110,9 @@ public struct BreakTimer: Sendable {
     /// history's recorder. Each one ends at a later moment than the one before, so the timer before and after a call
     /// tell whether the call counted one.
     private(set) var lastTimeAwayCountedAsLongBreak: TimeAway?
+    /// Whether the Mac is away, as the last tick found it, for the break history's recorder, which records time away
+    /// that counts as the long break only if it saw it begin.
+    var isAway: Bool { awaySince != nil }
     public var remainingSeconds: Int { Int(ceil(remaining)) }
     public var formattedRemainingTime: String {
         Self.formatted(seconds: remainingSeconds, duration: activeBreak?.duration ?? workDuration)

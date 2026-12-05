@@ -101,8 +101,14 @@ public struct BreakHistory: Equatable, Sendable {
     /// running as bradipo quits, or as an update relaunches it, doesn't end, just as its end script doesn't run then,
     /// so it isn't recorded. Nor is one that was already running when the recorder was made. Restarting the timer
     /// during a break starts the same break over, which changes nothing here: its entry runs from its first start.
+    ///
+    /// In the same way, it records time away that counts as the long break, which the timer counts only as it ends,
+    /// only if it saw the time away begin. Time away that began before the recorder was made, such as while the
+    /// history was off or before it was cleared, isn't recorded, even once the timer counts it.
     public struct Recorder: Sendable {
         private var startOfRunningBreak: Date?
+        /// Whether the timer is away, and the recorder saw the time away begin.
+        private var sawTimeAwayBegin = false
 
         public init() {}
 
@@ -111,6 +117,11 @@ public struct BreakHistory: Equatable, Sendable {
         /// as the long break began its own length before `date`, measured on the clock the timer measures it on,
         /// which counts the time the Mac sleeps.
         public mutating func entry(from old: BreakTimer, to new: BreakTimer, at date: Date) -> Entry? {
+            // Whether the recorder saw the time away that's on, or that this change ends, begin. It's noted before
+            // the phases below, as the change that begins time away can also end a break, and forgotten once the time
+            // away is over, whether or not the timer counts it as the long break.
+            let sawItBegin = sawTimeAwayBegin || (!old.isAway && new.isAway)
+            sawTimeAwayBegin = sawItBegin && new.isAway
             switch (old.phase, new.phase) {
             case (.working, .resting):
                 startOfRunningBreak = date
@@ -126,7 +137,8 @@ public struct BreakHistory: Equatable, Sendable {
             // Time away ends a running break as it begins, and no break starts until it's over, so a change that
             // counts it as the long break doesn't end a break. It can start one, as a break started by hand on
             // return does, whose start is noted above.
-            guard let away = new.lastTimeAwayCountedAsLongBreak, away != old.lastTimeAwayCountedAsLongBreak else {
+            guard sawItBegin, let away = new.lastTimeAwayCountedAsLongBreak,
+                  away != old.lastTimeAwayCountedAsLongBreak else {
                 return nil
             }
             return Entry(start: date.addingTimeInterval(-away.length), end: date,

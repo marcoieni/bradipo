@@ -255,6 +255,23 @@ private func longBreakNext() -> Recorded {
                  outcome: .break(.short, started: .byHand, ended: .ranFullLength)))
 }
 
+@Test func timeAwayThatBeganBeforeTheRecorderWasMadeIsNotRecordedAsTheLongBreak() {
+    var timer = longBreakNext().timer
+    timer.tick(at: 40, activity: .unavailable, continuousTime: 1040)
+    // As after turning the history on, or clearing it, while the timer was still away: like a break that was running
+    // then, the time away began before, so the recorder never saw it begin.
+    var recorded = Recorded(timer: timer)
+    #expect(recorded.entry(at: wallClock(3641)) { $0.tick(at: 41, activity: .active, continuousTime: 4641) } == nil)
+    // The timer counted it all the same.
+    #expect(recorded.timer.breakKind == .short)
+    // Time away after it is recorded as usual, once the short break makes the long break next again.
+    recorded.entry(at: wallClock(3650)) { $0.startBreak(at: 50, activity: .active, continuousTime: 4650) }
+    recorded.entry(at: wallClock(3655)) { $0.endBreak(at: 55) }
+    recorded.entry(at: wallClock(3660)) { $0.tick(at: 60, activity: .unavailable, continuousTime: 4660) }
+    #expect(recorded.entry(at: wallClock(7260)) { $0.tick(at: 61, activity: .active, continuousTime: 8260) }
+        == Entry(start: wallClock(3660), end: wallClock(7260), outcome: .timeAwayCountedAsLongBreak))
+}
+
 // MARK: - Days
 
 /// A break that ran from `start` to `end`, came due, and ended as `ended` says.

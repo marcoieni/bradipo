@@ -105,6 +105,29 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     #expect(store.history.entries.count == 1)
 }
 
+@MainActor @Test func timeAwayThatBeganWhileTheHistoryWasOffIsNotRecordedOnceItsBackOn() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    DefaultsKey.registerSettings(in: defaults)
+    defaults.set(false, forKey: DefaultsKey.keepBreakHistory)
+    let store = launch(with: defaults)
+    // One short break before each long one, and that short break stopped, so the long break is next.
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 300, shortBreaksBeforeLongBreak: 1,
+                           now: 0)
+    store.record(&timer, at: nine) { $0.startBreak(at: 0, activity: .active) }
+    store.record(&timer, at: nine.addingTimeInterval(5)) { $0.endBreak(at: 5) }
+    store.record(&timer, at: nine.addingTimeInterval(20)) { $0.tick(at: 20, activity: .unavailable) }
+
+    // The person is back an hour later, before the timer hears so, as when it misses the unlock, and turns the
+    // history on in a Settings window that stayed open.
+    defaults.set(true, forKey: DefaultsKey.keepBreakHistory)
+    store.record(&timer, at: nine.addingTimeInterval(3620)) { $0.tick(at: 3620, activity: .active) }
+    // The timer counts the hour as the long break, but it began while the history was off.
+    #expect(timer.breakKind == .short)
+    #expect(store.history.entries.isEmpty)
+}
+
 @MainActor @Test func clearingRemovesEveryEntryAndTheBreakThatsRunning() throws {
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
