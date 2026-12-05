@@ -443,13 +443,14 @@ public struct BreakTimer: Sendable {
     /// Between breaks, it puts off the break that's next before it starts, as an alarm can be snoozed before it rings,
     /// but only in the minute before that break, while the countdown runs down to it, as the menu offers it then (see
     /// `canSnooze`). The break comes once the snooze has gone by from `now`, rather than when the countdown would have
-    /// run out. Nothing starts or ends, so no script runs. A snooze that isn't longer than that minute does nothing,
-    /// as it could bring the break sooner, and any snooze does nothing at other times between breaks, such as while the
-    /// countdown stands still or with the break further away. So no snooze does anything right after a break, such as
-    /// for a click on the banner that lands just after it ends: the countdown is at the full work interval then, and no
-    /// snooze is longer than the interval, so either the break is more than a minute away or no snooze is longer than
-    /// a minute. The minute is as the last tick found it, so a click that lands after the countdown has run out, before
-    /// the tick that would start the break, still puts off the break that hasn't started.
+    /// run out. Nothing starts or ends, so no script runs. A snooze that isn't longer than that minute does nothing, as
+    /// it might not put the break off, and a shorter one could bring it sooner. Any snooze does nothing at other times
+    /// between breaks, such as while the countdown stands still or with the break further away. So no snooze does
+    /// anything right after a break, such as for a click on the banner that lands just after it ends: the countdown is
+    /// at the full work interval then, and no snooze is longer than the interval, so either the break is more than a
+    /// minute away or no snooze is longer than a minute. The minute is as the last tick found it, so a click that lands
+    /// after the countdown has run out, before the tick that would start the break, still puts off the break that
+    /// hasn't started.
     ///
     /// The break isn't counted toward the cycle, so it's the same kind of break that comes next, also a long one that
     /// was taken while a short one was next, unless a change to `shortBreaksBeforeLongBreak` during the break or the

@@ -2127,6 +2127,10 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     // here would add a short break to the cycle.
     #expect(timer.breakKind == .short)
     #expect(timer.shortBreaksRemaining == 2)
+    // The snooze took: the break doesn't start when its countdown would have run out. Without this, a snooze that did
+    // nothing would pass too, as the overdue break would start at the next tick below with the same count.
+    #expect(timer.isSnoozed)
+    #expect(timer.tick(at: 40 * 60 + 20, activity: .active) == nil)
 
     // It's counted as it comes, as any break is.
     #expect(timer.tick(at: 40 * 60 + 90, activity: .active) == .started)
@@ -2771,7 +2775,7 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     #expect(!timer.hasSnoozeChoice)
 }
 
-@Test func thereIsAChoiceOfSnoozeLengthsOnlyWithMoreThanOne() {
+@Test func duringABreakThereIsAChoiceOfSnoozeLengthsOnlyWithMoreThanOne() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 120, now: 0)
     timer.startBreak(at: 0, activity: .active)
     #expect(timer.hasSnoozeChoice)

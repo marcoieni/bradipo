@@ -15,8 +15,8 @@ public enum MenuBarCountdown: String, CaseIterable, Sendable {
     /// that moment rather than ticking every second before it (see `BreakTimer.timeUntilNextTick`).
     ///
     /// It's also the minute before a break in which the menu offers to snooze it, which such a snooze has to outlast so
-    /// that it only puts the break off (see `BreakTimer.snoozeChoices`). A longer lead, as for the countdown's sake,
-    /// would take that snooze away for the default snooze length of 2 minutes.
+    /// that it only puts the break off (see `BreakTimer.snoozeChoices`). A lead of 2 minutes or more, as for the
+    /// countdown's sake, would take that snooze away for the default snooze length of 2 minutes.
     static let nearBreaksLead = 60
 
     /// The choice that a saved raw value stands for. Nothing saved is the default, and so is text that isn't a

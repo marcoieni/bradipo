@@ -238,12 +238,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         // Account for a timed pause that ended before its timer fired.
         clock.resumeIfPauseEnded(by: date, at: now)
-        // A break request or a snooze that the menu offers as of the last tick goes ahead before any tick, as a click
-        // on it would. Ticking first could start a scheduled short break just as a link asks for a long one, or start
-        // the break that a link asks to put off just as its countdown runs out, which would run both of its scripts.
-        // A break request takes its own sample, and a snooze ticks after it, so the end of working hours still ends
-        // the snooze. Time away can't have gone unnoticed since the last tick, as each notification of it ticks.
-        let actsBeforeTicking = command == .takeBreak || command == .takeLongBreak || command == .snoozeBreak
+        // A break request, or a snooze of a break that hasn't started, that the menu offers as of the last tick goes
+        // ahead before any tick, as a click on it would. Ticking first could start a scheduled short break just as a
+        // link asks for a long one, or start the break that a link asks to put off just as its countdown runs out,
+        // which would run both of its scripts. A break request takes its own sample, and a snooze ticks after it, so
+        // the end of working hours still ends the snooze. Time away can't have gone unnoticed since the last tick, as
+        // each notification of it ticks. A snooze during a break ticks first, so that a break taken by hand just
+        // before working hours begin is snoozed for its length, rather than until they would have begun.
+        let actsBeforeTicking = command == .takeBreak || command == .takeLongBreak
+            || (command == .snoozeBreak && clock.phase == .working)
         if !actsBeforeTicking || command.action(for: clock) == nil {
             // As when opening the menu, let an overdue transition finish before choosing the action.
             tick()
