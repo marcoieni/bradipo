@@ -561,7 +561,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard let path = defaults.string(forKey: event.keys.script), !path.isEmpty else { return }
         scriptQueue.async {
             do {
-                try BreakScript.run(atPath: path, for: event)
+                try BreakScript.run(atPath: path, for: event) { failure in
+                    guard let failure else { return }
+                    Logger.scripts.error("""
+                        \(path, privacy: .private) failed: \(failure.localizedDescription, privacy: .public)
+                        """)
+                }
             } catch {
                 Logger.scripts.error("""
                     Couldn't run \(path, privacy: .private): \(error.localizedDescription, privacy: .public)
@@ -717,10 +722,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // says the pause ends by. AppKit's picker would take `Locale.current`, which can have another (see
         // `Locale.own`).
         picker.locale = .own
-        // The picker keeps the seconds it starts with, so whole minutes make the pause end as the clock shows the
-        // chosen time. It starts at the next full hour, and the next minute is the first that's still to come.
+        // It starts at the end of a timed pause that's running, or else at the next full hour, and the next minute is
+        // the first that's still to come.
+        let start = clock.suggestedPauseEnd(at: date, in: calendar)
         picker.minDate = calendar.dateInterval(of: .minute, for: date)?.end
-        picker.dateValue = calendar.dateInterval(of: .hour, for: date)?.end ?? date
+        picker.dateValue = start
         picker.sizeToFit()
         picker.setAccessibilityLabelIncludingStepper(prompt)
         let alert = NSAlert()
@@ -737,7 +743,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             alert.layout()
         }
         guard alert.runModal() == .alertFirstButtonReturn else { return }
-        pause(until: picker.dateValue)
+        pause(until: BreakTimer.pauseEnd(chosen: picker.dateValue, suggested: start, in: calendar))
     }
 
     private func restoreDefaults() {
@@ -819,8 +825,9 @@ extension Logger {
     /// rather than in an alert.
     static let links = Logger(subsystem: subsystem, category: "links")
 
-    /// A break can start or end while nobody is at the Mac to read an alert, so a script that can't be run is noted
-    /// here, without a beep. Its row in Settings says when its file is missing or isn't executable.
+    /// A break can start or end while nobody is at the Mac to read an alert, so a script that can't be run, or that
+    /// fails as it runs, is noted here, without a beep. Its row in Settings says when its file is missing or isn't
+    /// executable.
     static let scripts = Logger(subsystem: subsystem, category: "scripts")
 
     /// A shortcut that fails to run is noted here, for the same reason as a script, and its row in Settings says when

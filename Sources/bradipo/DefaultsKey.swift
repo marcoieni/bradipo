@@ -70,8 +70,11 @@ enum DefaultsKey {
         menuBarCountdown: MenuBarCountdown.default.rawValue,
     ]
 
-    @MainActor static func registerSettings(in defaults: UserDefaults) {
+    @MainActor static func registerSettings(in defaults: UserDefaults,
+                                            domain: String = kCFPreferencesCurrentApplication as String) {
         defaults.register(defaults: settings)
+        // Earlier versions saved the phrases typed back to the original ones, which kept them in that language.
+        for kind in [BreakKind.short, .long] { forgetDefaultPhrases(for: kind, in: defaults, domain: domain) }
     }
 
     @MainActor static func hasCustomSettings(in defaults: UserDefaults = .standard,
@@ -109,6 +112,20 @@ enum DefaultsKey {
 
     @MainActor static func restoreSettings(in defaults: UserDefaults) {
         for key in settings.keys { defaults.removeObject(forKey: key) }
+    }
+
+    /// Removes the phrases saved for a kind of break if they're the kind's phrases on a fresh install, in the app's
+    /// language, which is what undoing an edit leaves. Saved, that text would stay in this language when the app's
+    /// language changes, while General counts it as the default and offers nothing to restore. Removed, as Restore
+    /// Defaults does, the list follows the app's language again. A list emptied on purpose stays saved as empty.
+    @MainActor static func forgetDefaultPhrases(for kind: BreakKind, in defaults: UserDefaults = .standard,
+                                                domain: String = kCFPreferencesCurrentApplication as String) {
+        let key = kind.phrasesKey
+        // Only the list saved by this app counts, which is the one removed. Phrases read instead of it, such as a
+        // launch argument or a value saved for this Mac alone, can be the original ones while that list is custom.
+        if defaults.persistentDomain(forName: domain)?[key] as? String == settings[key] as? String {
+            defaults.removeObject(forKey: key)
+        }
     }
 }
 

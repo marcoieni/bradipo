@@ -936,6 +936,8 @@ private struct PhrasesEditor: View {
         VStack(alignment: .leading, spacing: 6) {
             RowLabel(setting)
             TextEditor(text: $saved)
+                // Typing back the original phrases leaves nothing saved, so they go on following the app's language.
+                .onChange(of: saved) { DefaultsKey.forgetDefaultPhrases(for: kind) }
                 .font(.body)
                 .accessibilityLabel(setting.title())
                 // An editor without a phrase shows what the banner says then, as a field's placeholder does. Blank

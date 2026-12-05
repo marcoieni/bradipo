@@ -15,6 +15,15 @@ public enum BreakScript {
         }
     }
 
+    /// How a script that started ended without succeeding, as the log notes it.
+    public struct Failure: LocalizedError, Equatable, Sendable {
+        public let errorDescription: String?
+
+        init(errorDescription: String) {
+            self.errorDescription = errorDescription
+        }
+    }
+
     /// What keeps the file at `path` from running, or nil if nothing that shows without running it does. A script
     /// with no shebang line, or with one that names a missing interpreter, only fails as it runs. So does a folder or
     /// an app, which the file manager counts as executable. Settings doesn't let one be chosen, so only a path that's
@@ -33,13 +42,16 @@ public enum BreakScript {
     /// file is run directly rather than by a shell, so a script's shebang line picks its interpreter. It gets no
     /// arguments, and the environment of this process with `BRADIPO_EVENT` and `BRADIPO_BREAK` on top, which tell it
     /// the event and the kind of break. It has nothing to read on its standard input, and what it prints is discarded.
+    /// Once it has exited, `finished` is called on another thread, with how it failed or with nil.
     ///
     /// Starting a program reads its file, which a disk can be slow to hand over, so call this off the main thread.
     ///
-    /// - Returns: The running program. Nothing needs to keep it.
+    /// - Returns: The running program. Nothing needs to keep it. Don't set its termination handler, which calls
+    ///   `finished`.
     /// - Throws: The `Problem` with the file, or else what `Process` reports for a launch that fails.
     @discardableResult
-    public static func run(atPath path: String, for event: BreakEvent) throws -> Process {
+    public static func run(atPath path: String, for event: BreakEvent,
+                           finished: @escaping @Sendable (Failure?) -> Void = { _ in }) throws -> Process {
         // `Process` says that a file that isn't executable doesn't exist.
         if let problem = problem(atPath: path) { throw problem }
         let process = Process()
@@ -53,9 +65,20 @@ public enum BreakScript {
         // Without a termination handler, `Process` announces the exit on the run loop of the thread that started the
         // script, which keeps it until that run loop runs or the thread ends. The app starts scripts on a dispatch
         // queue, whose thread does neither while it's busy, so scripts that had run could pile up in memory. Any
-        // handler, even one that does nothing, lets each go once it has exited.
-        process.terminationHandler = { _ in }
+        // handler lets each go once it has exited. This one is handed the script rather than holding on to it, which
+        // would keep it.
+        process.terminationHandler = { finished(failure(of: $0)) }
         try process.run()
         return process
+    }
+
+    /// How the script that has exited failed, or nil if it succeeded. A script that started and then failed, such as
+    /// one that exits with a status other than 0, has nothing else that tells of it, as what it prints is discarded.
+    private static func failure(of process: Process) -> Failure? {
+        guard process.terminationReason != .exit || process.terminationStatus != 0 else { return nil }
+        // For a script that a signal stopped, such as one that crashed, the status is the signal's number.
+        let status = process.terminationStatus
+        return Failure(errorDescription: process.terminationReason == .uncaughtSignal
+            ? "The script was stopped by signal \(status)." : "The script exited with status \(status).")
     }
 }
