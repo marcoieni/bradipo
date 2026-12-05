@@ -162,6 +162,7 @@ final class BreakOverlay: NSObject {
             if let anchor, glows.contains(panel) {
                 panel.order(.below, relativeTo: anchor.intValue)
             } else {
+                (panel.contentView as? CardHostingView)?.appears()
                 panel.orderFrontRegardless()
             }
         }
@@ -237,8 +238,8 @@ final class BreakOverlay: NSObject {
         return ReminderPanel(content: card, frame: placement.savedFrame, receivesClicks: true)
     }
 
-    /// For a pointer at rest that no event told the banners about: as they appear, or after a menu kept the pointer's
-    /// events from them.
+    /// Sets the cursor again for a pointer on a banner: once the banners have come up, as the foreground app can take
+    /// the cursor back while they appear, and after a menu kept the pointer's events from them.
     func refreshBannerCursor() {
         for panel in banners { (panel.contentView as? CardHostingView)?.scheduleCursorUpdate() }
     }
@@ -429,9 +430,9 @@ private final class CardHostingView: NSHostingView<BreakCard> {
         }
     }
 
-    /// Where the pointer is in this view, if it's on the banner with nothing in front of the banner there.
-    private var pointerOnBanner: NSPoint? {
-        let pointer = NSEvent.mouseLocation
+    /// Where `pointer`, a place on screen, is in this view, if it's on the banner with nothing in front of the banner
+    /// there.
+    private func pointOnBanner(_ pointer: NSPoint) -> NSPoint? {
         guard let window, window.isVisible, window.frame.contains(pointer),
               NSWindow.windowNumber(at: pointer, belowWindowWithWindowNumber: 0) == window.windowNumber
         else { return nil }
@@ -440,7 +441,7 @@ private final class CardHostingView: NSHostingView<BreakCard> {
 
     private func refreshCursor() {
         refreshPending = false
-        guard let local = pointerOnBanner else {
+        guard let local = pointOnBanner(NSEvent.mouseLocation) else {
             releaseCursor()
             return
         }
@@ -462,11 +463,17 @@ private final class CardHostingView: NSHostingView<BreakCard> {
     }
 
     /// Tells the card where the pointer is now. It's for the pointer's own events, and for a menu that kept them
-    /// from the banner while it was open. A banner that only appears isn't told, so one that comes up under a
-    /// pointer at rest shows its phrase until the pointer moves.
+    /// from the banner while it was open. AppKit also says the pointer entered a banner that comes up under it at
+    /// rest, and the card keeps showing its phrase then, until the pointer moves.
     func pointerMoved() {
-        let point = pointerOnBanner.map(cardPoint)
-        updatePointer { state, frames in state.moved(to: point, over: frames) }
+        let location = NSEvent.mouseLocation
+        let point = pointOnBanner(location).map(cardPoint)
+        updatePointer { state, frames in state.moved(to: point, onScreen: location, over: frames) }
+    }
+
+    /// Tells the card it comes up on screen now, so that it shows its phrase until the pointer moves from where it is.
+    func appears() {
+        updatePointer { state, _ in state.appears(withPointerAt: NSEvent.mouseLocation) }
     }
 
     override func mouseEntered(with event: NSEvent) {
@@ -496,7 +503,8 @@ private final class CardHostingView: NSHostingView<BreakCard> {
         grab = Grab(pointer: window.convertPoint(toScreen: point), frame: dragStart(in: window), handle: handle)
         isDragging = false
         updatePointer { state, frames in
-            state.pressBegan(at: cardPoint(local), onResizeHandle: handle != nil, over: frames)
+            state.pressBegan(at: cardPoint(local), onResizeHandle: handle != nil, repeatsClick: event.clickCount > 1,
+                             over: frames)
         }
     }
 
