@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "ജോലി സമയം";
+"Until short break" = "ചെറിയ ഇടവേള വരെ";
+"Until long break" = "നീണ്ട ഇടവേള വരെ";
 "Short break" = "ചെറിയ ഇടവേള";
 "Long break" = "നീണ്ട ഇടവേള";
 "Short break snoozed" = "ചെറിയ ഇടവേള മാറ്റിവച്ചു";
@@ -45,8 +46,7 @@
 "Restart Timer" = "ടൈമർ വീണ്ടും തുടങ്ങുക";
 "Settings…" = "ക്രമീകരണങ്ങൾ…";
 "Quit bradipo" = "bradipo അടയ്ക്കുക";
-"Starting work interval" = "ജോലി സമയം തുടങ്ങുന്നു";
-"starting work interval" = "ജോലി സമയം തുടങ്ങുന്നു";
+"Starting…" = "ആരംഭിക്കുന്നു…";
 "%@ remaining" = "%@ ബാക്കിയുണ്ട്";
 "Pause reminders until" = "ഈ സമയം വരെ ഓർമ്മപ്പെടുത്തലുകൾ നിർത്തിവയ്ക്കുക";
 "Pause" = "നിർത്തിവയ്ക്കുക";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "ജോലി സമയം";
 "Short break length" = "ചെറിയ ഇടവേളയുടെ ദൈർഘ്യം";
 "Long breaks" = "നീണ്ട ഇടവേളകൾ";
 "Turn off to take only short breaks." = "ചെറിയ ഇടവേളകൾ മാത്രം മതിയെങ്കിൽ ഇത് ഓഫാക്കുക.";

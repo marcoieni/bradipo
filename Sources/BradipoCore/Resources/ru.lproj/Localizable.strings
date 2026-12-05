@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Рабочий интервал";
+"Until short break" = "До короткого перерыва";
+"Until long break" = "До длинного перерыва";
 "Short break" = "Короткий перерыв";
 "Long break" = "Длинный перерыв";
 "Short break snoozed" = "Короткий перерыв отложен";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Перезапустить таймер";
 "Settings…" = "Настройки…";
 "Quit bradipo" = "Завершить bradipo";
-"Starting work interval" = "Начинается рабочий интервал";
-"starting work interval" = "начинается рабочий интервал";
+"Starting…" = "Запуск…";
 "%@ remaining" = "Осталось %@";
 "Pause reminders until" = "Приостановить напоминания до";
 "Pause" = "Приостановить";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Рабочий интервал";
 "Short break length" = "Длительность короткого перерыва";
 "Long breaks" = "Длинные перерывы";
 "Turn off to take only short breaks." = "Выключите, чтобы делать только короткие перерывы.";

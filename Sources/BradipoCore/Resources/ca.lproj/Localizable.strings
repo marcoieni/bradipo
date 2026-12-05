@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Interval de feina";
+"Until short break" = "Fins a la pausa curta";
+"Until long break" = "Fins a la pausa llarga";
 "Short break" = "Pausa curta";
 "Long break" = "Pausa llarga";
 "Short break snoozed" = "Pausa curta ajornada";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Reinicia el temporitzador";
 "Settings…" = "Configuració…";
 "Quit bradipo" = "Surt del bradipo";
-"Starting work interval" = "Comença l’interval de feina";
-"starting work interval" = "comença l’interval de feina";
+"Starting…" = "S’està iniciant…";
 "%@ remaining" = "Temps restant: %@";
 "Pause reminders until" = "Posa els recordatoris en pausa fins a";
 "Pause" = "Posa en pausa";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Interval de feina";
 "Short break length" = "Durada de la pausa curta";
 "Long breaks" = "Pauses llargues";
 "Turn off to take only short breaks." = "Desactiva-ho per fer només pauses curtes.";

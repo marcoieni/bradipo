@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Darba posms";
+"Until short break" = "Līdz īsajam pārtraukumam";
+"Until long break" = "Līdz garajam pārtraukumam";
 "Short break" = "Īsais pārtraukums";
 "Long break" = "Garais pārtraukums";
 "Short break snoozed" = "Īsais pārtraukums atlikts";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Sākt taimeri no jauna";
 "Settings…" = "Iestatījumi…";
 "Quit bradipo" = "Aizvērt bradipo";
-"Starting work interval" = "Sākas darba posms";
-"starting work interval" = "sākas darba posms";
+"Starting…" = "Tiek palaists…";
 "%@ remaining" = "Atlikušais laiks: %@";
 "Pause reminders until" = "Apturēt atgādinājumus līdz";
 "Pause" = "Apturēt";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Darba posms";
 "Short break length" = "Īsā pārtraukuma ilgums";
 "Long breaks" = "Garie pārtraukumi";
 "Turn off to take only short breaks." = "Izslēdziet, ja vēlaties tikai īsos pārtraukumus.";

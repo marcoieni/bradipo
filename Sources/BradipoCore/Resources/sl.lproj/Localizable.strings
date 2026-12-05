@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Delovni interval";
+"Until short break" = "Do kratkega odmora";
+"Until long break" = "Do dolgega odmora";
 "Short break" = "Kratek odmor";
 "Long break" = "Dolg odmor";
 "Short break snoozed" = "Kratek odmor je preložen";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Znova zaženi časovnik";
 "Settings…" = "Nastavitve …";
 "Quit bradipo" = "Končaj bradipo";
-"Starting work interval" = "Začenja se delovni interval";
-"starting work interval" = "začenja se delovni interval";
+"Starting…" = "Zaganjanje…";
 "%@ remaining" = "preostane %@";
 "Pause reminders until" = "Začasno ustavi opomnike do";
 "Pause" = "Začasno ustavi";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Delovni interval";
 "Short break length" = "Trajanje kratkega odmora";
 "Long breaks" = "Dolgi odmori";
 "Turn off to take only short breaks." = "Izklopite, če želite samo kratke odmore.";

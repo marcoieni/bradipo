@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Werkinterval";
+"Until short break" = "Tot de korte pauze";
+"Until long break" = "Tot de lange pauze";
 "Short break" = "Korte pauze";
 "Long break" = "Lange pauze";
 "Short break snoozed" = "Korte pauze uitgesteld";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Start timer opnieuw";
 "Settings…" = "Instellingen…";
 "Quit bradipo" = "Stop bradipo";
-"Starting work interval" = "Werkinterval begint";
-"starting work interval" = "werkinterval begint";
+"Starting…" = "Bezig met starten…";
 "%@ remaining" = "Nog %@";
 "Pause reminders until" = "Pauzeer herinneringen tot";
 "Pause" = "Pauzeer";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Werkinterval";
 "Short break length" = "Duur van korte pauzes";
 "Long breaks" = "Lange pauzes";
 "Turn off to take only short breaks." = "Schakel dit uit om alleen korte pauzes te nemen.";

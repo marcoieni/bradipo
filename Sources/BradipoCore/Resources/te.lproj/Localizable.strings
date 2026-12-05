@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "పని వ్యవధి";
+"Until short break" = "చిన్న విరామం వరకు";
+"Until long break" = "సుదీర్ఘ విరామం వరకు";
 "Short break" = "చిన్న విరామం";
 "Long break" = "సుదీర్ఘ విరామం";
 "Short break snoozed" = "చిన్న విరామం వాయిదా పడింది";
@@ -45,8 +46,7 @@
 "Restart Timer" = "టైమర్‌ను మళ్లీ ప్రారంభించు";
 "Settings…" = "సెట్టింగ్‌లు…";
 "Quit bradipo" = "bradipo నుండి నిష్క్రమించు";
-"Starting work interval" = "పని వ్యవధి మొదలవుతోంది";
-"starting work interval" = "పని వ్యవధి మొదలవుతోంది";
+"Starting…" = "ప్రారంభమవుతోంది…";
 "%@ remaining" = "%@ మిగిలింది";
 "Pause reminders until" = "ఈ సమయం వరకు రిమైండర్‌లను నిలిపివేయి";
 "Pause" = "నిలిపివేయి";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "పని వ్యవధి";
 "Short break length" = "చిన్న విరామం వ్యవధి";
 "Long breaks" = "సుదీర్ఘ విరామాలు";
 "Turn off to take only short breaks." = "చిన్న విరామాలు మాత్రమే తీసుకోవాలంటే దీన్ని ఆఫ్ చేయండి.";

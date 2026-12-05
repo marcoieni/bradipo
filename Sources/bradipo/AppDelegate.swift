@@ -145,9 +145,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             // sloth there instead, such as a saved pause or working hours, isn't known until the countdown starts.
             if linksBeforeCountdown == [], menuBarCountdown == .always, let peek = SlothPeek(button: button) {
                 startupPeek = peek
-                button.toolTip = "bradipo · \(String(bradipo: "Starting work interval"))"
-                button.setAccessibilityLabel(
-                    "bradipo, \(String(bradipo: "starting work interval")), \(clock.spokenRemainingTime())")
+                let starting = String(bradipo: "Starting…")
+                button.toolTip = "bradipo · \(starting)"
+                button.setAccessibilityLabel("bradipo, \(starting)")
                 let frames = Timer(timeInterval: 1.0 / 30, target: self, selector: #selector(animateStartup),
                                    userInfo: nil, repeats: true)
                 timer = frames

@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "کام کا دورانیہ";
+"Until short break" = "مختصر وقفے تک";
+"Until long break" = "طویل وقفے تک";
 "Short break" = "مختصر وقفہ";
 "Long break" = "طویل وقفہ";
 "Short break snoozed" = "مختصر وقفہ ملتوی ہے";
@@ -45,8 +46,7 @@
 "Restart Timer" = "ٹائمر دوبارہ شروع کریں";
 "Settings…" = "ترتیبات…";
 "Quit bradipo" = "bradipo بند کریں";
-"Starting work interval" = "کام کا دورانیہ شروع ہو رہا ہے";
-"starting work interval" = "کام کا دورانیہ شروع ہو رہا ہے";
+"Starting…" = "شروع ہو رہا ہے…";
 "%@ remaining" = "%@ باقی ہے";
 "Pause reminders until" = "یاد دہانیاں اس وقت تک روکیں";
 "Pause" = "روکیں";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "کام کا دورانیہ";
 "Short break length" = "مختصر وقفے کا دورانیہ";
 "Long breaks" = "طویل وقفے";
 "Turn off to take only short breaks." = "صرف مختصر وقفے لینے کے لیے اسے بند کریں۔";

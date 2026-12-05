@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Pracovný interval";
+"Until short break" = "Do krátkej prestávky";
+"Until long break" = "Do dlhej prestávky";
 "Short break" = "Krátka prestávka";
 "Long break" = "Dlhá prestávka";
 "Short break snoozed" = "Krátka prestávka odložená";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Reštartovať časovač";
 "Settings…" = "Nastavenia…";
 "Quit bradipo" = "Ukončiť bradipo";
-"Starting work interval" = "Začína sa pracovný interval";
-"starting work interval" = "začína sa pracovný interval";
+"Starting…" = "Spúšťanie…";
 "%@ remaining" = "zostáva %@";
 "Pause reminders until" = "Pozastaviť pripomienky do";
 "Pause" = "Pozastaviť";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Pracovný interval";
 "Short break length" = "Dĺžka krátkej prestávky";
 "Long breaks" = "Dlhé prestávky";
 "Turn off to take only short breaks." = "Vypnite, ak chcete mať len krátke prestávky.";

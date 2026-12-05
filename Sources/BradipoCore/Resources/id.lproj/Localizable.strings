@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Sesi kerja";
+"Until short break" = "Waktu menuju istirahat singkat";
+"Until long break" = "Waktu menuju istirahat panjang";
 "Short break" = "Istirahat singkat";
 "Long break" = "Istirahat panjang";
 "Short break snoozed" = "Istirahat singkat ditunda";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Mulai ulang pewaktu";
 "Settings…" = "Pengaturan…";
 "Quit bradipo" = "Keluar dari bradipo";
-"Starting work interval" = "Memulai sesi kerja";
-"starting work interval" = "memulai sesi kerja";
+"Starting…" = "Memulai…";
 "%@ remaining" = "Tersisa %@";
 "Pause reminders until" = "Jeda pengingat hingga";
 "Pause" = "Jeda";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Sesi kerja";
 "Short break length" = "Durasi istirahat singkat";
 "Long breaks" = "Istirahat panjang";
 "Turn off to take only short breaks." = "Matikan untuk mengambil istirahat singkat saja.";

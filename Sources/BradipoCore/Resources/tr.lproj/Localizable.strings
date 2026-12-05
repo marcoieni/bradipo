@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Çalışma süresi";
+"Until short break" = "Kısa molaya kadar";
+"Until long break" = "Uzun molaya kadar";
 "Short break" = "Kısa mola";
 "Long break" = "Uzun mola";
 "Short break snoozed" = "Kısa mola ertelendi";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Sayacı yeniden başlat";
 "Settings…" = "Ayarlar…";
 "Quit bradipo" = "bradipo’dan çık";
-"Starting work interval" = "Çalışma süresi başlıyor";
-"starting work interval" = "çalışma süresi başlıyor";
+"Starting…" = "Başlatılıyor…";
 "%@ remaining" = "Kalan süre: %@";
 "Pause reminders until" = "Anımsatıcıları şu zamana kadar duraklat";
 "Pause" = "Duraklat";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Çalışma süresi";
 "Short break length" = "Kısa mola süresi";
 "Long breaks" = "Uzun molalar";
 "Turn off to take only short breaks." = "Yalnızca kısa molalar vermek için kapatın.";

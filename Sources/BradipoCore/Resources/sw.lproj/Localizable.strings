@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Muda wa kazi";
+"Until short break" = "Hadi mapumziko mafupi";
+"Until long break" = "Hadi mapumziko marefu";
 "Short break" = "Mapumziko mafupi";
 "Long break" = "Mapumziko marefu";
 "Short break snoozed" = "Mapumziko mafupi yameahirishwa";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Anzisha kipima muda upya";
 "Settings…" = "Mipangilio…";
 "Quit bradipo" = "Funga bradipo";
-"Starting work interval" = "Kipindi cha kazi kinaanza";
-"starting work interval" = "kipindi cha kazi kinaanza";
+"Starting…" = "Inaanza…";
 "%@ remaining" = "Muda uliobaki ni %@";
 "Pause reminders until" = "Sitisha vikumbusho hadi";
 "Pause" = "Sitisha";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Muda wa kazi";
 "Short break length" = "Muda wa mapumziko mafupi";
 "Long breaks" = "Mapumziko marefu";
 "Turn off to take only short breaks." = "Zima ili uwe na mapumziko mafupi pekee.";

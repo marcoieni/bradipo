@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Interval de lucru";
+"Until short break" = "Până la pauza scurtă";
+"Until long break" = "Până la pauza lungă";
 "Short break" = "Pauză scurtă";
 "Long break" = "Pauză lungă";
 "Short break snoozed" = "Pauză scurtă amânată";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Repornește cronometrul";
 "Settings…" = "Configurări…";
 "Quit bradipo" = "Închide bradipo";
-"Starting work interval" = "Începe intervalul de lucru";
-"starting work interval" = "începe intervalul de lucru";
+"Starting…" = "Se pornește…";
 "%@ remaining" = "Timp rămas: %@";
 "Pause reminders until" = "Suspendă mementourile până la";
 "Pause" = "Suspendă";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Interval de lucru";
 "Short break length" = "Durata pauzei scurte";
 "Long breaks" = "Pauze lungi";
 "Turn off to take only short breaks." = "Dezactivează pentru a lua doar pauze scurte.";

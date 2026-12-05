@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Phiên làm việc";
+"Until short break" = "Thời gian đến giờ nghỉ ngắn";
+"Until long break" = "Thời gian đến giờ nghỉ dài";
 "Short break" = "Giờ nghỉ ngắn";
 "Long break" = "Giờ nghỉ dài";
 "Short break snoozed" = "Đã hoãn giờ nghỉ ngắn";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Khởi động lại bộ hẹn giờ";
 "Settings…" = "Cài đặt…";
 "Quit bradipo" = "Thoát bradipo";
-"Starting work interval" = "Bắt đầu phiên làm việc";
-"starting work interval" = "bắt đầu phiên làm việc";
+"Starting…" = "Đang khởi động…";
 "%@ remaining" = "Còn %@";
 "Pause reminders until" = "Tạm dừng lời nhắc đến";
 "Pause" = "Tạm dừng";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Phiên làm việc";
 "Short break length" = "Thời lượng nghỉ ngắn";
 "Long breaks" = "Giờ nghỉ dài";
 "Turn off to take only short breaks." = "Tắt để chỉ nghỉ ngắn.";

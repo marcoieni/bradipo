@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "কাজের সময়";
+"Until short break" = "ছোট বিরতি পর্যন্ত";
+"Until long break" = "দীর্ঘ বিরতি পর্যন্ত";
 "Short break" = "ছোট বিরতি";
 "Long break" = "দীর্ঘ বিরতি";
 "Short break snoozed" = "ছোট বিরতি পিছিয়ে দেওয়া হয়েছে";
@@ -45,8 +46,7 @@
 "Restart Timer" = "টাইমার আবার শুরু করুন";
 "Settings…" = "সেটিংস…";
 "Quit bradipo" = "bradipo বন্ধ করুন";
-"Starting work interval" = "কাজের সময় শুরু হচ্ছে";
-"starting work interval" = "কাজের সময় শুরু হচ্ছে";
+"Starting…" = "চালু হচ্ছে…";
 "%@ remaining" = "%@ বাকি";
 "Pause reminders until" = "এই সময় পর্যন্ত অনুস্মারক স্থগিত রাখুন";
 "Pause" = "স্থগিত করুন";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "কাজের সময়";
 "Short break length" = "ছোট বিরতির দৈর্ঘ্য";
 "Long breaks" = "দীর্ঘ বিরতি";
 "Turn off to take only short breaks." = "শুধু ছোট বিরতি নিতে এটি বন্ধ করুন।";

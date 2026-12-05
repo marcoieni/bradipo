@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "작업 시간";
+"Until short break" = "짧은 휴식까지";
+"Until long break" = "긴 휴식까지";
 "Short break" = "짧은 휴식";
 "Long break" = "긴 휴식";
 "Short break snoozed" = "짧은 휴식 미룸";
@@ -45,8 +46,7 @@
 "Restart Timer" = "타이머 다시 시작";
 "Settings…" = "설정…";
 "Quit bradipo" = "bradipo 종료";
-"Starting work interval" = "작업 시간 시작";
-"starting work interval" = "작업 시간 시작";
+"Starting…" = "시작 중…";
 "%@ remaining" = "%@ 남음";
 "Pause reminders until" = "알림을 재개할 시각";
 "Pause" = "일시 정지";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "작업 시간";
 "Short break length" = "짧은 휴식 시간";
 "Long breaks" = "긴 휴식";
 "Turn off to take only short breaks." = "끄면 짧은 휴식만 취합니다.";

@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "வேலை நேரம்";
+"Until short break" = "சிறிய இடைவேளை வரை";
+"Until long break" = "நீண்ட இடைவேளை வரை";
 "Short break" = "சிறிய இடைவேளை";
 "Long break" = "நீண்ட இடைவேளை";
 "Short break snoozed" = "சிறிய இடைவேளை ஒத்திவைக்கப்பட்டது";
@@ -45,8 +46,7 @@
 "Restart Timer" = "டைமரை மீண்டும் தொடங்கவும்";
 "Settings…" = "அமைப்புகள்…";
 "Quit bradipo" = "bradipo-விலிருந்து வெளியேறு";
-"Starting work interval" = "வேலை நேரம் தொடங்குகிறது";
-"starting work interval" = "வேலை நேரம் தொடங்குகிறது";
+"Starting…" = "தொடங்குகிறது…";
 "%@ remaining" = "மீதமுள்ள நேரம் %@";
 "Pause reminders until" = "இந்த நேரம் வரை நினைவூட்டல்களை நிறுத்தவும்";
 "Pause" = "இடைநிறுத்து";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "வேலை நேரம்";
 "Short break length" = "சிறிய இடைவேளையின் நீளம்";
 "Long breaks" = "நீண்ட இடைவேளைகள்";
 "Turn off to take only short breaks." = "சிறிய இடைவேளைகளை மட்டும் எடுக்க இதை அணைக்கவும்.";

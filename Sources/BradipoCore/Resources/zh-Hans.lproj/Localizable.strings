@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "工作时段";
+"Until short break" = "距离短休息";
+"Until long break" = "距离长休息";
 "Short break" = "短休息";
 "Long break" = "长休息";
 "Short break snoozed" = "短休息已推迟";
@@ -45,8 +46,7 @@
 "Restart Timer" = "重新开始计时";
 "Settings…" = "设置…";
 "Quit bradipo" = "退出 bradipo";
-"Starting work interval" = "开始工作时段";
-"starting work interval" = "开始工作时段";
+"Starting…" = "正在启动…";
 "%@ remaining" = "还剩%@";
 "Pause reminders until" = "暂停提醒至";
 "Pause" = "暂停";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "工作时段";
 "Short break length" = "短休息时长";
 "Long breaks" = "长休息";
 "Turn off to take only short breaks." = "关闭后只安排短休息。";

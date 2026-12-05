@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "פרק עבודה";
+"Until short break" = "עד ההפסקה הקצרה";
+"Until long break" = "עד ההפסקה הארוכה";
 "Short break" = "הפסקה קצרה";
 "Long break" = "הפסקה ארוכה";
 "Short break snoozed" = "ההפסקה הקצרה נדחתה";
@@ -45,8 +46,7 @@
 "Restart Timer" = "הפעלה מחדש של הטיימר";
 "Settings…" = "הגדרות…";
 "Quit bradipo" = "יציאה מ‑bradipo";
-"Starting work interval" = "פרק העבודה מתחיל";
-"starting work interval" = "פרק העבודה מתחיל";
+"Starting…" = "בהפעלה…";
 "%@ remaining" = "הזמן שנותר: %@";
 "Pause reminders until" = "השהיית התזכורות עד";
 "Pause" = "השהיה";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "פרק עבודה";
 "Short break length" = "משך הפסקה קצרה";
 "Long breaks" = "הפסקות ארוכות";
 "Turn off to take only short breaks." = "יש לכבות אפשרות זו כדי לקבל הפסקות קצרות בלבד.";

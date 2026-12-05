@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Περίοδος εργασίας";
+"Until short break" = "Μέχρι το σύντομο διάλειμμα";
+"Until long break" = "Μέχρι το μεγάλο διάλειμμα";
 "Short break" = "Σύντομο διάλειμμα";
 "Long break" = "Μεγάλο διάλειμμα";
 "Short break snoozed" = "Το σύντομο διάλειμμα αναβλήθηκε";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Επανεκκίνηση χρονομέτρου";
 "Settings…" = "Ρυθμίσεις…";
 "Quit bradipo" = "Τερματισμός bradipo";
-"Starting work interval" = "Έναρξη περιόδου εργασίας";
-"starting work interval" = "έναρξη περιόδου εργασίας";
+"Starting…" = "Εκκίνηση…";
 "%@ remaining" = "Χρόνος που απομένει: %@";
 "Pause reminders until" = "Παύση υπομνήσεων μέχρι";
 "Pause" = "Παύση";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Περίοδος εργασίας";
 "Short break length" = "Διάρκεια σύντομου διαλείμματος";
 "Long breaks" = "Μεγάλα διαλείμματα";
 "Turn off to take only short breaks." = "Απενεργοποιήστε το για να κάνετε μόνο σύντομα διαλείμματα.";

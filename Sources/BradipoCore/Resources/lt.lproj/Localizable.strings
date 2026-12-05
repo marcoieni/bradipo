@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Darbo tarpsnis";
+"Until short break" = "Iki trumpos pertraukos";
+"Until long break" = "Iki ilgos pertraukos";
 "Short break" = "Trumpa pertrauka";
 "Long break" = "Ilga pertrauka";
 "Short break snoozed" = "Trumpa pertrauka atidėta";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Paleisti laikmatį iš naujo";
 "Settings…" = "Nuostatos…";
 "Quit bradipo" = "Baigti darbą su „bradipo“";
-"Starting work interval" = "Prasideda darbo tarpsnis";
-"starting work interval" = "prasideda darbo tarpsnis";
+"Starting…" = "Paleidžiama…";
 "%@ remaining" = "Liko %@";
 "Pause reminders until" = "Pristabdyti priminimus iki";
 "Pause" = "Pristabdyti";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Darbo tarpsnis";
 "Short break length" = "Trumpos pertraukos trukmė";
 "Long breaks" = "Ilgos pertraukos";
 "Turn off to take only short breaks." = "Išjunkite, jei norite tik trumpų pertraukų.";

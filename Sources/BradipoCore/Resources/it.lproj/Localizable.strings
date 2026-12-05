@@ -6,7 +6,8 @@
 
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Intervallo di lavoro";
+"Until short break" = "Fino alla pausa breve";
+"Until long break" = "Fino alla pausa lunga";
 "Short break" = "Pausa breve";
 "Long break" = "Pausa lunga";
 "Short break snoozed" = "Pausa breve posticipata";
@@ -63,10 +64,8 @@
 "Restart Timer" = "Riavvia timer";
 "Settings…" = "Impostazioni…";
 "Quit bradipo" = "Esci da bradipo";
-/* The countdown's tooltip as bradipo starts, after "bradipo · ". */
-"Starting work interval" = "Inizio dell’intervallo di lavoro";
-/* What VoiceOver reads for the countdown as bradipo starts, between "bradipo, " and the time left. */
-"starting work interval" = "inizio dell’intervallo di lavoro";
+/* The tooltip and VoiceOver status during the startup animation, before saved reminders are restored. */
+"Starting…" = "Avvio in corso…";
 /* What VoiceOver reads for the time left, such as "4 minutes, 47 seconds". */
 "%@ remaining" = "tempo rimanente: %@";
 /* The window that sets when a pause ends. */
@@ -161,6 +160,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Intervallo di lavoro";
 "Short break length" = "Durata della pausa breve";
 "Long breaks" = "Pause lunghe";
 "Turn off to take only short breaks." = "Disattiva per fare solo pause brevi.";
