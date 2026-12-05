@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "Recordatorios en pausa hasta el %@, %@";
 "Resume Reminders" = "Reanudar recordatorios";
 "Pause Reminders" = "Pausar recordatorios";
+"Pause duration" = "Duración de la pausa";
 "For 30 Minutes" = "Durante 30 minutos";
 "For 1 Hour" = "Durante 1 hora";
 "For 2 Hours" = "Durante 2 horas";

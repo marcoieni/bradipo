@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "Podsjetnici se nastavljaju %@ u %@";
 "Resume Reminders" = "Nastavi podsjetnike";
 "Pause Reminders" = "Pauziraj podsjetnike";
+"Pause duration" = "Trajanje pauze za podsjetnike";
 "For 30 Minutes" = "Na 30 minuta";
 "For 1 Hour" = "Na 1 sat";
 "For 2 Hours" = "Na 2 sata";

@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "Muistutukset jatkuvat %@ klo %@";
 "Resume Reminders" = "Jatka muistutuksia";
 "Pause Reminders" = "Keskeytä muistutukset";
+"Pause duration" = "Muistutusten keskeytyksen kesto";
 "For 30 Minutes" = "30 minuutiksi";
 "For 1 Hour" = "1 tunniksi";
 "For 2 Hours" = "2 tunniksi";

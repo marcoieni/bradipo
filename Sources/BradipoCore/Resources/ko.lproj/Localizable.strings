@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "%@ %@까지 알림 일시 정지";
 "Resume Reminders" = "알림 재개";
 "Pause Reminders" = "알림 일시 정지";
+"Pause duration" = "알림 일시 정지 시간";
 "For 30 Minutes" = "30분 동안";
 "For 1 Hour" = "1시간 동안";
 "For 2 Hours" = "2시간 동안";

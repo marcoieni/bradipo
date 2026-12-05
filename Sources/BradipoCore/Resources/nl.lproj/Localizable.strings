@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "Herinneringen gepauzeerd tot %@ om %@";
 "Resume Reminders" = "Hervat herinneringen";
 "Pause Reminders" = "Pauzeer herinneringen";
+"Pause duration" = "Duur van de herinneringspauze";
 "For 30 Minutes" = "30 minuten";
 "For 1 Hour" = "1 uur";
 "For 2 Hours" = "2 uur";

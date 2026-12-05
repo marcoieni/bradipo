@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "Tạm dừng lời nhắc đến %2$@ ngày %1$@";
 "Resume Reminders" = "Tiếp tục lời nhắc";
 "Pause Reminders" = "Tạm dừng lời nhắc";
+"Pause duration" = "Thời gian tạm dừng lời nhắc";
 "For 30 Minutes" = "Trong 30 phút";
 "For 1 Hour" = "Trong 1 giờ";
 "For 2 Hours" = "Trong 2 giờ";

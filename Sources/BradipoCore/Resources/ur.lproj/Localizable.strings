@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "%@ کو %@ بجے تک یاد دہانیاں موقوف ہیں";
 "Resume Reminders" = "یاد دہانیاں بحال کریں";
 "Pause Reminders" = "یاد دہانیاں روکیں";
+"Pause duration" = "یاد دہانیاں روکنے کا دورانیہ";
 "For 30 Minutes" = "۳۰ منٹ کے لیے";
 "For 1 Hour" = "۱ گھنٹے کے لیے";
 "For 2 Hours" = "۲ گھنٹوں کے لیے";

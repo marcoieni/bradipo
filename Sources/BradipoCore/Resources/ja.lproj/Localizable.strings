@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "%@の%@までリマインダーを一時停止中";
 "Resume Reminders" = "リマインダーを再開";
 "Pause Reminders" = "リマインダーを一時停止";
+"Pause duration" = "リマインダーの一時停止時間";
 "For 30 Minutes" = "30分間";
 "For 1 Hour" = "1時間";
 "For 2 Hours" = "2時間";

@@ -39,6 +39,7 @@
 "Reminders paused until %@ at %@ (date)" = "Promemoria sospesi fino al giorno %1$@ alle ore %2$@";
 "Resume Reminders" = "Riattiva promemoria";
 "Pause Reminders" = "Sospendi promemoria";
+"Pause duration" = "Durata della sospensione";
 "For 30 Minutes" = "Per 30 minuti";
 "For 1 Hour" = "Per 1 ora";
 "For 2 Hours" = "Per 2 ore";

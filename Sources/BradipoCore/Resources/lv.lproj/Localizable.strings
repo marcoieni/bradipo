@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "Atgādinājumi atsāksies: %@, plkst. %@";
 "Resume Reminders" = "Atsākt atgādinājumus";
 "Pause Reminders" = "Apturēt atgādinājumus";
+"Pause duration" = "Atgādinājumu apturēšanas ilgums";
 "For 30 Minutes" = "Uz 30 minūtēm";
 "For 1 Hour" = "Uz 1 stundu";
 "For 2 Hours" = "Uz 2 stundām";

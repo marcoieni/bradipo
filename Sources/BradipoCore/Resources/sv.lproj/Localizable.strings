@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "Påminnelser pausade till %@ kl. %@";
 "Resume Reminders" = "Återuppta påminnelser";
 "Pause Reminders" = "Pausa påminnelser";
+"Pause duration" = "Pausens längd";
 "For 30 Minutes" = "I 30 minuter";
 "For 1 Hour" = "I 1 timme";
 "For 2 Hours" = "I 2 timmar";

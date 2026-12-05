@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "Vikumbusho vimesitishwa hadi tarehe %@ saa %@";
 "Resume Reminders" = "Endelea na vikumbusho";
 "Pause Reminders" = "Sitisha vikumbusho";
+"Pause duration" = "Muda wa kusitisha vikumbusho";
 "For 30 Minutes" = "Kwa dakika 30";
 "For 1 Hour" = "Kwa saa 1";
 "For 2 Hours" = "Kwa saa 2";

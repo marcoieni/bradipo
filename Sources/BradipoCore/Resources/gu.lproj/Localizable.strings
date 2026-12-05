@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "%@, %@ વાગ્યા સુધી રીમાઇન્ડર થોભાવ્યાં છે";
 "Resume Reminders" = "રીમાઇન્ડર ફરી શરૂ કરો";
 "Pause Reminders" = "રીમાઇન્ડર થોભાવો";
+"Pause duration" = "રીમાઇન્ડર થોભાવવાની અવધિ";
 "For 30 Minutes" = "૩૦ મિનિટ માટે";
 "For 1 Hour" = "૧ કલાક માટે";
 "For 2 Hours" = "૨ કલાક માટે";

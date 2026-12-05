@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "Mementourile se reiau pe %@ la %@";
 "Resume Reminders" = "Reia mementourile";
 "Pause Reminders" = "Suspendă mementourile";
+"Pause duration" = "Durata suspendării mementourilor";
 "For 30 Minutes" = "Pentru 30 de minute";
 "For 1 Hour" = "Pentru o oră";
 "For 2 Hours" = "Pentru 2 ore";

@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "提醒已暂停至%@ %@";
 "Resume Reminders" = "恢复提醒";
 "Pause Reminders" = "暂停提醒";
+"Pause duration" = "暂停提醒时长";
 "For 30 Minutes" = "30 分钟";
 "For 1 Hour" = "1 小时";
 "For 2 Hours" = "2 小时";

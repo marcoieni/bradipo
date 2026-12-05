@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "Nakahinto ang mga paalala hanggang %@, %@";
 "Resume Reminders" = "Ituloy ang mga paalala";
 "Pause Reminders" = "Ihinto muna ang mga paalala";
+"Pause duration" = "Tagal ng paghinto ng mga paalala";
 "For 30 Minutes" = "Sa loob ng 30 minuto";
 "For 1 Hour" = "Sa loob ng 1 oras";
 "For 2 Hours" = "Sa loob ng 2 oras";

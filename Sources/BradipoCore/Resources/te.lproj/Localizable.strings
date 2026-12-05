@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "%@, %@ వరకు రిమైండర్‌లు నిలిపివేయబడ్డాయి";
 "Resume Reminders" = "రిమైండర్‌లను తిరిగి ప్రారంభించు";
 "Pause Reminders" = "రిమైండర్‌లను నిలిపివేయి";
+"Pause duration" = "రిమైండర్‌లను నిలిపివేసే వ్యవధి";
 "For 30 Minutes" = "30 నిమిషాల పాటు";
 "For 1 Hour" = "1 గంట పాటు";
 "For 2 Hours" = "2 గంటల పాటు";
