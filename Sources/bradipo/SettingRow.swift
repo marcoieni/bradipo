@@ -993,15 +993,23 @@ private struct AccentPicker: View {
 
 private struct GlowSlider: View {
     let overlay: BreakOverlay
-    @ViewState private var pointerDown = false
+    @ViewState private var isDragging = false
     @ViewState private var previewEnd: Task<Void, Never>?
 
     var body: some View {
         let percent = Text(overlay.intensity.value, format: .percent.precision(.fractionLength(0)))
         LabeledContent {
-            Slider(value: Binding { overlay.intensity.value } set: { overlay.setGlowIntensity($0) }) {
+            Slider(value: Binding(get: { overlay.intensity.value }, set: adjust)) {
                 Text(Setting.glowIntensity.title())
-            } onEditingChanged: { editing in preview(editing: editing) }
+            } onEditingChanged: { editing in
+                // Accessibility adjustments can also send both editing callbacks in one turn.
+                let dragging = editing && NSEvent.pressedMouseButtons & 1 != 0
+                if dragging != isDragging {
+                    isDragging = dragging
+                    previewEnd?.cancel()
+                    overlay.setGlowPreview(dragging)
+                }
+            }
             .labelsHidden()
             .accessibilityValue(percent)
             .frame(width: 150)
@@ -1019,23 +1027,19 @@ private struct GlowSlider: View {
         }
     }
 
-    private func preview(editing: Bool) {
+    private func adjust(_ value: Double) {
+        overlay.setGlowIntensity(value)
+        guard !isDragging else { return }
+        overlay.setGlowPreview(true)
         previewEnd?.cancel()
-        if editing {
-            pointerDown = NSEvent.pressedMouseButtons & 1 != 0
-            overlay.setGlowPreview(true)
-        } else if pointerDown {
-            overlay.setGlowPreview(false)
-        } else {
-            // A key press or an accessibility adjustment starts and ends editing in one turn.
-            previewEnd = Task {
-                try? await Task.sleep(for: .seconds(1))
-                if !Task.isCancelled { overlay.setGlowPreview(false) }
-            }
+        previewEnd = Task {
+            try? await Task.sleep(for: .seconds(1))
+            if !Task.isCancelled { overlay.setGlowPreview(false) }
         }
     }
 
     private func endPreview() {
+        isDragging = false
         previewEnd?.cancel()
         overlay.setGlowPreview(false)
     }
