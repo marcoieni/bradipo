@@ -95,7 +95,7 @@ public struct BreakTimer: Sendable {
     public var snoozeChoices: [TimeInterval] {
         guard let snoozeLength, phase == .resting || isBreakNear else { return [] }
         let lengths = Set(Self.snoozePresets.filter { $0 <= workDuration } + [snoozeLength])
-        return lengths.filter { phase == .resting || $0 > Self.snoozeLead }.sorted()
+        return lengths.filter { phase == .resting || Self.putsBreakOff($0) }.sorted()
     }
     /// Whether `snoozeChoices` has a length besides `snoozeLength`, for the arrow on the banner's snooze button and the
     /// item below the menu's snooze action to offer. A work interval shorter than every other preset leaves none.
@@ -129,9 +129,11 @@ public struct BreakTimer: Sendable {
     private var isBreakNear: Bool {
         phase == .working && pauseReason == nil && remainingSeconds <= MenuBarCountdown.nearBreaksLead
     }
-    /// How close a break is when the menu starts to offer to snooze it, in seconds, which a snooze before a break has to
-    /// be longer than, so that it can only put the break off.
-    private static let snoozeLead = TimeInterval(MenuBarCountdown.nearBreaksLead)
+    /// Whether a snooze of `length` in the minute before a break puts the break off however much of that minute is
+    /// left, which takes one longer than the minute.
+    private static func putsBreakOff(_ length: TimeInterval) -> Bool {
+        length > TimeInterval(MenuBarCountdown.nearBreaksLead)
+    }
     public var remainingSeconds: Int { Int(ceil(remaining)) }
     public var formattedRemainingTime: String {
         Self.formatted(seconds: remainingSeconds, duration: activeBreak?.duration ?? workDuration)
@@ -443,10 +445,11 @@ public struct BreakTimer: Sendable {
     /// `canSnooze`). The break comes once the snooze has gone by from `now`, rather than when the countdown would have
     /// run out. Nothing starts or ends, so no script runs. A snooze that isn't longer than that minute does nothing,
     /// as it could bring the break sooner, and any snooze does nothing at other times between breaks, such as while the
-    /// countdown stands still or with the break further away. So no snooze can cut short the countdown that the end of
-    /// a break starts, such as for a click on the banner that lands just after it: no snooze outlasts that countdown's
-    /// full work interval. The minute is as the last tick found it, so a click that lands after the countdown has run
-    /// out, before the tick that would start the break, still puts off the break that hasn't started.
+    /// countdown stands still or with the break further away. So no snooze does anything right after a break, such as
+    /// for a click on the banner that lands just after it ends: the countdown is at the full work interval then, and no
+    /// snooze is longer than the interval, so either the break is more than a minute away or no snooze is longer than
+    /// a minute. The minute is as the last tick found it, so a click that lands after the countdown has run out, before
+    /// the tick that would start the break, still puts off the break that hasn't started.
     ///
     /// The break isn't counted toward the cycle, so it's the same kind of break that comes next, also a long one that
     /// was taken while a short one was next, unless a change to `shortBreaksBeforeLongBreak` during the break or the
@@ -469,7 +472,7 @@ public struct BreakTimer: Sendable {
         let snooze = snoozeLength(for: length ?? snoozeDuration)
         guard let snoozed = activeBreak else {
             // A break that hasn't started was never counted, so there's no count to undo.
-            guard isBreakNear, let snooze, snooze > Self.snoozeLead else { return }
+            guard isBreakNear, let snooze, Self.putsBreakOff(snooze) else { return }
             remaining = snooze
             lastTick = now
             isSnoozed = true

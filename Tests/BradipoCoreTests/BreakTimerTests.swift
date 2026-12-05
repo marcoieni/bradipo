@@ -2054,16 +2054,38 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     timer.snoozeBreak(at: 20 * 60 - 61)
     #expect(!timer.isSnoozed)
     #expect(timer.remainingSeconds == 61)
+}
 
-    timer.startBreak(at: 20 * 60 - 61, activity: .active)
-    #expect(timer.canSnooze)
-    timer.snoozeBreak(at: 20 * 60 - 60)
-    // The snooze puts the break 2 minutes off, more than a minute, so snoozing again doesn't put it off further yet.
-    #expect(timer.remainingSeconds == 120)
+@Test func aBreakCanBeSnoozedFromExactlyAMinuteBeforeIt() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 10, snoozeDuration: 2 * 60, now: 0)
+    // Half a second more than a minute before the break, the countdown still reads 01:01, and the menu doesn't offer
+    // to snooze the break yet.
+    timer.tick(at: 20 * 60 - 60.5, activity: .active)
+    #expect(timer.remainingSeconds == 61)
     #expect(!timer.canSnooze)
-    timer.snoozeBreak(at: 20 * 60 - 60)
-    timer.tick(at: 20 * 60 - 59, activity: .active)
-    #expect(timer.remainingSeconds == 119)
+    // It does from the moment the countdown reads 01:00.
+    timer.tick(at: 20 * 60 - 60, activity: .active)
+    #expect(timer.remainingSeconds == 60)
+    #expect(timer.canSnooze)
+}
+
+@Test func aSnoozedBreakMoreThanAMinuteAwayCannotBeSnoozedAgain() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 10, snoozeDuration: 2 * 60, now: 0)
+    #expect(timer.tick(at: 20 * 60, activity: .active) == .started)
+    // Snoozing the break as it runs puts it 2 minutes off, which is more than a minute.
+    timer.snoozeBreak(at: 20 * 60 + 5)
+    #expect(timer.isSnoozed)
+    #expect(timer.remainingSeconds == 120)
+
+    // Half a minute later, the break is still 90 seconds away, so the menu doesn't offer to snooze it again yet, and
+    // a link's snooze does nothing, rather than putting it off another 2 minutes from this moment.
+    timer.tick(at: 20 * 60 + 35, activity: .active)
+    #expect(!timer.canSnooze)
+    timer.snoozeBreak(at: 20 * 60 + 35)
+    #expect(timer.remainingSeconds == 90)
+    // The break comes when the first snooze said it would.
+    #expect(timer.tick(at: 20 * 60 + 124.999, activity: .active) == nil)
+    #expect(timer.tick(at: 20 * 60 + 125, activity: .active) == .started)
 }
 
 @Test func aBreakCanBeSnoozedInTheMinuteBeforeItStarts() {
@@ -2152,6 +2174,17 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     timer.snoozeBreak(for: 120, at: 20 * 60 - 60)
     #expect(timer.isSnoozed)
     #expect(timer.remainingSeconds == 120)
+}
+
+@Test func beforeABreakTheOnlyLengthOfferedCanBeOtherThanTheSnoozeLength() {
+    var timer = BreakTimer(workDuration: 150, breakDuration: 20, snoozeDuration: 20, now: 0)
+    timer.tick(at: 120, activity: .active)
+    // Of the presets no longer than the 150 seconds of the work interval, only 2 minutes is longer than a minute.
+    #expect(timer.snoozeChoices == [120])
+    // The 20 seconds set aren't among the lengths offered, so the menu has no snooze action, and the list of lengths,
+    // with that one length in it, is the only way to snooze the break.
+    #expect(!timer.canSnooze)
+    #expect(timer.hasSnoozeChoice)
 }
 
 @Test func aSnoozeLengthOfAMinuteIsOfferedAtNoPointOfTheMinuteBeforeABreak() {
@@ -2274,6 +2307,8 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60, now: 0)
     timer.tick(at: 20 * 60 - 30, activity: .active)
     timer.snoozeBreak(at: 20 * 60 - 30)
+    #expect(timer.isSnoozed)
+    #expect(timer.remainingSeconds == 120)
     // Locking the screen ends the snooze, as it ends one that started during a break.
     timer.tick(at: 20 * 60, activity: .unavailable)
     #expect(!timer.isSnoozed)
@@ -2286,6 +2321,8 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60, now: 0)
     timer.tick(at: 20 * 60 - 30, activity: .active)
     timer.snoozeBreak(at: 20 * 60 - 30)
+    #expect(timer.isSnoozed)
+    #expect(timer.remainingSeconds == 120)
     timer.restart(at: 20 * 60)
     #expect(!timer.isSnoozed)
     #expect(timer.remainingSeconds == 20 * 60)
@@ -2295,6 +2332,8 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60, now: 0)
     timer.tick(at: 20 * 60 - 30, activity: .active)
     timer.snoozeBreak(at: 20 * 60 - 30)
+    #expect(timer.isSnoozed)
+    #expect(timer.remainingSeconds == 120)
     // The countdown waits at its full length outside working hours, as after a snooze during a break.
     timer.tick(at: 20 * 60, activity: .active, withinWorkingHours: false)
     #expect(!timer.isSnoozed)

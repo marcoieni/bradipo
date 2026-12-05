@@ -11,7 +11,7 @@ Unlike the sounds, scripts and shortcuts run for every break, so the one for the
 | Runs | When |
 | --- | --- |
 | The start script and shortcut | A break comes due, you start one from the menu or with a [link](links.md), or one comes back after a snooze. |
-| The end script and shortcut | A break has run its full length, you stop or snooze it, or time away ends it. |
+| The end script and shortcut | A break has run its full length, you stop it or snooze it while it runs, or time away ends it. |
 | Neither | You snooze a break in the minute before it starts, **Restart Timer** starts the same break over, the minus or plus button makes it a minute shorter or longer, you quit bradipo during a break, or an update relaunches it during one. |
 
 Time away ends a break when you leave, not when you come back: as the screen locks, the screen saver starts, the Mac or its display goes to sleep, or you switch user sessions. So if your display goes to sleep two minutes into a five-minute break, a script that resumes your music plays it to an empty room. A script that starts as the Mac goes to sleep might only finish once it wakes.
