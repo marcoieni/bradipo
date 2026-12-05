@@ -457,7 +457,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         show(StatusItemLook(face: .init(countdown: countdown, symbol: symbol), toolTip: text.toolTip,
                             accessibilityLabel: text.accessibilityLabel))
         if isOpeningOrTrackingMenu {
-            // From the history in memory, as the store reads its saved data only once.
+            // From the history in memory, as the store reads its saved data only as it's made and as it adds an entry.
             let today = history.isKept ? history.recentDays(1, at: date, in: calendar).first : nil
             timerHeader.update(timer: clock, text: text,
                                historyLine: today.flatMap { BreakHistoryText.menuLine(for: $0) })

@@ -124,6 +124,48 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     #expect(launch(with: defaults).history.entries.isEmpty)
 }
 
+@MainActor @Test func aBreakThatOneStoreSavesIsKeptByAnotherOnTheSamePreferences() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    DefaultsKey.registerSettings(in: defaults)
+    // As an update opens the new version before the old one quits, so both read the history, here an empty one.
+    let old = launch(with: defaults)
+    let new = launch(with: defaults)
+
+    old.recordBreak(at: nine)
+    // The new one's next break is added to what's saved, so the old one's break stays.
+    new.recordBreak(at: nine.addingTimeInterval(60))
+    let entries = [
+        BreakHistory.Entry(start: nine, end: nine.addingTimeInterval(1),
+                           outcome: .break(.short, started: .due, ended: .ranFullLength)),
+        BreakHistory.Entry(start: nine.addingTimeInterval(60), end: nine.addingTimeInterval(61),
+                           outcome: .break(.short, started: .due, ended: .ranFullLength)),
+    ]
+    #expect(launch(with: defaults).history.entries == entries)
+    // And the new one shows what it saved.
+    #expect(new.history.entries == entries)
+}
+
+@MainActor @Test func entriesThatOneStoreClearsAreNotSavedAgainByAnotherOnTheSamePreferences() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    DefaultsKey.registerSettings(in: defaults)
+    let old = launch(with: defaults)
+    old.recordBreak(at: nine)
+    // The new one reads the break as it opens, and then the old one's history is cleared.
+    let new = launch(with: defaults)
+    #expect(new.history.entries.count == 1)
+    old.clear()
+
+    new.recordBreak(at: nine.addingTimeInterval(60))
+    #expect(launch(with: defaults).history.entries == [
+        BreakHistory.Entry(start: nine.addingTimeInterval(60), end: nine.addingTimeInterval(61),
+                           outcome: .break(.short, started: .due, ended: .ranFullLength)),
+    ])
+}
+
 @MainActor @Test func damagedSavedDataIsAnEmptyHistoryThatTheNextBreakReplaces() throws {
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))

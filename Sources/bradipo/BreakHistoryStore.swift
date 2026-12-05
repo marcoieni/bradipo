@@ -3,8 +3,8 @@ import Foundation
 import Observation
 
 /// The break history, kept on this Mac in bradipo's own preferences, which `brew uninstall --zap` removes with the
-/// rest of them. It's read once, as the store is made, and saved as each change is made, so the menu can count
-/// today's breaks on every render without reading it again.
+/// rest of them. The store keeps a copy in memory, so the menu can count today's breaks on every render without
+/// reading the preferences. It reads them as it's made, and again as it adds an entry, which it saves right away.
 ///
 /// A view that reads `recentDays` refreshes as an entry is added, as the history is cleared, and as the day changes,
 /// also when the clock or the time zone is set.
@@ -34,14 +34,20 @@ final class BreakHistoryStore {
     /// Adds what one change to the timer amounts to, if anything, as `BreakHistory.Recorder` finds it from the timer
     /// before the change and after it, at `date` on the wall clock. While the history is off, the recorder forgets the
     /// break that's running, so one that started then isn't added once the history is back on either.
+    ///
+    /// The entry goes into the history as saved, read again just before, rather than into the copy in memory. Two
+    /// instances of bradipo can share the preferences for a moment, as an update opens the new one before the old one
+    /// quits, and saving the copy would lose an entry that the other one saved since, or bring back what it cleared.
     func record(from old: BreakTimer, to new: BreakTimer, at date: Date) {
         guard isKept else {
             recorder = BreakHistory.Recorder()
             return
         }
         guard let entry = recorder.entry(from: old, to: new, at: date) else { return }
-        history.add(entry, at: date)
-        defaults.set(history.savedData, forKey: DefaultsKey.breakHistory)
+        var saved = BreakHistory(savedData: defaults.data(forKey: DefaultsKey.breakHistory))
+        saved.add(entry, at: date)
+        defaults.set(saved.savedData, forKey: DefaultsKey.breakHistory)
+        history = saved
     }
 
     /// Removes every entry, and forgets the break that's running, so it isn't added as it ends either.
