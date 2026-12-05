@@ -113,4 +113,13 @@ extension Calendar {
         formatter.formattingContext = context
         return formatter.standaloneWeekdaySymbols
     }
+
+    /// The days of the week from 1 for Sunday, in the order weeks start in the person's region, as Settings lists
+    /// them.
+    public var weekdaysInOrder: [Int] { (0..<7).map { (firstWeekday - 1 + $0) % 7 + 1 } }
+
+    /// The first day in that order that has hours in `week`. Nil for a week of days off.
+    public func firstDayWithHours(in week: WorkingHours) -> Int? {
+        weekdaysInOrder.first { !week[weekday: $0].isEmpty }
+    }
 }

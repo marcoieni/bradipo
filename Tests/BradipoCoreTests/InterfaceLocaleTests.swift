@@ -247,3 +247,17 @@ func theControlsKeepTheClockOfThePersonsLanguage() {
     #expect(rome.weekdayNames(in: interface("de_DE"), context: .listItem)[1] == "Monday")
     #expect(rome.weekdayNames(in: interface("de_DE"))[1] == "Monday")
 }
+
+@Test func theFirstDayWithHoursIsTheFirstInTheOrderWeeksStartIn() {
+    // Hours on Sunday and Wednesday only.
+    let block = WorkingHours.Block(start: 9 * 60, end: 17 * 60)
+    let week = WorkingHours([1: [block], 4: [block]])
+    // Where weeks start on Sunday, as in the US, Sunday's row is the first.
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.firstWeekday = 1
+    #expect(calendar.firstDayWithHours(in: week) == 1)
+    // Where they start on Monday, as in Italy, Sunday's row is the last, which leaves Wednesday's first.
+    calendar.firstWeekday = 2
+    #expect(calendar.weekdaysInOrder == [2, 3, 4, 5, 6, 7, 1])
+    #expect(calendar.firstDayWithHours(in: week) == 4)
+}

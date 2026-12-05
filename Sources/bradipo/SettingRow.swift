@@ -101,6 +101,7 @@ struct SettingRow: View {
                 Button(host.updater.progress ?? String(bradipo: "Check for Updates…")) {
                     host.updater.checkForUpdates()
                 }
+                    .takesSearchFocus()
                     .disabled(host.updater.progress != nil)
             } label: {
                 RowLabel(setting)
@@ -111,6 +112,7 @@ struct SettingRow: View {
             LabeledContent {
                 VStack(alignment: .trailing, spacing: 2) {
                     Link("github.com/marcoieni/bradipo", destination: About.repository)
+                        .takesSearchFocus()
                     if let commit = About.commit {
                         HStack(spacing: 4) {
                             Text(String(bradipo: "Commit"))
@@ -121,6 +123,66 @@ struct SettingRow: View {
             } label: {
                 RowLabel(setting)
             }
+        }
+    }
+}
+
+extension ContainerValues {
+    /// The day of the working hours that a row of the form is for, from 1 for Sunday as in `Calendar`. A search for
+    /// the day's name points at its row.
+    var weekday: Int? {
+        get { self[WeekdayKey.self] }
+        set { self[WeekdayKey.self] = newValue }
+    }
+
+    private struct WeekdayKey: ContainerValueKey {
+        static let defaultValue: Int? = nil
+    }
+}
+
+/// The place of the setting that a row is for, and where the settings window keeps which place has the keyboard. A
+/// search result puts the keyboard on the setting's control, or on the day's of the working hours.
+struct SearchFocus {
+    let place: SettingsSearch.Place
+    let focus: FocusState<SettingsSearch.Place?>.Binding
+}
+
+extension EnvironmentValues {
+    /// The settings window gives each row its place, which the row's control takes the keyboard for.
+    var searchFocus: SearchFocus? {
+        get { self[SearchFocusKey.self] }
+        set { self[SearchFocusKey.self] = newValue }
+    }
+
+    private struct SearchFocusKey: EnvironmentKey {
+        static var defaultValue: SearchFocus? { nil }
+    }
+}
+
+/// Takes the keyboard for a search result that points at the row's setting, or at a day of the working hours. It's on
+/// the setting's control rather than on its row, where the keyboard would go to the row's first control that takes it,
+/// such as the ⓘ button before the control.
+///
+/// Only a control that can take the keyboard answers for its place. For one that can't, SwiftUI would give the
+/// keyboard to another control, such as another setting's text field, where typing would change that setting. With no
+/// control for the place, the keyboard stays where it is. It reads keyboard navigation only as the row updates, so a
+/// control can still answer for its place after keyboard navigation is turned off while its section shows, as with
+/// Control-F7. `SettingsView` then gives the keyboard back.
+private struct SearchFocusTarget: ViewModifier {
+    let weekday: Int?
+    /// Whether the control takes typing, as text does, which it takes the keyboard for even while keyboard navigation is
+    /// off in System Settings. Other controls take it only while it's on.
+    let typing: Bool
+    @Environment(\.searchFocus) private var searchFocus
+    @Environment(\.isEnabled) private var isEnabled
+
+    func body(content: Content) -> some View {
+        if let searchFocus, isEnabled, typing || NSApp.isFullKeyboardAccessEnabled {
+            let place = searchFocus.place
+            content.focused(searchFocus.focus,
+                            equals: .init(section: place.section, setting: place.setting, weekday: weekday))
+        } else {
+            content
         }
     }
 }
@@ -207,6 +269,12 @@ private extension View {
     func dimmedWhenDisabled() -> some View {
         modifier(DimmedWhenDisabled())
     }
+
+    /// Marks the control of the row's setting, or of `weekday` of the working hours, as where a search result puts the
+    /// keyboard. A control with `.disabled` goes after this, which then sees whether the control is greyed out.
+    func takesSearchFocus(weekday: Int? = nil, typing: Bool = false) -> some View {
+        modifier(SearchFocusTarget(weekday: weekday, typing: typing))
+    }
 }
 
 private struct RowTextStyle: ViewModifier {
@@ -270,6 +338,7 @@ private struct SavedToggle: View {
 
     var body: some View {
         Toggle(isOn: $isOn) { RowLabel(setting) }
+            .takesSearchFocus()
             .onChange(of: isOn) { apply() }
     }
 }
@@ -310,6 +379,8 @@ private struct SoundRow: View {
                 // A switch that isn't a row's own has no press action, so VoiceOver and other assistive apps could
                 // read it but not turn it on or off.
                 .accessibilityAction { isOn.toggle() }
+                // Rather than the sound's pop-up, which is greyed out while the switch is off.
+                .takesSearchFocus()
         } label: {
             RowLabel(setting)
         }
@@ -355,6 +426,7 @@ private struct ScriptRow: View {
                 Button(chooseTitle, action: choose)
                     .accessibilityLabel(chooseFile)
                     .accessibilityInputLabels([Text(verbatim: chooseTitle), Text(verbatim: chooseFile)])
+                    .takesSearchFocus()
                 if !path.isEmpty {
                     Button(String(bradipo: "\(setting.title()), remove the file"), systemImage: "minus.circle") {
                         path = ""
@@ -450,6 +522,7 @@ private struct ShortcutRow: View {
             // one. A longer name is cut short.
             .frame(maxWidth: 300)
             .fixedSize()
+            .takesSearchFocus()
         } label: {
             RowLabel(setting, detail: isMissing ? String(bradipo: "The shortcut is missing.") : nil)
         }
@@ -581,6 +654,7 @@ private struct DurationPicker: View {
                 }
                 .labelsHidden()
                 .fixedSize()
+                .takesSearchFocus()
             }
             // A row's title and the space around the rows don't take the keyboard, so a click there would
             // leave the fields editing. A click on the units, between the fields or on this pop-up keeps editing.
@@ -722,6 +796,7 @@ private struct ShortBreakCount: View {
                 .multilineTextAlignment(.trailing)
                 .frame(width: 56)
                 .focused($editing)
+                .takesSearchFocus(typing: true)
                 // Ending the edit makes the field show the saved count after an entry such as 0.
                 .onSubmit { editing = false }
             Stepper(Setting.longBreakFrequency.title(), value: count, in: 1...Int.max).labelsHidden()
@@ -738,7 +813,6 @@ private struct WorkingWeek: View {
     let apply: () -> Void
     @AppStorage(DefaultsKey.workingHours) private var week = WorkingHours.default
     @Environment(\.calendar) private var calendar
-    private var weekdays: [Int] { (0..<7).map { (calendar.firstWeekday - 1 + $0) % 7 + 1 } }
 
     var body: some View {
         // The title watches the hours for the whole week, as a modifier on the week would go to each of its rows.
@@ -749,7 +823,7 @@ private struct WorkingWeek: View {
         // the language starts a row with one, as in Italian's "Lunedì", but not in a sentence.
         let names = calendar.weekdayNames()
         let titles = calendar.weekdayNames(context: .listItem)
-        ForEach(weekdays, id: \.self) { weekday in
+        ForEach(calendar.weekdaysInOrder, id: \.self) { weekday in
             LabeledContent {
                 blocks(on: weekday, named: names[weekday - 1])
             } label: {
@@ -757,6 +831,7 @@ private struct WorkingWeek: View {
             }
             .labelStyle(.iconOnly)
             .buttonStyle(.borderless)
+            .containerValue(\.weekday, weekday)
         }
     }
 
@@ -770,7 +845,7 @@ private struct WorkingWeek: View {
         .help(String(bradipo: "Add hours"))
         if blocks.isEmpty {
             Text(String(bradipo: "Day off")).rowTextStyle(.secondary)
-            add
+            add.takesSearchFocus(weekday: weekday)
         } else {
             // Columns keep the remove buttons in line, as only the last block has an add button beside it, and put
             // a block's detail under its times.
@@ -781,8 +856,10 @@ private struct WorkingWeek: View {
                     // the same hours, and stays the same while its times change.
                     let number = index + 1
                     GridRow {
-                        TimeOfDayPicker(title: String(bradipo: "\(day), block \(number: number), start"),
-                                        minutes: time(\.start, of: index, on: weekday))
+                        let start = TimeOfDayPicker(title: String(bradipo: "\(day), block \(number: number), start"),
+                                                    minutes: time(\.start, of: index, on: weekday))
+                        // A search for the day goes to its first time.
+                        if index == 0 { start.takesSearchFocus(weekday: weekday, typing: true) } else { start }
                         Text(String(bradipo: "to")).rowTextStyle(.secondary)
                         TimeOfDayPicker(title: String(bradipo: "\(day), block \(number: number), end"),
                                         minutes: time(\.end, of: index, on: weekday))
@@ -906,6 +983,7 @@ private struct BannerReset: View {
     var body: some View {
         LabeledContent {
             Button(String(bradipo: "Reset on All Displays"), action: host.overlay.resetBanners)
+                .takesSearchFocus()
                 .disabled(!canReset)
         } label: {
             RowLabel(.bannerPlacement)
@@ -946,6 +1024,7 @@ private struct PhrasesEditor: View {
                 // Typing back the original phrases leaves nothing saved, so they go on following the app's language.
                 .onChange(of: saved) { DefaultsKey.forgetDefaultPhrases(for: kind) }
                 .font(.body)
+                .takesSearchFocus(typing: true)
                 .accessibilityLabel(setting.title())
                 // An editor without a phrase shows what the banner says then, as a field's placeholder does. Blank
                 // lines left over from deleting the phrases don't hide it, since they aren't phrases either.
@@ -991,6 +1070,7 @@ private struct AccentPicker: View {
                 if let color = BreakAccent(color: NSColor(color)) { accent = color }
             }, supportsOpacity: false)
             .labelsHidden()
+            .takesSearchFocus()
             // Choosing another section takes the well out of the window. Closing Settings leaves it there, so the
             // window closes the panel itself.
             .onDisappear(perform: NSColorPanel.closeIfCreated)
@@ -1022,6 +1102,7 @@ private struct GlowSlider: View {
             .labelsHidden()
             .accessibilityValue(percent)
             .frame(width: 150)
+            .takesSearchFocus()
             percent
                 .monospacedDigit()
                 .frame(width: 40, alignment: .trailing)
@@ -1081,6 +1162,7 @@ private struct AppList: View {
             // what the button shows, which is what Voice Control expects to be told to click.
             Button(String(bradipo: "Add App…"), action: add)
                 .accessibilityLabel(String(bradipo: "Add App to \(setting.title())"))
+                .takesSearchFocus()
         } label: {
             RowLabel(setting)
         }
@@ -1172,6 +1254,7 @@ private struct LoginToggle: View {
             RowLabel(.launchAtLogin,
                      detail: login.status == .requiresApproval ? String(bradipo: "Approve in System Settings…") : nil)
         }
+        .takesSearchFocus()
         .onAppear(perform: login.refresh)
         .onReceive(windowFocus) { _ in login.refresh() }
     }
@@ -1188,6 +1271,7 @@ private struct MenuBarCountdownPicker: View {
             }
             .labelsHidden()
             .fixedSize()
+            .takesSearchFocus()
         } label: {
             RowLabel(.menuBarCountdown)
         }
@@ -1289,6 +1373,7 @@ private struct RestoreDefaults: View {
     var body: some View {
         LabeledContent {
             Button(String(bradipo: "Restore Defaults")) { confirming = true }
+                .takesSearchFocus()
                 .disabled(!hasSavedChanges && !host.login.isRegistered)
                 .alert(String(bradipo: "Restore all settings to their defaults?"), isPresented: $confirming) {
                     Button(String(bradipo: "Cancel"), role: .cancel) {}

@@ -1,4 +1,4 @@
-import BradipoCore
+@testable import BradipoCore
 import Foundation
 import Testing
 
@@ -284,6 +284,169 @@ private func highlights(of query: String, in title: String) -> [String]? {
     // The hours of a day come in blocks. A keyword is found by any part of it, so the singular finds them too.
     #expect(SettingsSearch.results(for: "blocks").settings.map(\.place.setting) == [.workingHours])
     #expect(SettingsSearch.results(for: "block").settings.map(\.place.setting) == [.workingHours])
+}
+
+@Test func aSearchForADayPointsAtItsRowOfHours() {
+    // A long week can leave Sunday's row out of sight below the others, so the result says which row was meant.
+    let hours = SettingsSearch.Place(section: .workingHours, setting: .workingHours, weekday: 1)
+    #expect(SettingsSearch.results(for: "sunday").preview == hours)
+    #expect(SettingsSearch.results(for: "sun").preview == hours)
+    // The other words can be in the title. "wed" starts Wednesday, the fourth day from Sunday.
+    #expect(SettingsSearch.results(for: "hours wed").settings.map(\.place.weekday) == [4])
+    // Or in a keyword that names no day, such as "time".
+    #expect(SettingsSearch.results(for: "time sunday").settings.map(\.place.weekday) == [1])
+    // "tu" is also inside "Saturday", but it starts only Tuesday's name.
+    #expect(SettingsSearch.results(for: "tu").settings.first { $0.place.setting == .workingHours }?.place.weekday == 3)
+}
+
+@Test func aSearchForTheWorkingHoursThemselvesPointsAtNoDay() {
+    let hours = SettingsSearch.Place(section: .workingHours, setting: .workingHours)
+    // "day" ends every day's name, but also starts "Days and hours", which is what it finds first.
+    let day = SettingsSearch.results(for: "day").settings.first { $0.place.setting == .workingHours }
+    #expect(day?.place == hours)
+    // A keyword that isn't a day's name points at the hours as a whole too.
+    #expect(SettingsSearch.results(for: "weekends").preview == hours)
+}
+
+@Test func anItalianSearchPointsAtTheDayItNames() {
+    // The rows are named in Italian, so that's the name someone types.
+    #expect(SettingsSearch.results(for: "domenica", in: Locale(identifier: "it_IT")).preview?.weekday == 1)
+}
+
+@Test func aSearchForADayPointsAtItWhereTheDaysNamesShareAWord() {
+    // Every Hebrew day's name starts with "יום", day, so only the word after it tells them apart: "יום שני" is
+    // Monday.
+    #expect(SettingsSearch.results(for: "יום שני", in: Locale(identifier: "he")).preview
+        == SettingsSearch.Place(section: .workingHours, setting: .workingHours, weekday: 2))
+    // Vietnamese starts six of the names with "Thứ". "Ba", typed without accents, also starts "Bảy", but "Thứ Ba" is
+    // the whole name of Tuesday, and "Thứ Bảy" of Saturday.
+    let vietnamese = Locale(identifier: "vi")
+    #expect(SettingsSearch.results(for: "Thứ Ba", in: vietnamese).preview
+        == SettingsSearch.Place(section: .workingHours, setting: .workingHours, weekday: 3))
+    #expect(SettingsSearch.results(for: "Thứ Bảy", in: vietnamese).preview
+        == SettingsSearch.Place(section: .workingHours, setting: .workingHours, weekday: 7))
+}
+
+@Test func aHebrewWordThatStartsEveryDaysNamePointsAtNoDay() {
+    // Every Hebrew day's name starts with "יום", day, so the word alone doesn't say which day. It finds the hours as a
+    // whole rather than Sunday's row, the first.
+    let hebrew = Locale(identifier: "he")
+    let hours = SettingsSearch.Place(section: .workingHours, setting: .workingHours)
+    #expect(SettingsSearch.results(for: "יום", in: hebrew).settings.first { $0.place.setting == .workingHours }?.place
+        == hours)
+    // "יום חופשי", Day off, is a keyword of the hours. Its second word is in no day's name, which leaves "יום".
+    #expect(SettingsSearch.results(for: "יום חופשי", in: hebrew).settings.first { $0.place.setting == .workingHours }?
+        .place == hours)
+}
+
+@Test func aChineseWordThatStartsEveryDaysNamePointsAtNoDay() {
+    // Every Chinese day's name starts with "星期", week, as Sunday's "星期日" does, so the word alone doesn't say which
+    // day.
+    let chinese = Locale(identifier: "zh-Hans")
+    #expect(SettingsSearch.results(for: "星期", in: chinese).settings.first { $0.place.setting == .workingHours }?.place
+        == SettingsSearch.Place(section: .workingHours, setting: .workingHours))
+}
+
+@Test func aFilipinoWordInsideADaysNamePointsAtNoDay() {
+    // "Mga araw ng trabaho", Weekdays, is a keyword of the hours. Of its words, only "ng" is in a day's name, inside
+    // Sunday's "Linggo" rather than at the start of a word, so it doesn't name the day.
+    let filipino = Locale(identifier: "fil")
+    #expect(SettingsSearch.results(for: "Mga araw ng trabaho", in: filipino).settings
+        .first { $0.place.setting == .workingHours }?.place
+        == SettingsSearch.Place(section: .workingHours, setting: .workingHours))
+}
+
+@Test func aFilipinoSearchForADaysHoursPointsAtThatDay() {
+    // "oras ng Martes" is Tuesday's hours. "ng", of, is also inside Sunday's "Linggo", so no one day's name has both
+    // words, but "Martes" is Tuesday's whole name. Pointing at the hours as a whole would have Return put the keyboard
+    // on Monday, the first day with hours, and what's typed next change Monday's hours.
+    #expect(SettingsSearch.results(for: "oras ng Martes", in: Locale(identifier: "fil")).preview
+        == SettingsSearch.Place(section: .workingHours, setting: .workingHours, weekday: 3))
+}
+
+@Test func aDaysWholeNamePointsAtThatDayWhateverTheWordsAroundIt() {
+    // "on" is inside "Monday", so no one day's name has both "on" and "tuesday", but "tuesday" is a day's whole name.
+    #expect(SettingsSearch.results(for: "hours on tuesday").preview
+        == SettingsSearch.Place(section: .workingHours, setting: .workingHours, weekday: 3))
+    // Two days' names don't say which of them is meant, so the search points at the hours as a whole.
+    #expect(SettingsSearch.results(for: "monday tuesday").preview
+        == SettingsSearch.Place(section: .workingHours, setting: .workingHours))
+}
+
+@Test func aSearchThatNamesTwoDaysPointsAtNoDay() {
+    let hours = SettingsSearch.Place(section: .workingHours, setting: .workingHours)
+    // Turkish "Pazar" is Sunday's whole name, and also starts Monday's, "Pazartesi". With both names in the search,
+    // Monday is the only day whose name has a word starting with each word, but the search names Sunday as much as
+    // Monday, so it points at the hours as a whole.
+    #expect(SettingsSearch.results(for: "Pazar Pazartesi", in: Locale(identifier: "tr")).preview == hours)
+    // Vietnamese "Thứ Tư Thứ Bay" names Wednesday, "Thứ Tư", and Saturday, "Thứ Bảy", typed without the accent of
+    // "Bảy". It names no one day either. Pointing at Wednesday, the only name typed with all its accents, would have
+    // Return put the keyboard on Wednesday's hours, and what's typed next change them.
+    let vietnamese = Locale(identifier: "vi")
+    #expect(SettingsSearch.results(for: "Thứ Tư Thứ Bay", in: vietnamese).preview == hours)
+    // A word can keep some of its accents and not others: "Thư" has the horn of Saturday's "Thứ" but not its acute.
+    // Accents don't count in a name, as in a title, so this names Saturday as much as Wednesday.
+    #expect(SettingsSearch.results(for: "Thứ Tư Thư Bảy", in: vietnamese).preview == hours)
+    // Likewise, Czech "uterý" is Tuesday's "úterý" with only its last accent, after Monday's "pondělí".
+    #expect(SettingsSearch.results(for: "pondělí uterý", in: Locale(identifier: "cs")).preview == hours)
+}
+
+@Test func aVietnameseDayTypedWithSomeOfItsAccentsIsThatDay() {
+    // "Thứ Bay" is Saturday's "Thứ Bảy" with the accents of "Thứ" but not of "Bảy". Accents don't count in a name, as
+    // in a title, so it's still Saturday.
+    #expect(SettingsSearch.results(for: "Thứ Bay", in: Locale(identifier: "vi")).preview
+        == SettingsSearch.Place(section: .workingHours, setting: .workingHours, weekday: 7))
+}
+
+@Test func aPersianDayTypedWithASpaceBetweenItsPartsIsThatDay() {
+    // Persian writes Tuesday as one word, "سه‌شنبه", with a zero-width non-joiner between its parts, but it's often
+    // typed "سه شنبه", with a space. Its last word is Saturday's whole name, "شنبه". Pointing at Saturday would have
+    // Return put the keyboard on Saturday's hours, and what's typed next change them.
+    let persian = Locale(identifier: "fa")
+    func place(_ query: String) -> SettingsSearch.Place? { SettingsSearch.results(for: query, in: persian).preview }
+    func hours(_ weekday: Int? = nil) -> SettingsSearch.Place {
+        SettingsSearch.Place(section: .workingHours, setting: .workingHours, weekday: weekday)
+    }
+    #expect(place("سه شنبه") == hours(3))
+    // Thursday, "پنجشنبه", is written as one word with no non-joiner, and is often typed with a space too.
+    #expect(place("پنج شنبه") == hours(5))
+    // Alone, "شنبه" is still Saturday, and Tuesday typed with its non-joiner is still Tuesday.
+    #expect(place("شنبه") == hours(7))
+    #expect(place("سه\u{200C}شنبه") == hours(3))
+    // Saturday's name followed by Tuesday's names two days, so no one day.
+    #expect(place("شنبه سه شنبه") == hours())
+}
+
+@Test func aSearchForEachDaysNamePointsAtThatDayInEveryLanguage() throws {
+    // Other languages can share words between the names, or have one name inside another, as Persian's Saturday,
+    // "شنبه", is inside each name from Sunday to Thursday.
+    for language in try languages() {
+        let locale = Locale(identifier: language)
+        // As in the settings window, one search resolves the language's labels for every query.
+        let search = SettingsSearch(in: locale)
+        for (index, name) in Calendar.current.weekdayNames(in: locale).enumerated() {
+            let hours = search.results(for: name).settings.first { $0.place.setting == .workingHours }
+            #expect(hours?.place == SettingsSearch.Place(section: .workingHours, setting: .workingHours, weekday: index + 1),
+                    "\(language): \(name)")
+        }
+    }
+}
+
+@Test func theHoursOwnWordsPointAtNoDayInEveryLanguage() throws {
+    // The title and the keywords other than the days' names, such as "Weekdays", are for the hours as a whole, also
+    // where one of their words is in a day's name.
+    for language in try languages() {
+        let locale = Locale(identifier: language)
+        let search = SettingsSearch(in: locale)
+        let names = Calendar.current.weekdayNames(in: locale)
+        let words = [Setting.workingHours.title(in: locale)]
+            + Setting.workingHours.keywords(in: locale).filter { !names.contains($0) }
+        for query in words {
+            let hours = search.results(for: query).settings.first { $0.place.setting == .workingHours }
+            #expect(hours?.place == SettingsSearch.Place(section: .workingHours, setting: .workingHours),
+                    "\(language): \(query)")
+        }
+    }
 }
 
 @Test func searchFindsTheMenuBarCountdownByTheIconThatReplacesIt() {
