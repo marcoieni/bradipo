@@ -168,13 +168,13 @@ public struct BreakHistory: Equatable, Sendable {
     /// Adds `entry`, and leaves out the entries that started more than `retention` before `date`, the moment of the
     /// change, `entry` too, such as time away that began that long before the return. Those that start after `date`,
     /// as after the clock was set back, stay. A change while the clock is set far ahead leaves out what it would
-    /// leave out at that time. Past `maximumEntryCount`, the entries added earliest are left out, whatever their dates.
+    /// leave out at that time. Past `maximumEntryCount`, the entries added earliest are left out, whatever their dates,
+    /// also when `entry` is, so that a history with more, such as one that another version saved, comes back to it.
     public mutating func add(_ entry: Entry, at date: Date) {
         let cutoff = date.addingTimeInterval(-Self.retention)
         entries.removeAll { $0.start < cutoff }
         // Not `entry.start >= cutoff`: `Date`'s `>=` is new in macOS 27.2, and CI tests on an older macOS.
-        guard !(entry.start < cutoff) else { return }
-        entries.append(entry)
+        if !(entry.start < cutoff) { entries.append(entry) }
         entries.removeFirst(max(0, entries.count - Self.maximumEntryCount))
     }
 

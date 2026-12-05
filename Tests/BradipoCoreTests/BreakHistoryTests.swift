@@ -475,6 +475,25 @@ private func shortBreak(_ start: String, _ end: String, ended: BreakEnd) -> Entr
     #expect(history.entries.last == new)
 }
 
+@Test func anEntryThatIsNotAddedStillBringsAHistoryWithMoreThanTheMostBackToIt() {
+    // 3 more breaks than the history keeps, as another version could have saved, one every 2 seconds, all within the
+    // last 90 days.
+    let first = moment("2026-11-30T09:00:00Z")
+    let tooMany = (0..<BreakHistory.maximumEntryCount + 3).map { index in
+        let start = first.addingTimeInterval(Double(index) * 2)
+        return Entry(start: start, end: start.addingTimeInterval(1),
+                     outcome: .break(.short, started: .due, ended: .ranFullLength))
+    }
+    var history = BreakHistory(entries: tooMany)
+    // Time away that began 92 days before the return, so it isn't added.
+    history.add(Entry(start: moment("2026-08-31T09:00:00Z"), end: moment("2026-12-01T09:00:00Z"),
+                      outcome: .timeAwayCountedAsLongBreak),
+                at: moment("2026-12-01T09:00:00Z"))
+    #expect(history.entries.count == BreakHistory.maximumEntryCount)
+    #expect(history.entries.first == tooMany[3])
+    #expect(history.entries.last == tooMany.last)
+}
+
 // MARK: - Saving
 
 @Test func theHistoryReadsBackWhatItSaved() {
