@@ -83,22 +83,55 @@ public struct BreakTimer: Sendable {
     private func snoozeLength(for length: TimeInterval) -> TimeInterval? {
         outsideWorkingHours ? nil : min(length, workDuration)
     }
-    /// The lengths that the banner and the menu offer to snooze a break for, shortest first: `snoozeLength`, and the
-    /// presets that are no longer than the work interval, which is as long as a snooze lasts. There's none outside
-    /// working hours, where no snooze has a length.
+    /// The lengths that the banner and the menu offer to snooze a break for, shortest first.
+    ///
+    /// During a break, they're `snoozeLength` and the presets that are no longer than the work interval, which is as
+    /// long as a snooze lasts. There's none outside working hours, where no snooze has a length.
+    ///
+    /// Between breaks, there are some only in the minute before a break, while the countdown runs down to it (see
+    /// `isBreakNear`), and only those longer than that minute: however much of the minute is left, the break then
+    /// comes later than it would have. A shorter one, such as the 20 seconds of a snooze length set that short, could
+    /// bring it sooner. A work interval of a minute or less leaves none, as no snooze lasts longer than the interval.
     public var snoozeChoices: [TimeInterval] {
-        guard let snoozeLength else { return [] }
-        return Set(Self.snoozePresets.filter { $0 <= workDuration } + [snoozeLength]).sorted()
+        guard let snoozeLength, phase == .resting || isBreakNear else { return [] }
+        let lengths = Set(Self.snoozePresets.filter { $0 <= workDuration } + [snoozeLength])
+        return lengths.filter { phase == .resting || $0 > Self.snoozeLead }.sorted()
     }
-    /// Whether there's a choice of snooze lengths: one besides `snoozeLength`, for the arrow on the banner's snooze
-    /// button and the item below the menu's snooze action to offer. A work interval shorter than every other preset
-    /// leaves none.
-    public var hasSnoozeChoice: Bool { snoozeChoices.count > 1 }
-    /// Whether the work countdown is running down to a break of the kind that was snoozed, which is next. A countdown
-    /// that starts over, as after time away, ends the snooze, and so does a break that starts.
+    /// Whether `snoozeChoices` has a length besides `snoozeLength`, for the arrow on the banner's snooze button and the
+    /// item below the menu's snooze action to offer. A work interval shorter than every other preset leaves none.
+    ///
+    /// Before a break, a snooze length of a minute or less isn't among them, and the menu has no snooze action for it
+    /// (see `canSnooze`), so the item offers the longer lengths alone.
+    public var hasSnoozeChoice: Bool { snoozeChoices.contains { $0 != snoozeLength } }
+    /// Whether the work countdown is running down to a break of the kind that was snoozed, which is next, whether it
+    /// was snoozed as it ran or before it started. A countdown that starts over, as after time away, ends the snooze,
+    /// and so does a break that starts.
     public private(set) var isSnoozed = false
-    /// Whether the menu and the banner offer to snooze, which they do during a break.
-    public var canSnooze: Bool { phase == .resting }
+    /// Whether the menu offers to snooze the break for `snoozeLength`, as its snooze action and the `snooze-break` link
+    /// do, and the banner's snooze button during a break.
+    ///
+    /// It does during a break. Between breaks, it does in the minute before one, while the countdown runs down to it,
+    /// as an alarm can be snoozed before it rings, if the snooze length is among the `snoozeChoices` then, which are
+    /// longer than that minute. `hasSnoozeChoice` says whether the menu offers other lengths, which it can do also
+    /// when it doesn't offer this one.
+    public var canSnooze: Bool {
+        phase == .resting || snoozeLength.map { snoozeChoices.contains($0) } ?? false
+    }
+    /// Whether the countdown is running down to a break that's at most a minute away: in the minute in which "Near and
+    /// during breaks" brings the countdown into the menu bar, and in which the menu offers to snooze the break before
+    /// it starts.
+    ///
+    /// A countdown that stands still isn't, however little it has left: while reminders are paused by hand, while
+    /// the Mac is away, and outside working hours, where the countdown waits at its full length anyway. Neither is a
+    /// break that's due and that a meeting or an app in front holds. It waits for them already, and starts as soon as
+    /// they let it. A snooze would put it off only if they let it go within the snooze, which nobody can tell, while
+    /// the menu would call it snoozed all the same.
+    private var isBreakNear: Bool {
+        phase == .working && pauseReason == nil && remainingSeconds <= MenuBarCountdown.nearBreaksLead
+    }
+    /// How close a break is when the menu starts to offer to snooze it, in seconds, which a snooze before a break has to
+    /// be longer than, so that it can only put the break off.
+    private static let snoozeLead = TimeInterval(MenuBarCountdown.nearBreaksLead)
     public var remainingSeconds: Int { Int(ceil(remaining)) }
     public var formattedRemainingTime: String {
         Self.formatted(seconds: remainingSeconds, duration: activeBreak?.duration ?? workDuration)
@@ -397,31 +430,52 @@ public struct BreakTimer: Sendable {
         pauseReason == nil ? max(0, remaining - max(0, now - lastTick)) : remaining
     }
 
-    /// Ends the break, and once `snoozeLength` has gone by, a break of the same kind starts at its full length. A
+    /// Puts the break off: once `snoozeLength` has gone by, a break of the same kind starts at its full length. A
     /// `length`, of at least a second, snoozes it for that long instead, though no longer than the work interval
-    /// either. It's a new break, so the banner can pick another phrase for it. A break that has run out by `now` is
-    /// left for the next tick to finish, as it would have been without the snooze, such as for a click that lands just
-    /// before that tick. Does nothing between breaks.
+    /// either. Like stopping a break, it reports no transition, as a snooze plays no sound.
+    ///
+    /// During a break, it ends the break, and the one that comes is a new break, so the banner can pick another phrase
+    /// for it. A break that has run out by `now` is left for the next tick to finish, as it would have been without the
+    /// snooze, such as for a click that lands just before that tick.
+    ///
+    /// Between breaks, it puts off the break that's next before it starts, as an alarm can be snoozed before it rings,
+    /// but only in the minute before that break, while the countdown runs down to it, as the menu offers it then (see
+    /// `canSnooze`). The break comes once the snooze has gone by from `now`, rather than when the countdown would have
+    /// run out. Nothing starts or ends, so no script runs. A snooze that isn't longer than that minute does nothing,
+    /// as it could bring the break sooner, and any snooze does nothing at other times between breaks, such as while the
+    /// countdown stands still or with the break further away. So no snooze can cut short the countdown that the end of
+    /// a break starts, such as for a click on the banner that lands just after it: no snooze outlasts that countdown's
+    /// full work interval. The minute is as the last tick found it, so a click that lands after the countdown has run
+    /// out, before the tick that would start the break, still puts off the break that hasn't started.
     ///
     /// The break isn't counted toward the cycle, so it's the same kind of break that comes next, also a long one that
     /// was taken while a short one was next, unless a change to `shortBreaksBeforeLongBreak` during the break or the
-    /// snooze makes the other kind due. While long breaks are off, the break that comes is short. Turning them on
-    /// again, during the break or the snooze, starts a new cycle, so a short break comes then too.
+    /// snooze makes the other kind due. A break snoozed before it starts was never counted, so there's nothing to
+    /// undo. While long breaks are off, the break that comes is short. Turning them on again, during the break or the
+    /// snooze, starts a new cycle, so a short break comes then too.
     ///
     /// The countdown to it is the work countdown, so it's held as that is: by a pause, by a meeting or an app in front
     /// once it runs out, and it starts over at the full work interval after time away or at the end of working hours,
     /// with that kind of break still next. A snoozed long break is next like any other, so time away that counts as
-    /// the long break (see `tick`) starts a new cycle instead. Like stopping a break, it reports no transition, as a
-    /// snooze plays no sound.
+    /// the long break (see `tick`) starts a new cycle instead.
     ///
-    /// Outside working hours, as the last tick found them, there's no `snoozeLength`. The break isn't counted then
-    /// either, but no snooze starts: the work countdown is at its full length, which is what a click that lands just
-    /// as the hours begin, before the tick that would find them, gets too.
+    /// Outside working hours, as the last tick found them, there's no `snoozeLength`. A break that's running then
+    /// isn't counted either, but no snooze starts: the work countdown is at its full length, which is what a click that
+    /// lands just as the hours begin, before the tick that would find them, gets too. Between breaks, the countdown
+    /// waits at its full length then, and isn't snoozed.
     public mutating func snoozeBreak(for length: TimeInterval? = nil, at now: TimeInterval) {
         // Not a number isn't at least a second either.
         precondition(length.map { $0 >= 1 } ?? true)
-        guard canSnooze, let snoozed = activeBreak, breakLeft(at: now) > 0 else { return }
         let snooze = snoozeLength(for: length ?? snoozeDuration)
+        guard let snoozed = activeBreak else {
+            // A break that hasn't started was never counted, so there's no count to undo.
+            guard isBreakNear, let snooze, snooze > Self.snoozeLead else { return }
+            remaining = snooze
+            lastTick = now
+            isSnoozed = true
+            return
+        }
+        guard breakLeft(at: now) > 0 else { return }
         activeBreak = nil
         // Starting the break counted it, so this undoes that. A long break started a new cycle, so the count goes back
         // to where the long break ended the one before, and raising `shortBreaksBeforeLongBreak` since then can make a

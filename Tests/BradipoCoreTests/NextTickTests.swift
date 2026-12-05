@@ -116,6 +116,16 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
     #expect(timeUntilNextTick(of: timer, countdown: .nearBreaks) == 60)
 }
 
+@Test func nearBreaksABreakSnoozedBeforeItStartsSleepsUntilTheCountdownComesInAgain() {
+    var timer = workInterval(left: 45)
+    #expect(MenuBarCountdown.nearBreaks.isShown(for: timer))
+    timer.snoozeBreak(at: 20 * 60 - 45)
+    // The break is 2 minutes away now, so the countdown leaves the menu bar, and comes back in after the first of
+    // them, for the minute in which the break can be snoozed again.
+    #expect(!MenuBarCountdown.nearBreaks.isShown(for: timer))
+    #expect(timeUntilNextTick(of: timer, countdown: .nearBreaks) == 60)
+}
+
 @Test func neverABreakThatAMeetingHoldsRechecksEverySecond() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.tick(at: 20 * 60, activity: .meeting)

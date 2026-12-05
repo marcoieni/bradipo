@@ -603,6 +603,45 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
     #expect(text(timer).snoozeActionSubtitle == "Back in 5 min")
 }
 
+@Test func beforeABreakTheSnoozeActionSaysWhenItStarts() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60, now: 0)
+    timer.tick(at: 20 * 60 - 45, activity: .active)
+    // The break hasn't started, so it can't be back.
+    #expect(text(timer).snoozeActionTitle == "Snooze Short Break")
+    #expect(text(timer).snoozeActionSubtitle == "Starts in 2 min")
+}
+
+@Test func beforeALongBreakTheSnoozeActionsAreForIt() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 1,
+                           snoozeDuration: 2 * 60, now: 0)
+    // Stopping the cycle's one short break still counts it, so a long break is next.
+    timer.startBreak(at: 0, activity: .active)
+    timer.endBreak(at: 5)
+    timer.tick(at: 5 + 20 * 60 - 45, activity: .active)
+    // The actions name the break that's next, which is the one they put off.
+    #expect(text(timer).snoozeActionTitle == "Snooze Long Break")
+    #expect(text(timer).snoozeChoicesTitle == "Snooze Long Break For")
+    #expect(text(timer).snoozeActionSubtitle == "Starts in 2 min")
+}
+
+@Test func aBreakSnoozedBeforeItStartsIsWhatTheMenuAndTheTooltipSay() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60, now: 0)
+    timer.tick(at: 20 * 60 - 45, activity: .active)
+    #expect(text(timer).statusLine == "Until short break")
+    timer.snoozeBreak(at: 20 * 60 - 45)
+    // As after a snooze during a break, the status says the break is snoozed, which the menu shows in a row of its
+    // own.
+    #expect(text(timer).statusLine == "Short break snoozed")
+    #expect(text(timer).toolTip == "bradipo · Short break snoozed")
+    #expect(text(timer).accessibilityLabel == "bradipo, Short break snoozed, 2 minutes remaining")
+}
+
+@Test func anItalianSnoozeActionSaysWhenABreakThatHasntStartedStarts() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60, now: 0)
+    timer.tick(at: 20 * 60 - 45, activity: .active)
+    #expect(italianText(timer).snoozeActionSubtitle == "Inizia tra 2 min")
+}
+
 @Test func outsideWorkingHoursTheSnoozeActionSaysTheBreakWaitsForThem() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.startBreak(at: 0, activity: .active)

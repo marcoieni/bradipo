@@ -40,6 +40,7 @@
 "Snooze Short Break" = "短い休憩を延期";
 "Snooze Long Break" = "長い休憩を延期";
 "Back in %@" = "%@後に再開";
+"Starts in %@" = "%@後に開始";
 "Waits for working hours" = "勤務時間まで待機";
 "Snooze Short Break For" = "短い休憩の延期時間";
 "Snooze Long Break For" = "長い休憩の延期時間";

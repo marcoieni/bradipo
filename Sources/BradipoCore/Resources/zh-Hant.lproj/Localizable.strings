@@ -40,6 +40,7 @@
 "Snooze Short Break" = "延後短休息";
 "Snooze Long Break" = "延後長休息";
 "Back in %@" = "%@後恢復";
+"Starts in %@" = "%@後開始";
 "Waits for working hours" = "等到工作時間開始";
 "Snooze Short Break For" = "短休息延後時間";
 "Snooze Long Break For" = "長休息延後時間";

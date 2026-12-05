@@ -40,6 +40,7 @@
 "Snooze Short Break" = "Rövid szünet elhalasztása";
 "Snooze Long Break" = "Hosszú szünet elhalasztása";
 "Back in %@" = "Újra esedékes ennyi idő múlva: %@";
+"Starts in %@" = "Ennyi idő múlva kezdődik: %@";
 "Waits for working hours" = "A munkaidő kezdetére vár";
 "Snooze Short Break For" = "Rövid szünet elhalasztása ennyivel";
 "Snooze Long Break For" = "Hosszú szünet elhalasztása ennyivel";

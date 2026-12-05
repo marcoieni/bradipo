@@ -40,6 +40,7 @@
 "Snooze Short Break" = "ছোট বিরতি পিছিয়ে দিন";
 "Snooze Long Break" = "দীর্ঘ বিরতি পিছিয়ে দিন";
 "Back in %@" = "%@ পরে আবার শুরু";
+"Starts in %@" = "%@ পরে শুরু হবে";
 "Waits for working hours" = "কাজের সময় শুরু হলে ফিরবে";
 "Snooze Short Break For" = "ছোট বিরতি যতক্ষণ পেছাবেন";
 "Snooze Long Break For" = "দীর্ঘ বিরতি যতক্ষণ পেছাবেন";

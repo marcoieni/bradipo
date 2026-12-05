@@ -406,11 +406,34 @@ private var paused: BreakTimer {
     #expect(RemoteCommand.snoozeBreak.action(for: resting) == .snoozeBreak)
 }
 
-@Test func snoozeBreakWhileWorkingDoesNothing() {
-    // There's no break to snooze, and the menu doesn't offer to.
+@Test func snoozeBreakMoreThanAMinuteBeforeABreakDoesNothing() {
+    // The break is 20 minutes away, and the menu doesn't offer to snooze it yet.
     #expect(RemoteCommand.snoozeBreak.action(for: working) == nil)
-    // A snooze that's running is no break either.
+    // A snooze that's running is no break either, and the break it puts off is 2 minutes away.
     var snoozed = resting
     snoozed.snoozeBreak(at: 1)
     #expect(RemoteCommand.snoozeBreak.action(for: snoozed) == nil)
+}
+
+@Test func snoozeBreakSnoozesABreakInTheMinuteBeforeItStarts() {
+    var timer = working
+    timer.tick(at: 20 * 60 - 45, activity: .active)
+    // The menu offers the snooze action then, which snoozes for the 2 minutes set, as the link does.
+    #expect(RemoteCommand.snoozeBreak.action(for: timer) == .snoozeBreak)
+}
+
+@Test func snoozeBreakBeforeABreakDoesNothingWithASnoozeLengthOfAMinuteOrLess() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 20, now: 0)
+    timer.tick(at: 20 * 60 - 45, activity: .active)
+    // Snoozing for 20 seconds would bring the break 25 seconds sooner, so the menu offers only longer lengths, in
+    // the list that the link can't choose from.
+    #expect(RemoteCommand.snoozeBreak.action(for: timer) == nil)
+}
+
+@Test func snoozeBreakWhilePausedNearABreakDoesNothing() {
+    var timer = working
+    timer.tick(at: 20 * 60 - 45, activity: .active)
+    timer.setManuallyPaused(true, at: 20 * 60 - 45)
+    // The countdown stands still, so it isn't running down to a break, however little it has left.
+    #expect(RemoteCommand.snoozeBreak.action(for: timer) == nil)
 }

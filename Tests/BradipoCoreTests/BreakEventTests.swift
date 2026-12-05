@@ -77,6 +77,16 @@ private extension BreakTimer {
     #expect(timer.event { $0.tick(at: 32, activity: .active) } == .started(.short))
 }
 
+@Test func aBreakSnoozedBeforeItStartsNeitherStartsNorEnds() {
+    var timer = BreakTimer(workDuration: 120, breakDuration: 5, snoozeDuration: 120, now: 0)
+    timer.tick(at: 70, activity: .active)
+    // No break was running, so none ends, and the end script doesn't run for a break that never started.
+    #expect(timer.event { $0.snoozeBreak(at: 70) } == nil)
+    #expect(timer.event { $0.tick(at: 120, activity: .active) } == nil)
+    // The break starts once, when the snooze is over, which is when the start script runs.
+    #expect(timer.event { $0.tick(at: 190, activity: .active) } == .started(.short))
+}
+
 @Test func aSnoozeThatTheTimerTurnsDownEndsNothing() {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 20, activity: .active)

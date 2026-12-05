@@ -30,14 +30,16 @@ public struct StatusText: Sendable {
     /// What the item that takes a long break while a short one is next says under its title: "Starts a new cycle", or
     /// what keeps it from starting one, as for `breakActionSubtitle`.
     public let longBreakActionSubtitle: String
-    /// "Snooze Short Break" or "Snooze Long Break", for the item that snoozes the break that's running. The menu shows
-    /// it only during a break.
+    /// "Snooze Short Break" or "Snooze Long Break", for the item that snoozes the break that's running, or the one
+    /// that's next in the minute before it starts. The menu shows it only then, as `BreakTimer.canSnooze` says.
     public let snoozeActionTitle: String
-    /// When a break of the kind that's snoozed comes, such as "Back in 2 min". Outside working hours it waits for
-    /// them, which the subtitle says instead.
+    /// When a break of the kind that's snoozed comes, such as "Back in 2 min" during a break, or "Starts in 2 min" for
+    /// one that hasn't started yet. Outside working hours a break that's snoozed waits for them, which the subtitle
+    /// says instead. No break comes due then, so none is near enough to snooze before it starts.
     public let snoozeActionSubtitle: String
-    /// "Snooze Short Break For" or "Snooze Long Break For", for the item whose submenu lists the lengths to snooze the
-    /// break that's running for. The menu shows it only during a break, and only while there's a choice of lengths.
+    /// "Snooze Short Break For" or "Snooze Long Break For", for the item whose submenu lists the lengths to snooze a
+    /// break for: the break that's running, or the one that's next in the minute before it starts. The menu shows it
+    /// only then, and only while there's a choice of lengths, as `BreakTimer.hasSnoozeChoice` says.
     public let snoozeChoicesTitle: String
 
     /// - Parameters:
@@ -92,7 +94,10 @@ public struct StatusText: Sendable {
         longBreakActionSubtitle = actionHold ?? String(bradipo: "Starts a new cycle", locale: locale)
         snoozeActionTitle = forKind("Snooze Short Break", "Snooze Long Break")
         snoozeActionSubtitle = timer.snoozeLength.map {
-            String(bradipo: "Back in \(DurationDraft.title(Int($0), in: locale))", locale: locale)
+            let length = DurationDraft.title(Int($0), in: locale)
+            // A break that hasn't started can't come back.
+            return timer.phase == .resting ? String(bradipo: "Back in \(length)", locale: locale)
+                : String(bradipo: "Starts in \(length)", locale: locale)
         } ?? String(bradipo: "Waits for working hours", locale: locale)
         snoozeChoicesTitle = forKind("Snooze Short Break For", "Snooze Long Break For")
     }

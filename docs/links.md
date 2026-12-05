@@ -14,11 +14,11 @@ With the menu open, press **⌘P** to pause or resume reminders, **⌘R** to res
 | `bradipo://take-break` | **Take a Short Break** or **Take a Long Break**, whichever is next |
 | `bradipo://take-long-break` | **Take a Long Break** |
 | `bradipo://stop-break` | **Stop Short Break** or **Stop Long Break** |
-| `bradipo://snooze-break` | **Snooze Short Break** or **Snooze Long Break** |
+| `bradipo://snooze-break` | **Snooze Short Break** or **Snooze Long Break**, during a break or in the minute before one. Before a break, the snooze length must be longer than a minute, so that the break comes later than it would have. |
 | `bradipo://restart-timer` | The restart button |
 | `bradipo://settings` | **Settings…** |
 
-An action that the menu doesn't offer at the moment does nothing, such as pausing during a break, or taking a break while reminders are paused.
+An action that the menu doesn't offer at the moment does nothing, such as pausing during a break, taking a break while reminders are paused, or snoozing a break that's more than a minute away.
 
 ## How long a pause lasts
 
@@ -67,4 +67,4 @@ For the other way around, to have bradipo run a shortcut when a break starts or 
 
 Links can only run the actions above. They can't change settings or quit bradipo, and they don't send anything back. So a link can't choose or change the [scripts and shortcuts](automation.md) that run when a break starts or ends.
 
-A link that starts, stops or snoozes a break does run the script and the shortcut you've chosen for that, as the menu does. Web pages can open links too, and so make your own script or shortcut run, but browsers usually ask you first, unless you've let the site open such links without asking.
+A link that starts, stops or snoozes a break does run the script and the shortcut you've chosen for that, as the menu does. Snoozing a break before it starts runs neither, as no break starts or ends. Web pages can open links too, and so make your own script or shortcut run, but browsers usually ask you first, unless you've let the site open such links without asking.

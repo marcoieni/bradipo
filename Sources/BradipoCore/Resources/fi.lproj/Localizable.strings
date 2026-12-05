@@ -40,6 +40,7 @@
 "Snooze Short Break" = "Siirrä lyhyttä taukoa";
 "Snooze Long Break" = "Siirrä pitkää taukoa";
 "Back in %@" = "Taukoon on aikaa %@";
+"Starts in %@" = "Alkaa %@ kuluttua";
 "Waits for working hours" = "Odottaa työajan alkua";
 "Snooze Short Break For" = "Siirrä lyhyttä taukoa ajalla";
 "Snooze Long Break For" = "Siirrä pitkää taukoa ajalla";
