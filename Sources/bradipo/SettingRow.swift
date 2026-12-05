@@ -1195,8 +1195,8 @@ private struct MenuBarCountdownPicker: View {
     }
 }
 
-/// The switch that keeps the history. Turning it off clears the history, so it asks first, unless the history is
-/// already empty.
+/// The switch that keeps the history. Turning it off always clears the history, and asks first, unless there are no
+/// entries to lose.
 private struct HistoryToggle: View {
     let history: BreakHistoryStore
     @AppStorage(DefaultsKey.keepBreakHistory) private var isOn = true
@@ -1205,8 +1205,13 @@ private struct HistoryToggle: View {
     var body: some View {
         // The switch stays on while the question waits for an answer, and after Cancel.
         Toggle(isOn: Binding { isOn } set: { keep in
-            if keep || history.history.entries.isEmpty {
-                isOn = keep
+            if keep {
+                isOn = true
+            } else if history.history.entries.isEmpty {
+                // Clearing still forgets the break that's running, which would be recorded as it ends if the history
+                // were back on by then, and removes saved data that couldn't be read, which reads as no entries.
+                isOn = false
+                history.clear()
             } else {
                 confirming = true
             }

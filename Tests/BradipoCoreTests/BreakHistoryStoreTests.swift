@@ -44,6 +44,35 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     #expect(launch(with: defaults).history.entries == [entry])
 }
 
+/// Counts the writes to a store's preferences.
+@MainActor private final class Writes {
+    var count = 0
+}
+
+@MainActor @Test func aBreakThatStartsWritesNothingToThePreferences() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    DefaultsKey.registerSettings(in: defaults)
+    let store = launch(with: defaults)
+    // With an entry in the history already, so there's something that a write could save again.
+    store.recordBreak(at: nine)
+
+    // Each write saves the whole history, so the store writes only as an entry is added, rather than on each change
+    // to the timer. A write posts this notification, even one of the same data.
+    let writes = Writes()
+    let observer = NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification,
+                                                          object: defaults, queue: nil) { _ in
+        MainActor.assumeIsolated { writes.count += 1 }
+    }
+    defer { NotificationCenter.default.removeObserver(observer) }
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    store.record(&timer, at: nine.addingTimeInterval(20)) { $0.tick(at: 20, activity: .active) }
+    #expect(writes.count == 0)
+    store.record(&timer, at: nine.addingTimeInterval(25)) { $0.tick(at: 25, activity: .active) }
+    #expect(writes.count == 1)
+}
+
 @MainActor @Test func nothingIsRecordedWhileTheHistoryIsOff() throws {
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
