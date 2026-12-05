@@ -9,10 +9,10 @@ private let mondayAfternoon = moment("2026-11-30T14:00:00+01:00")
 private let british = Locale(identifier: "en_GB")
 
 /// The text for `timer` in Rome at `date`, in British English. `boundary` is the next working-hours boundary, which the
-/// app works out from the hours chosen in Settings. These tests use the always-visible countdown unless specified.
-private func text(_ timer: BreakTimer, countdown: MenuBarCountdown = .always, meeting: MeetingCause? = nil,
+/// app works out from the hours chosen in Settings.
+private func text(_ timer: BreakTimer, meeting: MeetingCause? = nil,
                   boundary: Date? = nil, at date: Date = mondayAfternoon) -> StatusText {
-    StatusText(for: timer, menuBarCountdown: countdown, meetingCause: meeting, nextWorkingHoursBoundary: boundary,
+    StatusText(for: timer, meetingCause: meeting, nextWorkingHoursBoundary: boundary,
                at: date, in: rome, locale: british)
 }
 
@@ -102,11 +102,11 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
         return moment("2026-11-30T17:00:00+01:00")
     }
     let working = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
-    _ = StatusText(for: working, menuBarCountdown: .never, meetingCause: nil, nextWorkingHoursBoundary: boundary(),
+    _ = StatusText(for: working, meetingCause: nil, nextWorkingHoursBoundary: boundary(),
                    at: mondayAfternoon, in: rome, locale: british)
     #expect(lookups == 0)
     // Outside working hours, the boundary is when reminders are back.
-    let outside = StatusText(for: outsideWorkingHours, menuBarCountdown: .never, meetingCause: nil,
+    let outside = StatusText(for: outsideWorkingHours, meetingCause: nil,
                              nextWorkingHoursBoundary: boundary(), at: mondayAfternoon, in: rome, locale: british)
     #expect(outside.statusLine == "Outside working hours · Back at 17:00")
     #expect(lookups == 1)
@@ -175,31 +175,14 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
 @Test func anAppInFrontHoldsNothingBeforeABreakIsDue() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.tick(at: 60, activity: .appInFront("Factorio"))
-    // The countdown runs on, so the menu has nothing to explain, and the menu bar already says the time left.
-    #expect(text(timer, countdown: .always).statusLine == nil)
+    #expect(text(timer).statusLine == "Work interval")
     #expect(text(timer).toolTip == "bradipo · Work interval")
-    // With the sloth in the countdown's place, the line says the time left, as it does while any other app is in front.
-    #expect(text(timer, countdown: .never).statusLine == "Work interval · 19:00 left")
 }
 
 @Test func timeAwaySaysTheMacIsAway() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.tick(at: 60, activity: .unavailable)
     #expect(text(timer).statusLine == "Paused · Mac is away")
-}
-
-@Test func whileTheCountdownAlwaysShowsAndNothingHoldsItTheMenuHasNoFirstLine() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
-    timer.tick(at: 60, activity: .active)
-    // Nothing holds the countdown, and the menu bar already says the time left.
-    #expect(text(timer, countdown: .always).statusLine == nil)
-    // A call before the deadline doesn't hold the countdown, and nor does a pause by hand during a break, which the
-    // timer ignores.
-    timer.tick(at: 120, activity: .meeting)
-    #expect(text(timer, countdown: .always, meeting: .camera).statusLine == nil)
-    timer.startBreak(at: 120, activity: .active)
-    timer.setManuallyPaused(true, at: 125)
-    #expect(text(timer, countdown: .always).statusLine == nil)
 }
 
 @Test func duringTheWorkIntervalTheTooltipAndVoiceOverSayItsTheWorkInterval() {
@@ -263,64 +246,20 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
     #expect(text(timer).accessibilityLabel == "bradipo, Paused · Mac is away")
 }
 
-@Test func whileTheSlothCanTakeTheCountdownsPlaceTheMenusFirstLineSaysTheTimeLeft() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
-    timer.tick(at: 15 * 60 + 13, activity: .active)
-    // The menu bar pads the same time to 04:47.
-    #expect(text(timer, countdown: .never).statusLine == "Work interval · 4:47 left")
-    #expect(text(timer, countdown: .nearBreaks).statusLine == "Work interval · 4:47 left")
-    // As in the menu bar, the minutes go past an hour.
-    let long = BreakTimer(workDuration: 75 * 60 + 30, breakDuration: 20, now: 0)
-    #expect(text(long, countdown: .never).statusLine == "Work interval · 75:30 left")
-}
-
-@Test func duringABreakTheMenusFirstLineSaysTheBreaksTimeLeft() {
+@Test func theMenuNamesTheBreakWhoseTimeItShows() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, longBreakDuration: 5 * 60, now: 0)
     timer.startBreak(at: 0, activity: .active)
-    timer.tick(at: 8, activity: .active)
-    #expect(text(timer, countdown: .never).statusLine == "Short break · 0:12 left")
+    #expect(text(timer).statusLine == "Short break")
     timer.endBreak(at: 8)
     timer.startBreak(.long, at: 8, activity: .active)
-    #expect(text(timer, countdown: .never).statusLine == "Long break · 5:00 left")
+    #expect(text(timer).statusLine == "Long break")
 }
 
-@Test func nearBreaksTheMenuKeepsItsFirstLineWhileTheMenuBarShowsTheCountdown() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
-    // The menu can be open as the countdown comes into the menu bar at 1:00. A line that left then would move every
-    // item below it up, under a pointer that was about to click one.
-    timer.tick(at: 20 * 60 - 61, activity: .active)
-    #expect(!MenuBarCountdown.nearBreaks.isShown(for: timer))
-    #expect(text(timer, countdown: .nearBreaks).statusLine == "Work interval · 1:01 left")
-    timer.tick(at: 20 * 60 - 60, activity: .active)
-    #expect(MenuBarCountdown.nearBreaks.isShown(for: timer))
-    #expect(text(timer, countdown: .nearBreaks).statusLine == "Work interval · 1:00 left")
-    // It stays through the break, after which the countdown leaves the menu bar again.
-    timer.tick(at: 20 * 60, activity: .active)
-    #expect(text(timer, countdown: .nearBreaks).statusLine == "Short break · 0:20 left")
-}
-
-@Test func whileTheSlothCanTakeTheCountdownsPlaceWhateverHoldsTheCountdownIsStillTheMenusFirstLine() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
-    timer.tick(at: 8 * 60, activity: .active)
-    timer.setManuallyPaused(true, until: moment("2026-11-30T15:30:00+01:00"), at: 8 * 60)
-    // The 12 minutes the pause holds would read as how long it lasts, so the line doesn't add them.
-    #expect(text(timer, countdown: .never).statusLine == "Reminders paused until 15:30")
-    #expect(text(timer, countdown: .nearBreaks).statusLine == "Reminders paused until 15:30")
-    // A break that's due has no time left to say.
-    #expect(text(shortBreakHeldByAMeeting, countdown: .never, meeting: .camera).statusLine
-        == "Short break due · Camera in use")
-    #expect(text(shortBreakHeldByAnAppInFront, countdown: .never).statusLine
-        == "Short break due · Factorio is in front")
-}
-
-@Test func duringASnoozeTheMenusFirstLineSaysWhenTheSnoozedBreakComes() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60,
-                           now: 0)
+@Test func theMenuNamesTheSnoozedBreak() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60, now: 0)
     timer.startBreak(at: 0, activity: .active)
     timer.snoozeBreak(at: 1)
-    timer.tick(at: 14, activity: .active)
-    // What's 1:47 away is the break that was snoozed, which "Work interval" wouldn't say.
-    #expect(text(timer, countdown: .never).statusLine == "Short break snoozed · 1:47 left")
+    #expect(text(timer).statusLine == "Short break snoozed")
 }
 
 @Test func theBreakActionTakesTheShortBreakThatsNext() {
@@ -480,9 +419,8 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
     let status = text(timer, meeting: .microphone(discord))
     #expect(status.breakActionSubtitle == "Discord is using the mic")
     #expect(status.longBreakActionSubtitle == "Discord is using the mic")
-    // Nothing holds the countdown yet, so the line at the top, the tooltip and VoiceOver say what they did.
-    #expect(status.statusLine == nil)
-    #expect(text(timer, countdown: .never, meeting: .microphone(discord)).statusLine == "Work interval · 19:00 left")
+    // Nothing holds the countdown yet, so the status still names the work interval.
+    #expect(status.statusLine == "Work interval")
     #expect(status.toolTip == "bradipo · Work interval")
 }
 
@@ -549,7 +487,7 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
 }
 
 @Test func timeAwayLeavesTheBreakActionsSayingWhereTheCycleIs() {
-    // The line at the top already says the Mac is away.
+    // The timer's status already says the Mac is away.
     let status = text(workInterval(during: .unavailable))
     #expect(status.breakActionSubtitle == "2 short breaks until the long break")
     #expect(status.longBreakActionSubtitle == "Starts a new cycle")
@@ -667,9 +605,9 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
 private let italian = Locale(identifier: "it_IT")
 
 /// The text for `timer` in Rome at `date`, in Italian, as `text` gives it in British English.
-private func italianText(_ timer: BreakTimer, countdown: MenuBarCountdown = .always, meeting: MeetingCause? = nil,
+private func italianText(_ timer: BreakTimer, meeting: MeetingCause? = nil,
                          boundary: Date? = nil, at date: Date = mondayAfternoon) -> StatusText {
-    StatusText(for: timer, menuBarCountdown: countdown, meetingCause: meeting, nextWorkingHoursBoundary: boundary,
+    StatusText(for: timer, meetingCause: meeting, nextWorkingHoursBoundary: boundary,
                at: date, in: rome, locale: italian)
 }
 
@@ -697,7 +635,7 @@ private func italianText(_ timer: BreakTimer, countdown: MenuBarCountdown = .alw
     #expect(italianText(paused(until: moment("2026-12-01T01:59:00+01:00"))).statusLine
         == "Promemoria sospesi fino a domani alle ore 1:59")
     // 1 PM on a 12-hour clock, for Italian in the US.
-    let twelveHours = StatusText(for: paused(until: moment("2026-12-01T13:05:00+01:00")), menuBarCountdown: .always,
+    let twelveHours = StatusText(for: paused(until: moment("2026-12-01T13:05:00+01:00")),
                                  meetingCause: nil, nextWorkingHoursBoundary: nil, at: mondayAfternoon, in: rome,
                                  locale: .interface(current: Locale(identifier: "en_US"), localization: "it"))
     #expect(twelveHours.statusLine == "Promemoria sospesi fino a domani alle ore 1:05\u{202F}PM")
@@ -733,7 +671,7 @@ private func italianText(_ timer: BreakTimer, countdown: MenuBarCountdown = .alw
 @Test func theItalianCountdownReadsInItalian() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.tick(at: 1, activity: .active)
-    #expect(italianText(timer, countdown: .never).statusLine == "Intervallo di lavoro · 19:59 rimanenti")
+    #expect(italianText(timer).statusLine == "Intervallo di lavoro")
     #expect(italianText(timer).toolTip == "bradipo · Intervallo di lavoro")
     #expect(italianText(timer).accessibilityLabel
         == "bradipo, Intervallo di lavoro, tempo rimanente: 19 minuti e 59 secondi")

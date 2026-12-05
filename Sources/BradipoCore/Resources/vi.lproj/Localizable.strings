@@ -5,7 +5,6 @@
 "Long break" = "Giờ nghỉ dài";
 "Short break snoozed" = "Đã hoãn giờ nghỉ ngắn";
 "Long break snoozed" = "Đã hoãn giờ nghỉ dài";
-"%@ · %@ left" = "%@ · còn %@";
 "Short break due · %@" = "Đến giờ nghỉ ngắn · %@";
 "Long break due · %@" = "Đến giờ nghỉ dài · %@";
 "Paused · Mac is away" = "Đã tạm dừng · Bạn đang rời máy Mac";
@@ -30,7 +29,6 @@
 "For 2 Hours" = "Trong 2 giờ";
 "For 4 Hours" = "Trong 4 giờ";
 "Until…" = "Đến khi…";
-"Indefinitely" = "Vô thời hạn";
 "Take a Short Break" = "Bắt đầu nghỉ ngắn";
 "Take a Long Break" = "Bắt đầu nghỉ dài";
 "Stop Short Break" = "Kết thúc giờ nghỉ ngắn";

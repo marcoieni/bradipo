@@ -5,7 +5,6 @@
 "Long break" = "Duga stanka";
 "Short break snoozed" = "Kratka stanka odgođena";
 "Long break snoozed" = "Duga stanka odgođena";
-"%@ · %@ left" = "%@ · preostalo %@";
 "Short break due · %@" = "Vrijeme je za kratku stanku · %@";
 "Long break due · %@" = "Vrijeme je za dugu stanku · %@";
 "Paused · Mac is away" = "Pauzirano · Mac se ne koristi";
@@ -30,7 +29,6 @@
 "For 2 Hours" = "Na 2 sata";
 "For 4 Hours" = "Na 4 sata";
 "Until…" = "Do…";
-"Indefinitely" = "Na neodređeno";
 "Take a Short Break" = "Započni kratku stanku";
 "Take a Long Break" = "Započni dugu stanku";
 "Stop Short Break" = "Završi kratku stanku";

@@ -5,7 +5,6 @@
 "Long break" = "Uzun mola";
 "Short break snoozed" = "Kısa mola ertelendi";
 "Long break snoozed" = "Uzun mola ertelendi";
-"%@ · %@ left" = "%@ · kalan %@";
 "Short break due · %@" = "Kısa mola zamanı · %@";
 "Long break due · %@" = "Uzun mola zamanı · %@";
 "Paused · Mac is away" = "Duraklatıldı · Mac kullanılmıyor";
@@ -30,7 +29,6 @@
 "For 2 Hours" = "2 saat";
 "For 4 Hours" = "4 saat";
 "Until…" = "Şu zamana kadar…";
-"Indefinitely" = "Süresiz";
 "Take a Short Break" = "Kısa mola ver";
 "Take a Long Break" = "Uzun mola ver";
 "Stop Short Break" = "Kısa molayı bitir";

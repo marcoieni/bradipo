@@ -5,7 +5,6 @@
 "Long break" = "Дълга почивка";
 "Short break snoozed" = "Кратката почивка е отложена";
 "Long break snoozed" = "Дългата почивка е отложена";
-"%@ · %@ left" = "%@ · Оставащо време: %@";
 "Short break due · %@" = "Време е за кратка почивка · %@";
 "Long break due · %@" = "Време е за дълга почивка · %@";
 "Paused · Mac is away" = "На пауза · Mac не се използва";
@@ -30,7 +29,6 @@
 "For 2 Hours" = "За 2 часа";
 "For 4 Hours" = "За 4 часа";
 "Until…" = "До…";
-"Indefinitely" = "За неопределено време";
 "Take a Short Break" = "Започни кратка почивка";
 "Take a Long Break" = "Започни дълга почивка";
 "Stop Short Break" = "Прекрати кратката почивка";

@@ -5,7 +5,6 @@
 "Long break" = "Pauză lungă";
 "Short break snoozed" = "Pauză scurtă amânată";
 "Long break snoozed" = "Pauză lungă amânată";
-"%@ · %@ left" = "%@ · Timp rămas: %@";
 "Short break due · %@" = "Este timpul pentru o pauză scurtă · %@";
 "Long break due · %@" = "Este timpul pentru o pauză lungă · %@";
 "Paused · Mac is away" = "În pauză · Mac-ul nu este utilizat";
@@ -30,7 +29,6 @@
 "For 2 Hours" = "Pentru 2 ore";
 "For 4 Hours" = "Pentru 4 ore";
 "Until…" = "Până la…";
-"Indefinitely" = "Pe termen nelimitat";
 "Take a Short Break" = "Ia o pauză scurtă";
 "Take a Long Break" = "Ia o pauză lungă";
 "Stop Short Break" = "Încheie pauza scurtă";

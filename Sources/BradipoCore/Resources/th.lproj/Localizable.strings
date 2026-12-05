@@ -5,7 +5,6 @@
 "Long break" = "พักยาว";
 "Short break snoozed" = "เลื่อนการพักสั้นแล้ว";
 "Long break snoozed" = "เลื่อนการพักยาวแล้ว";
-"%@ · %@ left" = "%@ · เหลือ %@";
 "Short break due · %@" = "ถึงเวลาพักสั้น · %@";
 "Long break due · %@" = "ถึงเวลาพักยาว · %@";
 "Paused · Mac is away" = "หยุดชั่วคราว · ไม่ได้ใช้งาน Mac";
@@ -30,7 +29,6 @@
 "For 2 Hours" = "เป็นเวลา 2 ชั่วโมง";
 "For 4 Hours" = "เป็นเวลา 4 ชั่วโมง";
 "Until…" = "จนถึง…";
-"Indefinitely" = "ไม่มีกำหนด";
 "Take a Short Break" = "เริ่มพักสั้น";
 "Take a Long Break" = "เริ่มพักยาว";
 "Stop Short Break" = "จบการพักสั้น";

@@ -5,7 +5,6 @@
 "Long break" = "استراحت طولانی";
 "Short break snoozed" = "استراحت کوتاه به تعویق افتاد";
 "Long break snoozed" = "استراحت طولانی به تعویق افتاد";
-"%@ · %@ left" = "%@ · %@ مانده";
 "Short break due · %@" = "وقت استراحت کوتاه است · %@";
 "Long break due · %@" = "وقت استراحت طولانی است · %@";
 "Paused · Mac is away" = "متوقف است · از مک دورید";
@@ -30,7 +29,6 @@
 "For 2 Hours" = "برای ۲ ساعت";
 "For 4 Hours" = "برای ۴ ساعت";
 "Until…" = "تا…";
-"Indefinitely" = "تا اطلاع بعدی";
 "Take a Short Break" = "شروع استراحت کوتاه";
 "Take a Long Break" = "شروع استراحت طولانی";
 "Stop Short Break" = "پایان استراحت کوتاه";

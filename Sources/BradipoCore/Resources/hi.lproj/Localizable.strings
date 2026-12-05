@@ -5,7 +5,6 @@
 "Long break" = "लंबा ब्रेक";
 "Short break snoozed" = "छोटा ब्रेक टाला गया";
 "Long break snoozed" = "लंबा ब्रेक टाला गया";
-"%@ · %@ left" = "%@ · %@ बाकी";
 "Short break due · %@" = "छोटे ब्रेक का समय · %@";
 "Long break due · %@" = "लंबे ब्रेक का समय · %@";
 "Paused · Mac is away" = "रुका हुआ है · Mac इस्तेमाल में नहीं है";
@@ -30,7 +29,6 @@
 "For 2 Hours" = "2 घंटे के लिए";
 "For 4 Hours" = "4 घंटे के लिए";
 "Until…" = "इस समय तक…";
-"Indefinitely" = "अनिश्चित काल के लिए";
 "Take a Short Break" = "छोटा ब्रेक लें";
 "Take a Long Break" = "लंबा ब्रेक लें";
 "Stop Short Break" = "छोटा ब्रेक समाप्त करें";

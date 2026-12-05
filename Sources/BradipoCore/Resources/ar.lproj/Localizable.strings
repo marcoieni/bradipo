@@ -5,7 +5,6 @@
 "Long break" = "استراحة طويلة";
 "Short break snoozed" = "تم تأجيل الاستراحة القصيرة";
 "Long break snoozed" = "تم تأجيل الاستراحة الطويلة";
-"%@ · %@ left" = "%@ · الوقت المتبقي %@";
 "Short break due · %@" = "حان وقت استراحة قصيرة · %@";
 "Long break due · %@" = "حان وقت استراحة طويلة · %@";
 "Paused · Mac is away" = "متوقف مؤقتًا · جهاز Mac غير مستخدم";
@@ -30,7 +29,6 @@
 "For 2 Hours" = "لمدة ساعتين";
 "For 4 Hours" = "لمدة 4 ساعات";
 "Until…" = "حتى…";
-"Indefinitely" = "لأجل غير مسمى";
 "Take a Short Break" = "بدء استراحة قصيرة";
 "Take a Long Break" = "بدء استراحة طويلة";
 "Stop Short Break" = "إنهاء الاستراحة القصيرة";

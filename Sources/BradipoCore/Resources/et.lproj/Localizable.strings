@@ -5,7 +5,6 @@
 "Long break" = "Pikk paus";
 "Short break snoozed" = "Lühike paus on edasi lükatud";
 "Long break snoozed" = "Pikk paus on edasi lükatud";
-"%@ · %@ left" = "%@ · jäänud %@";
 "Short break due · %@" = "Lühikese pausi aeg · %@";
 "Long break due · %@" = "Pika pausi aeg · %@";
 "Paused · Mac is away" = "Peatatud · Maci ei kasutata";
@@ -30,7 +29,6 @@
 "For 2 Hours" = "2 tunniks";
 "For 4 Hours" = "4 tunniks";
 "Until…" = "Kuni…";
-"Indefinitely" = "Tähtajatult";
 "Take a Short Break" = "Alusta lühikest pausi";
 "Take a Long Break" = "Alusta pikka pausi";
 "Stop Short Break" = "Lõpeta lühike paus";

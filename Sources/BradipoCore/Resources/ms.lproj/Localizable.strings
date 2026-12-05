@@ -5,7 +5,6 @@
 "Long break" = "Rehat panjang";
 "Short break snoozed" = "Rehat pendek ditangguhkan";
 "Long break snoozed" = "Rehat panjang ditangguhkan";
-"%@ · %@ left" = "%@ · Baki %@";
 "Short break due · %@" = "Masa untuk rehat pendek · %@";
 "Long break due · %@" = "Masa untuk rehat panjang · %@";
 "Paused · Mac is away" = "Dijeda · Mac tidak digunakan";
@@ -30,7 +29,6 @@
 "For 2 Hours" = "Selama 2 jam";
 "For 4 Hours" = "Selama 4 jam";
 "Until…" = "Sehingga…";
-"Indefinitely" = "Tanpa had masa";
 "Take a Short Break" = "Mulakan rehat pendek";
 "Take a Long Break" = "Mulakan rehat panjang";
 "Stop Short Break" = "Tamatkan rehat pendek";

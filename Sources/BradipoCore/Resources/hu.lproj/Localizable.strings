@@ -5,7 +5,6 @@
 "Long break" = "Hosszú szünet";
 "Short break snoozed" = "Rövid szünet elhalasztva";
 "Long break snoozed" = "Hosszú szünet elhalasztva";
-"%@ · %@ left" = "%@ · Hátralévő idő: %@";
 "Short break due · %@" = "Rövid szünet esedékes · %@";
 "Long break due · %@" = "Hosszú szünet esedékes · %@";
 "Paused · Mac is away" = "Szüneteltetve · A Mac nincs használatban";
@@ -30,7 +29,6 @@
 "For 2 Hours" = "2 órára";
 "For 4 Hours" = "4 órára";
 "Until…" = "Időpontig…";
-"Indefinitely" = "Határozatlan időre";
 "Take a Short Break" = "Rövid szünet indítása";
 "Take a Long Break" = "Hosszú szünet indítása";
 "Stop Short Break" = "Rövid szünet befejezése";

@@ -5,7 +5,6 @@
 "Long break" = "Pausa longa";
 "Short break snoozed" = "Pausa curta adiada";
 "Long break snoozed" = "Pausa longa adiada";
-"%@ · %@ left" = "%@ · Tempo restante: %@";
 "Short break due · %@" = "Pausa curta pendente · %@";
 "Long break due · %@" = "Pausa longa pendente · %@";
 "Paused · Mac is away" = "Em pausa · Mac inativo";
@@ -30,7 +29,6 @@
 "For 2 Hours" = "Por 2 horas";
 "For 4 Hours" = "Por 4 horas";
 "Until…" = "Até…";
-"Indefinitely" = "Por tempo indeterminado";
 "Take a Short Break" = "Iniciar pausa curta";
 "Take a Long Break" = "Iniciar pausa longa";
 "Stop Short Break" = "Encerrar pausa curta";

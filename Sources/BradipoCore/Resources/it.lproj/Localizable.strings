@@ -11,8 +11,6 @@
 "Long break" = "Pausa lunga";
 "Short break snoozed" = "Pausa breve posticipata";
 "Long break snoozed" = "Pausa lunga posticipata";
-/* The line at the top of the menu: what's counting down, such as "Work interval", and the time left, such as "4:47". */
-"%@ · %@ left" = "%1$@ · %2$@ rimanenti";
 /* A break that's due, held by what the second part names, such as "Discord is using the mic". */
 "Short break due · %@" = "Pausa breve in attesa · %@";
 "Long break due · %@" = "Pausa lunga in attesa · %@";
@@ -46,7 +44,6 @@
 "For 2 Hours" = "Per 2 ore";
 "For 4 Hours" = "Per 4 ore";
 "Until…" = "Fino a…";
-"Indefinitely" = "Indefinitamente";
 "Take a Short Break" = "Fai una pausa breve";
 "Take a Long Break" = "Fai una pausa lunga";
 "Stop Short Break" = "Interrompi pausa breve";

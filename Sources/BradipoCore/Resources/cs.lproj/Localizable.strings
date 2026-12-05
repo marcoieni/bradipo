@@ -5,7 +5,6 @@
 "Long break" = "Dlouhá přestávka";
 "Short break snoozed" = "Krátká přestávka odložena";
 "Long break snoozed" = "Dlouhá přestávka odložena";
-"%@ · %@ left" = "%@ · zbývá %@";
 "Short break due · %@" = "Čas na krátkou přestávku · %@";
 "Long break due · %@" = "Čas na dlouhou přestávku · %@";
 "Paused · Mac is away" = "Pozastaveno · Mac se nepoužívá";
@@ -30,7 +29,6 @@
 "For 2 Hours" = "Na 2 hodiny";
 "For 4 Hours" = "Na 4 hodiny";
 "Until…" = "Do…";
-"Indefinitely" = "Na neurčito";
 "Take a Short Break" = "Začít krátkou přestávku";
 "Take a Long Break" = "Začít dlouhou přestávku";
 "Stop Short Break" = "Ukončit krátkou přestávku";

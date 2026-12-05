@@ -5,7 +5,6 @@
 "Long break" = "Ilga pertrauka";
 "Short break snoozed" = "Trumpa pertrauka atidėta";
 "Long break snoozed" = "Ilga pertrauka atidėta";
-"%@ · %@ left" = "%@ · liko %@";
 "Short break due · %@" = "Laikas trumpai pertraukai · %@";
 "Long break due · %@" = "Laikas ilgai pertraukai · %@";
 "Paused · Mac is away" = "Pristabdyta · „Mac“ nenaudojamas";
@@ -30,7 +29,6 @@
 "For 2 Hours" = "2 valandoms";
 "For 4 Hours" = "4 valandoms";
 "Until…" = "Iki…";
-"Indefinitely" = "Neribotam laikui";
 "Take a Short Break" = "Pradėti trumpą pertrauką";
 "Take a Long Break" = "Pradėti ilgą pertrauką";
 "Stop Short Break" = "Baigti trumpą pertrauką";

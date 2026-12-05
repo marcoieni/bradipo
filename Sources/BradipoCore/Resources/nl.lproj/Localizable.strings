@@ -5,7 +5,6 @@
 "Long break" = "Lange pauze";
 "Short break snoozed" = "Korte pauze uitgesteld";
 "Long break snoozed" = "Lange pauze uitgesteld";
-"%@ · %@ left" = "%@ · nog %@";
 "Short break due · %@" = "Tijd voor een korte pauze · %@";
 "Long break due · %@" = "Tijd voor een lange pauze · %@";
 "Paused · Mac is away" = "Gepauzeerd · Mac niet in gebruik";
@@ -30,7 +29,6 @@
 "For 2 Hours" = "2 uur";
 "For 4 Hours" = "4 uur";
 "Until…" = "Tot…";
-"Indefinitely" = "Voor onbepaalde tijd";
 "Take a Short Break" = "Neem een korte pauze";
 "Take a Long Break" = "Neem een lange pauze";
 "Stop Short Break" = "Beëindig korte pauze";

@@ -5,7 +5,6 @@
 "Long break" = "長休息";
 "Short break snoozed" = "短休息已延後";
 "Long break snoozed" = "長休息已延後";
-"%@ · %@ left" = "%@ · 剩餘 %@";
 "Short break due · %@" = "該短休息了 · %@";
 "Long break due · %@" = "該長休息了 · %@";
 "Paused · Mac is away" = "已暫停 · Mac 閒置中";
@@ -30,7 +29,6 @@
 "For 2 Hours" = "2 小時";
 "For 4 Hours" = "4 小時";
 "Until…" = "指定結束時間…";
-"Indefinitely" = "無限期";
 "Take a Short Break" = "開始短休息";
 "Take a Long Break" = "開始長休息";
 "Stop Short Break" = "結束短休息";

@@ -5,7 +5,6 @@
 "Long break" = "Довга перерва";
 "Short break snoozed" = "Коротку перерву відкладено";
 "Long break snoozed" = "Довгу перерву відкладено";
-"%@ · %@ left" = "%@ · залишилося %@";
 "Short break due · %@" = "Час на коротку перерву · %@";
 "Long break due · %@" = "Час на довгу перерву · %@";
 "Paused · Mac is away" = "Призупинено · Mac неактивний";
@@ -30,7 +29,6 @@
 "For 2 Hours" = "На 2 години";
 "For 4 Hours" = "На 4 години";
 "Until…" = "До…";
-"Indefinitely" = "Безстроково";
 "Take a Short Break" = "Почати коротку перерву";
 "Take a Long Break" = "Почати довгу перерву";
 "Stop Short Break" = "Завершити коротку перерву";
