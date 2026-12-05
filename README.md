@@ -14,7 +14,7 @@ By default, you get a break every 20 minutes. There are two 2-minute breaks, the
 - **Apps.** A break can also wait while an app you choose, such as a game, is in front.
 - **Time away.** The countdown runs on while you read or watch a video. Locking the screen or putting the Mac to sleep starts a fresh work interval when you return, and if the long break was next and you were away for at least its length, the time away counts as it.
 - **Working hours.** Reminders can keep to the days and hours you work.
-- **History.** The menu counts today's breaks, and Settings lists how each break of the last 7 days ended: it ran its full length, you stopped or snoozed it, or time away ended it. The history stays on your Mac for 90 days, and you can turn it off or clear it.
+- **History.** The menu counts today's breaks, and Settings shows, for each of the last 7 days, how many breaks ran their full length, how many you stopped or snoozed, and how many time away ended. The history stays on your Mac for 90 days, and you can turn it off or clear it.
 - **Automation.** bradipo can run a script or a shortcut when a break starts or ends, and other apps can control it with `bradipo://` links.
 
 Change any of it in **Settings…** in the menu, where each row says what it does. bradipo comes in 50 languages, and uses your Mac's unless you choose another for it in **System Settings > General > Language & Region > Applications**.
