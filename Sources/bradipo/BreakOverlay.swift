@@ -229,6 +229,10 @@ final class BreakOverlay: NSObject {
         card.onClick = { [weak self, weak card] button in
             if let card { self?.clicked(button, on: card) }
         }
+        // AppKit's tooltip rather than SwiftUI's help on the card. SwiftUI makes the help of a group its role, so
+        // VoiceOver would call the banner "drag an edge or corner…" instead of a group. SwiftUI also gave the card's
+        // help, not a button's own, at the snooze arrow and at the buttons that take and add a minute.
+        card.toolTip = String(bradipo: "Drag an edge or corner to resize. Drag the center to move.")
         let size = card.fittingSize
         let placement = BreakCardPlacement(displayID: screen.bannerDisplayID, visibleFrame: screen.visibleFrame,
                                            cardSize: size)
@@ -660,7 +664,6 @@ private struct BreakCard: View {
         .coordinateSpace(.named(Self.space))
         .accessibilityElement(children: .contain)
         .accessibilityLabel(countdown.timer.breakKind.title())
-        .help(String(bradipo: "Drag an edge or corner to resize. Drag the center to move."))
     }
 
     /// The group names the break, so it only needs to read a phrase that says something else.
@@ -716,6 +719,8 @@ private struct BreakCard: View {
             .foregroundStyle(accent.countdown)
             .fixedSize()
             .accessibilityRepresentation { Text(verbatim: spokenValue) }
+            // VoiceOver reads what the break is about, and how long it has left, before the buttons drawn ahead of it.
+            .accessibilitySortPriority(1)
         }
         .padding(.leading, (Self.sloth == nil ? 20 : 8) * scale)
         .padding(.trailing, 20 * scale)
