@@ -561,7 +561,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard let path = defaults.string(forKey: event.keys.script), !path.isEmpty else { return }
         scriptQueue.async {
             do {
-                try BreakScript.run(atPath: path, for: event)
+                try BreakScript.run(atPath: path, for: event) { failure in
+                    guard let failure else { return }
+                    Logger.scripts.error("""
+                        \(path, privacy: .private) failed: \(failure.localizedDescription, privacy: .public)
+                        """)
+                }
             } catch {
                 Logger.scripts.error("""
                     Couldn't run \(path, privacy: .private): \(error.localizedDescription, privacy: .public)
@@ -820,8 +825,9 @@ extension Logger {
     /// rather than in an alert.
     static let links = Logger(subsystem: subsystem, category: "links")
 
-    /// A break can start or end while nobody is at the Mac to read an alert, so a script that can't be run is noted
-    /// here, without a beep. Its row in Settings says when its file is missing or isn't executable.
+    /// A break can start or end while nobody is at the Mac to read an alert, so a script that can't be run, or that
+    /// fails as it runs, is noted here, without a beep. Its row in Settings says when its file is missing or isn't
+    /// executable.
     static let scripts = Logger(subsystem: subsystem, category: "scripts")
 
     /// A shortcut that fails to run is noted here, for the same reason as a script, and its row in Settings says when

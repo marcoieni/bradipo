@@ -43,7 +43,7 @@ echo "$(date '+%F %T') $BRADIPO_EVENT $BRADIPO_BREAK" >> "$HOME/bradipo-breaks.l
 
 ### When a script doesn't run
 
-If the file is missing or isn't executable, its row in Settings says so. A script that can't run for another reason, such as a first line that names a missing interpreter, shows nowhere in Settings. bradipo doesn't beep or show an alert for it either, as a break can start while you're away from the screen.
+If the file is missing or isn't executable, its row in Settings says so. A script that can't run for another reason, such as a first line that names a missing interpreter, shows nowhere in Settings. Neither does one that runs but fails, by exiting with a status other than 0 or being stopped by a signal. bradipo doesn't beep or show an alert for either, as a break can start while you're away from the screen.
 
 bradipo notes the reason in the system log, under the subsystem `com.marcoieni.bradipo` and the category `scripts`. macOS only shows that log to an administrator. From an administrator's account, this command in Terminal shows what bradipo noted in the last hour:
 
@@ -51,7 +51,7 @@ bradipo notes the reason in the system log, under the subsystem `com.marcoieni.b
 log show --last 1h --predicate 'subsystem == "com.marcoieni.bradipo" && category == "scripts"'
 ```
 
-Each line gives the reason, but not the file's path, which shows as `<private>`. For a first line that names a missing interpreter, the reason ends with `No such file or directory`, though it's the interpreter that's missing, not the script.
+Each line gives the reason, but not the file's path, which shows as `<private>`. For a first line that names a missing interpreter, the reason ends with `No such file or directory`, though it's the interpreter that's missing, not the script. For a script that fails as it runs, the line says `failed` and gives its exit status, as in `The script exited with status 7.`, or the signal that stopped it. What the script prints is discarded, so to find out more, have it write to a file of its own.
 
 ## Shortcuts
 

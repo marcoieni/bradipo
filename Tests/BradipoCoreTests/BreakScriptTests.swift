@@ -33,6 +33,38 @@ final class BreakScriptTests {
         return try String(contentsOfFile: output, encoding: .utf8)
     }
 
+    /// How a shell script that runs `commands` fails, read once it has finished.
+    ///
+    /// - Returns: The failure, or nil if the script succeeded.
+    /// - Throws: If the script hasn't finished after 20 seconds, which fails the test.
+    private func failure(of commands: String) throws -> BreakScript.Failure? {
+        let finished = DispatchSemaphore(value: 0)
+        // Written on another thread before `finished` signals, and read only after it has.
+        nonisolated(unsafe) var failure: BreakScript.Failure?
+        try BreakScript.run(atPath: file("script", "#!/bin/sh\n\(commands)\n"), for: .started(.short)) {
+            failure = $0
+            finished.signal()
+        }
+        try #require(finished.wait(timeout: .now() + 20) == .success)
+        return failure
+    }
+
+    @Test func aScriptThatSucceedsIsNoFailure() throws {
+        #expect(try failure(of: "exit 0") == nil)
+    }
+
+    @Test func aScriptThatFailsAsItRunsGivesItsStatus() throws {
+        // The script started, so nothing was thrown, and what it says is discarded. Without the status, the log would
+        // have nothing to say about it.
+        #expect(try failure(of: "exit 7")?.errorDescription == "The script exited with status 7.")
+    }
+
+    @Test func aScriptThatASignalStoppedSaysSo() throws {
+        // The status is then the signal's number, which as an exit status would read as a failure that the script
+        // reported itself.
+        #expect(try failure(of: "kill -KILL $$")?.errorDescription == "The script was stopped by signal 9.")
+    }
+
     @Test func aScriptIsToldItsEventAndTheKindOfBreak() throws {
         // People's scripts read these names and values, so they're spelled out here rather than taken from the code.
         // Each event comes with each kind of break. With only a long start and a short end, code that called every
