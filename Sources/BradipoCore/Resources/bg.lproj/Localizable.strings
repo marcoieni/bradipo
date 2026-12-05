@@ -146,7 +146,7 @@
 "Accent color" = "Акцентен цвят";
 "Colors the border glow and the banner." = "Определя цвета на сиянието и банера.";
 "Border glow intensity" = "Сила на сиянието по ръба";
-"Previews on every display while you drag. At 0% the border disappears." = "Виждате промяната на всички екрани, докато плъзгате. При 0% сиянието изчезва.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Докато регулирате силата на сиянието, виждате ефекта на всички екрани. При 0% сиянието изчезва.";
 "Show breaks in screen sharing" = "Показвай почивките при споделяне на екрана";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Важи и за записи и екранни снимки. Някои приложения може да покажат почивките дори при изключена настройка.";
 "Play a sound when a break starts" = "Звук в началото на почивката";

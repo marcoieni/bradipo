@@ -146,7 +146,7 @@
 "Accent color" = "Accentkleur";
 "Colors the border glow and the banner." = "Bepaalt de kleur van de schermrand en de banner.";
 "Border glow intensity" = "Intensiteit van de oplichtende rand";
-"Previews on every display while you drag. At 0% the border disappears." = "Tijdens het slepen zie je het effect op elk scherm. Bij 0% verdwijnt de rand.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Als je de intensiteit aanpast, zie je het effect op elk scherm. Bij 0% verdwijnt de rand.";
 "Show breaks in screen sharing" = "Toon pauzes tijdens schermdelen";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Ook in opnamen en schermafbeeldingen. Sommige opname-apps tonen pauzes mogelijk altijd.";
 "Play a sound when a break starts" = "Speel een geluid af bij het begin van een pauze";

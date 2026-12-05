@@ -146,7 +146,7 @@
 "Accent color" = "Χρώμα έμφασης";
 "Colors the border glow and the banner." = "Καθορίζει το χρώμα του φωτεινού περιγράμματος και του πλαισίου.";
 "Border glow intensity" = "Ένταση φωτισμού περιγράμματος";
-"Previews on every display while you drag. At 0% the border disappears." = "Η προεπισκόπηση εμφανίζεται σε όλες τις οθόνες όσο σύρετε. Στο 0% το περίγραμμα εξαφανίζεται.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Όταν ρυθμίζετε την ένταση, εμφανίζεται προεπισκόπηση σε όλες τις οθόνες. Στο 0% το περίγραμμα εξαφανίζεται.";
 "Show breaks in screen sharing" = "Εμφάνιση διαλειμμάτων στην κοινή χρήση οθόνης";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Ισχύει επίσης για εγγραφές και στιγμιότυπα οθόνης. Ορισμένες εφαρμογές καταγραφής ενδέχεται να δείχνουν τα διαλείμματα ούτως ή άλλως.";
 "Play a sound when a break starts" = "Αναπαραγωγή ήχου στην αρχή του διαλείμματος";

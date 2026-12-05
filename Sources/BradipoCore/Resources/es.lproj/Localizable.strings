@@ -146,7 +146,7 @@
 "Accent color" = "Color de énfasis";
 "Colors the border glow and the banner." = "Da color al borde iluminado y al aviso.";
 "Border glow intensity" = "Intensidad del brillo del borde";
-"Previews on every display while you drag. At 0% the border disappears." = "Al arrastrar, verás una vista previa en todas las pantallas. Al 0 % desaparece el borde.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Al ajustar la intensidad, verás una vista previa en todas las pantallas. Al 0 % desaparece el borde.";
 "Show breaks in screen sharing" = "Mostrar pausas al compartir pantalla";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "También en grabaciones y capturas de pantalla. Algunas apps de captura podrían mostrar las pausas de todos modos.";
 "Play a sound when a break starts" = "Reproducir un sonido al comenzar una pausa";

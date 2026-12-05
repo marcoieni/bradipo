@@ -146,7 +146,7 @@
 "Accent color" = "Kulay ng accent";
 "Colors the border glow and the banner." = "Ito ang kulay ng banner at ng liwanag sa gilid ng screen.";
 "Border glow intensity" = "Tindi ng liwanag sa gilid";
-"Previews on every display while you drag. At 0% the border disappears." = "Makikita ang epekto sa lahat ng screen habang nagda-drag ka. Nawawala ang liwanag kapag 0%.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Makikita mo ang epekto sa lahat ng screen habang inaayos mo ang tindi ng liwanag. Nawawala ang liwanag kapag 0%.";
 "Show breaks in screen sharing" = "Ipakita ang mga pahinga sa screen sharing";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Kasama rin ang mga recording at screenshot. Maaaring makita pa rin ang mga pahinga sa ilang app na kumukuha ng screen.";
 "Play a sound when a break starts" = "Magpatunog sa simula ng pahinga";

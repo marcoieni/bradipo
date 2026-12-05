@@ -146,7 +146,7 @@
 "Accent color" = "Kolor akcentu";
 "Colors the border glow and the banner." = "Określa kolor poświaty i banera.";
 "Border glow intensity" = "Intensywność poświaty na krawędziach";
-"Previews on every display while you drag. At 0% the border disappears." = "Podczas przeciągania podgląd jest widoczny na każdym ekranie. Przy 0% poświata znika.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Podczas zmiany intensywności poświaty podgląd jest widoczny na każdym ekranie. Przy 0% poświata znika.";
 "Show breaks in screen sharing" = "Pokazuj przerwy podczas udostępniania ekranu";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Dotyczy też nagrań i zrzutów ekranu. Niektóre aplikacje do nagrywania mogą pokazywać przerwy niezależnie od ustawienia.";
 "Play a sound when a break starts" = "Odtwórz dźwięk na początku przerwy";

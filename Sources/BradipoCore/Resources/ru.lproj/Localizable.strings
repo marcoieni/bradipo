@@ -146,7 +146,7 @@
 "Accent color" = "Акцентный цвет";
 "Colors the border glow and the banner." = "Задаёт цвет подсветки краёв и баннера.";
 "Border glow intensity" = "Яркость подсветки краёв";
-"Previews on every display while you drag. At 0% the border disappears." = "Пока вы двигаете ползунок, эффект виден на всех экранах. При 0 % подсветка исчезает.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "При изменении яркости эффект виден на всех экранах. При 0 % подсветка исчезает.";
 "Show breaks in screen sharing" = "Показывать перерывы при демонстрации экрана";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Также влияет на записи и снимки экрана. Некоторые приложения для захвата экрана могут показывать перерывы в любом случае.";
 "Play a sound when a break starts" = "Воспроизводить звук в начале перерыва";

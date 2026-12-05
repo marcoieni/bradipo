@@ -342,9 +342,12 @@ private struct ScriptRow: View {
                         .fixedSize()
                         .help(path)
                 }
-                // Two rows have these buttons, and VoiceOver can read a button's label without its row's.
-                Button(String(bradipo: "Choose…"), action: choose)
-                    .accessibilityLabel(String(bradipo: "\(setting.title()), choose a file"))
+                // VoiceOver can read the button without its row. Voice Control can also use its visible name.
+                let chooseTitle = String(bradipo: "Choose…")
+                let chooseFile = String(bradipo: "\(setting.title()), choose a file")
+                Button(chooseTitle, action: choose)
+                    .accessibilityLabel(chooseFile)
+                    .accessibilityInputLabels([Text(verbatim: chooseTitle), Text(verbatim: chooseFile)])
                 if !path.isEmpty {
                     Button(String(bradipo: "\(setting.title()), remove the file"), systemImage: "minus.circle") {
                         path = ""
@@ -698,6 +701,7 @@ private struct ShortBreakCount: View {
     let apply: () -> Void
     @AppStorage(DefaultsKey.shortBreaksBeforeLongBreak) private var saved = 0
     @Environment(\.locale) private var locale
+    @FocusState private var editing: Bool
 
     var body: some View {
         let count = Binding { ScheduleLimits.shortBreaks(saved) } set: { saved = ScheduleLimits.shortBreaks($0) }
@@ -706,9 +710,13 @@ private struct ShortBreakCount: View {
             // field reads and writes its value in the locale of its format, not the view's, so the format takes the
             // view's: the person's own, in which "1.000" can be one thousand.
             TextField(Setting.longBreakFrequency.title(), value: count, format: .number.locale(locale))
+                .textFieldStyle(.roundedBorder)
                 .labelsHidden()
                 .multilineTextAlignment(.trailing)
                 .frame(width: 56)
+                .focused($editing)
+                // Ending the edit makes the field show the saved count after an entry such as 0.
+                .onSubmit { editing = false }
             Stepper(Setting.longBreakFrequency.title(), value: count, in: 1...Int.max).labelsHidden()
         } label: {
             RowLabel(.longBreakFrequency)
@@ -985,22 +993,51 @@ private struct AccentPicker: View {
 
 private struct GlowSlider: View {
     let overlay: BreakOverlay
+    @ViewState private var pointerDown = false
+    @ViewState private var previewEnd: Task<Void, Never>?
 
     var body: some View {
+        let percent = Text(overlay.intensity.value, format: .percent.precision(.fractionLength(0)))
         LabeledContent {
             Slider(value: Binding { overlay.intensity.value } set: { overlay.setGlowIntensity($0) }) {
                 Text(Setting.glowIntensity.title())
-            } onEditingChanged: { dragging in
-                overlay.setGlowPreview(dragging)
-            }
+            } onEditingChanged: { editing in preview(editing: editing) }
             .labelsHidden()
+            .accessibilityValue(percent)
             .frame(width: 150)
-            Text(overlay.intensity.value, format: .percent.precision(.fractionLength(0)))
+            percent
                 .monospacedDigit()
                 .frame(width: 40, alignment: .trailing)
+                .accessibilityHidden(true)
         } label: {
             RowLabel(.glowIntensity)
         }
+        .onDisappear(perform: endPreview)
+        // Closing Settings keeps its form alive for the next time it opens.
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.willCloseNotification)) { event in
+            if event.object is SettingsWindow { endPreview() }
+        }
+    }
+
+    private func preview(editing: Bool) {
+        previewEnd?.cancel()
+        if editing {
+            pointerDown = NSEvent.pressedMouseButtons & 1 != 0
+            overlay.setGlowPreview(true)
+        } else if pointerDown {
+            overlay.setGlowPreview(false)
+        } else {
+            // A key press or an accessibility adjustment starts and ends editing in one turn.
+            previewEnd = Task {
+                try? await Task.sleep(for: .seconds(1))
+                if !Task.isCancelled { overlay.setGlowPreview(false) }
+            }
+        }
+    }
+
+    private func endPreview() {
+        previewEnd?.cancel()
+        overlay.setGlowPreview(false)
     }
 }
 

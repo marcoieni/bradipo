@@ -146,7 +146,7 @@
 "Accent color" = "رنگ تأکیدی";
 "Colors the border glow and the banner." = "رنگ حاشیهٔ نورانی و نوار یادآور را تعیین می‌کند.";
 "Border glow intensity" = "شدت نور حاشیه";
-"Previews on every display while you drag. At 0% the border disappears." = "هنگام کشیدن، نتیجه را روی همهٔ نمایشگرها می‌بینید. در ۰٪ حاشیه ناپدید می‌شود.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "هنگام تنظیم شدت نور، نتیجه را روی همهٔ نمایشگرها می‌بینید. در ۰٪ حاشیه ناپدید می‌شود.";
 "Show breaks in screen sharing" = "نمایش استراحت‌ها هنگام اشتراک‌گذاری صفحه";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "در ضبط و عکس صفحه نیز نمایش داده می‌شوند. برخی برنامه‌ها ممکن است در هر صورت استراحت‌ها را ثبت کنند.";
 "Play a sound when a break starts" = "پخش صدا در آغاز استراحت";

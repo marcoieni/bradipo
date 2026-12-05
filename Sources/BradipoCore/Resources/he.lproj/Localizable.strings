@@ -146,7 +146,7 @@
 "Accent color" = "צבע הדגשה";
 "Colors the border glow and the banner." = "קובע את צבע הכרזה והזוהר בשולי המסך.";
 "Border glow intensity" = "עוצמת הזוהר בשולי המסך";
-"Previews on every display while you drag. At 0% the border disappears." = "בעת הגרירה תוצג תצוגה מקדימה בכל הצגים. ב־0% הזוהר נעלם.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "בעת שינוי עוצמת הזוהר תוצג תצוגה מקדימה בכל הצגים. ב־0% הזוהר נעלם.";
 "Show breaks in screen sharing" = "הצגת הפסקות בשיתוף מסך";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "חל גם על הקלטות וצילומי מסך. יישומי לכידה מסוימים עשויים להציג הפסקות בכל מקרה.";
 "Play a sound when a break starts" = "השמעת צליל בתחילת הפסקה";

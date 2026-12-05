@@ -146,7 +146,7 @@
 "Accent color" = "ಎದ್ದು ಕಾಣುವ ಬಣ್ಣ";
 "Colors the border glow and the banner." = "ಅಂಚಿನ ಹೊಳಪು ಮತ್ತು ಬ್ಯಾನರ್‌ನ ಬಣ್ಣವನ್ನು ಹೊಂದಿಸುತ್ತದೆ.";
 "Border glow intensity" = "ಅಂಚಿನ ಹೊಳಪಿನ ತೀವ್ರತೆ";
-"Previews on every display while you drag. At 0% the border disappears." = "ಸ್ಲೈಡರ್ ಎಳೆಯುವಾಗ ಪ್ರತಿ ಪರದೆಯಲ್ಲೂ ಬದಲಾವಣೆ ಕಾಣಿಸುತ್ತದೆ. 0% ಇದ್ದಾಗ ಅಂಚು ಕಾಣಿಸುವುದಿಲ್ಲ.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "ಹೊಳಪಿನ ತೀವ್ರತೆಯನ್ನು ಬದಲಾಯಿಸುವಾಗ ಪ್ರತಿ ಪರದೆಯಲ್ಲೂ ಅದರ ಪರಿಣಾಮ ಕಾಣಿಸುತ್ತದೆ. 0% ಇದ್ದಾಗ ಅಂಚು ಕಾಣಿಸುವುದಿಲ್ಲ.";
 "Show breaks in screen sharing" = "ಪರದೆ ಹಂಚಿಕೊಳ್ಳುವಾಗ ವಿರಾಮಗಳನ್ನು ತೋರಿಸಿ";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ಮತ್ತು ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳಲ್ಲಿಯೂ ತೋರಿಸುತ್ತದೆ. ಇದನ್ನು ಆಫ್ ಮಾಡಿದರೂ ಕೆಲವು ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ವಿರಾಮಗಳು ಕಾಣಿಸಬಹುದು.";
 "Play a sound when a break starts" = "ವಿರಾಮ ಆರಂಭವಾದಾಗ ಧ್ವನಿ ನುಡಿಸಿ";

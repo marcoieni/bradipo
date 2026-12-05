@@ -146,7 +146,7 @@
 "Accent color" = "Rangi ya kuangazia";
 "Colors the border glow and the banner." = "Hubadili rangi ya mwangaza wa ukingo na ya bango.";
 "Border glow intensity" = "Kiwango cha mwangaza wa ukingo";
-"Previews on every display while you drag. At 0% the border disappears." = "Ukiburuta, utaona matokeo kwenye kila skrini. Ukiweka 0%, ukingo hutoweka.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Ukibadilisha kiwango cha mwangaza, utaona matokeo kwenye kila skrini. Ukiweka 0%, ukingo hutoweka.";
 "Show breaks in screen sharing" = "Onyesha mapumziko wakati wa kushiriki skrini";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Pia kwenye rekodi na picha za skrini. Baadhi ya programu za kunasa skrini zinaweza kuonyesha mapumziko hata ukizima chaguo hili.";
 "Play a sound when a break starts" = "Cheza sauti mapumziko yanapoanza";

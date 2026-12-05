@@ -146,7 +146,7 @@
 "Accent color" = "Boja naglaska";
 "Colors the border glow and the banner." = "Određuje boju sjaja ruba i natpisa.";
 "Border glow intensity" = "Intenzitet sjaja ruba";
-"Previews on every display while you drag. At 0% the border disappears." = "Dok povlačite, prikaz se mijenja na svim zaslonima. Na 0 % rub nestaje.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Dok mijenjate intenzitet sjaja, vidite učinak na svim zaslonima. Na 0 % rub nestaje.";
 "Show breaks in screen sharing" = "Prikaži stanke pri dijeljenju zaslona";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Vrijedi i za snimanja i snimke zaslona. Neke aplikacije ipak mogu snimiti stanke.";
 "Play a sound when a break starts" = "Reproduciraj zvuk na početku stanke";

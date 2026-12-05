@@ -146,7 +146,7 @@
 "Accent color" = "强调色";
 "Colors the border glow and the banner." = "用于屏幕边缘的光效和横幅。";
 "Border glow intensity" = "边缘发光强度";
-"Previews on every display while you drag. At 0% the border disappears." = "拖动时可在所有显示器上预览。设为 0% 时边缘光效消失。";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "调整发光强度时，可在所有显示器上预览效果。设为 0% 时边缘光效消失。";
 "Show breaks in screen sharing" = "共享屏幕时显示休息画面";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "也适用于录屏和截屏。部分截屏或录屏 App 可能仍会显示休息画面。";
 "Play a sound when a break starts" = "休息开始时播放声音";

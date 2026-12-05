@@ -146,7 +146,7 @@
 "Accent color" = "강조 색상";
 "Colors the border glow and the banner." = "테두리의 빛과 배너에 적용됩니다.";
 "Border glow intensity" = "테두리 밝기";
-"Previews on every display while you drag. At 0% the border disappears." = "드래그하는 동안 모든 디스플레이에 미리 보기가 표시됩니다. 0%에서는 테두리가 사라집니다.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "밝기를 조절하면 모든 디스플레이에서 효과를 미리 볼 수 있습니다. 0%에서는 테두리가 사라집니다.";
 "Show breaks in screen sharing" = "화면 공유 시 휴식 표시";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "화면 기록과 스크린샷에도 적용됩니다. 일부 캡처 앱에서는 이 설정과 관계없이 휴식이 보일 수 있습니다.";
 "Play a sound when a break starts" = "휴식 시작 시 사운드 재생";

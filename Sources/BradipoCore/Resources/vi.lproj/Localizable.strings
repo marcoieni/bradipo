@@ -146,7 +146,7 @@
 "Accent color" = "Màu nhấn";
 "Colors the border glow and the banner." = "Đặt màu cho viền sáng và biểu ngữ.";
 "Border glow intensity" = "Độ sáng của viền";
-"Previews on every display while you drag. At 0% the border disappears." = "Hiệu ứng hiển thị trên mọi màn hình khi bạn kéo. Ở mức 0%, viền sáng biến mất.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Khi điều chỉnh độ sáng, bạn sẽ thấy hiệu ứng trên mọi màn hình. Ở mức 0%, viền sáng biến mất.";
 "Show breaks in screen sharing" = "Hiện giờ nghỉ khi chia sẻ màn hình";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Áp dụng cả cho bản ghi và ảnh chụp màn hình. Một số ứng dụng chụp màn hình vẫn có thể hiển thị giờ nghỉ.";
 "Play a sound when a break starts" = "Phát âm thanh khi bắt đầu nghỉ";

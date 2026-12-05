@@ -146,7 +146,7 @@
 "Accent color" = "Akcenta krāsa";
 "Colors the border glow and the banner." = "Nosaka joslas un malu mirdzuma krāsu.";
 "Border glow intensity" = "Malu mirdzuma stiprums";
-"Previews on every display while you drag. At 0% the border disappears." = "Velkot slīdni, izmaiņas redzamas visos ekrānos. Pie 0% mirdzums pazūd.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Mainot mirdzuma stiprumu, izmaiņas redzamas visos ekrānos. Pie 0% mirdzums pazūd.";
 "Show breaks in screen sharing" = "Rādīt pārtraukumus, kopīgojot ekrānu";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Attiecas arī uz ierakstiem un ekrānuzņēmumiem. Dažas ekrāna tveršanas lietotnes var parādīt pārtraukumus jebkurā gadījumā.";
 "Play a sound when a break starts" = "Atskaņot skaņu pārtraukuma sākumā";

@@ -146,7 +146,7 @@
 "Accent color" = "نمایاں رنگ";
 "Colors the border glow and the banner." = "کنارے کی روشنی اور بینر کا رنگ بدلتا ہے۔";
 "Border glow intensity" = "کنارے کی روشنی کی شدت";
-"Previews on every display while you drag. At 0% the border disappears." = "سلائیڈر کھینچتے وقت نتیجہ ہر ڈسپلے پر نظر آتا ہے۔ ۰٪ پر کنارہ غائب ہو جاتا ہے۔";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "روشنی کی شدت بدلتے وقت نتیجہ ہر ڈسپلے پر نظر آتا ہے۔ ۰٪ پر کنارہ غائب ہو جاتا ہے۔";
 "Show breaks in screen sharing" = "اسکرین شیئر کرتے وقت وقفے دکھائیں";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "ریکارڈنگ اور اسکرین شاٹس میں بھی۔ کچھ ایپس یہ اختیار بند ہونے پر بھی وقفے دکھا سکتی ہیں۔";
 "Play a sound when a break starts" = "وقفہ شروع ہونے پر آواز بجائیں";

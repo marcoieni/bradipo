@@ -146,7 +146,7 @@
 "Accent color" = "Color de contrast";
 "Colors the border glow and the banner." = "Dona color a la vora il·luminada i al bàner.";
 "Border glow intensity" = "Intensitat de la vora il·luminada";
-"Previews on every display while you drag. At 0% the border disappears." = "Mentre arrossegues el control, veus l’efecte a totes les pantalles. Al 0 % la vora desapareix.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Quan ajustes la intensitat, veus l’efecte a totes les pantalles. Al 0 % la vora desapareix.";
 "Show breaks in screen sharing" = "Mostra les pauses en compartir la pantalla";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "També en gravacions i captures de pantalla. Algunes apps de captura poden mostrar les pauses igualment.";
 "Play a sound when a break starts" = "Reprodueix un so quan comenci una pausa";

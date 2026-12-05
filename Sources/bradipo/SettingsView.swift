@@ -190,7 +190,9 @@ private struct SearchField: NSViewRepresentable {
 
     func makeNSView(context: Context) -> NSSearchField {
         let field = NSSearchField()
-        field.placeholderString = String(bradipo: "Search")
+        let title = String(bradipo: "Search")
+        field.placeholderString = title
+        field.toolTip = "\(title) (⌘F)"
         field.delegate = context.coordinator
         // While the field doesn't have the keyboard, its clear button empties it with only this action to say so.
         field.target = context.coordinator

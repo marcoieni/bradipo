@@ -146,7 +146,7 @@
 "Accent color" = "Akcento spalva";
 "Colors the border glow and the banner." = "Nustato kraštų švytėjimo ir juostos spalvą.";
 "Border glow intensity" = "Kraštų švytėjimo stiprumas";
-"Previews on every display while you drag. At 0% the border disappears." = "Vilkdami slankiklį matysite pokytį visuose ekranuose. Pasirinkus 0% švytėjimas išnyksta.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Keisdami švytėjimo stiprumą matysite pokytį visuose ekranuose. Pasirinkus 0% švytėjimas išnyksta.";
 "Show breaks in screen sharing" = "Rodyti pertraukas bendrinant ekraną";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Taikoma ir įrašams bei ekrano kopijoms. Kai kurios ekrano fiksavimo programos vis tiek gali rodyti pertraukas.";
 "Play a sound when a break starts" = "Paleisti garsą prasidėjus pertraukai";

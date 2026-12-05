@@ -146,7 +146,7 @@
 "Accent color" = "Barva poudarka";
 "Colors the border glow and the banner." = "Določa barvo sija ob robu in pasice.";
 "Border glow intensity" = "Jakost sija ob robu";
-"Previews on every display while you drag. At 0% the border disappears." = "Med vlečenjem je predogled viden na vseh zaslonih. Pri 0 % rob izgine.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Med prilagajanjem jakosti je predogled viden na vseh zaslonih. Pri 0 % rob izgine.";
 "Show breaks in screen sharing" = "Prikaži odmore pri deljenju zaslona";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Velja tudi za posnetke in slike zaslona. Nekatere aplikacije lahko odmore vseeno zajamejo.";
 "Play a sound when a break starts" = "Predvajaj zvok na začetku odmora";

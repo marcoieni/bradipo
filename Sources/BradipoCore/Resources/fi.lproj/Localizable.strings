@@ -146,7 +146,7 @@
 "Accent color" = "Korostusväri";
 "Colors the border glow and the banner." = "Määrittää reunan hohteen ja palkin värin.";
 "Border glow intensity" = "Reunan hohteen voimakkuus";
-"Previews on every display while you drag. At 0% the border disappears." = "Esikatselu näkyy kaikissa näytöissä vetämisen aikana. Arvolla 0 % hohde katoaa.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Kun säädät hohteen voimakkuutta, näet esikatselun kaikissa näytöissä. Arvolla 0 % hohde katoaa.";
 "Show breaks in screen sharing" = "Näytä tauot näytönjaossa";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Koskee myös tallenteita ja näyttökuvia. Jotkin tallennusapit saattavat silti näyttää tauot.";
 "Play a sound when a break starts" = "Toista ääni tauon alkaessa";

@@ -146,7 +146,7 @@
 "Accent color" = "Kiemelőszín";
 "Colors the border glow and the banner." = "A képernyő szélének és a sávnak a színét adja meg.";
 "Border glow intensity" = "Szegélyfény erőssége";
-"Previews on every display while you drag. At 0% the border disappears." = "Húzás közben az összes kijelzőn látható az előnézet. 0%-nál a szegély eltűnik.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Az erősség módosításakor az összes kijelzőn látható az előnézet. 0%-nál a szegély eltűnik.";
 "Show breaks in screen sharing" = "Szünetek megjelenítése képernyőmegosztáskor";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "A felvételekre és képernyőfotókra is vonatkozik. Egyes rögzítőappok ettől függetlenül is megjeleníthetik a szüneteket.";
 "Play a sound when a break starts" = "Hang lejátszása a szünet kezdetén";

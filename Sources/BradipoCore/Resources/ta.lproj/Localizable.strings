@@ -146,7 +146,7 @@
 "Accent color" = "சிறப்பு நிறம்";
 "Colors the border glow and the banner." = "விளிம்பின் ஒளிக்கும் பட்டைக்கும் இந்த நிறம் பயன்படும்.";
 "Border glow intensity" = "விளிம்பு ஒளியின் செறிவு";
-"Previews on every display while you drag. At 0% the border disappears." = "இழுக்கும்போது எல்லாத் திரைகளிலும் மாற்றம் தெரியும். 0% என்றால் விளிம்பு ஒளி மறையும்.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "ஒளியின் செறிவை மாற்றும்போது எல்லாத் திரைகளிலும் அதன் விளைவு தெரியும். 0% என்றால் விளிம்பு ஒளி மறையும்.";
 "Show breaks in screen sharing" = "திரையைப் பகிரும்போது இடைவேளைகளைக் காட்டு";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "திரைப் பதிவுகளுக்கும் திரைப்பிடிப்புகளுக்கும் இது பொருந்தும். சில செயலிகளில் இடைவேளைகள் எப்படியும் பதிவாகலாம்.";
 "Play a sound when a break starts" = "இடைவேளை தொடங்கும்போது ஒலி எழுப்பு";

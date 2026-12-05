@@ -146,7 +146,7 @@
 "Accent color" = "বিশেষ রং";
 "Colors the border glow and the banner." = "পর্দার ধারের আভা ও ব্যানারে এই রং দেখা যায়।";
 "Border glow intensity" = "ধারের আভার তীব্রতা";
-"Previews on every display while you drag. At 0% the border disappears." = "টানার সময় সব পর্দায় পরিবর্তন দেখা যাবে। 0% হলে আভা আর দেখা যায় না।";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "আভার তীব্রতা বদলালে সব পর্দায় তার প্রভাব দেখা যাবে। 0% হলে আভা আর দেখা যায় না।";
 "Show breaks in screen sharing" = "স্ক্রিন শেয়ার করার সময় বিরতি দেখান";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "রেকর্ডিং ও স্ক্রিনশটেও প্রযোজ্য। কিছু অ্যাপে এটি বন্ধ থাকলেও বিরতি দেখা যেতে পারে।";
 "Play a sound when a break starts" = "বিরতি শুরু হলে শব্দ বাজান";

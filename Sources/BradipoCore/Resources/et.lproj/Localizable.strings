@@ -146,7 +146,7 @@
 "Accent color" = "Rõhuvärv";
 "Colors the border glow and the banner." = "Määrab helendavate servade ja pausiriba värvi.";
 "Border glow intensity" = "Servade helenduse tugevus";
-"Previews on every display while you drag. At 0% the border disappears." = "Lohistamise ajal näed tulemust kõigil ekraanidel. Kui valid 0%, kaob helendus.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Kui muudad helenduse tugevust, näed tulemust kõigil ekraanidel. Kui valid 0%, kaob helendus.";
 "Show breaks in screen sharing" = "Näita pause ekraani jagamisel";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Kehtib ka salvestiste ja kuvatõmmiste kohta. Mõni salvestusrakendus võib pause siiski näidata.";
 "Play a sound when a break starts" = "Esita heli pausi alguses";

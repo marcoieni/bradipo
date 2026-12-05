@@ -146,7 +146,7 @@
 "Accent color" = "สีเน้น";
 "Colors the border glow and the banner." = "กำหนดสีของแสงที่ขอบหน้าจอและแบนเนอร์";
 "Border glow intensity" = "ความเข้มแสงที่ขอบหน้าจอ";
-"Previews on every display while you drag. At 0% the border disappears." = "ขณะลากจะแสดงตัวอย่างบนจอภาพทุกจอ ที่ 0% แสงตรงขอบจะหายไป";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "เมื่อปรับความเข้มของแสง จะแสดงตัวอย่างบนจอภาพทุกจอ ที่ 0% แสงตรงขอบจะหายไป";
 "Show breaks in screen sharing" = "แสดงการพักเมื่อแชร์หน้าจอ";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "รวมถึงการบันทึกและภาพถ่ายหน้าจอ แอปจับภาพบางแอปอาจยังแสดงการพักอยู่";
 "Play a sound when a break starts" = "เล่นเสียงเมื่อเริ่มพัก";

@@ -146,7 +146,7 @@
 "Accent color" = "Cor de destaque";
 "Colors the border glow and the banner." = "Define a cor do contorno luminoso e da faixa.";
 "Border glow intensity" = "Intensidade do contorno luminoso";
-"Previews on every display while you drag. At 0% the border disappears." = "Ao arrastar, vê o efeito em todos os monitores. A 0%, o contorno desaparece.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Ao ajustar a intensidade, vê o efeito em todos os monitores. A 0%, o contorno desaparece.";
 "Show breaks in screen sharing" = "Mostrar pausas na partilha de ecrã";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Aplica-se também a gravações e capturas de ecrã. Algumas aplicações de captura poderão mostrar as pausas mesmo assim.";
 "Play a sound when a break starts" = "Reproduzir um som no início da pausa";

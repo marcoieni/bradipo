@@ -146,7 +146,7 @@
 "Accent color" = "Accentfarve";
 "Colors the border glow and the banner." = "Bestemmer farven på kantlyset og banneret.";
 "Border glow intensity" = "Kantlysets styrke";
-"Previews on every display while you drag. At 0% the border disappears." = "Vises på alle skærme, mens du trækker. Ved 0 % forsvinder kanten.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Når du justerer styrken, ser du effekten på alle skærme. Ved 0 % forsvinder kanten.";
 "Show breaks in screen sharing" = "Vis pauser ved skærmdeling";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Gælder også optagelser og skærmbilleder. Nogle optagelsesapps kan vise pauserne alligevel.";
 "Play a sound when a break starts" = "Afspil en lyd, når en pause starter";
