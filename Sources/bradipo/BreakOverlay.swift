@@ -69,7 +69,6 @@ final class BreakOverlay: NSObject {
     }
 
     func setGlowPreview(_ visible: Bool) {
-        guard isPreviewingGlow != visible else { return }
         isPreviewingGlow = visible
         updatePanels()
     }
