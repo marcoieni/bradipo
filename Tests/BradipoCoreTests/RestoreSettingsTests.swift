@@ -7,7 +7,7 @@ import Testing
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults)
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
     defaults.set(123, forKey: DefaultsKey.workSeconds)
     defaults.set("", forKey: DefaultsKey.shortBreakPhrases)
     defaults.set("custom", forKey: DefaultsKey.breakStartShortcut)
@@ -34,7 +34,7 @@ import Testing
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults)
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
     #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
 
     // Choosing the original menu item, switching a toggle back off, and removing the last app all leave saved keys.
@@ -58,7 +58,7 @@ import Testing
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults)
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
 
     defaults.set(" " + WorkingHours.default.rawValue, forKey: DefaultsKey.workingHours)
     defaults.set("", forKey: DefaultsKey.breakStartSoundName)
@@ -84,7 +84,7 @@ import Testing
         defaults.removePersistentDomain(forName: suite)
         inherited.removePersistentDomain(forName: inheritedSuite)
     }
-    DefaultsKey.registerSettings(in: defaults)
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
     // Like a launch override, another domain can supply a value when the app has never saved its own.
     inherited.set("always", forKey: DefaultsKey.menuBarCountdown)
     inherited.set([0.3, 0.3, 1, 1], forKey: "breakCardPlacement.inherited")
@@ -96,4 +96,102 @@ import Testing
     #expect(DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
     BreakCardPlacement.resetAll(in: defaults)
     #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
+}
+
+@MainActor @Test func typingBackTheOriginalPhrasesLeavesNothingSaved() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
+    // What the domain holds itself, without the registered defaults that reading through `defaults` falls back to.
+    func saved(_ kind: BreakKind = .short) -> String? {
+        defaults.persistentDomain(forName: suite)?[kind.phrasesKey] as? String
+    }
+    // As the editor in Settings does: it saves the text with each change, and then forgets the original phrases.
+    func type(_ text: String, for kind: BreakKind = .short) {
+        defaults.set(text, forKey: kind.phrasesKey)
+        DefaultsKey.forgetDefaultPhrases(for: kind, in: defaults, domain: suite)
+    }
+    let original = BreakPhrases.initialText(for: .short)
+
+    // A phrase is added to the list, and then deleted again, as an undo does.
+    type(original + "\nStretch your arms")
+    #expect(saved() == original + "\nStretch your arms")
+    type(original)
+    // Saved, the list would stay in this language after a launch in another. With nothing saved, the next launch
+    // registers the phrases in its own language, as it does for a list that was never edited.
+    #expect(saved() == nil)
+    #expect(defaults.string(forKey: DefaultsKey.shortBreakPhrases) == original)
+
+    // An empty list is a choice of its own, which leaves the banner saying which kind of break it is.
+    type("")
+    #expect(saved() == "")
+
+    // The original phrases in a language other than the app's are a choice too, which stays whatever language the
+    // app is in.
+    let italian = BreakPhrases.initialText(for: .short, in: Locale(identifier: "it_IT"))
+    type(italian)
+    #expect(saved() == italian)
+
+    // Each kind of break has a list of its own: the short break's phrases typed for long breaks are a choice.
+    type(original, for: .long)
+    #expect(saved(.long) == original)
+}
+
+@MainActor @Test func launchingForgetsTheOriginalPhrasesThatEarlierVersionsSaved() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    func saved(_ kind: BreakKind) -> String? {
+        defaults.persistentDomain(forName: suite)?[kind.phrasesKey] as? String
+    }
+    // Earlier versions saved the original phrases when an edit of them was undone, which kept them in the app's
+    // language of the time. A launch registers the settings before anything reads them.
+    defaults.set(BreakPhrases.initialText(for: .short), forKey: DefaultsKey.shortBreakPhrases)
+    defaults.set(BreakPhrases.initialText(for: .long), forKey: DefaultsKey.longBreakPhrases)
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
+    #expect(saved(.short) == nil)
+    #expect(saved(.long) == nil)
+
+    // An emptied list, and the original phrases in another language, are choices that the next launch keeps.
+    let italian = BreakPhrases.initialText(for: .long, in: Locale(identifier: "it_IT"))
+    defaults.set("", forKey: DefaultsKey.shortBreakPhrases)
+    defaults.set(italian, forKey: DefaultsKey.longBreakPhrases)
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
+    #expect(saved(.short) == "")
+    #expect(saved(.long) == italian)
+}
+
+@MainActor @Test func phrasesReadInsteadOfTheSavedListLeaveItAlone() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    let key = DefaultsKey.shortBreakPhrases
+    // Like `defaults -currentHost write`, which saves a value for this Mac alone. It's read before the value saved for
+    // any Mac, which is the one the app saves and removes. Unlike a launch argument, which every set of defaults in
+    // the process reads, it belongs to this test's suite alone.
+    func setForThisMac(_ text: String?) {
+        CFPreferencesSetValue(key as CFString, text.map { $0 as CFString }, suite as CFString,
+                              kCFPreferencesCurrentUser, kCFPreferencesCurrentHost)
+        CFPreferencesSynchronize(suite as CFString, kCFPreferencesCurrentUser, kCFPreferencesCurrentHost)
+    }
+    defer {
+        setForThisMac(nil)
+        defaults.removePersistentDomain(forName: suite)
+    }
+    func saved() -> String? { defaults.persistentDomain(forName: suite)?[key] as? String }
+    let original = BreakPhrases.initialText(for: .short)
+
+    // Someone saved a list of their own, and the original phrases saved for this Mac are read instead of it.
+    defaults.set("Stretch your arms", forKey: key)
+    setForThisMac(original)
+    #expect(defaults.string(forKey: key) == original)
+    // Neither a launch nor a change in the editor takes their list for the original phrases, which would delete it.
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
+    DefaultsKey.forgetDefaultPhrases(for: .short, in: defaults, domain: suite)
+    #expect(saved() == "Stretch your arms")
+
+    // A saved copy of the original phrases is still forgotten.
+    defaults.set(original, forKey: key)
+    DefaultsKey.forgetDefaultPhrases(for: .short, in: defaults, domain: suite)
+    #expect(saved() == nil)
 }
