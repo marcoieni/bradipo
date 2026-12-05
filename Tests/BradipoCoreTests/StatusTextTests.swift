@@ -611,16 +611,15 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
     #expect(text(timer).snoozeActionSubtitle == "Starts in 2 min")
 }
 
-@Test func beforeALongBreakTheSnoozeActionsAreForIt() {
+@Test func beforeALongBreakTheSnoozeActionIsForIt() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 1,
                            snoozeDuration: 2 * 60, now: 0)
     // Stopping the cycle's one short break still counts it, so a long break is next.
     timer.startBreak(at: 0, activity: .active)
     timer.endBreak(at: 5)
     timer.tick(at: 5 + 20 * 60 - 45, activity: .active)
-    // The actions name the break that's next, which is the one they put off.
+    // The action names the break that's next, which is the one it puts off.
     #expect(text(timer).snoozeActionTitle == "Snooze Long Break")
-    #expect(text(timer).snoozeChoicesTitle == "Snooze Long Break For")
     #expect(text(timer).snoozeActionSubtitle == "Starts in 2 min")
 }
 

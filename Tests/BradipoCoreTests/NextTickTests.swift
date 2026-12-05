@@ -117,7 +117,8 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
 }
 
 @Test func nearBreaksABreakSnoozedBeforeItStartsSleepsUntilTheCountdownComesInAgain() {
-    var timer = workInterval(left: 45)
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60, now: 0)
+    timer.tick(at: 20 * 60 - 45, activity: .active)
     #expect(MenuBarCountdown.nearBreaks.isShown(for: timer))
     timer.snoozeBreak(at: 20 * 60 - 45)
     // The break is 2 minutes away now, so the countdown leaves the menu bar, and comes back in after the first of

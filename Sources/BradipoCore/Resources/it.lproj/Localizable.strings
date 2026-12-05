@@ -57,7 +57,7 @@
 "Snooze Long Break" = "Posticipa pausa lunga";
 /* Under the snooze action during a break: when the break comes back, such as "2 min". */
 "Back in %@" = "Torna tra %@";
-/* Under the snooze action before the break has started: when it starts, such as "2 min". */
+/* Before a break, in the snooze button's tooltip under its name, and after it in the VoiceOver action: when the break starts, such as "2 min". */
 "Starts in %@" = "Inizia tra %@";
 "Waits for working hours" = "Attende l’orario di lavoro";
 /* An item whose submenu lists lengths, such as "2 min", to snooze the break for. */

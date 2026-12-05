@@ -410,13 +410,14 @@ private var paused: BreakTimer {
     // The break is 20 minutes away, and the menu doesn't offer to snooze it yet.
     #expect(RemoteCommand.snoozeBreak.action(for: working) == nil)
     // A snooze that's running is no break either, and the break it puts off is 2 minutes away.
-    var snoozed = resting
+    var snoozed = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60, now: 0)
+    snoozed.startBreak(at: 0, activity: .active)
     snoozed.snoozeBreak(at: 1)
     #expect(RemoteCommand.snoozeBreak.action(for: snoozed) == nil)
 }
 
 @Test func snoozeBreakSnoozesABreakInTheMinuteBeforeItStarts() {
-    var timer = working
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60, now: 0)
     timer.tick(at: 20 * 60 - 45, activity: .active)
     // The menu's countdown row offers the snooze button then, which snoozes for the 2 minutes set, as the link does.
     #expect(RemoteCommand.snoozeBreak.action(for: timer) == .snoozeBreak)
