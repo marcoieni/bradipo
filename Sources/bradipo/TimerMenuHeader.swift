@@ -76,12 +76,13 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         row.setViews([split, reset], in: .trailing)
         view = row
 
-        // A section header's default dim text is hard to read for information such as the end of a pause.
+        // A section header's small, dim text is hard to read for information such as the end of a pause. The menu's
+        // text size keeps it readable, and the secondary color of the items' subtitles shows it isn't an action.
         let statusRow = NSStackView()
         statusRow.userInterfaceLayoutDirection = row.userInterfaceLayoutDirection
         statusRow.autoresizingMask = [.width]
         statusRow.edgeInsets = NSEdgeInsets(top: 0, left: 14, bottom: 4, right: 14)
-        status.textColor = .labelColor
+        status.textColor = .secondaryLabelColor
         statusRow.setViews([status], in: .leading)
         statusLine.view = statusRow
     }
