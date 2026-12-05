@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Période de travail";
+"Until short break" = "Avant la pause courte";
+"Until long break" = "Avant la pause longue";
 "Short break" = "Pause courte";
 "Long break" = "Pause longue";
 "Short break snoozed" = "Pause courte reportée";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Redémarrer le minuteur";
 "Settings…" = "Réglages…";
 "Quit bradipo" = "Quitter bradipo";
-"Starting work interval" = "Début de la période de travail";
-"starting work interval" = "début de la période de travail";
+"Starting…" = "Démarrage…";
 "%@ remaining" = "Temps restant : %@";
 "Pause reminders until" = "Suspendre les rappels jusqu’à";
 "Pause" = "Suspendre";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Période de travail";
 "Short break length" = "Durée des pauses courtes";
 "Long breaks" = "Pauses longues";
 "Turn off to take only short breaks." = "Désactivez cette option pour ne prendre que des pauses courtes.";

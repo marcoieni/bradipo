@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "काम का अंतराल";
+"Until short break" = "छोटे ब्रेक तक";
+"Until long break" = "लंबे ब्रेक तक";
 "Short break" = "छोटा ब्रेक";
 "Long break" = "लंबा ब्रेक";
 "Short break snoozed" = "छोटा ब्रेक टाला गया";
@@ -45,8 +46,7 @@
 "Restart Timer" = "टाइमर फिर शुरू करें";
 "Settings…" = "सेटिंग…";
 "Quit bradipo" = "bradipo बंद करें";
-"Starting work interval" = "काम का अंतराल शुरू हो रहा है";
-"starting work interval" = "काम का अंतराल शुरू हो रहा है";
+"Starting…" = "शुरू हो रहा है…";
 "%@ remaining" = "%@ बाकी";
 "Pause reminders until" = "इस समय तक रिमाइंडर रोकें";
 "Pause" = "रोकें";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "काम का अंतराल";
 "Short break length" = "छोटे ब्रेक की अवधि";
 "Long breaks" = "लंबे ब्रेक";
 "Turn off to take only short breaks." = "केवल छोटे ब्रेक लेने के लिए इसे बंद करें।";

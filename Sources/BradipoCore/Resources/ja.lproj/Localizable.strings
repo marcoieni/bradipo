@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "作業時間";
+"Until short break" = "短い休憩まで";
+"Until long break" = "長い休憩まで";
 "Short break" = "短い休憩";
 "Long break" = "長い休憩";
 "Short break snoozed" = "短い休憩を延期中";
@@ -45,8 +46,7 @@
 "Restart Timer" = "タイマーを再スタート";
 "Settings…" = "設定…";
 "Quit bradipo" = "bradipoを終了";
-"Starting work interval" = "作業時間を開始";
-"starting work interval" = "作業時間を開始";
+"Starting…" = "起動中…";
 "%@ remaining" = "残り%@";
 "Pause reminders until" = "リマインダーを再開する日時";
 "Pause" = "一時停止";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "作業時間";
 "Short break length" = "短い休憩の長さ";
 "Long breaks" = "長い休憩";
 "Turn off to take only short breaks." = "オフにすると短い休憩のみになります。";

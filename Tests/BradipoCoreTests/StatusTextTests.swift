@@ -175,8 +175,8 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
 @Test func anAppInFrontHoldsNothingBeforeABreakIsDue() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.tick(at: 60, activity: .appInFront("Factorio"))
-    #expect(text(timer).statusLine == "Work interval")
-    #expect(text(timer).toolTip == "bradipo · Work interval")
+    #expect(text(timer).statusLine == "Until short break")
+    #expect(text(timer).toolTip == "bradipo · Until short break")
 }
 
 @Test func timeAwaySaysTheMacIsAway() {
@@ -185,11 +185,21 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
     #expect(text(timer).statusLine == "Paused · Mac is away")
 }
 
-@Test func duringTheWorkIntervalTheTooltipAndVoiceOverSayItsTheWorkInterval() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+@Test func betweenBreaksTheCountdownNamesTheUpcomingBreak() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 1, now: 0)
     timer.tick(at: 1, activity: .active)
-    #expect(text(timer).toolTip == "bradipo · Work interval")
-    #expect(text(timer).accessibilityLabel == "bradipo, Work interval, 19 minutes, 59 seconds remaining")
+    let beforeShort = text(timer)
+    #expect(beforeShort.statusLine == "Until short break")
+    #expect(beforeShort.toolTip == "bradipo · Until short break")
+    #expect(beforeShort.accessibilityLabel == "bradipo, Until short break, 19 minutes, 59 seconds remaining")
+
+    // A long break follows the cycle's only short break.
+    timer.startBreak(at: 1, activity: .active)
+    timer.tick(at: 21, activity: .active)
+    let beforeLong = text(timer)
+    #expect(beforeLong.statusLine == "Until long break")
+    #expect(beforeLong.toolTip == "bradipo · Until long break")
+    #expect(beforeLong.accessibilityLabel == "bradipo, Until long break, 20 minutes remaining")
 }
 
 @Test func duringAShortBreakTheTooltipAndVoiceOverSayItsAShortBreak() {
@@ -419,9 +429,9 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
     let status = text(timer, meeting: .microphone(discord))
     #expect(status.breakActionSubtitle == "Discord is using the mic")
     #expect(status.longBreakActionSubtitle == "Discord is using the mic")
-    // Nothing holds the countdown yet, so the status still names the work interval.
-    #expect(status.statusLine == "Work interval")
-    #expect(status.toolTip == "bradipo · Work interval")
+    // Nothing holds the countdown yet, so the status still names the upcoming break.
+    #expect(status.statusLine == "Until short break")
+    #expect(status.toolTip == "bradipo · Until short break")
 }
 
 @Test func anUnknownAppOnTheMicrophoneThatKeepsABreakFromStartingByHandIsTheMicInUse() {
@@ -671,10 +681,10 @@ private func italianText(_ timer: BreakTimer, meeting: MeetingCause? = nil,
 @Test func theItalianCountdownReadsInItalian() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.tick(at: 1, activity: .active)
-    #expect(italianText(timer).statusLine == "Intervallo di lavoro")
-    #expect(italianText(timer).toolTip == "bradipo · Intervallo di lavoro")
+    #expect(italianText(timer).statusLine == "Fino alla pausa breve")
+    #expect(italianText(timer).toolTip == "bradipo · Fino alla pausa breve")
     #expect(italianText(timer).accessibilityLabel
-        == "bradipo, Intervallo di lavoro, tempo rimanente: 19 minuti e 59 secondi")
+        == "bradipo, Fino alla pausa breve, tempo rimanente: 19 minuti e 59 secondi")
     #expect(italianText(shortBreakHeldByAMeeting, meeting: .camera).statusLine
         == "Pausa breve in attesa · Fotocamera in uso")
 }

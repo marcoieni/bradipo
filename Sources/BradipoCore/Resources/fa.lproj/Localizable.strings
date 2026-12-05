@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "بازهٔ کار";
+"Until short break" = "تا استراحت کوتاه";
+"Until long break" = "تا استراحت طولانی";
 "Short break" = "استراحت کوتاه";
 "Long break" = "استراحت طولانی";
 "Short break snoozed" = "استراحت کوتاه به تعویق افتاد";
@@ -45,8 +46,7 @@
 "Restart Timer" = "شروع دوبارهٔ زمان‌سنج";
 "Settings…" = "تنظیمات…";
 "Quit bradipo" = "خروج از bradipo";
-"Starting work interval" = "در حال شروع بازهٔ کار";
-"starting work interval" = "در حال شروع بازهٔ کار";
+"Starting…" = "در حال راه‌اندازی…";
 "%@ remaining" = "%@ مانده";
 "Pause reminders until" = "توقف یادآورها تا";
 "Pause" = "توقف";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "بازهٔ کار";
 "Short break length" = "مدت استراحت کوتاه";
 "Long breaks" = "استراحت‌های طولانی";
 "Turn off to take only short breaks." = "برای داشتن فقط استراحت‌های کوتاه، این گزینه را خاموش کنید.";

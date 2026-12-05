@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "ช่วงทำงาน";
+"Until short break" = "ก่อนพักสั้น";
+"Until long break" = "ก่อนพักยาว";
 "Short break" = "พักสั้น";
 "Long break" = "พักยาว";
 "Short break snoozed" = "เลื่อนการพักสั้นแล้ว";
@@ -45,8 +46,7 @@
 "Restart Timer" = "เริ่มตัวจับเวลาใหม่";
 "Settings…" = "การตั้งค่า…";
 "Quit bradipo" = "ออกจาก bradipo";
-"Starting work interval" = "เริ่มช่วงทำงาน";
-"starting work interval" = "เริ่มช่วงทำงาน";
+"Starting…" = "กำลังเริ่มต้น…";
 "%@ remaining" = "เหลือ %@";
 "Pause reminders until" = "หยุดการเตือนจนถึง";
 "Pause" = "หยุดชั่วคราว";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "ช่วงทำงาน";
 "Short break length" = "ระยะเวลาพักสั้น";
 "Long breaks" = "การพักยาว";
 "Turn off to take only short breaks." = "ปิดเพื่อพักสั้นเท่านั้น";

@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Tööaeg pauside vahel";
+"Until short break" = "Lühikese pausini";
+"Until long break" = "Pika pausini";
 "Short break" = "Lühike paus";
 "Long break" = "Pikk paus";
 "Short break snoozed" = "Lühike paus on edasi lükatud";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Käivita taimer uuesti";
 "Settings…" = "Seaded…";
 "Quit bradipo" = "Sulge bradipo";
-"Starting work interval" = "Algab uus tööperiood";
-"starting work interval" = "algab uus tööperiood";
+"Starting…" = "Käivitumine…";
 "%@ remaining" = "jäänud %@";
 "Pause reminders until" = "Peata meeldetuletused kuni";
 "Pause" = "Peata";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Tööaeg pauside vahel";
 "Short break length" = "Lühikese pausi kestus";
 "Long breaks" = "Pikad pausid";
 "Turn off to take only short breaks." = "Kui soovid ainult lühikesi pause, lülita see välja.";

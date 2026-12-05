@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Arbeidsøkt";
+"Until short break" = "Frem til neste korte pause";
+"Until long break" = "Frem til neste lange pause";
 "Short break" = "Kort pause";
 "Long break" = "Lang pause";
 "Short break snoozed" = "Kort pause utsatt";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Start nedtellingen på nytt";
 "Settings…" = "Innstillinger…";
 "Quit bradipo" = "Avslutt bradipo";
-"Starting work interval" = "Arbeidsøkten starter";
-"starting work interval" = "arbeidsøkten starter";
+"Starting…" = "Starter…";
 "%@ remaining" = "%@ igjen";
 "Pause reminders until" = "Sett påminnelser på pause til";
 "Pause" = "Sett på pause";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Arbeidsøkt";
 "Short break length" = "Lengde på kort pause";
 "Long breaks" = "Lange pauser";
 "Turn off to take only short breaks." = "Slå av for å ta bare korte pauser.";

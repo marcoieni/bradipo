@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Työjakso";
+"Until short break" = "Lyhyeen taukoon";
+"Until long break" = "Pitkään taukoon";
 "Short break" = "Lyhyt tauko";
 "Long break" = "Pitkä tauko";
 "Short break snoozed" = "Lyhyt tauko siirretty";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Käynnistä ajastin uudelleen";
 "Settings…" = "Asetukset…";
 "Quit bradipo" = "Lopeta bradipo";
-"Starting work interval" = "Työjakso alkaa";
-"starting work interval" = "työjakso alkaa";
+"Starting…" = "Käynnistetään…";
 "%@ remaining" = "%@ jäljellä";
 "Pause reminders until" = "Muistutusten jatkumisaika";
 "Pause" = "Keskeytä";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Työjakso";
 "Short break length" = "Lyhyen tauon kesto";
 "Long breaks" = "Pitkät tauot";
 "Turn off to take only short breaks." = "Poista käytöstä, jos haluat pitää vain lyhyitä taukoja.";

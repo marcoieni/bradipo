@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Tagal ng trabaho";
+"Until short break" = "Oras bago ang maikling pahinga";
+"Until long break" = "Oras bago ang mahabang pahinga";
 "Short break" = "Maikling pahinga";
 "Long break" = "Mahabang pahinga";
 "Short break snoozed" = "Ipinagpaliban ang maikling pahinga";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Simulang muli ang timer";
 "Settings…" = "Mga setting…";
 "Quit bradipo" = "Isara ang bradipo";
-"Starting work interval" = "Magsisimula na ang oras ng trabaho";
-"starting work interval" = "magsisimula na ang oras ng trabaho";
+"Starting…" = "Nagsisimula…";
 "%@ remaining" = "%@ ang natitira";
 "Pause reminders until" = "Ihinto muna ang mga paalala hanggang";
 "Pause" = "Ihinto muna";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Tagal ng trabaho";
 "Short break length" = "Tagal ng maikling pahinga";
 "Long breaks" = "Mahahabang pahinga";
 "Turn off to take only short breaks." = "I-off kung gusto mo lang ng maiikling pahinga.";

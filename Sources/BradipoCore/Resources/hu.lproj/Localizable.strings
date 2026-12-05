@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "Munkaszakasz";
+"Until short break" = "A rövid szünetig";
+"Until long break" = "A hosszú szünetig";
 "Short break" = "Rövid szünet";
 "Long break" = "Hosszú szünet";
 "Short break snoozed" = "Rövid szünet elhalasztva";
@@ -45,8 +46,7 @@
 "Restart Timer" = "Időzítő újraindítása";
 "Settings…" = "Beállítások…";
 "Quit bradipo" = "Kilépés a bradipóból";
-"Starting work interval" = "A munkaszakasz kezdődik";
-"starting work interval" = "a munkaszakasz kezdődik";
+"Starting…" = "Indítás…";
 "%@ remaining" = "Hátralévő idő: %@";
 "Pause reminders until" = "Emlékeztetők szüneteltetése eddig";
 "Pause" = "Szüneteltetés";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "Munkaszakasz";
 "Short break length" = "Rövid szünet hossza";
 "Long breaks" = "Hosszú szünetek";
 "Turn off to take only short breaks." = "Kapcsolja ki, ha csak rövid szüneteket szeretne.";

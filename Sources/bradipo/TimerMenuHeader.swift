@@ -147,13 +147,16 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
 
     func update(timer: BreakTimer, text: StatusText) {
         countdown.stringValue = timer.formattedRemainingTime
-        if status.stringValue != text.statusLine {
+        // The first break action names the upcoming break. Keep the extra row for breaks, snoozes and holds.
+        let hideStatus = timer.phase == .working && timer.pauseReason == nil && !timer.isSnoozed
+        if !hideStatus, status.stringValue != text.statusLine {
             status.stringValue = text.statusLine
             statusLine.title = text.statusLine
             // A long translated status can be wider than every command in the menu.
             statusLine.view?.setFrameSize(NSSize(width: ceil(status.intrinsicContentSize.width) + 28,
                                                  height: ceil(status.intrinsicContentSize.height) + 4))
         }
+        if statusLine.isHidden != hideStatus { statusLine.isHidden = hideStatus }
         countdown.setAccessibilityLabel(text.accessibilityLabel)
         setAccessibilityHelp(text.accessibilityLabel)
         let paused = timer.isManuallyPaused

@@ -3,12 +3,12 @@ import Foundation
 /// The words that go with the countdown in the menu bar, for the state of its timer: the countdown's tooltip and what
 /// VoiceOver reads for it, and, in its menu, the break actions, the snooze actions and the timer's status.
 public struct StatusText: Sendable {
-    /// What the timer in the menu is counting down, or what holds it, such as "Reminders paused until 15:30".
+    /// What the timer is counting down to, or what holds it. The menu shows this during a break, snooze or hold.
     public let statusLine: String
-    /// The countdown's tooltip, such as "bradipo · Work interval", "bradipo · Short break snoozed" or
+    /// The countdown's tooltip, such as "bradipo · Until short break", "bradipo · Short break snoozed" or
     /// "bradipo · Reminders paused until 15:30".
     public let toolTip: String
-    /// What VoiceOver reads for the countdown, such as "bradipo, Work interval, 4 minutes, 47 seconds remaining".
+    /// What VoiceOver reads for the countdown, such as "bradipo, Until short break, 4 minutes, 47 seconds remaining".
     ///
     /// While something holds the countdown, its reason is what matters. The time it holds would read as how long that
     /// lasts, as in "until 15:30, 12 minutes remaining", and outside working hours, during a meeting or while an app
@@ -75,11 +75,10 @@ public struct StatusText: Sendable {
         case .unavailable: String(bradipo: "Paused · Mac is away", locale: locale)
         case nil: nil
         }
-        // What holds the countdown, or else the break that's running, or the work interval, which can be counting
-        // down to a snoozed break.
-        let interval = timer.isSnoozed ? forKind("Short break snoozed", "Long break snoozed")
-            : String(bradipo: "Work interval", locale: locale)
-        statusLine = pauseStatus ?? (timer.phase == .resting ? kind.title(in: locale) : interval)
+        // Between breaks the countdown names the upcoming break, including whether it was snoozed.
+        let nextBreak = timer.isSnoozed ? forKind("Short break snoozed", "Long break snoozed")
+            : forKind("Until short break", "Until long break")
+        statusLine = pauseStatus ?? (timer.phase == .resting ? kind.title(in: locale) : nextBreak)
         toolTip = "bradipo · \(statusLine)"
         accessibilityLabel = pauseStatus == nil
             ? "bradipo, \(statusLine), \(timer.spokenRemainingTime(locale: locale))" : "bradipo, \(statusLine)"

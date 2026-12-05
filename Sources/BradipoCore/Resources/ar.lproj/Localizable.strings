@@ -1,6 +1,7 @@
 /* The menu of the countdown in the menu bar */
 
-"Work interval" = "فترة العمل";
+"Until short break" = "حتى الاستراحة القصيرة";
+"Until long break" = "حتى الاستراحة الطويلة";
 "Short break" = "استراحة قصيرة";
 "Long break" = "استراحة طويلة";
 "Short break snoozed" = "تم تأجيل الاستراحة القصيرة";
@@ -45,8 +46,7 @@
 "Restart Timer" = "إعادة تشغيل المؤقت";
 "Settings…" = "الإعدادات…";
 "Quit bradipo" = "إنهاء bradipo";
-"Starting work interval" = "بدء فترة العمل";
-"starting work interval" = "بدء فترة العمل";
+"Starting…" = "جارٍ بدء التشغيل…";
 "%@ remaining" = "الوقت المتبقي %@";
 "Pause reminders until" = "إيقاف التذكيرات مؤقتًا حتى";
 "Pause" = "إيقاف مؤقت";
@@ -124,6 +124,7 @@
 
 /* The settings, and the line under some of them */
 
+"Work interval" = "فترة العمل";
 "Short break length" = "مدة الاستراحة القصيرة";
 "Long breaks" = "الاستراحات الطويلة";
 "Turn off to take only short breaks." = "أوقف هذا الخيار للاكتفاء بالاستراحات القصيرة.";
