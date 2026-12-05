@@ -34,49 +34,6 @@
 			<string>vipindi %@ vya mapumziko mafupi</string>
 		</dict>
 	</dict>
-	<key>Today: %@ breaks</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>Leo: %#@breaks@</string>
-		<key>breaks</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>one</key>
-			<string>kipindi %@ cha mapumziko</string>
-			<key>other</key>
-			<string>vipindi %@ vya mapumziko</string>
-		</dict>
-	</dict>
-	<key>Today: %@ breaks · %@ snoozed</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>Leo: %#@breaks@ · %#@snoozed@</string>
-		<key>breaks</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>one</key>
-			<string>kipindi %@ cha mapumziko</string>
-			<key>other</key>
-			<string>vipindi %@ vya mapumziko</string>
-		</dict>
-		<key>snoozed</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>one</key>
-			<string>%@ kiliahirishwa</string>
-			<key>other</key>
-			<string>%@ viliahirishwa</string>
-		</dict>
-	</dict>
 	<key>%@ ran their full length</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

@@ -3,8 +3,8 @@ import Foundation
 import Observation
 
 /// The break history, kept on this Mac in bradipo's own preferences, which `brew uninstall --zap` removes with the
-/// rest of them. The store keeps a copy in memory, so the menu can count today's breaks on every render without
-/// reading the preferences. It reads them as it's made, and again as it adds an entry, which it saves right away.
+/// rest of them. The store keeps a copy in memory for Settings to list. It reads the preferences as it's made, and
+/// again as it adds an entry, which it saves right away.
 ///
 /// A view that reads `recentDays` refreshes as an entry is added, as the history is cleared, and as the day changes,
 /// also when the clock or the time zone is set.
@@ -32,20 +32,22 @@ final class BreakHistoryStore {
     var isKept: Bool { defaults.bool(forKey: DefaultsKey.keepBreakHistory) }
 
     /// Adds what one change to the timer amounts to, if anything, as `BreakHistory.Recorder` finds it from the timer
-    /// before the change and after it, at `date` on the wall clock. While the history is off, the recorder forgets the
+    /// before the change and after it, at `date` on the wall clock, and leaves out the entries older than the days
+    /// that `calendar` lists, as `BreakHistory.add` explains. While the history is off, the recorder forgets the
     /// break that's running, so one that started then isn't added once the history is back on either.
     ///
     /// The entry goes into the history as saved, read again just before, rather than into the copy in memory. Two
     /// instances of bradipo can share the preferences for a moment, as an update opens the new one before the old one
     /// quits, and saving the copy would lose an entry that the other one saved since, or bring back what it cleared.
-    func record(from old: BreakTimer, to new: BreakTimer, at date: Date) {
+    func record(from old: BreakTimer, to new: BreakTimer, at date: Date,
+                in calendar: Calendar = .autoupdatingCurrent) {
         guard isKept else {
             recorder = BreakHistory.Recorder()
             return
         }
         guard let entry = recorder.entry(from: old, to: new, at: date) else { return }
         var saved = BreakHistory(savedData: defaults.data(forKey: DefaultsKey.breakHistory))
-        saved.add(entry, at: date)
+        saved.add(entry, at: date, in: calendar)
         defaults.set(saved.savedData, forKey: DefaultsKey.breakHistory)
         history = saved
     }

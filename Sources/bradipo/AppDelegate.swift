@@ -110,7 +110,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             }
             // The history compares the timer around each call too, for a break that ends and for time away that
             // counts as the long break.
-            history.record(from: oldValue, to: clock, at: Date())
+            history.record(from: oldValue, to: clock, at: Date(), in: calendar)
         }
     }
     /// The breaks that ended, and the times away that counted as the long break, kept on this Mac while Settings has
@@ -457,10 +457,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         show(StatusItemLook(face: .init(countdown: countdown, symbol: symbol), toolTip: text.toolTip,
                             accessibilityLabel: text.accessibilityLabel))
         if isOpeningOrTrackingMenu {
-            // From the history in memory, as the store reads its saved data only as it's made and as it adds an entry.
-            let today = history.isKept ? history.recentDays(1, at: date, in: calendar).first : nil
-            timerHeader.update(timer: clock, text: text,
-                               historyLine: today.flatMap { BreakHistoryText.menuLine(for: $0) })
+            timerHeader.update(timer: clock, text: text)
         }
         takeBreak.title = text.breakActionTitle
         takeBreak.subtitle = text.breakActionSubtitle

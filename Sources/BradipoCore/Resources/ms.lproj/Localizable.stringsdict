@@ -30,43 +30,6 @@
 			<string>%@ rehat pendek</string>
 		</dict>
 	</dict>
-	<key>Today: %@ breaks</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>Hari ini: %#@breaks@</string>
-		<key>breaks</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>other</key>
-			<string>%@ rehat</string>
-		</dict>
-	</dict>
-	<key>Today: %@ breaks · %@ snoozed</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>Hari ini: %#@breaks@ · %#@snoozed@</string>
-		<key>breaks</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>other</key>
-			<string>%@ rehat</string>
-		</dict>
-		<key>snoozed</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>other</key>
-			<string>%@ ditangguhkan</string>
-		</dict>
-	</dict>
 	<key>%@ ran their full length</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

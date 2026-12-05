@@ -24,51 +24,12 @@ private func timeAway(at start: String) -> Entry {
 
 /// The last week of a history of `entries`, read in Rome at 15:00 on Monday 30 November, newest first.
 private func days(_ entries: [Entry]) -> [BreakHistory.Day] {
-    BreakHistory(entries: entries).recentDays(BreakHistoryText.recentDayCount, at: now, in: rome)
+    BreakHistory(entries: entries).recentDays(BreakHistory.dayCount, at: now, in: rome)
 }
 
 /// The words for the day `daysAgo` days before Monday 30 November, of a history of `entries`, in English.
 private func text(daysAgo: Int, of entries: [Entry] = [], locale: Locale = english) -> BreakHistoryText {
     BreakHistoryText(for: days(entries)[daysAgo], daysAgo: daysAgo, in: rome, locale: locale)
-}
-
-// MARK: - The menu
-
-@Test func theMenuSaysNothingOfADayWithoutBreaks() {
-    #expect(BreakHistoryText.menuLine(for: days([])[0], locale: english) == nil)
-    // Yesterday's breaks aren't today's.
-    #expect(BreakHistoryText.menuLine(for: days([shortBreak(at: "2026-11-29T10:00:00", ended: .ranFullLength)])[0],
-                                      locale: english) == nil)
-    // No break ran while time away counted as the long break, so there's no break to count.
-    #expect(BreakHistoryText.menuLine(for: days([timeAway(at: "2026-11-30T12:00:00")])[0], locale: english) == nil)
-}
-
-@Test func theMenuCountsEveryBreakThatStartedTodayHoweverItEnded() {
-    let today = days([
-        shortBreak(at: "2026-11-30T09:20:00", ended: .ranFullLength),
-        shortBreak(at: "2026-11-30T09:40:00", ended: .stopped),
-        shortBreak(at: "2026-11-30T10:00:00", ended: .timeAway),
-        // Not a break, so it isn't among them.
-        timeAway(at: "2026-11-30T12:00:00"),
-    ])[0]
-    // Only snoozed breaks are told apart, as they come back and so add to the count.
-    #expect(BreakHistoryText.menuLine(for: today, locale: english) == "Today: 3 breaks")
-}
-
-@Test func theMenuSaysHowManyOfTodaysBreaksWereSnoozed() {
-    let today = days([
-        shortBreak(at: "2026-11-30T09:20:00", ended: .snoozed),
-        // The snoozed break came back as a break of its own.
-        shortBreak(at: "2026-11-30T09:22:00", ended: .ranFullLength),
-    ])[0]
-    #expect(BreakHistoryText.menuLine(for: today, locale: english) == "Today: 2 breaks · 1 snoozed")
-    // Word for word as the screenshots of the menu show it, now that one string of the table says both counts.
-    #expect(menuLine(5, snoozed: 1, locale: english) == "Today: 6 breaks · 1 snoozed")
-}
-
-@Test func theMenuSaysOneBreakInTheSingular() {
-    let today = days([shortBreak(at: "2026-11-30T09:20:00", ended: .snoozed)])[0]
-    #expect(BreakHistoryText.menuLine(for: today, locale: english) == "Today: 1 break · 1 snoozed")
 }
 
 // MARK: - The days in Settings
@@ -132,11 +93,9 @@ private func text(daysAgo: Int, of entries: [Entry] = [], locale: Locale = engli
     #expect(saturday.accessibilityLabel == "Saturday, No breaks")
 }
 
-@Test func theSettingsSayHowLongTheHistoryKeepsBreaksAndHowManyDaysTheyList() {
-    // The numbers are written out in the strings tables of every language, so a change to either has to change them.
-    let retentionDays = Int(BreakHistory.retention / (24 * 60 * 60))
-    #expect(Setting.keepHistory.detail(in: english) == "Kept only on this Mac, for \(retentionDays) days.")
-    #expect(Setting.recentDays.title(in: english) == "The last \(BreakHistoryText.recentDayCount) days")
+@Test func theSettingsSayHowManyDaysTheHistoryKeeps() {
+    // The number is written out in the strings tables of every language, so a change to it has to change them.
+    #expect(Setting.recentDays.title(in: english) == "The last \(BreakHistory.dayCount) days")
 }
 
 // MARK: - Counts in other languages
@@ -150,25 +109,17 @@ private func breaks(_ count: Int, from start: String, ended: BreakEnd) -> [Entry
     }
 }
 
-/// Today's line in the menu for `count` breaks that ran their full length and `snoozed` more that were snoozed.
-private func menuLine(_ count: Int, snoozed: Int = 0, locale: Locale) -> String? {
-    let entries = breaks(count, from: "2026-11-30T09:00:00", ended: .ranFullLength)
-        + breaks(snoozed, from: "2026-11-30T11:00:00", ended: .snoozed)
-    return BreakHistoryText.menuLine(for: days(entries)[0], locale: locale)
-}
-
 @Test func russianCountsOfBreaksFollowTheLastDigits() {
     let russian = Locale(identifier: "ru")
-    // One for 1 and 21, few for 2 to 4, many for 5 to 20.
-    #expect(menuLine(1, locale: russian) == "Сегодня: 1 перерыв")
-    #expect(menuLine(3, locale: russian) == "Сегодня: 3 перерыва")
-    #expect(menuLine(5, locale: russian) == "Сегодня: 5 перерывов")
-    #expect(menuLine(21, locale: russian) == "Сегодня: 21 перерыв")
-    // The snoozed breaks are among the day's breaks, and agree with the word for them that the line leaves out. Each
-    // count takes its own form, though one string says both.
-    #expect(menuLine(1, snoozed: 1, locale: russian) == "Сегодня: 2 перерыва · 1 отложен")
-    #expect(menuLine(1, snoozed: 2, locale: russian) == "Сегодня: 3 перерыва · 2 отложены")
-    #expect(menuLine(4, snoozed: 1, locale: russian) == "Сегодня: 5 перерывов · 1 отложен")
+    /// Today's counts of `count` breaks that were snoozed.
+    func counts(_ count: Int) -> [String] {
+        text(daysAgo: 0, of: breaks(count, from: "2026-11-30T09:00:00", ended: .snoozed), locale: russian).counts
+    }
+    // One for 1 and 21, and another form for 2 to 20.
+    #expect(counts(1) == ["1 отложен"])
+    #expect(counts(3) == ["3 отложены"])
+    #expect(counts(5) == ["5 отложены"])
+    #expect(counts(21) == ["21 отложен"])
 }
 
 @Test func arabicCountsOfBreaksSpellOutOneAndTwo() {

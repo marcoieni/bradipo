@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "இடைவேளைகளைத் தள்ளிப்போடும் செயலிகள்";
 "A break that comes due waits while one of them is in front." = "இந்தச் செயலிகளில் ஒன்று முன்புலத்தில் இருந்தால் இடைவேளைக்கான நேரம் வந்தாலும் அது காத்திருக்கும்.";
 "Keep a history of breaks" = "இடைவேளை வரலாற்றைச் சேமி";
-"Kept only on this Mac, for 90 days." = "இந்த Mac-இல் மட்டும், 90 நாட்களுக்குச் சேமிக்கப்படும்.";
+"Kept only on this Mac." = "இந்த Mac-இல் மட்டும் சேமிக்கப்படும்.";
 "The last 7 days" = "கடந்த 7 நாட்கள்";
 "Clear all history" = "எல்லா வரலாற்றையும் அழி";
 "Launch at login" = "உள்நுழையும்போது திற";

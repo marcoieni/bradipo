@@ -34,49 +34,6 @@
 			<string>%@ ಸಣ್ಣ ವಿರಾಮಗಳು</string>
 		</dict>
 	</dict>
-	<key>Today: %@ breaks</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>ಇಂದು: %#@breaks@</string>
-		<key>breaks</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>one</key>
-			<string>%@ ವಿರಾಮ</string>
-			<key>other</key>
-			<string>%@ ವಿರಾಮಗಳು</string>
-		</dict>
-	</dict>
-	<key>Today: %@ breaks · %@ snoozed</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>ಇಂದು: %#@breaks@ · %#@snoozed@</string>
-		<key>breaks</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>one</key>
-			<string>%@ ವಿರಾಮ</string>
-			<key>other</key>
-			<string>%@ ವಿರಾಮಗಳು</string>
-		</dict>
-		<key>snoozed</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>one</key>
-			<string>%@ ಮುಂದೂಡಲಾಯಿತು</string>
-			<key>other</key>
-			<string>%@ ಮುಂದೂಡಲಾಯಿತು</string>
-		</dict>
-	</dict>
 	<key>%@ ran their full length</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

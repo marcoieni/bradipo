@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "Aplikacije, ki preložijo odmore";
 "A break that comes due waits while one of them is in front." = "Odmor počaka, dokler je katera od njih v ospredju.";
 "Keep a history of breaks" = "Vodi zgodovino odmorov";
-"Kept only on this Mac, for 90 days." = "Hrani se samo na tem Macu, za 90 dni.";
+"Kept only on this Mac." = "Hrani se samo na tem Macu.";
 "The last 7 days" = "Zadnjih 7 dni";
 "Clear all history" = "Počisti vso zgodovino";
 "Launch at login" = "Odpri ob prijavi";

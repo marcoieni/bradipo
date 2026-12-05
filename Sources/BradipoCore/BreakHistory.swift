@@ -71,10 +71,8 @@ public struct BreakHistory: Equatable, Sendable {
         public private(set) var stopped = 0
         public private(set) var snoozed = 0
         public private(set) var endedByTimeAway = 0
-        /// No break ran then, so these aren't among the `breaks`.
+        /// No break ran then, as the person was away.
         public private(set) var timeAwayCountedAsLongBreak = 0
-        /// The breaks that ran, however they ended. A break that comes back after a snooze is one of its own.
-        public var breaks: Int { ranFullLength + stopped + snoozed + endedByTimeAway }
 
         /// The day that `interval` spans, with the entries that started during it.
         init(_ interval: DateInterval, entries: [Entry]) {
@@ -146,16 +144,16 @@ public struct BreakHistory: Equatable, Sendable {
         }
     }
 
-    /// How long an entry is kept after it starts: 90 times 24 hours. A day that daylight saving time makes an hour
-    /// shorter or longer moves the cutoff by that hour, which doesn't matter here.
-    public static let retention: TimeInterval = 90 * 24 * 60 * 60
+    /// How many days the history keeps, today and the days before it, which are the days that Settings lists.
+    /// Nothing older is shown, so nothing older is kept.
+    public static let dayCount = 7
 
     /// How many entries the history keeps at most, whatever their dates. Lengths can be as short as a second, so a
     /// second of work and a second of break, with long breaks off, add over 40,000 breaks a day, and each break that
     /// ends saves the whole history again, so its size has a bound of its own. The default schedule, a break after
     /// each 20 minutes of work, stays well under it: without snoozes, each of which adds an entry, or breaks started
     /// by hand, it adds at most 72 a day even around the clock, or about 90 with time away that counts as each long
-    /// break, so about 8,000 in 90 days. Saved, this many entries take about 450 KB, and half a megabyte at most.
+    /// break, so about 630 in `dayCount` days. Saved, this many entries take about 450 KB, and half a megabyte at most.
     public static let maximumEntryCount = 10_000
 
     /// In the order they were added, which needn't be the order of their dates.
@@ -165,13 +163,15 @@ public struct BreakHistory: Equatable, Sendable {
         self.entries = entries
     }
 
-    /// Adds `entry`, and leaves out the entries that started more than `retention` before `date`, the moment of the
-    /// change, `entry` too, such as time away that began that long before the return. Those that start after `date`,
-    /// as after the clock was set back, stay. A change while the clock is set far ahead leaves out what it would
-    /// leave out at that time. Past `maximumEntryCount`, the entries added earliest are left out, whatever their dates,
-    /// also when `entry` is, so that a history with more, such as one that another version saved, comes back to it.
-    public mutating func add(_ entry: Entry, at date: Date) {
-        let cutoff = date.addingTimeInterval(-Self.retention)
+    /// Adds `entry`, and leaves out the entries that started before the oldest of the `dayCount` days that `recentDays`
+    /// lists at `date`, the moment of the change, in the days of `calendar`. That leaves out `entry` too if it started
+    /// earlier, such as time away that began before that day. Those that start after `date`, as after the clock was
+    /// set back, stay. A change while the clock is set far ahead leaves out what it would leave out at that time. Past
+    /// `maximumEntryCount`, the entries added earliest are left out, whatever their dates, also when `entry` is, so
+    /// that a history with more, such as one that another version saved, comes back to it.
+    public mutating func add(_ entry: Entry, at date: Date, in calendar: Calendar) {
+        // A calendar that can't tell where a day begins, which a real one can, leaves out none by their dates.
+        let cutoff = Self.days(Self.dayCount, at: date, in: calendar).last?.start ?? .distantPast
         entries.removeAll { $0.start < cutoff }
         // Not `entry.start >= cutoff`: `Date`'s `>=` is new in macOS 27.2, and CI tests on an older macOS.
         if !(entry.start < cutoff) { entries.append(entry) }
@@ -188,10 +188,15 @@ public struct BreakHistory: Equatable, Sendable {
     /// An entry counts on the day it started, so a break from 23:59 to 0:01 counts on the day before. So does a
     /// night away that counted as the long break, which the timer only counts once the person is back in the morning.
     public func recentDays(_ count: Int, at date: Date, in calendar: Calendar) -> [Day] {
-        var days: [Day] = []
+        Self.days(count, at: date, in: calendar).map { Day($0, entries: entries) }
+    }
+
+    /// What each of the days that `recentDays` lists spans, newest first.
+    private static func days(_ count: Int, at date: Date, in calendar: Calendar) -> [DateInterval] {
+        var days: [DateInterval] = []
         var interval = calendar.dateInterval(of: .day, for: date)
         while let day = interval, days.count < count {
-            days.append(Day(day, entries: entries))
+            days.append(day)
             // The moment before a day begins is in the day before it. Going back 24 hours from the day's start
             // instead would skip a day of 23 hours, as the clocks go forward.
             interval = calendar.dateInterval(of: .day, for: day.start.addingTimeInterval(-1))

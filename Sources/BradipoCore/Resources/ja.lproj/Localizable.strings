@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "休憩を保留するアプリ";
 "A break that comes due waits while one of them is in front." = "これらのアプリが最前面にある間は、休憩時間になっても待機します。";
 "Keep a history of breaks" = "休憩の履歴を記録";
-"Kept only on this Mac, for 90 days." = "この Mac にのみ90日間保存されます。";
+"Kept only on this Mac." = "この Mac にのみ保存されます。";
 "The last 7 days" = "過去7日間";
 "Clear all history" = "すべての履歴を消去";
 "Launch at login" = "ログイン時に開く";

@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "Aplicații care amână pauzele";
 "A break that comes due waits while one of them is in front." = "Pauza programată așteaptă cât timp una dintre ele este în prim-plan.";
 "Keep a history of breaks" = "Păstrează un istoric al pauzelor";
-"Kept only on this Mac, for 90 days." = "Păstrat doar pe acest Mac, timp de 90 de zile.";
+"Kept only on this Mac." = "Păstrat doar pe acest Mac.";
 "The last 7 days" = "Ultimele 7 zile";
 "Clear all history" = "Șterge tot istoricul";
 "Launch at login" = "Deschide la inițierea sesiunii";

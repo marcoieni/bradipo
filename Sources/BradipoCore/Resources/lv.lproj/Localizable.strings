@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "Lietotnes, kas aizkavē pārtraukumus";
 "A break that comes due waits while one of them is in front." = "Ja kāda no šīm lietotnēm ir priekšplānā, paredzētais pārtraukums nogaida.";
 "Keep a history of breaks" = "Saglabāt pārtraukumu vēsturi";
-"Kept only on this Mac, for 90 days." = "Tiek glabāta tikai šajā Mac datorā 90 dienas.";
+"Kept only on this Mac." = "Tiek glabāta tikai šajā Mac datorā.";
 "The last 7 days" = "Pēdējās 7 dienas";
 "Clear all history" = "Notīrīt visu vēsturi";
 "Launch at login" = "Palaist, piesakoties sistēmā";

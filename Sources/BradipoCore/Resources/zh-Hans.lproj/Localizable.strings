@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "暂缓休息的 App";
 "A break that comes due waits while one of them is in front." = "这些 App 中有一个位于前台时，已到时间的休息会暂缓开始。";
 "Keep a history of breaks" = "保留休息历史记录";
-"Kept only on this Mac, for 90 days." = "仅保存在这台 Mac 上，保留 90 天。";
+"Kept only on this Mac." = "仅保存在这台 Mac 上。";
 "The last 7 days" = "最近 7 天";
 "Clear all history" = "清除全部历史记录";
 "Launch at login" = "登录时打开";

@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "تطبيقات تؤجل الاستراحات";
 "A break that comes due waits while one of them is in front." = "إذا حان موعد الاستراحة، فإنها تنتظر ما دام أحد هذه التطبيقات في الواجهة.";
 "Keep a history of breaks" = "الاحتفاظ بسجل الاستراحات";
-"Kept only on this Mac, for 90 days." = "يُحفظ على جهاز Mac هذا فقط، لمدة 90 يومًا.";
+"Kept only on this Mac." = "يُحفظ على جهاز Mac هذا فقط.";
 "The last 7 days" = "آخر 7 أيام";
 "Clear all history" = "مسح السجل بالكامل";
 "Launch at login" = "التشغيل عند تسجيل الدخول";

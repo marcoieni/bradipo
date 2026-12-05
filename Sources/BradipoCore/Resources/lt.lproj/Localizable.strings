@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "Pertraukas atidedančios programos";
 "A break that comes due waits while one of them is in front." = "Atėjus pertraukos laikui palaukiama, jei kuri nors iš šių programų yra pirmame plane.";
 "Keep a history of breaks" = "Saugoti pertraukų istoriją";
-"Kept only on this Mac, for 90 days." = "Saugoma tik šiame „Mac“ 90 dienų.";
+"Kept only on this Mac." = "Saugoma tik šiame „Mac“.";
 "The last 7 days" = "Paskutinės 7 dienos";
 "Clear all history" = "Išvalyti visą istoriją";
 "Launch at login" = "Paleisti prisijungus";

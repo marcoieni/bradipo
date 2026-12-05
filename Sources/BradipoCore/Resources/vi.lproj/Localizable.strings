@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "Ứng dụng làm hoãn giờ nghỉ";
 "A break that comes due waits while one of them is in front." = "Nếu đến giờ nghỉ khi một trong các ứng dụng này đang ở phía trước, giờ nghỉ sẽ được hoãn.";
 "Keep a history of breaks" = "Lưu lịch sử các lần nghỉ";
-"Kept only on this Mac, for 90 days." = "Chỉ lưu trên máy Mac này, trong 90 ngày.";
+"Kept only on this Mac." = "Chỉ lưu trên máy Mac này.";
 "The last 7 days" = "7 ngày qua";
 "Clear all history" = "Xóa toàn bộ lịch sử";
 "Launch at login" = "Mở khi đăng nhập";

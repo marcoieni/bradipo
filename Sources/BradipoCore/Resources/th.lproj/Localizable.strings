@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "แอปที่ทำให้เลื่อนการพัก";
 "A break that comes due waits while one of them is in front." = "เมื่อถึงเวลาพัก ระบบจะรอหากแอปใดแอปหนึ่งในรายการนี้อยู่เบื้องหน้า";
 "Keep a history of breaks" = "เก็บประวัติการพัก";
-"Kept only on this Mac, for 90 days." = "เก็บไว้ใน Mac เครื่องนี้เท่านั้น เป็นเวลา 90 วัน";
+"Kept only on this Mac." = "เก็บไว้ใน Mac เครื่องนี้เท่านั้น";
 "The last 7 days" = "7 วันที่ผ่านมา";
 "Clear all history" = "ล้างประวัติทั้งหมด";
 "Launch at login" = "เปิดเมื่อเข้าสู่ระบบ";

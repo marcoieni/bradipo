@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "App yang menangguhkan rehat";
 "A break that comes due waits while one of them is in front." = "Rehat yang dijadualkan menunggu selagi salah satu app ini berada di hadapan.";
 "Keep a history of breaks" = "Simpan sejarah rehat";
-"Kept only on this Mac, for 90 days." = "Disimpan pada Mac ini sahaja, selama 90 hari.";
+"Kept only on this Mac." = "Disimpan pada Mac ini sahaja.";
 "The last 7 days" = "7 hari terakhir";
 "Clear all history" = "Kosongkan semua sejarah";
 "Launch at login" = "Buka semasa log masuk";

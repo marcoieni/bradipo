@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "휴식을 보류하는 앱";
 "A break that comes due waits while one of them is in front." = "이 앱 중 하나가 맨 앞에 있는 동안에는 예정된 휴식을 보류합니다.";
 "Keep a history of breaks" = "휴식 기록 보관";
-"Kept only on this Mac, for 90 days." = "이 Mac에만 90일 동안 보관됩니다.";
+"Kept only on this Mac." = "이 Mac에만 보관됩니다.";
 "The last 7 days" = "지난 7일";
 "Clear all history" = "모든 기록 지우기";
 "Launch at login" = "로그인 시 열기";

@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "Apper som utsetter pauser";
 "A break that comes due waits while one of them is in front." = "En planlagt pause venter mens en av dem er i forgrunnen.";
 "Keep a history of breaks" = "Lagre historikk over pauser";
-"Kept only on this Mac, for 90 days." = "Lagres bare på denne Macen i 90 dager.";
+"Kept only on this Mac." = "Lagres bare på denne Macen.";
 "The last 7 days" = "De siste 7 dagene";
 "Clear all history" = "Tøm all historikk";
 "Launch at login" = "Åpne ved pålogging";

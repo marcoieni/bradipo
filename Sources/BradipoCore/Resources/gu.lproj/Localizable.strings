@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "વિરામ મુલતવી રાખતી ઍપ્સ";
 "A break that comes due waits while one of them is in front." = "વિરામનો સમય થાય ત્યારે આમાંથી કોઈ ઍપ સામે હોય તો વિરામ રાહ જુએ છે.";
 "Keep a history of breaks" = "વિરામનો ઇતિહાસ રાખો";
-"Kept only on this Mac, for 90 days." = "માત્ર આ Mac પર, 90 દિવસ સુધી રાખવામાં આવે છે.";
+"Kept only on this Mac." = "માત્ર આ Mac પર રાખવામાં આવે છે.";
 "The last 7 days" = "છેલ્લા 7 દિવસ";
 "Clear all history" = "આખો ઇતિહાસ સાફ કરો";
 "Launch at login" = "લૉગિન વખતે ખોલો";

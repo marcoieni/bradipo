@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "Programu zinazoahirisha mapumziko";
 "A break that comes due waits while one of them is in front." = "Wakati wa mapumziko ukifika, yatasubiri ikiwa mojawapo ya programu hizi iko mbele.";
 "Keep a history of breaks" = "Hifadhi historia ya mapumziko";
-"Kept only on this Mac, for 90 days." = "Huhifadhiwa kwenye Mac hii pekee, kwa siku 90.";
+"Kept only on this Mac." = "Huhifadhiwa kwenye Mac hii pekee.";
 "The last 7 days" = "Siku 7 zilizopita";
 "Clear all history" = "Futa historia yote";
 "Launch at login" = "Fungua unapoingia";

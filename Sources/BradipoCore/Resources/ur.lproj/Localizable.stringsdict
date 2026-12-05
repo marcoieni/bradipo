@@ -34,49 +34,6 @@
 			<string>%@ مختصر وقفے</string>
 		</dict>
 	</dict>
-	<key>Today: %@ breaks</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>آج: %#@breaks@</string>
-		<key>breaks</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>one</key>
-			<string>%@ وقفہ</string>
-			<key>other</key>
-			<string>%@ وقفے</string>
-		</dict>
-	</dict>
-	<key>Today: %@ breaks · %@ snoozed</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>آج: %#@breaks@ · %#@snoozed@</string>
-		<key>breaks</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>one</key>
-			<string>%@ وقفہ</string>
-			<key>other</key>
-			<string>%@ وقفے</string>
-		</dict>
-		<key>snoozed</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>one</key>
-			<string>%@ ملتوی کیا گیا</string>
-			<key>other</key>
-			<string>%@ ملتوی کیے گئے</string>
-		</dict>
-	</dict>
 	<key>%@ ran their full length</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

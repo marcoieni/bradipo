@@ -211,7 +211,7 @@
 "Apps that hold breaks" = "Apps that hold breaks";
 "A break that comes due waits while one of them is in front." = "A break that comes due waits while one of them is in front.";
 "Keep a history of breaks" = "Keep a history of breaks";
-"Kept only on this Mac, for 90 days." = "Kept only on this Mac, for 90 days.";
+"Kept only on this Mac." = "Kept only on this Mac.";
 /* Above the list of today and the six days before it, each with what its breaks did. */
 "The last 7 days" = "The last 7 days";
 /* Beside the button that clears the history. */

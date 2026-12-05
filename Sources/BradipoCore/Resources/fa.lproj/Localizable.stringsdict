@@ -30,43 +30,6 @@
 			<string>%@ استراحت کوتاه</string>
 		</dict>
 	</dict>
-	<key>Today: %@ breaks</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>امروز: %#@breaks@</string>
-		<key>breaks</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>other</key>
-			<string>%@ استراحت</string>
-		</dict>
-	</dict>
-	<key>Today: %@ breaks · %@ snoozed</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>امروز: %#@breaks@ · %#@snoozed@</string>
-		<key>breaks</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>other</key>
-			<string>%@ استراحت</string>
-		</dict>
-		<key>snoozed</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>other</key>
-			<string>%@ به تعویق افتاد</string>
-		</dict>
-	</dict>
 	<key>%@ ran their full length</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

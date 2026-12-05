@@ -42,61 +42,6 @@
 			<string>%@ krótkiej przerwy</string>
 		</dict>
 	</dict>
-	<key>Today: %@ breaks</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>Dzisiaj: %#@breaks@</string>
-		<key>breaks</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>one</key>
-			<string>%@ przerwa</string>
-			<key>few</key>
-			<string>%@ przerwy</string>
-			<key>many</key>
-			<string>%@ przerw</string>
-			<key>other</key>
-			<string>%@ przerwy</string>
-		</dict>
-	</dict>
-	<key>Today: %@ breaks · %@ snoozed</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>Dzisiaj: %#@breaks@ · %#@snoozed@</string>
-		<key>breaks</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>one</key>
-			<string>%@ przerwa</string>
-			<key>few</key>
-			<string>%@ przerwy</string>
-			<key>many</key>
-			<string>%@ przerw</string>
-			<key>other</key>
-			<string>%@ przerwy</string>
-		</dict>
-		<key>snoozed</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>one</key>
-			<string>%@ odłożona</string>
-			<key>few</key>
-			<string>%@ odłożone</string>
-			<key>many</key>
-			<string>%@ odłożonych</string>
-			<key>other</key>
-			<string>%@ odłożonej</string>
-		</dict>
-	</dict>
 	<key>%@ ran their full length</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

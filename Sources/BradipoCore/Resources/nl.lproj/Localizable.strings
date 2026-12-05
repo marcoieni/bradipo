@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "Apps die pauzes uitstellen";
 "A break that comes due waits while one of them is in front." = "Een geplande pauze wacht zolang een van deze apps op de voorgrond staat.";
 "Keep a history of breaks" = "Houd een pauzegeschiedenis bij";
-"Kept only on this Mac, for 90 days." = "Wordt alleen op deze Mac bewaard, 90 dagen lang.";
+"Kept only on this Mac." = "Wordt alleen op deze Mac bewaard.";
 "The last 7 days" = "De afgelopen 7 dagen";
 "Clear all history" = "Volledige geschiedenis wissen";
 "Launch at login" = "Open bij inloggen";

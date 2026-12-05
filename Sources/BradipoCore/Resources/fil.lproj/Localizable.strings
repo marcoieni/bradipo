@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "Mga app na nagpapaliban ng pahinga";
 "A break that comes due waits while one of them is in front." = "Maghihintay ang nakatakdang pahinga habang nasa harapan ang isa sa mga app na ito.";
 "Keep a history of breaks" = "Magtala ng kasaysayan ng mga pahinga";
-"Kept only on this Mac, for 90 days." = "Sa Mac na ito lang itinatago, sa loob ng 90 araw.";
+"Kept only on this Mac." = "Sa Mac na ito lang itinatago.";
 "The last 7 days" = "Nakalipas na 7 araw";
 "Clear all history" = "Burahin ang buong kasaysayan";
 "Launch at login" = "Buksan sa pag-log in";

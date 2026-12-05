@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "برنامه‌هایی که استراحت را به تعویق می‌اندازند";
 "A break that comes due waits while one of them is in front." = "اگر یکی از این برنامه‌ها در پیش‌زمینه باشد، استراحتِ موعدرسیده به تعویق می‌افتد.";
 "Keep a history of breaks" = "نگه‌داشتن تاریخچهٔ استراحت‌ها";
-"Kept only on this Mac, for 90 days." = "فقط روی همین مک و به مدت 90 روز نگه داشته می‌شود.";
+"Kept only on this Mac." = "فقط روی همین مک نگه داشته می‌شود.";
 "The last 7 days" = "7 روز گذشته";
 "Clear all history" = "پاک کردن کل تاریخچه";
 "Launch at login" = "اجرا هنگام ورود";

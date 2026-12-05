@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "Molaları bekleten uygulamalar";
 "A break that comes due waits while one of them is in front." = "Mola zamanı geldiğinde bu uygulamalardan biri ön plandaysa mola bekler.";
 "Keep a history of breaks" = "Mola geçmişini sakla";
-"Kept only on this Mac, for 90 days." = "Yalnızca bu Mac’te, 90 gün boyunca saklanır.";
+"Kept only on this Mac." = "Yalnızca bu Mac’te saklanır.";
 "The last 7 days" = "Son 7 gün";
 "Clear all history" = "Tüm geçmişi temizle";
 "Launch at login" = "Oturum açıldığında başlat";

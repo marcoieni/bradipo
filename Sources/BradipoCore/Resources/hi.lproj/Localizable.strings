@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "ब्रेक टालने वाले ऐप्स";
 "A break that comes due waits while one of them is in front." = "ब्रेक का समय आने पर, जब तक इनमें से कोई ऐप अग्रभूमि में है, ब्रेक टला रहता है।";
 "Keep a history of breaks" = "ब्रेक का इतिहास रखें";
-"Kept only on this Mac, for 90 days." = "केवल इसी Mac पर, 90 दिनों तक रखा जाता है।";
+"Kept only on this Mac." = "केवल इसी Mac पर रखा जाता है।";
 "The last 7 days" = "पिछले 7 दिन";
 "Clear all history" = "पूरा इतिहास मिटाएँ";
 "Launch at login" = "लॉगिन पर खोलें";

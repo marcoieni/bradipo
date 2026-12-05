@@ -1,12 +1,9 @@
 import Foundation
 
-/// The words for a day of the break history in Settings, and for today's in the menu. Like the history, they say what
-/// the reminder did, such as that a break ran its full length or was snoozed, since bradipo can't tell whether anyone
-/// rested. They add no scores, streaks or goals.
+/// The words for a day of the break history in Settings. Like the history, they say what the reminder did, such as
+/// that a break ran its full length or was snoozed, since bradipo can't tell whether anyone rested. They add no
+/// scores, streaks or goals.
 public struct BreakHistoryText: Sendable {
-    /// How many days Settings lists, today and the days before it.
-    public static let recentDayCount = 7
-
     /// "Today", "Yesterday", or the name of the weekday, as in "Wednesday", which is enough for the days of the last
     /// week.
     public let name: String
@@ -44,21 +41,5 @@ public struct BreakHistoryText: Sendable {
         ]
         let said = counts.filter { $0.0 > 0 }.map { String(bradipo: $0.1, locale: locale) }
         self.counts = said.isEmpty ? [String(bradipo: "No breaks", locale: locale)] : said
-    }
-
-    /// The line under the timer in the menu, such as "Today: 6 breaks · 1 snoozed", or nil until a break that started
-    /// today has ended, when there's nothing to say.
-    ///
-    /// It counts the breaks that started today and have ended, however each ended, as `BreakHistory.Day.breaks` does,
-    /// and how many of them were snoozed, if any. The history records a break as it ends, so the one that's running
-    /// counts only then. A snoozed break comes back as a break of its own, so they're why the count can be more than
-    /// the breaks someone remembers. Time away that counted as the long break isn't a break that ran, so it isn't
-    /// among them.
-    public static func menuLine(for today: BreakHistory.Day, locale: Locale = .interface) -> String? {
-        guard today.breaks > 0 else { return nil }
-        guard today.snoozed > 0 else { return String(bradipo: "Today: \(number: today.breaks) breaks", locale: locale) }
-        // One string for both counts, so a language can put them in its own order and join them its own way.
-        return String(bradipo: "Today: \(number: today.breaks) breaks · \(number: today.snoozed) snoozed",
-                      locale: locale)
     }
 }

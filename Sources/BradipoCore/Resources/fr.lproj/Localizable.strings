@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "Apps qui diffèrent les pauses";
 "A break that comes due waits while one of them is in front." = "Une pause prévue reste en attente tant qu’une de ces apps est au premier plan.";
 "Keep a history of breaks" = "Conserver l’historique des pauses";
-"Kept only on this Mac, for 90 days." = "Conservé uniquement sur ce Mac, pendant 90 jours.";
+"Kept only on this Mac." = "Conservé uniquement sur ce Mac.";
 "The last 7 days" = "Les 7 derniers jours";
 "Clear all history" = "Effacer tout l’historique";
 "Launch at login" = "Ouvrir à l’ouverture de session";

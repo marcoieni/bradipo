@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "Apky odkladajúce prestávky";
 "A break that comes due waits while one of them is in front." = "Prestávka počká, kým je niektorá z nich v popredí.";
 "Keep a history of breaks" = "Uchovávať históriu prestávok";
-"Kept only on this Mac, for 90 days." = "Uchováva sa len na tomto Macu počas 90 dní.";
+"Kept only on this Mac." = "Uchováva sa len na tomto Macu.";
 "The last 7 days" = "Posledných 7 dní";
 "Clear all history" = "Vymazať celú históriu";
 "Launch at login" = "Spustiť pri prihlásení";

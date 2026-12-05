@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "విరామాలను వాయిదా వేసే యాప్‌లు";
 "A break that comes due waits while one of them is in front." = "విరామానికి సమయమైనప్పుడు వీటిలో ఏదైనా యాప్ ముందుభాగంలో ఉంటే విరామం వేచి ఉంటుంది.";
 "Keep a history of breaks" = "విరామాల చరిత్రను భద్రపరచు";
-"Kept only on this Mac, for 90 days." = "ఈ Macలో మాత్రమే, 90 రోజుల పాటు భద్రపరచబడుతుంది.";
+"Kept only on this Mac." = "ఈ Macలో మాత్రమే భద్రపరచబడుతుంది.";
 "The last 7 days" = "గత 7 రోజులు";
 "Clear all history" = "మొత్తం చరిత్రను క్లియర్ చేయి";
 "Launch at login" = "లాగిన్ అయినప్పుడు తెరువు";

@@ -42,61 +42,6 @@
 			<string>%@ короткої перерви</string>
 		</dict>
 	</dict>
-	<key>Today: %@ breaks</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>Сьогодні: %#@breaks@</string>
-		<key>breaks</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>one</key>
-			<string>%@ перерва</string>
-			<key>few</key>
-			<string>%@ перерви</string>
-			<key>many</key>
-			<string>%@ перерв</string>
-			<key>other</key>
-			<string>%@ перерви</string>
-		</dict>
-	</dict>
-	<key>Today: %@ breaks · %@ snoozed</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>Сьогодні: %#@breaks@ · %#@snoozed@</string>
-		<key>breaks</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>one</key>
-			<string>%@ перерва</string>
-			<key>few</key>
-			<string>%@ перерви</string>
-			<key>many</key>
-			<string>%@ перерв</string>
-			<key>other</key>
-			<string>%@ перерви</string>
-		</dict>
-		<key>snoozed</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>one</key>
-			<string>%@ відкладено</string>
-			<key>few</key>
-			<string>%@ відкладено</string>
-			<key>many</key>
-			<string>%@ відкладено</string>
-			<key>other</key>
-			<string>%@ відкладено</string>
-		</dict>
-	</dict>
 	<key>%@ ran their full length</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

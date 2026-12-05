@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "Pause edasi lükkavad rakendused";
 "A break that comes due waits while one of them is in front." = "Kui on pausi aeg ja üks neist rakendustest on esiplaanil, jääb paus ootele.";
 "Keep a history of breaks" = "Salvesta pauside ajalugu";
-"Kept only on this Mac, for 90 days." = "Hoitakse ainult selles Macis 90 päeva.";
+"Kept only on this Mac." = "Hoitakse ainult selles Macis.";
 "The last 7 days" = "Viimased 7 päeva";
 "Clear all history" = "Kustuta kogu ajalugu";
 "Launch at login" = "Käivita sisselogimisel";

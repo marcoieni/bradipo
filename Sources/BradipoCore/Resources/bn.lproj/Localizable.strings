@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "যেসব অ্যাপ বিরতি পেছায়";
 "A break that comes due waits while one of them is in front." = "এই অ্যাপগুলির কোনোটি সামনে খোলা থাকলে বিরতি অপেক্ষা করবে।";
 "Keep a history of breaks" = "বিরতির ইতিহাস রাখুন";
-"Kept only on this Mac, for 90 days." = "শুধু এই Mac-এ, 90 দিন পর্যন্ত রাখা হয়।";
+"Kept only on this Mac." = "শুধু এই Mac-এ রাখা হয়।";
 "The last 7 days" = "গত 7 দিন";
 "Clear all history" = "সব ইতিহাস মুছুন";
 "Launch at login" = "লগইনের সময় চালু করুন";

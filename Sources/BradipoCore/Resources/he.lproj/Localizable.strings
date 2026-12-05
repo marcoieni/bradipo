@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "יישומים שדוחים הפסקות";
 "A break that comes due waits while one of them is in front." = "כשהגיע הזמן להפסקה, היא תידחה כל עוד אחד היישומים האלה נמצא בחזית.";
 "Keep a history of breaks" = "שמירת היסטוריית הפסקות";
-"Kept only on this Mac, for 90 days." = "נשמרת רק ב‑Mac הזה, למשך 90 יום.";
+"Kept only on this Mac." = "נשמרת רק ב‑Mac הזה.";
 "The last 7 days" = "7 הימים האחרונים";
 "Clear all history" = "ניקוי כל ההיסטוריה";
 "Launch at login" = "פתיחה בעת התחברות";

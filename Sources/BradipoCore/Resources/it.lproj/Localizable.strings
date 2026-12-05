@@ -210,7 +210,7 @@
 "Apps that hold breaks" = "App che rimandano le pause";
 "A break that comes due waits while one of them is in front." = "Una pausa in arrivo attende mentre una di queste è in primo piano.";
 "Keep a history of breaks" = "Conserva la cronologia delle pause";
-"Kept only on this Mac, for 90 days." = "Conservata solo su questo Mac, per 90 giorni.";
+"Kept only on this Mac." = "Conservata solo su questo Mac.";
 /* Above the list of today and the six days before it, each with what its breaks did. */
 "The last 7 days" = "Ultimi 7 giorni";
 /* Beside the button that clears the history. */

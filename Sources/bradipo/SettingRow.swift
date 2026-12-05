@@ -1238,7 +1238,7 @@ private struct RecentDays: View {
     var body: some View {
         RowLabel(.recentDays)
             .frame(maxWidth: .infinity, alignment: .leading)
-        let days = history.recentDays(BreakHistoryText.recentDayCount)
+        let days = history.recentDays(BreakHistory.dayCount)
         ForEach(Array(days.enumerated()), id: \.element.start) { daysAgo, day in
             let text = BreakHistoryText(for: day, daysAgo: daysAgo, in: .autoupdatingCurrent)
             LabeledContent {

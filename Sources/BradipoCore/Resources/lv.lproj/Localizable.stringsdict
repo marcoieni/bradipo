@@ -38,55 +38,6 @@
 			<string>%@ īsie pārtraukumi</string>
 		</dict>
 	</dict>
-	<key>Today: %@ breaks</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>Šodien: %#@breaks@</string>
-		<key>breaks</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>zero</key>
-			<string>%@ pārtraukumu</string>
-			<key>one</key>
-			<string>%@ pārtraukums</string>
-			<key>other</key>
-			<string>%@ pārtraukumi</string>
-		</dict>
-	</dict>
-	<key>Today: %@ breaks · %@ snoozed</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>Šodien: %#@breaks@ · %#@snoozed@</string>
-		<key>breaks</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>zero</key>
-			<string>%@ pārtraukumu</string>
-			<key>one</key>
-			<string>%@ pārtraukums</string>
-			<key>other</key>
-			<string>%@ pārtraukumi</string>
-		</dict>
-		<key>snoozed</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>@</string>
-			<key>zero</key>
-			<string>%@ atlikti</string>
-			<key>one</key>
-			<string>%@ atlikts</string>
-			<key>other</key>
-			<string>%@ atlikti</string>
-		</dict>
-	</dict>
 	<key>%@ ran their full length</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

@@ -81,7 +81,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .ignoredApps: "Ignored apps"
         case .appsHoldingBreaks: "Apps that hold breaks"
         case .keepHistory: "Keep a history of breaks"
-        // As many days as `BreakHistoryText.recentDayCount`.
+        // As many days as `BreakHistory.dayCount`.
         case .recentDays: "The last 7 days"
         case .clearHistory: "Clear all history"
         case .launchAtLogin: "Launch at login"
@@ -170,8 +170,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .cameraHoldsBreaks: "Turn off if a virtual camera or Desk View keeps the camera on all day."
         case .ignoredApps: "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera."
         case .appsHoldingBreaks: "A break that comes due waits while one of them is in front."
-        // As long as `BreakHistory.retention`.
-        case .keepHistory: "Kept only on this Mac, for 90 days."
+        case .keepHistory: "Kept only on this Mac."
         case .menuBarCountdown: "Without it, the sloth takes its place. Near a break means the minute before it."
         case .updates: "bradipo never checks on its own."
         default: nil

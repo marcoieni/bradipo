@@ -421,44 +421,62 @@ private func shortBreak(_ start: String, _ end: String, ended: BreakEnd) -> Entr
 
 // MARK: - Keeping
 
-@Test func addingAnEntryLeavesOutThoseThatStartedMoreThan90DaysBefore() {
+@Test func addingAnEntryLeavesOutThoseThatStartedBeforeTheOldestDayListed() {
     var history = BreakHistory(entries: [
-        // 90 times 24 hours and a second before the change below, and exactly 90 times 24 hours before it.
-        shortBreak("2026-09-01T10:59:59Z", "2026-09-01T11:01:00Z", ended: .ranFullLength),
-        shortBreak("2026-09-01T11:00:00Z", "2026-09-01T11:02:00Z", ended: .stopped),
+        // Monday 30 November lists the days back to Tuesday 24 November: a second before it begins, and as it does.
+        shortBreak("2026-11-23T23:59:59+01:00", "2026-11-24T00:01:00+01:00", ended: .ranFullLength),
+        shortBreak("2026-11-24T00:00:00+01:00", "2026-11-24T00:02:00+01:00", ended: .stopped),
         // Recorded before the clock was set back, so it starts after the change. It stays.
-        shortBreak("2027-01-15T09:00:00Z", "2027-01-15T09:02:00Z", ended: .snoozed),
+        shortBreak("2027-01-15T09:00:00+01:00", "2027-01-15T09:02:00+01:00", ended: .snoozed),
     ])
-    let new = shortBreak("2026-11-30T10:58:00Z", "2026-11-30T11:00:00Z", ended: .timeAway)
-    history.add(new, at: moment("2026-11-30T11:00:00Z"))
+    let new = shortBreak("2026-11-30T10:58:00+01:00", "2026-11-30T11:00:00+01:00", ended: .timeAway)
+    history.add(new, at: moment("2026-11-30T11:00:00+01:00"), in: rome)
     #expect(history.entries == [
-        shortBreak("2026-09-01T11:00:00Z", "2026-09-01T11:02:00Z", ended: .stopped),
-        shortBreak("2027-01-15T09:00:00Z", "2027-01-15T09:02:00Z", ended: .snoozed),
+        shortBreak("2026-11-24T00:00:00+01:00", "2026-11-24T00:02:00+01:00", ended: .stopped),
+        shortBreak("2027-01-15T09:00:00+01:00", "2027-01-15T09:02:00+01:00", ended: .snoozed),
         new,
     ])
 }
 
-@Test func anEntryThatStartedMoreThan90DaysBeforeIsNotAddedEither() {
+@Test func theOldestDayListedIsKeptWholeAlsoWhenTheClocksGoBack() {
+    // Late on Friday 30 October, the oldest day listed is Saturday 24 October, which began in summer time. The clocks
+    // went back an hour on Sunday 25 October, so going back 7 times 24 hours would leave out its first half hour.
+    var history = BreakHistory(entries: [
+        shortBreak("2026-10-23T23:59:59+02:00", "2026-10-24T00:01:00+02:00", ended: .ranFullLength),
+        shortBreak("2026-10-24T00:10:00+02:00", "2026-10-24T00:12:00+02:00", ended: .stopped),
+    ])
+    let new = shortBreak("2026-10-30T23:28:00+01:00", "2026-10-30T23:30:00+01:00", ended: .ranFullLength)
+    history.add(new, at: moment("2026-10-30T23:30:00+01:00"), in: rome)
+    #expect(history.entries == [
+        shortBreak("2026-10-24T00:10:00+02:00", "2026-10-24T00:12:00+02:00", ended: .stopped),
+        new,
+    ])
+    #expect(history.recentDays(BreakHistory.dayCount, at: moment("2026-10-30T23:30:00+01:00"), in: rome)
+        .last?.stopped == 1)
+}
+
+@Test func anEntryThatStartedBeforeTheOldestDayListedIsNotAddedEither() {
     var history = BreakHistory()
-    // Time away that began 91 days before the return, as the timer counts it as the long break only on return. So
-    // can a break during which the clock is set months ahead.
-    let away = Entry(start: moment("2026-08-31T11:00:00Z"), end: moment("2026-11-30T11:00:00Z"),
+    // A week away that ended on Monday 30 November, as the timer counts time away as the long break only on return.
+    // So can a break during which the clock is set days ahead.
+    let away = Entry(start: moment("2026-11-23T11:00:00+01:00"), end: moment("2026-11-30T11:00:00+01:00"),
                      outcome: .timeAwayCountedAsLongBreak)
-    history.add(away, at: moment("2026-11-30T11:00:00Z"))
+    history.add(away, at: moment("2026-11-30T11:00:00+01:00"), in: rome)
     #expect(history.entries.isEmpty)
-    // Exactly 90 times 24 hours before the change, it's kept, as an entry that's already there would be.
-    let kept = Entry(start: moment("2026-09-01T11:00:00Z"), end: moment("2026-11-30T11:00:00Z"),
+    // From the first moment of the oldest day listed, it's kept, as an entry that's already there would be.
+    let kept = Entry(start: moment("2026-11-24T00:00:00+01:00"), end: moment("2026-11-30T11:00:00+01:00"),
                      outcome: .timeAwayCountedAsLongBreak)
-    history.add(kept, at: moment("2026-11-30T11:00:00Z"))
+    history.add(kept, at: moment("2026-11-30T11:00:00+01:00"), in: rome)
     #expect(history.entries == [kept])
 }
 
 @Test func addingAnEntryPastTheMostThatTheHistoryKeepsLeavesOutTheOneAddedEarliest() {
-    // Without snoozes or breaks started by hand, a break after every 20 minutes of work, around the clock for 90
-    // days, fits with room to spare.
-    #expect(BreakHistory.maximumEntryCount > Int(BreakHistory.retention / BreakTimer.defaultWorkDuration))
+    // Without snoozes or breaks started by hand, a break after every 20 minutes of work, around the clock for the days
+    // that the history keeps, fits with room to spare.
+    #expect(BreakHistory.maximumEntryCount
+        > Int(Double(BreakHistory.dayCount) * 24 * 60 * 60 / BreakTimer.defaultWorkDuration))
     // As many breaks as it keeps, one every 2 seconds, as a second of work and a second of break add them, all
-    // within the last 90 days.
+    // within the days it keeps.
     let first = moment("2026-11-30T09:00:00Z")
     let full = (0..<BreakHistory.maximumEntryCount).map { index in
         let start = first.addingTimeInterval(Double(index) * 2)
@@ -469,7 +487,7 @@ private func shortBreak(_ start: String, _ end: String, ended: BreakEnd) -> Entr
     // Added last, though it starts before every other, as after the clock was set back. It's the order they were
     // added in that counts, so the entry that goes is the one added first.
     let new = shortBreak("2026-11-30T08:00:00Z", "2026-11-30T08:02:00Z", ended: .stopped)
-    history.add(new, at: moment("2026-12-01T09:00:00Z"))
+    history.add(new, at: moment("2026-12-01T09:00:00Z"), in: rome)
     #expect(history.entries.count == BreakHistory.maximumEntryCount)
     #expect(history.entries.first == full[1])
     #expect(history.entries.last == new)
@@ -477,7 +495,7 @@ private func shortBreak(_ start: String, _ end: String, ended: BreakEnd) -> Entr
 
 @Test func anEntryThatIsNotAddedStillBringsAHistoryWithMoreThanTheMostBackToIt() {
     // 3 more breaks than the history keeps, as another version could have saved, one every 2 seconds, all within the
-    // last 90 days.
+    // days it keeps.
     let first = moment("2026-11-30T09:00:00Z")
     let tooMany = (0..<BreakHistory.maximumEntryCount + 3).map { index in
         let start = first.addingTimeInterval(Double(index) * 2)
@@ -485,10 +503,10 @@ private func shortBreak(_ start: String, _ end: String, ended: BreakEnd) -> Entr
                      outcome: .break(.short, started: .due, ended: .ranFullLength))
     }
     var history = BreakHistory(entries: tooMany)
-    // Time away that began 92 days before the return, so it isn't added.
-    history.add(Entry(start: moment("2026-08-31T09:00:00Z"), end: moment("2026-12-01T09:00:00Z"),
+    // Time away that began 11 days before the return, so it isn't added.
+    history.add(Entry(start: moment("2026-11-20T09:00:00Z"), end: moment("2026-12-01T09:00:00Z"),
                       outcome: .timeAwayCountedAsLongBreak),
-                at: moment("2026-12-01T09:00:00Z"))
+                at: moment("2026-12-01T09:00:00Z"), in: rome)
     #expect(history.entries.count == BreakHistory.maximumEntryCount)
     #expect(history.entries.first == tooMany[3])
     #expect(history.entries.last == tooMany.last)
@@ -580,4 +598,9 @@ private func shortBreak(_ start: String, _ end: String, ended: BreakEnd) -> Entr
         Entry(start: moment("2026-11-30T11:00:00+01:00"), end: moment("2026-11-30T12:00:00+01:00"),
               outcome: .timeAwayCountedAsLongBreak),
     ])
+}
+
+extension BreakHistory.Day {
+    /// The breaks that ran, however they ended. A break that comes back after a snooze is one of its own.
+    var breaks: Int { ranFullLength + stopped + snoozed + endedByTimeAway }
 }

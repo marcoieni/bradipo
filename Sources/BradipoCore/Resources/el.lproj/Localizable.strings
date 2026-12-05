@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "Εφαρμογές που αναβάλλουν τα διαλείμματα";
 "A break that comes due waits while one of them is in front." = "Το προγραμματισμένο διάλειμμα περιμένει όσο μία από αυτές είναι στο προσκήνιο.";
 "Keep a history of breaks" = "Διατήρηση ιστορικού διαλειμμάτων";
-"Kept only on this Mac, for 90 days." = "Διατηρείται μόνο σε αυτό το Mac, για 90 ημέρες.";
+"Kept only on this Mac." = "Διατηρείται μόνο σε αυτό το Mac.";
 "The last 7 days" = "Οι τελευταίες 7 ημέρες";
 "Clear all history" = "Εκκαθάριση όλου του ιστορικού";
 "Launch at login" = "Άνοιγμα κατά την είσοδο";

@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "وقفے روکنے والی ایپس";
 "A break that comes due waits while one of them is in front." = "اگر ان میں سے کوئی ایپ سامنے ہو تو مقررہ وقفہ ملتوی ہو جاتا ہے۔";
 "Keep a history of breaks" = "وقفوں کی ہسٹری رکھیں";
-"Kept only on this Mac, for 90 days." = "صرف اسی Mac پر، 90 دن کے لیے رکھی جاتی ہے۔";
+"Kept only on this Mac." = "صرف اسی Mac پر رکھی جاتی ہے۔";
 "The last 7 days" = "پچھلے 7 دن";
 "Clear all history" = "ساری ہسٹری صاف کریں";
 "Launch at login" = "لاگ اِن پر کھولیں";

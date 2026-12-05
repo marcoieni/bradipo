@@ -37,55 +37,6 @@
             <string>%@ pause brevi</string>
         </dict>
     </dict>
-    <!-- In the menu, under the timer, while none of today's breaks were snoozed: how many breaks started today,
-         however each ended, as in "Today: 6 breaks". -->
-    <key>Today: %@ breaks</key>
-    <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>Oggi: %#@breaks@</string>
-        <key>breaks</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>@</string>
-            <key>one</key>
-            <string>%@ pausa</string>
-            <key>other</key>
-            <string>%@ pause</string>
-        </dict>
-    </dict>
-    <!-- In the menu, under the timer, once some of today's breaks were snoozed: how many breaks started today,
-         however each ended, and how many of them were snoozed, as in "Today: 6 breaks · 1 snoozed". A snoozed break
-         comes back as a break of its own, so it's among the breaks too. The two counts are as in "Today: %@ breaks"
-         and "%@ snoozed", and a translation can put them in another order. -->
-    <key>Today: %@ breaks · %@ snoozed</key>
-    <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>Oggi: %#@breaks@ · %#@snoozed@</string>
-        <key>breaks</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>@</string>
-            <key>one</key>
-            <string>%@ pausa</string>
-            <key>other</key>
-            <string>%@ pause</string>
-        </dict>
-        <key>snoozed</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>@</string>
-            <key>one</key>
-            <string>%@ posticipata</string>
-            <key>other</key>
-            <string>%@ posticipate</string>
-        </dict>
-    </dict>
     <!-- In the list of the last 7 days, what a day's breaks did. Each says what the reminder did, never whether someone
          rested. -->
     <key>%@ ran their full length</key>

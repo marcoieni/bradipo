@@ -171,7 +171,7 @@
 "Apps that hold breaks" = "Програми, що відкладають перерви";
 "A break that comes due waits while one of them is in front." = "Якщо настає час перерви, вона відкладається, поки одна з цих програм на передньому плані.";
 "Keep a history of breaks" = "Зберігати історію перерв";
-"Kept only on this Mac, for 90 days." = "Зберігається лише на цьому Mac протягом 90 днів.";
+"Kept only on this Mac." = "Зберігається лише на цьому Mac.";
 "The last 7 days" = "Останні 7 днів";
 "Clear all history" = "Очистити всю історію";
 "Launch at login" = "Запускати при вході";
