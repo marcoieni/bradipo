@@ -244,7 +244,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // which would run both of its scripts. A break request takes its own sample, and a snooze ticks after it, so
         // the end of working hours still ends the snooze. Time away can't have gone unnoticed since the last tick, as
         // each notification of it ticks. A snooze during a break ticks first, so that a break taken by hand just
-        // before working hours begin is snoozed for its length, rather than until they would have begun.
+        // before working hours begin is snoozed for its length once they have, rather than coming back a full work
+        // interval later, as a break snoozed outside them does.
         let actsBeforeTicking = command == .takeBreak || command == .takeLongBreak
             || (command == .snoozeBreak && clock.phase == .working)
         if !actsBeforeTicking || command.action(for: clock) == nil {
