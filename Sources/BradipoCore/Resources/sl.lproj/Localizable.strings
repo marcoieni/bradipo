@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "Opomniki se nadaljujejo %@ ob %@";
 "Resume Reminders" = "Nadaljuj opomnike";
 "Pause Reminders" = "Začasno ustavi opomnike";
+"Pause duration" = "Trajanje začasne ustavitve opomnikov";
 "For 30 Minutes" = "Za 30 minut";
 "For 1 Hour" = "Za 1 uro";
 "For 2 Hours" = "Za 2 uri";

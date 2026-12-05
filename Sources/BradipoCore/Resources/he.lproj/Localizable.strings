@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "התזכורות מושהות עד %@ בשעה %@";
 "Resume Reminders" = "חידוש התזכורות";
 "Pause Reminders" = "השהיית התזכורות";
+"Pause duration" = "משך השהיית התזכורות";
 "For 30 Minutes" = "למשך 30 דקות";
 "For 1 Hour" = "למשך שעה";
 "For 2 Hours" = "למשך שעתיים";

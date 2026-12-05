@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "Συνέχιση υπομνήσεων %@ στις %@";
 "Resume Reminders" = "Συνέχιση υπομνήσεων";
 "Pause Reminders" = "Παύση υπομνήσεων";
+"Pause duration" = "Διάρκεια παύσης";
 "For 30 Minutes" = "Για 30 λεπτά";
 "For 1 Hour" = "Για 1 ώρα";
 "For 2 Hours" = "Για 2 ώρες";

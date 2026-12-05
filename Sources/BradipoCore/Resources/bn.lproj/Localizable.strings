@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "%@, %@ পর্যন্ত অনুস্মারক স্থগিত";
 "Resume Reminders" = "অনুস্মারক আবার চালু করুন";
 "Pause Reminders" = "অনুস্মারক স্থগিত করুন";
+"Pause duration" = "অনুস্মারক স্থগিত রাখার সময়কাল";
 "For 30 Minutes" = "৩০ মিনিটের জন্য";
 "For 1 Hour" = "১ ঘণ্টার জন্য";
 "For 2 Hours" = "২ ঘণ্টার জন্য";

@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "Anımsatıcılar duraklatıldı · Bitiş: %@, %@";
 "Resume Reminders" = "Anımsatıcıları sürdür";
 "Pause Reminders" = "Anımsatıcıları duraklat";
+"Pause duration" = "Anımsatıcıları duraklatma süresi";
 "For 30 Minutes" = "30 dakika";
 "For 1 Hour" = "1 saat";
 "For 2 Hours" = "2 saat";

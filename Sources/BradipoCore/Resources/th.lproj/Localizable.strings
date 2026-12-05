@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "หยุดการเตือนจนถึงวันที่ %@ เวลา %@";
 "Resume Reminders" = "เปิดการเตือนต่อ";
 "Pause Reminders" = "หยุดการเตือนชั่วคราว";
+"Pause duration" = "ระยะเวลาที่หยุดการเตือนชั่วคราว";
 "For 30 Minutes" = "เป็นเวลา 30 นาที";
 "For 1 Hour" = "เป็นเวลา 1 ชั่วโมง";
 "For 2 Hours" = "เป็นเวลา 2 ชั่วโมง";

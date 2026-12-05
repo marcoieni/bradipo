@@ -40,6 +40,7 @@
 "Reminders paused until %@ at %@ (date)" = "Reminders paused until %@ at %@";
 "Resume Reminders" = "Resume Reminders";
 "Pause Reminders" = "Pause Reminders";
+"Pause duration" = "Pause duration";
 "For 30 Minutes" = "For 30 Minutes";
 "For 1 Hour" = "For 1 Hour";
 "For 2 Hours" = "For 2 Hours";

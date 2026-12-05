@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "Напоминания приостановлены до %@, %@";
 "Resume Reminders" = "Возобновить напоминания";
 "Pause Reminders" = "Приостановить напоминания";
+"Pause duration" = "Длительность приостановки напоминаний";
 "For 30 Minutes" = "На 30 минут";
 "For 1 Hour" = "На 1 час";
 "For 2 Hours" = "На 2 часа";

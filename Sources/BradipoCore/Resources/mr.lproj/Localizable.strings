@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "%@, %@ वाजेपर्यंत स्मरणपत्रे थांबवली आहेत";
 "Resume Reminders" = "स्मरणपत्रे पुन्हा सुरू करा";
 "Pause Reminders" = "स्मरणपत्रे थांबवा";
+"Pause duration" = "स्मरणपत्रे थांबवण्याचा कालावधी";
 "For 30 Minutes" = "३० मिनिटांसाठी";
 "For 1 Hour" = "१ तासासाठी";
 "For 2 Hours" = "२ तासांसाठी";

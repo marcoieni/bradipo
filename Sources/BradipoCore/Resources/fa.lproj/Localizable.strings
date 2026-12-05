@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "یادآورها تا %@ ساعت %@ متوقف‌اند";
 "Resume Reminders" = "ازسرگیری یادآورها";
 "Pause Reminders" = "توقف یادآورها";
+"Pause duration" = "مدت توقف یادآورها";
 "For 30 Minutes" = "برای ۳۰ دقیقه";
 "For 1 Hour" = "برای ۱ ساعت";
 "For 2 Hours" = "برای ۲ ساعت";

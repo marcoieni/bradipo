@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "Peringatan dijeda hingga %@ pada %@";
 "Resume Reminders" = "Sambung semula peringatan";
 "Pause Reminders" = "Jeda peringatan";
+"Pause duration" = "Tempoh jeda peringatan";
 "For 30 Minutes" = "Selama 30 minit";
 "For 1 Hour" = "Selama 1 jam";
 "For 2 Hours" = "Selama 2 jam";

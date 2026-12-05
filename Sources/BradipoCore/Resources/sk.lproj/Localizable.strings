@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "Pripomienky sa obnovia %@ o %@";
 "Resume Reminders" = "Obnoviť pripomienky";
 "Pause Reminders" = "Pozastaviť pripomienky";
+"Pause duration" = "Dĺžka pozastavenia pripomienok";
 "For 30 Minutes" = "Na 30 minút";
 "For 1 Hour" = "Na 1 hodinu";
 "For 2 Hours" = "Na 2 hodiny";

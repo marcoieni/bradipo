@@ -24,6 +24,7 @@
 "Reminders paused until %@ at %@ (date)" = "Нагадування призупинено · Відновлення %@ о %@";
 "Resume Reminders" = "Відновити нагадування";
 "Pause Reminders" = "Призупинити нагадування";
+"Pause duration" = "Тривалість призупинення нагадувань";
 "For 30 Minutes" = "На 30 хвилин";
 "For 1 Hour" = "На 1 годину";
 "For 2 Hours" = "На 2 години";

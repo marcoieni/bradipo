@@ -10,7 +10,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var isOpeningOrTrackingMenu = false
     private lazy var timerHeader = TimerMenuHeader(target: self, togglePause: #selector(togglePause),
                                                     restart: #selector(restartTimer))
-    private let statusLine = NSMenuItem()
     private let takeBreak = NSMenuItem()
     /// Shown during a break.
     private let snooze = NSMenuItem(title: "", action: #selector(snoozeBreak(_:)), keyEquivalent: "")
@@ -283,9 +282,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.delegate = self
         menu.autoenablesItems = false
         timerHeader.add(to: menu)
-        menu.addItem(statusLine)
-        let pauseDurations = NSMenu()
-        statusLine.submenu = pauseDurations
+        let pauseDurations = timerHeader.pauseDurations
         pauseDurations.addItem(.sectionHeader(title: String(bradipo: "Pause Reminders")))
         let lengths: [(String.LocalizationValue, Int)] = [
             ("For 30 Minutes", 30), ("For 1 Hour", 60), ("For 2 Hours", 120), ("For 4 Hours", 240),
@@ -315,6 +312,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let quit = menu.addItem(withTitle: String(bradipo: "Quit bradipo"),
                                 action: #selector(NSApplication.terminate(_:)), keyEquivalent: "")
         quit.target = NSApp
+    }
+
+    func menu(_ menu: NSMenu, willHighlight item: NSMenuItem?) {
+        if menu === self.menu { timerHeader.willHighlight(item === timerHeader) }
+    }
+
+    func menuDidClose(_ menu: NSMenu) {
+        if menu === self.menu { timerHeader.willHighlight(false) }
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
@@ -444,8 +449,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if isOpeningOrTrackingMenu {
             timerHeader.update(timer: clock, text: text)
         }
-        statusLine.title = text.statusLine
-        statusLine.isEnabled = !resting
         takeBreak.title = text.breakActionTitle
         takeBreak.subtitle = text.breakActionSubtitle
         takeBreak.action = resting ? #selector(endBreak) : #selector(startBreak(_:))
