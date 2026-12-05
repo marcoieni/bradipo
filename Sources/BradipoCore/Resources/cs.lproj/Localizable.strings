@@ -146,7 +146,7 @@
 "Accent color" = "Barva zvýraznění";
 "Colors the border glow and the banner." = "Určuje barvu svítícího okraje a banneru.";
 "Border glow intensity" = "Intenzita záře okraje";
-"Previews on every display while you drag. At 0% the border disappears." = "Při tažení uvidíte náhled na všech monitorech. Při 0 % okraj zmizí.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Při změně intenzity uvidíte náhled na všech monitorech. Při 0 % okraj zmizí.";
 "Show breaks in screen sharing" = "Zobrazovat přestávky při sdílení obrazovky";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Platí i pro záznamy a snímky obrazovky. Některé aplikace mohou přestávky zachytit i tak.";
 "Play a sound when a break starts" = "Přehrát zvuk na začátku přestávky";

@@ -146,7 +146,7 @@
 "Accent color" = "મુખ્ય રંગ";
 "Colors the border glow and the banner." = "કિનારીના પ્રકાશ અને બૅનરનો રંગ નક્કી કરે છે.";
 "Border glow intensity" = "કિનારીના પ્રકાશની તીવ્રતા";
-"Previews on every display while you drag. At 0% the border disappears." = "સ્લાઇડર ખેંચતાં દરેક ડિસ્પ્લે પર ફેરફાર દેખાશે. ૦% પર કિનારી અદૃશ્ય થાય છે.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "પ્રકાશની તીવ્રતા બદલતાં દરેક ડિસ્પ્લે પર તેની અસર દેખાશે. ૦% પર કિનારી અદૃશ્ય થાય છે.";
 "Show breaks in screen sharing" = "સ્ક્રીન શેર કરતી વખતે વિરામ બતાવો";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "રેકૉર્ડિંગ અને સ્ક્રીનશૉટમાં પણ દેખાશે. કેટલીક ઍપ્સ આ બંધ હોય તો પણ વિરામ બતાવી શકે છે.";
 "Play a sound when a break starts" = "વિરામ શરૂ થાય ત્યારે અવાજ વગાડો";

@@ -146,7 +146,7 @@
 "Accent color" = "Колір акценту";
 "Colors the border glow and the banner." = "Задає колір підсвічування країв і банера.";
 "Border glow intensity" = "Яскравість підсвічування країв";
-"Previews on every display while you drag. At 0% the border disappears." = "Під час перетягування ефект видно на всіх дисплеях. За 0% підсвічування зникає.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Коли ви змінюєте яскравість, ефект видно на всіх дисплеях. За 0% підсвічування зникає.";
 "Show breaks in screen sharing" = "Показувати перерви під час поширення екрана";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Також у записах і знімках екрана. Деякі програми захоплення можуть показувати перерви незалежно від цього параметра.";
 "Play a sound when a break starts" = "Відтворювати звук на початку перерви";

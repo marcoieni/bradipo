@@ -149,7 +149,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .shortBreakPhrases: "One per line. Each short break shows one of them at random in the banner."
         case .longBreakPhrases: "One per line. Each long break shows one of them at random in the banner."
         case .accentColor: "Colors the border glow and the banner."
-        case .glowIntensity: "Previews on every display while you drag. At 0% the border disappears."
+        case .glowIntensity: "Adjust the intensity to preview the glow on every display. At 0% the border disappears."
         case .screenSharing: "Also in recordings and screenshots. Some capture apps might show breaks anyway."
         case .startSound: "Not when you start the break yourself."
         case .endSound: "Only after a break that runs its full length."

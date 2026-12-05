@@ -146,7 +146,7 @@
 "Accent color" = "Culoare de accent";
 "Colors the border glow and the banner." = "Colorează marginea luminoasă și bannerul.";
 "Border glow intensity" = "Intensitatea luminii de pe margine";
-"Previews on every display while you drag. At 0% the border disappears." = "Efectul se vede pe toate ecranele în timp ce tragi. La 0%, marginea dispare.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Când ajustezi intensitatea, vezi efectul pe toate ecranele. La 0%, marginea dispare.";
 "Show breaks in screen sharing" = "Afișează pauzele la partajarea ecranului";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Se aplică și înregistrărilor și capturilor de ecran. Unele aplicații de captură pot afișa pauzele oricum.";
 "Play a sound when a break starts" = "Redă un sunet la începutul pauzei";

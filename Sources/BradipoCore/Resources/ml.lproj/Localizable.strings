@@ -146,7 +146,7 @@
 "Accent color" = "പ്രധാന നിറം";
 "Colors the border glow and the banner." = "അരികിലെ തിളക്കത്തിനും ബാനറിനും ഈ നിറം നൽകും.";
 "Border glow intensity" = "അരികിലെ തിളക്കത്തിന്റെ തീവ്രത";
-"Previews on every display while you drag. At 0% the border disappears." = "സ്ലൈഡർ വലിക്കുമ്പോൾ മാറ്റം എല്ലാ ഡിസ്പ്ലേകളിലും കാണാം. 0% ആക്കിയാൽ അരിക് അപ്രത്യക്ഷമാകും.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "തിളക്കത്തിന്റെ തീവ്രത മാറ്റുമ്പോൾ അതിന്റെ ഫലം എല്ലാ ഡിസ്പ്ലേകളിലും കാണാം. 0% ആക്കിയാൽ അരിക് അപ്രത്യക്ഷമാകും.";
 "Show breaks in screen sharing" = "സ്ക്രീൻ പങ്കിടുമ്പോൾ ഇടവേളകൾ കാണിക്കുക";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "റെക്കോർഡിങ്ങുകളിലും സ്ക്രീൻഷോട്ടുകളിലും കാണിക്കും. ഇത് ഓഫാക്കിയാലും ചില ആപ്പുകൾ ഇടവേളകൾ പകർത്തിയേക്കാം.";
 "Play a sound when a break starts" = "ഇടവേള തുടങ്ങുമ്പോൾ ശബ്ദം കേൾപ്പിക്കുക";

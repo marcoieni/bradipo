@@ -146,7 +146,7 @@
 "Accent color" = "アクセントカラー";
 "Colors the border glow and the banner." = "画面の縁の光とバナーに使う色です。";
 "Border glow intensity" = "画面の縁の光の強さ";
-"Previews on every display while you drag. At 0% the border disappears." = "ドラッグ中はすべてのディスプレイで確認できます。0%で縁の光が消えます。";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "光の強さを調整すると、すべてのディスプレイで効果を確認できます。0%で縁の光が消えます。";
 "Show breaks in screen sharing" = "画面共有中に休憩を表示";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "録画やスクリーンショットにも適用されます。一部のキャプチャアプリでは設定にかかわらず休憩が映る場合があります。";
 "Play a sound when a break starts" = "休憩の開始時にサウンドを再生";

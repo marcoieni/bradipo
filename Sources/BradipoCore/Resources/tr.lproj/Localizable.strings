@@ -146,7 +146,7 @@
 "Accent color" = "Vurgu rengi";
 "Colors the border glow and the banner." = "Kenar parıltısının ve başlığın rengini belirler.";
 "Border glow intensity" = "Kenar parıltısının yoğunluğu";
-"Previews on every display while you drag. At 0% the border disappears." = "Sürüklerken her ekranda önizleme gösterilir. %0 düzeyinde kenar parıltısı kaybolur.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Yoğunluğu ayarlarken her ekranda önizleme gösterilir. %0 düzeyinde kenar parıltısı kaybolur.";
 "Show breaks in screen sharing" = "Ekran paylaşırken molaları göster";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Kayıtlar ve ekran görüntüleri için de geçerlidir. Bazı yakalama uygulamaları bu ayara rağmen molaları gösterebilir.";
 "Play a sound when a break starts" = "Mola başladığında ses çal";

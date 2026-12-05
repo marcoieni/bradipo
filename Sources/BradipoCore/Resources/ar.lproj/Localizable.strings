@@ -146,7 +146,7 @@
 "Accent color" = "لون التمييز";
 "Colors the border glow and the banner." = "يحدد لون توهج الحواف واللافتة.";
 "Border glow intensity" = "شدة توهج الحواف";
-"Previews on every display while you drag. At 0% the border disappears." = "تظهر معاينة على كل شاشة أثناء السحب. عند 0% تختفي الحواف المضيئة.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "عند ضبط شدة التوهج، تظهر معاينة على كل شاشة. عند 0% تختفي الحواف المضيئة.";
 "Show breaks in screen sharing" = "إظهار الاستراحات أثناء مشاركة الشاشة";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "يشمل ذلك التسجيلات ولقطات الشاشة. قد تُظهر بعض تطبيقات الالتقاط الاستراحات على أي حال.";
 "Play a sound when a break starts" = "تشغيل صوت عند بدء الاستراحة";

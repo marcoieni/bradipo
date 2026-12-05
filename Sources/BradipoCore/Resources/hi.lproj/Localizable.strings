@@ -146,7 +146,7 @@
 "Accent color" = "ऐक्सेंट रंग";
 "Colors the border glow and the banner." = "किनारों की चमक और बैनर का रंग तय करता है।";
 "Border glow intensity" = "किनारों की चमक";
-"Previews on every display while you drag. At 0% the border disappears." = "खींचते समय हर डिस्प्ले पर असर दिखाई देता है। 0% पर चमक गायब हो जाती है।";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "चमक की तीव्रता बदलने पर हर डिस्प्ले पर उसका असर दिखाई देता है। 0% पर चमक गायब हो जाती है।";
 "Show breaks in screen sharing" = "स्क्रीन शेयर करते समय ब्रेक दिखाएँ";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "यह रिकॉर्डिंग और स्क्रीनशॉट पर भी लागू होता है। कुछ कैप्चर ऐप्स इस सेटिंग के बावजूद ब्रेक दिखा सकते हैं।";
 "Play a sound when a break starts" = "ब्रेक शुरू होने पर ध्वनि बजाएँ";

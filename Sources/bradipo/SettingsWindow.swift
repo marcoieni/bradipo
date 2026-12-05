@@ -31,10 +31,19 @@ final class SettingsWindow: NSWindow {
         center()
     }
 
+    private var searchField: NSSearchField? { contentView?.firstSubview(of: NSSearchField.self) }
+
     /// Typing right after Settings opens searches, as in System Settings.
     override func makeKeyAndOrderFront(_ sender: Any?) {
-        if !isVisible, let search = contentView?.firstSubview(of: NSSearchField.self) { makeFirstResponder(search) }
+        if !isVisible, let searchField { makeFirstResponder(searchField) }
         super.makeKeyAndOrderFront(sender)
+    }
+
+    /// Command-F starts a new search, even if the previous query is still in the field.
+    @objc func searchSettings(_ sender: Any?) {
+        // The responder chain can reach the main window while a panel has the keyboard.
+        guard isKeyWindow, attachedSheet == nil else { return }
+        searchField?.selectText(sender)
     }
 
     /// A field still being edited saves what it shows, as when the keyboard leaves it. Otherwise the edit

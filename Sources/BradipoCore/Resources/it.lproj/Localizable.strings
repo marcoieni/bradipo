@@ -182,7 +182,7 @@
 "Accent color" = "Colore dettagli";
 "Colors the border glow and the banner." = "Colora il bagliore del bordo e il banner.";
 "Border glow intensity" = "Intensità del bagliore del bordo";
-"Previews on every display while you drag. At 0% the border disappears." = "Mostra un’anteprima su ogni schermo mentre trascini. Allo 0% il bordo scompare.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Regola l’intensità per vedere l’anteprima su ogni schermo. Allo 0% il bordo scompare.";
 "Show breaks in screen sharing" = "Mostra le pause nella condivisione schermo";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Anche nelle registrazioni e negli screenshot. Alcune app di acquisizione potrebbero mostrarle comunque.";
 "Play a sound when a break starts" = "Riproduci un suono all’inizio di una pausa";

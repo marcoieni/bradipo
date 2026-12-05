@@ -877,11 +877,12 @@ private final class ClickThroughImageView: NSImageView {
 }
 
 private extension NSMenu {
-    /// The shortcuts a window with text fields needs: closing it and editing text.
+    /// Keyboard shortcuts for windows and their text fields.
     static var keyEquivalents: NSMenu {
         let items = NSMenu()
         for (title, action, key) in [
             ("Close", #selector(NSWindow.performClose(_:)), "w"),
+            (String(bradipo: "Search"), #selector(SettingsWindow.searchSettings(_:)), "f"),
             ("Undo", Selector(("undo:")), "z"),
             ("Redo", Selector(("redo:")), "Z"),
             ("Cut", #selector(NSText.cut(_:)), "x"),

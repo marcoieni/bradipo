@@ -146,7 +146,7 @@
 "Accent color" = "ప్రధాన రంగు";
 "Colors the border glow and the banner." = "అంచుల వెలుగుకు, బ్యానర్‌కు ఈ రంగు వర్తిస్తుంది.";
 "Border glow intensity" = "అంచుల వెలుగు తీవ్రత";
-"Previews on every display while you drag. At 0% the border disappears." = "స్లైడర్‌ను లాగుతున్నప్పుడు అన్ని తెరలపైనా మార్పు కనిపిస్తుంది. 0% వద్ద అంచులు కనిపించవు.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "వెలుగు తీవ్రతను మార్చేటప్పుడు అన్ని తెరలపైనా దాని ప్రభావం కనిపిస్తుంది. 0% వద్ద అంచులు కనిపించవు.";
 "Show breaks in screen sharing" = "స్క్రీన్ షేర్ చేస్తున్నప్పుడు విరామాలు చూపు";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "రికార్డింగ్‌లలో, స్క్రీన్‌షాట్‌లలో కూడా చూపుతుంది. దీన్ని ఆఫ్ చేసినా కొన్ని యాప్‌లు విరామాలను చూపవచ్చు.";
 "Play a sound when a break starts" = "విరామం మొదలైనప్పుడు శబ్దం ప్లే చేయి";

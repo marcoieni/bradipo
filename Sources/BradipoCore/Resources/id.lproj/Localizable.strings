@@ -146,7 +146,7 @@
 "Accent color" = "Warna aksen";
 "Colors the border glow and the banner." = "Menentukan warna cahaya tepi layar dan spanduk.";
 "Border glow intensity" = "Intensitas cahaya tepi layar";
-"Previews on every display while you drag. At 0% the border disappears." = "Pratinjau terlihat di setiap layar saat Anda menyeret. Pada 0%, cahaya tepi menghilang.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Saat Anda menyesuaikan intensitas cahaya, pratinjau terlihat di setiap layar. Pada 0%, cahaya tepi menghilang.";
 "Show breaks in screen sharing" = "Tampilkan istirahat saat berbagi layar";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Berlaku juga untuk rekaman dan tangkapan layar. Beberapa app perekam mungkin tetap menampilkan istirahat.";
 "Play a sound when a break starts" = "Putar bunyi saat istirahat dimulai";

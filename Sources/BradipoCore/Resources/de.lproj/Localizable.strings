@@ -146,7 +146,7 @@
 "Accent color" = "Akzentfarbe";
 "Colors the border glow and the banner." = "Färbt den leuchtenden Rand und das Banner.";
 "Border glow intensity" = "Leuchtstärke des Rands";
-"Previews on every display while you drag. At 0% the border disappears." = "Beim Ziehen erscheint eine Vorschau auf allen Displays. Bei 0 % verschwindet der Rand.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Beim Anpassen der Leuchtstärke erscheint eine Vorschau auf allen Displays. Bei 0 % verschwindet der Rand.";
 "Show breaks in screen sharing" = "Pausen beim Teilen des Bildschirms zeigen";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Gilt auch für Aufnahmen und Bildschirmfotos. Manche Aufnahme-Apps zeigen Pausen trotzdem an.";
 "Play a sound when a break starts" = "Ton zu Beginn einer Pause abspielen";

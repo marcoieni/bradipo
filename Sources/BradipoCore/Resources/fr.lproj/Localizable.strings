@@ -146,7 +146,7 @@
 "Accent color" = "Couleur d’accentuation";
 "Colors the border glow and the banner." = "S’applique à la lueur du bord de l’écran et à la bannière.";
 "Border glow intensity" = "Intensité de la lueur du bord";
-"Previews on every display while you drag. At 0% the border disappears." = "Faites glisser le curseur pour voir l’effet sur tous les écrans. À 0 %, le bord disparaît.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Réglez l’intensité pour voir l’effet sur tous les écrans. À 0 %, le bord disparaît.";
 "Show breaks in screen sharing" = "Afficher les pauses lors du partage d’écran";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "S’applique aussi aux enregistrements et aux captures d’écran. Certaines apps de capture peuvent afficher les pauses dans tous les cas.";
 "Play a sound when a break starts" = "Émettre un son au début d’une pause";

@@ -183,7 +183,7 @@
 "Accent color" = "Accent color";
 "Colors the border glow and the banner." = "Colors the border glow and the banner.";
 "Border glow intensity" = "Border glow intensity";
-"Previews on every display while you drag. At 0% the border disappears." = "Previews on every display while you drag. At 0% the border disappears.";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Adjust the intensity to preview the glow on every display. At 0% the border disappears.";
 "Show breaks in screen sharing" = "Show breaks in screen sharing";
 "Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Also in recordings and screenshots. Some capture apps might show breaks anyway.";
 "Play a sound when a break starts" = "Play a sound when a break starts";
