@@ -90,8 +90,12 @@ private func translations() throws -> [String] {
 /// neither an argument nor "%%", a percent sign. A position such as "%2$@" puts an argument elsewhere in a sentence.
 /// The code passes text and numbers as "%@", and an `Int` put in as it is would be "%lld", so another "%", such as
 /// "% i" or "%s", would read an argument that the code doesn't pass, or show something else.
-private func arguments(of format: String) -> [Int: String]? {
-    var next = 0
+///
+/// The arguments without a position are numbered from `first`. A form of a count takes the arguments of the whole
+/// format, and numbers them from the count's position in it: in "Today: %#@breaks@ · %#@snoozed@", "%@" in a form of
+/// snoozed puts in the second argument, as "%2$@" does, and "%1$@" would put in the count of breaks.
+private func arguments(of format: String, from first: Int = 1) -> [Int: String]? {
+    var next = first - 1
     var types: [Int: String] = [:]
     for match in format.matches(of: /%(?:(\d+)\$)?(@|lld|%)?/) {
         switch (match.1, match.2) {
@@ -204,7 +208,7 @@ private func variables(of format: String) -> [Int: String] {
             #expect(counts == variables(of: englishEntry["NSStringLocalizedFormatKey"] as? String ?? ""),
                     "\(language): \(key)")
             #expect(arguments(of: format.replacing(/%(?:\d+\$)?#@\w+@/, with: "")) == [:], "\(language): \(key)")
-            for name in Set(counts.values) {
+            for (position, name) in counts {
                 let forms = try #require(entry[name] as? [String: String], "\(language): \(key): \(name)")
                 let englishForms = try #require(englishEntry[name] as? [String: String])
                 // The rule, and the type that the code passes the count as.
@@ -222,11 +226,32 @@ private func variables(of format: String) -> [Int: String] {
                     let spelledOut = (["ar", "he"].contains(language) && ["one", "two"].contains(form))
                         || (language == "ar" && form == "zero")
                     if spelledOut && arguments(of: text) == [:] { continue }
-                    #expect(arguments(of: text) == arguments(of: englishForms[form] ?? englishForms["other"] ?? ""),
+                    // A position in a form is one among the arguments of the whole format, so it has to be the
+                    // count's own, or the form would show another count.
+                    #expect(arguments(of: text, from: position)
+                        == arguments(of: englishForms[form] ?? englishForms["other"] ?? "", from: position),
                             "\(language): \(key): \(name): \(form)")
                 }
             }
         }
+    }
+}
+
+@Test func eachLanguageHasTheSameFormsForEachOfItsCounts() throws {
+    // The forms that a count needs follow the language's rules for numbers, whatever it counts. A count that lacks a
+    // form that the language's other counts have would take the one for other instead, such as for 2 in Slovenian
+    // without two.
+    for language in try languages() {
+        // Each set of forms, with the counts that have it.
+        var countsByForms: [Set<String>: [String]] = [:]
+        for (key, entry) in try pluralStrings(in: language) {
+            for (name, value) in entry {
+                guard let forms = value as? [String: String] else { continue }
+                countsByForms[Set(forms.keys.filter { !$0.hasPrefix("NSString") }), default: []]
+                    .append("\(key): \(name)")
+            }
+        }
+        #expect(countsByForms.count == 1, "\(language): \(countsByForms)")
     }
 }
 
