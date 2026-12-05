@@ -431,8 +431,10 @@ private var paused: BreakTimer {
 }
 
 @Test func snoozeBreakWhilePausedNearABreakDoesNothing() {
-    var timer = working
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60, now: 0)
     timer.tick(at: 20 * 60 - 45, activity: .active)
+    // Until the pause, the link would snooze the break, so it's the pause that turns it down below.
+    #expect(RemoteCommand.snoozeBreak.action(for: timer) == .snoozeBreak)
     timer.setManuallyPaused(true, at: 20 * 60 - 45)
     // The countdown stands still, so it isn't running down to a break, however little it has left.
     #expect(RemoteCommand.snoozeBreak.action(for: timer) == nil)
