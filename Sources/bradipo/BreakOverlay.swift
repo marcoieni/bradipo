@@ -617,7 +617,6 @@ private struct BreakCard: View {
     private let shape = RoundedRectangle(cornerRadius: 29)
 
     var body: some View {
-        let timer = countdown.timer
         Group {
             if let naturalSize {
                 GeometryReader { area in
@@ -643,34 +642,12 @@ private struct BreakCard: View {
         .background(Color.black.opacity(0.01))
         .contentShape(Rectangle())
         .coordinateSpace(.named(Self.space))
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(countdown.timer.breakKind.title())
         .help(String(bradipo: "Drag an edge or corner to resize. Drag the center to move."))
-        .accessibilityElement(children: .ignore)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityAction { onEndBreak() }
-        // VoiceOver reads the banner as one button that ends the break, so its other buttons are actions of that one.
-        .accessibilityActions {
-            if timer.canSnooze {
-                if let length = timer.snoozeLength {
-                    Button(String(bradipo: "Snooze for \(BreakTimer.spoken(seconds: Int(length)))")) {
-                        onSnoozeBreak(nil)
-                    }
-                    ForEach(timer.snoozeChoices.filter { $0 != length }, id: \.self) { other in
-                        Button(String(bradipo: "Snooze for \(BreakTimer.spoken(seconds: Int(other)))")) {
-                            onSnoozeBreak(other)
-                        }
-                    }
-                } else {
-                    // Outside working hours, the next break comes only after they begin.
-                    Button(String(bradipo: "Snooze until working hours")) { onSnoozeBreak(nil) }
-                }
-            }
-        }
-        .accessibilityLabel(timer.breakKind == .short ? String(bradipo: "End short break")
-            : String(bradipo: "End long break"))
-        .accessibilityValue(spokenValue)
     }
 
-    /// VoiceOver names the banner for the break it ends, so it also reads a phrase that says something else.
+    /// The group names the break, so it only needs to read a phrase that says something else.
     private var spokenValue: String {
         let remaining = countdown.timer.spokenRemainingTime()
         return countdown.phrase == countdown.timer.breakKind.title() ? remaining : "\(countdown.phrase), \(remaining)"
@@ -687,6 +664,7 @@ private struct BreakCard: View {
                     .frame(width: 36 * scale, height: 36 * scale)
                     .frame(width: 42 * scale, height: 42 * scale)
                     .background(sky, in: Circle())
+                    .accessibilityHidden(true)
             }
             // The buttons take the phrase's place once the pointer has moved onto the banner. The banner is as wide
             // as the wider of the two needs, so that it's the same size with either. They fade in place: the banner's
@@ -703,7 +681,8 @@ private struct BreakCard: View {
                         .lineLimit(2)
                 }
                 .opacity(pointer.state.isOver ? 0 : 1)
-                buttons(scale: scale).opacity(pointer.state.isOver ? 1 : 0)
+                .accessibilityHidden(true)
+                buttons(scale: scale)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .animation(.easeOut(duration: 0.18), value: pointer.state.isOver)
@@ -714,6 +693,7 @@ private struct BreakCard: View {
                 .font(.system(size: 14 * scale, weight: .medium, design: .monospaced))
                 .foregroundStyle(accent.countdown)
                 .fixedSize()
+                .accessibilityRepresentation { Text(verbatim: spokenValue) }
         }
         .padding(.leading, (Self.sloth == nil ? 20 : 8) * scale)
         .padding(.trailing, 20 * scale)
@@ -721,15 +701,19 @@ private struct BreakCard: View {
     }
 
     private func buttons(scale: CGFloat) -> some View {
-        HStack(spacing: 6 * scale) {
+        let timer = countdown.timer
+        let snooze = String(bradipo: "Snooze")
+        let timedSnooze = timer.snoozeLength.map { String(bradipo: "Snooze \(DurationDraft.title(Int($0)))") }
+        let spokenSnooze = timer.snoozeLength.map(snoozeDescription) ?? String(bradipo: "Snooze until working hours")
+        let stop = String(bradipo: "Stop")
+        let end = timer.breakKind == .short ? String(bradipo: "End short break") : String(bradipo: "End long break")
+        return HStack(spacing: 6 * scale) {
             HStack(spacing: 0) {
                 button(.snooze, scale: scale) {
                     HStack(spacing: 6 * scale) {
                         Image(systemName: "zzz").font(.system(size: 11 * scale, weight: .bold))
                         // Outside working hours, a snoozed break waits for them, however long that is.
-                        Text(verbatim: countdown.timer.snoozeLength.map {
-                            String(bradipo: "Snooze \(DurationDraft.title(Int($0)))")
-                        } ?? String(bradipo: "Snooze"))
+                        Text(verbatim: timedSnooze ?? snooze)
                     }
                     .padding(.horizontal, 13 * scale)
                 }
@@ -749,30 +733,52 @@ private struct BreakCard: View {
             .clipShape(Capsule())
             // With Increase Contrast, the edges are solid cream, as faint ones don't stand out from the banner.
             .overlay { if increasesContrast { Capsule().strokeBorder(cream, lineWidth: scale) } }
-            button(.stop, scale: scale) { Text(verbatim: String(bradipo: "Stop")).padding(.horizontal, 13 * scale) }
+            .opacity(pointer.state.isOver ? 1 : 0)
+            // Expose the controls even with the pointer away, when the phrase is visible in their place.
+            .accessibilityRepresentation {
+                Button(spokenSnooze) { onSnoozeBreak(nil) }
+                    .accessibilityInputLabels([timedSnooze, snooze, spokenSnooze].compactMap { $0 }.map(Text.init(verbatim:)))
+                    .accessibilityActions {
+                        ForEach(timer.snoozeChoices.filter { $0 != timer.snoozeLength }, id: \.self) { length in
+                            Button(snoozeDescription(length)) {
+                                onSnoozeBreak(length)
+                            }
+                        }
+                    }
+            }
+            .accessibilityHidden(!timer.canSnooze)
+            button(.stop, scale: scale) { Text(verbatim: stop).padding(.horizontal, 13 * scale) }
                 .clipShape(Capsule())
                 .overlay { Capsule().strokeBorder(cream.opacity(increasesContrast ? 1 : 0.26), lineWidth: scale) }
+                .opacity(pointer.state.isOver ? 1 : 0)
+                .accessibilityRepresentation {
+                    Button(end, action: onEndBreak)
+                        .accessibilityInputLabels([Text(verbatim: stop), Text(verbatim: end)])
+                }
         }
         .font(.system(size: 13 * scale, weight: .semibold, design: .rounded))
         .lineLimit(1)
         .minimumScaleFactor(0.75)
     }
 
-    /// Whether Increase Contrast is on, which makes the buttons' edges solid and lights up the one at the pointer.
+    private func snoozeDescription(_ length: TimeInterval) -> String {
+        String(bradipo: "Snooze for \(BreakTimer.spoken(seconds: Int(length)))")
+    }
+
+    /// Increase Contrast adds solid edges around the controls and between the snooze choices.
     private var increasesContrast: Bool { contrast == .increased }
 
     /// Draws a button and says where it is. The banner's view takes every click, so that a press can also move the
     /// banner, and finds the button at one by these frames.
     ///
-    /// With Increase Contrast, the button at the pointer turns cream, with its label in the banner's color, and dims a
-    /// little while it's pressed. A lighter shade that stood out from the banner would leave cream text hard to read.
+    /// The button at the pointer turns cream with a dark label, and dims a little while pressed. Keeping the label
+    /// cream would make it hard to read as the button lights up.
     private func button(_ button: BreakCardPointer.Button, scale: CGFloat,
                         @ViewBuilder label: () -> some View) -> some View {
-        let highlight = pointer.state.pressed == button ? (increasesContrast ? 0.8 : 0.24)
-            : pointer.state.hovered == button ? (increasesContrast ? 1 : 0.1) : 0
+        let highlight = pointer.state.pressed == button ? 0.8 : pointer.state.hovered == button ? 1 : 0
         return label()
             .frame(height: 34 * scale)
-            .foregroundStyle(increasesContrast && highlight > 0 ? accent.background : cream)
+            .foregroundStyle(highlight > 0 ? accent.background : cream)
             .background(cream.opacity(highlight), in: Rectangle())
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.space)) } action: {
                 pointer.frames[button] = $0
