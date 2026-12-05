@@ -397,6 +397,23 @@ public struct BreakTimer: Sendable {
         return minute.end
     }
 
+    /// The end that the chooser for a pause's end starts at, when it opens at `date` on the wall clock. While
+    /// reminders are paused until a moment that's still to come, it's that moment, so that choosing again changes the
+    /// end only when someone changes the time, rather than cutting the pause short. Otherwise it's the next full hour.
+    public func suggestedPauseEnd(at date: Date, in calendar: Calendar) -> Date {
+        if let pauseEnd, date < pauseEnd { return pauseEnd }
+        return calendar.dateInterval(of: .hour, for: date)?.end ?? date
+    }
+
+    /// The end of a pause chosen in the chooser that started at `suggested`. The chooser keeps the seconds it starts
+    /// with, which the end of a pause that a link started can have, but doesn't show them. Left as it was, the time
+    /// keeps that exact end. Changed, it ends the pause at the start of its minute, as the clock shows it: stepping
+    /// 23:47:30 up a minute ends the pause at 23:48, not half a minute later.
+    public static func pauseEnd(chosen: Date, suggested: Date, in calendar: Calendar) -> Date {
+        if chosen == suggested { return suggested }
+        return calendar.dateInterval(of: .minute, for: chosen)?.start ?? chosen
+    }
+
     /// Resumes reminders if they're paused until a moment that the wall clock, which reads `date`, has reached.
     /// Call it before a tick, which then goes on as it would after resuming by hand.
     public mutating func resumeIfPauseEnded(by date: Date, at now: TimeInterval) {

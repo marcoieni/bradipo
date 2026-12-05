@@ -1397,6 +1397,60 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     #expect(timer.remainingSeconds == 14)
 }
 
+@Test func choosingAPausesEndAgainStartsAtTheEndOfThePauseThatIsRunning() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    // Paused at 18:47 for four hours. At 18:50, the next full hour is 19:00: a chooser that started there would cut
+    // the pause short by almost four hours for someone who only meant to look, or to nudge the end.
+    timer.setManuallyPaused(true, until: moment("2026-11-30T22:47:00+01:00"), at: 0)
+    #expect(timer.suggestedPauseEnd(at: moment("2026-11-30T18:50:00+01:00"), in: rome)
+        == moment("2026-11-30T22:47:00+01:00"))
+
+    // A pause that ends before the next full hour keeps its end as well, rather than growing to 19:00.
+    timer.setManuallyPaused(true, until: moment("2026-11-30T18:55:00+01:00"), at: 1)
+    #expect(timer.suggestedPauseEnd(at: moment("2026-11-30T18:50:00+01:00"), in: rome)
+        == moment("2026-11-30T18:55:00+01:00"))
+}
+
+@Test func choosingAPausesEndStartsAtTheNextFullHourWithoutAnEndToKeep() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    // Reminders that aren't paused.
+    #expect(timer.suggestedPauseEnd(at: moment("2026-11-30T18:50:00+01:00"), in: rome)
+        == moment("2026-11-30T19:00:00+01:00"))
+
+    // A pause until resumed has no end.
+    timer.setManuallyPaused(true, at: 0)
+    #expect(timer.suggestedPauseEnd(at: moment("2026-11-30T18:50:00+01:00"), in: rome)
+        == moment("2026-11-30T19:00:00+01:00"))
+
+    // The clock has reached the end of a timed pause, which the next tick resumes reminders for. The end isn't one
+    // that can be chosen any more.
+    timer.setManuallyPaused(true, until: moment("2026-11-30T18:50:00+01:00"), at: 1)
+    #expect(timer.suggestedPauseEnd(at: moment("2026-11-30T18:50:00+01:00"), in: rome)
+        == moment("2026-11-30T19:00:00+01:00"))
+}
+
+@Test func aPausesEndLeftAsTheChooserStartedKeepsItsSeconds() {
+    // A link paused reminders until 23:47:30, which the chooser starts at and shows as 23:47. Confirming it as it is
+    // keeps the pause as long as it was, rather than ending it half a minute early.
+    let suggested = moment("2026-11-30T23:47:30+01:00")
+    #expect(BreakTimer.pauseEnd(chosen: suggested, suggested: suggested, in: rome) == suggested)
+}
+
+@Test func aChangedPausesEndEndsAtTheStartOfItsMinute() {
+    // Stepping the minute of 23:47:30 up keeps the seconds that the chooser doesn't show. The pause ends as the clock
+    // shows 23:48, the time that was chosen, rather than at 23:48:30.
+    #expect(BreakTimer.pauseEnd(chosen: moment("2026-11-30T23:48:30+01:00"),
+                                suggested: moment("2026-11-30T23:47:30+01:00"), in: rome)
+        == moment("2026-11-30T23:48:00+01:00"))
+}
+
+@Test func aPausesEndOnTheMinuteLeftAsTheChooserStartedStaysThere() {
+    // The next full hour, which the chooser starts at for a new pause. Confirmed as it is, the pause ends then, not a
+    // minute before or after.
+    let suggested = moment("2026-11-30T19:00:00+01:00")
+    #expect(BreakTimer.pauseEnd(chosen: suggested, suggested: suggested, in: rome) == suggested)
+}
+
 @Test func restartingTheTimerEndsATimedPause() {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 5, activity: .active)

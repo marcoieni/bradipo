@@ -717,10 +717,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // says the pause ends by. AppKit's picker would take `Locale.current`, which can have another (see
         // `Locale.own`).
         picker.locale = .own
-        // The picker keeps the seconds it starts with, so whole minutes make the pause end as the clock shows the
-        // chosen time. It starts at the next full hour, and the next minute is the first that's still to come.
+        // It starts at the end of a timed pause that's running, or else at the next full hour, and the next minute is
+        // the first that's still to come.
+        let start = clock.suggestedPauseEnd(at: date, in: calendar)
         picker.minDate = calendar.dateInterval(of: .minute, for: date)?.end
-        picker.dateValue = calendar.dateInterval(of: .hour, for: date)?.end ?? date
+        picker.dateValue = start
         picker.sizeToFit()
         picker.setAccessibilityLabelIncludingStepper(prompt)
         let alert = NSAlert()
@@ -737,7 +738,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             alert.layout()
         }
         guard alert.runModal() == .alertFirstButtonReturn else { return }
-        pause(until: picker.dateValue)
+        pause(until: BreakTimer.pauseEnd(chosen: picker.dateValue, suggested: start, in: calendar))
     }
 
     private func restoreDefaults() {
