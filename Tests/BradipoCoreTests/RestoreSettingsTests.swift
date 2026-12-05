@@ -200,7 +200,7 @@ import Testing
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults)
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
     #expect(defaults.bool(forKey: DefaultsKey.keepBreakHistory))
     let store = BreakHistoryStore(defaults: defaults, notifications: NotificationCenter())
     store.recordBreak(at: Date(timeIntervalSince1970: 2_000_000_000))

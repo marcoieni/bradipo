@@ -33,7 +33,7 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults)
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
     let store = launch(with: defaults)
     #expect(store.history.entries.isEmpty)
 
@@ -53,7 +53,7 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults)
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
     let store = launch(with: defaults)
     // With an entry in the history already, so there's something that a write could save again.
     store.recordBreak(at: nine)
@@ -77,7 +77,7 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults)
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
     defaults.set(false, forKey: DefaultsKey.keepBreakHistory)
     let store = launch(with: defaults)
 
@@ -90,7 +90,7 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults)
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
     defaults.set(false, forKey: DefaultsKey.keepBreakHistory)
     let store = launch(with: defaults)
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
@@ -109,7 +109,7 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults)
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
     defaults.set(false, forKey: DefaultsKey.keepBreakHistory)
     let store = launch(with: defaults)
     // One short break before each long one, and that short break stopped, so the long break is next.
@@ -132,7 +132,7 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults)
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
     let store = launch(with: defaults)
     store.recordBreak(at: nine)
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
@@ -151,7 +151,7 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults)
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
     // As an update opens the new version before the old one quits, so both read the history, here an empty one.
     let old = launch(with: defaults)
     let new = launch(with: defaults)
@@ -174,7 +174,7 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults)
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
     let old = launch(with: defaults)
     old.recordBreak(at: nine)
     // The new one reads the break as it opens, and then the old one's history is cleared.
@@ -193,7 +193,7 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults)
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
     defaults.set(Data("damaged".utf8), forKey: DefaultsKey.breakHistory)
     let store = launch(with: defaults)
     #expect(store.history.entries.isEmpty)
@@ -210,7 +210,7 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults)
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
     let store = launch(with: defaults)
     store.recordBreak(at: nine)
     store.recordBreak(at: moment("2026-11-29T15:00:00+01:00"))
@@ -231,7 +231,7 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults)
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
     let notifications = NotificationCenter()
     let store = BreakHistoryStore(defaults: defaults, notifications: notifications)
 
