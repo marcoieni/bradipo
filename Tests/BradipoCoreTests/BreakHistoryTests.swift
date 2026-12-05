@@ -454,7 +454,8 @@ private func shortBreak(_ start: String, _ end: String, ended: BreakEnd) -> Entr
 }
 
 @Test func addingAnEntryPastTheMostThatTheHistoryKeepsLeavesOutTheOneAddedEarliest() {
-    // A break after every 20 minutes of work, around the clock for 90 days, fits with room to spare.
+    // Without snoozes or breaks started by hand, a break after every 20 minutes of work, around the clock for 90
+    // days, fits with room to spare.
     #expect(BreakHistory.maximumEntryCount > Int(BreakHistory.retention / BreakTimer.defaultWorkDuration))
     // As many breaks as it keeps, one every 2 seconds, as a second of work and a second of break add them, all
     // within the last 90 days.

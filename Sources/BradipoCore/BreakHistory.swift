@@ -153,8 +153,9 @@ public struct BreakHistory: Equatable, Sendable {
     /// How many entries the history keeps at most, whatever their dates. Lengths can be as short as a second, so a
     /// second of work and a second of break, with long breaks off, add over 40,000 breaks a day, and each break that
     /// ends saves the whole history again, so its size has a bound of its own. The default schedule, a break after
-    /// each 20 minutes of work, adds at most 72 a day even around the clock, about 6,500 in 90 days, well under this.
-    /// Saved, this many entries take about 450 KB, and half a megabyte at most.
+    /// each 20 minutes of work, stays well under it: without snoozes, each of which adds an entry, or breaks started
+    /// by hand, it adds at most 72 a day even around the clock, about 6,500 in 90 days. Saved, this many entries take
+    /// about 450 KB, and half a megabyte at most.
     public static let maximumEntryCount = 10_000
 
     /// In the order they were added, which needn't be the order of their dates.
