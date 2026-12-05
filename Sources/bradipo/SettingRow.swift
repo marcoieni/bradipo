@@ -1026,6 +1026,20 @@ private struct PhrasesEditor: View {
                 .font(.body)
                 .takesSearchFocus(typing: true)
                 .accessibilityLabel(setting.title())
+                // A phrase takes one line, where a tab has no use, so Tab and Shift-Tab move to the next and the
+                // previous control as in a text field, rather than only Control-Tab. Shift-Tab arrives as a backtab.
+                .onKeyPress(keys: [.tab, KeyEquivalent("\u{19}")]) { press in
+                    // The key comes here before an input method, which can use Tab while it's composing text, as to
+                    // pick a candidate. Option-Tab still types a tab, and Control-Tab moves on by itself.
+                    guard (NSApp.keyWindow?.firstResponder as? NSTextView)?.hasMarkedText() != true,
+                          press.modifiers.isDisjoint(with: [.option, .control, .command]) else { return .ignored }
+                    if press.modifiers.contains(.shift) {
+                        NSApp.keyWindow?.selectPreviousKeyView(nil)
+                    } else {
+                        NSApp.keyWindow?.selectNextKeyView(nil)
+                    }
+                    return .handled
+                }
                 // An editor without a phrase shows what the banner says then, as a field's placeholder does. Blank
                 // lines left over from deleting the phrases don't hide it, since they aren't phrases either.
                 .overlay(alignment: .topLeading) {
