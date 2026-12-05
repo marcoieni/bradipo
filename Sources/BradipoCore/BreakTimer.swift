@@ -99,6 +99,16 @@ public struct BreakTimer: Sendable {
     public private(set) var isSnoozed = false
     /// Whether the menu and the banner offer to snooze, which they do during a break.
     public var canSnooze: Bool { phase == .resting }
+    /// How the running break started, or nil between breaks, for the break history.
+    public var runningBreakStart: BreakStart? { activeBreak?.start }
+    /// How the last break ended, or nil until one has, for the break history. Each call that ends a break sets it, so
+    /// the timer before and after a call tell how a break that the call ended did, which the phase alone can't tell:
+    /// outside working hours, a snoozed break leaves no snooze, just as a stopped one doesn't.
+    public private(set) var lastBreakEnd: BreakEnd?
+    /// The last time away that counted as the long break (see `tick`), or nil until there's been one, for the break
+    /// history. Each one ends at a later moment than the one before, so the timer before and after a call tell
+    /// whether the call counted one.
+    public private(set) var lastTimeAwayCountedAsLongBreak: TimeAway?
     public var remainingSeconds: Int { Int(ceil(remaining)) }
     public var formattedRemainingTime: String {
         Self.formatted(seconds: remainingSeconds, duration: activeBreak?.duration ?? workDuration)
@@ -233,7 +243,8 @@ public struct BreakTimer: Sendable {
     /// past a lowered `shortBreaksBeforeLongBreak`. Snoozing it puts that count back. A long break loses it once long
     /// breaks are turned off, as turning them on again starts a new cycle, so snoozing it then leaves every short
     /// break of that cycle to come. A short break has none: snoozing one takes it off the count as it is then.
-    private var activeBreak: (kind: BreakKind, duration: TimeInterval, cycleEnd: Int?)?
+    /// `start` is how the break started.
+    private var activeBreak: (kind: BreakKind, duration: TimeInterval, cycleEnd: Int?, start: BreakStart)?
     private func length(of kind: BreakKind) -> TimeInterval { kind == .long ? longBreakDuration : breakDuration }
     private var remaining: TimeInterval
     private var lastTick: TimeInterval
@@ -273,13 +284,14 @@ public struct BreakTimer: Sendable {
                               withinWorkingHours: Bool = true,
                               continuousTime: TimeInterval? = nil) -> BreakTransition? {
         tick(at: now, activity: newActivity, withinWorkingHours: withinWorkingHours, continuousTime: continuousTime,
-             starting: nil)
+             byHand: false, starting: nil)
     }
 
-    /// Starts a break of `kind` if the work interval runs out, so a break taken by hand can win over the scheduled one.
-    /// Without a `kind`, it starts the scheduled one.
+    /// Starts a break if the work interval runs out. One started `byHand` is of `kind`, so a break taken by hand can
+    /// win over the scheduled one. Without a `kind`, it starts the scheduled one.
     private mutating func tick(at now: TimeInterval, activity newActivity: ActivityState, withinWorkingHours: Bool,
-                               continuousTime: TimeInterval?, starting kind: BreakKind?) -> BreakTransition? {
+                               continuousTime: TimeInterval?, byHand: Bool,
+                               starting kind: BreakKind?) -> BreakTransition? {
         let wasPaused = pauseReason != nil
         let elapsed = max(0, now - lastTick)
         lastTick = max(lastTick, now)
@@ -293,7 +305,10 @@ public struct BreakTimer: Sendable {
             awaySince = nil
             // The kind is the one next on return: time away that begins during the last short break of a cycle ends
             // it, which makes the long break next. While long breaks are off, the next break is never long.
-            if breakKind == .long && awayClock - start >= longBreakDuration { shortBreaksTaken = 0 }
+            if breakKind == .long && awayClock - start >= longBreakDuration {
+                shortBreaksTaken = 0
+                lastTimeAwayCountedAsLongBreak = TimeAway(start: start, end: awayClock)
+            }
         }
 
         switch phase {
@@ -302,7 +317,7 @@ public struct BreakTimer: Sendable {
                 resetWorkCountdown()
             } else if pauseReason == nil {
                 if !wasPaused { remaining = max(0, remaining - elapsed) }
-                if remaining == 0 { start(kind ?? breakKind, at: now) }
+                if remaining == 0 { start(kind ?? breakKind, byHand: byHand, at: now) }
             }
             return phase == .resting ? .started : nil
         case .resting:
@@ -310,6 +325,7 @@ public struct BreakTimer: Sendable {
             guard remaining <= 0 || activity == .unavailable else { return nil }
             activeBreak = nil
             restart(at: now)
+            lastBreakEnd = activity == .unavailable ? .timeAway : .ranFullLength
             return activity == .unavailable ? nil : .finished
         }
     }
@@ -336,6 +352,7 @@ public struct BreakTimer: Sendable {
         guard phase == .resting, breakLeft(at: now) > 0 else { return }
         activeBreak = nil
         restart(at: now)
+        lastBreakEnd = .stopped
     }
 
     /// Adds `seconds` to the countdown, or takes them from it if they're negative. Between breaks, the next break
@@ -432,6 +449,7 @@ public struct BreakTimer: Sendable {
         remaining = snooze ?? workDuration
         lastTick = now
         isSnoozed = snooze != nil
+        lastBreakEnd = .snoozed
     }
 
     /// A pause lasts until `end`, or until it's resumed if there's none. Pausing while already paused only changes
@@ -496,21 +514,24 @@ public struct BreakTimer: Sendable {
         // Ticking here could end the break without reporting the finish that the regular tick plays a sound for.
         guard phase == .working else { return }
         if kind == .long && !longBreaksEnabled {
-            // The sample still counts, so at the deadline the scheduled break starts as it would on any tick.
+            // The sample still counts, so at the deadline the scheduled break starts as it would on any tick. The
+            // request is turned down, so that break came due rather than being started by hand.
             tick(at: now, activity: newActivity, withinWorkingHours: withinWorkingHours, continuousTime: continuousTime)
             return
         }
-        // Unless the sample's own tick started it, start it now. Either way it's the kind asked for.
+        // Unless the sample's own tick started it, start it now. Either way it's the kind asked for, started by hand.
         if tick(at: now, activity: newActivity, withinWorkingHours: withinWorkingHours, continuousTime: continuousTime,
-                starting: kind) != .started {
-            start(kind ?? breakKind, at: now)
+                byHand: true, starting: kind) != .started {
+            start(kind ?? breakKind, byHand: true, at: now)
         }
     }
 
-    private mutating func start(_ kind: BreakKind, at now: TimeInterval) {
+    /// A break that isn't started by hand came due, or came back after a snooze if one was running.
+    private mutating func start(_ kind: BreakKind, byHand: Bool, at now: TimeInterval) {
         guard canStartBreak else { return }
         let duration = length(of: kind)
-        activeBreak = (kind, duration, kind == .long ? max(shortBreaksTaken, shortBreaksBeforeLongBreak) : nil)
+        let start: BreakStart = byHand ? .byHand : isSnoozed ? .afterSnooze : .due
+        activeBreak = (kind, duration, kind == .long ? max(shortBreaksTaken, shortBreaksBeforeLongBreak) : nil, start)
         shortBreaksTaken = kind == .short && longBreaksEnabled ? shortBreaksTaken + 1 : 0
         remaining = duration
         lastTick = now
