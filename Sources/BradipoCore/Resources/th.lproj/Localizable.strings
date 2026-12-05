@@ -122,6 +122,7 @@
 "Automation" = "การทำงานอัตโนมัติ";
 "Meetings" = "การประชุม";
 "Apps" = "แอป";
+"History" = "ประวัติ";
 "General" = "ทั่วไป";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "แอปที่ยกเว้นสามารถใช้ไมโครโฟนได้โดยไม่เลื่อนการพัก ข้อยกเว้นนี้ไม่ครอบคลุมกล้อง";
 "Apps that hold breaks" = "แอปที่ทำให้เลื่อนการพัก";
 "A break that comes due waits while one of them is in front." = "เมื่อถึงเวลาพัก ระบบจะรอหากแอปใดแอปหนึ่งในรายการนี้อยู่เบื้องหน้า";
+"Keep a history of breaks" = "เก็บประวัติการพัก";
+"Kept only on this Mac, for 90 days." = "เก็บไว้ใน Mac เครื่องนี้เท่านั้น เป็นเวลา 90 วัน";
+"The last 7 days" = "7 วันที่ผ่านมา";
+"Clear all history" = "ล้างประวัติทั้งหมด";
 "Launch at login" = "เปิดเมื่อเข้าสู่ระบบ";
 "Show the countdown in the menu bar" = "แสดงเวลานับถอยหลังในแถบเมนู";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "หากซ่อนเวลา จะแสดงไอคอนสลอธแทน ช่วงก่อนพักหมายถึงหนึ่งนาทีก่อนเริ่มพัก";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "คำสั่งลัดจะได้รับพจนานุกรมเป็นอินพุต: `event` มีค่าเป็น `break-start` หรือ `break-end` และ `break` มีค่าเป็น `short` หรือ `long`";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "แอปบางตัวบันทึกเสียงผ่านบริการที่ใช้ร่วมกันของ macOS เช่น Safari ที่บันทึกผ่าน `com.apple.WebKit.GPU` หากต้องการยกเว้นแอปลักษณะนี้ ให้เปิดบริการนั้นที่นี่ขณะที่แอปกำลังใช้ไมโครโฟน การทำเช่นนี้จะยกเว้นแอปทุกตัวที่บันทึกเสียงผ่านบริการนั้น";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "เฉพาะแอปที่มีไอคอนใน Dock เท่านั้นที่อยู่เบื้องหน้าได้ แอปที่ไม่มีไอคอนใน Dock เช่น แอปในแถบเมนูหรือตัวเปิดแอป Raycast จะไม่ทำให้เลื่อนการพัก แม้คุณจะเพิ่มไว้ที่นี่";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo ไม่สามารถรู้ได้ว่าคุณได้พักผ่อนหรือไม่ ประวัติจึงบอกเพียงว่าการพักแต่ละครั้งจบลงอย่างไร ได้แก่ ครบเวลา คุณจบหรือเลื่อนเอง หรือจบลงระหว่างที่คุณไม่อยู่ เช่น เมื่อล็อคหน้าจอ การพักที่เลื่อนไว้จะกลับมาเป็นการพักอีกครั้งแยกต่างหาก เมื่อการพักครั้งถัดไปเป็นการพักยาว ช่วงเวลาที่คุณไม่อยู่อาจนับเป็นการพักยาวได้";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "ไม่เลย";
 "Check for Updates…" = "ตรวจหารายการอัปเดต…";
 "Commit" = "คอมมิต";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "วันนี้";
+"Yesterday" = "เมื่อวาน";
+"No breaks" = "ไม่มีการพัก";
+"Clear History" = "ล้างประวัติ";
+"Turn off the history and clear it?" = "ต้องการปิดและล้างประวัติหรือไม่";
+"Clear all history?" = "ต้องการล้างประวัติทั้งหมดหรือไม่";
+"Every break in it will be deleted from this Mac." = "การพักทุกครั้งในประวัติจะถูกลบออกจาก Mac เครื่องนี้";
+"Turn Off" = "ปิด";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "ซ่อน";
 "About bradipo" = "เกี่ยวกับ bradipo";
 "GitHub" = "GitHub";
+"Statistics" = "สถิติ";
+"Stats" = "สถิติ";
+"Log" = "บันทึก";
 
 /* Updates */
 

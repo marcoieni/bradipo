@@ -34,5 +34,101 @@
 			<string>%@ lyhyttä taukoa</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Tänään: %#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ tauko</string>
+			<key>other</key>
+			<string>%@ taukoa</string>
+		</dict>
+	</dict>
+	<key>%@ ran their full length</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ kesti loppuun asti</string>
+			<key>other</key>
+			<string>%@ kesti loppuun asti</string>
+		</dict>
+	</dict>
+	<key>%@ stopped</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ lopetettu</string>
+			<key>other</key>
+			<string>%@ lopetettu</string>
+		</dict>
+	</dict>
+	<key>%@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ siirretty</string>
+			<key>other</key>
+			<string>%@ siirretty</string>
+		</dict>
+	</dict>
+	<key>%@ ended by time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ päättyi poissaolosi aikana</string>
+			<key>other</key>
+			<string>%@ päättyi poissaolosi aikana</string>
+		</dict>
+	</dict>
+	<key>%@ long breaks counted from time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ poissaolo laskettu pitkäksi tauoksi</string>
+			<key>other</key>
+			<string>%@ poissaoloa laskettu pitkäksi tauoksi</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

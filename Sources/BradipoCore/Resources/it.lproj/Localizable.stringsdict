@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- bradipo's text that counts short breaks, in Italian. -->
+<!-- bradipo's text that counts breaks, in Italian. -->
 <plist version="1.0">
 <dict>
     <!-- Under the break action: how many short breaks come before the long break. -->
@@ -35,6 +35,109 @@
             <string>%@ pausa breve</string>
             <key>other</key>
             <string>%@ pause brevi</string>
+        </dict>
+    </dict>
+    <!-- In the menu, under the timer: how many breaks started today, however each ended, as in "Today: 6 breaks · 1
+         snoozed". A snoozed break comes back as a break of its own. -->
+    <key>Today: %@ breaks</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>Oggi: %#@breaks@</string>
+        <key>breaks</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>@</string>
+            <key>one</key>
+            <string>%@ pausa</string>
+            <key>other</key>
+            <string>%@ pause</string>
+        </dict>
+    </dict>
+    <!-- In the list of the last 7 days, what a day's breaks did. Each says what the reminder did, never whether someone
+         rested. -->
+    <key>%@ ran their full length</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@breaks@</string>
+        <key>breaks</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>@</string>
+            <key>one</key>
+            <string>%@ pausa durata per intero</string>
+            <key>other</key>
+            <string>%@ pause durate per intero</string>
+        </dict>
+    </dict>
+    <key>%@ stopped</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@breaks@</string>
+        <key>breaks</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>@</string>
+            <key>one</key>
+            <string>%@ interrotta</string>
+            <key>other</key>
+            <string>%@ interrotte</string>
+        </dict>
+    </dict>
+    <!-- After the count of today's breaks in the menu, and in the list of the last 7 days: how many of the day's breaks
+         were snoozed. -->
+    <key>%@ snoozed</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@breaks@</string>
+        <key>breaks</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>@</string>
+            <key>one</key>
+            <string>%@ posticipata</string>
+            <key>other</key>
+            <string>%@ posticipate</string>
+        </dict>
+    </dict>
+    <key>%@ ended by time away</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@breaks@</string>
+        <key>breaks</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>@</string>
+            <key>one</key>
+            <string>%@ conclusa dall’assenza</string>
+            <key>other</key>
+            <string>%@ concluse dall’assenza</string>
+        </dict>
+    </dict>
+    <!-- Time away that counted as the long break, as when the screen was locked for long enough. No break ran then. -->
+    <key>%@ long breaks counted from time away</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@breaks@</string>
+        <key>breaks</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>@</string>
+            <key>one</key>
+            <string>%@ assenza contata come pausa lunga</string>
+            <key>other</key>
+            <string>%@ assenze contate come pausa lunga</string>
         </dict>
     </dict>
 </dict>

@@ -34,5 +34,101 @@
 			<string>%@ σύντομα διαλείμματα</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Σήμερα: %#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ διάλειμμα</string>
+			<key>other</key>
+			<string>%@ διαλείμματα</string>
+		</dict>
+	</dict>
+	<key>%@ ran their full length</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ διήρκεσε μέχρι το τέλος</string>
+			<key>other</key>
+			<string>%@ διήρκεσαν μέχρι το τέλος</string>
+		</dict>
+	</dict>
+	<key>%@ stopped</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ τερματίστηκε</string>
+			<key>other</key>
+			<string>%@ τερματίστηκαν</string>
+		</dict>
+	</dict>
+	<key>%@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ αναβλήθηκε</string>
+			<key>other</key>
+			<string>%@ αναβλήθηκαν</string>
+		</dict>
+	</dict>
+	<key>%@ ended by time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ τελείωσε όσο λείπατε</string>
+			<key>other</key>
+			<string>%@ τελείωσαν όσο λείπατε</string>
+		</dict>
+	</dict>
+	<key>%@ long breaks counted from time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ απουσία μετρήθηκε ως μεγάλο διάλειμμα</string>
+			<key>other</key>
+			<string>%@ απουσίες μετρήθηκαν ως μεγάλο διάλειμμα</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

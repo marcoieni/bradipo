@@ -34,5 +34,101 @@
 			<string>%@ छोटे ब्रेक</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>आज: %#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ ब्रेक</string>
+			<key>other</key>
+			<string>%@ ब्रेक</string>
+		</dict>
+	</dict>
+	<key>%@ ran their full length</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ पूरी अवधि तक चला</string>
+			<key>other</key>
+			<string>%@ पूरी अवधि तक चले</string>
+		</dict>
+	</dict>
+	<key>%@ stopped</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ समाप्त किया गया</string>
+			<key>other</key>
+			<string>%@ समाप्त किए गए</string>
+		</dict>
+	</dict>
+	<key>%@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ टाला गया</string>
+			<key>other</key>
+			<string>%@ टाले गए</string>
+		</dict>
+	</dict>
+	<key>%@ ended by time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ दूर रहने के कारण खत्म हुआ</string>
+			<key>other</key>
+			<string>%@ दूर रहने के कारण खत्म हुए</string>
+		</dict>
+	</dict>
+	<key>%@ long breaks counted from time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ लंबा ब्रेक दूर रहने से गिना गया</string>
+			<key>other</key>
+			<string>%@ लंबे ब्रेक दूर रहने से गिने गए</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

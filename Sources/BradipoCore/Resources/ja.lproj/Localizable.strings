@@ -122,6 +122,7 @@
 "Automation" = "オートメーション";
 "Meetings" = "会議";
 "Apps" = "アプリ";
+"History" = "履歴";
 "General" = "一般";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "対象外のアプリがマイクを使用しても休憩は保留されません。カメラの使用は対象外にできません。";
 "Apps that hold breaks" = "休憩を保留するアプリ";
 "A break that comes due waits while one of them is in front." = "これらのアプリが最前面にある間は、休憩時間になっても待機します。";
+"Keep a history of breaks" = "休憩の履歴を記録";
+"Kept only on this Mac, for 90 days." = "この Mac にのみ90日間保存されます。";
+"The last 7 days" = "過去7日間";
+"Clear all history" = "すべての履歴を消去";
 "Launch at login" = "ログイン時に開く";
 "Show the countdown in the menu bar" = "メニューバーに残り時間を表示";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "非表示のときはナマケモノが表示されます。「休憩の直前」は休憩開始の1分前からです。";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "ショートカットには入力として辞書が渡されます。`event` は `break-start` または `break-end`、`break` は `short` または `long` です。";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "macOS の共有サービスを通じて録音するアプリがあります。たとえば Safari は `com.apple.WebKit.GPU` を使います。こうしたアプリを対象外にするには、アプリがマイクを使用している間に、ここでそのサービスをオンにしてください。そのサービスを通じて録音するすべてのアプリが対象外になります。";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "最前面になれるのは、Dock にアイコンがあるアプリだけです。メニューバーのアプリやランチャーの Raycast など、Dock にアイコンがないアプリは、ここに追加しても休憩を保留しません。";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipoには実際に休めたかどうかがわからないため、履歴には各休憩がどう終わったかだけを残します。設定した時間が経過したか、手動で終了または延期したか、画面のロックなどの離席によって終了したかです。延期した休憩は、あとで別の休憩として戻ってきます。次が長い休憩のときは、離席が長い休憩として扱われることがあります。";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "表示しない";
 "Check for Updates…" = "アップデートを確認…";
 "Commit" = "コミット";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "今日";
+"Yesterday" = "昨日";
+"No breaks" = "休憩なし";
+"Clear History" = "履歴を消去";
+"Turn off the history and clear it?" = "履歴をオフにして消去しますか？";
+"Clear all history?" = "すべての履歴を消去しますか？";
+"Every break in it will be deleted from this Mac." = "履歴内のすべての休憩がこの Mac から削除されます。";
+"Turn Off" = "オフにする";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "非表示";
 "About bradipo" = "bradipoについて";
 "GitHub" = "GitHub";
+"Statistics" = "統計";
+"Stats" = "統計";
+"Log" = "ログ";
 
 /* Updates */
 

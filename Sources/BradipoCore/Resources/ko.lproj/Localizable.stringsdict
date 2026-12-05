@@ -30,5 +30,89 @@
 			<string>짧은 휴식 %@회</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>오늘: %#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>other</key>
+			<string>휴식 %@회</string>
+		</dict>
+	</dict>
+	<key>%@ ran their full length</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>other</key>
+			<string>시간이 모두 지남 %@회</string>
+		</dict>
+	</dict>
+	<key>%@ stopped</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>other</key>
+			<string>직접 종료 %@회</string>
+		</dict>
+	</dict>
+	<key>%@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>other</key>
+			<string>미룸 %@회</string>
+		</dict>
+	</dict>
+	<key>%@ ended by time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>other</key>
+			<string>자리를 비워 끝남 %@회</string>
+		</dict>
+	</dict>
+	<key>%@ long breaks counted from time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>other</key>
+			<string>자리 비움을 긴 휴식으로 인정 %@회</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

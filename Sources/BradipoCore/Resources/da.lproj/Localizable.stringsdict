@@ -34,5 +34,101 @@
 			<string>%@ korte pauser</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>I dag: %#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ pause</string>
+			<key>other</key>
+			<string>%@ pauser</string>
+		</dict>
+	</dict>
+	<key>%@ ran their full length</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ varede den fulde tid</string>
+			<key>other</key>
+			<string>%@ varede den fulde tid</string>
+		</dict>
+	</dict>
+	<key>%@ stopped</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ afsluttet</string>
+			<key>other</key>
+			<string>%@ afsluttede</string>
+		</dict>
+	</dict>
+	<key>%@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ udsat</string>
+			<key>other</key>
+			<string>%@ udsatte</string>
+		</dict>
+	</dict>
+	<key>%@ ended by time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ sluttede, mens du var væk</string>
+			<key>other</key>
+			<string>%@ sluttede, mens du var væk</string>
+		</dict>
+	</dict>
+	<key>%@ long breaks counted from time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ lang pause i form af fravær</string>
+			<key>other</key>
+			<string>%@ lange pauser i form af fravær</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

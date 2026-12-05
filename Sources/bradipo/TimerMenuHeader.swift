@@ -8,6 +8,9 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     private let countdown = NSTextField(labelWithString: "")
     private let status = NSTextField(labelWithString: "")
     private let statusLine = NSMenuItem.sectionHeader(title: "")
+    private let history = NSTextField(labelWithString: "")
+    /// Today's breaks, under the status, as `BreakHistoryText.menuLine` says them.
+    private let historyLine = NSMenuItem.sectionHeader(title: "")
     private let toggle = TimerMenuButton()
     private let durations = TimerMenuButton()
     private let split = PauseButtonGroup()
@@ -95,13 +98,17 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
 
         // A section header's small, dim text is hard to read for information such as the end of a pause. The menu's
         // text size keeps it readable, and the secondary color of the items' subtitles shows it isn't an action.
-        let statusRow = NSStackView()
-        statusRow.userInterfaceLayoutDirection = row.userInterfaceLayoutDirection
-        statusRow.autoresizingMask = [.width]
-        statusRow.edgeInsets = NSEdgeInsets(top: 0, left: 14, bottom: 4, right: 14)
-        status.textColor = .secondaryLabelColor
-        statusRow.setViews([status], in: .leading)
-        statusLine.view = statusRow
+        // Today's breaks are information too, and look like the status above them.
+        for (line, field) in [(statusLine, status), (historyLine, history)] {
+            let lineRow = NSStackView()
+            lineRow.userInterfaceLayoutDirection = row.userInterfaceLayoutDirection
+            lineRow.autoresizingMask = [.width]
+            lineRow.edgeInsets = NSEdgeInsets(top: 0, left: 14, bottom: 4, right: 14)
+            field.textColor = .secondaryLabelColor
+            lineRow.setViews([field], in: .leading)
+            line.view = lineRow
+        }
+        historyLine.isHidden = true
     }
 
     required init(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
@@ -110,6 +117,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         menu.addItem(self)
         for shortcut in shortcuts { menu.addItem(shortcut) }
         menu.addItem(statusLine)
+        menu.addItem(historyLine)
     }
 
     // A native submenu opens automatically on hovering anywhere in its item's frame. During pointer
@@ -162,18 +170,15 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         return super.isAccessibilitySelectorAllowed(selector)
     }
 
-    func update(timer: BreakTimer, text: StatusText) {
+    /// - Parameter historyLine: What today's breaks were, or nil to say nothing of them.
+    func update(timer: BreakTimer, text: StatusText, historyLine historyText: String?) {
         countdown.stringValue = timer.formattedRemainingTime
         // The first break action names the upcoming break. Keep the extra row for breaks, snoozes and holds.
         let hideStatus = timer.phase == .working && timer.pauseReason == nil && !timer.isSnoozed
-        if !hideStatus, status.stringValue != text.statusLine {
-            status.stringValue = text.statusLine
-            statusLine.title = text.statusLine
-            // A long translated status can be wider than every command in the menu.
-            statusLine.view?.setFrameSize(NSSize(width: ceil(status.intrinsicContentSize.width) + 28,
-                                                 height: ceil(status.intrinsicContentSize.height) + 4))
-        }
+        if !hideStatus { show(text.statusLine, in: status, of: statusLine) }
         if statusLine.isHidden != hideStatus { statusLine.isHidden = hideStatus }
+        if let historyText { show(historyText, in: history, of: historyLine) }
+        if historyLine.isHidden != (historyText == nil) { historyLine.isHidden = historyText == nil }
         countdown.setAccessibilityLabel(text.accessibilityLabel)
         setAccessibilityHelp(text.accessibilityLabel)
         let paused = timer.isManuallyPaused
@@ -194,6 +199,16 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         removeMinuteShortcut.isEnabled = removeMinute.isEnabled
         addMinuteShortcut.isEnabled = addMinute.isEnabled
         addMinuteUnshiftedShortcut.isEnabled = addMinute.isEnabled
+    }
+
+    /// Shows `text` in `field`, the line's only view, and as the line's title, which VoiceOver reads.
+    private func show(_ text: String, in field: NSTextField, of line: NSMenuItem) {
+        guard field.stringValue != text else { return }
+        field.stringValue = text
+        line.title = text
+        // A long translation can be wider than every command in the menu.
+        line.view?.setFrameSize(NSSize(width: ceil(field.intrinsicContentSize.width) + 28,
+                                       height: ceil(field.intrinsicContentSize.height) + 4))
     }
 
     private func setSymbol(_ symbol: String, title: String, shortcut: NSMenuItem, on button: NSButton) {

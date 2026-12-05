@@ -28,6 +28,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         appsHoldingBreaks: Binding { @MainActor [weak self] in self?.appsHoldingBreaks ?? [:] } set: {
             @MainActor [weak self] in self?.appsHoldingBreaks = $0
         },
+        history: history,
         apply: { [weak self] in self?.applySettings() },
         restoreDefaults: { [weak self] in self?.restoreDefaults() }
     ))
@@ -456,7 +457,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         show(StatusItemLook(face: .init(countdown: countdown, symbol: symbol), toolTip: text.toolTip,
                             accessibilityLabel: text.accessibilityLabel))
         if isOpeningOrTrackingMenu {
-            timerHeader.update(timer: clock, text: text)
+            // From the history in memory, as the store reads its saved data only once.
+            let today = history.isKept ? history.recentDays(1, at: date, in: calendar).first : nil
+            timerHeader.update(timer: clock, text: text,
+                               historyLine: today.flatMap { BreakHistoryText.menuLine(for: $0) })
         }
         takeBreak.title = text.breakActionTitle
         takeBreak.subtitle = text.breakActionSubtitle

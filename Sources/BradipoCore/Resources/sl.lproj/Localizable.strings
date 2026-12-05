@@ -122,6 +122,7 @@
 "Automation" = "Avtomatizacija";
 "Meetings" = "Sestanki";
 "Apps" = "Aplikacije";
+"History" = "Zgodovina";
 "General" = "Splošno";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Prezrta aplikacija lahko uporablja mikrofon brez odloga odmorov. Izjema ne velja za kamero.";
 "Apps that hold breaks" = "Aplikacije, ki preložijo odmore";
 "A break that comes due waits while one of them is in front." = "Odmor počaka, dokler je katera od njih v ospredju.";
+"Keep a history of breaks" = "Vodi zgodovino odmorov";
+"Kept only on this Mac, for 90 days." = "Hrani se samo na tem Macu, za 90 dni.";
+"The last 7 days" = "Zadnjih 7 dni";
+"Clear all history" = "Počisti vso zgodovino";
 "Launch at login" = "Odpri ob prijavi";
 "Show the countdown in the menu bar" = "Prikaži odštevanje v menijski vrstici";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "Sicer se prikaže lenivec. Tik pred odmorom pomeni minuto pred njegovim začetkom.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Bližnjica kot vhod prejme slovar: `event` je `break-start` ali `break-end`, `break` pa `short` ali `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Nekatere aplikacije snemajo prek skupne storitve sistema macOS, na primer Safari prek `com.apple.WebKit.GPU`. Če želite tako aplikacijo prezreti, tukaj vklopite to storitev, medtem ko aplikacija uporablja mikrofon. S tem so prezrte vse aplikacije, ki snemajo prek te storitve.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "V ospredju je lahko samo aplikacija, ki ima ikono v Docku. Aplikacija brez nje, na primer aplikacija iz menijske vrstice ali zaganjalnik Raycast, odmorov nikoli ne preloži, tudi če jo dodate sem.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo ne more vedeti, ali ste si odpočili, zato zgodovina navaja le, kako se je posamezen odmor končal: trajal je do konca, končali ali preložili ste ga oziroma se je končal med vašo odsotnostjo, na primer, ko ste zaklenili zaslon. Preložen odmor se vrne kot samostojen odmor. Ko je naslednji dolgi odmor, se lahko odsotnost šteje kot dolgi odmor.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "Nikoli";
 "Check for Updates…" = "Preveri posodobitve …";
 "Commit" = "Uveljavitev";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "Danes";
+"Yesterday" = "Včeraj";
+"No breaks" = "Brez odmorov";
+"Clear History" = "Počisti zgodovino";
+"Turn off the history and clear it?" = "Želite izklopiti in počistiti zgodovino?";
+"Clear all history?" = "Želite počistiti vso zgodovino?";
+"Every break in it will be deleted from this Mac." = "Vsi odmori v njej bodo izbrisani iz tega Maca.";
+"Turn Off" = "Izklopi";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "Skrij";
 "About bradipo" = "O aplikaciji bradipo";
 "GitHub" = "GitHub";
+"Statistics" = "Statistika";
+"Stats" = "Statistika";
+"Log" = "Dnevnik";
 
 /* Updates */
 

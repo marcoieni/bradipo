@@ -122,6 +122,7 @@
 "Automation" = "Automatizācija";
 "Meetings" = "Sapulces";
 "Apps" = "Lietotnes";
+"History" = "Vēsture";
 "General" = "Vispārīgi";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Šīs lietotnes var izmantot mikrofonu, neaizkavējot pārtraukumus. Izņēmums neattiecas uz kameru.";
 "Apps that hold breaks" = "Lietotnes, kas aizkavē pārtraukumus";
 "A break that comes due waits while one of them is in front." = "Ja kāda no šīm lietotnēm ir priekšplānā, paredzētais pārtraukums nogaida.";
+"Keep a history of breaks" = "Saglabāt pārtraukumu vēsturi";
+"Kept only on this Mac, for 90 days." = "Tiek glabāta tikai šajā Mac datorā 90 dienas.";
+"The last 7 days" = "Pēdējās 7 dienas";
+"Clear all history" = "Notīrīt visu vēsturi";
 "Launch at login" = "Palaist, piesakoties sistēmā";
 "Show the countdown in the menu bar" = "Rādīt atlikušo laiku izvēļņu joslā";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "Citādi tā vietā redzams sliņķis. “Pirms pārtraukuma” nozīmē pēdējo minūti pirms tā.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Saīsne kā ievadi saņem vārdnīcu: `event` ir `break-start` vai `break-end`, bet `break` ir `short` vai `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Dažas lietotnes ieraksta, izmantojot koplietotu macOS pakalpojumu, piemēram, Safari izmanto `com.apple.WebKit.GPU`. Lai ignorētu šādu lietotni, ieslēdziet šeit šo pakalpojumu, kamēr lietotne izmanto mikrofonu. Tad tiek ignorētas visas lietotnes, kas ieraksta, izmantojot šo pakalpojumu.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Priekšplānā var būt tikai lietotne, kurai ir ikona joslā Dock. Lietotne bez ikonas, piemēram, izvēļņu joslas lietotne vai palaidējs Raycast, nekad neaizkavē pārtraukumus, pat ja to šeit pievienojat.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo nevar zināt, vai atpūtāties, tāpēc vēsture rāda tikai to, kā beidzās katrs pārtraukums: tas ilga visu paredzēto laiku, jūs to beidzāt vai atlikāt, vai arī tas beidzās jūsu prombūtnes dēļ, piemēram, kad bloķējāt ekrānu. Atlikts pārtraukums atgriežas kā atsevišķs pārtraukums. Ja nākamais ir garais pārtraukums, prombūtne var tikt ieskaitīta kā garais pārtraukums.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "Nekad";
 "Check for Updates…" = "Meklēt atjauninājumus…";
 "Commit" = "Git komits";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "Šodien";
+"Yesterday" = "Vakar";
+"No breaks" = "Nav pārtraukumu";
+"Clear History" = "Notīrīt vēsturi";
+"Turn off the history and clear it?" = "Vai izslēgt vēsturi un notīrīt to?";
+"Clear all history?" = "Vai notīrīt visu vēsturi?";
+"Every break in it will be deleted from this Mac." = "Visi tajā esošie pārtraukumi tiks dzēsti no šī Mac datora.";
+"Turn Off" = "Izslēgt";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "Paslēpt";
 "About bradipo" = "Par bradipo";
 "GitHub" = "GitHub";
+"Statistics" = "Statistika";
+"Stats" = "Statistika";
+"Log" = "Žurnāls";
 
 /* Updates */
 

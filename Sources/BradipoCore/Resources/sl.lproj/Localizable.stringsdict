@@ -42,5 +42,125 @@
 			<string>%@ kratkih odmorov</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Danes: %#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ odmor</string>
+			<key>two</key>
+			<string>%@ odmora</string>
+			<key>few</key>
+			<string>%@ odmori</string>
+			<key>other</key>
+			<string>%@ odmorov</string>
+		</dict>
+	</dict>
+	<key>%@ ran their full length</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ je trajal do konca</string>
+			<key>two</key>
+			<string>%@ sta trajala do konca</string>
+			<key>few</key>
+			<string>%@ so trajali do konca</string>
+			<key>other</key>
+			<string>%@ je trajalo do konca</string>
+		</dict>
+	</dict>
+	<key>%@ stopped</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ končan</string>
+			<key>two</key>
+			<string>%@ končana</string>
+			<key>few</key>
+			<string>%@ končani</string>
+			<key>other</key>
+			<string>%@ končanih</string>
+		</dict>
+	</dict>
+	<key>%@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ preložen</string>
+			<key>two</key>
+			<string>%@ preložena</string>
+			<key>few</key>
+			<string>%@ preloženi</string>
+			<key>other</key>
+			<string>%@ preloženih</string>
+		</dict>
+	</dict>
+	<key>%@ ended by time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ se je končal med odsotnostjo</string>
+			<key>two</key>
+			<string>%@ sta se končala med odsotnostjo</string>
+			<key>few</key>
+			<string>%@ so se končali med odsotnostjo</string>
+			<key>other</key>
+			<string>%@ se je končalo med odsotnostjo</string>
+		</dict>
+	</dict>
+	<key>%@ long breaks counted from time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ dolg odmor, štet iz odsotnosti</string>
+			<key>two</key>
+			<string>%@ dolga odmora, šteta iz odsotnosti</string>
+			<key>few</key>
+			<string>%@ dolgi odmori, šteti iz odsotnosti</string>
+			<key>other</key>
+			<string>%@ dolgih odmorov, štetih iz odsotnosti</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

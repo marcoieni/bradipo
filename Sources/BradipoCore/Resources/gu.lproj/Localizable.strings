@@ -122,6 +122,7 @@
 "Automation" = "ઑટોમેશન";
 "Meetings" = "મીટિંગ";
 "Apps" = "ઍપ્સ";
+"History" = "ઇતિહાસ";
 "General" = "સામાન્ય";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "આ ઍપ્સ માઇક્રોફોન વાપરે તોપણ વિરામ મુલતવી રહેતો નથી. કૅમેરાને આ છૂટ લાગુ પડતી નથી.";
 "Apps that hold breaks" = "વિરામ મુલતવી રાખતી ઍપ્સ";
 "A break that comes due waits while one of them is in front." = "વિરામનો સમય થાય ત્યારે આમાંથી કોઈ ઍપ સામે હોય તો વિરામ રાહ જુએ છે.";
+"Keep a history of breaks" = "વિરામનો ઇતિહાસ રાખો";
+"Kept only on this Mac, for 90 days." = "માત્ર આ Mac પર, 90 દિવસ સુધી રાખવામાં આવે છે.";
+"The last 7 days" = "છેલ્લા 7 દિવસ";
+"Clear all history" = "આખો ઇતિહાસ સાફ કરો";
 "Launch at login" = "લૉગિન વખતે ખોલો";
 "Show the countdown in the menu bar" = "મેનુ બારમાં બાકી સમય બતાવો";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "બાકીના સમયે તેની જગ્યાએ સ્લૉથનું ચિહ્ન દેખાશે. વિરામ નજીક એટલે વિરામ પહેલાંની એક મિનિટ.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "શૉર્ટકટને ઇનપુટ તરીકે એક ડિક્શનરી મળે છે: `event`નું મૂલ્ય `break-start` અથવા `break-end` હોય છે, અને `break`નું મૂલ્ય `short` અથવા `long` હોય છે.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "કેટલીક ઍપ્સ macOSની એક સહિયારી સેવા દ્વારા રેકોર્ડ કરે છે, જેમ Safari `com.apple.WebKit.GPU` દ્વારા કરે છે. આવી ઍપને અવગણવા માટે, ઍપ માઇક્રોફોન વાપરતી હોય ત્યારે અહીં તે સેવા ચાલુ કરો. તેનાથી તે સેવા દ્વારા રેકોર્ડ કરતી બધી ઍપ્સ અવગણાય છે.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "ફક્ત Dockમાં આઇકન ધરાવતી ઍપ જ સામે હોઈ શકે છે. આઇકન વગરની ઍપ, જેમ કે મેનુ બારની ઍપ અથવા Raycast લૉન્ચર, ક્યારેય વિરામ મુલતવી રાખતી નથી, ભલે તમે તેને અહીં ઉમેરો.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "તમે આરામ કર્યો કે નહીં તે bradipo જાણી શકતું નથી, તેથી ઇતિહાસ માત્ર એટલું બતાવે છે કે દરેક વિરામ કેવી રીતે પૂરો થયો: તેનો પૂરો સમયગાળો વીતી ગયો, તમે તેને પૂરો કર્યો કે મુલતવી રાખ્યો, અથવા Macથી દૂર હોવાથી, જેમ કે સ્ક્રીન લૉક કરવાથી, તે પૂરો થયો. મુલતવી રાખેલો વિરામ અલગ વિરામ તરીકે પાછો આવે છે. પછીનો વિરામ લાંબો હોય ત્યારે, Macથી દૂર રહેલો સમય લાંબા વિરામ તરીકે ગણાઈ શકે છે.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "ક્યારેય નહીં";
 "Check for Updates…" = "અપડેટ તપાસો…";
 "Commit" = "કમિટ";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "આજે";
+"Yesterday" = "ગઈકાલે";
+"No breaks" = "કોઈ વિરામ નથી";
+"Clear History" = "ઇતિહાસ સાફ કરો";
+"Turn off the history and clear it?" = "ઇતિહાસ બંધ કરીને સાફ કરવો છે?";
+"Clear all history?" = "આખો ઇતિહાસ સાફ કરવો છે?";
+"Every break in it will be deleted from this Mac." = "તેમાંનો દરેક વિરામ આ Mac પરથી કાઢી નાખવામાં આવશે.";
+"Turn Off" = "બંધ કરો";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "છુપાવો";
 "About bradipo" = "bradipo વિશે";
 "GitHub" = "GitHub";
+"Statistics" = "આંકડાકીય માહિતી";
+"Stats" = "આંકડા";
+"Log" = "લૉગ";
 
 /* Updates */
 

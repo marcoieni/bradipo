@@ -38,5 +38,113 @@
 			<string>%@ הפסקות קצרות</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>היום: %#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>הפסקה אחת</string>
+			<key>two</key>
+			<string>שתי הפסקות</string>
+			<key>other</key>
+			<string>%@ הפסקות</string>
+		</dict>
+	</dict>
+	<key>%@ ran their full length</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>הפסקה אחת נמשכה עד תומה</string>
+			<key>two</key>
+			<string>שתי הפסקות נמשכו עד תומן</string>
+			<key>other</key>
+			<string>%@ הפסקות נמשכו עד תומן</string>
+		</dict>
+	</dict>
+	<key>%@ stopped</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>הפסקה אחת הסתיימה ידנית</string>
+			<key>two</key>
+			<string>שתי הפסקות הסתיימו ידנית</string>
+			<key>other</key>
+			<string>%@ הפסקות הסתיימו ידנית</string>
+		</dict>
+	</dict>
+	<key>%@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>הפסקה אחת נדחתה</string>
+			<key>two</key>
+			<string>שתי הפסקות נדחו</string>
+			<key>other</key>
+			<string>%@ הפסקות נדחו</string>
+		</dict>
+	</dict>
+	<key>%@ ended by time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>הפסקה אחת הסתיימה עקב היעדרות</string>
+			<key>two</key>
+			<string>שתי הפסקות הסתיימו עקב היעדרות</string>
+			<key>other</key>
+			<string>%@ הפסקות הסתיימו עקב היעדרות</string>
+		</dict>
+	</dict>
+	<key>%@ long breaks counted from time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>הפסקה ארוכה אחת נספרה מהיעדרות</string>
+			<key>two</key>
+			<string>שתי הפסקות ארוכות נספרו מהיעדרות</string>
+			<key>other</key>
+			<string>%@ הפסקות ארוכות נספרו מהיעדרות</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

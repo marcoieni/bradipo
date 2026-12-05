@@ -2,7 +2,7 @@ import Foundation
 
 /// A section of the settings window, in sidebar order.
 public enum SettingsSection: CaseIterable, Hashable, Sendable {
-    case rhythm, workingHours, breakScreen, sounds, automation, meetings, apps, general
+    case rhythm, workingHours, breakScreen, sounds, automation, meetings, apps, history, general
 
     /// The section's name in the language of `locale`, in the sidebar and above its form.
     public func title(in locale: Locale = .interface) -> String {
@@ -14,6 +14,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
         case .automation: "Automation"
         case .meetings: "Meetings"
         case .apps: "Apps"
+        case .history: "History"
         case .general: "General"
         }
         return String(bradipo: title, locale: locale)
@@ -33,6 +34,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
         case .automation: [[.startScript, .endScript], [.startShortcut, .endShortcut]]
         case .meetings: [[.deferDuringMeetings, .cameraHoldsBreaks], [.ignoredApps]]
         case .apps: [[.appsHoldingBreaks]]
+        case .history: [[.keepHistory], [.recentDays], [.clearHistory]]
         case .general: [[.launchAtLogin], [.menuBarCountdown], [.version, .updates, .sourceCode], [.restoreDefaults]]
         }
     }
@@ -47,6 +49,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     case startScript, endScript, startShortcut, endShortcut
     case deferDuringMeetings, cameraHoldsBreaks, ignoredApps
     case appsHoldingBreaks
+    case keepHistory, recentDays, clearHistory
     case launchAtLogin, menuBarCountdown, version, updates, sourceCode, restoreDefaults
 
     /// The setting's name in the language of `locale`, beside its control and in the sidebar's search results.
@@ -77,6 +80,10 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .cameraHoldsBreaks: "Camera holds breaks"
         case .ignoredApps: "Ignored apps"
         case .appsHoldingBreaks: "Apps that hold breaks"
+        case .keepHistory: "Keep a history of breaks"
+        // As many days as `BreakHistoryText.recentDayCount`.
+        case .recentDays: "The last 7 days"
+        case .clearHistory: "Clear all history"
         case .launchAtLogin: "Launch at login"
         case .menuBarCountdown: "Show the countdown in the menu bar"
         case .version: "Version"
@@ -116,6 +123,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .ignoredApps: ["Microphone", "Add App…"]
         // What such an app is likely to be, where it holds breaks, and what the button says.
         case .appsHoldingBreaks: ["Games", "In front", "Add App…"]
+        // What else someone might call a list of their breaks by day.
+        case .recentDays: ["Statistics", "Stats", "Log"]
+        case .clearHistory: ["Clear History"]
         case .menuBarCountdown: ["Icon", "Sloth", "Hide"]
         case .version: ["About bradipo"]
         case .updates: ["Check for Updates…"]
@@ -160,6 +170,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .cameraHoldsBreaks: "Turn off if a virtual camera or Desk View keeps the camera on all day."
         case .ignoredApps: "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera."
         case .appsHoldingBreaks: "A break that comes due waits while one of them is in front."
+        // As long as `BreakHistory.retention`.
+        case .keepHistory: "Kept only on this Mac, for 90 days."
         case .menuBarCountdown: "Without it, the sloth takes its place. Near a break means the minute before it."
         case .updates: "bradipo never checks on its own."
         default: nil
@@ -199,6 +211,12 @@ public enum Setting: CaseIterable, Hashable, Sendable {
             """
             Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or \
             the Raycast launcher, never holds breaks, even if you add it here.
+            """
+        case .recentDays:
+            """
+            bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full \
+            length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break \
+            comes back as a break of its own. When the long break is next, time away can count as it.
             """
         default: nil
         }

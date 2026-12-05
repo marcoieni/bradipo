@@ -83,6 +83,13 @@ struct SettingRow: View {
             // The apps that hold breaks, then the other open apps. An app inside another, such as Simulator inside
             // Xcode, is in front as itself, so choosing it on disk adds it.
             AppList(setting: setting, chosen: host.appsHoldingBreaks, readCandidates: ActivityMonitor.openApps)
+        case .keepHistory:
+            HistoryToggle(history: host.history)
+        case .recentDays:
+            // Without the history, every day would say No breaks.
+            DependentRow(on: DefaultsKey.keepBreakHistory) { RecentDays(history: host.history) }
+        case .clearHistory:
+            ClearHistory(history: host.history)
         case .launchAtLogin:
             LoginToggle(login: host.login)
         case .menuBarCountdown:
@@ -1185,6 +1192,87 @@ private struct MenuBarCountdownPicker: View {
             RowLabel(.menuBarCountdown)
         }
         .onChange(of: saved) { apply() }
+    }
+}
+
+/// The switch that keeps the history. Turning it off clears the history, so it asks first, unless the history is
+/// already empty.
+private struct HistoryToggle: View {
+    let history: BreakHistoryStore
+    @AppStorage(DefaultsKey.keepBreakHistory) private var isOn = true
+    @ViewState private var confirming = false
+
+    var body: some View {
+        // The switch stays on while the question waits for an answer, and after Cancel.
+        Toggle(isOn: Binding { isOn } set: { keep in
+            if keep || history.history.entries.isEmpty {
+                isOn = keep
+            } else {
+                confirming = true
+            }
+        }) {
+            RowLabel(.keepHistory)
+        }
+        .alert(String(bradipo: "Turn off the history and clear it?"), isPresented: $confirming) {
+            Button(String(bradipo: "Cancel"), role: .cancel) {}
+            Button(String(bradipo: "Turn Off"), role: .destructive) {
+                isOn = false
+                history.clear()
+            }
+        } message: {
+            Text(String(bradipo: "Every break in it will be deleted from this Mac."))
+        }
+    }
+}
+
+/// Today and the days before it, newest first, each with what its breaks did. The store's days follow a break that
+/// ends, the history being cleared, and midnight, while Settings is open.
+private struct RecentDays: View {
+    let history: BreakHistoryStore
+
+    var body: some View {
+        RowLabel(.recentDays)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        let days = history.recentDays(BreakHistoryText.recentDayCount)
+        ForEach(Array(days.enumerated()), id: \.element.start) { daysAgo, day in
+            let text = BreakHistoryText(for: day, daysAgo: daysAgo, in: .autoupdatingCurrent)
+            LabeledContent {
+                // Each on a line of its own, which a long translation can wrap, at the trailing edge like the values
+                // of the other rows.
+                VStack(alignment: .trailing, spacing: 2) {
+                    ForEach(text.counts, id: \.self) { Text($0) }
+                }
+                .multilineTextAlignment(.trailing)
+                .rowTextStyle(.secondary)
+            } label: {
+                Text(text.name).rowTextStyle(.primary)
+            }
+            // VoiceOver reads the day and its counts as one, rather than as a name and lines without one.
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(text.accessibilityLabel)
+        }
+    }
+}
+
+/// Clears the history, after asking, as Restore Defaults does for the settings. There's nothing to clear while it's
+/// empty.
+private struct ClearHistory: View {
+    let history: BreakHistoryStore
+    @ViewState private var confirming = false
+
+    var body: some View {
+        LabeledContent {
+            Button(String(bradipo: "Clear History")) { confirming = true }
+                .disabled(history.history.entries.isEmpty)
+                .alert(String(bradipo: "Clear all history?"), isPresented: $confirming) {
+                    Button(String(bradipo: "Cancel"), role: .cancel) {}
+                    Button(String(bradipo: "Clear History"), role: .destructive, action: history.clear)
+                } message: {
+                    Text(String(bradipo: "Every break in it will be deleted from this Mac."))
+                }
+        } label: {
+            RowLabel(.clearHistory)
+        }
     }
 }
 

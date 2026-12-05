@@ -38,5 +38,113 @@
 			<string>%@ īsie pārtraukumi</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Šodien: %#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>zero</key>
+			<string>%@ pārtraukumu</string>
+			<key>one</key>
+			<string>%@ pārtraukums</string>
+			<key>other</key>
+			<string>%@ pārtraukumi</string>
+		</dict>
+	</dict>
+	<key>%@ ran their full length</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>zero</key>
+			<string>%@ ilga visu paredzēto laiku</string>
+			<key>one</key>
+			<string>%@ ilga visu paredzēto laiku</string>
+			<key>other</key>
+			<string>%@ ilga visu paredzēto laiku</string>
+		</dict>
+	</dict>
+	<key>%@ stopped</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>zero</key>
+			<string>%@ beigti</string>
+			<key>one</key>
+			<string>%@ beigts</string>
+			<key>other</key>
+			<string>%@ beigti</string>
+		</dict>
+	</dict>
+	<key>%@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>zero</key>
+			<string>%@ atlikti</string>
+			<key>one</key>
+			<string>%@ atlikts</string>
+			<key>other</key>
+			<string>%@ atlikti</string>
+		</dict>
+	</dict>
+	<key>%@ ended by time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>zero</key>
+			<string>%@ beidzās prombūtnes dēļ</string>
+			<key>one</key>
+			<string>%@ beidzās prombūtnes dēļ</string>
+			<key>other</key>
+			<string>%@ beidzās prombūtnes dēļ</string>
+		</dict>
+	</dict>
+	<key>%@ long breaks counted from time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>zero</key>
+			<string>%@ prombūtnes ieskaitītas kā garais pārtraukums</string>
+			<key>one</key>
+			<string>%@ prombūtne ieskaitīta kā garais pārtraukums</string>
+			<key>other</key>
+			<string>%@ prombūtnes ieskaitītas kā garais pārtraukums</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

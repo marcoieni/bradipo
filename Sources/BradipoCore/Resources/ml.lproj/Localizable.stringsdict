@@ -34,5 +34,101 @@
 			<string>%@ ചെറിയ ഇടവേളകൾ</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>ഇന്ന്: %#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ ഇടവേള</string>
+			<key>other</key>
+			<string>%@ ഇടവേളകൾ</string>
+		</dict>
+	</dict>
+	<key>%@ ran their full length</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ മുഴുവൻ ദൈർഘ്യവും നീണ്ടുനിന്നു</string>
+			<key>other</key>
+			<string>%@ മുഴുവൻ ദൈർഘ്യവും നീണ്ടുനിന്നു</string>
+		</dict>
+	</dict>
+	<key>%@ stopped</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ അവസാനിപ്പിച്ചു</string>
+			<key>other</key>
+			<string>%@ അവസാനിപ്പിച്ചു</string>
+		</dict>
+	</dict>
+	<key>%@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ മാറ്റിവച്ചു</string>
+			<key>other</key>
+			<string>%@ മാറ്റിവച്ചു</string>
+		</dict>
+	</dict>
+	<key>%@ ended by time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ Mac-ൽ നിന്ന് അകന്നതുകൊണ്ട് അവസാനിച്ചു</string>
+			<key>other</key>
+			<string>%@ Mac-ൽ നിന്ന് അകന്നതുകൊണ്ട് അവസാനിച്ചു</string>
+		</dict>
+	</dict>
+	<key>%@ long breaks counted from time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ നീണ്ട ഇടവേള അകന്നിരുന്ന സമയത്തിൽ നിന്ന് കണക്കാക്കി</string>
+			<key>other</key>
+			<string>%@ നീണ്ട ഇടവേളകൾ അകന്നിരുന്ന സമയത്തിൽ നിന്ന് കണക്കാക്കി</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

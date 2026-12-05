@@ -122,6 +122,7 @@
 "Automation" = "Automaatika";
 "Meetings" = "Koosolekud";
 "Apps" = "Rakendused";
+"History" = "Ajalugu";
 "General" = "Üldine";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Need rakendused võivad mikrofoni kasutada ilma pause edasi lükkamata. Erand ei kehti kaamera kohta.";
 "Apps that hold breaks" = "Pause edasi lükkavad rakendused";
 "A break that comes due waits while one of them is in front." = "Kui on pausi aeg ja üks neist rakendustest on esiplaanil, jääb paus ootele.";
+"Keep a history of breaks" = "Salvesta pauside ajalugu";
+"Kept only on this Mac, for 90 days." = "Hoitakse ainult selles Macis 90 päeva.";
+"The last 7 days" = "Viimased 7 päeva";
+"Clear all history" = "Kustuta kogu ajalugu";
 "Launch at login" = "Käivita sisselogimisel";
 "Show the countdown in the menu bar" = "Näita menüüribal järelejäänud aega";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "Muidu kuvatakse seal laisklooma. „Enne pausi“ tähendab viimast minutit enne pausi.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Otsetee saab sisendiks sõnastiku: `event` on `break-start` või `break-end` ning `break` on `short` või `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Mõni rakendus salvestab jagatud macOS-i teenuse kaudu, nagu Safari teenuse `com.apple.WebKit.GPU` kaudu. Sellise rakenduse eiramiseks lülita siin see teenus sisse ajal, mil rakendus kasutab mikrofoni. Nii eiratakse kõiki rakendusi, mis salvestavad selle teenuse kaudu.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Esiplaanil saab olla ainult rakendus, millel on Dockis ikoon. Ilma ikoonita rakendus, näiteks menüüriba rakendus või käivitaja Raycast, ei lükka pause kunagi edasi, isegi kui lisad selle siia.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo ei saa teada, kas sa puhkasid, seega näitab ajalugu ainult seda, kuidas iga paus lõppes: see kestis lõpuni, sa lõpetasid selle või lükkasid selle edasi või see lõppes arvutist eemaloleku tõttu, näiteks kui lukustasid ekraani. Edasilükatud paus tuleb tagasi eraldi pausina. Kui järgmine on pikk paus, võidakse eemalolek lugeda pikaks pausiks.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "Mitte kunagi";
 "Check for Updates…" = "Otsi värskendusi…";
 "Commit" = "Koodimuudatus";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "Täna";
+"Yesterday" = "Eile";
+"No breaks" = "Pause pole";
+"Clear History" = "Kustuta ajalugu";
+"Turn off the history and clear it?" = "Kas lülitada ajalugu välja ja kustutada?";
+"Clear all history?" = "Kas kustutada kogu ajalugu?";
+"Every break in it will be deleted from this Mac." = "Kõik selles olevad pausid kustutatakse sellest Macist.";
+"Turn Off" = "Lülita välja";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "Peida";
 "About bradipo" = "Teave bradipo kohta";
 "GitHub" = "GitHub";
+"Statistics" = "Statistika";
+"Stats" = "Statistika";
+"Log" = "Logi";
 
 /* Updates */
 

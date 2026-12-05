@@ -122,6 +122,7 @@
 "Automation" = "Автоматизация";
 "Meetings" = "Срещи";
 "Apps" = "Приложения";
+"History" = "История";
 "General" = "Общи";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Тези приложения могат да използват микрофона, без да отлагат почивките. Изключението не важи за камерата.";
 "Apps that hold breaks" = "Приложения, които отлагат почивките";
 "A break that comes due waits while one of them is in front." = "Ако е време за почивка, тя изчаква, докато някое от тези приложения е на преден план.";
+"Keep a history of breaks" = "Пази история на почивките";
+"Kept only on this Mac, for 90 days." = "Съхранява се само на този Mac в продължение на 90 дни.";
+"The last 7 days" = "Последните 7 дни";
+"Clear all history" = "Изчистване на цялата история";
 "Launch at login" = "Стартирай при влизане";
 "Show the countdown in the menu bar" = "Показвай таймера в лентата с менюта";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "Иначе на негово място се вижда ленивецът. „Преди почивка“ означава последната минута преди нея.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Бързата команда получава речник като входни данни: `event` е `break-start` или `break-end`, а `break` е `short` или `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Някои приложения записват чрез споделена услуга на macOS, както Safari чрез `com.apple.WebKit.GPU`. За да пренебрегнете такова приложение, включете тук тази услуга, докато приложението използва микрофона. Така се пренебрегват всички приложения, които записват чрез услугата.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "На преден план може да е само приложение с икона в Dock. Приложение без такава икона, например приложение от лентата с менюта или стартерът Raycast, никога не отлага почивките, дори да го добавите тук.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo не може да знае дали сте си отпочинали, затова историята показва само как е приключила всяка почивка: продължила е до края, вие сте я прекратили или отложили, или отсъствието ви, например заключването на екрана, е сложило край на почивката. Отложената почивка се връща като отделна почивка. Когато следва дългата почивка, отсъствието може да се зачете за нея.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "Никога";
 "Check for Updates…" = "Провери за обновявания…";
 "Commit" = "Комит";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "Днес";
+"Yesterday" = "Вчера";
+"No breaks" = "Няма почивки";
+"Clear History" = "Изчисти историята";
+"Turn off the history and clear it?" = "Да се изключи ли историята и да се изчисти?";
+"Clear all history?" = "Да се изчисти ли цялата история?";
+"Every break in it will be deleted from this Mac." = "Всички почивки в нея ще бъдат изтрити от този Mac.";
+"Turn Off" = "Изключи";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "Скрий";
 "About bradipo" = "Относно bradipo";
 "GitHub" = "GitHub";
+"Statistics" = "Статистика";
+"Stats" = "Статистика";
+"Log" = "Дневник";
 
 /* Updates */
 

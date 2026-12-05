@@ -122,6 +122,7 @@
 "Automation" = "தானியக்கம்";
 "Meetings" = "சந்திப்புகள்";
 "Apps" = "செயலிகள்";
+"History" = "வரலாறு";
 "General" = "பொது";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "இந்தச் செயலிகள் மைக்ரோஃபோனைப் பயன்படுத்தினாலும் இடைவேளைகள் தள்ளிப்போகாது. இந்த விலக்கு கேமராவுக்குப் பொருந்தாது.";
 "Apps that hold breaks" = "இடைவேளைகளைத் தள்ளிப்போடும் செயலிகள்";
 "A break that comes due waits while one of them is in front." = "இந்தச் செயலிகளில் ஒன்று முன்புலத்தில் இருந்தால் இடைவேளைக்கான நேரம் வந்தாலும் அது காத்திருக்கும்.";
+"Keep a history of breaks" = "இடைவேளை வரலாற்றைச் சேமி";
+"Kept only on this Mac, for 90 days." = "இந்த Mac-இல் மட்டும், 90 நாட்களுக்குச் சேமிக்கப்படும்.";
+"The last 7 days" = "கடந்த 7 நாட்கள்";
+"Clear all history" = "எல்லா வரலாற்றையும் அழி";
 "Launch at login" = "உள்நுழையும்போது திற";
 "Show the countdown in the menu bar" = "மெனு பட்டையில் மீதமுள்ள நேரத்தைக் காட்டு";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "இது அணைந்திருந்தால் அந்த இடத்தில் ஸ்லாத் தோன்றும். “இடைவேளைக்கு முன்” என்பது முந்தைய ஒரு நிமிடத்தைக் குறிக்கும்.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "குறுக்குவழிக்கு உள்ளீடாக ஒரு டிக்ஷனரி கிடைக்கும்: `event` என்பது `break-start` அல்லது `break-end`, `break` என்பது `short` அல்லது `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "சில செயலிகள் macOS-இன் பகிரப்பட்ட சேவை வழியாகப் பதிவு செய்கின்றன; எடுத்துக்காட்டாக Safari `com.apple.WebKit.GPU` வழியாகப் பதிவு செய்கிறது. அத்தகைய செயலியைப் புறக்கணிக்க, அந்தச் செயலி மைக்ரோஃபோனைப் பயன்படுத்தும்போது அந்தச் சேவையை இங்கே இயக்கவும். அப்போது அந்தச் சேவை வழியாகப் பதிவு செய்யும் எல்லாச் செயலிகளும் புறக்கணிக்கப்படும்.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Dock-இல் ஐகான் உள்ள செயலி மட்டுமே முன்புலத்தில் இருக்க முடியும். மெனு பட்டைச் செயலி அல்லது Raycast லாஞ்சர் போன்று அங்கே ஐகான் இல்லாத செயலி, இங்கே சேர்த்தாலும் இடைவேளைகளை ஒருபோதும் தள்ளிப்போடாது.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "நீங்கள் ஓய்வெடுத்தீர்களா என்பதை bradipo-வால் அறிய முடியாது, அதனால் ஒவ்வொரு இடைவேளையும் எப்படி முடிந்தது என்பதை மட்டுமே வரலாறு காட்டும்: அது முழு நேரமும் நீடித்தது, நீங்கள் அதை முடித்தீர்கள் அல்லது ஒத்திவைத்தீர்கள், அல்லது திரையைப் பூட்டுவது போல நீங்கள் விலகியிருந்ததால் அது முடிந்தது. ஒத்திவைத்த இடைவேளை தனி இடைவேளையாக மீண்டும் வரும். அடுத்தது நீண்ட இடைவேளையாக இருந்தால், நீங்கள் விலகியிருந்த நேரம் நீண்ட இடைவேளையாகக் கணக்கிடப்படலாம்.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "ஒருபோதும் வேண்டாம்";
 "Check for Updates…" = "புதுப்பிப்புகளைத் தேடு…";
 "Commit" = "கமிட்";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "இன்று";
+"Yesterday" = "நேற்று";
+"No breaks" = "இடைவேளைகள் இல்லை";
+"Clear History" = "வரலாற்றை அழி";
+"Turn off the history and clear it?" = "வரலாற்றை அணைத்து, அதை அழிக்கவா?";
+"Clear all history?" = "எல்லா வரலாற்றையும் அழிக்கவா?";
+"Every break in it will be deleted from this Mac." = "அதிலுள்ள ஒவ்வொரு இடைவேளையும் இந்த Mac-இலிருந்து நீக்கப்படும்.";
+"Turn Off" = "அணை";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "மறை";
 "About bradipo" = "bradipo பற்றி";
 "GitHub" = "GitHub";
+"Statistics" = "புள்ளிவிவரங்கள்";
+"Stats" = "புள்ளிவிவரம்";
+"Log" = "பதிவு";
 
 /* Updates */
 

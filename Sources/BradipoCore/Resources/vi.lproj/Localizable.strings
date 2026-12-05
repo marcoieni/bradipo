@@ -122,6 +122,7 @@
 "Automation" = "Tự động hóa";
 "Meetings" = "Cuộc họp";
 "Apps" = "Ứng dụng";
+"History" = "Lịch sử";
 "General" = "Cài đặt chung";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Các ứng dụng này có thể dùng micrô mà không hoãn giờ nghỉ. Ngoại lệ không áp dụng cho camera.";
 "Apps that hold breaks" = "Ứng dụng làm hoãn giờ nghỉ";
 "A break that comes due waits while one of them is in front." = "Nếu đến giờ nghỉ khi một trong các ứng dụng này đang ở phía trước, giờ nghỉ sẽ được hoãn.";
+"Keep a history of breaks" = "Lưu lịch sử các lần nghỉ";
+"Kept only on this Mac, for 90 days." = "Chỉ lưu trên máy Mac này, trong 90 ngày.";
+"The last 7 days" = "7 ngày qua";
+"Clear all history" = "Xóa toàn bộ lịch sử";
 "Launch at login" = "Mở khi đăng nhập";
 "Show the countdown in the menu bar" = "Hiện đếm ngược trên thanh menu";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "Khi ẩn đếm ngược, biểu tượng con lười sẽ xuất hiện thay thế. Sắp đến giờ nghỉ là một phút trước khi nghỉ.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Phím tắt nhận một từ điển làm đầu vào: `event` là `break-start` hoặc `break-end`, còn `break` là `short` hoặc `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Một số ứng dụng ghi âm thông qua một dịch vụ dùng chung của macOS, chẳng hạn Safari ghi qua `com.apple.WebKit.GPU`. Để bỏ qua ứng dụng như vậy, hãy bật dịch vụ đó tại đây trong lúc ứng dụng đang dùng micrô. Khi đó, mọi ứng dụng ghi âm qua dịch vụ này đều được bỏ qua.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Chỉ ứng dụng có biểu tượng trên Dock mới có thể ở phía trước. Ứng dụng không có biểu tượng ở đó, chẳng hạn như ứng dụng trên thanh menu hoặc trình khởi chạy Raycast, không bao giờ làm hoãn giờ nghỉ, kể cả khi bạn thêm vào đây.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo không thể biết bạn có nghỉ ngơi hay không, nên lịch sử chỉ cho biết mỗi lần nghỉ kết thúc thế nào: kéo dài hết thời lượng, bị bạn kết thúc hoặc hoãn, hoặc kết thúc do bạn rời máy, chẳng hạn khi khóa màn hình. Lần nghỉ bị hoãn sẽ quay lại thành một lần nghỉ riêng. Khi lượt nghỉ tiếp theo là nghỉ dài, thời gian rời máy có thể được tính là nghỉ dài.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "Không bao giờ";
 "Check for Updates…" = "Kiểm tra bản cập nhật…";
 "Commit" = "Commit";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "Hôm nay";
+"Yesterday" = "Hôm qua";
+"No breaks" = "Không có lần nghỉ nào";
+"Clear History" = "Xóa lịch sử";
+"Turn off the history and clear it?" = "Tắt và xóa lịch sử?";
+"Clear all history?" = "Xóa toàn bộ lịch sử?";
+"Every break in it will be deleted from this Mac." = "Mọi lần nghỉ trong lịch sử sẽ bị xóa khỏi máy Mac này.";
+"Turn Off" = "Tắt";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "Ẩn";
 "About bradipo" = "Giới thiệu về bradipo";
 "GitHub" = "GitHub";
+"Statistics" = "Thống kê";
+"Stats" = "Số liệu";
+"Log" = "Nhật ký";
 
 /* Updates */
 

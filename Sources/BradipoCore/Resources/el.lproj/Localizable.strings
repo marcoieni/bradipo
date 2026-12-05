@@ -122,6 +122,7 @@
 "Automation" = "Αυτοματισμοί";
 "Meetings" = "Συναντήσεις";
 "Apps" = "Εφαρμογές";
+"History" = "Ιστορικό";
 "General" = "Γενικά";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Μια εφαρμογή που αγνοείται μπορεί να χρησιμοποιεί το μικρόφωνο χωρίς να αναβάλλει τα διαλείμματα. Η εξαίρεση δεν ισχύει για την κάμερα.";
 "Apps that hold breaks" = "Εφαρμογές που αναβάλλουν τα διαλείμματα";
 "A break that comes due waits while one of them is in front." = "Το προγραμματισμένο διάλειμμα περιμένει όσο μία από αυτές είναι στο προσκήνιο.";
+"Keep a history of breaks" = "Διατήρηση ιστορικού διαλειμμάτων";
+"Kept only on this Mac, for 90 days." = "Διατηρείται μόνο σε αυτό το Mac, για 90 ημέρες.";
+"The last 7 days" = "Οι τελευταίες 7 ημέρες";
+"Clear all history" = "Εκκαθάριση όλου του ιστορικού";
 "Launch at login" = "Άνοιγμα κατά την είσοδο";
 "Show the countdown in the menu bar" = "Εμφάνιση αντίστροφης μέτρησης στη γραμμή μενού";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "Διαφορετικά εμφανίζεται ο βραδύποδας. «Λίγο πριν» σημαίνει ένα λεπτό πριν από το διάλειμμα.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Η συντόμευση λαμβάνει ένα λεξικό ως είσοδο: το `event` είναι `break-start` ή `break-end` και το `break` είναι `short` ή `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Ορισμένες εφαρμογές ηχογραφούν μέσω μιας κοινόχρηστης υπηρεσίας του macOS, όπως το Safari μέσω της `com.apple.WebKit.GPU`. Για να αγνοήσετε μια τέτοια εφαρμογή, ενεργοποιήστε εδώ αυτήν την υπηρεσία όσο η εφαρμογή χρησιμοποιεί το μικρόφωνο. Έτσι αγνοούνται όλες οι εφαρμογές που ηχογραφούν μέσω της υπηρεσίας.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Μόνο μια εφαρμογή με εικονίδιο στο Dock μπορεί να είναι στο προσκήνιο. Μια εφαρμογή χωρίς εικονίδιο εκεί, όπως μια εφαρμογή της γραμμής μενού ή ο εκκινητής Raycast, δεν αναβάλλει ποτέ τα διαλείμματα, ακόμη κι αν την προσθέσετε εδώ.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "Το bradipo δεν μπορεί να ξέρει αν ξεκουραστήκατε, γι’ αυτό το ιστορικό δείχνει μόνο πώς τελείωσε κάθε διάλειμμα: διήρκεσε μέχρι το τέλος του, το τερματίσατε ή το αναβάλατε, ή τελείωσε όσο λείπατε, για παράδειγμα επειδή κλειδώσατε την οθόνη. Ένα διάλειμμα που αναβλήθηκε επιστρέφει ως ξεχωριστό διάλειμμα. Όταν ακολουθεί το μεγάλο διάλειμμα, η απουσία μπορεί να μετρήσει ως το μεγάλο διάλειμμα.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "Ποτέ";
 "Check for Updates…" = "Έλεγχος για ενημερώσεις…";
 "Commit" = "Commit";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "Σήμερα";
+"Yesterday" = "Χθες";
+"No breaks" = "Κανένα διάλειμμα";
+"Clear History" = "Εκκαθάριση ιστορικού";
+"Turn off the history and clear it?" = "Να απενεργοποιηθεί το ιστορικό και να εκκαθαριστεί;";
+"Clear all history?" = "Να εκκαθαριστεί όλο το ιστορικό;";
+"Every break in it will be deleted from this Mac." = "Όλα τα διαλείμματά του θα διαγραφούν από αυτό το Mac.";
+"Turn Off" = "Απενεργοποίηση";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "Απόκρυψη";
 "About bradipo" = "Πληροφορίες για το bradipo";
 "GitHub" = "GitHub";
+"Statistics" = "Στατιστικά";
+"Stats" = "Στατιστικές";
+"Log" = "Αρχείο καταγραφής";
 
 /* Updates */
 

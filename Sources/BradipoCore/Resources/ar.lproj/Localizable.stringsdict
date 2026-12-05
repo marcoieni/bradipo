@@ -50,5 +50,149 @@
 			<string>%@ استراحة قصيرة</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>اليوم: %#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>zero</key>
+			<string>لا استراحات</string>
+			<key>one</key>
+			<string>استراحة واحدة</string>
+			<key>two</key>
+			<string>استراحتان</string>
+			<key>few</key>
+			<string>%@ استراحات</string>
+			<key>many</key>
+			<string>%@ استراحة</string>
+			<key>other</key>
+			<string>%@ استراحة</string>
+		</dict>
+	</dict>
+	<key>%@ ran their full length</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>zero</key>
+			<string>لا استراحات استمرت حتى نهاية مدتها</string>
+			<key>one</key>
+			<string>استراحة واحدة استمرت حتى نهاية مدتها</string>
+			<key>two</key>
+			<string>استراحتان استمرتا حتى نهاية مدتهما</string>
+			<key>few</key>
+			<string>%@ استراحات استمرت حتى نهاية مدتها</string>
+			<key>many</key>
+			<string>%@ استراحة استمرت حتى نهاية مدتها</string>
+			<key>other</key>
+			<string>%@ استراحة استمرت حتى نهاية مدتها</string>
+		</dict>
+	</dict>
+	<key>%@ stopped</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>zero</key>
+			<string>لا استراحات أنهيتها</string>
+			<key>one</key>
+			<string>استراحة واحدة أنهيتها</string>
+			<key>two</key>
+			<string>استراحتان أنهيتهما</string>
+			<key>few</key>
+			<string>%@ استراحات أنهيتها</string>
+			<key>many</key>
+			<string>%@ استراحة أنهيتها</string>
+			<key>other</key>
+			<string>%@ استراحة أنهيتها</string>
+		</dict>
+	</dict>
+	<key>%@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>zero</key>
+			<string>لا استراحات مؤجلة</string>
+			<key>one</key>
+			<string>استراحة واحدة مؤجلة</string>
+			<key>two</key>
+			<string>استراحتان مؤجلتان</string>
+			<key>few</key>
+			<string>%@ استراحات مؤجلة</string>
+			<key>many</key>
+			<string>%@ استراحة مؤجلة</string>
+			<key>other</key>
+			<string>%@ استراحة مؤجلة</string>
+		</dict>
+	</dict>
+	<key>%@ ended by time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>zero</key>
+			<string>لا استراحات أنهاها ابتعادك عن الجهاز</string>
+			<key>one</key>
+			<string>استراحة واحدة أنهاها ابتعادك عن الجهاز</string>
+			<key>two</key>
+			<string>استراحتان أنهاهما ابتعادك عن الجهاز</string>
+			<key>few</key>
+			<string>%@ استراحات أنهاها ابتعادك عن الجهاز</string>
+			<key>many</key>
+			<string>%@ استراحة أنهاها ابتعادك عن الجهاز</string>
+			<key>other</key>
+			<string>%@ استراحة أنهاها ابتعادك عن الجهاز</string>
+		</dict>
+	</dict>
+	<key>%@ long breaks counted from time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>zero</key>
+			<string>لا استراحات طويلة احتُسبت من ابتعادك</string>
+			<key>one</key>
+			<string>استراحة طويلة واحدة احتُسبت من ابتعادك</string>
+			<key>two</key>
+			<string>استراحتان طويلتان احتُسبتا من ابتعادك</string>
+			<key>few</key>
+			<string>%@ استراحات طويلة احتُسبت من ابتعادك</string>
+			<key>many</key>
+			<string>%@ استراحة طويلة احتُسبت من ابتعادك</string>
+			<key>other</key>
+			<string>%@ استراحة طويلة احتُسبت من ابتعادك</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

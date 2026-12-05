@@ -42,5 +42,125 @@
 			<string>%@ короткого перерыва</string>
 		</dict>
 	</dict>
+	<key>Today: %@ breaks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Сегодня: %#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ перерыв</string>
+			<key>few</key>
+			<string>%@ перерыва</string>
+			<key>many</key>
+			<string>%@ перерывов</string>
+			<key>other</key>
+			<string>%@ перерыва</string>
+		</dict>
+	</dict>
+	<key>%@ ran their full length</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ продлился до конца</string>
+			<key>few</key>
+			<string>%@ продлились до конца</string>
+			<key>many</key>
+			<string>%@ продлились до конца</string>
+			<key>other</key>
+			<string>%@ продлились до конца</string>
+		</dict>
+	</dict>
+	<key>%@ stopped</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ закончен</string>
+			<key>few</key>
+			<string>%@ закончены</string>
+			<key>many</key>
+			<string>%@ закончены</string>
+			<key>other</key>
+			<string>%@ закончены</string>
+		</dict>
+	</dict>
+	<key>%@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ отложен</string>
+			<key>few</key>
+			<string>%@ отложены</string>
+			<key>many</key>
+			<string>%@ отложены</string>
+			<key>other</key>
+			<string>%@ отложены</string>
+		</dict>
+	</dict>
+	<key>%@ ended by time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ закончился, пока вас не было</string>
+			<key>few</key>
+			<string>%@ закончились, пока вас не было</string>
+			<key>many</key>
+			<string>%@ закончились, пока вас не было</string>
+			<key>other</key>
+			<string>%@ закончились, пока вас не было</string>
+		</dict>
+	</dict>
+	<key>%@ long breaks counted from time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ длинный перерыв засчитан за время отсутствия</string>
+			<key>few</key>
+			<string>%@ длинных перерыва засчитаны за время отсутствия</string>
+			<key>many</key>
+			<string>%@ длинных перерывов засчитаны за время отсутствия</string>
+			<key>other</key>
+			<string>%@ длинного перерыва засчитаны за время отсутствия</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

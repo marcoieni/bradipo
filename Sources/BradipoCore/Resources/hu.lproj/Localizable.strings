@@ -122,6 +122,7 @@
 "Automation" = "Automatizálás";
 "Meetings" = "Értekezletek";
 "Apps" = "Appok";
+"History" = "Előzmények";
 "General" = "Általános";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ezek az appok a szünet elhalasztása nélkül használhatják a mikrofont. A kivétel a kamerára nem vonatkozik.";
 "Apps that hold breaks" = "Szüneteket késleltető appok";
 "A break that comes due waits while one of them is in front." = "Az esedékes szünet vár, amíg valamelyikük az előtérben van.";
+"Keep a history of breaks" = "Szünetelőzmények megőrzése";
+"Kept only on this Mac, for 90 days." = "Csak ezen a Macen tárolódik, 90 napig.";
+"The last 7 days" = "Az elmúlt 7 nap";
+"Clear all history" = "Összes előzmény törlése";
 "Launch at login" = "Megnyitás bejelentkezéskor";
 "Show the countdown in the menu bar" = "Visszaszámlálás megjelenítése a menüsoron";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "Egyébként a lajhár jelenik meg. A szünet előtti időszak a kezdés előtti egy perc.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "A parancs bemenetként egy szótárat kap: az `event` értéke `break-start` vagy `break-end`, a `break` értéke `short` vagy `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Egyes appok egy megosztott macOS-szolgáltatáson keresztül rögzítenek hangot, ahogy a Safari a `com.apple.WebKit.GPU` szolgáltatáson keresztül. Ha figyelmen kívül szeretne hagyni egy ilyen appot, kapcsolja be itt ezt a szolgáltatást, amíg az app használja a mikrofont. Ezzel minden olyan app figyelmen kívül marad, amely ezen a szolgáltatáson keresztül rögzít.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Csak olyan app lehet az előtérben, amelynek van ikonja a Dockban. Az olyan app, amelynek nincs, például egy menüsoron futó app vagy a Raycast indító, soha nem késlelteti a szüneteket, akkor sem, ha hozzáadja ide.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "A bradipo nem tudhatja, hogy pihent-e, ezért az előzmények csak azt mutatják, hogyan ért véget egy-egy szünet: a teljes időtartamig tartott, befejezte vagy elhalasztotta, vagy a távolléte vetett véget neki, például mert zárolta a képernyőt. Az elhalasztott szünet külön szünetként tér vissza. Ha a hosszú szünet következik, a távollét hosszú szünetnek számíthat.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "Soha";
 "Check for Updates…" = "Frissítések keresése…";
 "Commit" = "Véglegesítés";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "Ma";
+"Yesterday" = "Tegnap";
+"No breaks" = "Nincs szünet";
+"Clear History" = "Előzmények törlése";
+"Turn off the history and clear it?" = "Kikapcsolja és törli az előzményeket?";
+"Clear all history?" = "Törli az összes előzményt?";
+"Every break in it will be deleted from this Mac." = "Minden benne lévő szünet törlődik erről a Macről.";
+"Turn Off" = "Kikapcsolás";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "Elrejtés";
 "About bradipo" = "A bradipo névjegye";
 "GitHub" = "GitHub";
+"Statistics" = "Statisztika";
+"Stats" = "Statisztika";
+"Log" = "Napló";
 
 /* Updates */
 

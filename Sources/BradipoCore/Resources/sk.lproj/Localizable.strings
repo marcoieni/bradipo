@@ -122,6 +122,7 @@
 "Automation" = "Automatizácia";
 "Meetings" = "Stretnutia";
 "Apps" = "Apky";
+"History" = "História";
 "General" = "Všeobecné";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ignorovaná apka môže používať mikrofón bez odloženia prestávok. Výnimka sa nevzťahuje na kameru.";
 "Apps that hold breaks" = "Apky odkladajúce prestávky";
 "A break that comes due waits while one of them is in front." = "Prestávka počká, kým je niektorá z nich v popredí.";
+"Keep a history of breaks" = "Uchovávať históriu prestávok";
+"Kept only on this Mac, for 90 days." = "Uchováva sa len na tomto Macu počas 90 dní.";
+"The last 7 days" = "Posledných 7 dní";
+"Clear all history" = "Vymazať celú históriu";
 "Launch at login" = "Spustiť pri prihlásení";
 "Show the countdown in the menu bar" = "Zobraziť odpočítavanie v lište";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "Inak sa zobrazí leňoch. Tesne pred prestávkou znamená minútu pred jej začiatkom.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Skratka dostane ako vstup slovník: `event` je `break-start` alebo `break-end` a `break` je `short` alebo `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Niektoré apky nahrávajú cez zdieľanú službu macOS, ako Safari cez `com.apple.WebKit.GPU`. Ak chcete takú apku ignorovať, zapnite tu túto službu, kým apka používa mikrofón. Ignorujú sa potom všetky apky, ktoré cez túto službu nahrávajú.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "V popredí môže byť len apka, ktorá má ikonu v Docku. Apka bez nej, napríklad apka z lišty alebo spúšťač Raycast, prestávky nikdy neodkladá, ani keď ju sem pridáte.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo nevie zistiť, či ste si oddýchli, preto história uvádza len to, ako sa ktorá prestávka skončila: trvala až do konca, ukončili ste ju či odložili alebo sa skončila počas vašej neprítomnosti, napríklad keď ste zamkli obrazovku. Odložená prestávka sa vráti ako samostatná prestávka. Keď je na rade dlhá prestávka, neprítomnosť sa môže počítať ako dlhá prestávka.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "Nikdy";
 "Check for Updates…" = "Vyhľadať aktualizácie…";
 "Commit" = "Commit";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "Dnes";
+"Yesterday" = "Včera";
+"No breaks" = "Žiadne prestávky";
+"Clear History" = "Vymazať históriu";
+"Turn off the history and clear it?" = "Vypnúť a vymazať históriu?";
+"Clear all history?" = "Vymazať celú históriu?";
+"Every break in it will be deleted from this Mac." = "Všetky prestávky v nej sa z tohto Macu vymažú.";
+"Turn Off" = "Vypnúť";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "Skryť";
 "About bradipo" = "O apke bradipo";
 "GitHub" = "GitHub";
+"Statistics" = "Štatistiky";
+"Stats" = "Štatistiky";
+"Log" = "Záznam";
 
 /* Updates */
 
