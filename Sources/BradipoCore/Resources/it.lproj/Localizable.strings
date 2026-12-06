@@ -52,7 +52,6 @@
 "Stop Long Break" = "Interrompi pausa lunga";
 /* Under the break action, during the last short break of a cycle. */
 "Long break next" = "Poi la pausa lunga";
-"Starts a new cycle" = "Inizia un nuovo ciclo";
 "Snooze Short Break" = "Posticipa pausa breve";
 "Snooze Long Break" = "Posticipa pausa lunga";
 /* Under the snooze action: when the break comes back, such as "2 min". */

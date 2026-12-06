@@ -27,18 +27,20 @@ public struct StatusText: Sendable {
     /// during one.
     public let breakActionTitle: String
     /// Where the break action stands in the cycle of short breaks before a long one, such as "2 short breaks until the
-    /// long break", "Long break next" during the last of them, "Starts a new cycle" while the long break is next, or
-    /// "Next cycle · 3 short breaks" during it. While long breaks are off, there's no cycle to count, so it's nil
-    /// unless a meeting or an app in front holds the break action. The item then gains this line as a call starts or an
-    /// app that holds breaks comes to the front, and loses it as that ends.
+    /// long break", "Long break next" during the last of them, or "Next cycle · 3 short breaks" during the long break.
+    /// Between breaks, while the long break is next, the title already names it, and taking it is what starts a new
+    /// cycle. While long breaks are off, there's no cycle to count. Either way it's nil unless a meeting or an app in
+    /// front holds the break action. The item then gains this line as a call starts or an app that holds breaks comes
+    /// to the front, and loses it as that ends.
     ///
     /// While a meeting or an app in front keeps a break from starting by hand, it says what does instead, such as
     /// "Discord is using the mic", "Camera in use" or "Factorio is in front". The item is greyed out then, also before
     /// a break is due or outside working hours, when the timer's status doesn't say why.
     public let breakActionSubtitle: String?
-    /// What the item that takes a long break while a short one is next says under its title: "Starts a new cycle", or
-    /// what keeps it from starting one, as for `breakActionSubtitle`.
-    public let longBreakActionSubtitle: String
+    /// What the item that takes a long break while a short one is next says under its title: the meeting or the app in
+    /// front that keeps it from starting one, as for `breakActionSubtitle`, or nil. The break action above it already
+    /// counts the short breaks until the long one.
+    public let longBreakActionSubtitle: String?
     /// "Snooze Short Break" or "Snooze Long Break", for the item that snoozes the break that's running. The menu shows
     /// it only during a break.
     public let snoozeActionTitle: String
@@ -99,7 +101,7 @@ public struct StatusText: Sendable {
         // action stops it.
         let actionHold = timer.phase == .working && !timer.isManuallyPaused ? activityStatus : nil
         breakActionSubtitle = actionHold ?? Self.breakActionSubtitle(for: timer, locale: locale)
-        longBreakActionSubtitle = actionHold ?? String(bradipo: "Starts a new cycle", locale: locale)
+        longBreakActionSubtitle = actionHold
         snoozeActionTitle = forKind("Snooze Short Break", "Snooze Long Break")
         snoozeActionSubtitle = timer.snoozeLength.map {
             String(bradipo: "Back in \(DurationDraft.title(Int($0), in: locale))", locale: locale)
@@ -167,8 +169,8 @@ public struct StatusText: Sendable {
         let remaining = timer.shortBreaksRemaining
         return switch (timer.phase, timer.breakKind, remaining) {
         case (.resting, .long, _): String(bradipo: "Next cycle · \(number: remaining) short breaks", locale: locale)
-        // As for the menu's other "Take a Long Break", which offers it while a short break is next.
-        case (.working, .long, _): String(bradipo: "Starts a new cycle", locale: locale)
+        // The title says the long break is next, and taking it is what starts a new cycle.
+        case (.working, .long, _): nil
         case (_, .short, 0): String(bradipo: "Long break next", locale: locale)
         case (_, .short, _): String(bradipo: "\(number: remaining) short breaks until the long break", locale: locale)
         }

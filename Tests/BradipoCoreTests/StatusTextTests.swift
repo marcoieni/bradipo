@@ -161,7 +161,12 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
     timer.startBreak(at: 0, activity: .active)
     timer.tick(at: 20, activity: .active)
     timer.tick(at: 20 + 20 * 60, activity: .meeting)
-    #expect(text(timer, meeting: .camera).statusLine == "Long break due · Camera in use")
+    let status = text(timer, meeting: .camera)
+    #expect(status.statusLine == "Long break due · Camera in use")
+    #expect(status.breakActionTitle == "Take a Long Break")
+    // Nothing goes under the title while the long break is next, except what holds the break action, which says why the
+    // item is greyed out.
+    #expect(status.breakActionSubtitle == "Camera in use")
 }
 
 @Test func anAppInFrontHoldsNothingBeforeABreakIsDue() {
@@ -355,7 +360,7 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
     #expect(text(timer).breakActionSubtitle == "Long break next")
 }
 
-@Test func onceTheLongBreakIsNextTheBreakActionSaysItStartsANewCycle() {
+@Test func onceTheLongBreakIsNextTheBreakActionOffersItWithNothingUnderItsTitle() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 3, now: 0)
     timer.startBreak(at: 0, activity: .active)
     timer.endBreak(at: 5)
@@ -364,23 +369,26 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
     timer.startBreak(at: 20, activity: .active)
     timer.endBreak(at: 25)
     #expect(text(timer).breakActionTitle == "Take a Long Break")
-    #expect(text(timer).breakActionSubtitle == "Starts a new cycle")
+    // The title already says the long break is next, and taking it is what starts a new cycle.
+    #expect(text(timer).breakActionSubtitle == nil)
 }
 
-@Test func aSnoozedLongBreakTakenEarlyStartsANewCycleWithoutClaimingShortBreaksWereTaken() {
+@Test func aSnoozedLongBreakTakenEarlyStaysNextWithoutClaimingShortBreaksWereTaken() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 3, now: 0)
     // No short break of the cycle has come yet when the long break is taken and then snoozed, which keeps it next.
     timer.startBreak(.long, at: 0, activity: .active)
     timer.snoozeBreak(at: 1)
     #expect(text(timer).breakActionTitle == "Take a Long Break")
-    #expect(text(timer).breakActionSubtitle == "Starts a new cycle")
+    // As whenever the long break is next and nothing holds the break action, nothing goes under the title, so nothing
+    // claims the cycle's short breaks were taken.
+    #expect(text(timer).breakActionSubtitle == nil)
     // Restarting the timer ends the snooze, and the long break stays next.
     timer.restart(at: 2)
     #expect(text(timer).breakActionTitle == "Take a Long Break")
-    #expect(text(timer).breakActionSubtitle == "Starts a new cycle")
+    #expect(text(timer).breakActionSubtitle == nil)
 }
 
-@Test func lowerTheCycleWhileTheLongBreakIsNextAndTheBreakActionStillSaysItStartsANewCycle() {
+@Test func lowerTheCycleWhileTheLongBreakIsNextAndTheBreakActionStillOffersItWithNothingUnderItsTitle() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 3, now: 0)
     timer.startBreak(at: 0, activity: .active)
     timer.endBreak(at: 5)
@@ -391,7 +399,8 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
     // Three short breaks were taken, more than the one the cycle holds now.
     timer.configure(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 1, at: 30)
     #expect(text(timer).breakActionTitle == "Take a Long Break")
-    #expect(text(timer).breakActionSubtitle == "Starts a new cycle")
+    // Nothing holds the break action, so with the long break next nothing goes under the title, whatever the count.
+    #expect(text(timer).breakActionSubtitle == nil)
 }
 
 @Test func raiseTheCycleAfterSnoozingALongBreakTakenEarlyAndTheBreakActionCountsWhatsToCome() {
@@ -430,10 +439,12 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
     return timer
 }
 
-@Test func whileNothingKeepsABreakFromStartingByHandTheBreakActionsSayWhereTheCycleIs() {
+@Test func whileNothingKeepsABreakFromStartingByHandOnlyTheBreakActionSaysWhereTheCycleIs() {
     let status = text(workInterval(during: .active))
     #expect(status.breakActionSubtitle == "2 short breaks until the long break")
-    #expect(status.longBreakActionSubtitle == "Starts a new cycle")
+    // The item that takes the long break early has nothing to add: the break action above it counts down to the long
+    // break, and taking it is what starts a new cycle.
+    #expect(status.longBreakActionSubtitle == nil)
 }
 
 @Test func anAppOnTheMicrophoneThatKeepsABreakFromStartingByHandIsNamedUnderTheBreakActions() {
@@ -507,14 +518,14 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
     // Ending the call wouldn't make a break start, so the actions don't name it.
     let status = text(timer, meeting: .camera)
     #expect(status.breakActionSubtitle == "2 short breaks until the long break")
-    #expect(status.longBreakActionSubtitle == "Starts a new cycle")
+    #expect(status.longBreakActionSubtitle == nil)
 }
 
-@Test func timeAwayLeavesTheBreakActionsSayingWhereTheCycleIs() {
+@Test func timeAwayLeavesOnlyTheBreakActionSayingWhereTheCycleIs() {
     // The timer's status already says the Mac is away.
     let status = text(workInterval(during: .unavailable))
     #expect(status.breakActionSubtitle == "2 short breaks until the long break")
-    #expect(status.longBreakActionSubtitle == "Starts a new cycle")
+    #expect(status.longBreakActionSubtitle == nil)
 }
 
 @Test func duringABreakTheBreakActionSaysWhereTheCycleIsWhateverTheActivity() {
