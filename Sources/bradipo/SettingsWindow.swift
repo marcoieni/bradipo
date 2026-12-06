@@ -20,6 +20,9 @@ struct SettingsHost {
 
 @MainActor
 final class SettingsWindow: NSWindow {
+    /// AppKit saves the window's frame in the app's defaults under this name, as `NSWindow Frame Settings`.
+    static let frameName: NSWindow.FrameAutosaveName = "Settings"
+
     init(host: SettingsHost) {
         super.init(contentRect: .zero, styleMask: [.titled, .closable, .resizable, .fullSizeContentView],
                    backing: .buffered, defer: true)
@@ -31,6 +34,10 @@ final class SettingsWindow: NSWindow {
         // The hosting controller sizes the window later, which would leave it centered by its corner.
         setContentSize(content.view.fittingSize)
         center()
+        // Someone who resizes or moves Settings finds it that way after quitting too. AppKit saves the frame in the
+        // app's defaults each time it changes, and naming the window puts a saved one back in place of the size and
+        // position above. Naming it saves nothing, so Settings opens as above until it's first moved or resized.
+        setFrameAutosaveName(Self.frameName)
     }
 
     private var searchField: NSSearchField? { contentView?.firstSubview(of: NSSearchField.self) }

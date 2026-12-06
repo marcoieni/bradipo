@@ -56,7 +56,9 @@ enum DefaultsKey {
     static let breakHistory = "breakHistory"
 
     /// The preferences shown in Settings and their values on a fresh install.
-    /// The pause deadline is timer state and survives restoring settings, and so does the break history.
+    /// The pause deadline is timer state and survives restoring settings, and so does the break history. So does the
+    /// frame AppKit saves for the Settings window, with the autosave name `SettingsWindow.frameName`: it isn't a
+    /// setting, and resetting it would move the window that Restore Defaults is clicked in.
     @MainActor private static let settings: [String: Any] = [
         workSeconds: Int(BreakTimer.defaultWorkDuration), breakSeconds: Int(BreakTimer.defaultShortBreakDuration),
         longBreaksEnabled: true, longBreakSeconds: Int(BreakTimer.defaultLongBreakDuration),
