@@ -117,9 +117,9 @@ public struct BreakTimer: Sendable {
     public var formattedRemainingTime: String {
         Self.formatted(seconds: remainingSeconds, duration: activeBreak?.duration ?? workDuration)
     }
-    /// How much of the running break is left at `now`, from 1 as the break starts to 0 as it ends. The banner draws
-    /// its tide by it, also between ticks: `now` is a moment on the clock the timer is ticked by, and one before the
-    /// last tick counts as that tick. It's 1 between breaks.
+    /// How much of the running break is left at `now`, from 1 as the break starts to 0 as it ends. The banner's tide
+    /// drains from there, and can read it between ticks too: `now` is a moment on the clock the timer is ticked by,
+    /// and one before the last tick counts as that tick. It's 1 between breaks.
     public func fractionOfBreakLeft(at now: TimeInterval) -> Double {
         guard let duration = activeBreak?.duration else { return 1 }
         return min(1, max(0, breakLeft(at: now) / duration))
@@ -127,13 +127,11 @@ public struct BreakTimer: Sendable {
     /// What's left of the running break at `now`, which is 0 or less once it has run out. A moment before the last
     /// tick counts as that tick.
     private func breakLeft(at now: TimeInterval) -> TimeInterval { remaining - max(0, now - lastTick) }
-    /// How long the banner waits between drawings of its tide, so that the edge moves about a pixel each time across a
-    /// banner `pixels` wide, but no more often than 30 times a second. On a Retina display and a banner 341 points
-    /// wide, that's 30 times a second for a 20-second break and about twice a second for a 5-minute one. Between
-    /// breaks, it's for the break that's next: the banner that's only measured draws a tide too, standing still.
-    public func tideRedrawInterval(bannerWidthInPixels pixels: Double) -> TimeInterval {
-        let duration = activeBreak?.duration ?? length(of: breakKind)
-        return max(1.0 / 30, duration / max(1, pixels))
+    /// How long the running break's tide takes to drain from `now`: what's left of the break then, and 0 once it has
+    /// run out. The banner moves the tide's edge for that long, from where `fractionOfBreakLeft(at:)` puts it, so it's
+    /// empty as the break runs out. It's nil between breaks, when the tide stands still.
+    public func timeUntilTideDrains(at now: TimeInterval) -> TimeInterval? {
+        activeBreak == nil ? nil : max(0, breakLeft(at: now))
     }
     /// Also supplies the natural banner width between breaks.
     public var formattedBreakTime: String {
