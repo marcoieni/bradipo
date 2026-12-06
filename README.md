@@ -15,7 +15,7 @@ By default, you get a break every 20 minutes. There are two 2-minute breaks, the
 - **Time away.** The countdown runs on while you read or watch a video. Locking the screen or putting the Mac to sleep starts a fresh work interval when you return, and if the long break was next and you were away for at least its length, the time away counts as it.
 - **Working hours.** Reminders can keep to the days and hours you work.
 - **History.** Settings shows, for each of the last 7 days, how many breaks ran their full length, how many you stopped or snoozed, and how many time away ended. bradipo keeps no more than those 7 days, only on your Mac, and you can turn the history off or clear it.
-- **Automation.** bradipo can run a script or a shortcut when a break starts or ends, and other apps can control it with `bradipo://` links, for example to pause reminders while a Focus is on.
+- **Automation.** bradipo can run a script or a shortcut when a break starts or ends, and other apps can control it with `bradipo://` links, for example from a Shortcuts automation that pauses reminders while a Focus is on.
 
 Change any of it in **Settings…** in the menu, where each row says what it does. bradipo comes in 50 languages, and uses your Mac's unless you choose another for it in **System Settings > General > Language & Region > Applications**.
 
@@ -24,7 +24,7 @@ Change any of it in **Settings…** in the menu, where each row says what it doe
 ## Documentation
 
 - [Scripts and shortcuts](docs/automation.md): what they're told, when and how they run, and why one might not.
-- [Links](docs/links.md): the `bradipo://` links, for hotkeys in Raycast or Shortcuts.
+- [Links](docs/links.md): the `bradipo://` links, for hotkeys in Raycast or Shortcuts, or to pause reminders during a Focus.
 - [Development](docs/development.md): building, testing, and releasing.
 
 ## Install
