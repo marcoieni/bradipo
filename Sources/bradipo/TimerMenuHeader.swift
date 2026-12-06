@@ -37,8 +37,9 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         super.init(title: menuTitle, action: nil, keyEquivalent: "")
         submenu = pauseDurations
         pauseDurations.delegate = self
-        // Accessibility reads the countdown as the item's title, as for the status item. The item's own title, Pause
-        // duration, names its submenu and stays as its help.
+        // Accessibility reads the countdown as the item's title, as for the status item but without the app's name
+        // (see `StatusText.menuAccessibilityLabel`). The item's own title, Pause duration, names its submenu and stays
+        // as its help.
         setAccessibilityHelp(menuTitle)
         // A label's accessibility element is its cell, not the field, so the flag goes on the cell to keep the digits
         // from being a second element. Setting it on the field alone has no effect.
@@ -205,7 +206,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
                                                  height: ceil(status.intrinsicContentSize.height) + 4))
         }
         if statusLine.isHidden != hideStatus { statusLine.isHidden = hideStatus }
-        setAccessibilityTitle(text.accessibilityLabel)
+        setAccessibilityTitle(text.menuAccessibilityLabel)
         let paused = timer.isManuallyPaused
         let action = String(bradipo: paused ? "Resume Reminders" : "Pause Reminders")
         if toggleShortcut.title != action {

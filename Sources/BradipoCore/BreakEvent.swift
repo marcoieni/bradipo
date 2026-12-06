@@ -24,6 +24,29 @@ public enum BreakEvent: Equatable, Sendable {
     }
 }
 
+/// What one call to a timer did to a break by hand, as someone asks from the menu, the banner or with a link: it
+/// started one, or stopped or snoozed the one that was running.
+///
+/// Unlike `BreakEvent`, it leaves out a break that comes due or runs its full length, which `BreakTimer.tick` reports
+/// as a `BreakTransition`, and one that time away ends. Compare the timer right before and after the call, not across
+/// a tick that follows it. A later tick can start the next break, and the two calls together then show a break running
+/// before and after, with no stop or snooze between.
+public enum BreakByHand: Equatable, Sendable {
+    case started(BreakKind)
+    case stopped(BreakKind)
+    case snoozed(BreakKind)
+
+    /// What the call that changed `old` into `new` did by hand, or nil if it started, stopped or snoozed no break.
+    public init?(from old: BreakTimer, to new: BreakTimer) {
+        switch BreakEvent(from: old, to: new) {
+        case .started(let kind)? where new.runningBreakStart == .byHand: self = .started(kind)
+        case .ended(let kind)? where new.lastBreakEnd == .stopped: self = .stopped(kind)
+        case .ended(let kind)? where new.lastBreakEnd == .snoozed: self = .snoozed(kind)
+        case .started?, .ended?, nil: return nil
+        }
+    }
+}
+
 extension BreakEvent {
     /// The words that a script or a shortcut is told the event in: `break-start` or `break-end`, and the kind of break,
     /// `short` or `long`. People's scripts and shortcuts compare against them, so they can't change.

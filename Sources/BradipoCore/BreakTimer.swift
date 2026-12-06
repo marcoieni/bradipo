@@ -109,12 +109,12 @@ public struct BreakTimer: Sendable {
     public private(set) var isSnoozed = false
     /// Whether the menu and the banner offer to snooze, which they do during a break.
     public var canSnooze: Bool { phase == .resting }
-    /// How the running break started, or nil between breaks, for the break history's recorder.
+    /// How the running break started, or nil between breaks, for the break history's recorder and `BreakByHand`.
     var runningBreakStart: BreakStart? { activeBreak?.start }
-    /// How the last break ended, or nil until one has, for the break history's recorder. Every way to end a break
-    /// goes through `endActiveBreak(as:)`, which sets it, so the timer before and after a call tell how a break that
-    /// the call ended did, which the phase alone can't tell: outside working hours, a snoozed break leaves no snooze,
-    /// just as a stopped one doesn't.
+    /// How the last break ended, or nil until one has, for the break history's recorder and `BreakByHand`. Every way
+    /// to end a break goes through `endActiveBreak(as:)`, which sets it, so the timer before and after a call tell how
+    /// a break that the call ended did, which the phase alone can't tell: outside working hours, a snoozed break leaves
+    /// no snooze, just as a stopped one doesn't.
     private(set) var lastBreakEnd: BreakEnd?
     /// The last time away that counted as the long break (see `tick`), or nil until there's been one, for the break
     /// history's recorder. Each one ends at a later moment than the one before, so the timer before and after a call

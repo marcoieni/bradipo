@@ -14,6 +14,15 @@ public struct StatusText: Sendable {
     /// lasts, as in "until 15:30, 12 minutes remaining", and outside working hours, during a meeting or while an app
     /// in front holds a break it's only the full interval or zero.
     public let accessibilityLabel: String
+    /// What VoiceOver reads for the countdown at the top of the menu, such as "Short break, 1 minute, 57 seconds
+    /// remaining" or "Reminders paused until 15:30": the same as `accessibilityLabel` without the app's name, as the
+    /// menu is bradipo's.
+    ///
+    /// It keeps the timer's status also while the line under the countdown shows it. That line is a section header,
+    /// which the keyboard skips as it moves through the menu. During a hold or a snooze the keyboard stops at the
+    /// countdown, the one place it can learn why, and during a break, when the countdown is greyed out and skipped
+    /// too, whatever does read the countdown still hears which break is running.
+    public let menuAccessibilityLabel: String
     /// "Take a Short Break" or "Take a Long Break", whichever is next, or "Stop Short Break" or "Stop Long Break"
     /// during one.
     public let breakActionTitle: String
@@ -80,8 +89,9 @@ public struct StatusText: Sendable {
             : forKind("Until short break", "Until long break")
         statusLine = pauseStatus ?? (timer.phase == .resting ? kind.title(in: locale) : nextBreak)
         toolTip = "bradipo · \(statusLine)"
-        accessibilityLabel = pauseStatus == nil
-            ? "bradipo, \(statusLine), \(timer.spokenRemainingTime(locale: locale))" : "bradipo, \(statusLine)"
+        menuAccessibilityLabel = pauseStatus == nil
+            ? "\(statusLine), \(timer.spokenRemainingTime(locale: locale))" : statusLine
+        accessibilityLabel = "bradipo, \(menuAccessibilityLabel)"
         breakActionTitle = timer.phase == .resting ? forKind("Stop Short Break", "Stop Long Break")
             : forKind("Take a Short Break", "Take a Long Break")
         // A meeting or an app in front keeps a break from starting by hand, also outside working hours, where one can

@@ -24,6 +24,8 @@ With the menu open, press **⌘P** to pause or resume reminders, **⌘R** to res
 
 An action that the menu doesn't offer at the moment does nothing, such as pausing during a break, or taking a break while reminders are paused.
 
+A hotkey leaves VoiceOver no menu item to read, so with VoiceOver on, a link that starts, stops or snoozes a break has it say so, such as **Short break over**.
+
 `remove-time` and `add-time` move the countdown by all the minutes they ask for, or not at all. As with the buttons, `remove-time` needs more time left than it takes, so it never starts or ends a break, and `add-time` doesn't take the countdown, or a break's length, past 99:59. For example, `remove-time?minutes=5` with 3:00 to go does nothing, and so does `add-time?minutes=10` at 95:00.
 
 ## How long a pause lasts
