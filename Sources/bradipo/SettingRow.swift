@@ -918,8 +918,8 @@ private struct WorkingWeek: View {
 /// A time of day in minutes after midnight. The picker shows it on a day in GMT, which never changes its clocks,
 /// so it can't land on a time that the local clocks skip today.
 ///
-/// It's AppKit's picker, set up like the one SwiftUI's `DatePicker` wraps. SwiftUI labels only the date field, and
-/// doesn't give access to the stepper beside it, which VoiceOver also stops on.
+/// It's AppKit's picker, set up like the one SwiftUI's `DatePicker` wraps. SwiftUI's leaves the stepper beside the date
+/// field in the accessibility tree, without a label, and doesn't give access to it.
 private struct TimeOfDayPicker: NSViewRepresentable {
     private static let calendar = {
         var calendar = Calendar(identifier: .gregorian)
@@ -941,7 +941,7 @@ private struct TimeOfDayPicker: NSViewRepresentable {
         picker.setContentHuggingPriority(.defaultHigh, for: .horizontal)
         picker.target = context.coordinator
         picker.action = #selector(Coordinator.dateChanged(_:))
-        // Makes the stepper, for the label to reach it from the first update.
+        // Makes the stepper, for the first update to leave it out of the accessibility tree.
         picker.sizeToFit()
         return picker
     }
@@ -958,7 +958,7 @@ private struct TimeOfDayPicker: NSViewRepresentable {
         let date = Date(timeIntervalSinceReferenceDate: TimeInterval(minutes * 60))
         if picker.dateValue != date { picker.dateValue = date }
         // The title can change while the picker stays, so it's labeled on each update.
-        picker.setAccessibilityLabelIncludingStepper(title)
+        picker.setAccessibilityLabelHidingStepper(title)
     }
 
     @MainActor
@@ -1351,9 +1351,11 @@ private struct RecentDays: View {
             } label: {
                 Text(text.name).rowTextStyle(.primary)
             }
-            // VoiceOver reads the day and its counts as one, rather than as a name and lines without one.
+            // VoiceOver reads the day and its counts as one, rather than as a name and lines without one. The element
+            // that stands for them would have no role, so it's text, as they are.
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(text.accessibilityLabel)
+            .accessibilityAddTraits(.isStaticText)
         }
     }
 }

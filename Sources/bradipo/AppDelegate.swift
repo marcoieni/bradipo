@@ -764,7 +764,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         picker.minDate = calendar.dateInterval(of: .minute, for: date)?.end
         picker.dateValue = start
         picker.sizeToFit()
-        picker.setAccessibilityLabelIncludingStepper(prompt)
+        picker.setAccessibilityLabelHidingStepper(prompt)
         let alert = NSAlert()
         alert.messageText = prompt
         alert.accessoryView = picker
