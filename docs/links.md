@@ -71,6 +71,16 @@ Make a shortcut with the **Open URLs** action and a bradipo link. In the shortcu
 
 For the other way around, to have bradipo run a shortcut when a break starts or ends, see [Scripts and shortcuts](automation.md#shortcuts).
 
+### Pause reminders during a Focus
+
+bradipo can't tell when a Focus is on, but an automation in the Shortcuts app can pause reminders while one is. Make an automation with the **Focus** trigger, for when the Focus you choose turns on, and give it the **Open URLs** action with `bradipo://pause`. Make a second one for when that Focus turns off, with `bradipo://resume`. Set both to run without asking you first, or Shortcuts asks each time.
+
+- If the Focus turns on during a break, the link does nothing, as the menu can't pause during a break either. Reminders then go on after the break.
+- bradipo has a single pause, whatever starts it. So turning the Focus off resumes reminders even if you paused them yourself, and even if your pause was to last longer.
+- When reminders resume, the countdown goes on from where the pause stopped it, unless time away or the end of working hours has started it over. For a fresh work interval each time, have the second automation open `bradipo://restart-timer` instead, which also ends the pause. During a break, though, it starts the break over.
+
+To turn on a Focus during breaks instead, have bradipo run a shortcut with the **Set Focus** action when a break starts, and one that turns the Focus off when it ends. See [Scripts and shortcuts](automation.md#shortcuts).
+
 ## What links can't do
 
 Links can only run the actions above. They can't change settings or quit bradipo, and they don't send anything back. So a link can't choose or change the [scripts and shortcuts](automation.md) that run when a break starts or ends.
