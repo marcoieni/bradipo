@@ -2222,6 +2222,35 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     #expect(timer.tick(at: 20 * 60 + 130, activity: .active) == .started)
 }
 
+@Test func takingAMinuteCanBringABreakIntoTheMinuteInWhichItCanBeSnoozed() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60, now: 0)
+    timer.tick(at: 20 * 60 - 90, activity: .active)
+    #expect(!timer.canSnooze)
+    // The minus button takes the countdown from 1:30 to 0:30, into the minute before the break, so the menu offers to
+    // snooze it as if the countdown had run down that far.
+    timer.moveCountdown(by: -BreakTimer.countdownStep, at: 20 * 60 - 90)
+    #expect(timer.remainingSeconds == 30)
+    #expect(timer.canSnooze)
+    // The plus button takes it back to 1:30, and the snooze is no longer offered.
+    timer.moveCountdown(by: BreakTimer.countdownStep, at: 20 * 60 - 90)
+    #expect(timer.remainingSeconds == 90)
+    #expect(!timer.canSnooze)
+}
+
+@Test func aBreakThatTheMinusButtonBroughtNearIsSnoozedFromTheClick() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60, now: 0)
+    timer.tick(at: 20 * 60 - 90, activity: .active)
+    // Taking a minute makes the break due at 20 * 60 - 30. The snooze that follows puts it off as any snooze before a
+    // break does: it comes 2 minutes from the click, and nothing starts when the moved countdown would have run out.
+    timer.moveCountdown(by: -BreakTimer.countdownStep, at: 20 * 60 - 90)
+    timer.snoozeBreak(at: 20 * 60 - 80)
+    #expect(timer.isSnoozed)
+    #expect(timer.remainingSeconds == 120)
+    #expect(timer.tick(at: 20 * 60 - 30, activity: .active) == nil)
+    #expect(timer.tick(at: 20 * 60 + 39.999, activity: .active) == nil)
+    #expect(timer.tick(at: 20 * 60 + 40, activity: .active) == .started)
+}
+
 @Test func aBreakCannotBeSnoozedBeforeItStartsWhileRemindersArePaused() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60, now: 0)
     timer.tick(at: 20 * 60 - 30, activity: .active)
