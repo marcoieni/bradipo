@@ -170,7 +170,6 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "يمكن للتطبيق المستثنى استخدام الميكروفون دون تأجيل الاستراحات. لا يشمل الاستثناء الكاميرا.";
 "Grace period after a hold" = "مهلة بعد التأجيل";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "عندما يتوقف اجتماع أو تطبيق في الواجهة عن تأجيل الاستراحة، تنتظر الاستراحة قبل أن تبدأ.";
-"Grace period length" = "مدة المهلة";
 "Apps that hold breaks" = "تطبيقات تؤجل الاستراحات";
 "A break that comes due waits while one of them is in front." = "إذا حان موعد الاستراحة، فإنها تنتظر ما دام أحد هذه التطبيقات في الواجهة.";
 "Keep a history of breaks" = "الاحتفاظ بسجل الاستراحات";
@@ -203,6 +202,7 @@
 
 "%@, more information" = "%@، معلومات إضافية";
 "Custom" = "مخصص";
+"Off" = "إيقاف";
 "%@, minutes" = "%@، الدقائق";
 "%@, seconds" = "%@، الثواني";
 "Day off" = "يوم عطلة";

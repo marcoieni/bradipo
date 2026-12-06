@@ -170,7 +170,6 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ohitettava appi voi käyttää mikrofonia siirtämättä taukoja. Poikkeus ei koske kameraa.";
 "Grace period after a hold" = "Odotusaika siirron jälkeen";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Kun kokous tai etualalla oleva appi lakkaa siirtämästä taukoa, tauko odottaa ennen kuin se alkaa.";
-"Grace period length" = "Odotusajan kesto";
 "Apps that hold breaks" = "Taukoja siirtävät apit";
 "A break that comes due waits while one of them is in front." = "Tauko odottaa, kun jokin näistä apeista on etualalla.";
 "Keep a history of breaks" = "Tallenna taukohistoria";
@@ -203,6 +202,7 @@
 
 "%@, more information" = "%@, lisätietoja";
 "Custom" = "Mukautettu";
+"Off" = "Pois";
 "%@, minutes" = "%@, minuutit";
 "%@, seconds" = "%@, sekunnit";
 "Day off" = "Vapaapäivä";

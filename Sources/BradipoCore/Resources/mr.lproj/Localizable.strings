@@ -170,7 +170,6 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "या अ‍ॅप्सनी मायक्रोफोन वापरला तरी विश्रांती पुढे ढकलली जात नाही. ही सूट कॅमेऱ्यासाठी नाही.";
 "Grace period after a hold" = "पुढे ढकलल्यानंतरची सवलत वेळ";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "बैठकीने किंवा समोरच्या अ‍ॅपने विश्रांती पुढे ढकलणे थांबवल्यावर, विश्रांती सुरू होण्यापूर्वी थांबून राहते.";
-"Grace period length" = "सवलत वेळेचा कालावधी";
 "Apps that hold breaks" = "विश्रांती पुढे ढकलणारी अ‍ॅप्स";
 "A break that comes due waits while one of them is in front." = "विश्रांतीची वेळ झाली असताना यांपैकी एखादे अ‍ॅप समोर असेल तर विश्रांती थांबून राहते.";
 "Keep a history of breaks" = "विश्रांतींचा इतिहास ठेवा";
@@ -203,6 +202,7 @@
 
 "%@, more information" = "%@, अधिक माहिती";
 "Custom" = "सानुकूल";
+"Off" = "बंद";
 "%@, minutes" = "%@, मिनिटे";
 "%@, seconds" = "%@, सेकंद";
 "Day off" = "सुट्टी";

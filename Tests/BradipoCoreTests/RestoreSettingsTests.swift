@@ -82,24 +82,25 @@ import Testing
     #expect(DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
 }
 
-@MainActor @Test func theGracePeriodIsOffUntilTurnedOnAndThenLasts10Seconds() throws {
+@MainActor @Test func theGracePeriodIsOffUntilALengthIsChosen() throws {
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
     DefaultsKey.registerSettings(in: defaults, domain: suite)
-    #expect(!defaults.bool(forKey: DefaultsKey.gracePeriodEnabled))
-    #expect(defaults.integer(forKey: DefaultsKey.gracePeriodSeconds) == 10)
+    #expect(defaults.integer(forKey: DefaultsKey.gracePeriodSeconds) == 0)
 
-    // Turning it on is a change that restoring settings undoes.
-    defaults.set(true, forKey: DefaultsKey.gracePeriodEnabled)
+    // Choosing a length is a change that restoring settings undoes.
+    defaults.set(10, forKey: DefaultsKey.gracePeriodSeconds)
     #expect(DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
     DefaultsKey.restoreSettings(in: defaults)
-    #expect(!defaults.bool(forKey: DefaultsKey.gracePeriodEnabled))
+    #expect(defaults.integer(forKey: DefaultsKey.gracePeriodSeconds) == 0)
     #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
-    // Like a sound chosen while its switch is off, another length counts while the grace period is off.
-    defaults.set(30, forKey: DefaultsKey.gracePeriodSeconds)
-    #expect(DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
-    defaults.set(10, forKey: DefaultsKey.gracePeriodSeconds)
+    // Choosing Off again saves 0, which leaves nothing to restore.
+    defaults.set(0, forKey: DefaultsKey.gracePeriodSeconds)
+    #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
+    // A negative length, which only an edit by hand saves, shows as Off too. Held to 0:01, as the other lengths are,
+    // it would count as a change that Settings doesn't show.
+    defaults.set(-5, forKey: DefaultsKey.gracePeriodSeconds)
     #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
 }
 

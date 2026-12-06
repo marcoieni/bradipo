@@ -170,7 +170,6 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Các ứng dụng này có thể dùng micrô mà không hoãn giờ nghỉ. Ngoại lệ không áp dụng cho camera.";
 "Grace period after a hold" = "Thời gian chờ sau khi hoãn";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Khi cuộc họp hoặc ứng dụng ở phía trước không còn làm hoãn giờ nghỉ, giờ nghỉ sẽ chờ trước khi bắt đầu.";
-"Grace period length" = "Độ dài thời gian chờ";
 "Apps that hold breaks" = "Ứng dụng làm hoãn giờ nghỉ";
 "A break that comes due waits while one of them is in front." = "Nếu đến giờ nghỉ khi một trong các ứng dụng này đang ở phía trước, giờ nghỉ sẽ được hoãn.";
 "Keep a history of breaks" = "Lưu lịch sử các lần nghỉ";
@@ -203,6 +202,7 @@
 
 "%@, more information" = "%@, thông tin thêm";
 "Custom" = "Tùy chỉnh";
+"Off" = "Tắt";
 "%@, minutes" = "%@, phút";
 "%@, seconds" = "%@, giây";
 "Day off" = "Ngày nghỉ";

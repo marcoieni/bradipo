@@ -800,8 +800,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 }
 
 private extension UserDefaults {
-    func duration(forKey key: String) -> TimeInterval {
-        TimeInterval(ScheduleLimits.seconds(integer(forKey: key)))
+    func duration(forKey key: String, canBeOff: Bool = false) -> TimeInterval {
+        TimeInterval(ScheduleLimits.seconds(integer(forKey: key), canBeOff: canBeOff))
     }
 
     var shortBreaks: Int {
@@ -827,9 +827,7 @@ private extension BreakTimer {
                   shortBreaksBeforeLongBreak: defaults.shortBreaks,
                   longBreaksEnabled: defaults.bool(forKey: DefaultsKey.longBreaksEnabled),
                   snoozeDuration: defaults.duration(forKey: DefaultsKey.snoozeSeconds),
-                  gracePeriod: defaults.bool(forKey: DefaultsKey.gracePeriodEnabled)
-                      ? defaults.duration(forKey: DefaultsKey.gracePeriodSeconds) : 0,
-                  at: now)
+                  gracePeriod: defaults.duration(forKey: DefaultsKey.gracePeriodSeconds, canBeOff: true), at: now)
     }
 }
 

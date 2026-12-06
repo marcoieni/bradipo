@@ -170,7 +170,6 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "제외한 앱이 마이크를 사용해도 휴식은 보류되지 않습니다. 이 예외는 카메라에 적용되지 않습니다.";
 "Grace period after a hold" = "보류 후 유예 시간";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "회의나 맨 앞의 앱이 휴식을 더 이상 보류하지 않으면, 휴식은 시작하기 전에 기다립니다.";
-"Grace period length" = "유예 시간 길이";
 "Apps that hold breaks" = "휴식을 보류하는 앱";
 "A break that comes due waits while one of them is in front." = "이 앱 중 하나가 맨 앞에 있는 동안에는 예정된 휴식을 보류합니다.";
 "Keep a history of breaks" = "휴식 기록 보관";
@@ -203,6 +202,7 @@
 
 "%@, more information" = "%@, 추가 정보";
 "Custom" = "사용자 설정";
+"Off" = "끔";
 "%@, minutes" = "%@, 분";
 "%@, seconds" = "%@, 초";
 "Day off" = "휴무일";

@@ -170,7 +170,6 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "En undantagen app kan använda mikrofonen utan att skjuta upp pauser. Undantaget gäller inte kameran.";
 "Grace period after a hold" = "Väntetid efter uppskov";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "När ett möte eller en app i förgrunden slutar skjuta upp en paus väntar pausen innan den börjar.";
-"Grace period length" = "Väntetidens längd";
 "Apps that hold breaks" = "Appar som skjuter upp pauser";
 "A break that comes due waits while one of them is in front." = "En paus som ska börja väntar medan någon av dem är i förgrunden.";
 "Keep a history of breaks" = "Spara historik över pauser";
@@ -203,6 +202,7 @@
 
 "%@, more information" = "%@, mer information";
 "Custom" = "Anpassad";
+"Off" = "Av";
 "%@, minutes" = "%@, minuter";
 "%@, seconds" = "%@, sekunder";
 "Day off" = "Ledig dag";

@@ -47,10 +47,6 @@ public struct BreakTimer: Sendable {
     public static let snoozePresets: [TimeInterval] = [20, 60, 120, 300, 600]
     /// How far the − and + buttons, in the menu and on the banner, move the countdown: a minute.
     public static let countdownStep: TimeInterval = 60
-    /// The length that Settings shows for the grace period after a hold until it's changed. Unlike
-    /// `defaultSnoozeDuration`, it isn't what the timer starts with: the grace period itself is off, at 0, until its
-    /// switch in Settings is turned on.
-    public static let defaultGracePeriod: TimeInterval = 10
 
     public var phase: BreakPhase { activeBreak == nil ? .working : .resting }
     /// The current break while resting, or the next scheduled break while working.

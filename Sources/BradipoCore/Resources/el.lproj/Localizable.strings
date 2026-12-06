@@ -170,7 +170,6 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Μια εφαρμογή που αγνοείται μπορεί να χρησιμοποιεί το μικρόφωνο χωρίς να αναβάλλει τα διαλείμματα. Η εξαίρεση δεν ισχύει για την κάμερα.";
 "Grace period after a hold" = "Περίοδος χάριτος μετά από αναβολή";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Όταν μια συνάντηση ή μια εφαρμογή στο προσκήνιο σταματά να αναβάλλει ένα διάλειμμα, το διάλειμμα περιμένει πριν ξεκινήσει.";
-"Grace period length" = "Διάρκεια περιόδου χάριτος";
 "Apps that hold breaks" = "Εφαρμογές που αναβάλλουν τα διαλείμματα";
 "A break that comes due waits while one of them is in front." = "Το προγραμματισμένο διάλειμμα περιμένει όσο μία από αυτές είναι στο προσκήνιο.";
 "Keep a history of breaks" = "Διατήρηση ιστορικού διαλειμμάτων";
@@ -203,6 +202,7 @@
 
 "%@, more information" = "%@, περισσότερες πληροφορίες";
 "Custom" = "Προσαρμογή";
+"Off" = "Απενεργοποιημένο";
 "%@, minutes" = "%@, λεπτά";
 "%@, seconds" = "%@, δευτερόλεπτα";
 "Day off" = "Ρεπό";

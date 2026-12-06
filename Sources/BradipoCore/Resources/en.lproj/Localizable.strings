@@ -211,7 +211,6 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera.";
 "Grace period after a hold" = "Grace period after a hold";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Once a meeting or an app in front stops holding a break, the break waits before it starts.";
-"Grace period length" = "Grace period length";
 "Apps that hold breaks" = "Apps that hold breaks";
 "A break that comes due waits while one of them is in front." = "A break that comes due waits while one of them is in front.";
 "Keep a history of breaks" = "Keep a history of breaks";
@@ -258,6 +257,8 @@
    it. */
 "%@, more information" = "%@, more information";
 "Custom" = "Custom";
+/* The item of the pop-up of the grace period's lengths that turns it off. */
+"Off" = "Off";
 /* The name of a setting, such as "Work interval", for VoiceOver to read with one of its fields. */
 "%@, minutes" = "%@, minutes";
 "%@, seconds" = "%@, seconds";

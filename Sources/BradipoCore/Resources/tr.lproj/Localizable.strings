@@ -170,7 +170,6 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Yok sayılan uygulamalar molaları bekletmeden mikrofonu kullanabilir. Bu istisna kamerayı kapsamaz.";
 "Grace period after a hold" = "Bekletme sonrası ek süre";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Bir toplantı veya ön plandaki bir uygulama molayı bekletmeyi bıraktığında, mola başlamadan önce bekler.";
-"Grace period length" = "Ek süre uzunluğu";
 "Apps that hold breaks" = "Molaları bekleten uygulamalar";
 "A break that comes due waits while one of them is in front." = "Mola zamanı geldiğinde bu uygulamalardan biri ön plandaysa mola bekler.";
 "Keep a history of breaks" = "Mola geçmişini sakla";
@@ -203,6 +202,7 @@
 
 "%@, more information" = "%@, daha fazla bilgi";
 "Custom" = "Özel";
+"Off" = "Kapalı";
 "%@, minutes" = "%@, dakika";
 "%@, seconds" = "%@, saniye";
 "Day off" = "Tatil günü";

@@ -38,9 +38,8 @@ enum DefaultsKey {
     static let deferBreaksDuringMeetings = "pauseDuringMeetings"
     static let cameraHoldsBreaks = "cameraHoldsBreaks"
     static let ignoredMeetingApps = "ignoredMeetingApps"
-    /// Whether a break that a meeting or an app in front held waits a while once neither holds it, and for how many
-    /// seconds.
-    static let gracePeriodEnabled = "gracePeriodEnabled"
+    /// How many seconds a break that a meeting or an app in front held waits once neither holds it. At 0, which
+    /// Settings shows as Off, it starts then.
     static let gracePeriodSeconds = "gracePeriodSeconds"
     /// The apps that hold a due break while they're in front, as names by identifier.
     static let appsHoldingBreaks = "appsHoldingBreaks"
@@ -79,7 +78,7 @@ enum DefaultsKey {
         breakStartScript: "", breakEndScript: "", breakStartShortcut: "", breakEndShortcut: "",
         breakStartShortcutName: "", breakEndShortcutName: "",
         deferBreaksDuringMeetings: true, cameraHoldsBreaks: true, ignoredMeetingApps: [:], appsHoldingBreaks: [:],
-        gracePeriodEnabled: false, gracePeriodSeconds: Int(BreakTimer.defaultGracePeriod),
+        gracePeriodSeconds: 0,
         menuBarCountdown: MenuBarCountdown.default.rawValue,
         keepBreakHistory: true,
     ]
@@ -114,8 +113,9 @@ enum DefaultsKey {
             case ignoredMeetingApps, appsHoldingBreaks: defaults.appNames(forKey: key)
             // A cached shortcut name only labels a chosen identifier, which already counts as a change.
             case breakStartShortcutName, breakEndShortcutName: ""
-            case workSeconds, breakSeconds, longBreakSeconds, snoozeSeconds, gracePeriodSeconds:
+            case workSeconds, breakSeconds, longBreakSeconds, snoozeSeconds:
                 ScheduleLimits.seconds(defaults.integer(forKey: key))
+            case gracePeriodSeconds: ScheduleLimits.seconds(defaults.integer(forKey: key), canBeOff: true)
             case shortBreaksBeforeLongBreak: ScheduleLimits.shortBreaks(defaults.integer(forKey: key))
             default:
                 if initial is Bool { defaults.bool(forKey: key) } else { defaults.string(forKey: key) ?? "" }

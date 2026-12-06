@@ -170,7 +170,6 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "这些 App 使用麦克风时不会暂缓休息。此例外不适用于摄像头。";
 "Grace period after a hold" = "暂缓后的宽限时间";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "会议或前台 App 不再暂缓休息后，休息仍会等待一段时间再开始。";
-"Grace period length" = "宽限时长";
 "Apps that hold breaks" = "暂缓休息的 App";
 "A break that comes due waits while one of them is in front." = "这些 App 中有一个位于前台时，已到时间的休息会暂缓开始。";
 "Keep a history of breaks" = "保留休息历史记录";
@@ -203,6 +202,7 @@
 
 "%@, more information" = "%@，更多信息";
 "Custom" = "自定义";
+"Off" = "关闭";
 "%@, minutes" = "%@，分";
 "%@, seconds" = "%@，秒";
 "Day off" = "休息日";

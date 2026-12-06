@@ -80,12 +80,8 @@ struct SettingRow: View {
                         readCandidates: MicrophoneMonitor.recordingApps)
             }
         case .gracePeriod:
-            SavedToggle(setting: setting, key: DefaultsKey.gracePeriodEnabled, apply: host.apply)
-        case .gracePeriodLength:
-            DependentRow(on: DefaultsKey.gracePeriodEnabled) {
-                DurationPicker(setting: setting, key: DefaultsKey.gracePeriodSeconds, presets: [5, 10, 20, 30, 60],
-                               apply: host.apply)
-            }
+            DurationPicker(setting: setting, key: DefaultsKey.gracePeriodSeconds, presets: [5, 10, 20, 30, 60],
+                           canBeOff: true, apply: host.apply)
         case .appsHoldingBreaks:
             // The apps that hold breaks, then the other open apps. An app inside another, such as Simulator inside
             // Xcode, is in front as itself, so choosing it on disk adds it.
@@ -606,12 +602,14 @@ private final class ShortcutLibrary {
 
 @MainActor private let shortcutLibrary = ShortcutLibrary()
 
-/// A pop-up of preset lengths, with fields beside it to type any other length.
+/// A pop-up of preset lengths, with fields beside it to type any other length. A length that can be off has an Off
+/// item first, which saves 0.
 private struct DurationPicker: View {
     /// Stands for the Custom item, since no length is negative.
     private static let custom = -1
     let setting: Setting
     let presets: [Int]
+    let canBeOff: Bool
     let apply: () -> Void
     @AppStorage private var saved: Int
     /// Shows the fields from choosing Custom until Return or leaving them saves the length in them. Choosing a preset
@@ -623,15 +621,19 @@ private struct DurationPicker: View {
     /// The text Return turned away, so the row says what to enter while the fields still show it.
     @ViewState private var rejected: DurationDraft?
     @FocusState private var focus: Field?
-    private var seconds: Int { ScheduleLimits.seconds(saved) }
-    /// The presets, with a saved length that isn't one among them, so the pop-up shows what's saved.
-    private var lengths: [Int] { presets.contains(seconds) ? presets : (presets + [seconds]).sorted() }
+    private var seconds: Int { ScheduleLimits.seconds(saved, canBeOff: canBeOff) }
+    /// The presets, with a saved length that isn't one among them, so the pop-up shows what's saved. Off, at 0, has
+    /// an item of its own.
+    private var lengths: [Int] {
+        seconds == 0 || presets.contains(seconds) ? presets : (presets + [seconds]).sorted()
+    }
 
     private enum Field { case minutes, seconds }
 
-    init(setting: Setting, key: String, presets: [Int], apply: @escaping () -> Void) {
+    init(setting: Setting, key: String, presets: [Int], canBeOff: Bool = false, apply: @escaping () -> Void) {
         self.setting = setting
         self.presets = presets
+        self.canBeOff = canBeOff
         self.apply = apply
         _saved = AppStorage(wrappedValue: 0, key)
     }
@@ -655,6 +657,10 @@ private struct DurationPicker: View {
                     .onExitCommand { isEditing = false }
                 }
                 Picker(setting.title(), selection: Binding { isEditing ? Self.custom : seconds } set: { choose($0) }) {
+                    if canBeOff {
+                        Text(String(bradipo: "Off")).tag(0)
+                        Divider()
+                    }
                     ForEach(lengths, id: \.self) { Text(DurationDraft.title($0)).tag($0) }
                     Divider()
                     Text(String(bradipo: "Custom")).tag(Self.custom)

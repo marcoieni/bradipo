@@ -170,7 +170,6 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "O aplicație ignorată poate folosi microfonul fără a amâna pauzele. Excepția nu se aplică și camerei.";
 "Grace period after a hold" = "Perioadă de grație după amânare";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Când o întâlnire sau o aplicație din prim-plan nu mai amână o pauză, pauza așteaptă înainte să înceapă.";
-"Grace period length" = "Durata perioadei de grație";
 "Apps that hold breaks" = "Aplicații care amână pauzele";
 "A break that comes due waits while one of them is in front." = "Pauza programată așteaptă cât timp una dintre ele este în prim-plan.";
 "Keep a history of breaks" = "Păstrează un istoric al pauzelor";
@@ -203,6 +202,7 @@
 
 "%@, more information" = "%@, mai multe informații";
 "Custom" = "Personalizat";
+"Off" = "Dezactivat";
 "%@, minutes" = "%@, minute";
 "%@, seconds" = "%@, secunde";
 "Day off" = "Zi liberă";

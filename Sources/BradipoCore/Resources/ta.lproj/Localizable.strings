@@ -170,7 +170,6 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "இந்தச் செயலிகள் மைக்ரோஃபோனைப் பயன்படுத்தினாலும் இடைவேளைகள் தள்ளிப்போகாது. இந்த விலக்கு கேமராவுக்குப் பொருந்தாது.";
 "Grace period after a hold" = "ஒத்திவைப்புக்குப் பின் சலுகை நேரம்";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "சந்திப்போ முன்புலத்தில் உள்ள செயலியோ இடைவேளையை ஒத்திவைப்பதை நிறுத்தியதும், இடைவேளை தொடங்கும் முன் காத்திருக்கும்.";
-"Grace period length" = "சலுகை நேரத்தின் அளவு";
 "Apps that hold breaks" = "இடைவேளைகளைத் தள்ளிப்போடும் செயலிகள்";
 "A break that comes due waits while one of them is in front." = "இந்தச் செயலிகளில் ஒன்று முன்புலத்தில் இருந்தால் இடைவேளைக்கான நேரம் வந்தாலும் அது காத்திருக்கும்.";
 "Keep a history of breaks" = "இடைவேளை வரலாற்றைச் சேமி";
@@ -203,6 +202,7 @@
 
 "%@, more information" = "%@, கூடுதல் தகவல்";
 "Custom" = "விருப்ப அளவு";
+"Off" = "ஆஃப்";
 "%@, minutes" = "%@, நிமிடங்கள்";
 "%@, seconds" = "%@, விநாடிகள்";
 "Day off" = "விடுமுறை";

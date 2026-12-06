@@ -170,7 +170,6 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "ಈ ಆ್ಯಪ್‌ಗಳು ಮೈಕ್ರೊಫೋನ್ ಬಳಸಿದರೂ ವಿರಾಮ ಮುಂದೂಡುವುದಿಲ್ಲ. ಈ ವಿನಾಯಿತಿ ಕ್ಯಾಮರಾಗೆ ಅನ್ವಯಿಸುವುದಿಲ್ಲ.";
 "Grace period after a hold" = "ಮುಂದೂಡಿಕೆಯ ನಂತರದ ಹೆಚ್ಚುವರಿ ಸಮಯ";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "ಸಭೆ ಅಥವಾ ಮುನ್ನೆಲೆಯಲ್ಲಿರುವ ಆ್ಯಪ್ ವಿರಾಮವನ್ನು ಮುಂದೂಡುವುದನ್ನು ನಿಲ್ಲಿಸಿದಾಗ, ವಿರಾಮ ಪ್ರಾರಂಭವಾಗುವ ಮೊದಲು ಕಾಯುತ್ತದೆ.";
-"Grace period length" = "ಹೆಚ್ಚುವರಿ ಸಮಯದ ಅವಧಿ";
 "Apps that hold breaks" = "ವಿರಾಮವನ್ನು ಮುಂದೂಡುವ ಆ್ಯಪ್‌ಗಳು";
 "A break that comes due waits while one of them is in front." = "ವಿರಾಮದ ಸಮಯ ಬಂದಾಗ ಇವುಗಳಲ್ಲಿ ಯಾವುದಾದರೂ ಒಂದು ಮುನ್ನೆಲೆಯಲ್ಲಿದ್ದರೆ ವಿರಾಮ ಕಾಯುತ್ತದೆ.";
 "Keep a history of breaks" = "ವಿರಾಮಗಳ ಇತಿಹಾಸ ಉಳಿಸಿ";
@@ -203,6 +202,7 @@
 
 "%@, more information" = "%@, ಹೆಚ್ಚಿನ ಮಾಹಿತಿ";
 "Custom" = "ಕಸ್ಟಮ್";
+"Off" = "ಆಫ್";
 "%@, minutes" = "%@, ನಿಮಿಷಗಳು";
 "%@, seconds" = "%@, ಸೆಕೆಂಡುಗಳು";
 "Day off" = "ರಜಾದಿನ";

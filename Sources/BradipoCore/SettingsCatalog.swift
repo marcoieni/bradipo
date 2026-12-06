@@ -34,7 +34,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
         case .automation: [[.startScript, .endScript], [.startShortcut, .endShortcut]]
         // The grace period follows the apps in front that hold breaks too, so it doesn't depend on the meetings'
         // switch.
-        case .meetings: [[.deferDuringMeetings, .cameraHoldsBreaks], [.ignoredApps], [.gracePeriod, .gracePeriodLength]]
+        case .meetings: [[.deferDuringMeetings, .cameraHoldsBreaks], [.ignoredApps], [.gracePeriod]]
         case .apps: [[.appsHoldingBreaks]]
         case .history: [[.keepHistory], [.recentDays], [.clearHistory]]
         case .general: [[.launchAtLogin], [.menuBarCountdown], [.version, .updates, .sourceCode], [.restoreDefaults]]
@@ -49,7 +49,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     case showBanner, bannerPlacement, shortBreakPhrases, longBreakPhrases, accentColor, glowIntensity, screenSharing
     case startSound, endSound
     case startScript, endScript, startShortcut, endShortcut
-    case deferDuringMeetings, cameraHoldsBreaks, ignoredApps, gracePeriod, gracePeriodLength
+    case deferDuringMeetings, cameraHoldsBreaks, ignoredApps, gracePeriod
     case appsHoldingBreaks
     case keepHistory, recentDays, clearHistory
     case launchAtLogin, menuBarCountdown, version, updates, sourceCode, restoreDefaults
@@ -82,7 +82,6 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .cameraHoldsBreaks: "Camera holds breaks"
         case .ignoredApps: "Ignored apps"
         case .gracePeriod: "Grace period after a hold"
-        case .gracePeriodLength: "Grace period length"
         case .appsHoldingBreaks: "Apps that hold breaks"
         case .keepHistory: "Keep a history of breaks"
         // As many days as `BreakHistory.dayCount`.
@@ -125,10 +124,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .cameraHoldsBreaks: ["Desk View", "Virtual camera", "Webcam", "Microphone only"]
         // What ignoring covers, and what the button says.
         case .ignoredApps: ["Microphone", "Add App…"]
-        // What the break does once the hold ends, and the sections of the meetings and the apps in front that it
-        // follows, since a search doesn't look in the title of a setting's section.
-        case .gracePeriod: ["Delay", "Wait", "Meetings", "Apps"]
-        case .gracePeriodLength: ["Delay", "Wait", "Custom", "Meetings", "Apps"]
+        // What the break does once the hold ends, Custom as for the other lengths, and the sections of the meetings and
+        // the apps in front that it follows, since a search doesn't look in the title of a setting's section.
+        case .gracePeriod: ["Delay", "Wait", "Custom", "Meetings", "Apps"]
         // What such an app is likely to be, where it holds breaks, and what the button says.
         case .appsHoldingBreaks: ["Games", "In front", "Add App…"]
         // What else someone might call a list of their breaks by day.

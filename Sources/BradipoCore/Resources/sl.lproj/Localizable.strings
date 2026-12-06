@@ -170,7 +170,6 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Prezrta aplikacija lahko uporablja mikrofon brez odloga odmorov. Izjema ne velja za kamero.";
 "Grace period after a hold" = "Čakalni čas po odlogu";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Ko sestanek ali aplikacija v ospredju neha odlagati odmor, odmor pred začetkom počaka.";
-"Grace period length" = "Trajanje čakalnega časa";
 "Apps that hold breaks" = "Aplikacije, ki preložijo odmore";
 "A break that comes due waits while one of them is in front." = "Odmor počaka, dokler je katera od njih v ospredju.";
 "Keep a history of breaks" = "Vodi zgodovino odmorov";
@@ -203,6 +202,7 @@
 
 "%@, more information" = "%@, več informacij";
 "Custom" = "Po meri";
+"Off" = "Izklopljeno";
 "%@, minutes" = "%@, minute";
 "%@, seconds" = "%@, sekunde";
 "Day off" = "Prost dan";

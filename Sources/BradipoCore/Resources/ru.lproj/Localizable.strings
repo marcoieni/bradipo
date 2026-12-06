@@ -170,7 +170,6 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Эти приложения могут использовать микрофон, не откладывая перерывы. Исключение не распространяется на камеру.";
 "Grace period after a hold" = "Ожидание после отсрочки";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Когда встреча или приложение на переднем плане перестаёт откладывать перерыв, перерыв ещё ждёт, прежде чем начаться.";
-"Grace period length" = "Длительность ожидания";
 "Apps that hold breaks" = "Приложения, откладывающие перерывы";
 "A break that comes due waits while one of them is in front." = "Запланированный перерыв подождёт, пока одно из этих приложений на переднем плане.";
 "Keep a history of breaks" = "Вести историю перерывов";
@@ -203,6 +202,7 @@
 
 "%@, more information" = "%@, подробнее";
 "Custom" = "Своя длительность";
+"Off" = "Выкл.";
 "%@, minutes" = "%@, минуты";
 "%@, seconds" = "%@, секунды";
 "Day off" = "Выходной";

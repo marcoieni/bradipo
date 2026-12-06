@@ -442,7 +442,7 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 @Test func aGracePeriodTurnedOnWhileACallHoldsTheBreakAppliesOnceTheCallEnds() {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 20, activity: .meeting)
-    // 7 seconds, not the 10 that Settings starts with, so that the break waits for the length set, not the default.
+    // Settings turns the grace period on, at 7 seconds, while the call holds the break.
     timer.configure(workDuration: 20, breakDuration: 5, gracePeriod: 7, at: 25)
     #expect(timer.tick(at: 30, activity: .active) == nil)
     // The call ended at 30, so the break still waits a second before 37, and starts then.
