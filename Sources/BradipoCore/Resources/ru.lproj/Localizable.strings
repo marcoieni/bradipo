@@ -44,6 +44,8 @@
 "Snooze Short Break For" = "Отложить короткий перерыв на";
 "Snooze Long Break For" = "Отложить длинный перерыв на";
 "Restart Timer" = "Перезапустить таймер";
+"Add a minute" = "Добавить минуту";
+"Remove a minute" = "Убавить минуту";
 "Settings…" = "Настройки…";
 "Quit bradipo" = "Завершить bradipo";
 "Starting…" = "Запуск…";

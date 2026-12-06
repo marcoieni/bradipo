@@ -22,12 +22,16 @@ final class BreakOverlay: NSObject {
     private let onEndBreak: () -> Void
     /// Snoozes the break for a length, or for the snooze length set if it's given none.
     private let onSnoozeBreak: (TimeInterval?) -> Void
+    /// Adds seconds to the break, or takes them from it if they're negative.
+    private let onMoveCountdown: (TimeInterval) -> Void
     /// The menu of snooze lengths while it's open, so that it closes with the banner it opened from.
     private var snoozeMenu: NSMenu?
 
-    init(onEndBreak: @escaping () -> Void, onSnoozeBreak: @escaping (TimeInterval?) -> Void) {
+    init(onEndBreak: @escaping () -> Void, onSnoozeBreak: @escaping (TimeInterval?) -> Void,
+         onMoveCountdown: @escaping (TimeInterval) -> Void) {
         self.onEndBreak = onEndBreak
         self.onSnoozeBreak = onSnoozeBreak
+        self.onMoveCountdown = onMoveCountdown
         super.init()
         NotificationCenter.default.addObserver(
             self,
@@ -177,6 +181,8 @@ final class BreakOverlay: NSObject {
         switch button {
         case .stop: onEndBreak()
         case .snooze: onSnoozeBreak(nil)
+        case .removeMinute, .addMinute:
+            if let step = button.countdownStep { onMoveCountdown(step) }
         // Return the click to macOS before entering menu tracking. While an alert or a file chooser waits for an
         // answer, the run loop runs only the modal panel mode. Queued in the default mode alone, the menu would open
         // by itself once the window is answered.
@@ -217,7 +223,8 @@ final class BreakOverlay: NSObject {
 
     private func makeBanner(on screen: NSScreen, countdown: BreakCountdown) -> ReminderPanel {
         let card = CardHostingView(rootView: BreakCard(countdown: countdown, pointer: CardPointer(),
-                                                       onEndBreak: onEndBreak, onSnoozeBreak: onSnoozeBreak))
+                                                       onEndBreak: onEndBreak, onSnoozeBreak: onSnoozeBreak,
+                                                       onMoveCountdown: onMoveCountdown))
         card.onClick = { [weak self, weak card] button in
             if let card { self?.clicked(button, on: card) }
         }
@@ -602,6 +609,7 @@ private struct BreakCard: View {
     let pointer: CardPointer
     let onEndBreak: () -> Void
     let onSnoozeBreak: (TimeInterval?) -> Void
+    let onMoveCountdown: (TimeInterval) -> Void
     var naturalSize: CGSize?
 
     private static let sloth = NSImage(named: "Sloth.svg")
@@ -689,11 +697,17 @@ private struct BreakCard: View {
             Rectangle()
                 .fill(accent.divider.opacity(0.40))
                 .frame(width: scale, height: 18 * scale)
-            Text(verbatim: countdown.timer.formattedBreakTime)
-                .font(.system(size: 14 * scale, weight: .medium, design: .monospaced))
-                .foregroundStyle(accent.countdown)
-                .fixedSize()
-                .accessibilityRepresentation { Text(verbatim: spokenValue) }
+            // Adding minutes can take a break under 10:00 past it, which takes another digit. The banner is measured
+            // once, so it keeps room for one from the start, beside the divider, and the buttons don't shrink or move
+            // as the digit comes.
+            ZStack(alignment: .trailing) {
+                Text(verbatim: "00:00").hidden()
+                Text(verbatim: countdown.timer.formattedBreakTime)
+            }
+            .font(.system(size: 14 * scale, weight: .medium, design: .monospaced))
+            .foregroundStyle(accent.countdown)
+            .fixedSize()
+            .accessibilityRepresentation { Text(verbatim: spokenValue) }
         }
         .padding(.leading, (Self.sloth == nil ? 20 : 8) * scale)
         .padding(.trailing, 20 * scale)
@@ -708,7 +722,7 @@ private struct BreakCard: View {
         let stop = String(bradipo: "Stop")
         let end = timer.breakKind == .short ? String(bradipo: "End short break") : String(bradipo: "End long break")
         return HStack(spacing: 6 * scale) {
-            HStack(spacing: 0) {
+            capsule(scale: scale) {
                 button(.snooze, scale: scale) {
                     HStack(spacing: 6 * scale) {
                         Image(systemName: "zzz").font(.system(size: 11 * scale, weight: .bold))
@@ -719,8 +733,7 @@ private struct BreakCard: View {
                 }
                 // The arrow's menu is for another length than the button's own, so it needs one to offer.
                 if countdown.timer.hasSnoozeChoice {
-                    Rectangle().fill(cream.opacity(increasesContrast ? 1 : 0.17))
-                        .frame(width: scale, height: 34 * scale)
+                    capsuleDivider(scale: scale)
                     button(.snoozeFor, scale: scale) {
                         Image(systemName: "chevron.down").font(.system(size: 10 * scale, weight: .bold))
                             .padding(.leading, 8 * scale)
@@ -729,11 +742,6 @@ private struct BreakCard: View {
                     .help(String(bradipo: "Snooze for another length"))
                 }
             }
-            .background(cream.opacity(0.11))
-            .clipShape(Capsule())
-            // With Increase Contrast, the edges are solid cream, as faint ones don't stand out from the banner.
-            .overlay { if increasesContrast { Capsule().strokeBorder(cream, lineWidth: scale) } }
-            .opacity(pointer.state.isOver ? 1 : 0)
             // Expose the controls even with the pointer away, when the phrase is visible in their place.
             .accessibilityRepresentation {
                 Button(spokenSnooze) { onSnoozeBreak(nil) }
@@ -755,10 +763,78 @@ private struct BreakCard: View {
                     Button(end, action: onEndBreak)
                         .accessibilityInputLabels([Text(verbatim: stop), Text(verbatim: end)])
                 }
+            // After Stop, as the two halves of one capsule like Snooze and its arrow.
+            capsule(scale: scale) {
+                minuteButton(.removeMinute, scale: scale)
+                capsuleDivider(scale: scale)
+                minuteButton(.addMinute, scale: scale)
+            }
+            // Like Snooze and Stop, they're there for VoiceOver with the pointer away too. They're laid out as they're
+            // drawn, so that VoiceOver outlines each where it is.
+            .accessibilityRepresentation {
+                HStack(spacing: scale) {
+                    spokenMinuteButton(.removeMinute, scale: scale)
+                    spokenMinuteButton(.addMinute, scale: scale)
+                }
+            }
         }
         .font(.system(size: 13 * scale, weight: .semibold, design: .rounded))
         .lineLimit(1)
         .minimumScaleFactor(0.75)
+    }
+
+    /// Buttons that are the halves of one control, on the capsule they share. Like every button, it shows once the
+    /// pointer has moved onto the banner.
+    private func capsule(scale: CGFloat, @ViewBuilder halves: () -> some View) -> some View {
+        HStack(spacing: 0, content: halves)
+            .background(cream.opacity(0.11))
+            .clipShape(Capsule())
+            // With Increase Contrast, the edges are solid cream, as faint ones don't stand out from the banner.
+            .overlay { if increasesContrast { Capsule().strokeBorder(cream, lineWidth: scale) } }
+            .opacity(pointer.state.isOver ? 1 : 0)
+    }
+
+    /// The hairline between the two halves of a capsule.
+    private func capsuleDivider(scale: CGFloat) -> some View {
+        Rectangle().fill(cream.opacity(increasesContrast ? 1 : 0.17))
+            .frame(width: scale, height: 34 * scale)
+    }
+
+    /// The button that takes a minute from the break, or the one that adds a minute to it. It's dimmed while the timer
+    /// won't move the countdown its way, such as with a minute or less left to take from.
+    @ViewBuilder
+    private func minuteButton(_ button: BreakCardPointer.Button, scale: CGFloat) -> some View {
+        if let step = button.countdownStep {
+            self.button(button, scale: scale, isEnabled: countdown.timer.canMoveCountdown(by: step)) {
+                minuteSymbol(step, scale: scale)
+            }
+            .help(minuteTitle(step))
+        }
+    }
+
+    /// A minute button as VoiceOver reads and presses it, as large as it's drawn.
+    @ViewBuilder
+    private func spokenMinuteButton(_ button: BreakCardPointer.Button, scale: CGFloat) -> some View {
+        if let step = button.countdownStep {
+            Button { onMoveCountdown(step) } label: {
+                minuteSymbol(step, scale: scale)
+                    .frame(height: 34 * scale)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(minuteTitle(step))
+            .disabled(!countdown.timer.canMoveCountdown(by: step))
+        }
+    }
+
+    /// The minus or the plus on the button that moves the countdown by `step`, as wide as the button.
+    private func minuteSymbol(_ step: TimeInterval, scale: CGFloat) -> some View {
+        Image(systemName: step > 0 ? "plus" : "minus").font(.system(size: 11 * scale, weight: .bold))
+            .padding(.horizontal, 11 * scale)
+    }
+
+    private func minuteTitle(_ step: TimeInterval) -> String {
+        step > 0 ? String(bradipo: "Add a minute") : String(bradipo: "Remove a minute")
     }
 
     private func snoozeDescription(_ length: TimeInterval) -> String {
@@ -772,13 +848,22 @@ private struct BreakCard: View {
     /// banner, and finds the button at one by these frames.
     ///
     /// The button at the pointer turns cream with a dark label, and dims a little while pressed. Keeping the label
-    /// cream would make it hard to read as the button lights up.
-    private func button(_ button: BreakCardPointer.Button, scale: CGFloat,
+    /// cream would make it hard to read as the button lights up. A button that isn't enabled has a faint label and
+    /// doesn't light up.
+    private func button(_ button: BreakCardPointer.Button, scale: CGFloat, isEnabled: Bool = true,
                         @ViewBuilder label: () -> some View) -> some View {
-        let highlight = pointer.state.pressed == button ? 0.8 : pointer.state.hovered == button ? 1 : 0
+        let highlight: Double = if !isEnabled {
+            0
+        } else if pointer.state.pressed == button {
+            0.8
+        } else if pointer.state.hovered == button {
+            1
+        } else {
+            0
+        }
         return label()
             .frame(height: 34 * scale)
-            .foregroundStyle(highlight > 0 ? accent.background : cream)
+            .foregroundStyle(highlight > 0 ? accent.background : cream.opacity(isEnabled ? 1 : 0.35))
             .background(cream.opacity(highlight), in: Rectangle())
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.space)) } action: {
                 pointer.frames[button] = $0

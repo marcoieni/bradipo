@@ -44,6 +44,8 @@
 "Snooze Short Break For" = "Αναβολή σύντομου διαλείμματος για";
 "Snooze Long Break For" = "Αναβολή μεγάλου διαλείμματος για";
 "Restart Timer" = "Επανεκκίνηση χρονομέτρου";
+"Add a minute" = "Προσθήκη ενός λεπτού";
+"Remove a minute" = "Αφαίρεση ενός λεπτού";
 "Settings…" = "Ρυθμίσεις…";
 "Quit bradipo" = "Τερματισμός bradipo";
 "Starting…" = "Εκκίνηση…";

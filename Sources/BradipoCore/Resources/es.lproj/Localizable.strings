@@ -44,6 +44,8 @@
 "Snooze Short Break For" = "Posponer pausa corta durante";
 "Snooze Long Break For" = "Posponer pausa larga durante";
 "Restart Timer" = "Reiniciar temporizador";
+"Add a minute" = "Añadir un minuto";
+"Remove a minute" = "Quitar un minuto";
 "Settings…" = "Ajustes…";
 "Quit bradipo" = "Salir de bradipo";
 "Starting…" = "Iniciando…";

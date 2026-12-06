@@ -44,6 +44,8 @@
 "Snooze Short Break For" = "짧은 휴식을 미룰 시간";
 "Snooze Long Break For" = "긴 휴식을 미룰 시간";
 "Restart Timer" = "타이머 다시 시작";
+"Add a minute" = "1분 늘리기";
+"Remove a minute" = "1분 줄이기";
 "Settings…" = "설정…";
 "Quit bradipo" = "bradipo 종료";
 "Starting…" = "시작 중…";

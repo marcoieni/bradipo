@@ -9,7 +9,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let menu = NSMenu()
     private var isOpeningOrTrackingMenu = false
     private lazy var timerHeader = TimerMenuHeader(target: self, togglePause: #selector(togglePause),
-                                                    restart: #selector(restartTimer))
+                                                    restart: #selector(restartTimer), addMinute: #selector(addMinute),
+                                                    removeMinute: #selector(removeMinute))
     private let takeBreak = NSMenuItem()
     /// Shown during a break.
     private let snooze = NSMenuItem(title: "", action: #selector(snoozeBreak(_:)), keyEquivalent: "")
@@ -32,7 +33,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     ))
     private lazy var login = LoginItem()
     private lazy var overlay = BreakOverlay(onEndBreak: { [weak self] in self?.endBreak() },
-                                            onSnoozeBreak: { [weak self] in self?.snoozeBreak(for: $0) })
+                                            onSnoozeBreak: { [weak self] in self?.snoozeBreak(for: $0) },
+                                            onMoveCountdown: { [weak self] in self?.moveCountdown(by: $0) })
     private let activity = ActivityMonitor()
     private var timer: Timer?
     /// Ticks as VoiceOver starts or stops, which decides whether a countdown with the sloth in its place ticks every
@@ -620,6 +622,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func restartTimer() {
         clock.restart(at: now)
         tick()
+    }
+
+    @objc private func addMinute() {
+        moveCountdown(by: BreakTimer.countdownStep)
+    }
+
+    @objc private func removeMinute() {
+        moveCountdown(by: -BreakTimer.countdownStep)
+    }
+
+    /// Adds `seconds` to the countdown, or takes them from it if they're negative, as the − and + buttons in the menu
+    /// and on the banner ask. The timer turns down a move that it no longer offers, such as taking a minute once less
+    /// than one is left, or lengthening a break that has run out, which the tick then finishes as usual.
+    private func moveCountdown(by seconds: TimeInterval) {
+        let phase = clock.phase
+        let moved = clock.moveCountdown(by: seconds, at: now)
+        tick()
+        // A move can leave a break a fraction of a second, which the tick then ends. VoiceOver announces that instead.
+        guard moved, clock.phase == phase else { return }
+        // Pressing a button says nothing of what it did, so VoiceOver reads the new time. Each press's time cuts off
+        // the last one's, rather than queueing behind it.
+        NSAccessibility.post(element: NSApplication.shared, notification: .announcementRequested, userInfo: [
+            .announcement: clock.spokenRemainingTime(),
+            .priority: NSAccessibilityPriorityLevel.high.rawValue,
+        ])
     }
 
     /// The timer turns a stop down for a break that has run out, which the tick then finishes as usual.

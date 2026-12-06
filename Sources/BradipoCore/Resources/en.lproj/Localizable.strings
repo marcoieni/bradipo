@@ -63,6 +63,9 @@
 "Snooze Short Break For" = "Snooze Short Break For";
 "Snooze Long Break For" = "Snooze Long Break For";
 "Restart Timer" = "Restart Timer";
+/* The − and + buttons, in the menu and on the banner, that add a minute to the countdown or take one from it. */
+"Add a minute" = "Add a minute";
+"Remove a minute" = "Remove a minute";
 "Settings…" = "Settings…";
 "Quit bradipo" = "Quit bradipo";
 /* The tooltip and VoiceOver status during the startup animation, before saved reminders are restored. */

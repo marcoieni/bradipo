@@ -1,9 +1,13 @@
 /// What the timer makes of a saved number, which a preference edited by hand can put out of range.
 /// Settings shows the same value the timer runs with.
 public enum ScheduleLimits {
+    /// The longest a work interval, a break or a snooze can be, 99:59, so that the countdown shows two digits of
+    /// minutes at most.
+    public static let longestSeconds = 5999
+
     /// A work interval, a break length or the snooze length in seconds, from 0:01 to 99:59.
     public static func seconds(_ saved: Int) -> Int {
-        min(5999, max(1, saved))
+        min(longestSeconds, max(1, saved))
     }
 
     public static func shortBreaks(_ saved: Int) -> Int {

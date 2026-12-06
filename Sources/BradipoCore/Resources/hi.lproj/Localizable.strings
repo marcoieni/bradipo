@@ -44,6 +44,8 @@
 "Snooze Short Break For" = "छोटा ब्रेक इतने समय के लिए टालें";
 "Snooze Long Break For" = "लंबा ब्रेक इतने समय के लिए टालें";
 "Restart Timer" = "टाइमर फिर शुरू करें";
+"Add a minute" = "एक मिनट जोड़ें";
+"Remove a minute" = "एक मिनट घटाएँ";
 "Settings…" = "सेटिंग…";
 "Quit bradipo" = "bradipo बंद करें";
 "Starting…" = "शुरू हो रहा है…";
