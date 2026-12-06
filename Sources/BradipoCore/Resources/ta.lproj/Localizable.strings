@@ -169,6 +169,8 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "மெய்நிகர் கேமரா அல்லது மேசைக் காட்சி கேமராவை நாள் முழுவதும் இயக்கத்தில் வைத்திருந்தால் இதை அணைக்கவும்.";
 "Ignored apps" = "புறக்கணிக்கப்படும் செயலிகள்";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "இந்தச் செயலிகள் மைக்ரோஃபோனைப் பயன்படுத்தினாலும் இடைவேளைகள் தள்ளிப்போகாது. இந்த விலக்கு கேமராவுக்குப் பொருந்தாது.";
+"Grace period after a hold" = "ஒத்திவைப்புக்குப் பின் சலுகை நேரம்";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "சந்திப்போ முன்புலத்தில் உள்ள செயலியோ இடைவேளையை ஒத்திவைப்பதை நிறுத்தியதும், இடைவேளை தொடங்கும் முன் காத்திருக்கும்.";
 "Apps that hold breaks" = "இடைவேளைகளைத் தள்ளிப்போடும் செயலிகள்";
 "A break that comes due waits while one of them is in front." = "இந்தச் செயலிகளில் ஒன்று முன்புலத்தில் இருந்தால் இடைவேளைக்கான நேரம் வந்தாலும் அது காத்திருக்கும்.";
 "Keep a history of breaks" = "இடைவேளை வரலாற்றைச் சேமி";
@@ -193,6 +195,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "கோப்பு இயக்கக்கூடியதாக இருக்க வேண்டும்; ஸ்கிரிப்ட் அதன் இன்டர்ப்ரெட்டரைக் குறிப்பிடும் வரியுடன் தொடங்க வேண்டும், எடுத்துக்காட்டாக `#!/bin/sh`. அதற்கு இரண்டு சூழல் மாறிகள் கிடைக்கும்: `BRADIPO_EVENT` என்பது `break-start` அல்லது `break-end`, `BRADIPO_BREAK` என்பது `short` அல்லது `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "குறுக்குவழிக்கு உள்ளீடாக ஒரு டிக்ஷனரி கிடைக்கும்: `event` என்பது `break-start` அல்லது `break-end`, `break` என்பது `short` அல்லது `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "சில செயலிகள் macOS-இன் பகிரப்பட்ட சேவை வழியாகப் பதிவு செய்கின்றன; எடுத்துக்காட்டாக Safari `com.apple.WebKit.GPU` வழியாகப் பதிவு செய்கிறது. அத்தகைய செயலியைப் புறக்கணிக்க, அந்தச் செயலி மைக்ரோஃபோனைப் பயன்படுத்தும்போது அந்தச் சேவையை இங்கே இயக்கவும். அப்போது அந்தச் சேவை வழியாகப் பதிவு செய்யும் எல்லாச் செயலிகளும் புறக்கணிக்கப்படும்.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "சலுகை நேரத்தில் சந்திப்போ முன்புலத்தில் உள்ள செயலியோ மீண்டும் இடைவேளையை ஒத்திவைத்தால், ஒத்திவைப்பு முடிந்ததும் சலுகை நேரம் மீண்டும் முதலிலிருந்து தொடங்கும்.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Dock-இல் ஐகான் உள்ள செயலி மட்டுமே முன்புலத்தில் இருக்க முடியும். மெனு பட்டைச் செயலி அல்லது Raycast லாஞ்சர் போன்று அங்கே ஐகான் இல்லாத செயலி, இங்கே சேர்த்தாலும் இடைவேளைகளை ஒருபோதும் தள்ளிப்போடாது.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "நீங்கள் ஓய்வெடுத்தீர்களா என்பதை bradipo-வால் அறிய முடியாது, அதனால் ஒவ்வொரு இடைவேளையும் எப்படி முடிந்தது என்பதை மட்டுமே வரலாறு காட்டும்: அது முழு நேரமும் நீடித்தது, நீங்கள் அதை முடித்தீர்கள் அல்லது ஒத்திவைத்தீர்கள், அல்லது திரையைப் பூட்டுவது போல நீங்கள் விலகியிருந்ததால் அது முடிந்தது. ஒத்திவைத்த இடைவேளை தனி இடைவேளையாக மீண்டும் வரும். அடுத்தது நீண்ட இடைவேளையாக இருந்தால், நீங்கள் விலகியிருந்த நேரம் நீண்ட இடைவேளையாகக் கணக்கிடப்படலாம்.";
 
@@ -200,6 +203,7 @@
 
 "%@, more information" = "%@, கூடுதல் தகவல்";
 "Custom" = "விருப்ப அளவு";
+"Off" = "ஆஃப்";
 "%@, minutes" = "%@, நிமிடங்கள்";
 "%@, seconds" = "%@, விநாடிகள்";
 "Day off" = "விடுமுறை";
@@ -286,6 +290,7 @@
 "Virtual camera" = "மெய்நிகர் கேமரா";
 "Webcam" = "வலைக்கேமரா";
 "Microphone only" = "மைக்ரோஃபோன் மட்டும்";
+"Wait" = "காத்திரு";
 "Games" = "விளையாட்டுகள்";
 "In front" = "முன்புலத்தில்";
 "Icon" = "சின்னம்";

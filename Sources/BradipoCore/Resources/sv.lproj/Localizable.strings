@@ -169,6 +169,8 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Stäng av om en virtuell kamera eller Bordsvisning håller kameran på hela dagen.";
 "Ignored apps" = "Undantagna appar";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "En undantagen app kan använda mikrofonen utan att skjuta upp pauser. Undantaget gäller inte kameran.";
+"Grace period after a hold" = "Väntetid efter uppskov";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "När ett möte eller en app i förgrunden slutar skjuta upp en paus väntar pausen innan den börjar.";
 "Apps that hold breaks" = "Appar som skjuter upp pauser";
 "A break that comes due waits while one of them is in front." = "En paus som ska börja väntar medan någon av dem är i förgrunden.";
 "Keep a history of breaks" = "Spara historik över pauser";
@@ -193,6 +195,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Filen måste vara körbar, och ett skript måste börja med en rad som anger dess tolk, till exempel `#!/bin/sh`. Det får två miljövariabler: `BRADIPO_EVENT` är `break-start` eller `break-end`, och `BRADIPO_BREAK` är `short` eller `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Genvägen får en ordbok som inmatning: `event` är `break-start` eller `break-end`, och `break` är `short` eller `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Vissa appar spelar in via en delad macOS-tjänst, som Safari gör via `com.apple.WebKit.GPU`. Om du vill undanta en sådan app slår du på tjänsten här medan appen använder mikrofonen. Då undantas alla appar som spelar in via tjänsten.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "Om ett möte eller en app i förgrunden skjuter upp pausen igen under väntetiden börjar väntetiden om när uppskovet tar slut.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Bara en app med en symbol i Dock kan vara i förgrunden. En app utan symbol där, till exempel en menyradsapp eller appstartaren Raycast, skjuter aldrig upp pauser, även om du lägger till den här.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo kan inte veta om du har vilat, så historiken visar bara hur varje paus slutade: den varade hela tiden ut, du avslutade eller sköt upp den, eller så tog den slut medan du var borta, till exempel för att du låste skärmen. En uppskjuten paus kommer tillbaka som en egen paus. När den långa pausen står på tur kan frånvaron räknas som den långa pausen.";
 
@@ -200,6 +203,7 @@
 
 "%@, more information" = "%@, mer information";
 "Custom" = "Anpassad";
+"Off" = "Av";
 "%@, minutes" = "%@, minuter";
 "%@, seconds" = "%@, sekunder";
 "Day off" = "Ledig dag";
@@ -286,6 +290,7 @@
 "Virtual camera" = "Virtuell kamera";
 "Webcam" = "Webbkamera";
 "Microphone only" = "Endast mikrofon";
+"Wait" = "Vänta";
 "Games" = "Spel";
 "In front" = "I förgrunden";
 "Icon" = "Symbol";

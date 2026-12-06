@@ -78,6 +78,9 @@ struct SettingRow: View {
                         addedBundle: NamedApp.outermostAppBundlePath(of:),
                         readCandidates: MicrophoneMonitor.recordingApps)
             }
+        case .gracePeriod:
+            DurationPicker(setting: setting, key: DefaultsKey.gracePeriodSeconds, presets: [5, 10, 20, 30, 60],
+                           canBeOff: true, apply: host.apply)
         case .appsHoldingBreaks:
             // The apps that hold breaks, then the other open apps. An app inside another, such as Simulator inside
             // Xcode, is in front as itself, so choosing it on disk adds it.
@@ -598,12 +601,14 @@ private final class ShortcutLibrary {
 
 @MainActor private let shortcutLibrary = ShortcutLibrary()
 
-/// A pop-up of preset lengths, with fields beside it to type any other length.
+/// A pop-up of preset lengths, with fields beside it to type any other length. A length that can be off has an Off
+/// item first, which saves 0.
 private struct DurationPicker: View {
     /// Stands for the Custom item, since no length is negative.
     private static let custom = -1
     let setting: Setting
     let presets: [Int]
+    let canBeOff: Bool
     /// A line under the catalog's detail about the length saved, such as the longest a snooze lasts while the work
     /// interval is shorter. The pop-up has it as its hint too: VoiceOver can reach the pop-up without the row's text,
     /// such as from a search.
@@ -619,9 +624,12 @@ private struct DurationPicker: View {
     /// The text Return turned away, so the row says what to enter while the fields still show it.
     @ViewState private var rejected: DurationDraft?
     @FocusState private var focus: Field?
-    private var seconds: Int { ScheduleLimits.seconds(saved) }
-    /// The presets, with a saved length that isn't one among them, so the pop-up shows what's saved.
-    private var lengths: [Int] { presets.contains(seconds) ? presets : (presets + [seconds]).sorted() }
+    private var seconds: Int { ScheduleLimits.seconds(saved, canBeOff: canBeOff) }
+    /// The presets, with a saved length that isn't one among them, so the pop-up shows what's saved. Off, at 0, has
+    /// an item of its own.
+    private var lengths: [Int] {
+        seconds == 0 || presets.contains(seconds) ? presets : (presets + [seconds]).sorted()
+    }
     /// What to enter, while the fields show text that Return turned away. The row says it in place of its detail.
     private var problem: String? { isEditing && rejected == draft ? draft.problem : nil }
     /// The note, unless the row says what to enter in its place. The pop-up's hint goes with what the row shows.
@@ -629,9 +637,11 @@ private struct DurationPicker: View {
 
     private enum Field { case minutes, seconds }
 
-    init(setting: Setting, key: String, presets: [Int], note: String? = nil, apply: @escaping () -> Void) {
+    init(setting: Setting, key: String, presets: [Int], canBeOff: Bool = false, note: String? = nil,
+         apply: @escaping () -> Void) {
         self.setting = setting
         self.presets = presets
+        self.canBeOff = canBeOff
         self.note = note
         self.apply = apply
         _saved = AppStorage(wrappedValue: 0, key)
@@ -642,7 +652,7 @@ private struct DurationPicker: View {
             HStack {
                 if isEditing {
                     HStack(spacing: 4) {
-                        // Four rows have these fields, and VoiceOver can read a field's label without its row's.
+                        // Five rows have these fields, and VoiceOver can read a field's label without its row's.
                         field(String(bradipo: "\(setting.title()), minutes"), text: $draft.minutes, focus: .minutes)
                         unit(String(bradipo: "min"))
                         field(String(bradipo: "\(setting.title()), seconds"), text: $draft.seconds, focus: .seconds)
@@ -656,6 +666,10 @@ private struct DurationPicker: View {
                     .onExitCommand { isEditing = false }
                 }
                 Picker(setting.title(), selection: Binding { isEditing ? Self.custom : seconds } set: { choose($0) }) {
+                    if canBeOff {
+                        Text(String(bradipo: "Off")).tag(0)
+                        Divider()
+                    }
                     ForEach(lengths, id: \.self) { Text(DurationDraft.title($0)).tag($0) }
                     Divider()
                     Text(String(bradipo: "Custom")).tag(Self.custom)
@@ -946,8 +960,8 @@ private struct WorkingWeek: View {
 /// A time of day in minutes after midnight. The picker shows it on a day in GMT, which never changes its clocks,
 /// so it can't land on a time that the local clocks skip today.
 ///
-/// It's AppKit's picker, set up like the one SwiftUI's `DatePicker` wraps. SwiftUI labels only the date field, and
-/// doesn't give access to the stepper beside it, which VoiceOver also stops on.
+/// It's AppKit's picker, set up like the one SwiftUI's `DatePicker` wraps. SwiftUI's leaves the stepper beside the date
+/// field in the accessibility tree, without a label, and doesn't give access to it.
 private struct TimeOfDayPicker: NSViewRepresentable {
     private static let calendar = {
         var calendar = Calendar(identifier: .gregorian)
@@ -969,7 +983,7 @@ private struct TimeOfDayPicker: NSViewRepresentable {
         picker.setContentHuggingPriority(.defaultHigh, for: .horizontal)
         picker.target = context.coordinator
         picker.action = #selector(Coordinator.dateChanged(_:))
-        // Makes the stepper, for the label to reach it from the first update.
+        // Makes the stepper, for the first update to leave it out of the accessibility tree.
         picker.sizeToFit()
         return picker
     }
@@ -986,7 +1000,7 @@ private struct TimeOfDayPicker: NSViewRepresentable {
         let date = Date(timeIntervalSinceReferenceDate: TimeInterval(minutes * 60))
         if picker.dateValue != date { picker.dateValue = date }
         // The title can change while the picker stays, so it's labeled on each update.
-        picker.setAccessibilityLabelIncludingStepper(title)
+        picker.setAccessibilityLabelHidingStepper(title)
     }
 
     @MainActor
@@ -1378,9 +1392,11 @@ private struct RecentDays: View {
             } label: {
                 Text(text.name).rowTextStyle(.primary)
             }
-            // VoiceOver reads the day and its counts as one, rather than as a name and lines without one.
+            // VoiceOver reads the day and its counts as one, rather than as a name and lines without one. The element
+            // that stands for them would have no role, so it's text, as they are.
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(text.accessibilityLabel)
+            .accessibilityAddTraits(.isStaticText)
         }
     }
 }

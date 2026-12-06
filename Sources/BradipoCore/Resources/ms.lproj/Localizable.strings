@@ -169,6 +169,8 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Matikan jika kamera maya atau Pandangan Meja membiarkan kamera hidup sepanjang hari.";
 "Ignored apps" = "App yang diabaikan";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "App yang diabaikan boleh menggunakan mikrofon tanpa menangguhkan rehat. Pengecualian ini tidak meliputi kamera.";
+"Grace period after a hold" = "Tempoh tenggang selepas tangguh";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Apabila mesyuarat atau app di hadapan berhenti menangguhkan rehat, rehat menunggu sebelum bermula.";
 "Apps that hold breaks" = "App yang menangguhkan rehat";
 "A break that comes due waits while one of them is in front." = "Rehat yang dijadualkan menunggu selagi salah satu app ini berada di hadapan.";
 "Keep a history of breaks" = "Simpan sejarah rehat";
@@ -193,6 +195,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Fail mesti boleh dilaksanakan, dan skrip mesti bermula dengan baris yang menyatakan pentafsirnya, contohnya `#!/bin/sh`. Skrip menerima dua pemboleh ubah persekitaran: `BRADIPO_EVENT` bernilai `break-start` atau `break-end`, dan `BRADIPO_BREAK` bernilai `short` atau `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Pintasan menerima kamus sebagai input: `event` bernilai `break-start` atau `break-end`, dan `break` bernilai `short` atau `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Sesetengah app merakam melalui perkhidmatan macOS yang dikongsi, seperti Safari melalui `com.apple.WebKit.GPU`. Untuk mengabaikan app sebegini, hidupkan perkhidmatan itu di sini semasa app sedang menggunakan mikrofon. Dengan itu, semua app yang merakam melalui perkhidmatan tersebut diabaikan.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "Jika mesyuarat atau app di hadapan menangguhkan rehat lagi semasa tempoh tenggang, tempoh tenggang bermula semula apabila penangguhan tamat.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Hanya app yang mempunyai ikon dalam Dock boleh berada di hadapan. App tanpa ikon di situ, seperti app bar menu atau pelancar Raycast, tidak sekali-kali menangguhkan rehat, walaupun anda menambahnya di sini.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo tidak dapat mengetahui sama ada anda berehat, jadi sejarah hanya menunjukkan cara setiap rehat tamat: rehat berlangsung sehingga tamat tempohnya, anda menamatkan atau menangguhkannya, atau rehat tamat semasa anda tiada, contohnya apabila skrin dikunci. Rehat yang ditangguhkan kembali sebagai rehat tersendiri. Apabila rehat seterusnya ialah rehat panjang, masa anda tiada boleh dikira sebagai rehat panjang.";
 
@@ -200,6 +203,7 @@
 
 "%@, more information" = "%@, maklumat lanjut";
 "Custom" = "Tersuai";
+"Off" = "Tak Aktif";
 "%@, minutes" = "%@, minit";
 "%@, seconds" = "%@, saat";
 "Day off" = "Hari cuti";
@@ -286,6 +290,7 @@
 "Virtual camera" = "Kamera maya";
 "Webcam" = "Kamera web";
 "Microphone only" = "Mikrofon sahaja";
+"Wait" = "Tunggu";
 "Games" = "Permainan";
 "In front" = "Di hadapan";
 "Icon" = "Ikon";

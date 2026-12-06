@@ -10,6 +10,16 @@ import Testing
     #expect(ScheduleLimits.seconds(6000) == 5999)
 }
 
+@Test func aSavedLengthThatCanBeOffIsHeldBetweenOffAnd99Minutes59Seconds() {
+    // The grace period after a hold saves 0 for Off, which a work interval, a break or a snooze can't be.
+    #expect(ScheduleLimits.seconds(0, canBeOff: true) == 0)
+    // A negative length, which only an edit by hand saves, is Off too.
+    #expect(ScheduleLimits.seconds(-20, canBeOff: true) == 0)
+    #expect(ScheduleLimits.seconds(1, canBeOff: true) == 1)
+    #expect(ScheduleLimits.seconds(5999, canBeOff: true) == 5999)
+    #expect(ScheduleLimits.seconds(6000, canBeOff: true) == 5999)
+}
+
 @Test func atLeastOneShortBreakComesBeforeALongOne() {
     #expect(ScheduleLimits.shortBreaks(-1) == 1)
     #expect(ScheduleLimits.shortBreaks(0) == 1)

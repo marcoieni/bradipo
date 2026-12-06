@@ -210,6 +210,8 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Disattiva se una fotocamera virtuale o Panoramica Scrivania tiene la fotocamera accesa tutto il giorno.";
 "Ignored apps" = "App ignorate";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Un’app ignorata può usare il microfono senza rimandare le pause. Ignorarla non vale per la fotocamera.";
+"Grace period after a hold" = "Periodo di tolleranza dopo un rinvio";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Quando una riunione o un’app in primo piano smette di rimandare una pausa, la pausa attende prima di iniziare.";
 "Apps that hold breaks" = "App che rimandano le pause";
 "A break that comes due waits while one of them is in front." = "Una pausa in arrivo attende mentre una di queste è in primo piano.";
 "Keep a history of breaks" = "Conserva la cronologia delle pause";
@@ -242,6 +244,8 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Il comando rapido riceve in ingresso un dizionario: `event` vale `break-start` o `break-end` e `break` vale `short` o `long`.";
 /* Ignored apps. */
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Alcune app registrano tramite un servizio condiviso di macOS, come fa Safari con `com.apple.WebKit.GPU`. Per ignorarne una, attiva qui quel servizio mentre l’app usa il microfono. Così vengono ignorate tutte le app che registrano tramite il servizio.";
+/* Grace period after a hold. */
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "Se una riunione o un’app in primo piano rimanda di nuovo la pausa durante il periodo di tolleranza, il periodo di tolleranza riparte quando il rinvio finisce.";
 /* Apps that hold breaks. */
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Solo un’app con un’icona nel Dock può essere in primo piano. Un’app che non ce l’ha, come un’app della barra dei menu o il launcher Raycast, non rimanda mai le pause, anche se la aggiungi qui.";
 /* The last 7 days. */
@@ -254,6 +258,8 @@
    it. */
 "%@, more information" = "%@, ulteriori informazioni";
 "Custom" = "Personalizzato";
+/* The item of the pop-up of the grace period's lengths that turns it off. */
+"Off" = "Non attivo";
 /* The name of a setting, such as "Work interval", for VoiceOver to read with one of its fields. */
 "%@, minutes" = "%@, minuti";
 "%@, seconds" = "%@, secondi";
@@ -363,6 +369,7 @@
 "Virtual camera" = "Fotocamera virtuale";
 "Webcam" = "Webcam";
 "Microphone only" = "Solo microfono";
+"Wait" = "Attendi";
 "Games" = "Giochi";
 "In front" = "In primo piano";
 "Icon" = "Icona";

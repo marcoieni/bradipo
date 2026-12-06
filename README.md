@@ -10,8 +10,8 @@ By default, you get a break every 20 minutes. There are two 2-minute breaks, the
 
 - **Menu bar.** Click the sloth to see the time until the next break, add or remove a minute, pause reminders, take a break now, or restart the timer. A countdown can take the sloth's place.
 - **Breaks.** The banner shows a phrase from a list you can edit, such as **Look into the distance and blink slowly** for a short break or **Take an easy walk away from your desk** for a long one. Move the pointer onto it to stop or snooze the break, or to make it a minute longer or shorter.
-- **Meetings.** A break that comes due while another app uses the microphone or the camera waits until it stops.
-- **Apps.** A break can also wait while an app you choose, such as a game, is in front.
+- **Meetings.** A break that comes due while another app uses the microphone or the camera waits until it stops, and can then wait a little longer, so it doesn't start the moment a call ends.
+- **Apps.** A break can also wait while an app you choose, such as a game, is in front, and a little longer after you leave it.
 - **Time away.** The countdown runs on while you read or watch a video. Locking the screen or putting the Mac to sleep starts a fresh work interval when you return, and if the long break was next and you were away for at least its length, the time away counts as it.
 - **Working hours.** Reminders can keep to the days and hours you work.
 - **History.** Settings shows, for each of the last 7 days, how many breaks ran their full length, how many you stopped or snoozed, and how many time away ended. bradipo keeps no more than those 7 days, only on your Mac, and you can turn the history off or clear it.

@@ -169,6 +169,8 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Ausschalten, wenn eine virtuelle Kamera oder die Schreibtischansicht die Kamera den ganzen Tag eingeschaltet lässt.";
 "Ignored apps" = "Ignorierte Apps";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ignorierte Apps können das Mikrofon verwenden, ohne Pausen zurückzustellen. Für die Kamera gilt diese Ausnahme nicht.";
+"Grace period after a hold" = "Schonfrist nach dem Zurückstellen";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Sobald eine Besprechung oder eine App im Vordergrund eine Pause nicht mehr zurückstellt, wartet die Pause noch, bevor sie beginnt.";
 "Apps that hold breaks" = "Apps, die Pausen zurückstellen";
 "A break that comes due waits while one of them is in front." = "Eine fällige Pause wartet, solange eine dieser Apps im Vordergrund ist.";
 "Keep a history of breaks" = "Pausenverlauf speichern";
@@ -193,6 +195,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Die Datei muss ausführbar sein, und ein Skript muss mit einer Zeile beginnen, die seinen Interpreter angibt, zum Beispiel `#!/bin/sh`. Es erhält zwei Umgebungsvariablen: `BRADIPO_EVENT` ist `break-start` oder `break-end`, und `BRADIPO_BREAK` ist `short` oder `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Der Kurzbefehl erhält ein Wörterbuch als Eingabe: `event` ist `break-start` oder `break-end`, und `break` ist `short` oder `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Manche Apps nehmen über einen gemeinsam genutzten macOS-Dienst auf, etwa Safari über `com.apple.WebKit.GPU`. Um eine solche App zu ignorieren, schalte hier diesen Dienst ein, während die App das Mikrofon verwendet. Damit werden alle Apps ignoriert, die über den Dienst aufnehmen.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "Stellt eine Besprechung oder eine App im Vordergrund die Pause während der Schonfrist erneut zurück, beginnt die Schonfrist von vorn, sobald das Zurückstellen endet.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Nur eine App mit einem Symbol im Dock kann im Vordergrund sein. Eine App ohne Symbol im Dock, etwa eine Menüleisten-App oder der Launcher Raycast, stellt Pausen nie zurück, auch wenn du sie hier hinzufügst.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo kann nicht wissen, ob du dich ausgeruht hast. Deshalb zeigt der Verlauf nur, wie jede Pause endete: Sie lief vollständig ab, du hast sie beendet oder verschoben, oder sie endete durch Abwesenheit, etwa weil du den Bildschirm gesperrt hast. Eine verschobene Pause kommt als eigene Pause wieder. Steht als Nächstes die lange Pause an, kann Abwesenheit als lange Pause zählen.";
 
@@ -200,6 +203,7 @@
 
 "%@, more information" = "%@, weitere Informationen";
 "Custom" = "Eigene Dauer";
+"Off" = "Aus";
 "%@, minutes" = "%@, Minuten";
 "%@, seconds" = "%@, Sekunden";
 "Day off" = "Arbeitsfrei";
@@ -286,6 +290,7 @@
 "Virtual camera" = "Virtuelle Kamera";
 "Webcam" = "Webcam";
 "Microphone only" = "Nur Mikrofon";
+"Wait" = "Warten";
 "Games" = "Spiele";
 "In front" = "Im Vordergrund";
 "Icon" = "Symbol";

@@ -2,7 +2,8 @@ import Foundation
 
 /// How a break started, as the break history keeps it. Its raw value is what the history saves, so it can't change.
 public enum BreakStart: String, Sendable {
-    /// The work interval ran out, possibly after a meeting or an app in front held the break for a while.
+    /// The work interval ran out, possibly after a meeting or an app in front held the break for a while, and the
+    /// grace period after that.
     case due
     /// Someone started it, such as from the menu or with a link, also as it was coming due.
     case byHand = "hand"
@@ -162,19 +163,27 @@ public struct BreakHistory: Equatable, Sendable {
         self.entries = entries
     }
 
-    /// Adds `entry`, and leaves out the entries that started before the oldest of the `dayCount` days that `recentDays`
-    /// lists at `date`, the moment of the change, in the days of `calendar`. That leaves out `entry` too if it started
-    /// earlier, such as time away that began before that day. Those that start after `date`, as after the clock was
-    /// set back, stay. A change while the clock is set far ahead leaves out what it would leave out at that time. Past
-    /// `maximumEntryCount`, the entries added earliest are left out, whatever their dates, also when `entry` is, so
-    /// that a history with more, such as one that another version saved, comes back to it.
+    /// Adds `entry`, and leaves out the entries that the history doesn't keep at `date`, the moment of the change, in
+    /// the days of `calendar`, as `leaveOutOldEntries` explains. That leaves out `entry` too if it started before the
+    /// oldest day listed, such as time away that began before that day.
     public mutating func add(_ entry: Entry, at date: Date, in calendar: Calendar) {
+        entries.append(entry)
+        leaveOutOldEntries(at: date, in: calendar)
+    }
+
+    /// Leaves out the entries that started before the oldest of the `dayCount` days that `recentDays` lists at `date`,
+    /// in the days of `calendar`, and returns whether there were any. Those that start after `date`, as after the
+    /// clock was set back, stay. At a moment while the clock is set far ahead, it leaves out what it would leave out at
+    /// that time. Past `maximumEntryCount`, the entries added earliest are left out too, whatever their dates, so that
+    /// a history with more, such as one that another version saved, comes back to it.
+    @discardableResult
+    public mutating func leaveOutOldEntries(at date: Date, in calendar: Calendar) -> Bool {
+        let count = entries.count
         // A calendar that can't tell where a day begins, which a real one can, leaves out none by their dates.
         let cutoff = Self.days(Self.dayCount, at: date, in: calendar).last?.start ?? .distantPast
         entries.removeAll { $0.start < cutoff }
-        // Not `entry.start >= cutoff`: `Date`'s `>=` is new in macOS 27.2, and CI tests on an older macOS.
-        if !(entry.start < cutoff) { entries.append(entry) }
         entries.removeFirst(max(0, entries.count - Self.maximumEntryCount))
+        return entries.count < count
     }
 
     /// The day of `date` and the days before it, `count` in all and newest first, so the first is today's when

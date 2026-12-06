@@ -211,6 +211,8 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Turn off if a virtual camera or Desk View keeps the camera on all day.";
 "Ignored apps" = "Ignored apps";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera.";
+"Grace period after a hold" = "Grace period after a hold";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Once a meeting or an app in front stops holding a break, the break waits before it starts.";
 "Apps that hold breaks" = "Apps that hold breaks";
 "A break that comes due waits while one of them is in front." = "A break that comes due waits while one of them is in front.";
 "Keep a history of breaks" = "Keep a history of breaks";
@@ -243,6 +245,8 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`.";
 /* Ignored apps. */
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service.";
+/* Grace period after a hold. */
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends.";
 /* Apps that hold breaks. */
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here.";
 /* The last 7 days. */
@@ -255,6 +259,8 @@
    it. */
 "%@, more information" = "%@, more information";
 "Custom" = "Custom";
+/* The item of the pop-up of the grace period's lengths that turns it off. */
+"Off" = "Off";
 /* The name of a setting, such as "Work interval", for VoiceOver to read with one of its fields. */
 "%@, minutes" = "%@, minutes";
 "%@, seconds" = "%@, seconds";
@@ -364,6 +370,7 @@
 "Virtual camera" = "Virtual camera";
 "Webcam" = "Webcam";
 "Microphone only" = "Microphone only";
+"Wait" = "Wait";
 "Games" = "Games";
 "In front" = "In front";
 "Icon" = "Icon";

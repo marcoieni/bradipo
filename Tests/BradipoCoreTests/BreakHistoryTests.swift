@@ -93,6 +93,46 @@ private struct Recorded {
                  outcome: .break(.short, started: .afterSnooze, ended: .ranFullLength)))
 }
 
+@Test func aSnoozedBreakThatWaitedOutAGracePeriodIsRecordedAsBackAfterTheSnoozeFromWhenItStarted() {
+    var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, snoozeDuration: 10, gracePeriod: 10,
+                                              now: 0))
+    recorded.entry(at: wallClock(20)) { $0.tick(at: 20, activity: .active) }
+    recorded.entry(at: wallClock(22)) { $0.snoozeBreak(at: 22) }
+    // The snooze runs out during a call, which holds the break until the call ends at 40. The grace period that starts
+    // then adds nothing.
+    recorded.entry(at: wallClock(32)) { $0.tick(at: 32, activity: .meeting) }
+    #expect(recorded.timer.pauseReason == .meeting)
+    #expect(recorded.entry(at: wallClock(40)) { $0.tick(at: 40, activity: .active) } == nil)
+    // The break starts once the grace period ends at 50, which is when it's recorded to have started, and it's still
+    // the one back after the snooze, as when the call alone holds it.
+    recorded.entry(at: wallClock(50)) { $0.tick(at: 50, activity: .active) }
+    #expect(recorded.entry(at: wallClock(55)) { $0.tick(at: 55, activity: .active) }
+        == Entry(start: wallClock(50), end: wallClock(55),
+                 outcome: .break(.short, started: .afterSnooze, ended: .ranFullLength)))
+}
+
+@Test func aBreakThatWaitedOutAGracePeriodIsRecordedAsDueFromWhenItStarted() {
+    var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0))
+    recorded.entry(at: wallClock(20)) { $0.tick(at: 20, activity: .meeting) }
+    // The call ends at 40, and the grace period that starts then adds nothing.
+    #expect(recorded.entry(at: wallClock(40)) { $0.tick(at: 40, activity: .active) } == nil)
+    recorded.entry(at: wallClock(50)) { $0.tick(at: 50, activity: .active) }
+    #expect(recorded.entry(at: wallClock(55)) { $0.tick(at: 55, activity: .active) }
+        == Entry(start: wallClock(50), end: wallClock(55),
+                 outcome: .break(.short, started: .due, ended: .ranFullLength)))
+}
+
+@Test func aBreakTakenByHandDuringAGracePeriodIsRecordedAsStartedByHand() {
+    var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0))
+    recorded.entry(at: wallClock(20)) { $0.tick(at: 20, activity: .meeting) }
+    recorded.entry(at: wallClock(40)) { $0.tick(at: 40, activity: .active) }
+    // Someone takes the break 3 seconds into the grace period, before it would start on its own.
+    recorded.entry(at: wallClock(43)) { $0.startBreak(at: 43, activity: .active) }
+    #expect(recorded.entry(at: wallClock(48)) { $0.tick(at: 48, activity: .active) }
+        == Entry(start: wallClock(43), end: wallClock(48),
+                 outcome: .break(.short, started: .byHand, ended: .ranFullLength)))
+}
+
 @Test func aSnoozedBreakAndTheOneThatComesBackAfterTheSnoozeAreRecordedEach() {
     var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, snoozeDuration: 10, now: 0))
     recorded.entry(at: wallClock(20)) { $0.tick(at: 20, activity: .active) }
@@ -510,6 +550,44 @@ private func shortBreak(_ start: String, _ end: String, ended: BreakEnd) -> Entr
     #expect(history.entries.count == BreakHistory.maximumEntryCount)
     #expect(history.entries.first == tooMany[3])
     #expect(history.entries.last == tooMany.last)
+}
+
+@Test func anEntryThatStartedBeforeTheOldestDayListedIsLeftOutWithNothingAdded() {
+    // A break 9 days before Monday 30 November, which lists the days back to Tuesday 24 November, as when reminders
+    // were paused since and no break ended to leave it out.
+    var history = BreakHistory(entries: [
+        shortBreak("2026-11-21T10:00:00+01:00", "2026-11-21T10:02:00+01:00", ended: .ranFullLength),
+        shortBreak("2026-11-30T09:20:00+01:00", "2026-11-30T09:22:00+01:00", ended: .stopped),
+    ])
+    // It says it left one out, so the store saves what's left.
+    let leftOut = history.leaveOutOldEntries(at: moment("2026-11-30T11:00:00+01:00"), in: rome)
+    #expect(leftOut)
+    #expect(history.entries == [shortBreak("2026-11-30T09:20:00+01:00", "2026-11-30T09:22:00+01:00", ended: .stopped)])
+}
+
+@Test func anEntryFromTheFirstMomentOfTheOldestDayListedIsKept() {
+    // Late on Sunday 6 December, the oldest day listed is Monday 30 November, which the break started on.
+    var history = BreakHistory(entries: [
+        shortBreak("2026-11-30T00:00:00+01:00", "2026-11-30T00:02:00+01:00", ended: .ranFullLength),
+    ])
+    // It says it left out none, so the store has nothing to save.
+    let leftOutOnSunday = history.leaveOutOldEntries(at: moment("2026-12-06T23:59:59+01:00"), in: rome)
+    #expect(!leftOutOnSunday)
+    #expect(history.entries.count == 1)
+    // A second later, Monday 7 December lists the days back to Tuesday 1 December.
+    let leftOutOnMonday = history.leaveOutOldEntries(at: moment("2026-12-07T00:00:00+01:00"), in: rome)
+    #expect(leftOutOnMonday)
+    #expect(history.entries.isEmpty)
+}
+
+@Test func anEntryThatStartsAfterTheMomentIsKept() {
+    // Recorded before the clock was set back, so it starts after the moment the old entries are left out at.
+    var history = BreakHistory(entries: [
+        shortBreak("2027-01-15T09:00:00+01:00", "2027-01-15T09:02:00+01:00", ended: .snoozed),
+    ])
+    let leftOut = history.leaveOutOldEntries(at: moment("2026-11-30T11:00:00+01:00"), in: rome)
+    #expect(!leftOut)
+    #expect(history.entries.count == 1)
 }
 
 // MARK: - Saving

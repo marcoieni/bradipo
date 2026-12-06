@@ -169,6 +169,8 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Matikan jika kamera virtual atau Tampilan Meja membuat kamera menyala sepanjang hari.";
 "Ignored apps" = "App yang diabaikan";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "App yang diabaikan dapat menggunakan mikrofon tanpa menunda istirahat. Pengecualian ini tidak berlaku untuk kamera.";
+"Grace period after a hold" = "Masa tenggang setelah penundaan";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Setelah rapat atau app di latar depan berhenti menunda istirahat, istirahat menunggu sebelum dimulai.";
 "Apps that hold breaks" = "App yang menunda istirahat";
 "A break that comes due waits while one of them is in front." = "Jika tiba waktunya istirahat saat salah satu app ini berada di latar depan, istirahat akan ditunda.";
 "Keep a history of breaks" = "Simpan riwayat istirahat";
@@ -193,6 +195,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "File harus dapat dieksekusi, dan skrip harus diawali dengan baris yang menyebutkan interpreternya, misalnya `#!/bin/sh`. Skrip menerima dua variabel lingkungan: `BRADIPO_EVENT` bernilai `break-start` atau `break-end`, dan `BRADIPO_BREAK` bernilai `short` atau `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Pintasan menerima kamus sebagai input: `event` bernilai `break-start` atau `break-end`, dan `break` bernilai `short` atau `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Beberapa app merekam melalui layanan bersama macOS, seperti Safari melalui `com.apple.WebKit.GPU`. Untuk mengabaikan app seperti itu, nyalakan layanan tersebut di sini saat app sedang menggunakan mikrofon. Dengan begitu, semua app yang merekam melalui layanan tersebut diabaikan.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "Jika rapat atau app di latar depan menunda istirahat lagi selama masa tenggang, masa tenggang dimulai ulang saat penundaan berakhir.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Hanya app dengan ikon di Dock yang dapat berada di latar depan. App tanpa ikon di sana, seperti app bar menu atau peluncur Raycast, tidak pernah menunda istirahat, meskipun Anda menambahkannya di sini.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo tidak dapat mengetahui apakah Anda beristirahat, jadi riwayat hanya menunjukkan bagaimana setiap istirahat berakhir: berlangsung hingga waktunya habis, Anda akhiri atau tunda, atau berakhir karena Anda meninggalkan Mac, misalnya saat mengunci layar. Istirahat yang ditunda akan kembali sebagai istirahat tersendiri. Jika istirahat berikutnya adalah istirahat panjang, waktu saat Anda meninggalkan Mac dapat dihitung sebagai istirahat panjang.";
 
@@ -200,6 +203,7 @@
 
 "%@, more information" = "%@, informasi lainnya";
 "Custom" = "Khusus";
+"Off" = "Mati";
 "%@, minutes" = "%@, menit";
 "%@, seconds" = "%@, detik";
 "Day off" = "Hari libur";
@@ -286,6 +290,7 @@
 "Virtual camera" = "Kamera virtual";
 "Webcam" = "Kamera web";
 "Microphone only" = "Hanya mikrofon";
+"Wait" = "Tunggu";
 "Games" = "Game";
 "In front" = "Di latar depan";
 "Icon" = "Ikon";

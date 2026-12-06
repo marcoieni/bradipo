@@ -169,6 +169,8 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "أوقف هذا الخيار إذا كانت كاميرا افتراضية أو العرض الرأسي تُبقي الكاميرا قيد التشغيل طوال اليوم.";
 "Ignored apps" = "التطبيقات المستثناة";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "يمكن للتطبيق المستثنى استخدام الميكروفون دون تأجيل الاستراحات. لا يشمل الاستثناء الكاميرا.";
+"Grace period after a hold" = "مهلة بعد التأجيل";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "عندما يتوقف اجتماع أو تطبيق في الواجهة عن تأجيل الاستراحة، تنتظر الاستراحة قبل أن تبدأ.";
 "Apps that hold breaks" = "تطبيقات تؤجل الاستراحات";
 "A break that comes due waits while one of them is in front." = "إذا حان موعد الاستراحة، فإنها تنتظر ما دام أحد هذه التطبيقات في الواجهة.";
 "Keep a history of breaks" = "الاحتفاظ بسجل الاستراحات";
@@ -193,6 +195,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "يجب أن يكون الملف قابلًا للتنفيذ، وأن يبدأ البرنامج النصي بسطر يحدد مفسّره، مثل ‎`#!/bin/sh`. يتلقى متغيّري بيئة: قيمة `BRADIPO_EVENT` هي `break-start` أو `break-end`، وقيمة `BRADIPO_BREAK` هي `short` أو `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "يتلقى الاختصار قاموسًا كمُدخل: قيمة `event` هي `break-start` أو `break-end`، وقيمة `break` هي `short` أو `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "تسجّل بعض التطبيقات الصوت عبر خدمة مشتركة في macOS، كما يفعل Safari عبر `com.apple.WebKit.GPU`. لاستثناء تطبيق كهذا، شغّل تلك الخدمة هنا أثناء استخدام التطبيق للميكروفون. يستثني ذلك كل التطبيقات التي تسجّل عبر هذه الخدمة.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "إذا أجّل اجتماع أو تطبيق في الواجهة الاستراحة مجددًا خلال المهلة، تبدأ المهلة من جديد عند انتهاء التأجيل.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "لا يكون في الواجهة إلا تطبيق له أيقونة في Dock. التطبيق الذي ليست له أيقونة هناك، مثل تطبيقات شريط القائمة أو مشغّل Raycast، لا يؤجل الاستراحات أبدًا حتى لو أضفته هنا.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "لا يستطيع bradipo معرفة ما إذا كنت قد استرحت، لذلك لا يذكر السجل إلا كيف انتهت كل استراحة: استمرت حتى نهاية مدتها، أو أنهيتها أو أجّلتها، أو أنهاها ابتعادك عن الجهاز، كأن تقفل الشاشة. تعود الاستراحة المؤجلة استراحةً مستقلة. وعندما تكون الاستراحة الطويلة هي التالية، يمكن أن يُحتسب ابتعادك استراحةً طويلة.";
 
@@ -200,6 +203,7 @@
 
 "%@, more information" = "%@، معلومات إضافية";
 "Custom" = "مخصص";
+"Off" = "إيقاف";
 "%@, minutes" = "%@، الدقائق";
 "%@, seconds" = "%@، الثواني";
 "Day off" = "يوم عطلة";
@@ -286,6 +290,7 @@
 "Virtual camera" = "كاميرا افتراضية";
 "Webcam" = "كاميرا ويب";
 "Microphone only" = "الميكروفون فقط";
+"Wait" = "انتظار";
 "Games" = "ألعاب";
 "In front" = "في الواجهة";
 "Icon" = "أيقونة";

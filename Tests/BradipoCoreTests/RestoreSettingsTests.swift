@@ -82,6 +82,28 @@ import Testing
     #expect(DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
 }
 
+@MainActor @Test func theGracePeriodIsOffUntilALengthIsChosen() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
+    #expect(defaults.integer(forKey: DefaultsKey.gracePeriodSeconds) == 0)
+
+    // Choosing a length is a change that restoring settings undoes.
+    defaults.set(10, forKey: DefaultsKey.gracePeriodSeconds)
+    #expect(DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
+    DefaultsKey.restoreSettings(in: defaults)
+    #expect(defaults.integer(forKey: DefaultsKey.gracePeriodSeconds) == 0)
+    #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
+    // Choosing Off again saves 0, which leaves nothing to restore.
+    defaults.set(0, forKey: DefaultsKey.gracePeriodSeconds)
+    #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
+    // A negative length, which only an edit by hand saves, shows as Off too. Held to 0:01, as the other lengths are,
+    // it would count as a change that Settings doesn't show.
+    defaults.set(-5, forKey: DefaultsKey.gracePeriodSeconds)
+    #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
+}
+
 @MainActor @Test func onlySettingsAndBannerPlacementsSavedByThisAppCanBeRestored() throws {
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let inheritedSuite = "bradipo-tests-\(UUID().uuidString)"
@@ -209,8 +231,11 @@ import Testing
     defer { defaults.removePersistentDomain(forName: suite) }
     DefaultsKey.registerSettings(in: defaults, domain: suite)
     #expect(defaults.bool(forKey: DefaultsKey.keepBreakHistory))
-    let store = BreakHistoryStore(defaults: defaults, notifications: NotificationCenter())
-    store.recordBreak(at: Date(timeIntervalSince1970: 2_000_000_000))
+    // The stores' wall clock says the moment of the break, so that the next launch doesn't leave it out as old,
+    // whatever the date the tests run on.
+    let date = Date(timeIntervalSince1970: 2_000_000_000)
+    let store = BreakHistoryStore(defaults: defaults, notifications: NotificationCenter(), now: { date })
+    store.recordBreak(at: date)
     // A history leaves nothing to restore, so it doesn't turn on Restore Defaults.
     #expect(defaults.object(forKey: DefaultsKey.breakHistory) != nil)
     #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
@@ -222,5 +247,6 @@ import Testing
     #expect(defaults.bool(forKey: DefaultsKey.keepBreakHistory))
     #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
     // The history is still there for the next launch.
-    #expect(BreakHistoryStore(defaults: defaults, notifications: NotificationCenter()).history.entries.count == 1)
+    #expect(BreakHistoryStore(defaults: defaults, notifications: NotificationCenter(), now: { date })
+        .history.entries.count == 1)
 }

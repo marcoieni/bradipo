@@ -110,7 +110,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             }
             // The history compares the timer around each call too, for a break that ends and for time away that
             // counts as the long break.
-            history.record(from: oldValue, to: clock, at: Date(), in: calendar)
+            history.record(from: oldValue, to: clock, at: Date())
         }
     }
     /// The breaks that ended, and the times away that counted as the long break, kept on this Mac while Settings has
@@ -250,17 +250,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             // As when opening the menu, let an overdue transition finish before choosing the action.
             tick()
         }
-        performMenuAction(command)
+        performMenuAction(command, fromLink: true)
     }
 
-    private func performMenuAction(_ command: RemoteCommand) {
+    /// A link has VoiceOver say what it did to a break (see `announceBreakByHand(since:)`).
+    private func performMenuAction(_ command: RemoteCommand, fromLink: Bool = false) {
         switch command.action(for: clock) {
         case .pause(let end): pause(until: end)
         case .resume: resumeReminders()
-        case .takeBreak: startBreak(long: false)
-        case .takeLongBreak: startBreak(long: true)
-        case .stopBreak: endBreak()
-        case .snoozeBreak: snoozeBreak(for: nil)
+        case .takeBreak: startBreak(long: false, announcing: fromLink)
+        case .takeLongBreak: startBreak(long: true, announcing: fromLink)
+        case .stopBreak: stopBreak(announcing: fromLink)
+        case .snoozeBreak: snoozeBreak(for: nil, announcing: fromLink)
         case .restartTimer: restartTimer()
         case .moveCountdown(let seconds): moveCountdown(by: seconds)
         case .openSettings: presentSettings()
@@ -340,8 +341,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             return
         }
         // The tick reads the camera and microphone because `isOpeningOrTrackingMenu` is set, unless time away or an
-        // app in front settles the sample first. While the menu is closed, ticks that can't start a break leave them
-        // unread, which could leave a break action enabled during a call.
+        // app in front settles the sample first. While the menu is closed, ticks leave them unread unless a break is
+        // due or waits out its grace period, and an unread call could leave a break action enabled.
         tick()
     }
 
@@ -398,10 +399,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         overlay.refreshBannerCursor()
     }
 
-    /// Reads the camera and microphone only if the tick could start a break or the menu is open, since a call turns its
-    /// break actions off. Other ticks leave them unread: a meeting only holds a break that's due, and changes nothing
-    /// during a break. An ignored app can keep the microphone running all day, and a read then scans every audio
-    /// process, about 5 ms, unless the camera holds breaks and is on, or the call it last found is still recording.
+    /// Reads the camera and microphone only if the tick could start a break, or the break waits out the grace period
+    /// after a hold, which a call would hold again, or the menu is open, since a call turns its break actions off.
+    /// Other ticks leave them unread: a meeting only holds a break that's due, and changes nothing during a break. An
+    /// ignored app can keep the microphone running all day, and a read then scans every audio process, about 5 ms,
+    /// unless the camera holds breaks and is on, or the call it last found is still recording.
     @objc private func tick() {
         // Use one timestamp, so the tick that starts a break is the one whose sample read the camera and microphone.
         let time = now
@@ -550,15 +552,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     /// The banner never takes VoiceOver's focus and the sounds are off by default, so this is how VoiceOver tells
     /// someone that a break has begun or run its full length. It follows the render, which picks the phrase of a break
-    /// that begins. Like the sounds, it marks only the changes `BreakTimer.tick` reports. A break started by hand isn't
-    /// announced as it begins: from the menu, VoiceOver has just read the item that started it. One stopped or snoozed
-    /// by hand, or ended by time away, isn't announced as it ends.
+    /// that begins. It marks the changes `BreakTimer.tick` reports, as the sounds do, and a break that a link starts or
+    /// stops (see `announceBreakByHand(since:)`, which says a link's snooze itself). A break started from the menu
+    /// isn't announced as it begins: VoiceOver has just read the item that started it. One stopped or snoozed from the
+    /// menu or the banner, or ended by time away, isn't announced as it ends.
     private func announce(_ transition: BreakTransition, of kind: BreakKind) {
         let title = kind.title()
         let text = switch transition {
         case .started: overlay.bannerPhrase.flatMap { $0 == title ? nil : String(bradipo: "\(title). \($0)") } ?? title
         case .finished: kind == .short ? String(bradipo: "Short break over") : String(bradipo: "Long break over")
         }
+        announce(text)
+    }
+
+    /// A link can come from a hotkey in Raycast or Shortcuts, with no menu item for VoiceOver to read, and the banner
+    /// doesn't take VoiceOver's focus, so VoiceOver says what the link did to a break, as for a tick: that a break it
+    /// started began, or that one it stopped or snoozed is over or snoozed. `old` is the timer right before the link's
+    /// call. A link turned down says nothing, and the tick announces what it did on the way itself, such as a break
+    /// that came due as a link resumed reminders.
+    private func announceBreakByHand(since old: BreakTimer) {
+        switch BreakByHand(from: old, to: clock) {
+        case .started(let kind)?: announce(.started, of: kind)
+        case .stopped(let kind)?: announce(.finished, of: kind)
+        case .snoozed(let kind)?:
+            announce(kind == .short ? String(bradipo: "Short break snoozed") : String(bradipo: "Long break snoozed"))
+        case nil: break
+        }
+    }
+
+    /// Has VoiceOver say `text` at once, cutting off what it was saying rather than queueing behind it.
+    private func announce(_ text: String) {
         NSAccessibility.post(element: NSApplication.shared, notification: .announcementRequested, userInfo: [
             .announcement: text,
             .priority: NSAccessibilityPriorityLevel.high.rawValue,
@@ -615,16 +638,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     /// Starts the next break, or a long one if `long` is set, unless the timer turns it down after a fresh look at the
     /// Mac, such as during a meeting or while reminders are paused. A long break needs long breaks to be on.
-    private func startBreak(long: Bool) {
+    private func startBreak(long: Bool, announcing: Bool = false) {
         // The break's own tick finishes it on schedule, and rendering here would reschedule that tick from stale time.
         guard clock.phase == .working else { return }
         let time = now
         let date = Date()
         let hours = workingHours
+        let old = clock
         clock.startBreak(long ? .long : nil, at: time,
                          activity: sampleActivity(readDevices: true),
                          withinWorkingHours: hours?.contains(date, in: calendar) ?? true, continuousTime: continuousTime)
         render(at: date, workingHours: hours)
+        // After the render, which picks the break's phrase.
+        if announcing { announceBreakByHand(since: old) }
     }
 
     /// The timer turns a restart down for a break that has run out, which the tick then finishes as usual.
@@ -652,15 +678,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard moved, clock.phase == phase else { return }
         // A button or a link says nothing of what it did, so VoiceOver reads the new time. Each move's time cuts off
         // the last one's, rather than queueing behind it.
-        NSAccessibility.post(element: NSApplication.shared, notification: .announcementRequested, userInfo: [
-            .announcement: clock.spokenRemainingTime(),
-            .priority: NSAccessibilityPriorityLevel.high.rawValue,
-        ])
+        announce(clock.spokenRemainingTime())
     }
 
     /// The timer turns a stop down for a break that has run out, which the tick then finishes as usual.
     @objc private func endBreak() {
+        stopBreak(announcing: false)
+    }
+
+    private func stopBreak(announcing: Bool) {
+        let old = clock
         clock.endBreak(at: now)
+        // Before the tick, so that VoiceOver says it before anything the tick announces.
+        if announcing { announceBreakByHand(since: old) }
         tick()
     }
 
@@ -684,8 +714,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     /// Snoozes the break for `length`, as the banner's menu or the menu's list of lengths asks, or for the snooze
     /// length set. The timer turns a snooze down for a break that has run out, which the tick then finishes as usual.
-    private func snoozeBreak(for length: TimeInterval?) {
+    private func snoozeBreak(for length: TimeInterval?, announcing: Bool = false) {
+        let old = clock
         clock.snoozeBreak(for: length, at: now)
+        // Before the tick, as for a stop.
+        if announcing { announceBreakByHand(since: old) }
         tick()
     }
 
@@ -764,7 +797,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         picker.minDate = calendar.dateInterval(of: .minute, for: date)?.end
         picker.dateValue = start
         picker.sizeToFit()
-        picker.setAccessibilityLabelIncludingStepper(prompt)
+        picker.setAccessibilityLabelHidingStepper(prompt)
         let alert = NSAlert()
         alert.messageText = prompt
         alert.accessoryView = picker
@@ -799,8 +832,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 }
 
 private extension UserDefaults {
-    func duration(forKey key: String) -> TimeInterval {
-        TimeInterval(ScheduleLimits.seconds(integer(forKey: key)))
+    func duration(forKey key: String, canBeOff: Bool = false) -> TimeInterval {
+        TimeInterval(ScheduleLimits.seconds(integer(forKey: key), canBeOff: canBeOff))
     }
 
     var shortBreaks: Int {
@@ -825,7 +858,8 @@ private extension BreakTimer {
                   longBreakDuration: defaults.duration(forKey: DefaultsKey.longBreakSeconds),
                   shortBreaksBeforeLongBreak: defaults.shortBreaks,
                   longBreaksEnabled: defaults.bool(forKey: DefaultsKey.longBreaksEnabled),
-                  snoozeDuration: defaults.duration(forKey: DefaultsKey.snoozeSeconds), at: now)
+                  snoozeDuration: defaults.duration(forKey: DefaultsKey.snoozeSeconds),
+                  gracePeriod: defaults.duration(forKey: DefaultsKey.gracePeriodSeconds, canBeOff: true), at: now)
     }
 }
 
@@ -919,7 +953,9 @@ private final class ClickThroughImageView: NSImageView {
 }
 
 private extension NSMenu {
-    /// Keyboard shortcuts for windows and their text fields.
+    /// Keyboard shortcuts for windows and their text fields. bradipo shows no menu bar of its own, but VoiceOver and
+    /// Voice Control would still list these items, with their titles in English, so they're hidden. Their shortcuts
+    /// work all the same.
     static var keyEquivalents: NSMenu {
         let items = NSMenu()
         for (title, action, key) in [
@@ -932,7 +968,9 @@ private extension NSMenu {
             ("Paste", #selector(NSText.paste(_:)), "v"),
             ("Select All", #selector(NSText.selectAll(_:)), "a"),
         ] {
-            items.addItem(withTitle: title, action: action, keyEquivalent: key)
+            let item = items.addItem(withTitle: title, action: action, keyEquivalent: key)
+            item.isHidden = true
+            item.allowsKeyEquivalentWhenHidden = true
         }
         let menu = NSMenu()
         menu.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = items

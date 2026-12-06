@@ -169,6 +169,8 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Выключите, если виртуальная камера или «Обзор стола» держит камеру включённой весь день.";
 "Ignored apps" = "Игнорируемые приложения";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Эти приложения могут использовать микрофон, не откладывая перерывы. Исключение не распространяется на камеру.";
+"Grace period after a hold" = "Ожидание после отсрочки";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Когда встреча или приложение на переднем плане перестаёт откладывать перерыв, перерыв ещё ждёт, прежде чем начаться.";
 "Apps that hold breaks" = "Приложения, откладывающие перерывы";
 "A break that comes due waits while one of them is in front." = "Запланированный перерыв подождёт, пока одно из этих приложений на переднем плане.";
 "Keep a history of breaks" = "Вести историю перерывов";
@@ -193,6 +195,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Файл должен быть исполняемым, а скрипт должен начинаться со строки, указывающей его интерпретатор, например `#!/bin/sh`. Он получает две переменные окружения: `BRADIPO_EVENT` принимает значение `break-start` или `break-end`, а `BRADIPO_BREAK` — `short` или `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Быстрая команда получает на входе словарь: `event` принимает значение `break-start` или `break-end`, а `break` — `short` или `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Некоторые приложения записывают звук через общую службу macOS, как Safari через `com.apple.WebKit.GPU`. Чтобы игнорировать такое приложение, включите здесь эту службу, пока приложение использует микрофон. Тогда игнорируются все приложения, которые записывают через эту службу.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "Если во время ожидания встреча или приложение на переднем плане снова откладывает перерыв, ожидание начинается заново, когда отсрочка заканчивается.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "На переднем плане может быть только приложение со значком в Dock. Приложение без значка в Dock, например приложение из строки меню или лаунчер Raycast, никогда не откладывает перерывы, даже если добавить его сюда.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo не может знать, отдохнули ли вы, поэтому в истории указано только, как закончился каждый перерыв: он продлился до конца, вы закончили или отложили его либо он закончился, пока вас не было, например когда вы заблокировали экран. Отложенный перерыв возвращается как отдельный перерыв. Если следующим идёт длинный перерыв, отсутствие может засчитываться как длинный перерыв.";
 
@@ -200,6 +203,7 @@
 
 "%@, more information" = "%@, подробнее";
 "Custom" = "Своя длительность";
+"Off" = "Выкл.";
 "%@, minutes" = "%@, минуты";
 "%@, seconds" = "%@, секунды";
 "Day off" = "Выходной";
@@ -286,6 +290,7 @@
 "Virtual camera" = "Виртуальная камера";
 "Webcam" = "Веб-камера";
 "Microphone only" = "Только микрофон";
+"Wait" = "Ждать";
 "Games" = "Игры";
 "In front" = "На переднем плане";
 "Icon" = "Значок";
