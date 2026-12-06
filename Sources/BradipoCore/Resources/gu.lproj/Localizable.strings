@@ -171,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "આ ઍપ્સ માઇક્રોફોન વાપરે તોપણ વિરામ મુલતવી રહેતો નથી. કૅમેરાને આ છૂટ લાગુ પડતી નથી.";
 "Grace period after a hold" = "મુલતવી પછીનો વધારાનો સમય";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "મીટિંગ કે સામેની ઍપ વિરામ મુલતવી રાખવાનું બંધ કરે, ત્યારે વિરામ શરૂ થતાં પહેલાં રાહ જુએ છે.";
+"The work interval is shorter, so the grace period lasts at most %@." = "કામનો સમયગાળો ટૂંકો છે, તેથી વધારાનો સમય વધુમાં વધુ %@ ચાલે છે.";
 "Apps that hold breaks" = "વિરામ મુલતવી રાખતી ઍપ્સ";
 "A break that comes due waits while one of them is in front." = "વિરામનો સમય થાય ત્યારે આમાંથી કોઈ ઍપ સામે હોય તો વિરામ રાહ જુએ છે.";
 "Keep a history of breaks" = "વિરામનો ઇતિહાસ રાખો";

@@ -171,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "En ignorert app kan bruke mikrofonen uten å utsette pauser. Unntaket gjelder ikke kameraet.";
 "Grace period after a hold" = "Ventetid etter utsettelse";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Når et møte eller en app i forgrunnen slutter å utsette en pause, venter pausen før den begynner.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Arbeidsøkten er kortere, så ventetiden varer høyst %@.";
 "Apps that hold breaks" = "Apper som utsetter pauser";
 "A break that comes due waits while one of them is in front." = "En planlagt pause venter mens en av dem er i forgrunnen.";
 "Keep a history of breaks" = "Lagre historikk over pauser";

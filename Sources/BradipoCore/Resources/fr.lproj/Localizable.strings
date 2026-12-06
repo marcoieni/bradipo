@@ -171,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Une app ignorée peut utiliser le micro sans différer les pauses. Cette exception ne s’applique pas à la caméra.";
 "Grace period after a hold" = "Délai de grâce après une mise en attente";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Quand une réunion ou une app au premier plan cesse de différer une pause, la pause attend avant de commencer.";
+"The work interval is shorter, so the grace period lasts at most %@." = "La période de travail est plus courte, donc le délai de grâce dure au plus %@.";
 "Apps that hold breaks" = "Apps qui diffèrent les pauses";
 "A break that comes due waits while one of them is in front." = "Une pause prévue reste en attente tant qu’une de ces apps est au premier plan.";
 "Keep a history of breaks" = "Conserver l’historique des pauses";

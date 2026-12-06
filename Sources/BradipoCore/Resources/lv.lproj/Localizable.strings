@@ -171,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Šīs lietotnes var izmantot mikrofonu, neaizkavējot pārtraukumus. Izņēmums neattiecas uz kameru.";
 "Grace period after a hold" = "Nogaidīšanas laiks pēc aizkavēšanas";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Kad sapulce vai priekšplānā esoša lietotne vairs neaizkavē pārtraukumu, pārtraukums vēl nogaida, pirms sākas.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Darba posms ir īsāks, tāpēc nogaidīšanas laiks ilgst ne vairāk kā %@.";
 "Apps that hold breaks" = "Lietotnes, kas aizkavē pārtraukumus";
 "A break that comes due waits while one of them is in front." = "Ja kāda no šīm lietotnēm ir priekšplānā, paredzētais pārtraukums nogaida.";
 "Keep a history of breaks" = "Saglabāt pārtraukumu vēsturi";

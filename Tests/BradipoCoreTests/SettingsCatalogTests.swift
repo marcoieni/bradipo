@@ -87,6 +87,37 @@ private let english = Locale(identifier: "en")
         == "L’intervallo di lavoro è più breve, quindi un posticipo dura al massimo 5 min.")
 }
 
+@Test func theGracePeriodRowSaysTheLongestItLastsWhileTheWorkIntervalIsShorter() {
+    // The pop-up shows the minute set, but a grace period lasts no longer than the 30 seconds of the work interval.
+    #expect(Setting.gracePeriodNote(gracePeriod: 60, workDuration: 30, in: english)
+        == "The work interval is shorter, so the grace period lasts at most 30 sec.")
+}
+
+@Test func theGracePeriodRowAddsNothingWhileItLastsAsLongAsItsSet() {
+    // A 20-second grace period within the default 20-minute work interval.
+    #expect(Setting.gracePeriodNote(gracePeriod: 20, workDuration: 1200, in: english) == nil)
+}
+
+@Test func aGracePeriodAsLongAsTheWorkIntervalLastsInFull() {
+    #expect(Setting.gracePeriodNote(gracePeriod: 30, workDuration: 30, in: english) == nil)
+}
+
+@Test func aGracePeriodThatsOffHasNothingToCutShort() {
+    // Off, as until Settings turns it on, even within the shortest work interval.
+    #expect(Setting.gracePeriodNote(gracePeriod: 0, workDuration: 1, in: english) == nil)
+}
+
+@Test func theGracePeriodRowWritesTheLongestAsThePopUpWritesLengths() {
+    // A custom work interval of 1:30 holds a custom 5-minute grace period to 1:30.
+    #expect(Setting.gracePeriodNote(gracePeriod: 300, workDuration: 90, in: english)
+        == "The work interval is shorter, so the grace period lasts at most 1 min 30 sec.")
+}
+
+@Test func theGracePeriodRowSaysTheLongestInTheLanguageOfTheWindow() {
+    #expect(Setting.gracePeriodNote(gracePeriod: 60, workDuration: 30, in: Locale(identifier: "it"))
+        == "L’intervallo di lavoro è più breve, quindi il periodo di tolleranza dura al massimo 30 s.")
+}
+
 @Test func theBannerRowSaysABreakShowsNothingWithoutTheBannerWhileTheGlowIsAtZero() {
     // In place of its detail, which says that without the banner a break shows only the glow. It says so whether the
     // banner is on or off: with it on, it's what turning it off would leave.

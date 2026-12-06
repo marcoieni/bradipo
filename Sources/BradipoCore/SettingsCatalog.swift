@@ -204,6 +204,19 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         return String(bradipo: "The work interval is shorter, so a snooze lasts at most \(longest).", locale: locale)
     }
 
+    /// What the grace period's row adds to its detail, in the language of `locale`, while the work interval saved is
+    /// shorter than the grace period saved: the longest the grace period lasts then, as `BreakTimer.cappedGracePeriod`
+    /// has it. The row's pop-up still shows the length set. Nil while the grace period can last as long as it's set,
+    /// as it does while it's off.
+    public static func gracePeriodNote(gracePeriod: TimeInterval, workDuration: TimeInterval,
+                                       in locale: Locale = .interface) -> String? {
+        let length = BreakTimer.cappedGracePeriod(gracePeriod, workDuration: workDuration)
+        guard length < gracePeriod else { return nil }
+        let longest = DurationDraft.title(Int(length), in: locale)
+        return String(bradipo: "The work interval is shorter, so the grace period lasts at most \(longest).",
+                      locale: locale)
+    }
+
     /// What the banner's row says in place of its detail, in the language of `locale`, while the border glow's
     /// `glowIntensity`, from 0 to 1, is 0: that without the banner a break shows nothing, rather than only the glow as
     /// the detail says. Nil while there's a glow, even one the slider rounds to 0%, since the overlay draws any glow

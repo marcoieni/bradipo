@@ -171,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "ഈ ആപ്പുകൾ മൈക്രോഫോൺ ഉപയോഗിച്ചാലും ഇടവേളകൾ മാറ്റിവയ്ക്കില്ല. ഈ ഇളവ് ക്യാമറയ്ക്ക് ബാധകമല്ല.";
 "Grace period after a hold" = "മാറ്റിവയ്ക്കലിനു ശേഷമുള്ള ഇളവ് സമയം";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "ഒരു യോഗമോ മുൻനിരയിലുള്ള ആപ്പോ ഇടവേള മാറ്റിവയ്ക്കുന്നത് നിർത്തിയാൽ, ഇടവേള തുടങ്ങുംമുമ്പ് കാത്തിരിക്കും.";
+"The work interval is shorter, so the grace period lasts at most %@." = "ജോലി സമയം ഇതിലും കുറവായതിനാൽ ഇളവ് സമയം പരമാവധി %@ മാത്രമേ ഉണ്ടാകൂ.";
 "Apps that hold breaks" = "ഇടവേളകൾ മാറ്റിവയ്ക്കുന്ന ആപ്പുകൾ";
 "A break that comes due waits while one of them is in front." = "ഇടവേളയ്ക്കുള്ള സമയത്ത് ഇവയിലൊന്ന് മുൻനിരയിലാണെങ്കിൽ ഇടവേള കാത്തിരിക്കും.";
 "Keep a history of breaks" = "ഇടവേളകളുടെ ചരിത്രം സൂക്ഷിക്കുക";

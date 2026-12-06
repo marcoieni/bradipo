@@ -171,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "App yang diabaikan dapat menggunakan mikrofon tanpa menunda istirahat. Pengecualian ini tidak berlaku untuk kamera.";
 "Grace period after a hold" = "Masa tenggang setelah penundaan";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Setelah rapat atau app di latar depan berhenti menunda istirahat, istirahat menunggu sebelum dimulai.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Sesi kerja lebih singkat, jadi masa tenggang paling lama %@.";
 "Apps that hold breaks" = "App yang menunda istirahat";
 "A break that comes due waits while one of them is in front." = "Jika tiba waktunya istirahat saat salah satu app ini berada di latar depan, istirahat akan ditunda.";
 "Keep a history of breaks" = "Simpan riwayat istirahat";

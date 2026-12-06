@@ -461,6 +461,20 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
     #expect(timer.tick(at: 11 * 60, activity: .active) == .started)
 }
 
+@Test func lengtheningTheWorkIntervalBringsBackTheGracePeriodSet() {
+    var timer = BreakTimer(workDuration: 30, breakDuration: 20, gracePeriod: 60, now: 0)
+    timer.tick(at: 30, activity: .meeting)
+    timer.tick(at: 31, activity: .active)
+    // A 30-second work interval holds the grace period to 30 seconds, but the minute set stays set.
+    #expect(timer.remainingSeconds == 30)
+    #expect(timer.gracePeriod == 60)
+    // So a long enough work interval lets the grace period last it all again, without setting it anew.
+    timer.configure(workDuration: 20 * 60, breakDuration: 20, at: 32)
+    timer.tick(at: 32 + 20 * 60, activity: .meeting)
+    timer.tick(at: 33 + 20 * 60, activity: .active)
+    #expect(timer.remainingSeconds == 60)
+}
+
 @Test func aMinuteAddedToTheGracePeriodMakesItAnOrdinaryCountdown() {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
     timer.tick(at: 20, activity: .meeting)

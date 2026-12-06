@@ -171,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ignorovaná apka môže používať mikrofón bez odloženia prestávok. Výnimka sa nevzťahuje na kameru.";
 "Grace period after a hold" = "Ochranná lehota po odložení";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Keď stretnutie alebo apka v popredí prestane odkladať prestávku, prestávka pred začatím ešte počká.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Pracovný interval je kratší, preto ochranná lehota trvá najviac %@.";
 "Apps that hold breaks" = "Apky odkladajúce prestávky";
 "A break that comes due waits while one of them is in front." = "Prestávka počká, kým je niektorá z nich v popredí.";
 "Keep a history of breaks" = "Uchovávať históriu prestávok";

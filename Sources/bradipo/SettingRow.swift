@@ -82,8 +82,7 @@ struct SettingRow: View {
                         readCandidates: MicrophoneMonitor.recordingApps)
             }
         case .gracePeriod:
-            DurationPicker(setting: setting, key: DefaultsKey.gracePeriodSeconds, presets: [5, 10, 20, 30, 60],
-                           canBeOff: true, apply: host.apply)
+            GracePeriod(apply: host.apply)
         case .appsHoldingBreaks:
             // The apps that hold breaks, then the other open apps. An app inside another, such as Simulator inside
             // Xcode, is in front as itself, so choosing it on disk adds it.
@@ -787,6 +786,23 @@ private struct SnoozeLength: View {
                        presets: BreakTimer.snoozePresets.map { Int($0) },
                        note: Setting.snoozeLengthNote(snoozeDuration: TimeInterval(ScheduleLimits.seconds(snooze)),
                                                       workDuration: TimeInterval(ScheduleLimits.seconds(work))),
+                       apply: apply)
+    }
+}
+
+/// The grace period's pop-up, which also says the longest the grace period lasts while the work interval is shorter
+/// than the length set, as `SnoozeLength` does for a snooze.
+private struct GracePeriod: View {
+    let apply: () -> Void
+    @AppStorage(DefaultsKey.gracePeriodSeconds) private var grace = 0
+    @AppStorage(DefaultsKey.workSeconds) private var work = 0
+
+    var body: some View {
+        DurationPicker(setting: .gracePeriod, key: DefaultsKey.gracePeriodSeconds, presets: [5, 10, 20, 30, 60],
+                       canBeOff: true,
+                       note: Setting.gracePeriodNote(
+                           gracePeriod: TimeInterval(ScheduleLimits.seconds(grace, canBeOff: true)),
+                           workDuration: TimeInterval(ScheduleLimits.seconds(work))),
                        apply: apply)
     }
 }

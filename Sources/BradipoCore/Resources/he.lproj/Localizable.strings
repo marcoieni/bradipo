@@ -171,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "יישום שהוגדר כחריג יכול להשתמש במיקרופון בלי לדחות הפסקות. החריגה אינה חלה על המצלמה.";
 "Grace period after a hold" = "תקופת חסד אחרי דחייה";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "כשפגישה או יישום בחזית מפסיקים לדחות הפסקה, ההפסקה ממתינה לפני שהיא מתחילה.";
+"The work interval is shorter, so the grace period lasts at most %@." = "פרק העבודה קצר יותר, ולכן תקופת החסד נמשכת לכל היותר %@.";
 "Apps that hold breaks" = "יישומים שדוחים הפסקות";
 "A break that comes due waits while one of them is in front." = "כשהגיע הזמן להפסקה, היא תידחה כל עוד אחד היישומים האלה נמצא בחזית.";
 "Keep a history of breaks" = "שמירת היסטוריית הפסקות";

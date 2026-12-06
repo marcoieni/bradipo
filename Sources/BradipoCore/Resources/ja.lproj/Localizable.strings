@@ -171,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "対象外のアプリがマイクを使用しても休憩は保留されません。カメラの使用は対象外にできません。";
 "Grace period after a hold" = "保留後の猶予時間";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "会議や最前面のアプリが休憩を保留しなくなっても、休憩はすぐには始まらず待機します。";
+"The work interval is shorter, so the grace period lasts at most %@." = "作業時間が猶予時間より短いため、猶予時間は最長%@です。";
 "Apps that hold breaks" = "休憩を保留するアプリ";
 "A break that comes due waits while one of them is in front." = "これらのアプリが最前面にある間は、休憩時間になっても待機します。";
 "Keep a history of breaks" = "休憩の履歴を記録";

@@ -171,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ezek az appok a szünet elhalasztása nélkül használhatják a mikrofont. A kivétel a kamerára nem vonatkozik.";
 "Grace period after a hold" = "Türelmi idő késleltetés után";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Amikor egy értekezlet vagy egy előtérben lévő app már nem késlelteti a szünetet, a szünet még vár, mielőtt elkezdődik.";
+"The work interval is shorter, so the grace period lasts at most %@." = "A munkaszakasz rövidebb, ezért a türelmi idő legfeljebb %@.";
 "Apps that hold breaks" = "Szüneteket késleltető appok";
 "A break that comes due waits while one of them is in front." = "Az esedékes szünet vár, amíg valamelyikük az előtérben van.";
 "Keep a history of breaks" = "Szünetelőzmények megőrzése";

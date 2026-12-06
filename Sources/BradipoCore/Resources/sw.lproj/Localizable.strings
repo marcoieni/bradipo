@@ -171,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Programu inayopuuzwa inaweza kutumia maikrofoni bila kuahirisha mapumziko. Hii haihusu kamera.";
 "Grace period after a hold" = "Muda wa ziada baada ya kuahirisha";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Mkutano au programu iliyo mbele inapoacha kuahirisha mapumziko, mapumziko husubiri kabla ya kuanza.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Kikomo cha muda wa ziada ni %@, kwa kuwa muda wa kazi ni mfupi zaidi.";
 "Apps that hold breaks" = "Programu zinazoahirisha mapumziko";
 "A break that comes due waits while one of them is in front." = "Wakati wa mapumziko ukifika, yatasubiri ikiwa mojawapo ya programu hizi iko mbele.";
 "Keep a history of breaks" = "Hifadhi historia ya mapumziko";

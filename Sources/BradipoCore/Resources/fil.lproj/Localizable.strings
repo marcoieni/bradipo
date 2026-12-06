@@ -171,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Magagamit ng mga app na ito ang mikropono nang hindi ipinagpapaliban ang pahinga. Hindi kasama sa pagbubukod ang camera.";
 "Grace period after a hold" = "Palugit pagkatapos ng pagpapaliban";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Kapag tumigil na ang pulong o ang app sa harapan sa pagpapaliban ng pahinga, maghihintay muna ang pahinga bago magsimula.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Mas maikli ang tagal ng trabaho, kaya hanggang %@ lang ang palugit.";
 "Apps that hold breaks" = "Mga app na nagpapaliban ng pahinga";
 "A break that comes due waits while one of them is in front." = "Maghihintay ang nakatakdang pahinga habang nasa harapan ang isa sa mga app na ito.";
 "Keep a history of breaks" = "Magtala ng kasaysayan ng mga pahinga";

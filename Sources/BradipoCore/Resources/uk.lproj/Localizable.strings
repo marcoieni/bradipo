@@ -171,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ці програми можуть використовувати мікрофон без відкладання перерв. Виняток не поширюється на камеру.";
 "Grace period after a hold" = "Очікування після відкладення";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Коли зустріч або програма на передньому плані перестає відкладати перерву, перерва ще чекає, перш ніж почнеться.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Інтервал роботи коротший, тому очікування триває не довше ніж %@.";
 "Apps that hold breaks" = "Програми, що відкладають перерви";
 "A break that comes due waits while one of them is in front." = "Якщо настає час перерви, вона відкладається, поки одна з цих програм на передньому плані.";
 "Keep a history of breaks" = "Зберігати історію перерв";

@@ -171,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Zanemarena aplikacija može koristiti mikrofon bez odgode stanki. Iznimka ne vrijedi za kameru.";
 "Grace period after a hold" = "Razdoblje čekanja nakon odgode";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Kad sastanak ili aplikacija u prvom planu prestane odgađati stanku, stanka pričeka prije nego što počne.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Radno razdoblje je kraće, pa razdoblje čekanja traje najviše %@.";
 "Apps that hold breaks" = "Aplikacije koje odgađaju stanke";
 "A break that comes due waits while one of them is in front." = "Stanka će pričekati dok je jedna od njih u prvom planu.";
 "Keep a history of breaks" = "Vodi povijest stanki";
