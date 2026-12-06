@@ -124,8 +124,9 @@ public struct BreakTimer: Sendable {
         guard let duration = activeBreak?.duration else { return 1 }
         return min(1, max(0, breakLeft(at: now) / duration))
     }
-    /// How much of the running break was left at the last tick, which is what the countdown shows. With Reduce Motion,
-    /// the banner's tide stays there until the next tick. It's 1 between breaks.
+    /// How much of the running break was left at the last tick, or at a move of the countdown since, such as by − or +.
+    /// The countdown shows that time rounded up to a whole second. With Reduce Motion, the banner's tide stays there
+    /// until the timer next changes. It's 1 between breaks.
     public var fractionOfBreakLeftAtLastTick: Double { fractionOfBreakLeft(at: lastTick) }
     /// What's left of the running break at `now`, which is 0 or less once it has run out. A moment before the last
     /// tick counts as that tick.

@@ -2551,6 +2551,10 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     #expect(timer.fractionOfBreakLeftAtLastTick == 0.75)
     timer.tick(at: 6, activity: .active)
     #expect(timer.fractionOfBreakLeftAtLastTick == 0.7)
+    // + adds a minute half a second later, before the next tick. The countdown moves at once, so the tide goes where
+    // the move puts it, 73.5 of the break's 80 seconds, rather than staying where the tick left it.
+    timer.moveCountdown(by: 60, at: 6.5)
+    #expect(timer.fractionOfBreakLeftAtLastTick == 73.5 / 80)
 }
 
 @Test func betweenBreaksNothingDrainsBetweenTicksEither() {
@@ -2609,7 +2613,8 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
 @Test func aBannerWithNoWidthYetStillGetsAnInterval() {
     var timer = BreakTimer(workDuration: 60, breakDuration: 20, now: 0)
     timer.startBreak(at: 0, activity: .active)
-    // Before the banner is laid out, it has no width. The tide is then drawn once over the break, rather than never.
+    // Before the banner is laid out, it has no width. It counts as a pixel wide then, so the banner asks for a frame
+    // every 20 seconds, the whole break, rather than for none.
     #expect(timer.tideRedrawInterval(bannerWidthInPixels: 0) == 20)
 }
 
