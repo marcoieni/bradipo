@@ -144,6 +144,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             button.action = #selector(statusItemClicked(_:))
             button.sendAction(on: [.leftMouseDown, .rightMouseDown])
             button.title = clock.formattedRemainingTime
+            // The tooltip says what the accessibility label already says. Without help of its own, the button would
+            // give accessibility the tooltip as its help, which VoiceOver reads after the label.
+            button.setAccessibilityHelp("")
             // Between changes to what's drawn, the mask keeps the symbol's frame on the button as the button resizes.
             // Where on the button it goes changes only with the countdown's text or the sloth, which sets it again.
             stateSymbol.autoresizingMask = [.width, .height]
