@@ -135,7 +135,7 @@
 "Short breaks before a long break" = "Pauze scurte înaintea unei pauze lungi";
 "Snooze length" = "Durata amânării";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "O pauză amânată nu se ia în calcul pentru pauza lungă. După acest timp revine o pauză de același fel.";
-"The work interval is shorter, so a snooze lasts %@." = "Intervalul de lucru e mai scurt, așa că amânarea durează %@.";
+"The work interval is shorter, so a snooze lasts at most %@." = "Intervalul de lucru e mai scurt, așa că o amânare durează cel mult %@.";
 "Remind only during working hours" = "Amintește-mi doar în timpul programului";
 "Outside them, no break comes due, and the countdown waits at its full length." = "În afara programului nu se declanșează pauze, iar cronometrul așteaptă cu întreaga durată disponibilă.";
 "Days and hours" = "Zile și ore";

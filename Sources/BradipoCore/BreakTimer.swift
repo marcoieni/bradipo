@@ -81,12 +81,12 @@ public struct BreakTimer: Sendable {
     public var snoozeLength: TimeInterval? { snoozeLength(for: snoozeDuration) }
     /// How long a break that's snoozed for `length` stays away, which is as `snoozeLength` is for the length set.
     private func snoozeLength(for length: TimeInterval) -> TimeInterval? {
-        outsideWorkingHours ? nil : Self.snoozeLength(for: length, workDuration: workDuration)
+        outsideWorkingHours ? nil : Self.cappedSnoozeLength(length, workDuration: workDuration)
     }
     /// How long a snooze for `length` lasts with a work interval of `workDuration`, within working hours: no longer
     /// than the work interval. Settings says so while the snooze length set is longer, since its pop-up still shows
     /// that length, which stays saved for when the work interval is long enough again.
-    public static func snoozeLength(for length: TimeInterval, workDuration: TimeInterval) -> TimeInterval {
+    public static func cappedSnoozeLength(_ length: TimeInterval, workDuration: TimeInterval) -> TimeInterval {
         min(length, workDuration)
     }
     /// The lengths that the banner and the menu offer to snooze a break for, shortest first: `snoozeLength`, and the

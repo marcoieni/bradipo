@@ -135,7 +135,7 @@
 "Short breaks before a long break" = "Σύντομα διαλείμματα πριν από το μεγάλο";
 "Snooze length" = "Διάρκεια αναβολής";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Ένα διάλειμμα που αναβάλλεται δεν προσμετράται στα διαλείμματα πριν από το μεγάλο. Μετά από τόσο χρόνο επιστρέφει διάλειμμα του ίδιου τύπου.";
-"The work interval is shorter, so a snooze lasts %@." = "Η αναβολή διαρκεί %@, αφού η περίοδος εργασίας είναι μικρότερη.";
+"The work interval is shorter, so a snooze lasts at most %@." = "Η αναβολή διαρκεί το πολύ %@, αφού η περίοδος εργασίας είναι μικρότερη.";
 "Remind only during working hours" = "Υπομνήσεις μόνο εντός ωραρίου εργασίας";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Εκτός ωραρίου δεν ξεκινούν διαλείμματα και η αντίστροφη μέτρηση περιμένει στην αρχική της τιμή.";
 "Days and hours" = "Ημέρες και ώρες";

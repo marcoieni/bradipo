@@ -135,7 +135,7 @@
 "Short breaks before a long break" = "长休息前的短休息次数";
 "Snooze length" = "推迟时长";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "推迟的休息不计入长休息前的次数。经过这段时间后，会再次安排同一类型的休息。";
-"The work interval is shorter, so a snooze lasts %@." = "工作时段比推迟时长短，因此只推迟%@。";
+"The work interval is shorter, so a snooze lasts at most %@." = "工作时段短于推迟时长，因此最多只能推迟%@。";
 "Remind only during working hours" = "仅在工作时间提醒";
 "Outside them, no break comes due, and the countdown waits at its full length." = "非工作时间不安排休息，倒计时保持在初始时长。";
 "Days and hours" = "日期和时段";

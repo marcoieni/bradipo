@@ -135,7 +135,7 @@
 "Short breaks before a long break" = "Broj kratkih stanki prije duge";
 "Snooze length" = "Trajanje odgode";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Odgođena stanka ne ubraja se u stanke prije duge stanke. Nakon tog vremena vraća se stanka iste vrste.";
-"The work interval is shorter, so a snooze lasts %@." = "Radno razdoblje je kraće, pa odgoda traje %@.";
+"The work interval is shorter, so a snooze lasts at most %@." = "Radno razdoblje je kraće, pa odgoda traje najviše %@.";
 "Remind only during working hours" = "Podsjeti samo tijekom radnog vremena";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Izvan radnog vremena nema novih stanki, a odbrojavanje čeka s punim trajanjem intervala.";
 "Days and hours" = "Dani i sati";

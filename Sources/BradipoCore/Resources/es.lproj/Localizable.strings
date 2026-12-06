@@ -135,7 +135,7 @@
 "Short breaks before a long break" = "Pausas cortas antes de una larga";
 "Snooze length" = "Tiempo de aplazamiento";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Una pausa pospuesta no cuenta para la pausa larga. Pasado este tiempo, vuelve una pausa del mismo tipo.";
-"The work interval is shorter, so a snooze lasts %@." = "El intervalo de trabajo es más corto, así que el aplazamiento dura %@.";
+"The work interval is shorter, so a snooze lasts at most %@." = "El intervalo de trabajo es más corto, así que un aplazamiento dura como máximo %@.";
 "Remind only during working hours" = "Recordar solo durante el horario de trabajo";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Fuera de ese horario no se programan pausas y el temporizador espera con todo el intervalo por delante.";
 "Days and hours" = "Días y horas";

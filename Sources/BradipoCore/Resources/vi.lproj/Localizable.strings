@@ -135,7 +135,7 @@
 "Short breaks before a long break" = "Số lần nghỉ ngắn trước khi nghỉ dài";
 "Snooze length" = "Thời gian hoãn";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Lần nghỉ bị hoãn không được tính vào số lần trước khi nghỉ dài. Sau khoảng thời gian này, bạn sẽ được nhắc nghỉ cùng loại.";
-"The work interval is shorter, so a snooze lasts %@." = "Phiên làm việc ngắn hơn nên thời gian hoãn chỉ là %@.";
+"The work interval is shorter, so a snooze lasts at most %@." = "Phiên làm việc ngắn hơn nên thời gian hoãn tối đa là %@.";
 "Remind only during working hours" = "Chỉ nhắc trong giờ làm việc";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Ngoài giờ làm việc, ứng dụng không nhắc nghỉ và bộ đếm giữ nguyên thời lượng ban đầu.";
 "Days and hours" = "Ngày và giờ";
