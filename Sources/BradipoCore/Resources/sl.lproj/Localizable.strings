@@ -140,6 +140,7 @@
 "Days and hours" = "Dnevi in ure";
 "Show the break banner" = "Prikaži pasico za odmor";
 "Without it, a break shows only the border glow." = "Brez pasice med odmorom sveti samo rob zaslona.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Sij ob robu je na 0 %, zato brez pasice odmor ne prikaže ničesar.";
 "Banner size and position" = "Velikost in položaj pasice";
 "Drag the banner during a break to move or resize it." = "Med odmorom povlecite pasico, da jo premaknete ali ji spremenite velikost.";
 "Short break phrases" = "Besedila za kratke odmore";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Prezrta aplikacija lahko uporablja mikrofon brez odloga odmorov. Izjema ne velja za kamero.";
 "Grace period after a hold" = "Čakalni čas po odlogu";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Ko sestanek ali aplikacija v ospredju neha odlagati odmor, odmor pred začetkom počaka.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Delovni interval je krajši, zato čakalni čas traja največ %@.";
 "Apps that hold breaks" = "Aplikacije, ki preložijo odmore";
 "A break that comes due waits while one of them is in front." = "Odmor počaka, dokler je katera od njih v ospredju.";
 "Keep a history of breaks" = "Vodi zgodovino odmorov";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Obnovi privzete vrednosti";
 "Restore all settings to their defaults?" = "Želite obnoviti privzete vrednosti vseh nastavitev?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Vaši urniki po meri, besedila za odmore in izbire za avtomatizacijo bodo izbrisani.";
+"Launch at login will be turned off." = "Odpiranje ob prijavi bo izklopljeno.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Zamisli";
 "Exercises" = "Vaje";
 "Default color" = "Privzeta barva";
+"Screenshot" = "Slika zaslona";
+"Screenshots" = "Slike zaslona";
+"Recording" = "Posnetek";
+"Recordings" = "Posnetki";
+"Capture" = "Zajem zaslona";
 "Play Sound When Breaks Start" = "Zvok na začetku odmora";
 "Play Sound When Breaks End" = "Zvok na koncu odmora";
 "Shell" = "Lupina";

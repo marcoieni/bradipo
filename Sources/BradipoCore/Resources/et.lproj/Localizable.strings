@@ -140,6 +140,7 @@
 "Days and hours" = "Päevad ja kellaajad";
 "Show the break banner" = "Näita pausiriba";
 "Without it, a break shows only the border glow." = "Kui see on välja lülitatud, helendavad pausi ajal ainult ekraani servad.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Servade helendus on 0%, seega ilma pausiribata ei näita paus midagi.";
 "Banner size and position" = "Pausiriba suurus ja asukoht";
 "Drag the banner during a break to move or resize it." = "Riba liigutamiseks või suuruse muutmiseks lohista seda pausi ajal.";
 "Short break phrases" = "Lühikese pausi sõnumid";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Need rakendused võivad mikrofoni kasutada ilma pause edasi lükkamata. Erand ei kehti kaamera kohta.";
 "Grace period after a hold" = "Ooteaeg pärast edasilükkamist";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Kui koosolek või esiplaanil olev rakendus enam pausi edasi ei lükka, ootab paus enne algamist.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Tööaeg pauside vahel on lühem, seega kestab ooteaeg kuni %@.";
 "Apps that hold breaks" = "Pause edasi lükkavad rakendused";
 "A break that comes due waits while one of them is in front." = "Kui on pausi aeg ja üks neist rakendustest on esiplaanil, jääb paus ootele.";
 "Keep a history of breaks" = "Salvesta pauside ajalugu";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Taasta vaikeseaded";
 "Restore all settings to their defaults?" = "Kas taastada kõigi seadete vaikeväärtused?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Sinu kohandatud ajakavad, pauside sõnumid ja automaatika valikud kustutatakse.";
+"Launch at login will be turned off." = "Käivitamine sisselogimisel lülitatakse välja.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Ideed";
 "Exercises" = "Harjutused";
 "Default color" = "Vaikevärv";
+"Screenshot" = "Ekraanipilt";
+"Screenshots" = "Kuvatõmmised";
+"Recording" = "Ekraanisalvestused";
+"Recordings" = "Ekraanisalvestised";
+"Capture" = "Jäädvustamine";
 "Play Sound When Breaks Start" = "Esita heli pausi alguses";
 "Play Sound When Breaks End" = "Esita heli pausi lõpus";
 "Shell" = "Käsukest";

@@ -140,6 +140,7 @@
 "Days and hours" = "Dni i godziny";
 "Show the break banner" = "Pokaż baner przerwy";
 "Without it, a break shows only the border glow." = "Po wyłączeniu widoczna będzie tylko poświata na krawędziach ekranu.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Poświata na krawędziach jest ustawiona na 0%, więc bez banera przerwa nic nie pokazuje.";
 "Banner size and position" = "Rozmiar i położenie banera";
 "Drag the banner during a break to move or resize it." = "Podczas przerwy przeciągnij baner, aby go przesunąć lub zmienić jego rozmiar.";
 "Short break phrases" = "Teksty krótkich przerw";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Użycie mikrofonu przez ignorowaną aplikację nie wstrzymuje przerw. Wyjątek nie obejmuje kamery.";
 "Grace period after a hold" = "Czas oczekiwania po wstrzymaniu";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Gdy spotkanie lub aplikacja na pierwszym planie przestaje wstrzymywać przerwę, przerwa czeka, zanim się zacznie.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Czas pracy jest krótszy, więc czas oczekiwania trwa najwyżej %@.";
 "Apps that hold breaks" = "Aplikacje wstrzymujące przerwy";
 "A break that comes due waits while one of them is in front." = "Przerwa poczeka, dopóki jedna z tych aplikacji jest na pierwszym planie.";
 "Keep a history of breaks" = "Zapisuj historię przerw";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Przywróć ustawienia domyślne";
 "Restore all settings to their defaults?" = "Przywrócić wartości domyślne wszystkich ustawień?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Twoje własne harmonogramy, teksty przerw i wybrane opcje automatyzacji zostaną usunięte.";
+"Launch at login will be turned off." = "Otwieranie przy logowaniu zostanie wyłączone.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Pomysły";
 "Exercises" = "Ćwiczenia";
 "Default color" = "Kolor domyślny";
+"Screenshot" = "Zrzut ekranu";
+"Screenshots" = "Zrzuty ekranu";
+"Recording" = "Nagranie ekranu";
+"Recordings" = "Nagrania";
+"Capture" = "Przechwytywanie";
 "Play Sound When Breaks Start" = "Odtwarzaj dźwięk na początku przerw";
 "Play Sound When Breaks End" = "Odtwarzaj dźwięk na końcu przerw";
 "Shell" = "Powłoka";

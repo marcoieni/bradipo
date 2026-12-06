@@ -140,6 +140,7 @@
 "Days and hours" = "Günler ve saatler";
 "Show the break banner" = "Mola başlığını göster";
 "Without it, a break shows only the border glow." = "Kapalıyken molalarda yalnızca ekran kenarları parlar.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Kenar parıltısı %0 düzeyinde, bu yüzden başlık olmadan molada hiçbir şey görünmez.";
 "Banner size and position" = "Başlık boyutu ve konumu";
 "Drag the banner during a break to move or resize it." = "Taşımak veya boyutunu değiştirmek için mola sırasında başlığı sürükleyin.";
 "Short break phrases" = "Kısa mola iletileri";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Yok sayılan uygulamalar molaları bekletmeden mikrofonu kullanabilir. Bu istisna kamerayı kapsamaz.";
 "Grace period after a hold" = "Bekletme sonrası ek süre";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Bir toplantı veya ön plandaki bir uygulama molayı bekletmeyi bıraktığında, mola başlamadan önce bekler.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Çalışma süresi daha kısa olduğundan ek süre en fazla %@ sürer.";
 "Apps that hold breaks" = "Molaları bekleten uygulamalar";
 "A break that comes due waits while one of them is in front." = "Mola zamanı geldiğinde bu uygulamalardan biri ön plandaysa mola bekler.";
 "Keep a history of breaks" = "Mola geçmişini sakla";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Saptanmışları Geri Yükle";
 "Restore all settings to their defaults?" = "Tüm ayarlar saptanmış değerlerine geri yüklensin mi?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Özel zamanlamalarınız, mola iletileriniz ve otomasyon seçimleriniz silinecek.";
+"Launch at login will be turned off." = "Oturum açıldığında başlatma kapatılacak.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Fikirler";
 "Exercises" = "Egzersizler";
 "Default color" = "Saptanmış renk";
+"Screenshot" = "Ekran görüntüsü";
+"Screenshots" = "Ekran görüntüleri";
+"Recording" = "Ekran kaydı";
+"Recordings" = "Ekran kayıtları";
+"Capture" = "Yakalama";
 "Play Sound When Breaks Start" = "Molalar başladığında ses çal";
 "Play Sound When Breaks End" = "Molalar bittiğinde ses çal";
 "Shell" = "Kabuk";

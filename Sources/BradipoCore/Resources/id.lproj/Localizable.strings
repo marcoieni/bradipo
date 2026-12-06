@@ -140,6 +140,7 @@
 "Days and hours" = "Hari dan jam";
 "Show the break banner" = "Tampilkan spanduk istirahat";
 "Without it, a break shows only the border glow." = "Jika dimatikan, hanya tepi layar yang bercahaya saat istirahat.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Cahaya tepi layar ada di 0%, jadi tanpa spanduk, istirahat tidak menampilkan apa pun.";
 "Banner size and position" = "Ukuran dan posisi spanduk";
 "Drag the banner during a break to move or resize it." = "Seret spanduk saat istirahat untuk memindahkan atau mengubah ukurannya.";
 "Short break phrases" = "Pesan istirahat singkat";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "App yang diabaikan dapat menggunakan mikrofon tanpa menunda istirahat. Pengecualian ini tidak berlaku untuk kamera.";
 "Grace period after a hold" = "Masa tenggang setelah penundaan";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Setelah rapat atau app di latar depan berhenti menunda istirahat, istirahat menunggu sebelum dimulai.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Sesi kerja lebih singkat, jadi masa tenggang paling lama %@.";
 "Apps that hold breaks" = "App yang menunda istirahat";
 "A break that comes due waits while one of them is in front." = "Jika tiba waktunya istirahat saat salah satu app ini berada di latar depan, istirahat akan ditunda.";
 "Keep a history of breaks" = "Simpan riwayat istirahat";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Pulihkan Pengaturan Default";
 "Restore all settings to their defaults?" = "Pulihkan semua pengaturan ke nilai default?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Jadwal khusus, pesan istirahat, dan pilihan automasi Anda akan dihapus.";
+"Launch at login will be turned off." = "Pembukaan saat masuk akan dimatikan.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Ide";
 "Exercises" = "Latihan";
 "Default color" = "Warna default";
+"Screenshot" = "Tangkapan layar";
+"Screenshots" = "Tangkapan layar";
+"Recording" = "Rekaman layar";
+"Recordings" = "Rekaman";
+"Capture" = "Screenshot";
 "Play Sound When Breaks Start" = "Putar bunyi saat istirahat dimulai";
 "Play Sound When Breaks End" = "Putar bunyi saat istirahat berakhir";
 "Shell" = "Shell";

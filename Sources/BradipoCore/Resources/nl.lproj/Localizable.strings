@@ -140,6 +140,7 @@
 "Days and hours" = "Dagen en tijden";
 "Show the break banner" = "Toon de pauzebanner";
 "Without it, a break shows only the border glow." = "Als dit uitstaat, lichten tijdens een pauze alleen de schermranden op.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "De oplichtende rand staat op 0%, dus zonder banner toont een pauze niets.";
 "Banner size and position" = "Grootte en positie van de banner";
 "Drag the banner during a break to move or resize it." = "Versleep de banner tijdens een pauze om hem te verplaatsen of de grootte te wijzigen.";
 "Short break phrases" = "Teksten voor korte pauzes";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Deze apps mogen de microfoon gebruiken zonder pauzes uit te stellen. De uitzondering geldt alleen voor de microfoon.";
 "Grace period after a hold" = "Wachttijd na uitstel";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Zodra een vergadering of een app op de voorgrond een pauze niet meer uitstelt, wacht de pauze nog voordat die begint.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Het werkinterval is korter, dus de wachttijd duurt hooguit %@.";
 "Apps that hold breaks" = "Apps die pauzes uitstellen";
 "A break that comes due waits while one of them is in front." = "Een geplande pauze wacht zolang een van deze apps op de voorgrond staat.";
 "Keep a history of breaks" = "Houd een pauzegeschiedenis bij";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Herstel standaardwaarden";
 "Restore all settings to their defaults?" = "Alle instellingen terugzetten naar de standaardwaarden?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Je aangepaste roosters, pauzeteksten en automatiseringskeuzes worden gewist.";
+"Launch at login will be turned off." = "Openen bij inloggen wordt uitgezet.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Ideeën";
 "Exercises" = "Oefeningen";
 "Default color" = "Standaardkleur";
+"Screenshot" = "Schermafbeelding";
+"Screenshots" = "Schermafbeeldingen";
+"Recording" = "Schermopnames";
+"Recordings" = "Schermopnamen";
+"Capture" = "Screenshots";
 "Play Sound When Breaks Start" = "Speel geluid af bij het begin van pauzes";
 "Play Sound When Breaks End" = "Speel geluid af aan het einde van pauzes";
 "Shell" = "Shell";

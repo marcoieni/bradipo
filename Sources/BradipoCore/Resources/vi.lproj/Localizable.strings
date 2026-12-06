@@ -140,6 +140,7 @@
 "Days and hours" = "Ngày và giờ";
 "Show the break banner" = "Hiện biểu ngữ nghỉ";
 "Without it, a break shows only the border glow." = "Khi tắt, chỉ có viền màn hình phát sáng trong giờ nghỉ.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Viền sáng đang ở mức 0%, nên khi không có biểu ngữ, giờ nghỉ không hiển thị gì.";
 "Banner size and position" = "Kích thước và vị trí biểu ngữ";
 "Drag the banner during a break to move or resize it." = "Kéo biểu ngữ trong giờ nghỉ để di chuyển hoặc đổi kích thước.";
 "Short break phrases" = "Thông điệp khi nghỉ ngắn";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Các ứng dụng này có thể dùng micrô mà không hoãn giờ nghỉ. Ngoại lệ không áp dụng cho camera.";
 "Grace period after a hold" = "Thời gian chờ sau khi hoãn";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Khi cuộc họp hoặc ứng dụng ở phía trước không còn làm hoãn giờ nghỉ, giờ nghỉ sẽ chờ trước khi bắt đầu.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Phiên làm việc ngắn hơn nên thời gian chờ tối đa là %@.";
 "Apps that hold breaks" = "Ứng dụng làm hoãn giờ nghỉ";
 "A break that comes due waits while one of them is in front." = "Nếu đến giờ nghỉ khi một trong các ứng dụng này đang ở phía trước, giờ nghỉ sẽ được hoãn.";
 "Keep a history of breaks" = "Lưu lịch sử các lần nghỉ";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Khôi phục mặc định";
 "Restore all settings to their defaults?" = "Khôi phục tất cả cài đặt về giá trị mặc định?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Lịch tùy chỉnh, thông điệp khi nghỉ và các lựa chọn tự động hóa của bạn sẽ bị xóa.";
+"Launch at login will be turned off." = "Mở khi đăng nhập sẽ bị tắt.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Ý tưởng";
 "Exercises" = "Bài tập";
 "Default color" = "Màu mặc định";
+"Screenshot" = "Ảnh chụp màn hình";
+"Screenshots" = "Ảnh chụp màn hình";
+"Recording" = "Bản ghi màn hình";
+"Recordings" = "Quay màn hình";
+"Capture" = "Chụp màn hình";
 "Play Sound When Breaks Start" = "Phát âm khi bắt đầu nghỉ";
 "Play Sound When Breaks End" = "Phát âm khi kết thúc nghỉ";
 "Shell" = "Shell";

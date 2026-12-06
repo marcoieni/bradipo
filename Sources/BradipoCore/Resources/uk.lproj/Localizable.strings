@@ -140,6 +140,7 @@
 "Days and hours" = "Дні й години";
 "Show the break banner" = "Показувати банер перерви";
 "Without it, a break shows only the border glow." = "Якщо вимкнути, під час перерви світитимуться лише краї екрана.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Підсвічування країв на 0%, тож без банера під час перерви нічого не видно.";
 "Banner size and position" = "Розмір і положення банера";
 "Drag the banner during a break to move or resize it." = "Під час перерви перетягніть банер, щоб перемістити його чи змінити розмір.";
 "Short break phrases" = "Фрази для коротких перерв";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ці програми можуть використовувати мікрофон без відкладання перерв. Виняток не поширюється на камеру.";
 "Grace period after a hold" = "Очікування після відкладення";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Коли зустріч або програма на передньому плані перестає відкладати перерву, перерва ще чекає, перш ніж почнеться.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Інтервал роботи коротший, тому очікування триває не довше ніж %@.";
 "Apps that hold breaks" = "Програми, що відкладають перерви";
 "A break that comes due waits while one of them is in front." = "Якщо настає час перерви, вона відкладається, поки одна з цих програм на передньому плані.";
 "Keep a history of breaks" = "Зберігати історію перерв";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Відновити типові значення";
 "Restore all settings to their defaults?" = "Відновити типові значення всіх параметрів?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Ваші власні розклади, фрази для перерв і вибрані параметри автоматизації буде видалено.";
+"Launch at login will be turned off." = "Запуск при вході буде вимкнено.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Ідеї";
 "Exercises" = "Вправи";
 "Default color" = "Типовий колір";
+"Screenshot" = "Знімок екрана";
+"Screenshots" = "Знімки екрана";
+"Recording" = "Запис екрана";
+"Recordings" = "Записи";
+"Capture" = "Скріншоти";
 "Play Sound When Breaks Start" = "Відтворення звуку на початку перерв";
 "Play Sound When Breaks End" = "Відтворення звуку в кінці перерв";
 "Shell" = "Оболонка";

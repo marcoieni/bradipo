@@ -140,6 +140,7 @@
 "Days and hours" = "Dias e horários";
 "Show the break banner" = "Mostrar o banner de pausa";
 "Without it, a break shows only the border glow." = "Sem o banner, apenas a borda da tela se ilumina durante a pausa.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "O brilho da borda está em 0%, então sem o banner uma pausa não mostra nada.";
 "Banner size and position" = "Tamanho e posição do banner";
 "Drag the banner during a break to move or resize it." = "Arraste o banner durante uma pausa para movê-lo ou redimensioná-lo.";
 "Short break phrases" = "Frases para pausas curtas";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Apps ignorados podem usar o microfone sem adiar as pausas. Essa exceção não se aplica à câmera.";
 "Grace period after a hold" = "Período de tolerância após um adiamento";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Quando uma reunião ou um app em primeiro plano deixa de adiar uma pausa, a pausa aguarda antes de começar.";
+"The work interval is shorter, so the grace period lasts at most %@." = "O período de trabalho é mais curto, então o período de tolerância dura no máximo %@.";
 "Apps that hold breaks" = "Apps que adiam as pausas";
 "A break that comes due waits while one of them is in front." = "A pausa prevista aguarda enquanto um desses apps está em primeiro plano.";
 "Keep a history of breaks" = "Manter um histórico das pausas";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Restaurar Padrões";
 "Restore all settings to their defaults?" = "Restaurar os valores padrão de todos os ajustes?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Seus horários personalizados, as frases das pausas e suas escolhas de automação serão apagados.";
+"Launch at login will be turned off." = "A abertura ao iniciar sessão será desativada.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Ideias";
 "Exercises" = "Exercícios";
 "Default color" = "Cor padrão";
+"Screenshot" = "Captura de tela";
+"Screenshots" = "Capturas de tela";
+"Recording" = "Gravação de tela";
+"Recordings" = "Gravações";
+"Capture" = "Capturar";
 "Play Sound When Breaks Start" = "Som no início das pausas";
 "Play Sound When Breaks End" = "Som no fim das pausas";
 "Shell" = "Shell";

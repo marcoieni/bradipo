@@ -140,6 +140,7 @@
 "Days and hours" = "日期與時段";
 "Show the break banner" = "顯示休息橫幅";
 "Without it, a break shows only the border glow." = "關閉後，休息時只有螢幕邊緣會發光。";
+"The border glow is at 0%, so without the banner a break shows nothing." = "邊緣光暈強度為 0%，因此沒有橫幅時，休息期間不會顯示任何內容。";
 "Banner size and position" = "橫幅大小與位置";
 "Drag the banner during a break to move or resize it." = "休息時可拖移橫幅來移動位置或調整大小。";
 "Short break phrases" = "短休息提示語";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "這些 App 使用麥克風時不會暫緩休息。此例外不適用於相機。";
 "Grace period after a hold" = "暫緩後的寬限時間";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "會議或最前方的 App 不再暫緩休息後，休息仍會等待一段時間再開始。";
+"The work interval is shorter, so the grace period lasts at most %@." = "工作時段短於寬限時間，因此寬限時間最長為%@。";
 "Apps that hold breaks" = "暫緩休息的 App";
 "A break that comes due waits while one of them is in front." = "這些 App 中有一個位於最前方時，已到時間的休息會暫緩開始。";
 "Keep a history of breaks" = "保留休息歷史記錄";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "還原預設值";
 "Restore all settings to their defaults?" = "要將所有設定還原為預設值嗎？";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "你的自訂排程、休息提示語和自動化選項將會清除。";
+"Launch at login will be turned off." = "登入時將不再自動開啟。";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "點子";
 "Exercises" = "運動";
 "Default color" = "預設顏色";
+"Screenshot" = "螢幕快照";
+"Screenshots" = "螢幕截圖";
+"Recording" = "螢幕錄製";
+"Recordings" = "螢幕錄影";
+"Capture" = "擷取";
 "Play Sound When Breaks Start" = "休息開始提示音";
 "Play Sound When Breaks End" = "休息結束提示音";
 "Shell" = "Shell";

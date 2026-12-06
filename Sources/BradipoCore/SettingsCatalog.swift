@@ -111,6 +111,11 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .bannerPlacement: ["Reset on All Displays"]
         case .shortBreakPhrases, .longBreakPhrases: ["Banner text", "Message", "Suggestions", "Ideas", "Exercises"]
         case .accentColor: ["Restore Mist Blue", "Default color"]
+        // What someone whose screenshots or recordings lack the breaks looks for. A keyword matches anywhere in it, but
+        // in many languages the singular isn't inside the plural, as Italian "registrazione" isn't in "registrazioni",
+        // so each has a keyword. A plural is the whole word, as Danish "skærmoptagelser" rather than "optagelser", and
+        // one that contains its singular, as German "Screenshots", can stand for both.
+        case .screenSharing: ["Screenshot", "Screenshots", "Recording", "Recordings", "Capture"]
         case .startSound: ["Play Sound When Breaks Start"]
         case .endSound: ["Play Sound When Breaks End"]
         // What the button says, and other words for a script and for what it's for.
@@ -197,6 +202,41 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         guard length < snoozeDuration else { return nil }
         let longest = DurationDraft.title(Int(length), in: locale)
         return String(bradipo: "The work interval is shorter, so a snooze lasts at most \(longest).", locale: locale)
+    }
+
+    /// What the grace period's row adds to its detail, in the language of `locale`, while the work interval saved is
+    /// shorter than the grace period saved: the longest the grace period lasts then, as `BreakTimer.cappedGracePeriod`
+    /// has it. The row's pop-up still shows the length set. Nil while the grace period can last as long as it's set,
+    /// as it does while it's off.
+    public static func gracePeriodNote(gracePeriod: TimeInterval, workDuration: TimeInterval,
+                                       in locale: Locale = .interface) -> String? {
+        let length = BreakTimer.cappedGracePeriod(gracePeriod, workDuration: workDuration)
+        guard length < gracePeriod else { return nil }
+        let longest = DurationDraft.title(Int(length), in: locale)
+        return String(bradipo: "The work interval is shorter, so the grace period lasts at most \(longest).",
+                      locale: locale)
+    }
+
+    /// What the banner's row says in place of its detail, in the language of `locale`, while the border glow's
+    /// `glowIntensity`, from 0 to 1, is 0: that without the banner a break shows nothing, rather than only the glow as
+    /// the detail says. Nil while there's a glow, even one the slider rounds to 0%, since the overlay draws any glow
+    /// above 0.
+    public static func showBannerDetail(glowIntensity: Double, in locale: Locale = .interface) -> String? {
+        guard glowIntensity == 0 else { return nil }
+        return String(bradipo: "The border glow is at 0%, so without the banner a break shows nothing.",
+                      locale: locale)
+    }
+
+    /// What Restore Defaults says it does, in the language of `locale`: it clears the settings saved, while there are
+    /// `savedChanges`, and turns off Launch at login, while it `launchesAtLogin`. Either one enables the button, so the
+    /// alert says only what restoring changes. Each sentence has a line of its own, so that no space comes between
+    /// them in a language that doesn't put one there, such as Japanese.
+    public static func restoreDefaultsMessage(savedChanges: Bool, launchesAtLogin: Bool,
+                                              in locale: Locale = .interface) -> String {
+        let settings = String(bradipo: "Your custom schedules, break phrases, and automation choices will be cleared.",
+                              locale: locale)
+        let login = String(bradipo: "Launch at login will be turned off.", locale: locale)
+        return [savedChanges ? settings : nil, launchesAtLogin ? login : nil].compactMap(\.self).joined(separator: "\n")
     }
 
     /// More than the detail has room for, in the language of `locale`, which the button after the title shows: what

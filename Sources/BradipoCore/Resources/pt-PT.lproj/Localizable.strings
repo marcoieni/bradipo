@@ -140,6 +140,7 @@
 "Days and hours" = "Dias e horas";
 "Show the break banner" = "Mostrar a faixa de pausa";
 "Without it, a break shows only the border glow." = "Sem a faixa, apenas se ilumina o contorno do ecrã durante a pausa.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "O contorno luminoso está a 0%, por isso, sem a faixa, uma pausa não mostra nada.";
 "Banner size and position" = "Tamanho e posição da faixa";
 "Drag the banner during a break to move or resize it." = "Arraste a faixa durante uma pausa para a mover ou redimensionar.";
 "Short break phrases" = "Frases para pausas curtas";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Uma aplicação ignorada pode usar o microfone sem adiar as pausas. A exceção não abrange a câmara.";
 "Grace period after a hold" = "Período de tolerância após um adiamento";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Quando uma reunião ou uma aplicação em primeiro plano deixa de adiar uma pausa, a pausa aguarda antes de começar.";
+"The work interval is shorter, so the grace period lasts at most %@." = "O período de trabalho é mais curto, por isso o período de tolerância dura no máximo %@.";
 "Apps that hold breaks" = "Aplicações que adiam as pausas";
 "A break that comes due waits while one of them is in front." = "A pausa aguarda enquanto uma destas aplicações estiver em primeiro plano.";
 "Keep a history of breaks" = "Manter um histórico das pausas";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Repor predefinições";
 "Restore all settings to their defaults?" = "Repor os valores predefinidos de todas as definições?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Os horários personalizados, as frases das pausas e as suas escolhas de automação serão eliminados.";
+"Launch at login will be turned off." = "A abertura ao iniciar sessão será desativada.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Ideias";
 "Exercises" = "Exercícios";
 "Default color" = "Cor predefinida";
+"Screenshot" = "Captura de ecrã";
+"Screenshots" = "Capturas de ecrã";
+"Recording" = "Gravação de ecrã";
+"Recordings" = "Gravações";
+"Capture" = "Capturar";
 "Play Sound When Breaks Start" = "Som no início das pausas";
 "Play Sound When Breaks End" = "Som no fim das pausas";
 "Shell" = "Shell";

@@ -140,6 +140,7 @@
 "Days and hours" = "วันและเวลา";
 "Show the break banner" = "แสดงแบนเนอร์พัก";
 "Without it, a break shows only the border glow." = "เมื่อปิด จะแสดงเพียงแสงเรืองที่ขอบหน้าจอขณะพัก";
+"The border glow is at 0%, so without the banner a break shows nothing." = "แสงที่ขอบหน้าจออยู่ที่ 0% ดังนั้นหากไม่มีแบนเนอร์ จะไม่มีอะไรแสดงขณะพัก";
 "Banner size and position" = "ขนาดและตำแหน่งแบนเนอร์";
 "Drag the banner during a break to move or resize it." = "ลากแบนเนอร์ขณะพักเพื่อย้ายหรือปรับขนาด";
 "Short break phrases" = "ข้อความสำหรับการพักสั้น";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "แอปที่ยกเว้นสามารถใช้ไมโครโฟนได้โดยไม่เลื่อนการพัก ข้อยกเว้นนี้ไม่ครอบคลุมกล้อง";
 "Grace period after a hold" = "ช่วงผ่อนผันหลังการเลื่อน";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "เมื่อการประชุมหรือแอปที่อยู่เบื้องหน้าเลิกเลื่อนการพัก การพักจะรอก่อนเริ่ม";
+"The work interval is shorter, so the grace period lasts at most %@." = "ช่วงทำงานสั้นกว่า ช่วงผ่อนผันจึงนานได้ไม่เกิน %@";
 "Apps that hold breaks" = "แอปที่ทำให้เลื่อนการพัก";
 "A break that comes due waits while one of them is in front." = "เมื่อถึงเวลาพัก ระบบจะรอหากแอปใดแอปหนึ่งในรายการนี้อยู่เบื้องหน้า";
 "Keep a history of breaks" = "เก็บประวัติการพัก";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "คืนค่าเริ่มต้น";
 "Restore all settings to their defaults?" = "ต้องการคืนการตั้งค่าทั้งหมดเป็นค่าเริ่มต้นหรือไม่";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "กำหนดการ ข้อความสำหรับการพัก และตัวเลือกการทำงานอัตโนมัติที่คุณกำหนดเองจะถูกล้าง";
+"Launch at login will be turned off." = "การเปิดเมื่อเข้าสู่ระบบจะถูกปิด";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "ไอเดีย";
 "Exercises" = "ท่าบริหาร";
 "Default color" = "สีเริ่มต้น";
+"Screenshot" = "จับภาพหน้าจอ";
+"Screenshots" = "ภาพถ่ายหน้าจอ";
+"Recording" = "อัดหน้าจอ";
+"Recordings" = "การบันทึกหน้าจอ";
+"Capture" = "แคปหน้าจอ";
 "Play Sound When Breaks Start" = "เล่นเสียงตอนเริ่มพัก";
 "Play Sound When Breaks End" = "เล่นเสียงตอนจบการพัก";
 "Shell" = "เชลล์";

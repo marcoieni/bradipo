@@ -140,6 +140,7 @@
 "Days and hours" = "రోజులు, వేళలు";
 "Show the break banner" = "విరామ బ్యానర్ చూపు";
 "Without it, a break shows only the border glow." = "దీన్ని ఆఫ్ చేస్తే విరామంలో అంచుల వెలుగు మాత్రమే కనిపిస్తుంది.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "అంచుల వెలుగు 0% వద్ద ఉంది, కాబట్టి బ్యానర్ లేకుంటే విరామంలో ఏమీ కనిపించదు.";
 "Banner size and position" = "బ్యానర్ పరిమాణం, స్థానం";
 "Drag the banner during a break to move or resize it." = "స్థానం లేదా పరిమాణం మార్చడానికి విరామంలో బ్యానర్‌ను లాగండి.";
 "Short break phrases" = "చిన్న విరామం కోసం వాక్యాలు";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "ఈ యాప్‌లు మైక్రోఫోన్‌ను ఉపయోగించినా విరామాలు వాయిదా పడవు. ఈ మినహాయింపు కెమెరాకు వర్తించదు.";
 "Grace period after a hold" = "వాయిదా తర్వాత అదనపు సమయం";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "సమావేశం లేదా ముందుభాగంలోని యాప్ విరామాన్ని వాయిదా వేయడం ఆపినప్పుడు, విరామం మొదలయ్యే ముందు వేచి ఉంటుంది.";
+"The work interval is shorter, so the grace period lasts at most %@." = "పని వ్యవధి దీనికంటే తక్కువ కాబట్టి, అదనపు సమయం గరిష్ఠంగా %@ మాత్రమే ఉంటుంది.";
 "Apps that hold breaks" = "విరామాలను వాయిదా వేసే యాప్‌లు";
 "A break that comes due waits while one of them is in front." = "విరామానికి సమయమైనప్పుడు వీటిలో ఏదైనా యాప్ ముందుభాగంలో ఉంటే విరామం వేచి ఉంటుంది.";
 "Keep a history of breaks" = "విరామాల చరిత్రను భద్రపరచు";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "డిఫాల్ట్‌లను పునరుద్ధరించు";
 "Restore all settings to their defaults?" = "అన్ని సెట్టింగ్‌లను వాటి డిఫాల్ట్ విలువలకు మార్చాలా?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "మీ అనుకూల షెడ్యూల్‌లు, విరామ వాక్యాలు మరియు ఆటోమేషన్ కోసం మీరు ఎంచుకున్న ఎంపికలు తీసివేయబడతాయి.";
+"Launch at login will be turned off." = "లాగిన్ అయినప్పుడు తెరవడం ఆఫ్ అవుతుంది.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "ఆలోచనలు";
 "Exercises" = "వ్యాయామాలు";
 "Default color" = "డిఫాల్ట్ రంగు";
+"Screenshot" = "స్క్రీన్‌షాట్";
+"Screenshots" = "స్క్రీన్‌షాట్‌లు";
+"Recording" = "రికార్డింగ్";
+"Recordings" = "రికార్డింగ్‌లు";
+"Capture" = "క్యాప్చర్";
 "Play Sound When Breaks Start" = "విరామాలు మొదలైనప్పుడు శబ్దం ప్లే చేయి";
 "Play Sound When Breaks End" = "విరామాలు ముగిసినప్పుడు శబ్దం ప్లే చేయి";
 "Shell" = "షెల్";

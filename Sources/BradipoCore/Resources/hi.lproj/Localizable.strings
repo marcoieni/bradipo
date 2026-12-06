@@ -140,6 +140,7 @@
 "Days and hours" = "दिन और समय";
 "Show the break banner" = "ब्रेक का बैनर दिखाएँ";
 "Without it, a break shows only the border glow." = "इसे बंद करने पर ब्रेक के दौरान सिर्फ़ स्क्रीन के किनारे चमकते हैं।";
+"The border glow is at 0%, so without the banner a break shows nothing." = "किनारों की चमक 0% पर है, इसलिए बैनर के बिना ब्रेक में कुछ भी नहीं दिखता।";
 "Banner size and position" = "बैनर का आकार और जगह";
 "Drag the banner during a break to move or resize it." = "ब्रेक के दौरान बैनर को खींचकर उसकी जगह या आकार बदलें।";
 "Short break phrases" = "छोटे ब्रेक के संदेश";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "ये ऐप्स ब्रेक को टाले बिना माइक्रोफ़ोन इस्तेमाल कर सकते हैं। यह छूट कैमरे पर लागू नहीं होती।";
 "Grace period after a hold" = "ब्रेक टलने के बाद मोहलत";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "जब कोई मीटिंग या अग्रभूमि वाला ऐप ब्रेक टालना बंद कर देता है, तो ब्रेक शुरू होने से पहले इंतज़ार करता है।";
+"The work interval is shorter, so the grace period lasts at most %@." = "काम का अंतराल इससे छोटा है, इसलिए मोहलत ज़्यादा से ज़्यादा %@ की होती है।";
 "Apps that hold breaks" = "ब्रेक टालने वाले ऐप्स";
 "A break that comes due waits while one of them is in front." = "ब्रेक का समय आने पर, जब तक इनमें से कोई ऐप अग्रभूमि में है, ब्रेक टला रहता है।";
 "Keep a history of breaks" = "ब्रेक का इतिहास रखें";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "डिफ़ॉल्ट बहाल करें";
 "Restore all settings to their defaults?" = "सभी सेटिंग को उनके डिफ़ॉल्ट मानों पर बहाल करें?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "आपके कस्टम शेड्यूल, ब्रेक के संदेश और ऑटोमेशन के लिए चुने गए विकल्प मिट जाएँगे।";
+"Launch at login will be turned off." = "लॉगिन पर खुलना बंद हो जाएगा।";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "विचार";
 "Exercises" = "व्यायाम";
 "Default color" = "डिफ़ॉल्ट रंग";
+"Screenshot" = "स्क्रीनशॉट";
+"Screenshots" = "स्क्रीनशॉट";
+"Recording" = "रिकॉर्डिंग";
+"Recordings" = "रिकॉर्डिंग";
+"Capture" = "कैप्चर";
 "Play Sound When Breaks Start" = "ब्रेक शुरू होने पर ध्वनि बजाएँ";
 "Play Sound When Breaks End" = "ब्रेक खत्म होने पर ध्वनि बजाएँ";
 "Shell" = "शेल";

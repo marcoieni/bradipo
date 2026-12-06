@@ -140,6 +140,7 @@
 "Days and hours" = "நாட்களும் நேரங்களும்";
 "Show the break banner" = "இடைவேளைப் பட்டையைக் காட்டு";
 "Without it, a break shows only the border glow." = "இதை அணைத்தால் இடைவேளையின் போது திரையின் விளிம்பில் மட்டும் ஒளி தெரியும்.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "விளிம்பு ஒளி 0% இல் உள்ளது, எனவே பட்டை இல்லாமல் இடைவேளையில் எதுவும் தெரியாது.";
 "Banner size and position" = "பட்டையின் அளவும் இடமும்";
 "Drag the banner during a break to move or resize it." = "இடைவேளையின் போது பட்டையை இழுத்து நகர்த்தலாம் அல்லது அதன் அளவை மாற்றலாம்.";
 "Short break phrases" = "சிறிய இடைவேளைச் செய்திகள்";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "இந்தச் செயலிகள் மைக்ரோஃபோனைப் பயன்படுத்தினாலும் இடைவேளைகள் தள்ளிப்போகாது. இந்த விலக்கு கேமராவுக்குப் பொருந்தாது.";
 "Grace period after a hold" = "ஒத்திவைப்புக்குப் பின் சலுகை நேரம்";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "சந்திப்போ முன்புலத்தில் உள்ள செயலியோ இடைவேளையை ஒத்திவைப்பதை நிறுத்தியதும், இடைவேளை தொடங்கும் முன் காத்திருக்கும்.";
+"The work interval is shorter, so the grace period lasts at most %@." = "வேலை நேரம் இதைவிடக் குறைவு என்பதால், சலுகை நேரம் அதிகபட்சம் %@ மட்டுமே.";
 "Apps that hold breaks" = "இடைவேளைகளைத் தள்ளிப்போடும் செயலிகள்";
 "A break that comes due waits while one of them is in front." = "இந்தச் செயலிகளில் ஒன்று முன்புலத்தில் இருந்தால் இடைவேளைக்கான நேரம் வந்தாலும் அது காத்திருக்கும்.";
 "Keep a history of breaks" = "இடைவேளை வரலாற்றைச் சேமி";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "இயல்புநிலைகளை மீட்டெடு";
 "Restore all settings to their defaults?" = "எல்லா அமைப்புகளையும் அவற்றின் இயல்புநிலைக்கு மீட்டமைக்கவா?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "உங்கள் தனிப்பயன் அட்டவணைகள், இடைவேளைச் செய்திகள் மற்றும் தானியக்கத் தேர்வுகள் அழிக்கப்படும்.";
+"Launch at login will be turned off." = "உள்நுழையும்போது திறப்பது அணைக்கப்படும்.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "யோசனைகள்";
 "Exercises" = "பயிற்சிகள்";
 "Default color" = "இயல்புநிலை நிறம்";
+"Screenshot" = "ஸ்கிரீன்ஷாட்கள்";
+"Screenshots" = "திரைப்பிடிப்புகள்";
+"Recording" = "திரைப் பதிவு";
+"Recordings" = "திரைப் பதிவுகள்";
+"Capture" = "படம்பிடிப்பு";
 "Play Sound When Breaks Start" = "இடைவேளை தொடங்கும்போது ஒலி எழுப்பு";
 "Play Sound When Breaks End" = "இடைவேளை முடிந்ததும் ஒலி எழுப்பு";
 "Shell" = "ஷெல்";

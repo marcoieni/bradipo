@@ -140,6 +140,7 @@
 "Days and hours" = "الأيام والساعات";
 "Show the break banner" = "إظهار لافتة الاستراحة";
 "Without it, a break shows only the border glow." = "عند إيقافها يظهر أثناء الاستراحة توهج الحواف فقط.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "توهج الحواف عند 0%، لذا لا يظهر شيء أثناء الاستراحة من دون اللافتة.";
 "Banner size and position" = "حجم اللافتة وموضعها";
 "Drag the banner during a break to move or resize it." = "اسحب اللافتة أثناء الاستراحة لتحريكها أو تغيير حجمها.";
 "Short break phrases" = "عبارات الاستراحة القصيرة";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "يمكن للتطبيق المستثنى استخدام الميكروفون دون تأجيل الاستراحات. لا يشمل الاستثناء الكاميرا.";
 "Grace period after a hold" = "مهلة بعد التأجيل";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "عندما يتوقف اجتماع أو تطبيق في الواجهة عن تأجيل الاستراحة، تنتظر الاستراحة قبل أن تبدأ.";
+"The work interval is shorter, so the grace period lasts at most %@." = "فترة العمل أقصر، لذا لا تتجاوز المهلة %@.";
 "Apps that hold breaks" = "تطبيقات تؤجل الاستراحات";
 "A break that comes due waits while one of them is in front." = "إذا حان موعد الاستراحة، فإنها تنتظر ما دام أحد هذه التطبيقات في الواجهة.";
 "Keep a history of breaks" = "الاحتفاظ بسجل الاستراحات";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "استعادة الإعدادات الافتراضية";
 "Restore all settings to their defaults?" = "هل تريد استعادة القيم الافتراضية لجميع الإعدادات؟";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "ستُمسح جداولك المخصصة وعبارات الاستراحة وخيارات الأتمتة.";
+"Launch at login will be turned off." = "سيُوقف خيار التشغيل عند تسجيل الدخول.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "أفكار";
 "Exercises" = "تمارين";
 "Default color" = "اللون الافتراضي";
+"Screenshot" = "لقطة شاشة";
+"Screenshots" = "لقطات الشاشة";
+"Recording" = "تسجيل الشاشة";
+"Recordings" = "التسجيلات";
+"Capture" = "التقاط";
 "Play Sound When Breaks Start" = "تشغيل صوت عند بدء الاستراحات";
 "Play Sound When Breaks End" = "تشغيل صوت عند انتهاء الاستراحات";
 "Shell" = "سطر الأوامر";

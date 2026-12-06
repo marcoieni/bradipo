@@ -140,6 +140,7 @@
 "Days and hours" = "দিন ও সময়";
 "Show the break banner" = "বিরতির ব্যানার দেখান";
 "Without it, a break shows only the border glow." = "এটি বন্ধ থাকলে বিরতির সময় শুধু পর্দার ধারে আভা দেখা যায়।";
+"The border glow is at 0%, so without the banner a break shows nothing." = "ধারের আভার তীব্রতা 0%, তাই ব্যানার ছাড়া বিরতির সময় কিছুই দেখা যায় না।";
 "Banner size and position" = "ব্যানারের আকার ও অবস্থান";
 "Drag the banner during a break to move or resize it." = "বিরতির সময় ব্যানারটি টেনে সরান বা তার আকার বদলান।";
 "Short break phrases" = "ছোট বিরতির বার্তা";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "এই অ্যাপগুলি মাইক্রোফোন ব্যবহার করলেও বিরতি পিছোবে না। ক্যামেরার ক্ষেত্রে এই ছাড় প্রযোজ্য নয়।";
 "Grace period after a hold" = "পেছানোর পরে বাড়তি সময়";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "মিটিং বা সামনে থাকা কোনো অ্যাপ বিরতি পেছানো বন্ধ করলে, বিরতি শুরু হওয়ার আগে অপেক্ষা করে।";
+"The work interval is shorter, so the grace period lasts at most %@." = "কাজের সময় এর চেয়ে কম, তাই বাড়তি সময় সর্বোচ্চ %@ চলে।";
 "Apps that hold breaks" = "যেসব অ্যাপ বিরতি পেছায়";
 "A break that comes due waits while one of them is in front." = "এই অ্যাপগুলির কোনোটি সামনে খোলা থাকলে বিরতি অপেক্ষা করবে।";
 "Keep a history of breaks" = "বিরতির ইতিহাস রাখুন";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "ডিফল্টে ফেরান";
 "Restore all settings to their defaults?" = "সব সেটিংস ডিফল্ট অবস্থায় ফেরাবেন?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "আপনার নিজস্ব সময়সূচি, বিরতির বার্তা এবং স্বয়ংক্রিয় কাজের পছন্দগুলি মুছে যাবে।";
+"Launch at login will be turned off." = "লগইনের সময় চালু হওয়া বন্ধ হয়ে যাবে।";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "ধারণা";
 "Exercises" = "ব্যায়াম";
 "Default color" = "ডিফল্ট রং";
+"Screenshot" = "স্ক্রিনশট";
+"Screenshots" = "স্ক্রিনশট";
+"Recording" = "রেকর্ডিং";
+"Recordings" = "রেকর্ডিং";
+"Capture" = "ক্যাপচার";
 "Play Sound When Breaks Start" = "বিরতি শুরু হলে শব্দ বাজান";
 "Play Sound When Breaks End" = "বিরতি শেষ হলে শব্দ বাজান";
 "Shell" = "শেল";

@@ -140,6 +140,7 @@
 "Days and hours" = "Mga araw at oras";
 "Show the break banner" = "Ipakita ang banner ng pahinga";
 "Without it, a break shows only the border glow." = "Kapag naka-off, ang liwanag lang sa gilid ng screen ang makikita habang nagpapahinga.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Nasa 0% ang liwanag sa gilid, kaya walang makikita habang nagpapahinga kung walang banner.";
 "Banner size and position" = "Laki at puwesto ng banner";
 "Drag the banner during a break to move or resize it." = "Habang nagpapahinga, i-drag ang banner para ilipat ito o baguhin ang laki.";
 "Short break phrases" = "Mga mensahe sa maikling pahinga";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Magagamit ng mga app na ito ang mikropono nang hindi ipinagpapaliban ang pahinga. Hindi kasama sa pagbubukod ang camera.";
 "Grace period after a hold" = "Palugit pagkatapos ng pagpapaliban";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Kapag tumigil na ang pulong o ang app sa harapan sa pagpapaliban ng pahinga, maghihintay muna ang pahinga bago magsimula.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Mas maikli ang tagal ng trabaho, kaya hanggang %@ lang ang palugit.";
 "Apps that hold breaks" = "Mga app na nagpapaliban ng pahinga";
 "A break that comes due waits while one of them is in front." = "Maghihintay ang nakatakdang pahinga habang nasa harapan ang isa sa mga app na ito.";
 "Keep a history of breaks" = "Magtala ng kasaysayan ng mga pahinga";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Ibalik sa Default";
 "Restore all settings to their defaults?" = "Ibalik sa default ang lahat ng setting?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Maaalis ang iyong mga pasadyang iskedyul, mensahe sa pahinga, at mga pinili para sa awtomasyon.";
+"Launch at login will be turned off." = "Io-off ang pagbukas sa pag-log in.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Mga ideya";
 "Exercises" = "Mga ehersisyo";
 "Default color" = "Default na kulay";
+"Screenshot" = "Screenshot";
+"Screenshots" = "Mga screenshot";
+"Recording" = "Pag-record ng screen";
+"Recordings" = "Mga recording";
+"Capture" = "Pagkuha ng screen";
 "Play Sound When Breaks Start" = "Magpatunog sa simula ng pahinga";
 "Play Sound When Breaks End" = "Magpatunog sa pagtatapos ng pahinga";
 "Shell" = "Shell";

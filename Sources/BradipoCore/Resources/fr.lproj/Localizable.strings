@@ -140,6 +140,7 @@
 "Days and hours" = "Jours et horaires";
 "Show the break banner" = "Afficher la bannière de pause";
 "Without it, a break shows only the border glow." = "Sans la bannière, seul le bord de l’écran s’illumine pendant la pause.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "La lueur du bord est à 0 %, donc sans la bannière une pause n’affiche rien.";
 "Banner size and position" = "Taille et position de la bannière";
 "Drag the banner during a break to move or resize it." = "Pendant une pause, faites glisser la bannière pour la déplacer ou la redimensionner.";
 "Short break phrases" = "Messages des pauses courtes";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Une app ignorée peut utiliser le micro sans différer les pauses. Cette exception ne s’applique pas à la caméra.";
 "Grace period after a hold" = "Délai de grâce après une mise en attente";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Quand une réunion ou une app au premier plan cesse de différer une pause, la pause attend avant de commencer.";
+"The work interval is shorter, so the grace period lasts at most %@." = "La période de travail est plus courte, donc le délai de grâce dure au plus %@.";
 "Apps that hold breaks" = "Apps qui diffèrent les pauses";
 "A break that comes due waits while one of them is in front." = "Une pause prévue reste en attente tant qu’une de ces apps est au premier plan.";
 "Keep a history of breaks" = "Conserver l’historique des pauses";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Rétablir les réglages par défaut";
 "Restore all settings to their defaults?" = "Rétablir les valeurs par défaut de tous les réglages ?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Vos plannings personnalisés, vos messages de pause et vos choix d’automatisation seront effacés.";
+"Launch at login will be turned off." = "bradipo ne s’ouvrira plus à l’ouverture de session.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Idées";
 "Exercises" = "Exercices";
 "Default color" = "Couleur par défaut";
+"Screenshot" = "Capture d’écran";
+"Screenshots" = "Captures d’écran";
+"Recording" = "Enregistrement d’écran";
+"Recordings" = "Enregistrements";
+"Capture" = "Capturer";
 "Play Sound When Breaks Start" = "Son de début de pause";
 "Play Sound When Breaks End" = "Son de fin de pause";
 "Shell" = "Shell";

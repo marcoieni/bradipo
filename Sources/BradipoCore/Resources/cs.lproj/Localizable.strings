@@ -140,6 +140,7 @@
 "Days and hours" = "Dny a časy";
 "Show the break banner" = "Zobrazovat banner přestávky";
 "Without it, a break shows only the border glow." = "Bez banneru během přestávky svítí jen okraj obrazovky.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Záře okraje je na 0 %, takže bez banneru přestávka nic nezobrazí.";
 "Banner size and position" = "Velikost a poloha banneru";
 "Drag the banner during a break to move or resize it." = "Tažením za banner během přestávky změníte jeho polohu nebo velikost.";
 "Short break phrases" = "Texty krátkých přestávek";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ignorovaná aplikace může používat mikrofon bez odložení přestávek. Výjimka se nevztahuje na kameru.";
 "Grace period after a hold" = "Ochranná lhůta po odložení";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Když schůzka nebo aplikace v popředí přestane odkládat přestávku, přestávka ještě před začátkem počká.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Pracovní interval je kratší, proto ochranná lhůta trvá nejvýš %@.";
 "Apps that hold breaks" = "Aplikace odkládající přestávky";
 "A break that comes due waits while one of them is in front." = "Přestávka počká, dokud je některá z nich v popředí.";
 "Keep a history of breaks" = "Uchovávat historii přestávek";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Obnovit výchozí hodnoty";
 "Restore all settings to their defaults?" = "Obnovit výchozí hodnoty všech nastavení?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Vaše vlastní rozvrhy, texty přestávek a volby automatizace se vymažou.";
+"Launch at login will be turned off." = "Spouštění při přihlášení se vypne.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Nápady";
 "Exercises" = "Cvičení";
 "Default color" = "Výchozí barva";
+"Screenshot" = "Snímek obrazovky";
+"Screenshots" = "Snímky obrazovky";
+"Recording" = "Záznam obrazovky";
+"Recordings" = "Záznamy";
+"Capture" = "Zachycení";
 "Play Sound When Breaks Start" = "Zvuk na začátku přestávky";
 "Play Sound When Breaks End" = "Zvuk na konci přestávky";
 "Shell" = "Shell";

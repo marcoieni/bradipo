@@ -140,6 +140,7 @@
 "Days and hours" = "દિવસો અને સમય";
 "Show the break banner" = "વિરામનું બૅનર બતાવો";
 "Without it, a break shows only the border glow." = "આ બંધ હોય ત્યારે વિરામ દરમિયાન ફક્ત કિનારીનો પ્રકાશ દેખાય છે.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "કિનારીના પ્રકાશની તીવ્રતા ૦% છે, તેથી બૅનર વિના વિરામ દરમિયાન કંઈ દેખાતું નથી.";
 "Banner size and position" = "બૅનરનું કદ અને સ્થાન";
 "Drag the banner during a break to move or resize it." = "વિરામ દરમિયાન બૅનર ખેંચીને તેનું સ્થાન કે કદ બદલો.";
 "Short break phrases" = "ટૂંકા વિરામનાં વાક્યો";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "આ ઍપ્સ માઇક્રોફોન વાપરે તોપણ વિરામ મુલતવી રહેતો નથી. કૅમેરાને આ છૂટ લાગુ પડતી નથી.";
 "Grace period after a hold" = "મુલતવી પછીનો વધારાનો સમય";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "મીટિંગ કે સામેની ઍપ વિરામ મુલતવી રાખવાનું બંધ કરે, ત્યારે વિરામ શરૂ થતાં પહેલાં રાહ જુએ છે.";
+"The work interval is shorter, so the grace period lasts at most %@." = "કામનો સમયગાળો ટૂંકો છે, તેથી વધારાનો સમય વધુમાં વધુ %@ ચાલે છે.";
 "Apps that hold breaks" = "વિરામ મુલતવી રાખતી ઍપ્સ";
 "A break that comes due waits while one of them is in front." = "વિરામનો સમય થાય ત્યારે આમાંથી કોઈ ઍપ સામે હોય તો વિરામ રાહ જુએ છે.";
 "Keep a history of breaks" = "વિરામનો ઇતિહાસ રાખો";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "મૂળભૂત સેટિંગ્સ પાછી લાવો";
 "Restore all settings to their defaults?" = "બધી સેટિંગ્સને મૂળભૂત સ્થિતિમાં પાછી લાવવી છે?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "તમારાં કસ્ટમ સમયપત્રકો, વિરામનાં વાક્યો અને ઑટોમેશન માટેની પસંદગીઓ સાફ થશે.";
+"Launch at login will be turned off." = "લૉગિન વખતે ખોલવાનું બંધ થશે.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "વિચારો";
 "Exercises" = "કસરતો";
 "Default color" = "મૂળભૂત રંગ";
+"Screenshot" = "સ્ક્રીનશૉટ";
+"Screenshots" = "સ્ક્રીનશૉટ";
+"Recording" = "રેકૉર્ડિંગ";
+"Recordings" = "રેકૉર્ડિંગ";
+"Capture" = "કૅપ્ચર";
 "Play Sound When Breaks Start" = "વિરામ શરૂ થાય ત્યારે અવાજ વગાડો";
 "Play Sound When Breaks End" = "વિરામ પૂરો થાય ત્યારે અવાજ વગાડો";
 "Shell" = "શેલ";

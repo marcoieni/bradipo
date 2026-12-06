@@ -140,6 +140,7 @@
 "Days and hours" = "Dienas un stundas";
 "Show the break banner" = "Rādīt pārtraukuma joslu";
 "Without it, a break shows only the border glow." = "Ja josla ir izslēgta, pārtraukuma laikā redzams tikai mirdzums gar ekrāna malām.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Malu mirdzums ir 0%, tāpēc bez joslas pārtraukuma laikā nekas nav redzams.";
 "Banner size and position" = "Joslas izmērs un novietojums";
 "Drag the banner during a break to move or resize it." = "Pārtraukuma laikā velciet joslu, lai to pārvietotu vai mainītu tās izmēru.";
 "Short break phrases" = "Īso pārtraukumu teksti";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Šīs lietotnes var izmantot mikrofonu, neaizkavējot pārtraukumus. Izņēmums neattiecas uz kameru.";
 "Grace period after a hold" = "Nogaidīšanas laiks pēc aizkavēšanas";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Kad sapulce vai priekšplānā esoša lietotne vairs neaizkavē pārtraukumu, pārtraukums vēl nogaida, pirms sākas.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Darba posms ir īsāks, tāpēc nogaidīšanas laiks ilgst ne vairāk kā %@.";
 "Apps that hold breaks" = "Lietotnes, kas aizkavē pārtraukumus";
 "A break that comes due waits while one of them is in front." = "Ja kāda no šīm lietotnēm ir priekšplānā, paredzētais pārtraukums nogaida.";
 "Keep a history of breaks" = "Saglabāt pārtraukumu vēsturi";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Atjaunot noklusējuma vērtības";
 "Restore all settings to their defaults?" = "Vai atjaunot visu iestatījumu noklusējuma vērtības?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Jūsu pielāgotie grafiki, pārtraukumu teksti un automatizācijas izvēles tiks dzēstas.";
+"Launch at login will be turned off." = "Palaišana, piesakoties sistēmā, tiks izslēgta.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Idejas";
 "Exercises" = "Vingrinājumi";
 "Default color" = "Noklusējuma krāsa";
+"Screenshot" = "Ekrānuzņēmums";
+"Screenshots" = "Ekrānuzņēmumi";
+"Recording" = "Ekrāna ieraksts";
+"Recordings" = "Ieraksti";
+"Capture" = "Tveršana";
 "Play Sound When Breaks Start" = "Atskaņot skaņu pārtraukuma sākumā";
 "Play Sound When Breaks End" = "Atskaņot skaņu pārtraukuma beigās";
 "Shell" = "Čaula";

@@ -140,6 +140,7 @@
 "Days and hours" = "दिवस आणि वेळा";
 "Show the break banner" = "विश्रांतीचा बॅनर दाखवा";
 "Without it, a break shows only the border glow." = "हे बंद केल्यास विश्रांतीत फक्त कडेचा प्रकाश दिसतो.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "कडेच्या प्रकाशाची तीव्रता ०% आहे, म्हणून बॅनरशिवाय विश्रांतीत काहीही दिसत नाही.";
 "Banner size and position" = "बॅनरचा आकार आणि जागा";
 "Drag the banner during a break to move or resize it." = "विश्रांतीदरम्यान बॅनर ओढून त्याची जागा किंवा आकार बदला.";
 "Short break phrases" = "लहान विश्रांतीसाठी वाक्ये";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "या अ‍ॅप्सनी मायक्रोफोन वापरला तरी विश्रांती पुढे ढकलली जात नाही. ही सूट कॅमेऱ्यासाठी नाही.";
 "Grace period after a hold" = "पुढे ढकलल्यानंतरची सवलत वेळ";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "बैठकीने किंवा समोरच्या अ‍ॅपने विश्रांती पुढे ढकलणे थांबवल्यावर, विश्रांती सुरू होण्यापूर्वी थांबून राहते.";
+"The work interval is shorter, so the grace period lasts at most %@." = "कामाचा कालावधी यापेक्षा कमी आहे, म्हणून सवलत वेळ जास्तीत जास्त %@ असते.";
 "Apps that hold breaks" = "विश्रांती पुढे ढकलणारी अ‍ॅप्स";
 "A break that comes due waits while one of them is in front." = "विश्रांतीची वेळ झाली असताना यांपैकी एखादे अ‍ॅप समोर असेल तर विश्रांती थांबून राहते.";
 "Keep a history of breaks" = "विश्रांतींचा इतिहास ठेवा";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "मूळ सेटिंग्ज परत आणा";
 "Restore all settings to their defaults?" = "सर्व सेटिंग्जची मूळ मूल्ये परत आणायची आहेत का?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "तुमची सानुकूल वेळापत्रके, विश्रांतीची वाक्ये आणि स्वयंचलनासाठी केलेल्या निवडी काढून टाकल्या जातील.";
+"Launch at login will be turned off." = "लॉगिन करताना उघडणे बंद होईल.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "कल्पना";
 "Exercises" = "व्यायाम";
 "Default color" = "मूळ रंग";
+"Screenshot" = "स्क्रीनशॉट";
+"Screenshots" = "स्क्रीनशॉट";
+"Recording" = "रेकॉर्डिंग";
+"Recordings" = "रेकॉर्डिंग";
+"Capture" = "कॅप्चर";
 "Play Sound When Breaks Start" = "विश्रांती सुरू होताना आवाज वाजवा";
 "Play Sound When Breaks End" = "विश्रांती संपताना आवाज वाजवा";
 "Shell" = "शेल";

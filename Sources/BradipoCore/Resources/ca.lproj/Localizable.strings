@@ -140,6 +140,7 @@
 "Days and hours" = "Dies i hores";
 "Show the break banner" = "Mostra el bàner de pausa";
 "Without it, a break shows only the border glow." = "Sense el bàner, durant la pausa només s’il·lumina la vora de la pantalla.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "La vora il·luminada és al 0 %, així que sense el bàner una pausa no mostra res.";
 "Banner size and position" = "Mida i posició del bàner";
 "Drag the banner during a break to move or resize it." = "Arrossega el bàner durant una pausa per moure’l o canviar-ne la mida.";
 "Short break phrases" = "Frases per a pauses curtes";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Una app ignorada pot fer servir el micròfon sense ajornar les pauses. L’excepció no s’aplica a la càmera.";
 "Grace period after a hold" = "Període de gràcia després d’un ajornament";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Quan una reunió o una app en primer pla deixa d’ajornar una pausa, la pausa s’espera abans de començar.";
+"The work interval is shorter, so the grace period lasts at most %@." = "L’interval de feina és més curt, així que el període de gràcia dura com a màxim %@.";
 "Apps that hold breaks" = "Apps que ajornen les pauses";
 "A break that comes due waits while one of them is in front." = "Quan toca fer una pausa, s’espera mentre una d’aquestes apps és en primer pla.";
 "Keep a history of breaks" = "Conserva un historial de pauses";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Recupera els valors per omissió";
 "Restore all settings to their defaults?" = "Vols restablir tota la configuració als valors per omissió?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "S’esborraran els horaris personalitzats, les frases de les pauses i les opcions d’automatització que hagis triat.";
+"Launch at login will be turned off." = "L’obertura en iniciar la sessió es desactivarà.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Idees";
 "Exercises" = "Exercicis";
 "Default color" = "Color per omissió";
+"Screenshot" = "Captura de pantalla";
+"Screenshots" = "Captures de pantalla";
+"Recording" = "Gravació de pantalla";
+"Recordings" = "Gravacions";
+"Capture" = "Capturar";
 "Play Sound When Breaks Start" = "Reprodueix un so a l’inici de les pauses";
 "Play Sound When Breaks End" = "Reprodueix un so al final de les pauses";
 "Shell" = "Intèrpret d’ordres";

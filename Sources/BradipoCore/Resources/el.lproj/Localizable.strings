@@ -140,6 +140,7 @@
 "Days and hours" = "Ημέρες και ώρες";
 "Show the break banner" = "Εμφάνιση πλαισίου διαλείμματος";
 "Without it, a break shows only the border glow." = "Χωρίς αυτό, στο διάλειμμα φωτίζεται μόνο το περίγραμμα της οθόνης.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Ο φωτισμός περιγράμματος είναι στο 0%, οπότε χωρίς το πλαίσιο ένα διάλειμμα δεν δείχνει τίποτα.";
 "Banner size and position" = "Μέγεθος και θέση πλαισίου";
 "Drag the banner during a break to move or resize it." = "Σύρετε το πλαίσιο στη διάρκεια ενός διαλείμματος για μετακίνηση ή αλλαγή μεγέθους.";
 "Short break phrases" = "Φράσεις σύντομων διαλειμμάτων";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Μια εφαρμογή που αγνοείται μπορεί να χρησιμοποιεί το μικρόφωνο χωρίς να αναβάλλει τα διαλείμματα. Η εξαίρεση δεν ισχύει για την κάμερα.";
 "Grace period after a hold" = "Περίοδος χάριτος μετά από αναβολή";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Όταν μια συνάντηση ή μια εφαρμογή στο προσκήνιο σταματά να αναβάλλει ένα διάλειμμα, το διάλειμμα περιμένει πριν ξεκινήσει.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Η περίοδος χάριτος διαρκεί το πολύ %@, αφού η περίοδος εργασίας είναι μικρότερη.";
 "Apps that hold breaks" = "Εφαρμογές που αναβάλλουν τα διαλείμματα";
 "A break that comes due waits while one of them is in front." = "Το προγραμματισμένο διάλειμμα περιμένει όσο μία από αυτές είναι στο προσκήνιο.";
 "Keep a history of breaks" = "Διατήρηση ιστορικού διαλειμμάτων";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Επαναφορά προεπιλογών";
 "Restore all settings to their defaults?" = "Να επανέλθουν όλες οι ρυθμίσεις στις προεπιλεγμένες τιμές τους;";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Τα προσαρμοσμένα προγράμματα, οι φράσεις διαλειμμάτων και οι επιλογές αυτοματισμών σας θα διαγραφούν.";
+"Launch at login will be turned off." = "Το άνοιγμα κατά την είσοδο θα απενεργοποιηθεί.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Ιδέες";
 "Exercises" = "Ασκήσεις";
 "Default color" = "Προεπιλεγμένο χρώμα";
+"Screenshot" = "Στιγμιότυπο οθόνης";
+"Screenshots" = "Στιγμιότυπα οθόνης";
+"Recording" = "Εγγραφή οθόνης";
+"Recordings" = "Εγγραφές";
+"Capture" = "Καταγραφή";
 "Play Sound When Breaks Start" = "Ήχος στην αρχή των διαλειμμάτων";
 "Play Sound When Breaks End" = "Ήχος στο τέλος των διαλειμμάτων";
 "Shell" = "Κέλυφος";

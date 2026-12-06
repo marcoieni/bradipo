@@ -140,6 +140,7 @@
 "Days and hours" = "Päivät ja kellonajat";
 "Show the break banner" = "Näytä taukopalkki";
 "Without it, a break shows only the border glow." = "Muuten tauon aikana näkyy vain näytön reunan hohde.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Reunan hohde on 0 %, joten ilman taukopalkkia tauko ei näytä mitään.";
 "Banner size and position" = "Palkin koko ja sijainti";
 "Drag the banner during a break to move or resize it." = "Siirrä palkkia tai muuta sen kokoa vetämällä tauon aikana.";
 "Short break phrases" = "Lyhyen tauon tekstit";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ohitettava appi voi käyttää mikrofonia siirtämättä taukoja. Poikkeus ei koske kameraa.";
 "Grace period after a hold" = "Odotusaika siirron jälkeen";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Kun kokous tai etualalla oleva appi lakkaa siirtämästä taukoa, tauko odottaa ennen kuin se alkaa.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Työjakso on lyhyempi, joten odotusaika kestää enintään %@.";
 "Apps that hold breaks" = "Taukoja siirtävät apit";
 "A break that comes due waits while one of them is in front." = "Tauko odottaa, kun jokin näistä apeista on etualalla.";
 "Keep a history of breaks" = "Tallenna taukohistoria";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Palauta oletukset";
 "Restore all settings to their defaults?" = "Palautetaanko kaikkien asetusten oletusarvot?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Omat aikataulusi, taukotekstisi ja automaatiovalintasi poistetaan.";
+"Launch at login will be turned off." = "Avaus sisäänkirjautuessa poistetaan käytöstä.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Ideat";
 "Exercises" = "Harjoitukset";
 "Default color" = "Oletusväri";
+"Screenshot" = "Kuvakaappaus";
+"Screenshots" = "Näyttökuvat";
+"Recording" = "Näyttötallenne";
+"Recordings" = "Näyttötallenteet";
+"Capture" = "Näytön tallennus";
 "Play Sound When Breaks Start" = "Ääni tauon alussa";
 "Play Sound When Breaks End" = "Ääni tauon lopussa";
 "Shell" = "Komentotulkki";

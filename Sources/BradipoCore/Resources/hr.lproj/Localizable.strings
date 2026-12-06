@@ -140,6 +140,7 @@
 "Days and hours" = "Dani i sati";
 "Show the break banner" = "Prikaži natpis za stanku";
 "Without it, a break shows only the border glow." = "Bez natpisa tijekom stanke svijetli samo rub zaslona.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Sjaj ruba je na 0 %, pa bez natpisa stanka ne prikazuje ništa.";
 "Banner size and position" = "Veličina i položaj natpisa";
 "Drag the banner during a break to move or resize it." = "Povucite natpis tijekom stanke kako biste ga premjestili ili mu promijenili veličinu.";
 "Short break phrases" = "Poruke za kratke stanke";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Zanemarena aplikacija može koristiti mikrofon bez odgode stanki. Iznimka ne vrijedi za kameru.";
 "Grace period after a hold" = "Razdoblje čekanja nakon odgode";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Kad sastanak ili aplikacija u prvom planu prestane odgađati stanku, stanka pričeka prije nego što počne.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Radno razdoblje je kraće, pa razdoblje čekanja traje najviše %@.";
 "Apps that hold breaks" = "Aplikacije koje odgađaju stanke";
 "A break that comes due waits while one of them is in front." = "Stanka će pričekati dok je jedna od njih u prvom planu.";
 "Keep a history of breaks" = "Vodi povijest stanki";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Vrati zadane postavke";
 "Restore all settings to their defaults?" = "Vratiti sve postavke na zadane vrijednosti?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Vaši prilagođeni rasporedi, poruke za stanke i odabiri automatizacije bit će izbrisani.";
+"Launch at login will be turned off." = "Otvaranje pri prijavi bit će isključeno.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Ideje";
 "Exercises" = "Vježbe";
 "Default color" = "Zadana boja";
+"Screenshot" = "Snimka zaslona";
+"Screenshots" = "Snimke zaslona";
+"Recording" = "Snimanje zaslona";
+"Recordings" = "Snimanja";
+"Capture" = "Hvatanje zaslona";
 "Play Sound When Breaks Start" = "Zvuk na početku stanke";
 "Play Sound When Breaks End" = "Zvuk na kraju stanke";
 "Shell" = "Ljuska";

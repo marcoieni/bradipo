@@ -140,6 +140,7 @@
 "Days and hours" = "Napok és órák";
 "Show the break banner" = "Szünetjelző sáv megjelenítése";
 "Without it, a break shows only the border glow." = "Enélkül a szünetet csak a képernyő szélének fénye jelzi.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "A szegélyfény 0%-on áll, így szünetjelző sáv nélkül a szünet alatt semmi sem látszik.";
 "Banner size and position" = "A sáv mérete és helyzete";
 "Drag the banner during a break to move or resize it." = "A sáv húzással mozgatható vagy méretezhető a szünet alatt.";
 "Short break phrases" = "Rövid szünetek üzenetei";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ezek az appok a szünet elhalasztása nélkül használhatják a mikrofont. A kivétel a kamerára nem vonatkozik.";
 "Grace period after a hold" = "Türelmi idő késleltetés után";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Amikor egy értekezlet vagy egy előtérben lévő app már nem késlelteti a szünetet, a szünet még vár, mielőtt elkezdődik.";
+"The work interval is shorter, so the grace period lasts at most %@." = "A munkaszakasz rövidebb, ezért a türelmi idő legfeljebb %@.";
 "Apps that hold breaks" = "Szüneteket késleltető appok";
 "A break that comes due waits while one of them is in front." = "Az esedékes szünet vár, amíg valamelyikük az előtérben van.";
 "Keep a history of breaks" = "Szünetelőzmények megőrzése";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Alapértékek visszaállítása";
 "Restore all settings to their defaults?" = "Visszaállítja az összes beállítást az alapértelmezett értékére?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Az egyéni időrendek, szünetüzenetek és automatizálási beállítások törlődnek.";
+"Launch at login will be turned off." = "A megnyitás bejelentkezéskor ki lesz kapcsolva.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Ötletek";
 "Exercises" = "Gyakorlatok";
 "Default color" = "Alapértelmezett szín";
+"Screenshot" = "Képernyőképek";
+"Screenshots" = "Képernyőfotók";
+"Recording" = "Képernyőfelvétel";
+"Recordings" = "Képernyőfelvételek";
+"Capture" = "Rögzítés";
 "Play Sound When Breaks Start" = "Hangjelzés a szünet elején";
 "Play Sound When Breaks End" = "Hangjelzés a szünet végén";
 "Shell" = "Parancsértelmező";

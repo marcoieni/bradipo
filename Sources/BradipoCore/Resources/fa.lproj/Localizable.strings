@@ -140,6 +140,7 @@
 "Days and hours" = "روزها و ساعت‌ها";
 "Show the break banner" = "نمایش نوار یادآور استراحت";
 "Without it, a break shows only the border glow." = "با خاموش کردن این گزینه، هنگام استراحت فقط حاشیهٔ نورانی دیده می‌شود.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "شدت نور حاشیه ۰٪ است، پس بدون نوار یادآور، هنگام استراحت چیزی نمایش داده نمی‌شود.";
 "Banner size and position" = "اندازه و جای نوار یادآور";
 "Drag the banner during a break to move or resize it." = "هنگام استراحت، نوار را بکشید تا جایش یا اندازه‌اش را تغییر دهید.";
 "Short break phrases" = "عبارت‌های استراحت کوتاه";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "استفادهٔ این برنامه‌ها از میکروفون باعث تعویق استراحت نمی‌شود. این استثنا شامل دوربین نیست.";
 "Grace period after a hold" = "مهلت پس از تعویق";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "وقتی جلسه یا برنامه‌ای که در پیش‌زمینه است دیگر استراحت را به تعویق نمی‌اندازد، استراحت پیش از شروع صبر می‌کند.";
+"The work interval is shorter, so the grace period lasts at most %@." = "بازهٔ کار کوتاه‌تر است، پس مهلت حداکثر %@ طول می‌کشد.";
 "Apps that hold breaks" = "برنامه‌هایی که استراحت را به تعویق می‌اندازند";
 "A break that comes due waits while one of them is in front." = "اگر یکی از این برنامه‌ها در پیش‌زمینه باشد، استراحتِ موعدرسیده به تعویق می‌افتد.";
 "Keep a history of breaks" = "نگه‌داشتن تاریخچهٔ استراحت‌ها";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "بازگرداندن پیش‌فرض‌ها";
 "Restore all settings to their defaults?" = "همهٔ تنظیمات به مقادیر پیش‌فرض برگردند؟";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "زمان‌بندی‌های سفارشی، عبارت‌های استراحت و گزینه‌های خودکارسازی شما پاک خواهند شد.";
+"Launch at login will be turned off." = "اجرا هنگام ورود خاموش می‌شود.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "ایده‌ها";
 "Exercises" = "تمرین‌ها";
 "Default color" = "رنگ پیش‌فرض";
+"Screenshot" = "عکس صفحه";
+"Screenshots" = "عکس‌های صفحه";
+"Recording" = "ضبط صفحه";
+"Recordings" = "ضبط‌های صفحه";
+"Capture" = "اسکرین‌شات‌ها";
 "Play Sound When Breaks Start" = "پخش صدا در آغاز استراحت‌ها";
 "Play Sound When Breaks End" = "پخش صدا در پایان استراحت‌ها";
 "Shell" = "شل";

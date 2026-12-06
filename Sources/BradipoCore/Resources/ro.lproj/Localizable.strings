@@ -140,6 +140,7 @@
 "Days and hours" = "Zile și ore";
 "Show the break banner" = "Afișează bannerul de pauză";
 "Without it, a break shows only the border glow." = "Fără banner, în timpul pauzei se luminează doar marginea ecranului.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Lumina de pe margine e la 0%, așa că fără banner o pauză nu afișează nimic.";
 "Banner size and position" = "Dimensiunea și poziția bannerului";
 "Drag the banner during a break to move or resize it." = "Trage de banner în timpul unei pauze pentru a-l muta sau redimensiona.";
 "Short break phrases" = "Mesaje pentru pauze scurte";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "O aplicație ignorată poate folosi microfonul fără a amâna pauzele. Excepția nu se aplică și camerei.";
 "Grace period after a hold" = "Perioadă de grație după amânare";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Când o întâlnire sau o aplicație din prim-plan nu mai amână o pauză, pauza așteaptă înainte să înceapă.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Intervalul de lucru e mai scurt, așa că perioada de grație durează cel mult %@.";
 "Apps that hold breaks" = "Aplicații care amână pauzele";
 "A break that comes due waits while one of them is in front." = "Pauza programată așteaptă cât timp una dintre ele este în prim-plan.";
 "Keep a history of breaks" = "Păstrează un istoric al pauzelor";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Restabilește valorile implicite";
 "Restore all settings to their defaults?" = "Restabilești valorile implicite pentru toate configurările?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Orarele personalizate, mesajele pentru pauze și opțiunile de automatizare alese vor fi șterse.";
+"Launch at login will be turned off." = "Deschiderea la inițierea sesiunii va fi dezactivată.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Idei";
 "Exercises" = "Exerciții";
 "Default color" = "Culoare implicită";
+"Screenshot" = "Captură de ecran";
+"Screenshots" = "Capturi de ecran";
+"Recording" = "Înregistrare ecran";
+"Recordings" = "Înregistrări";
+"Capture" = "Captură";
 "Play Sound When Breaks Start" = "Sunet la începutul pauzelor";
 "Play Sound When Breaks End" = "Sunet la sfârșitul pauzelor";
 "Shell" = "Shell";

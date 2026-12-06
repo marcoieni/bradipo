@@ -140,6 +140,7 @@
 "Days and hours" = "دن اور اوقات";
 "Show the break banner" = "وقفے کا بینر دکھائیں";
 "Without it, a break shows only the border glow." = "اسے بند کرنے پر وقفے کے دوران صرف کنارے کی روشنی دکھائی دیتی ہے۔";
+"The border glow is at 0%, so without the banner a break shows nothing." = "کنارے کی روشنی ۰٪ پر ہے، اس لیے بینر کے بغیر وقفے میں کچھ دکھائی نہیں دیتا۔";
 "Banner size and position" = "بینر کا سائز اور جگہ";
 "Drag the banner during a break to move or resize it." = "وقفے کے دوران بینر کو کھینچ کر اس کی جگہ یا سائز بدلیں۔";
 "Short break phrases" = "مختصر وقفے کے جملے";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "یہ ایپس وقفہ روکے بغیر مائیکروفون استعمال کر سکتی ہیں۔ یہ رعایت کیمرے پر لاگو نہیں ہوتی۔";
 "Grace period after a hold" = "التوا کے بعد مہلت";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "جب کوئی میٹنگ یا سامنے موجود ایپ وقفہ روکنا بند کر دے تو وقفہ شروع ہونے سے پہلے انتظار کرتا ہے۔";
+"The work interval is shorter, so the grace period lasts at most %@." = "کام کا دورانیہ اس سے کم ہے، اس لیے مہلت زیادہ سے زیادہ %@ کی ہوتی ہے۔";
 "Apps that hold breaks" = "وقفے روکنے والی ایپس";
 "A break that comes due waits while one of them is in front." = "اگر ان میں سے کوئی ایپ سامنے ہو تو مقررہ وقفہ ملتوی ہو جاتا ہے۔";
 "Keep a history of breaks" = "وقفوں کی ہسٹری رکھیں";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "طے شدہ ترتیبات بحال کریں";
 "Restore all settings to their defaults?" = "کیا تمام ترتیبات کو ان کی طے شدہ حالت میں بحال کرنا ہے؟";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "آپ کے حسبِ ضرورت شیڈول، وقفوں کے جملے اور خودکاری کے لیے منتخب کردہ اختیارات صاف ہو جائیں گے۔";
+"Launch at login will be turned off." = "لاگ اِن پر کھلنا بند ہو جائے گا۔";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "خیالات";
 "Exercises" = "ورزشیں";
 "Default color" = "پہلے سے طے شدہ رنگ";
+"Screenshot" = "اسکرین شاٹ";
+"Screenshots" = "اسکرین شاٹس";
+"Recording" = "اسکرین ریکارڈنگ";
+"Recordings" = "ریکارڈنگ";
+"Capture" = "کیپچر";
 "Play Sound When Breaks Start" = "وقفہ شروع ہونے پر آواز بجائیں";
 "Play Sound When Breaks End" = "وقفہ ختم ہونے پر آواز بجائیں";
 "Shell" = "شیل";

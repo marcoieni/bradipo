@@ -33,7 +33,10 @@ struct SettingRow: View {
         case .workingHours:
             DependentRow(on: DefaultsKey.workingHoursOnly) { WorkingWeek(apply: host.apply) }
         case .showBanner:
-            SavedToggle(setting: setting, key: DefaultsKey.showBreakBanner, apply: host.apply)
+            // The glow's slider sets the overlay's intensity as it moves, so the detail follows it.
+            SavedToggle(setting: setting, key: DefaultsKey.showBreakBanner,
+                        detail: Setting.showBannerDetail(glowIntensity: host.overlay.intensity.value),
+                        apply: host.apply)
         case .bannerPlacement:
             BannerReset(host: host)
         case .shortBreakPhrases:
@@ -79,8 +82,7 @@ struct SettingRow: View {
                         readCandidates: MicrophoneMonitor.recordingApps)
             }
         case .gracePeriod:
-            DurationPicker(setting: setting, key: DefaultsKey.gracePeriodSeconds, presets: [5, 10, 20, 30, 60],
-                           canBeOff: true, apply: host.apply)
+            GracePeriod(apply: host.apply)
         case .appsHoldingBreaks:
             // The apps that hold breaks, then the other open apps. An app inside another, such as Simulator inside
             // Xcode, is in front as itself, so choosing it on disk adds it.
@@ -329,17 +331,23 @@ private struct DependentRow<Content: View>: View {
 
 private struct SavedToggle: View {
     let setting: Setting
+    /// What the row says in place of the catalog's detail while other settings change what the switch does, such as
+    /// that without the banner a break shows nothing while the glow is at 0%. The switch has it as its hint too: in the
+    /// grouped form, VoiceOver reads the switch with its title alone.
+    let detail: String?
     let apply: () -> Void
     @AppStorage private var isOn: Bool
 
-    init(setting: Setting, key: String, apply: @escaping () -> Void) {
+    init(setting: Setting, key: String, detail: String? = nil, apply: @escaping () -> Void) {
         self.setting = setting
+        self.detail = detail
         self.apply = apply
         _isOn = AppStorage(wrappedValue: false, key)
     }
 
     var body: some View {
-        Toggle(isOn: $isOn) { RowLabel(setting) }
+        Toggle(isOn: $isOn) { RowLabel(setting, detail: detail) }
+            .accessibilityHint(Text(detail ?? ""))
             .takesSearchFocus()
             .onChange(of: isOn) { apply() }
     }
@@ -778,6 +786,23 @@ private struct SnoozeLength: View {
                        presets: BreakTimer.snoozePresets.map { Int($0) },
                        note: Setting.snoozeLengthNote(snoozeDuration: TimeInterval(ScheduleLimits.seconds(snooze)),
                                                       workDuration: TimeInterval(ScheduleLimits.seconds(work))),
+                       apply: apply)
+    }
+}
+
+/// The grace period's pop-up, which also says the longest the grace period lasts while the work interval is shorter
+/// than the length set, as `SnoozeLength` does for a snooze.
+private struct GracePeriod: View {
+    let apply: () -> Void
+    @AppStorage(DefaultsKey.gracePeriodSeconds) private var grace = 0
+    @AppStorage(DefaultsKey.workSeconds) private var work = 0
+
+    var body: some View {
+        DurationPicker(setting: .gracePeriod, key: DefaultsKey.gracePeriodSeconds, presets: [5, 10, 20, 30, 60],
+                       canBeOff: true,
+                       note: Setting.gracePeriodNote(
+                           gracePeriod: TimeInterval(ScheduleLimits.seconds(grace, canBeOff: true)),
+                           workDuration: TimeInterval(ScheduleLimits.seconds(work))),
                        apply: apply)
     }
 }
@@ -1439,7 +1464,8 @@ private struct RestoreDefaults: View {
                     Button(String(bradipo: "Cancel"), role: .cancel) {}
                     Button(String(bradipo: "Restore Defaults"), role: .destructive, action: host.restoreDefaults)
                 } message: {
-                    Text(String(bradipo: "Your custom schedules, break phrases, and automation choices will be cleared."))
+                    Text(Setting.restoreDefaultsMessage(savedChanges: hasSavedChanges,
+                                                        launchesAtLogin: host.login.isRegistered))
                 }
         } label: {
             RowLabel(.restoreDefaults)

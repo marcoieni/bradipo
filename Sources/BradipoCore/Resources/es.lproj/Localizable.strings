@@ -140,6 +140,7 @@
 "Days and hours" = "Días y horas";
 "Show the break banner" = "Mostrar el aviso de pausa";
 "Without it, a break shows only the border glow." = "Si se desactiva, solo se ilumina el borde de la pantalla durante la pausa.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "El brillo del borde está al 0 %, así que sin el aviso una pausa no muestra nada.";
 "Banner size and position" = "Tamaño y posición del aviso";
 "Drag the banner during a break to move or resize it." = "Arrastra el aviso durante una pausa para moverlo o cambiar su tamaño.";
 "Short break phrases" = "Frases para pausas cortas";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Las apps ignoradas pueden usar el micrófono sin aplazar las pausas. Esta excepción no se aplica a la cámara.";
 "Grace period after a hold" = "Periodo de gracia tras un aplazamiento";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Cuando una reunión o una app en primer plano deja de aplazar una pausa, la pausa espera antes de empezar.";
+"The work interval is shorter, so the grace period lasts at most %@." = "El intervalo de trabajo es más corto, así que el periodo de gracia dura como máximo %@.";
 "Apps that hold breaks" = "Apps que aplazan las pausas";
 "A break that comes due waits while one of them is in front." = "La pausa pendiente espera mientras una de estas apps está en primer plano.";
 "Keep a history of breaks" = "Guardar un historial de pausas";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Restaurar valores predeterminados";
 "Restore all settings to their defaults?" = "¿Restaurar los valores predeterminados de todos los ajustes?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Se borrarán tus horarios personalizados, las frases de las pausas y tus opciones de automatización.";
+"Launch at login will be turned off." = "Se desactivará la apertura al iniciar sesión.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Ideas";
 "Exercises" = "Ejercicios";
 "Default color" = "Color predeterminado";
+"Screenshot" = "Captura de pantalla";
+"Screenshots" = "Capturas de pantalla";
+"Recording" = "Grabación de pantalla";
+"Recordings" = "Grabaciones";
+"Capture" = "Capturar";
 "Play Sound When Breaks Start" = "Sonido al iniciar las pausas";
 "Play Sound When Breaks End" = "Sonido al terminar las pausas";
 "Shell" = "Shell";

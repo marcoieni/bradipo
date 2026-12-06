@@ -16,7 +16,7 @@ public struct SettingsSearch: Sendable {
     }
 
     private enum MatchRank: Int, Comparable {
-        case partial, foldedWordStart, wordStart
+        case partial, wholeKeyword, foldedWordStart, wordStart
 
         static func < (lhs: Self, rhs: Self) -> Bool { lhs.rawValue < rhs.rawValue }
     }
@@ -84,21 +84,23 @@ public struct SettingsSearch: Sendable {
         weekdays = Calendar.current.weekdayNames(in: locale)
     }
 
-    /// Complete titles come first, followed by word starts and partial matches. Sections win ties and are only
-    /// listed when the query starts the words of their title: "in" finds Work interval rather than Meetings.
+    /// Complete titles come first, followed by word starts, keywords that are the whole query, and partial matches.
+    /// Sections win ties and are only listed when the query starts the words of their title: "in" finds Work interval
+    /// rather than Meetings.
     public static func results(for query: String, in locale: Locale = .interface) -> Results {
         Self(in: locale).results(for: query)
     }
 
     func results(for query: String) -> Results {
         let found = Self.search(query, in: entries, locale: locale, title: \.title, keywords: \.keywords)
-        let queryTitle = normalized(query)
+        let queryTitle = Self.normalized(query, in: locale)
         var exact: [Hit] = []
         var partial: [Hit] = []
         for match in found where match.item.place.setting != nil || match.startsWords {
             let title = match.item.title
             let place = match.item.place.setting == .workingHours ? day(of: match.item, namedIn: query) : match.item.place
-            if normalized(title).compare(queryTitle, options: Self.comparison, locale: locale) == .orderedSame {
+            if Self.normalized(title, in: locale).compare(queryTitle, options: Self.comparison, locale: locale)
+                == .orderedSame {
                 exact.append(Hit(place: place, matches: [title.startIndex..<title.endIndex]))
             } else {
                 partial.append(Hit(place: place, matches: match.matches))
@@ -155,7 +157,7 @@ public struct SettingsSearch: Sendable {
     }
 
     /// The text as the search compares it, with single spaces between its words.
-    private func normalized(_ text: String) -> String {
+    private static func normalized(_ text: String, in locale: Locale) -> String {
         Self.searchable(text.split(whereSeparator: \.isWhitespace).joined(separator: " "), in: locale)
     }
 
@@ -165,7 +167,9 @@ public struct SettingsSearch: Sendable {
     ///
     /// Items whose title has a word starting with each word of the query come first, as someone looking for
     /// "in" more likely means "interval" than "login". Word starts that preserve the query's accents come before
-    /// those found only by folding them. Ties keep their original order.
+    /// those found only by folding them. Then come items with a keyword that is the whole query, before the rest: a
+    /// keyword names what it finds, while a word inside one can mean something else, as Czech "záznam", a log, is in
+    /// "záznam obrazovky", a screen recording. Ties keep their original order.
     public static func search<Item>(_ query: String, in items: [Item], locale: Locale = .interface, title: (Item) -> String,
                                     keywords: (Item) -> [String] = { _ in [] })
         -> [(item: Item, matches: [Range<String.Index>], startsWords: Bool)] {
@@ -173,6 +177,7 @@ public struct SettingsSearch: Sendable {
         let words = query.split(whereSeparator: \.isWhitespace).filter { seen.insert($0).inserted }
             .map { QueryWord($0, locale: locale) }
         guard !words.isEmpty else { return [] }
+        let wholeQuery = normalized(query, in: locale)
         var found: [(item: Item, matches: [Range<String.Index>], rank: MatchRank)] = []
         for item in items {
             let title = title(item)
@@ -187,9 +192,16 @@ public struct SettingsSearch: Sendable {
                 rank = .partial
                 return keywords(item).contains { range(of: word, in: $0, locale: locale) != nil }
             }
-            if everyWordFound { found.append((item, matches, rank)) }
+            guard everyWordFound else { continue }
+            if rank == .partial, keywords(item).contains(where: {
+                normalized($0, in: locale).compare(wholeQuery, options: comparison, locale: locale) == .orderedSame
+            }) {
+                rank = .wholeKeyword
+            }
+            found.append((item, matches, rank))
         }
-        return found.sorted { $0.rank > $1.rank }.map { ($0.item, $0.matches, $0.rank != .partial) }
+        // A keyword says nothing about where the title's words start.
+        return found.sorted { $0.rank > $1.rank }.map { ($0.item, $0.matches, $0.rank >= .foldedWordStart) }
     }
 
     // Foundation's width-insensitive substring search can miss voiced kana across widths, e.g. ﾊﾞﾅｰ in バナー.

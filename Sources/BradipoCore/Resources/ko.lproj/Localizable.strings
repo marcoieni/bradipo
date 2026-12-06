@@ -140,6 +140,7 @@
 "Days and hours" = "요일 및 시간";
 "Show the break banner" = "휴식 배너 표시";
 "Without it, a break shows only the border glow." = "끄면 휴식 중에 화면 테두리만 빛납니다.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "테두리 밝기가 0%이므로 배너가 없으면 휴식 중에 아무것도 표시되지 않습니다.";
 "Banner size and position" = "배너 크기 및 위치";
 "Drag the banner during a break to move or resize it." = "휴식 중에 배너를 드래그하여 위치나 크기를 변경하세요.";
 "Short break phrases" = "짧은 휴식 문구";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "제외한 앱이 마이크를 사용해도 휴식은 보류되지 않습니다. 이 예외는 카메라에 적용되지 않습니다.";
 "Grace period after a hold" = "보류 후 유예 시간";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "회의나 맨 앞의 앱이 휴식을 더 이상 보류하지 않으면, 휴식은 시작하기 전에 기다립니다.";
+"The work interval is shorter, so the grace period lasts at most %@." = "작업 시간이 유예 시간보다 짧아서 유예 시간은 최대 %@입니다.";
 "Apps that hold breaks" = "휴식을 보류하는 앱";
 "A break that comes due waits while one of them is in front." = "이 앱 중 하나가 맨 앞에 있는 동안에는 예정된 휴식을 보류합니다.";
 "Keep a history of breaks" = "휴식 기록 보관";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "기본값 복원";
 "Restore all settings to their defaults?" = "모든 설정을 기본값으로 복원할까요?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "사용자 지정 일정, 휴식 문구 및 자동화 선택 사항이 지워집니다.";
+"Launch at login will be turned off." = "로그인 시 열기가 꺼집니다.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "아이디어";
 "Exercises" = "운동";
 "Default color" = "기본 색상";
+"Screenshot" = "스크린샷";
+"Screenshots" = "스크린샷";
+"Recording" = "화면 녹화";
+"Recordings" = "화면 기록";
+"Capture" = "캡처";
 "Play Sound When Breaks Start" = "휴식 시작음";
 "Play Sound When Breaks End" = "휴식 종료음";
 "Shell" = "셸";

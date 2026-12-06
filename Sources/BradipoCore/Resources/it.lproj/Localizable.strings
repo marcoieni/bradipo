@@ -179,6 +179,8 @@
 "Days and hours" = "Giorni e orari";
 "Show the break banner" = "Mostra il banner della pausa";
 "Without it, a break shows only the border glow." = "Senza banner, la pausa mostra solo il bagliore del bordo.";
+/* In place of the detail of the banner's switch while the border glow is at 0%, whether the switch is on or off. */
+"The border glow is at 0%, so without the banner a break shows nothing." = "Il bagliore del bordo è allo 0%, quindi senza banner la pausa non mostra nulla.";
 "Banner size and position" = "Dimensioni e posizione del banner";
 "Drag the banner during a break to move or resize it." = "Trascina il banner durante una pausa per spostarlo o ridimensionarlo.";
 "Short break phrases" = "Frasi delle pause brevi";
@@ -211,6 +213,8 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Un’app ignorata può usare il microfono senza rimandare le pause. Ignorarla non vale per la fotocamera.";
 "Grace period after a hold" = "Periodo di tolleranza dopo un rinvio";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Quando una riunione o un’app in primo piano smette di rimandare una pausa, la pausa attende prima di iniziare.";
+/* Under the grace period while the work interval is shorter: the longest it lasts then, such as "30 sec". */
+"The work interval is shorter, so the grace period lasts at most %@." = "L’intervallo di lavoro è più breve, quindi il periodo di tolleranza dura al massimo %@.";
 "Apps that hold breaks" = "App che rimandano le pause";
 "A break that comes due waits while one of them is in front." = "Una pausa in arrivo attende mentre una di queste è in primo piano.";
 "Keep a history of breaks" = "Conserva la cronologia delle pause";
@@ -230,6 +234,8 @@
 "Restore Defaults" = "Ripristina valori predefiniti";
 "Restore all settings to their defaults?" = "Ripristinare i valori predefiniti di tutte le impostazioni?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Gli orari personalizzati, le frasi delle pause e le automazioni selezionate verranno rimossi.";
+/* In the alert of Restore Defaults while Launch at login is on: alone, or on a line under the sentence above. */
+"Launch at login will be turned off." = "L’apertura al login verrà disattivata.";
 
 
 /* More about a setting, which the button after its title shows. It's inline Markdown: the words between backticks
@@ -351,6 +357,12 @@
 "Ideas" = "Idee";
 "Exercises" = "Esercizi";
 "Default color" = "Colore predefinito";
+/* What someone whose screenshots or recordings lack the breaks looks for. */
+"Screenshot" = "Schermata";
+"Screenshots" = "Screenshot";
+"Recording" = "Registrazione dello schermo";
+"Recordings" = "Registrazioni";
+"Capture" = "Acquisizione";
 "Play Sound When Breaks Start" = "Riproduci suono all’inizio delle pause";
 "Play Sound When Breaks End" = "Riproduci suono alla fine delle pause";
 "Shell" = "Shell";

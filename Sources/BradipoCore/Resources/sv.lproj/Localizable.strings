@@ -140,6 +140,7 @@
 "Days and hours" = "Dagar och tider";
 "Show the break banner" = "Visa pausbanderollen";
 "Without it, a break shows only the border glow." = "Utan banderollen syns bara ljuset längs skärmkanten under pausen.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Kantljuset står på 0 %, så utan banderollen visar en paus ingenting.";
 "Banner size and position" = "Banderollens storlek och placering";
 "Drag the banner during a break to move or resize it." = "Dra i banderollen under en paus för att flytta den eller ändra storlek.";
 "Short break phrases" = "Texter för korta pauser";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "En undantagen app kan använda mikrofonen utan att skjuta upp pauser. Undantaget gäller inte kameran.";
 "Grace period after a hold" = "Väntetid efter uppskov";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "När ett möte eller en app i förgrunden slutar skjuta upp en paus väntar pausen innan den börjar.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Arbetspasset är kortare, så väntetiden varar högst %@.";
 "Apps that hold breaks" = "Appar som skjuter upp pauser";
 "A break that comes due waits while one of them is in front." = "En paus som ska börja väntar medan någon av dem är i förgrunden.";
 "Keep a history of breaks" = "Spara historik över pauser";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Återställ förval";
 "Restore all settings to their defaults?" = "Vill du återställa alla inställningar till förvalda värden?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Dina anpassade scheman, paustexter och val för automatisering tas bort.";
+"Launch at login will be turned off." = "Öppning vid inloggning stängs av.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Idéer";
 "Exercises" = "Övningar";
 "Default color" = "Förvald färg";
+"Screenshot" = "Skärmavbild";
+"Screenshots" = "Skärmavbilder";
+"Recording" = "Skärminspelning";
+"Recordings" = "Skärminspelningar";
+"Capture" = "Skärmdumpar";
 "Play Sound When Breaks Start" = "Spela ljud vid pausens början";
 "Play Sound When Breaks End" = "Spela ljud vid pausens slut";
 "Shell" = "Skal";

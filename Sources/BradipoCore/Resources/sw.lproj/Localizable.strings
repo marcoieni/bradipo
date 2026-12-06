@@ -140,6 +140,7 @@
 "Days and hours" = "Siku na saa";
 "Show the break banner" = "Onyesha bango la mapumziko";
 "Without it, a break shows only the border glow." = "Ukizima bango, utaona mwangaza wa ukingo pekee wakati wa mapumziko.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Mwangaza wa ukingo uko kwenye 0%, kwa hivyo bila bango, mapumziko hayaonyeshi chochote.";
 "Banner size and position" = "Ukubwa na mahali pa bango";
 "Drag the banner during a break to move or resize it." = "Buruta bango wakati wa mapumziko ili kulihamisha au kubadili ukubwa wake.";
 "Short break phrases" = "Ujumbe wa mapumziko mafupi";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Programu inayopuuzwa inaweza kutumia maikrofoni bila kuahirisha mapumziko. Hii haihusu kamera.";
 "Grace period after a hold" = "Muda wa ziada baada ya kuahirisha";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Mkutano au programu iliyo mbele inapoacha kuahirisha mapumziko, mapumziko husubiri kabla ya kuanza.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Kikomo cha muda wa ziada ni %@, kwa kuwa muda wa kazi ni mfupi zaidi.";
 "Apps that hold breaks" = "Programu zinazoahirisha mapumziko";
 "A break that comes due waits while one of them is in front." = "Wakati wa mapumziko ukifika, yatasubiri ikiwa mojawapo ya programu hizi iko mbele.";
 "Keep a history of breaks" = "Hifadhi historia ya mapumziko";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Rejesha mipangilio chaguomsingi";
 "Restore all settings to their defaults?" = "Ungependa kurejesha mipangilio yote kwenye thamani zake chaguomsingi?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Ratiba zako maalum, ujumbe wa mapumziko na chaguo zako za uendeshaji otomatiki zitafutwa.";
+"Launch at login will be turned off." = "Kufungua unapoingia kutazimwa.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Mawazo";
 "Exercises" = "Mazoezi";
 "Default color" = "Rangi chaguomsingi";
+"Screenshot" = "Picha ya skrini";
+"Screenshots" = "Picha za skrini";
+"Recording" = "Rekodi ya skrini";
+"Recordings" = "Rekodi";
+"Capture" = "Kunasa skrini";
 "Play Sound When Breaks Start" = "Cheza sauti mapumziko yanapoanza";
 "Play Sound When Breaks End" = "Cheza sauti mapumziko yanapoisha";
 "Shell" = "Shell";

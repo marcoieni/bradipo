@@ -99,6 +99,12 @@ public struct BreakTimer: Sendable {
     public static func cappedSnoozeLength(_ length: TimeInterval, workDuration: TimeInterval) -> TimeInterval {
         min(length, workDuration)
     }
+    /// How long a grace period of `length` lasts with a work interval of `workDuration`: no longer than the work
+    /// interval, as `gracePeriod` says. Settings says so while the grace period set is longer, since its pop-up still
+    /// shows that length.
+    public static func cappedGracePeriod(_ length: TimeInterval, workDuration: TimeInterval) -> TimeInterval {
+        min(length, workDuration)
+    }
     /// The lengths that the banner and the menu offer to snooze a break for, shortest first: `snoozeLength`, and the
     /// presets that are no longer than the work interval, which is as long as a snooze lasts. There's none outside
     /// working hours, where no snooze has a length.
@@ -379,7 +385,7 @@ public struct BreakTimer: Sendable {
                         remaining = max(0, remaining - elapsed)
                     }
                     if wasHeld && gracePeriod > 0 {
-                        remaining = min(gracePeriod, workDuration)
+                        remaining = Self.cappedGracePeriod(gracePeriod, workDuration: workDuration)
                         isInGracePeriod = true
                     }
                     if remaining == 0 { start(kind ?? breakKind, byHand: byHand, at: now) }

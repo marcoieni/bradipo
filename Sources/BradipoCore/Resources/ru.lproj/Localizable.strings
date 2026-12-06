@@ -140,6 +140,7 @@
 "Days and hours" = "Дни и часы";
 "Show the break banner" = "Показывать баннер перерыва";
 "Without it, a break shows only the border glow." = "Без баннера во время перерыва видна только подсветка краёв экрана.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Подсветка краёв на 0 %, поэтому без баннера во время перерыва ничего не видно.";
 "Banner size and position" = "Размер и положение баннера";
 "Drag the banner during a break to move or resize it." = "Во время перерыва перетащите баннер, чтобы переместить его или изменить размер.";
 "Short break phrases" = "Фразы для коротких перерывов";
@@ -170,6 +171,7 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Эти приложения могут использовать микрофон, не откладывая перерывы. Исключение не распространяется на камеру.";
 "Grace period after a hold" = "Ожидание после отсрочки";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Когда встреча или приложение на переднем плане перестаёт откладывать перерыв, перерыв ещё ждёт, прежде чем начаться.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Рабочий интервал короче, поэтому ожидание длится не больше %@.";
 "Apps that hold breaks" = "Приложения, откладывающие перерывы";
 "A break that comes due waits while one of them is in front." = "Запланированный перерыв подождёт, пока одно из этих приложений на переднем плане.";
 "Keep a history of breaks" = "Вести историю перерывов";
@@ -187,6 +189,7 @@
 "Restore Defaults" = "Восстановить по умолчанию";
 "Restore all settings to their defaults?" = "Восстановить значения по умолчанию для всех настроек?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Ваши расписания, фразы для перерывов и выбранные параметры автоматизации будут удалены.";
+"Launch at login will be turned off." = "Открытие при входе будет выключено.";
 
 /* More about a setting, which the button after its title shows */
 
@@ -273,6 +276,11 @@
 "Ideas" = "Идеи";
 "Exercises" = "Упражнения";
 "Default color" = "Цвет по умолчанию";
+"Screenshot" = "Снимок экрана";
+"Screenshots" = "Снимки экрана";
+"Recording" = "Запись экрана";
+"Recordings" = "Записи";
+"Capture" = "Скриншоты";
 "Play Sound When Breaks Start" = "Звук в начале перерыва";
 "Play Sound When Breaks End" = "Звук в конце перерыва";
 "Shell" = "Оболочка";

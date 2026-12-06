@@ -180,6 +180,8 @@
 "Days and hours" = "Days and hours";
 "Show the break banner" = "Show the break banner";
 "Without it, a break shows only the border glow." = "Without it, a break shows only the border glow.";
+/* In place of the detail of the banner's switch while the border glow is at 0%, whether the switch is on or off. */
+"The border glow is at 0%, so without the banner a break shows nothing." = "The border glow is at 0%, so without the banner a break shows nothing.";
 "Banner size and position" = "Banner size and position";
 "Drag the banner during a break to move or resize it." = "Drag the banner during a break to move or resize it.";
 "Short break phrases" = "Short break phrases";
@@ -212,6 +214,8 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera.";
 "Grace period after a hold" = "Grace period after a hold";
 "Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Once a meeting or an app in front stops holding a break, the break waits before it starts.";
+/* Under the grace period while the work interval is shorter: the longest it lasts then, such as "30 sec". */
+"The work interval is shorter, so the grace period lasts at most %@." = "The work interval is shorter, so the grace period lasts at most %@.";
 "Apps that hold breaks" = "Apps that hold breaks";
 "A break that comes due waits while one of them is in front." = "A break that comes due waits while one of them is in front.";
 "Keep a history of breaks" = "Keep a history of breaks";
@@ -231,6 +235,8 @@
 "Restore Defaults" = "Restore Defaults";
 "Restore all settings to their defaults?" = "Restore all settings to their defaults?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Your custom schedules, break phrases, and automation choices will be cleared.";
+/* In the alert of Restore Defaults while Launch at login is on: alone, or on a line under the sentence above. */
+"Launch at login will be turned off." = "Launch at login will be turned off.";
 
 
 /* More about a setting, which the button after its title shows. It's inline Markdown: the words between backticks
@@ -352,6 +358,12 @@
 "Ideas" = "Ideas";
 "Exercises" = "Exercises";
 "Default color" = "Default color";
+/* What someone whose screenshots or recordings lack the breaks looks for. */
+"Screenshot" = "Screenshot";
+"Screenshots" = "Screenshots";
+"Recording" = "Recording";
+"Recordings" = "Recordings";
+"Capture" = "Capture";
 "Play Sound When Breaks Start" = "Play Sound When Breaks Start";
 "Play Sound When Breaks End" = "Play Sound When Breaks End";
 "Shell" = "Shell";
