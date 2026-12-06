@@ -346,7 +346,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         tick()
     }
 
-    /// A click can't reach the menu bar behind the lock screen or a screen saver, so it clears a dropped unlock or `didstop`.
+    /// A click can't reach the menu bar behind the lock screen or a screen saver, or in a session nobody is using, so
+    /// it clears a dropped unlock or `didstop`, and a switch away from a session that's still in use.
     /// A reopen can come from `open -a` while the person is away, so it only calls `openMenu`.
     @objc private func statusItemClicked(_ button: NSStatusBarButton) {
         activity.notePersonPresent()

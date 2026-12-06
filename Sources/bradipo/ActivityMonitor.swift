@@ -33,6 +33,10 @@ final class ActivityMonitor {
     private var microphone: MicrophoneMonitor?
     private var systemAsleep = false
     private var screensAsleep = CGDisplayIsAsleep(CGMainDisplayID()) != 0
+    /// Whether the session is on the console, as of launch or the last switch, so that only a switch away from it is
+    /// time away. A session off the console can still be in use, such as over Screen Sharing, and AppKit reports it
+    /// resigning as bradipo launches.
+    private var sessionOnConsole = false
     private var sessionInactive = false
     private var screenLocked = false
     /// A screen saver that is already running at launch isn't detected.
@@ -44,8 +48,15 @@ final class ActivityMonitor {
         observe(NSWorkspace.didWakeNotification, in: workspace) { $0.systemAsleep = false; $0.returned() }
         observe(NSWorkspace.screensDidSleepNotification, in: workspace) { $0.screensAsleep = true }
         observe(NSWorkspace.screensDidWakeNotification, in: workspace) { $0.screensAsleep = false; $0.returned() }
-        observe(NSWorkspace.sessionDidResignActiveNotification, in: workspace) { $0.sessionInactive = true }
-        observe(NSWorkspace.sessionDidBecomeActiveNotification, in: workspace) { $0.sessionInactive = false; $0.returned() }
+        observe(NSWorkspace.sessionDidResignActiveNotification, in: workspace) {
+            if $0.sessionOnConsole { $0.sessionInactive = true }
+            $0.sessionOnConsole = false
+        }
+        observe(NSWorkspace.sessionDidBecomeActiveNotification, in: workspace) {
+            $0.sessionOnConsole = true
+            $0.sessionInactive = false
+            $0.returned()
+        }
         // Unlike the other observers, this one needs what its notification says.
         let activation = workspace.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil,
                                                queue: .main) { [weak self] notification in
@@ -73,7 +84,7 @@ final class ActivityMonitor {
 
         // Reading after registering means a change in between still arrives as a notification.
         let session = Self.currentSession()
-        if let onConsole = session.onConsole { sessionInactive = !onConsole }
+        sessionOnConsole = session.onConsole ?? false
         screenLocked = session.screenLocked
     }
 
@@ -139,11 +150,14 @@ final class ActivityMonitor {
         screenSaverRunning = false
     }
 
-    /// Clears a dropped unlock or `didstop`. Call it only for input that can't arrive behind the lock screen or a screen saver.
+    /// Clears a dropped unlock or `didstop`, and a switch away from a session that someone goes on using, as they can
+    /// over Screen Sharing, where no return to it follows. Call it only for input that can't arrive behind the lock
+    /// screen or a screen saver, or in a session nobody is using.
     func notePersonPresent() {
-        guard screenLocked || screenSaverRunning else { return }
+        guard screenLocked || screenSaverRunning || sessionInactive else { return }
         screenLocked = false
         screenSaverRunning = false
+        sessionInactive = false
         onChange?()
     }
 
