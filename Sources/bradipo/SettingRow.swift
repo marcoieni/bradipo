@@ -918,8 +918,8 @@ private struct WorkingWeek: View {
 /// A time of day in minutes after midnight. The picker shows it on a day in GMT, which never changes its clocks,
 /// so it can't land on a time that the local clocks skip today.
 ///
-/// It's AppKit's picker, set up like the one SwiftUI's `DatePicker` wraps. SwiftUI's leaves the stepper beside the date
-/// field in the accessibility tree, without a label, and doesn't give access to it.
+/// It's AppKit's picker, set up like the one SwiftUI's `DatePicker` wraps, without its stepper in the accessibility tree
+/// (see `StepperlessDatePicker`). SwiftUI's picker leaves the stepper in, without a label, and doesn't give access to it.
 private struct TimeOfDayPicker: NSViewRepresentable {
     private static let calendar = {
         var calendar = Calendar(identifier: .gregorian)
@@ -934,15 +934,13 @@ private struct TimeOfDayPicker: NSViewRepresentable {
     }
 
     func makeNSView(context: Context) -> NSDatePicker {
-        let picker = NSDatePicker()
+        let picker = StepperlessDatePicker()
         picker.datePickerElements = .hourMinute
         picker.timeZone = .gmt
         // As wide as its time, rather than as wide as the row lets it be.
         picker.setContentHuggingPriority(.defaultHigh, for: .horizontal)
         picker.target = context.coordinator
         picker.action = #selector(Coordinator.dateChanged(_:))
-        // Makes the stepper, for the first update to leave it out of the accessibility tree.
-        picker.sizeToFit()
         return picker
     }
 
@@ -958,7 +956,7 @@ private struct TimeOfDayPicker: NSViewRepresentable {
         let date = Date(timeIntervalSinceReferenceDate: TimeInterval(minutes * 60))
         if picker.dateValue != date { picker.dateValue = date }
         // The title can change while the picker stays, so it's labeled on each update.
-        picker.setAccessibilityLabelHidingStepper(title)
+        picker.setAccessibilityLabel(title)
     }
 
     @MainActor
