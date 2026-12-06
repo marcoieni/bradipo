@@ -122,6 +122,7 @@
 "Automation" = "الأتمتة";
 "Meetings" = "الاجتماعات";
 "Apps" = "التطبيقات";
+"History" = "السجل";
 "General" = "عام";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "يمكن للتطبيق المستثنى استخدام الميكروفون دون تأجيل الاستراحات. لا يشمل الاستثناء الكاميرا.";
 "Apps that hold breaks" = "تطبيقات تؤجل الاستراحات";
 "A break that comes due waits while one of them is in front." = "إذا حان موعد الاستراحة، فإنها تنتظر ما دام أحد هذه التطبيقات في الواجهة.";
+"Keep a history of breaks" = "الاحتفاظ بسجل الاستراحات";
+"Kept only on this Mac." = "يُحفظ على جهاز Mac هذا فقط.";
+"The last 7 days" = "آخر 7 أيام";
+"Clear all history" = "مسح السجل بالكامل";
 "Launch at login" = "التشغيل عند تسجيل الدخول";
 "Show the countdown in the menu bar" = "عرض العد التنازلي في شريط القائمة";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "عند إخفائه تظهر أيقونة الكسلان مكانه. ويعني اقتراب الاستراحة الدقيقة التي تسبقها.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "يتلقى الاختصار قاموسًا كمُدخل: قيمة `event` هي `break-start` أو `break-end`، وقيمة `break` هي `short` أو `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "تسجّل بعض التطبيقات الصوت عبر خدمة مشتركة في macOS، كما يفعل Safari عبر `com.apple.WebKit.GPU`. لاستثناء تطبيق كهذا، شغّل تلك الخدمة هنا أثناء استخدام التطبيق للميكروفون. يستثني ذلك كل التطبيقات التي تسجّل عبر هذه الخدمة.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "لا يكون في الواجهة إلا تطبيق له أيقونة في Dock. التطبيق الذي ليست له أيقونة هناك، مثل تطبيقات شريط القائمة أو مشغّل Raycast، لا يؤجل الاستراحات أبدًا حتى لو أضفته هنا.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "لا يستطيع bradipo معرفة ما إذا كنت قد استرحت، لذلك لا يذكر السجل إلا كيف انتهت كل استراحة: استمرت حتى نهاية مدتها، أو أنهيتها أو أجّلتها، أو أنهاها ابتعادك عن الجهاز، كأن تقفل الشاشة. تعود الاستراحة المؤجلة استراحةً مستقلة. وعندما تكون الاستراحة الطويلة هي التالية، يمكن أن يُحتسب ابتعادك استراحةً طويلة.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "أبدًا";
 "Check for Updates…" = "التحقق من وجود تحديثات…";
 "Commit" = "إيداع Git";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "اليوم";
+"Yesterday" = "أمس";
+"No breaks" = "لا استراحات";
+"Clear History" = "مسح السجل";
+"Turn off the history and clear it?" = "هل تريد إيقاف السجل ومسحه؟";
+"Clear all history?" = "هل تريد مسح السجل بالكامل؟";
+"Every break in it will be deleted from this Mac." = "ستُحذف كل الاستراحات المسجلة فيه من جهاز Mac هذا.";
+"Turn Off" = "إيقاف";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "إخفاء";
 "About bradipo" = "حول bradipo";
 "GitHub" = "GitHub";
+"Statistics" = "الإحصائيات";
+"Stats" = "إحصاءات";
+"Log" = "سجل";
 
 /* Updates */
 

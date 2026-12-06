@@ -122,6 +122,7 @@
 "Automation" = "Automaatio";
 "Meetings" = "Kokoukset";
 "Apps" = "Apit";
+"History" = "Historia";
 "General" = "Yleiset";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ohitettava appi voi käyttää mikrofonia siirtämättä taukoja. Poikkeus ei koske kameraa.";
 "Apps that hold breaks" = "Taukoja siirtävät apit";
 "A break that comes due waits while one of them is in front." = "Tauko odottaa, kun jokin näistä apeista on etualalla.";
+"Keep a history of breaks" = "Tallenna taukohistoria";
+"Kept only on this Mac." = "Säilytetään vain tässä Macissa.";
+"The last 7 days" = "Viimeiset 7 päivää";
+"Clear all history" = "Tyhjennä koko historia";
 "Launch at login" = "Avaa sisäänkirjauduttaessa";
 "Show the countdown in the menu bar" = "Näytä jäljellä oleva aika valikkorivillä";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "Muulloin näkyy laiskiainen. Juuri ennen taukoa tarkoittaa taukoa edeltävää minuuttia.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Pikakomento saa syötteenä sanakirjan: `event` on `break-start` tai `break-end`, ja `break` on `short` tai `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Jotkin apit äänittävät jaetun macOS-palvelun kautta, kuten Safari palvelun `com.apple.WebKit.GPU` kautta. Jos haluat ohittaa tällaisen apin, ota palvelu käyttöön tässä, kun appi käyttää mikrofonia. Silloin ohitetaan kaikki apit, jotka äänittävät palvelun kautta.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Vain appi, jolla on kuvake Dockissa, voi olla etualalla. Appi, jolla ei ole kuvaketta, kuten valikkorivin appi tai Raycast-käynnistin, ei koskaan siirrä taukoja, vaikka lisäisit sen tähän.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo ei voi tietää, lepäsitkö, joten historia kertoo vain, miten kukin tauko päättyi: se kesti loppuun asti, lopetit tai siirsit sen, tai se päättyi poissaolosi aikana, esimerkiksi kun lukitsit näytön. Siirretty tauko palaa omana taukonaan. Kun seuraavana on pitkä tauko, poissaolo voidaan laskea pitkäksi tauoksi.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "Ei koskaan";
 "Check for Updates…" = "Etsi päivityksiä…";
 "Commit" = "Commit";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "Tänään";
+"Yesterday" = "Eilen";
+"No breaks" = "Ei taukoja";
+"Clear History" = "Tyhjennä historia";
+"Turn off the history and clear it?" = "Poistetaanko historia käytöstä ja tyhjennetäänkö se?";
+"Clear all history?" = "Tyhjennetäänkö koko historia?";
+"Every break in it will be deleted from this Mac." = "Kaikki sen tauot poistetaan tästä Macista.";
+"Turn Off" = "Poista käytöstä";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "Kätke";
 "About bradipo" = "Tietoja bradiposta";
 "GitHub" = "GitHub";
+"Statistics" = "Tilastot";
+"Stats" = "Statistiikka";
+"Log" = "Loki";
 
 /* Updates */
 

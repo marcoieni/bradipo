@@ -432,3 +432,21 @@ private func highlights(of query: String, in title: String) -> [String]? {
     // A search for “work” also finds the setting that limits reminders to working hours.
     #expect(SettingsSearch.results(for: "ทำงาน", in: thai).settings.contains { $0.place.setting == .workingHoursOnly })
 }
+
+@Test func searchFindsTheHistoryByWhatElseItCouldBeCalled() {
+    // Someone after a count of their breaks may look for statistics or a log of them, which no title mentions.
+    #expect(SettingsSearch.results(for: "statistics").settings.map(\.place.setting) == [.recentDays])
+    #expect(SettingsSearch.results(for: "stats").settings.map(\.place.setting) == [.recentDays])
+    // "log" also starts "login", in a title, which comes first.
+    #expect(SettingsSearch.results(for: "log").settings.map(\.place.setting) == [.launchAtLogin, .recentDays])
+}
+
+@Test func searchFindsTheHistorySectionAndTheRowsThatNameIt() {
+    let results = SettingsSearch.results(for: "history")
+    #expect(results.sections.map(\.place.section) == [.history])
+    #expect(results.settings.map(\.place.setting) == [.keepHistory, .clearHistory])
+    // The section's title is the whole query, so it's what opens.
+    #expect(results.preview == .init(section: .history))
+    // What the button says, whose words are both in the title of its row.
+    #expect(SettingsSearch.results(for: "Clear History").settings.map(\.place.setting) == [.clearHistory])
+}

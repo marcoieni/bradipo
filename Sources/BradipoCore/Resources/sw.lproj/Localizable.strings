@@ -122,6 +122,7 @@
 "Automation" = "Uendeshaji otomatiki";
 "Meetings" = "Mikutano";
 "Apps" = "Programu";
+"History" = "Historia";
 "General" = "Jumla";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Programu inayopuuzwa inaweza kutumia maikrofoni bila kuahirisha mapumziko. Hii haihusu kamera.";
 "Apps that hold breaks" = "Programu zinazoahirisha mapumziko";
 "A break that comes due waits while one of them is in front." = "Wakati wa mapumziko ukifika, yatasubiri ikiwa mojawapo ya programu hizi iko mbele.";
+"Keep a history of breaks" = "Hifadhi historia ya mapumziko";
+"Kept only on this Mac." = "Huhifadhiwa kwenye Mac hii pekee.";
+"The last 7 days" = "Siku 7 zilizopita";
+"Clear all history" = "Futa historia yote";
 "Launch at login" = "Fungua unapoingia";
 "Show the countdown in the menu bar" = "Onyesha muda uliobaki kwenye upau wa menyu";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "Wakati mwingine utaona ikoni ya mnyama sloth badala yake. Karibu na mapumziko ni dakika moja kabla yake.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Njia ya mkato hupewa kamusi kama ingizo: `event` huwa `break-start` au `break-end`, na `break` huwa `short` au `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Baadhi ya programu hurekodi kupitia huduma ya macOS inayoshirikiwa, kama Safari inavyofanya kupitia `com.apple.WebKit.GPU`. Ili kupuuza programu kama hiyo, washa huduma hiyo hapa wakati programu inatumia maikrofoni. Hilo hupuuza kila programu inayorekodi kupitia huduma hiyo.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Ni programu yenye aikoni kwenye Dock pekee inayoweza kuwa mbele. Programu isiyo na aikoni hapo, kama programu ya upau wa menyu au kizinduzi cha Raycast, haiahirishi mapumziko kamwe, hata ukiiongeza hapa.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo haiwezi kujua kama ulipumzika, kwa hivyo historia inaonyesha tu jinsi kila kipindi cha mapumziko kilivyoisha: kilidumu kwa muda wake wote, ulikimaliza au kukiahirisha, au kiliisha kwa sababu ulikuwa mbali na Mac, kwa mfano ulipofunga skrini. Mapumziko yaliyoahirishwa hurudi kama kipindi tofauti cha mapumziko. Ikiwa mapumziko marefu ndiyo yanayofuata, muda wa kuwa mbali unaweza kuhesabiwa kuwa mapumziko hayo.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "Kamwe";
 "Check for Updates…" = "Tafuta masasisho…";
 "Commit" = "Commit";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "Leo";
+"Yesterday" = "Jana";
+"No breaks" = "Hakuna mapumziko";
+"Clear History" = "Futa historia";
+"Turn off the history and clear it?" = "Ungependa kuzima historia na kuifuta?";
+"Clear all history?" = "Ungependa kufuta historia yote?";
+"Every break in it will be deleted from this Mac." = "Mapumziko yote yaliyomo yatafutwa kwenye Mac hii.";
+"Turn Off" = "Zima";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "Ficha";
 "About bradipo" = "Kuhusu bradipo";
 "GitHub" = "GitHub";
+"Statistics" = "Takwimu";
+"Stats" = "Takwimu";
+"Log" = "Kumbukumbu";
 
 /* Updates */
 

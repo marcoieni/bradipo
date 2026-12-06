@@ -122,6 +122,7 @@
 "Automation" = "Automatizare";
 "Meetings" = "Întâlniri";
 "Apps" = "Aplicații";
+"History" = "Istoric";
 "General" = "General";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "O aplicație ignorată poate folosi microfonul fără a amâna pauzele. Excepția nu se aplică și camerei.";
 "Apps that hold breaks" = "Aplicații care amână pauzele";
 "A break that comes due waits while one of them is in front." = "Pauza programată așteaptă cât timp una dintre ele este în prim-plan.";
+"Keep a history of breaks" = "Păstrează un istoric al pauzelor";
+"Kept only on this Mac." = "Păstrat doar pe acest Mac.";
+"The last 7 days" = "Ultimele 7 zile";
+"Clear all history" = "Șterge tot istoricul";
 "Launch at login" = "Deschide la inițierea sesiunii";
 "Show the countdown in the menu bar" = "Afișează numărătoarea inversă în bara de meniu";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "În lipsa ei apare leneșul. Imediat înaintea pauzei înseamnă în minutul dinaintea ei.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Scurtătura primește un dicționar ca intrare: `event` este `break-start` sau `break-end`, iar `break` este `short` sau `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Unele aplicații înregistrează printr-un serviciu macOS partajat, așa cum face Safari prin `com.apple.WebKit.GPU`. Pentru a ignora o astfel de aplicație, activează aici acel serviciu cât timp aplicația utilizează microfonul. Astfel sunt ignorate toate aplicațiile care înregistrează prin acel serviciu.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Doar o aplicație cu pictogramă în Dock poate fi în prim-plan. O aplicație fără pictogramă în Dock, cum ar fi o aplicație din bara de meniu sau lansatorul Raycast, nu amână niciodată pauzele, chiar dacă o adaugi aici.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo nu poate ști dacă te-ai odihnit, așa că istoricul arată doar cum s-a încheiat fiecare pauză: a durat până la capăt, ai încheiat-o sau ai amânat-o, ori s-a terminat în lipsa ta, de exemplu când ai blocat ecranul. O pauză amânată revine ca o pauză separată. Când urmează pauza lungă, absența poate conta drept pauza lungă.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "Niciodată";
 "Check for Updates…" = "Caută actualizări…";
 "Commit" = "Commit";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "Astăzi";
+"Yesterday" = "Ieri";
+"No breaks" = "Nicio pauză";
+"Clear History" = "Șterge istoricul";
+"Turn off the history and clear it?" = "Dezactivezi și ștergi istoricul?";
+"Clear all history?" = "Ștergi tot istoricul?";
+"Every break in it will be deleted from this Mac." = "Toate pauzele din el vor fi șterse de pe acest Mac.";
+"Turn Off" = "Dezactivează";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "Ascunde";
 "About bradipo" = "Despre bradipo";
 "GitHub" = "GitHub";
+"Statistics" = "Statistici";
+"Stats" = "Statistici";
+"Log" = "Jurnal";
 
 /* Updates */
 

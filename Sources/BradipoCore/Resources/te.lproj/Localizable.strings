@@ -122,6 +122,7 @@
 "Automation" = "ఆటోమేషన్";
 "Meetings" = "సమావేశాలు";
 "Apps" = "యాప్‌లు";
+"History" = "చరిత్ర";
 "General" = "సాధారణం";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "ఈ యాప్‌లు మైక్రోఫోన్‌ను ఉపయోగించినా విరామాలు వాయిదా పడవు. ఈ మినహాయింపు కెమెరాకు వర్తించదు.";
 "Apps that hold breaks" = "విరామాలను వాయిదా వేసే యాప్‌లు";
 "A break that comes due waits while one of them is in front." = "విరామానికి సమయమైనప్పుడు వీటిలో ఏదైనా యాప్ ముందుభాగంలో ఉంటే విరామం వేచి ఉంటుంది.";
+"Keep a history of breaks" = "విరామాల చరిత్రను భద్రపరచు";
+"Kept only on this Mac." = "ఈ Macలో మాత్రమే భద్రపరచబడుతుంది.";
+"The last 7 days" = "గత 7 రోజులు";
+"Clear all history" = "మొత్తం చరిత్రను క్లియర్ చేయి";
 "Launch at login" = "లాగిన్ అయినప్పుడు తెరువు";
 "Show the countdown in the menu bar" = "మెనూ బార్‌లో మిగిలిన సమయం చూపు";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "మిగతా సమయాల్లో దాని స్థానంలో స్లాత్ చిహ్నం కనిపిస్తుంది. విరామం సమీపంలో అంటే విరామానికి ముందు ఒక నిమిషం.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "షార్ట్‌కట్‌కు ఇన్‌పుట్‌గా ఒక డిక్షనరీ అందుతుంది: `event` విలువ `break-start` లేదా `break-end`, `break` విలువ `short` లేదా `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "కొన్ని యాప్‌లు macOS షేర్డ్ సర్వీస్ ద్వారా రికార్డ్ చేస్తాయి, ఉదాహరణకు Safari `com.apple.WebKit.GPU` ద్వారా. అలాంటి యాప్‌ను విస్మరించడానికి, ఆ యాప్ మైక్రోఫోన్‌ను ఉపయోగిస్తున్నప్పుడు ఇక్కడ ఆ సర్వీస్‌ను ఆన్ చేయండి. అప్పుడు ఆ సర్వీస్ ద్వారా రికార్డ్ చేసే అన్ని యాప్‌లు విస్మరించబడతాయి.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Dock‌లో ఐకాన్ ఉన్న యాప్ మాత్రమే ముందుభాగంలో ఉండగలదు. అక్కడ ఐకాన్ లేని యాప్, ఉదాహరణకు మెనూ బార్ యాప్ లేదా Raycast లాంచర్, ఇక్కడ జోడించినా విరామాలను ఎప్పుడూ వాయిదా వేయదు.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "మీరు విశ్రాంతి తీసుకున్నారో లేదో bradipo తెలుసుకోలేదు, కాబట్టి ప్రతి విరామం ఎలా ముగిసిందో మాత్రమే చరిత్ర చెబుతుంది: అది పూర్తి వ్యవధి సాగింది, మీరు దాన్ని ముగించారు లేదా వాయిదా వేశారు, లేదా స్క్రీన్‌ను లాక్ చేయడం వంటి కారణాలతో మీరు Macకి దూరంగా ఉన్నందున అది ముగిసింది. వాయిదా వేసిన విరామం మళ్లీ ఒక ప్రత్యేక విరామంగా వస్తుంది. తదుపరిది సుదీర్ఘ విరామం అయితే, మీరు దూరంగా ఉన్న సమయం సుదీర్ఘ విరామంగా లెక్కించబడవచ్చు.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "ఎప్పుడూ వద్దు";
 "Check for Updates…" = "అప్‌డేట్‌ల కోసం చూడు…";
 "Commit" = "కమిట్";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "ఈరోజు";
+"Yesterday" = "నిన్న";
+"No breaks" = "విరామాలు లేవు";
+"Clear History" = "చరిత్రను క్లియర్ చేయి";
+"Turn off the history and clear it?" = "చరిత్రను ఆఫ్ చేసి, క్లియర్ చేయాలా?";
+"Clear all history?" = "మొత్తం చరిత్రను క్లియర్ చేయాలా?";
+"Every break in it will be deleted from this Mac." = "అందులోని ప్రతి విరామం ఈ Mac నుండి తొలగించబడుతుంది.";
+"Turn Off" = "ఆఫ్ చేయి";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "దాచు";
 "About bradipo" = "bradipo గురించి";
 "GitHub" = "GitHub";
+"Statistics" = "గణాంకాలు";
+"Stats" = "లెక్కలు";
+"Log" = "లాగ్";
 
 /* Updates */
 

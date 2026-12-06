@@ -122,6 +122,7 @@
 "Automation" = "خودکارسازی";
 "Meetings" = "جلسه‌ها";
 "Apps" = "برنامه‌ها";
+"History" = "تاریخچه";
 "General" = "عمومی";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "استفادهٔ این برنامه‌ها از میکروفون باعث تعویق استراحت نمی‌شود. این استثنا شامل دوربین نیست.";
 "Apps that hold breaks" = "برنامه‌هایی که استراحت را به تعویق می‌اندازند";
 "A break that comes due waits while one of them is in front." = "اگر یکی از این برنامه‌ها در پیش‌زمینه باشد، استراحتِ موعدرسیده به تعویق می‌افتد.";
+"Keep a history of breaks" = "نگه‌داشتن تاریخچهٔ استراحت‌ها";
+"Kept only on this Mac." = "فقط روی همین مک نگه داشته می‌شود.";
+"The last 7 days" = "7 روز گذشته";
+"Clear all history" = "پاک کردن کل تاریخچه";
 "Launch at login" = "اجرا هنگام ورود";
 "Show the countdown in the menu bar" = "نمایش شمارش معکوس در نوار منو";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "در زمان‌های دیگر، نماد تنبل نمایش داده می‌شود. نزدیک استراحت یعنی یک دقیقه پیش از آن.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "میان‌بر یک دیکشنری به‌عنوان ورودی دریافت می‌کند: مقدار `event` برابر `break-start` یا `break-end` است و مقدار `break` برابر `short` یا `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "برخی برنامه‌ها از راه یک سرویس مشترک macOS صدا ضبط می‌کنند، مانند Safari که از `com.apple.WebKit.GPU` استفاده می‌کند. برای نادیده گرفتن چنین برنامه‌ای، وقتی برنامه از میکروفون استفاده می‌کند همان سرویس را اینجا روشن کنید. با این کار همهٔ برنامه‌هایی که از راه آن سرویس ضبط می‌کنند نادیده گرفته می‌شوند.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "فقط برنامه‌ای که در Dock نماد دارد می‌تواند در پیش‌زمینه باشد. برنامه‌ای که آنجا نماد ندارد، مانند برنامه‌های نوار منو یا راه‌انداز Raycast، هرگز استراحت را به تعویق نمی‌اندازد، حتی اگر آن را اینجا اضافه کنید.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo نمی‌تواند بفهمد که استراحت کرده‌اید یا نه، پس تاریخچه فقط می‌گوید هر استراحت چطور به پایان رسید: به پایان زمان تعیین‌شده رسید، شما آن را پایان دادید یا به تعویق انداختید، یا دوری از مک، مثلاً قفل کردن صفحه، آن را پایان داد. استراحت به‌تعویق‌افتاده به‌صورت استراحتی جداگانه برمی‌گردد. وقتی نوبت استراحت طولانی باشد، دوری از مک می‌تواند به‌جای آن حساب شود.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "هرگز";
 "Check for Updates…" = "بررسی به‌روزرسانی‌ها…";
 "Commit" = "کامیت";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "امروز";
+"Yesterday" = "دیروز";
+"No breaks" = "استراحتی ثبت نشده";
+"Clear History" = "پاک کردن تاریخچه";
+"Turn off the history and clear it?" = "تاریخچه خاموش و پاک شود؟";
+"Clear all history?" = "کل تاریخچه پاک شود؟";
+"Every break in it will be deleted from this Mac." = "همهٔ استراحت‌های آن از این مک حذف خواهند شد.";
+"Turn Off" = "خاموش کردن";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "پنهان کردن";
 "About bradipo" = "دربارهٔ bradipo";
 "GitHub" = "GitHub";
+"Statistics" = "آمار";
+"Stats" = "آمار";
+"Log" = "گزارش";
 
 /* Updates */
 

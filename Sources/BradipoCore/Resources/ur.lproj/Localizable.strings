@@ -122,6 +122,7 @@
 "Automation" = "خودکاری";
 "Meetings" = "میٹنگز";
 "Apps" = "ایپس";
+"History" = "ہسٹری";
 "General" = "عمومی";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "یہ ایپس وقفہ روکے بغیر مائیکروفون استعمال کر سکتی ہیں۔ یہ رعایت کیمرے پر لاگو نہیں ہوتی۔";
 "Apps that hold breaks" = "وقفے روکنے والی ایپس";
 "A break that comes due waits while one of them is in front." = "اگر ان میں سے کوئی ایپ سامنے ہو تو مقررہ وقفہ ملتوی ہو جاتا ہے۔";
+"Keep a history of breaks" = "وقفوں کی ہسٹری رکھیں";
+"Kept only on this Mac." = "صرف اسی Mac پر رکھی جاتی ہے۔";
+"The last 7 days" = "پچھلے 7 دن";
+"Clear all history" = "ساری ہسٹری صاف کریں";
 "Launch at login" = "لاگ اِن پر کھولیں";
 "Show the countdown in the menu bar" = "مینو بار میں الٹی گنتی دکھائیں";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "باقی وقت اس کی جگہ سلاتھ کا نشان دکھائی دیتا ہے۔ وقفے کے قریب سے مراد اس سے پہلے کا ایک منٹ ہے۔";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "شارٹ کٹ کو اِن پٹ کے طور پر ایک ڈکشنری ملتی ہے: `event` کی قدر `break-start` یا `break-end` ہوتی ہے، اور `break` کی قدر `short` یا `long`۔";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "کچھ ایپس macOS کی ایک مشترکہ سروس کے ذریعے ریکارڈ کرتی ہیں، جیسے Safari `com.apple.WebKit.GPU` کے ذریعے۔ ایسی ایپ کو نظر انداز کرنے کے لیے، جب ایپ مائیکروفون استعمال کر رہی ہو تو یہاں وہ سروس آن کریں۔ اس سے وہ تمام ایپس نظر انداز ہو جاتی ہیں جو اس سروس کے ذریعے ریکارڈ کرتی ہیں۔";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "صرف وہی ایپ سامنے ہو سکتی ہے جس کا Dock میں آئیکن ہو۔ جس ایپ کا وہاں آئیکن نہیں، جیسے مینو بار کی ایپ یا Raycast لانچر، وہ کبھی وقفے نہیں روکتی، چاہے آپ اسے یہاں شامل کر دیں۔";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo یہ نہیں جان سکتا کہ آپ نے آرام کیا یا نہیں، اس لیے ہسٹری صرف یہ بتاتی ہے کہ ہر وقفہ کیسے ختم ہوا: وہ اپنی پوری مدت تک چلا، آپ نے اسے ختم یا ملتوی کیا، یا Mac سے دور رہنے کی وجہ سے، جیسے اسکرین لاک کرنے پر، ختم ہوا۔ ملتوی کیا گیا وقفہ الگ وقفے کے طور پر واپس آتا ہے۔ جب اگلا وقفہ طویل ہو تو Mac سے دوری طویل وقفہ شمار ہو سکتی ہے۔";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "کبھی نہیں";
 "Check for Updates…" = "اپ ڈیٹس کی جانچ کریں…";
 "Commit" = "کمٹ";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "آج";
+"Yesterday" = "کل";
+"No breaks" = "کوئی وقفہ نہیں";
+"Clear History" = "ہسٹری صاف کریں";
+"Turn off the history and clear it?" = "کیا ہسٹری بند کر کے صاف کرنی ہے؟";
+"Clear all history?" = "کیا ساری ہسٹری صاف کرنی ہے؟";
+"Every break in it will be deleted from this Mac." = "اس میں موجود ہر وقفہ اس Mac سے حذف ہو جائے گا۔";
+"Turn Off" = "بند کریں";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "چھپائیں";
 "About bradipo" = "bradipo کے بارے میں";
 "GitHub" = "GitHub";
+"Statistics" = "اعداد و شمار";
+"Stats" = "شماریات";
+"Log" = "ریکارڈ";
 
 /* Updates */
 

@@ -28,6 +28,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         appsHoldingBreaks: Binding { @MainActor [weak self] in self?.appsHoldingBreaks ?? [:] } set: {
             @MainActor [weak self] in self?.appsHoldingBreaks = $0
         },
+        history: history,
         apply: { [weak self] in self?.applySettings() },
         restoreDefaults: { [weak self] in self?.restoreDefaults() }
     ))
@@ -107,8 +108,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 runScript(for: event)
                 runShortcut(for: event)
             }
+            // The history compares the timer around each call too, for a break that ends and for time away that
+            // counts as the long break.
+            history.record(from: oldValue, to: clock, at: Date(), in: calendar)
         }
     }
+    /// The breaks that ended, and the times away that counted as the long break, kept on this Mac while Settings has
+    /// the history on.
+    private let history: BreakHistoryStore
     private var now: TimeInterval { BreakTimer.now }
     /// What the timer measures time away on. Unlike `now`, it keeps counting while the Mac sleeps, such as through
     /// lunch with the lid closed, and unlike the wall clock, setting the time doesn't move it.
@@ -116,6 +123,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     override init() {
         DefaultsKey.registerSettings(in: defaults)
+        history = BreakHistoryStore(defaults: defaults)
         clock = BreakTimer(savedIn: defaults, now: BreakTimer.now)
         super.init()
         applyAppLists()

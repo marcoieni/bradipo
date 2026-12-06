@@ -158,6 +158,7 @@ private struct SidebarLabel: View {
         case .automation: "bolt.fill"
         case .meetings: "video.fill"
         case .apps: "macwindow"
+        case .history: "clock.arrow.circlepath"
         case .general: "gearshape.fill"
         }
     }
@@ -171,6 +172,7 @@ private struct SidebarLabel: View {
         case .automation: .indigo
         case .meetings: .teal
         case .apps: .blue
+        case .history: .brown
         case .general: .gray
         }
     }

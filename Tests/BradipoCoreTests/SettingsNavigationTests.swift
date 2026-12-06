@@ -124,7 +124,7 @@ private typealias Place = SettingsSearch.Place
 @Test func withoutASearchTheSidebarListsEverySection() {
     let navigation = SettingsNavigation()
     #expect(navigation.sections.map(\.place.section)
-        == [.rhythm, .workingHours, .breakScreen, .sounds, .automation, .meetings, .apps, .general])
+        == [.rhythm, .workingHours, .breakScreen, .sounds, .automation, .meetings, .apps, .history, .general])
     #expect(navigation.settings.isEmpty)
 }
 

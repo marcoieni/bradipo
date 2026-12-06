@@ -202,6 +202,24 @@ private func isBlank(_ text: String) -> Bool {
     }
 }
 
+@Test func eachLanguageHasTheSameFormsForEachOfItsCounts() throws {
+    // The forms that a count needs follow the language's rules for numbers, whatever it counts. A count that lacks a
+    // form that the language's other counts have would take the one for other instead, such as for 2 in Slovenian
+    // without two.
+    for language in try languages() {
+        // Each set of forms, with the counts that have it.
+        var countsByForms: [Set<String>: [String]] = [:]
+        for (key, entry) in try pluralStrings(in: language) {
+            for (name, value) in entry {
+                guard let forms = value as? [String: String] else { continue }
+                countsByForms[Set(forms.keys.filter { !$0.hasPrefix("NSString") }), default: []]
+                    .append("\(key): \(name)")
+            }
+        }
+        #expect(countsByForms.count == 1, "\(language): \(countsByForms)")
+    }
+}
+
 @Test func theCountsOfShortBreaksTakeTheirFormInItalian() {
     // Italian has a form for one, and for any other count, as English does.
     let italian = Locale(identifier: "it_IT")

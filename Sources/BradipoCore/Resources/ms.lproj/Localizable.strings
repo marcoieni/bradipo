@@ -122,6 +122,7 @@
 "Automation" = "Automasi";
 "Meetings" = "Mesyuarat";
 "Apps" = "App";
+"History" = "Sejarah";
 "General" = "Umum";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "App yang diabaikan boleh menggunakan mikrofon tanpa menangguhkan rehat. Pengecualian ini tidak meliputi kamera.";
 "Apps that hold breaks" = "App yang menangguhkan rehat";
 "A break that comes due waits while one of them is in front." = "Rehat yang dijadualkan menunggu selagi salah satu app ini berada di hadapan.";
+"Keep a history of breaks" = "Simpan sejarah rehat";
+"Kept only on this Mac." = "Disimpan pada Mac ini sahaja.";
+"The last 7 days" = "7 hari terakhir";
+"Clear all history" = "Kosongkan semua sejarah";
 "Launch at login" = "Buka semasa log masuk";
 "Show the countdown in the menu bar" = "Tunjukkan kira detik dalam bar menu";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "Jika disembunyikan, ikon sloth akan muncul. Hampir waktu rehat bermaksud seminit sebelum rehat bermula.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Pintasan menerima kamus sebagai input: `event` bernilai `break-start` atau `break-end`, dan `break` bernilai `short` atau `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Sesetengah app merakam melalui perkhidmatan macOS yang dikongsi, seperti Safari melalui `com.apple.WebKit.GPU`. Untuk mengabaikan app sebegini, hidupkan perkhidmatan itu di sini semasa app sedang menggunakan mikrofon. Dengan itu, semua app yang merakam melalui perkhidmatan tersebut diabaikan.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Hanya app yang mempunyai ikon dalam Dock boleh berada di hadapan. App tanpa ikon di situ, seperti app bar menu atau pelancar Raycast, tidak sekali-kali menangguhkan rehat, walaupun anda menambahnya di sini.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo tidak dapat mengetahui sama ada anda berehat, jadi sejarah hanya menunjukkan cara setiap rehat tamat: rehat berlangsung sehingga tamat tempohnya, anda menamatkan atau menangguhkannya, atau rehat tamat semasa anda tiada, contohnya apabila skrin dikunci. Rehat yang ditangguhkan kembali sebagai rehat tersendiri. Apabila rehat seterusnya ialah rehat panjang, masa anda tiada boleh dikira sebagai rehat panjang.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "Jangan sekali-kali";
 "Check for Updates…" = "Semak kemas kini…";
 "Commit" = "Komit";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "Hari ini";
+"Yesterday" = "Semalam";
+"No breaks" = "Tiada rehat";
+"Clear History" = "Kosongkan sejarah";
+"Turn off the history and clear it?" = "Matikan dan kosongkan sejarah?";
+"Clear all history?" = "Kosongkan semua sejarah?";
+"Every break in it will be deleted from this Mac." = "Setiap rehat di dalamnya akan dipadamkan daripada Mac ini.";
+"Turn Off" = "Matikan";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "Sembunyikan";
 "About bradipo" = "Perihal bradipo";
 "GitHub" = "GitHub";
+"Statistics" = "Statistik";
+"Stats" = "Statistik";
+"Log" = "Log";
 
 /* Updates */
 

@@ -1,5 +1,5 @@
 /* bradipo's text in Italian. Each key is the English text, as in en.lproj, whose comments say where the text shows.
-   Counts of short breaks are in Localizable.stringsdict. A time is "alle ore 9:00" and a date "il giorno 8 dicembre",
+   Counts of breaks are in Localizable.stringsdict. A time is "alle ore 9:00" and a date "il giorno 8 dicembre",
    which suit every hour and day, where "alle", "il" and "al" alone would need "all’" before 1:00, and "l’" or "all’"
    before the 8th and the 11th. */
 
@@ -158,6 +158,7 @@
 "Automation" = "Automazione";
 "Meetings" = "Riunioni";
 "Apps" = "App";
+"History" = "Cronologia";
 "General" = "Generali";
 
 
@@ -208,6 +209,12 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Un’app ignorata può usare il microfono senza rimandare le pause. Ignorarla non vale per la fotocamera.";
 "Apps that hold breaks" = "App che rimandano le pause";
 "A break that comes due waits while one of them is in front." = "Una pausa in arrivo attende mentre una di queste è in primo piano.";
+"Keep a history of breaks" = "Conserva la cronologia delle pause";
+"Kept only on this Mac." = "Conservata solo su questo Mac.";
+/* Above the list of today and the six days before it, each with what its breaks did. */
+"The last 7 days" = "Ultimi 7 giorni";
+/* Beside the button that clears the history. */
+"Clear all history" = "Cancella tutta la cronologia";
 "Launch at login" = "Apri al login";
 "Show the countdown in the menu bar" = "Mostra il conto alla rovescia nella barra dei menu";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "Altrimenti al suo posto c’è il bradipo. “Prima” indica il minuto che precede la pausa.";
@@ -234,6 +241,8 @@
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Alcune app registrano tramite un servizio condiviso di macOS, come fa Safari con `com.apple.WebKit.GPU`. Per ignorarne una, attiva qui quel servizio mentre l’app usa il microfono. Così vengono ignorate tutte le app che registrano tramite il servizio.";
 /* Apps that hold breaks. */
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Solo un’app con un’icona nel Dock può essere in primo piano. Un’app che non ce l’ha, come un’app della barra dei menu o il launcher Raycast, non rimanda mai le pause, anche se la aggiungi qui.";
+/* The last 7 days. */
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo non può sapere se hai riposato, quindi la cronologia indica solo come si è conclusa ogni pausa: è durata per intero, l’hai interrotta o posticipata, oppure l’ha conclusa la tua assenza, ad esempio perché hai bloccato lo schermo. Una pausa posticipata torna come pausa a sé. Se la prossima pausa è quella lunga, l’assenza può valere come pausa lunga.";
 
 
 /* The controls of the settings */
@@ -295,6 +304,25 @@
 "Commit" = "Commit";
 
 
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+/* The first two days in the list of the last 7 days. The others are named by their weekday. */
+"Today" = "Oggi";
+"Yesterday" = "Ieri";
+/* A day in the list without any. */
+"No breaks" = "Nessuna pausa";
+/* The button that clears the history, also in the question that it asks first. */
+"Clear History" = "Cancella cronologia";
+/* Asked before Keep a history of breaks turns off, which clears the history. */
+"Turn off the history and clear it?" = "Disattivare e cancellare la cronologia?";
+/* Asked before Clear History clears the history. */
+"Clear all history?" = "Cancellare tutta la cronologia?";
+/* Under both questions. */
+"Every break in it will be deleted from this Mac." = "Tutte le pause che contiene verranno eliminate da questo Mac.";
+/* The button that turns the history off and clears it. */
+"Turn Off" = "Disattiva";
+
+
 /* Other words that find a setting in a search of Settings */
 
 "Long break after" = "Pausa lunga dopo";
@@ -339,6 +367,10 @@
 "Hide" = "Nascondi";
 "About bradipo" = "Informazioni su bradipo";
 "GitHub" = "GitHub";
+/* Other names for the list of the last 7 days. */
+"Statistics" = "Statistiche";
+"Stats" = "Statistiche";
+"Log" = "Registro";
 
 
 /* Updates */

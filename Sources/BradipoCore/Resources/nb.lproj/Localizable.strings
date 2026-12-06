@@ -122,6 +122,7 @@
 "Automation" = "Automatisering";
 "Meetings" = "Møter";
 "Apps" = "Apper";
+"History" = "Historikk";
 "General" = "Generelt";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "En ignorert app kan bruke mikrofonen uten å utsette pauser. Unntaket gjelder ikke kameraet.";
 "Apps that hold breaks" = "Apper som utsetter pauser";
 "A break that comes due waits while one of them is in front." = "En planlagt pause venter mens en av dem er i forgrunnen.";
+"Keep a history of breaks" = "Lagre historikk over pauser";
+"Kept only on this Mac." = "Lagres bare på denne Macen.";
+"The last 7 days" = "De siste 7 dagene";
+"Clear all history" = "Tøm all historikk";
 "Launch at login" = "Åpne ved pålogging";
 "Show the countdown in the menu bar" = "Vis nedtellingen i menylinjen";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "Ellers vises dovendyret. Rett før en pause betyr minuttet før den starter.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Snarveien får en ordbok som inndata: `event` er `break-start` eller `break-end`, og `break` er `short` eller `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Noen apper tar opp lyd gjennom en delt macOS-tjeneste, slik Safari gjør gjennom `com.apple.WebKit.GPU`. For å ignorere en slik app slår du på tjenesten her mens appen bruker mikrofonen. Da ignoreres alle apper som tar opp gjennom tjenesten.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Bare en app med et symbol i Dock kan være i forgrunnen. En app uten symbol der, for eksempel en menylinjeapp eller appstarteren Raycast, utsetter aldri pauser, selv om du legger den til her.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo kan ikke vite om du har hvilt, så historikken viser bare hvordan hver pause sluttet: den varte hele tiden ut, du avsluttet eller utsatte den, eller den tok slutt mens du var borte, for eksempel fordi du låste skjermen. En utsatt pause kommer tilbake som en egen pause. Når den lange pausen er den neste, kan fraværet telle som den lange pausen.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "Aldri";
 "Check for Updates…" = "Se etter oppdateringer…";
 "Commit" = "Commit";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "I dag";
+"Yesterday" = "I går";
+"No breaks" = "Ingen pauser";
+"Clear History" = "Tøm historikk";
+"Turn off the history and clear it?" = "Vil du slå av historikken og tømme den?";
+"Clear all history?" = "Vil du tømme all historikk?";
+"Every break in it will be deleted from this Mac." = "Alle pausene i den slettes fra denne Macen.";
+"Turn Off" = "Slå av";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "Skjul";
 "About bradipo" = "Om bradipo";
 "GitHub" = "GitHub";
+"Statistics" = "Statistikk";
+"Stats" = "Stats";
+"Log" = "Logg";
 
 /* Updates */
 

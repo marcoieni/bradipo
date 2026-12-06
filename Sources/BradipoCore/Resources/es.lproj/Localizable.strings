@@ -122,6 +122,7 @@
 "Automation" = "Automatización";
 "Meetings" = "Reuniones";
 "Apps" = "Apps";
+"History" = "Historial";
 "General" = "General";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Las apps ignoradas pueden usar el micrófono sin aplazar las pausas. Esta excepción no se aplica a la cámara.";
 "Apps that hold breaks" = "Apps que aplazan las pausas";
 "A break that comes due waits while one of them is in front." = "La pausa pendiente espera mientras una de estas apps está en primer plano.";
+"Keep a history of breaks" = "Guardar un historial de pausas";
+"Kept only on this Mac." = "Solo se guarda en este Mac.";
+"The last 7 days" = "Los últimos 7 días";
+"Clear all history" = "Borrar todo el historial";
 "Launch at login" = "Abrir al iniciar sesión";
 "Show the countdown in the menu bar" = "Mostrar la cuenta atrás en la barra de menús";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "Si no se muestra, aparece el perezoso en su lugar. La cuenta atrás previa a la pausa aparece un minuto antes.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "El atajo recibe un diccionario como entrada: `event` es `break-start` o `break-end`, y `break` es `short` o `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Algunas apps graban a través de un servicio compartido de macOS, como hace Safari con `com.apple.WebKit.GPU`. Para ignorar una, activa aquí ese servicio mientras la app usa el micrófono. Así se ignoran todas las apps que graban a través del servicio.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Solo una app con icono en el Dock puede estar en primer plano. Una app que no lo tiene, como una app de la barra de menús o el lanzador Raycast, nunca aplaza las pausas, aunque la añadas aquí.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo no puede saber si has descansado, así que el historial solo indica cómo terminó cada pausa: llegó a su fin por sí sola, la finalizaste o la pospusiste, o terminó por tu ausencia, por ejemplo, al bloquear la pantalla. Una pausa pospuesta vuelve como una pausa independiente. Cuando la próxima pausa es la larga, la ausencia puede contar como pausa larga.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "Nunca";
 "Check for Updates…" = "Buscar actualizaciones…";
 "Commit" = "Commit";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "Hoy";
+"Yesterday" = "Ayer";
+"No breaks" = "Sin pausas";
+"Clear History" = "Borrar historial";
+"Turn off the history and clear it?" = "¿Desactivar y borrar el historial?";
+"Clear all history?" = "¿Borrar todo el historial?";
+"Every break in it will be deleted from this Mac." = "Se eliminarán de este Mac todas las pausas que contiene.";
+"Turn Off" = "Desactivar";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "Ocultar";
 "About bradipo" = "Acerca de bradipo";
 "GitHub" = "GitHub";
+"Statistics" = "Estadísticas";
+"Stats" = "Estadísticas";
+"Log" = "Registro";
 
 /* Updates */
 

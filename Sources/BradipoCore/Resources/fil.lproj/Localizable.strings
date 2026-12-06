@@ -122,6 +122,7 @@
 "Automation" = "Awtomasyon";
 "Meetings" = "Mga pulong";
 "Apps" = "Mga app";
+"History" = "Kasaysayan";
 "General" = "Pangkalahatan";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Magagamit ng mga app na ito ang mikropono nang hindi ipinagpapaliban ang pahinga. Hindi kasama sa pagbubukod ang camera.";
 "Apps that hold breaks" = "Mga app na nagpapaliban ng pahinga";
 "A break that comes due waits while one of them is in front." = "Maghihintay ang nakatakdang pahinga habang nasa harapan ang isa sa mga app na ito.";
+"Keep a history of breaks" = "Magtala ng kasaysayan ng mga pahinga";
+"Kept only on this Mac." = "Sa Mac na ito lang itinatago.";
+"The last 7 days" = "Nakalipas na 7 araw";
+"Clear all history" = "Burahin ang buong kasaysayan";
 "Launch at login" = "Buksan sa pag-log in";
 "Show the countdown in the menu bar" = "Ipakita ang natitirang oras sa menu bar";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "Kapag naka-off, ang sloth ang makikita. Ang “bago magpahinga” ay ang huling minuto bago ang pahinga.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Tumatanggap ang shortcut ng dictionary bilang input: `break-start` o `break-end` ang `event`, at `short` o `long` ang `break`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "May mga app na nagre-record sa pamamagitan ng shared na serbisyo ng macOS, gaya ng Safari sa pamamagitan ng `com.apple.WebKit.GPU`. Para hindi isaalang-alang ang ganitong app, i-on dito ang serbisyong iyon habang ginagamit ng app ang mikropono. Sa gayon, hindi isasaalang-alang ang lahat ng app na nagre-record sa pamamagitan ng serbisyong iyon.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Ang app lang na may icon sa Dock ang puwedeng nasa harapan. Hindi kailanman nagpapaliban ng pahinga ang app na walang icon doon, gaya ng app sa menu bar o ng launcher na Raycast, kahit idagdag mo ito rito.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "Hindi malalaman ng bradipo kung nakapagpahinga ka, kaya ang sinasabi lang ng kasaysayan ay kung paano natapos ang bawat pahinga: tumagal ito nang buong oras, tinapos mo o ipinagpaliban mo ito, o natapos ito dahil lumayo ka sa Mac, gaya ng kapag ni-lock mo ang screen. Bumabalik ang ipinagpalibang pahinga bilang hiwalay na pahinga. Kapag mahabang pahinga ang susunod, puwedeng ibilang ang paglayo mo sa Mac bilang mahabang pahinga.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "Hindi kailanman";
 "Check for Updates…" = "Maghanap ng update…";
 "Commit" = "Commit";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "Ngayong araw";
+"Yesterday" = "Kahapon";
+"No breaks" = "Walang naitalang pahinga";
+"Clear History" = "Burahin ang kasaysayan";
+"Turn off the history and clear it?" = "I-off at burahin ang kasaysayan?";
+"Clear all history?" = "Burahin ang buong kasaysayan?";
+"Every break in it will be deleted from this Mac." = "Mabubura sa Mac na ito ang bawat pahingang nakatala rito.";
+"Turn Off" = "I-off";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "Itago";
 "About bradipo" = "Tungkol sa bradipo";
 "GitHub" = "GitHub";
+"Statistics" = "Estadistika";
+"Stats" = "Stats";
+"Log" = "Talaan";
 
 /* Updates */
 

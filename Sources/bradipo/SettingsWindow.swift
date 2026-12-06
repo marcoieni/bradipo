@@ -11,6 +11,8 @@ struct SettingsHost {
     let ignoredApps: Binding<[String: String]>
     /// The apps that hold a due break while they're in front, as names by identifier.
     let appsHoldingBreaks: Binding<[String: String]>
+    /// The history of breaks, whose days the History section lists as they change.
+    let history: BreakHistoryStore
     /// Call after saving a change, so the timer and a break on screen pick it up.
     let apply: () -> Void
     let restoreDefaults: () -> Void

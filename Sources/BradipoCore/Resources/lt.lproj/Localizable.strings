@@ -122,6 +122,7 @@
 "Automation" = "Automatizavimas";
 "Meetings" = "Susitikimai";
 "Apps" = "Programos";
+"History" = "Istorija";
 "General" = "Bendrosios";
 
 /* The settings, and the line under some of them */
@@ -169,6 +170,10 @@
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Šios programos gali naudoti mikrofoną neatidėdamos pertraukų. Kamerai ši išimtis netaikoma.";
 "Apps that hold breaks" = "Pertraukas atidedančios programos";
 "A break that comes due waits while one of them is in front." = "Atėjus pertraukos laikui palaukiama, jei kuri nors iš šių programų yra pirmame plane.";
+"Keep a history of breaks" = "Saugoti pertraukų istoriją";
+"Kept only on this Mac." = "Saugoma tik šiame „Mac“.";
+"The last 7 days" = "Paskutinės 7 dienos";
+"Clear all history" = "Išvalyti visą istoriją";
 "Launch at login" = "Paleisti prisijungus";
 "Show the countdown in the menu bar" = "Meniu juostoje rodyti likusį laiką";
 "Without it, the sloth takes its place. Near a break means the minute before it." = "Išjungus vietoje laiko rodomas tinginys. „Prieš pertrauką“ reiškia paskutinę minutę iki jos.";
@@ -188,6 +193,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Sparčioji komanda kaip įvestį gauna žodyną: `event` yra `break-start` arba `break-end`, o `break` yra `short` arba `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Kai kurios programos įrašo per bendrą „macOS“ tarnybą, pavyzdžiui, „Safari“ – per `com.apple.WebKit.GPU`. Jei norite nepaisyti tokios programos, įjunkite čia šią tarnybą, kol programa naudoja mikrofoną. Tada nepaisoma visų programų, kurios įrašo per šią tarnybą.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Pirmame plane gali būti tik programa, turinti piktogramą „Dock“ juostoje. Programa be piktogramos, pavyzdžiui, meniu juostos programa arba paleidyklė „Raycast“, niekada neatideda pertraukų, net jei ją čia pridėsite.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "„bradipo“ negali žinoti, ar pailsėjote, todėl istorijoje rodoma tik tai, kaip baigėsi kiekviena pertrauka: ji truko visą nustatytą laiką, jūs ją baigėte ar atidėjote arba ji baigėsi jums pasitraukus nuo kompiuterio, pavyzdžiui, užrakinus ekraną. Atidėta pertrauka grįžta kaip atskira pertrauka. Kai kita pertrauka yra ilgoji, pasitraukimo laikas gali būti įskaitytas kaip ilgoji pertrauka.";
 
 /* The controls of the settings */
 
@@ -230,6 +236,18 @@
 "Never" = "Niekada";
 "Check for Updates…" = "Ieškoti naujinių…";
 "Commit" = "Kodo pakeitimas";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "Šiandien";
+"Yesterday" = "Vakar";
+"No breaks" = "Pertraukų nėra";
+"Clear History" = "Išvalyti istoriją";
+"Turn off the history and clear it?" = "Išjungti istoriją ir ją išvalyti?";
+"Clear all history?" = "Išvalyti visą istoriją?";
+"Every break in it will be deleted from this Mac." = "Visos joje esančios pertraukos bus ištrintos iš šio „Mac“.";
+"Turn Off" = "Išjungti";
 
 /* Other words that find a setting in a search of Settings */
 
@@ -274,6 +292,9 @@
 "Hide" = "Slėpti";
 "About bradipo" = "Apie „bradipo“";
 "GitHub" = "GitHub";
+"Statistics" = "Statistika";
+"Stats" = "Statistika";
+"Log" = "Žurnalas";
 
 /* Updates */
 
