@@ -86,3 +86,19 @@ private let english = Locale(identifier: "en")
     #expect(Setting.snoozeLengthNote(snoozeDuration: 600, workDuration: 300, in: Locale(identifier: "it"))
         == "L’intervallo di lavoro è più breve, quindi un posticipo dura al massimo 5 min.")
 }
+
+@Test func restoringDefaultsSaysItTurnsOffLaunchAtLoginWhenThatsAllItChanges() {
+    // Launch at login alone enables the button, and there are no settings saved to clear.
+    #expect(Setting.restoreDefaultsMessage(savedChanges: false, launchesAtLogin: true, in: english)
+        == "Launch at login will be turned off.")
+}
+
+@Test func restoringDefaultsSaysItClearsTheSettingsSavedWhileTheMacDoesntLaunchItAtLogin() {
+    #expect(Setting.restoreDefaultsMessage(savedChanges: true, launchesAtLogin: false, in: english)
+        == "Your custom schedules, break phrases, and automation choices will be cleared.")
+}
+
+@Test func restoringDefaultsSaysAllItDoes() {
+    #expect(Setting.restoreDefaultsMessage(savedChanges: true, launchesAtLogin: true, in: english)
+        == "Your custom schedules, break phrases, and automation choices will be cleared.\nLaunch at login will be turned off.")
+}

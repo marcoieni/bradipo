@@ -187,6 +187,7 @@
 "Restore Defaults" = "คืนค่าเริ่มต้น";
 "Restore all settings to their defaults?" = "ต้องการคืนการตั้งค่าทั้งหมดเป็นค่าเริ่มต้นหรือไม่";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "กำหนดการ ข้อความสำหรับการพัก และตัวเลือกการทำงานอัตโนมัติที่คุณกำหนดเองจะถูกล้าง";
+"Launch at login will be turned off." = "การเปิดเมื่อเข้าสู่ระบบจะถูกปิด";
 
 /* More about a setting, which the button after its title shows */
 

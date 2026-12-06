@@ -187,6 +187,7 @@
 "Restore Defaults" = "ಪೂರ್ವನಿಯೋಜಿತ ಮೌಲ್ಯಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಿ";
 "Restore all settings to their defaults?" = "ಎಲ್ಲ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಪೂರ್ವನಿಯೋಜಿತ ಮೌಲ್ಯಗಳಿಗೆ ಮರುಸ್ಥಾಪಿಸಬೇಕೇ?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "ನಿಮ್ಮ ಕಸ್ಟಮ್ ವೇಳಾಪಟ್ಟಿಗಳು, ವಿರಾಮದ ಸಂದೇಶಗಳು ಮತ್ತು ಸ್ವಯಂಚಾಲನೆಯ ಆಯ್ಕೆಗಳನ್ನು ತೆರವುಗೊಳಿಸಲಾಗುತ್ತದೆ.";
+"Launch at login will be turned off." = "ಲಾಗಿನ್ ಆದಾಗ ತೆರೆಯುವುದನ್ನು ಆಫ್ ಮಾಡಲಾಗುತ್ತದೆ.";
 
 /* More about a setting, which the button after its title shows */
 

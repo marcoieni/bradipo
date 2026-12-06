@@ -187,6 +187,7 @@
 "Restore Defaults" = "Відновити типові значення";
 "Restore all settings to their defaults?" = "Відновити типові значення всіх параметрів?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Ваші власні розклади, фрази для перерв і вибрані параметри автоматизації буде видалено.";
+"Launch at login will be turned off." = "Запуск при вході буде вимкнено.";
 
 /* More about a setting, which the button after its title shows */
 

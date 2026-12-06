@@ -204,6 +204,18 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         return String(bradipo: "The work interval is shorter, so a snooze lasts at most \(longest).", locale: locale)
     }
 
+    /// What Restore Defaults says it does, in the language of `locale`: it clears the settings saved, while there are
+    /// `savedChanges`, and turns off Launch at login, while it `launchesAtLogin`. Either one enables the button, so the
+    /// alert says only what restoring changes. Each sentence has a line of its own, so that no space comes between
+    /// them in a language that doesn't put one there, such as Japanese.
+    public static func restoreDefaultsMessage(savedChanges: Bool, launchesAtLogin: Bool,
+                                              in locale: Locale = .interface) -> String {
+        let settings = String(bradipo: "Your custom schedules, break phrases, and automation choices will be cleared.",
+                              locale: locale)
+        let login = String(bradipo: "Launch at login will be turned off.", locale: locale)
+        return [savedChanges ? settings : nil, launchesAtLogin ? login : nil].compactMap(\.self).joined(separator: "\n")
+    }
+
     /// More than the detail has room for, in the language of `locale`, which the button after the title shows: what
     /// someone needs to know to use the setting and can't find out by trying it, such as what a script is told. Few
     /// settings have any. It's inline Markdown, whose backticks mark code, such as the name of an environment variable.

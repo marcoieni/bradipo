@@ -187,6 +187,7 @@
 "Restore Defaults" = "डिफ़ॉल्ट बहाल करें";
 "Restore all settings to their defaults?" = "सभी सेटिंग को उनके डिफ़ॉल्ट मानों पर बहाल करें?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "आपके कस्टम शेड्यूल, ब्रेक के संदेश और ऑटोमेशन के लिए चुने गए विकल्प मिट जाएँगे।";
+"Launch at login will be turned off." = "लॉगिन पर खुलना बंद हो जाएगा।";
 
 /* More about a setting, which the button after its title shows */
 

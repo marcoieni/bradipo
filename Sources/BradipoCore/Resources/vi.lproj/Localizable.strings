@@ -187,6 +187,7 @@
 "Restore Defaults" = "Khôi phục mặc định";
 "Restore all settings to their defaults?" = "Khôi phục tất cả cài đặt về giá trị mặc định?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Lịch tùy chỉnh, thông điệp khi nghỉ và các lựa chọn tự động hóa của bạn sẽ bị xóa.";
+"Launch at login will be turned off." = "Mở khi đăng nhập sẽ bị tắt.";
 
 /* More about a setting, which the button after its title shows */
 

@@ -187,6 +187,7 @@
 "Restore Defaults" = "بازگرداندن پیش‌فرض‌ها";
 "Restore all settings to their defaults?" = "همهٔ تنظیمات به مقادیر پیش‌فرض برگردند؟";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "زمان‌بندی‌های سفارشی، عبارت‌های استراحت و گزینه‌های خودکارسازی شما پاک خواهند شد.";
+"Launch at login will be turned off." = "اجرا هنگام ورود خاموش می‌شود.";
 
 /* More about a setting, which the button after its title shows */
 

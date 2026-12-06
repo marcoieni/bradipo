@@ -187,6 +187,7 @@
 "Restore Defaults" = "Vrati zadane postavke";
 "Restore all settings to their defaults?" = "Vratiti sve postavke na zadane vrijednosti?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Vaši prilagođeni rasporedi, poruke za stanke i odabiri automatizacije bit će izbrisani.";
+"Launch at login will be turned off." = "Otvaranje pri prijavi bit će isključeno.";
 
 /* More about a setting, which the button after its title shows */
 

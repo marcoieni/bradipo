@@ -231,6 +231,8 @@
 "Restore Defaults" = "Restore Defaults";
 "Restore all settings to their defaults?" = "Restore all settings to their defaults?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Your custom schedules, break phrases, and automation choices will be cleared.";
+/* In the alert of Restore Defaults while Launch at login is on: alone, or on a line under the sentence above. */
+"Launch at login will be turned off." = "Launch at login will be turned off.";
 
 
 /* More about a setting, which the button after its title shows. It's inline Markdown: the words between backticks

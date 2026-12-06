@@ -187,6 +187,7 @@
 "Restore Defaults" = "Alapértékek visszaállítása";
 "Restore all settings to their defaults?" = "Visszaállítja az összes beállítást az alapértelmezett értékére?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Az egyéni időrendek, szünetüzenetek és automatizálási beállítások törlődnek.";
+"Launch at login will be turned off." = "A megnyitás bejelentkezéskor ki lesz kapcsolva.";
 
 /* More about a setting, which the button after its title shows */
 

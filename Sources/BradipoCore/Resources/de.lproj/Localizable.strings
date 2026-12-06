@@ -187,6 +187,7 @@
 "Restore Defaults" = "Standardwerte wiederherstellen";
 "Restore all settings to their defaults?" = "Alle Einstellungen auf ihre Standardwerte zurücksetzen?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Deine eigenen Zeitpläne, Pausensprüche und ausgewählten Automationen werden entfernt.";
+"Launch at login will be turned off." = "Das Öffnen bei der Anmeldung wird ausgeschaltet.";
 
 /* More about a setting, which the button after its title shows */
 

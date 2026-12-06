@@ -187,6 +187,7 @@
 "Restore Defaults" = "Herstel standaardwaarden";
 "Restore all settings to their defaults?" = "Alle instellingen terugzetten naar de standaardwaarden?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Je aangepaste roosters, pauzeteksten en automatiseringskeuzes worden gewist.";
+"Launch at login will be turned off." = "Openen bij inloggen wordt uitgezet.";
 
 /* More about a setting, which the button after its title shows */
 

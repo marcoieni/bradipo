@@ -187,6 +187,7 @@
 "Restore Defaults" = "Obnoviť predvolené hodnoty";
 "Restore all settings to their defaults?" = "Obnoviť predvolené hodnoty všetkých nastavení?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Vaše vlastné rozvrhy, texty prestávok a voľby automatizácie sa vymažú.";
+"Launch at login will be turned off." = "Spúšťanie pri prihlásení sa vypne.";
 
 /* More about a setting, which the button after its title shows */
 

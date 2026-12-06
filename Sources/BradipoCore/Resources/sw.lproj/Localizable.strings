@@ -187,6 +187,7 @@
 "Restore Defaults" = "Rejesha mipangilio chaguomsingi";
 "Restore all settings to their defaults?" = "Ungependa kurejesha mipangilio yote kwenye thamani zake chaguomsingi?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Ratiba zako maalum, ujumbe wa mapumziko na chaguo zako za uendeshaji otomatiki zitafutwa.";
+"Launch at login will be turned off." = "Kufungua unapoingia kutazimwa.";
 
 /* More about a setting, which the button after its title shows */
 

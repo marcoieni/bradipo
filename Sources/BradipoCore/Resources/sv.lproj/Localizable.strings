@@ -187,6 +187,7 @@
 "Restore Defaults" = "Återställ förval";
 "Restore all settings to their defaults?" = "Vill du återställa alla inställningar till förvalda värden?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Dina anpassade scheman, paustexter och val för automatisering tas bort.";
+"Launch at login will be turned off." = "Öppning vid inloggning stängs av.";
 
 /* More about a setting, which the button after its title shows */
 

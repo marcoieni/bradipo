@@ -187,6 +187,7 @@
 "Restore Defaults" = "Επαναφορά προεπιλογών";
 "Restore all settings to their defaults?" = "Να επανέλθουν όλες οι ρυθμίσεις στις προεπιλεγμένες τιμές τους;";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Τα προσαρμοσμένα προγράμματα, οι φράσεις διαλειμμάτων και οι επιλογές αυτοματισμών σας θα διαγραφούν.";
+"Launch at login will be turned off." = "Το άνοιγμα κατά την είσοδο θα απενεργοποιηθεί.";
 
 /* More about a setting, which the button after its title shows */
 

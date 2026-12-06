@@ -187,6 +187,7 @@
 "Restore Defaults" = "Atkurti numatytąsias reikšmes";
 "Restore all settings to their defaults?" = "Atkurti visų nuostatų numatytąsias reikšmes?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Jūsų pasirinktiniai tvarkaraščiai, pertraukų žinutės ir automatizavimo parinktys bus išvalyti.";
+"Launch at login will be turned off." = "Paleidimas prisijungus bus išjungtas.";
 
 /* More about a setting, which the button after its title shows */
 

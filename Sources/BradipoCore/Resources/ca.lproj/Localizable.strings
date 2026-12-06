@@ -187,6 +187,7 @@
 "Restore Defaults" = "Recupera els valors per omissió";
 "Restore all settings to their defaults?" = "Vols restablir tota la configuració als valors per omissió?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "S’esborraran els horaris personalitzats, les frases de les pauses i les opcions d’automatització que hagis triat.";
+"Launch at login will be turned off." = "L’obertura en iniciar la sessió es desactivarà.";
 
 /* More about a setting, which the button after its title shows */
 

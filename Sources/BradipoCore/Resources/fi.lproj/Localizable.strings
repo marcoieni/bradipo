@@ -187,6 +187,7 @@
 "Restore Defaults" = "Palauta oletukset";
 "Restore all settings to their defaults?" = "Palautetaanko kaikkien asetusten oletusarvot?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Omat aikataulusi, taukotekstisi ja automaatiovalintasi poistetaan.";
+"Launch at login will be turned off." = "Avaus sisäänkirjautuessa poistetaan käytöstä.";
 
 /* More about a setting, which the button after its title shows */
 

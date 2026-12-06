@@ -187,6 +187,7 @@
 "Restore Defaults" = "డిఫాల్ట్‌లను పునరుద్ధరించు";
 "Restore all settings to their defaults?" = "అన్ని సెట్టింగ్‌లను వాటి డిఫాల్ట్ విలువలకు మార్చాలా?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "మీ అనుకూల షెడ్యూల్‌లు, విరామ వాక్యాలు మరియు ఆటోమేషన్ కోసం మీరు ఎంచుకున్న ఎంపికలు తీసివేయబడతాయి.";
+"Launch at login will be turned off." = "లాగిన్ అయినప్పుడు తెరవడం ఆఫ్ అవుతుంది.";
 
 /* More about a setting, which the button after its title shows */
 

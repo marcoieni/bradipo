@@ -1436,7 +1436,8 @@ private struct RestoreDefaults: View {
                     Button(String(bradipo: "Cancel"), role: .cancel) {}
                     Button(String(bradipo: "Restore Defaults"), role: .destructive, action: host.restoreDefaults)
                 } message: {
-                    Text(String(bradipo: "Your custom schedules, break phrases, and automation choices will be cleared."))
+                    Text(Setting.restoreDefaultsMessage(savedChanges: hasSavedChanges,
+                                                        launchesAtLogin: host.login.isRegistered))
                 }
         } label: {
             RowLabel(.restoreDefaults)

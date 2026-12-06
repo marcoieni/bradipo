@@ -187,6 +187,7 @@
 "Restore Defaults" = "ডিফল্টে ফেরান";
 "Restore all settings to their defaults?" = "সব সেটিংস ডিফল্ট অবস্থায় ফেরাবেন?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "আপনার নিজস্ব সময়সূচি, বিরতির বার্তা এবং স্বয়ংক্রিয় কাজের পছন্দগুলি মুছে যাবে।";
+"Launch at login will be turned off." = "লগইনের সময় চালু হওয়া বন্ধ হয়ে যাবে।";
 
 /* More about a setting, which the button after its title shows */
 

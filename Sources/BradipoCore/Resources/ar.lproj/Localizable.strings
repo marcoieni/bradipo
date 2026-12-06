@@ -187,6 +187,7 @@
 "Restore Defaults" = "استعادة الإعدادات الافتراضية";
 "Restore all settings to their defaults?" = "هل تريد استعادة القيم الافتراضية لجميع الإعدادات؟";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "ستُمسح جداولك المخصصة وعبارات الاستراحة وخيارات الأتمتة.";
+"Launch at login will be turned off." = "سيُوقف خيار التشغيل عند تسجيل الدخول.";
 
 /* More about a setting, which the button after its title shows */
 

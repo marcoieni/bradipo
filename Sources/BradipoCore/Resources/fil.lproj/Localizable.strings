@@ -187,6 +187,7 @@
 "Restore Defaults" = "Ibalik sa Default";
 "Restore all settings to their defaults?" = "Ibalik sa default ang lahat ng setting?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Maaalis ang iyong mga pasadyang iskedyul, mensahe sa pahinga, at mga pinili para sa awtomasyon.";
+"Launch at login will be turned off." = "Io-off ang pagbukas sa pag-log in.";
 
 /* More about a setting, which the button after its title shows */
 

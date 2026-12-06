@@ -187,6 +187,7 @@
 "Restore Defaults" = "Възстанови по подразбиране";
 "Restore all settings to their defaults?" = "Да се възстановят ли стойностите по подразбиране на всички настройки?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Персонализираните ви графици, послания за почивки и настройки за автоматизация ще бъдат изчистени.";
+"Launch at login will be turned off." = "Стартирането при влизане ще бъде изключено.";
 
 /* More about a setting, which the button after its title shows */
 

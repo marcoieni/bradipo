@@ -187,6 +187,7 @@
 "Restore Defaults" = "Gjenopprett standardinnstillinger";
 "Restore all settings to their defaults?" = "Vil du gjenopprette standardverdiene for alle innstillinger?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Dine tilpassede tidsplaner, pausetekster og valg for automatisering blir fjernet.";
+"Launch at login will be turned off." = "Åpning ved pålogging blir slått av.";
 
 /* More about a setting, which the button after its title shows */
 

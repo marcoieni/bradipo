@@ -187,6 +187,7 @@
 "Restore Defaults" = "Saptanmışları Geri Yükle";
 "Restore all settings to their defaults?" = "Tüm ayarlar saptanmış değerlerine geri yüklensin mi?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Özel zamanlamalarınız, mola iletileriniz ve otomasyon seçimleriniz silinecek.";
+"Launch at login will be turned off." = "Oturum açıldığında başlatma kapatılacak.";
 
 /* More about a setting, which the button after its title shows */
 

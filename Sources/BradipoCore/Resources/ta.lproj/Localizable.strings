@@ -187,6 +187,7 @@
 "Restore Defaults" = "இயல்புநிலைகளை மீட்டெடு";
 "Restore all settings to their defaults?" = "எல்லா அமைப்புகளையும் அவற்றின் இயல்புநிலைக்கு மீட்டமைக்கவா?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "உங்கள் தனிப்பயன் அட்டவணைகள், இடைவேளைச் செய்திகள் மற்றும் தானியக்கத் தேர்வுகள் அழிக்கப்படும்.";
+"Launch at login will be turned off." = "உள்நுழையும்போது திறப்பது அணைக்கப்படும்.";
 
 /* More about a setting, which the button after its title shows */
 

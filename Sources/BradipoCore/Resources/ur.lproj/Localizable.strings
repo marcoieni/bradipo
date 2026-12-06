@@ -187,6 +187,7 @@
 "Restore Defaults" = "طے شدہ ترتیبات بحال کریں";
 "Restore all settings to their defaults?" = "کیا تمام ترتیبات کو ان کی طے شدہ حالت میں بحال کرنا ہے؟";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "آپ کے حسبِ ضرورت شیڈول، وقفوں کے جملے اور خودکاری کے لیے منتخب کردہ اختیارات صاف ہو جائیں گے۔";
+"Launch at login will be turned off." = "لاگ اِن پر کھلنا بند ہو جائے گا۔";
 
 /* More about a setting, which the button after its title shows */
 

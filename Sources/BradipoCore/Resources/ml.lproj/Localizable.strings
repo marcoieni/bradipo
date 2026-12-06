@@ -187,6 +187,7 @@
 "Restore Defaults" = "സ്ഥിരമൂല്യങ്ങൾ പുനഃസ്ഥാപിക്കുക";
 "Restore all settings to their defaults?" = "എല്ലാ ക്രമീകരണങ്ങളും സ്ഥിരമൂല്യങ്ങളിലേക്ക് തിരികെ കൊണ്ടുവരണോ?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "നിങ്ങളുടെ ഇഷ്ടാനുസൃത സമയക്രമങ്ങളും ഇടവേളയിലെ വാക്യങ്ങളും ഓട്ടോമേഷൻ തിരഞ്ഞെടുപ്പുകളും മായ്ക്കപ്പെടും.";
+"Launch at login will be turned off." = "ലോഗിൻ ചെയ്യുമ്പോൾ തുറക്കുന്നത് ഓഫാകും.";
 
 /* More about a setting, which the button after its title shows */
 
