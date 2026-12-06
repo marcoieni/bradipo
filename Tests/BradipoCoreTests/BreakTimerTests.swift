@@ -2077,6 +2077,17 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     #expect(timer.tick(at: 301, activity: .active) == .started)
 }
 
+@Test func lengtheningTheWorkIntervalBringsBackTheSnoozeLengthSet() {
+    var timer = BreakTimer(workDuration: 1200, breakDuration: 10, snoozeDuration: 600, now: 0)
+    timer.configure(workDuration: 300, breakDuration: 10, at: 1)
+    // A 5-minute work interval holds a snooze to 5 minutes, but the 10 set stay set.
+    #expect(timer.snoozeLength == 300)
+    #expect(timer.snoozeDuration == 600)
+    // So a long enough work interval lets a snooze last them all again, without setting them anew.
+    timer.configure(workDuration: 1200, breakDuration: 10, at: 2)
+    #expect(timer.snoozeLength == 600)
+}
+
 @Test func theCountdownKeepsTheWidthOfTheWorkIntervalDuringASnooze() {
     var timer = BreakTimer(workDuration: 600, breakDuration: 20, snoozeDuration: 20, now: 0)
     #expect(timer.formattedRemainingTime == "10:00")

@@ -134,7 +134,8 @@
 "Long break length" = "നീണ്ട ഇടവേളയുടെ ദൈർഘ്യം";
 "Short breaks before a long break" = "നീണ്ട ഇടവേളയ്ക്കു മുമ്പുള്ള ചെറിയ ഇടവേളകളുടെ എണ്ണം";
 "Snooze length" = "മാറ്റിവയ്ക്കുന്ന ദൈർഘ്യം";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "മാറ്റിവച്ച ഇടവേള എണ്ണത്തിൽ ഉൾപ്പെടില്ല. ഈ സമയം കഴിഞ്ഞാൽ അതേ തരത്തിലുള്ള ഇടവേള വരും.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "മാറ്റിവച്ച ഇടവേള നീണ്ട ഇടവേളയ്ക്കു മുമ്പുള്ള എണ്ണത്തിൽ ഉൾപ്പെടില്ല. ഇത്രയും സമയം കഴിഞ്ഞാൽ അതേ തരത്തിലുള്ള ഇടവേള വീണ്ടും വരും.";
+"The work interval is shorter, so a snooze lasts %@." = "ജോലി സമയം ഇതിലും കുറവായതിനാൽ ഇടവേള %@ മാത്രമേ മാറ്റിവയ്ക്കൂ.";
 "Remind only during working hours" = "ജോലിസമയത്ത് മാത്രം ഓർമ്മപ്പെടുത്തുക";
 "Outside them, no break comes due, and the countdown waits at its full length." = "മറ്റു സമയങ്ങളിൽ ഇടവേളകൾ തുടങ്ങില്ല. ടൈമർ മുഴുവൻ സമയവും ബാക്കിയുള്ള നിലയിൽ കാത്തിരിക്കും.";
 "Days and hours" = "ദിവസങ്ങളും സമയവും";

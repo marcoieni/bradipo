@@ -27,8 +27,7 @@ struct SettingRow: View {
         case .longBreakFrequency:
             DependentRow(on: DefaultsKey.longBreaksEnabled) { ShortBreakCount(apply: host.apply) }
         case .snoozeLength:
-            DurationPicker(setting: setting, key: DefaultsKey.snoozeSeconds,
-                           presets: BreakTimer.snoozePresets.map { Int($0) }, apply: host.apply)
+            SnoozeLength(apply: host.apply)
         case .workingHoursOnly:
             SavedToggle(setting: setting, key: DefaultsKey.workingHoursOnly, apply: host.apply)
         case .workingHours:
@@ -605,6 +604,8 @@ private struct DurationPicker: View {
     private static let custom = -1
     let setting: Setting
     let presets: [Int]
+    /// Replaces the catalog's detail, as `RowLabel`'s does, except while the row says what to enter.
+    let detail: String?
     let apply: () -> Void
     @AppStorage private var saved: Int
     /// Shows the fields from choosing Custom until Return or leaving them saves the length in them. Choosing a preset
@@ -622,9 +623,10 @@ private struct DurationPicker: View {
 
     private enum Field { case minutes, seconds }
 
-    init(setting: Setting, key: String, presets: [Int], apply: @escaping () -> Void) {
+    init(setting: Setting, key: String, presets: [Int], detail: String? = nil, apply: @escaping () -> Void) {
         self.setting = setting
         self.presets = presets
+        self.detail = detail
         self.apply = apply
         _saved = AppStorage(wrappedValue: 0, key)
     }
@@ -662,7 +664,7 @@ private struct DurationPicker: View {
                 if isEditing { ClickOutside(perform: commit).accessibilityHidden(true) }
             }
         } label: {
-            RowLabel(setting, detail: isEditing && rejected == draft ? draft.problem : nil)
+            RowLabel(setting, detail: isEditing && rejected == draft ? draft.problem : detail)
         }
         // Moving between the two fields keeps editing the same length, so only leaving both saves it.
         .onChange(of: focus) {
@@ -737,6 +739,23 @@ private struct DurationPicker: View {
         guard value != seconds else { return }
         saved = value
         apply()
+    }
+}
+
+/// The snooze length's pop-up, whose detail also says how long a snooze lasts while the work interval is shorter than
+/// the length set. The pop-up keeps showing the length set, which stays saved for when the work interval is long enough
+/// again.
+private struct SnoozeLength: View {
+    let apply: () -> Void
+    @AppStorage(DefaultsKey.snoozeSeconds) private var snooze = 0
+    @AppStorage(DefaultsKey.workSeconds) private var work = 0
+
+    var body: some View {
+        DurationPicker(setting: .snoozeLength, key: DefaultsKey.snoozeSeconds,
+                       presets: BreakTimer.snoozePresets.map { Int($0) },
+                       detail: Setting.snoozeLengthDetail(snoozeDuration: TimeInterval(ScheduleLimits.seconds(snooze)),
+                                                          workDuration: TimeInterval(ScheduleLimits.seconds(work))),
+                       apply: apply)
     }
 }
 

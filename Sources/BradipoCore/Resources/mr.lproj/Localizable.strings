@@ -134,7 +134,8 @@
 "Long break length" = "मोठ्या विश्रांतीचा कालावधी";
 "Short breaks before a long break" = "मोठ्या विश्रांतीपूर्वी लहान विश्रांतींची संख्या";
 "Snooze length" = "पुढे ढकलण्याचा कालावधी";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "पुढे ढकललेली विश्रांती मोजली जात नाही. हा कालावधी संपल्यावर त्याच प्रकारची विश्रांती येते.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "पुढे ढकललेली विश्रांती मोठ्या विश्रांतीपूर्वीच्या मोजणीत धरली जात नाही. इतक्या वेळानंतर त्याच प्रकारची विश्रांती पुन्हा येते.";
+"The work interval is shorter, so a snooze lasts %@." = "कामाचा कालावधी यापेक्षा कमी आहे, म्हणून विश्रांती फक्त %@ पुढे ढकलली जाते.";
 "Remind only during working hours" = "फक्त कामाच्या वेळेत आठवण द्या";
 "Outside them, no break comes due, and the countdown waits at its full length." = "इतर वेळी विश्रांती सुरू होत नाही आणि उलटगणती पूर्ण कालावधीवर थांबलेली असते.";
 "Days and hours" = "दिवस आणि वेळा";

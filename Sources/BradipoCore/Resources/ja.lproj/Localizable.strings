@@ -134,7 +134,8 @@
 "Long break length" = "長い休憩の長さ";
 "Short breaks before a long break" = "長い休憩までの短い休憩の回数";
 "Snooze length" = "延期する時間";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "延期した休憩は回数に含まれません。指定した時間が経つと同じ種類の休憩が始まります。";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "延期した休憩は、長い休憩までの回数に含まれません。この時間が経つと、同じ種類の休憩がまた始まります。";
+"The work interval is shorter, so a snooze lasts %@." = "作業時間が延期する時間より短いため、延期は%@になります。";
 "Remind only during working hours" = "勤務時間内のみ通知";
 "Outside them, no break comes due, and the countdown waits at its full length." = "勤務時間外は休憩が入らず、タイマーは作業時間の初期値で待機します。";
 "Days and hours" = "曜日と時間帯";

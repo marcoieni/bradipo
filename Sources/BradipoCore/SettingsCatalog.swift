@@ -151,8 +151,10 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     public func detail(in locale: Locale = .interface) -> String? {
         let detail: String.LocalizationValue? = switch self {
         case .longBreaks: "Turn off to take only short breaks."
+        // The break that comes back counts toward the long break as any other does. A snooze can last less than the
+        // length set, which `snoozeLengthDetail` adds.
         case .snoozeLength:
-            "Snoozing a break doesn't count it. A break of the same kind comes after the snooze length."
+            "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long."
         case .workingHoursOnly: "Outside them, no break comes due, and the countdown waits at its full length."
         case .showBanner: "Without it, a break shows only the border glow."
         case .bannerPlacement: "Drag the banner during a break to move or resize it."
@@ -176,6 +178,21 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         default: nil
         }
         return detail.map { String(bradipo: $0, locale: locale) }
+    }
+
+    /// The snooze row's detail, in the language of `locale`, for the snooze length and the work interval saved. While
+    /// the work interval is shorter, a line under the catalog's detail says how long a snooze lasts then, as
+    /// `BreakTimer.snoozeLength(for:workDuration:)` has it: the row's pop-up still shows the length set, which the
+    /// banner and the menu don't offer then. It's the length that the menu says the break is back in.
+    public static func snoozeLengthDetail(snoozeDuration: TimeInterval, workDuration: TimeInterval,
+                                          in locale: Locale = .interface) -> String? {
+        let detail = Setting.snoozeLength.detail(in: locale)
+        let length = BreakTimer.snoozeLength(for: snoozeDuration, workDuration: workDuration)
+        guard length < snoozeDuration else { return detail }
+        let shorter = String(
+            bradipo: "The work interval is shorter, so a snooze lasts \(DurationDraft.title(Int(length), in: locale)).",
+            locale: locale)
+        return [detail, shorter].compactMap(\.self).joined(separator: "\n")
     }
 
     /// More than the detail has room for, in the language of `locale`, which the button after the title shows: what

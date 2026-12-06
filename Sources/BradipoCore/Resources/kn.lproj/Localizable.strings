@@ -134,7 +134,8 @@
 "Long break length" = "ದೀರ್ಘ ವಿರಾಮದ ಅವಧಿ";
 "Short breaks before a long break" = "ದೀರ್ಘ ವಿರಾಮಕ್ಕೂ ಮುಂಚಿನ ಸಣ್ಣ ವಿರಾಮಗಳ ಸಂಖ್ಯೆ";
 "Snooze length" = "ಮುಂದೂಡುವ ಅವಧಿ";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "ಮುಂದೂಡಿದ ವಿರಾಮವನ್ನು ಎಣಿಸಲಾಗುವುದಿಲ್ಲ. ಈ ಅವಧಿ ಕಳೆದಾಗ ಅದೇ ರೀತಿಯ ವಿರಾಮ ಬರುತ್ತದೆ.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "ಮುಂದೂಡಿದ ವಿರಾಮವನ್ನು ದೀರ್ಘ ವಿರಾಮದ ಮುಂಚಿನ ಎಣಿಕೆಗೆ ಸೇರಿಸಲಾಗುವುದಿಲ್ಲ. ಇಷ್ಟು ಸಮಯದ ನಂತರ ಅದೇ ರೀತಿಯ ವಿರಾಮ ಮತ್ತೆ ಬರುತ್ತದೆ.";
+"The work interval is shorter, so a snooze lasts %@." = "ಕೆಲಸದ ಅವಧಿ ಇದಕ್ಕಿಂತ ಕಡಿಮೆ ಇರುವುದರಿಂದ, ವಿರಾಮವನ್ನು %@ ಮಾತ್ರ ಮುಂದೂಡಲಾಗುತ್ತದೆ.";
 "Remind only during working hours" = "ಕೆಲಸದ ಸಮಯದಲ್ಲಿ ಮಾತ್ರ ನೆನಪಿಸಿ";
 "Outside them, no break comes due, and the countdown waits at its full length." = "ಉಳಿದ ಸಮಯದಲ್ಲಿ ವಿರಾಮಗಳು ಬರುವುದಿಲ್ಲ. ಟೈಮರ್ ಪೂರ್ಣ ಅವಧಿಯಲ್ಲೇ ನಿಂತಿರುತ್ತದೆ.";
 "Days and hours" = "ದಿನಗಳು ಮತ್ತು ಸಮಯ";

@@ -134,7 +134,8 @@
 "Long break length" = "Tempoh rehat panjang";
 "Short breaks before a long break" = "Bilangan rehat pendek sebelum rehat panjang";
 "Snooze length" = "Tempoh tangguh";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Rehat yang ditangguhkan tidak dikira. Selepas tempoh tangguh, rehat daripada jenis yang sama akan bermula.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Rehat yang ditangguhkan tidak dikira ke arah rehat panjang. Selepas tempoh ini, rehat daripada jenis yang sama akan kembali.";
+"The work interval is shorter, so a snooze lasts %@." = "Sesi kerja lebih singkat, jadi rehat ditangguhkan selama %@ sahaja.";
 "Remind only during working hours" = "Ingatkan hanya semasa waktu kerja";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Di luar waktu kerja, tiada rehat dijadualkan dan kira detik menunggu pada tempoh penuh.";
 "Days and hours" = "Hari dan waktu";

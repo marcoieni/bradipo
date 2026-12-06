@@ -173,7 +173,9 @@
 "Long break length" = "Long break length";
 "Short breaks before a long break" = "Short breaks before a long break";
 "Snooze length" = "Snooze length";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Snoozing a break doesn't count it. A break of the same kind comes after the snooze length.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long.";
+/* Under the snooze length while the work interval is shorter: how long a snooze lasts then, such as "5 min". */
+"The work interval is shorter, so a snooze lasts %@." = "The work interval is shorter, so a snooze lasts %@.";
 "Remind only during working hours" = "Remind only during working hours";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Outside them, no break comes due, and the countdown waits at its full length.";
 "Days and hours" = "Days and hours";

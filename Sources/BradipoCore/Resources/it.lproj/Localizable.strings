@@ -172,7 +172,9 @@
 "Long break length" = "Durata della pausa lunga";
 "Short breaks before a long break" = "Pause brevi prima di una pausa lunga";
 "Snooze length" = "Durata del posticipo";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Una pausa posticipata non conta. Ne arriva una dello stesso tipo dopo la durata del posticipo.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Una pausa posticipata non conta ai fini della pausa lunga. Dopo questo tempo ne torna una dello stesso tipo.";
+/* Under the snooze length while the work interval is shorter: how long a snooze lasts then, such as "5 min". */
+"The work interval is shorter, so a snooze lasts %@." = "L’intervallo di lavoro è più breve, quindi il posticipo dura %@.";
 "Remind only during working hours" = "Promemoria solo durante l’orario di lavoro";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Fuori orario non arriva nessuna pausa e il conto alla rovescia resta fermo alla durata intera.";
 "Days and hours" = "Giorni e orari";

@@ -134,7 +134,8 @@
 "Long break length" = "Trajanje dolgega odmora";
 "Short breaks before a long break" = "Število kratkih odmorov pred dolgim";
 "Snooze length" = "Trajanje odloga";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Preložen odmor se ne šteje. Po izteku odloga sledi enaka vrsta odmora.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Preložen odmor se ne šteje med odmore pred dolgim odmorom. Po tem času se vrne enaka vrsta odmora.";
+"The work interval is shorter, so a snooze lasts %@." = "Delovni interval je krajši, zato odlog traja %@.";
 "Remind only during working hours" = "Opomni samo med delovnim časom";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Zunaj delovnega časa ni novih odmorov, odštevanje pa čaka s celotnim intervalom pred seboj.";
 "Days and hours" = "Dnevi in ure";

@@ -134,7 +134,8 @@
 "Long break length" = "લાંબા વિરામનો સમયગાળો";
 "Short breaks before a long break" = "લાંબા વિરામ પહેલાં ટૂંકા વિરામની સંખ્યા";
 "Snooze length" = "મુલતવી રાખવાનો સમયગાળો";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "મુલતવી રાખેલો વિરામ ગણાતો નથી. આ સમયગાળો પૂરો થતાં એ જ પ્રકારનો વિરામ આવે છે.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "મુલતવી રાખેલો વિરામ લાંબા વિરામ પહેલાંની ગણતરીમાં ગણાતો નથી. આટલા સમય પછી એ જ પ્રકારનો વિરામ પાછો આવે છે.";
+"The work interval is shorter, so a snooze lasts %@." = "કામનો સમયગાળો ટૂંકો છે, તેથી વિરામ %@ માટે જ મુલતવી રહે છે.";
 "Remind only during working hours" = "ફક્ત કામના સમયે યાદ અપાવો";
 "Outside them, no break comes due, and the countdown waits at its full length." = "બીજા સમયે કોઈ વિરામ આવતો નથી અને ટાઇમર તેના પૂરા સમયગાળા પર થોભેલું રહે છે.";
 "Days and hours" = "દિવસો અને સમય";

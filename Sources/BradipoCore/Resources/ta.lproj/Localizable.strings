@@ -134,7 +134,8 @@
 "Long break length" = "நீண்ட இடைவேளையின் நீளம்";
 "Short breaks before a long break" = "நீண்ட இடைவேளைக்கு முன் சிறிய இடைவேளைகள்";
 "Snooze length" = "ஒத்திவைக்கும் காலம்";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "ஒத்திவைத்த இடைவேளை கணக்கில் சேராது. தேர்ந்தெடுத்த நேரத்திற்குப் பிறகு அதே வகை இடைவேளை வரும்.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "ஒத்திவைத்த இடைவேளை நீண்ட இடைவேளைக்கு முந்தைய கணக்கில் சேராது. இவ்வளவு நேரம் கழித்து அதே வகை இடைவேளை மீண்டும் வரும்.";
+"The work interval is shorter, so a snooze lasts %@." = "வேலை நேரம் இதைவிடக் குறைவு என்பதால், இடைவேளை %@ மட்டுமே ஒத்திவைக்கப்படும்.";
 "Remind only during working hours" = "வேலை நேரத்தில் மட்டும் நினைவூட்டு";
 "Outside them, no break comes due, and the countdown waits at its full length." = "வேலை நேரத்திற்கு வெளியே இடைவேளை வராது. டைமர் தனது தொடக்க நேரத்திலேயே காத்திருக்கும்.";
 "Days and hours" = "நாட்களும் நேரங்களும்";

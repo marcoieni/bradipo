@@ -134,7 +134,8 @@
 "Long break length" = "Duur van lange pauzes";
 "Short breaks before a long break" = "Korte pauzes vóór een lange pauze";
 "Snooze length" = "Uitstelduur";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Een uitgestelde pauze telt niet mee. Na de ingestelde tijd volgt een pauze van dezelfde soort.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Een uitgestelde pauze telt niet mee voor de lange pauze. Na zo lang komt er een pauze van dezelfde soort terug.";
+"The work interval is shorter, so a snooze lasts %@." = "Het werkinterval is korter, dus het uitstel duurt %@.";
 "Remind only during working hours" = "Herinner alleen tijdens werktijden";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Buiten werktijd zijn er geen geplande pauzes en blijft de timer op de volledige duur staan.";
 "Days and hours" = "Dagen en tijden";
