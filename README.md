@@ -24,12 +24,12 @@ Change any of it in **Settings…** in the menu, where each row says what it doe
 
 ### Short break
 
-<img src="docs/screenshots/break.png" alt="The break banner reads “Look into the distance and blink slowly” with 1:49 remaining. A glow runs along the bottom of the screen." width="562">
+<img src="docs/screenshots/break.png" alt="The break banner reads “Look into the distance and blink slowly” with 1:49 remaining. A glow runs along the bottom of the screen." width="580">
 
 ### Menu bar
 
-<img src="docs/screenshots/menu-bar.png#gh-light-mode-only" alt="The sloth’s menu shows time until the next break and options to pause reminders, take a short or long break, restart the timer, or open Settings." width="296">
-<img src="docs/screenshots/menu-bar-dark.png#gh-dark-mode-only" alt="The sloth’s menu shows time until the next break and options to pause reminders, take a short or long break, restart the timer, or open Settings." width="296">
+<img src="docs/screenshots/menu-bar.png#gh-light-mode-only" alt="The sloth’s menu shows the time until the next break, with buttons to add or remove a minute, pause reminders, or restart the timer, and options to take a short or long break or open Settings." width="296">
+<img src="docs/screenshots/menu-bar-dark.png#gh-dark-mode-only" alt="The sloth’s menu shows the time until the next break, with buttons to add or remove a minute, pause reminders, or restart the timer, and options to take a short or long break or open Settings." width="296">
 
 ### Settings
 
