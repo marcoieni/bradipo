@@ -235,7 +235,11 @@
 "Restore Defaults" = "Restore Defaults";
 "Restore all settings to their defaults?" = "Restore all settings to their defaults?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Your custom schedules, break phrases, and automation choices will be cleared.";
-/* In the alert of Restore Defaults while Launch at login is on: alone, or on a line under the sentence above. */
+/* In the alert of Restore Defaults while Keep a history of breaks is off: alone, or on a line under the sentence
+   above. Turned on again, the history records the breaks to come: those that turning it off cleared don't come
+   back. */
+"The history will be turned on again." = "The history will be turned on again.";
+/* In the alert of Restore Defaults while Launch at login is on: alone, or on a line under the sentences above. */
 "Launch at login will be turned off." = "Launch at login will be turned off.";
 
 

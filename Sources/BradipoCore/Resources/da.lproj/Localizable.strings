@@ -189,6 +189,7 @@
 "Restore Defaults" = "Gendan standardindstillinger";
 "Restore all settings to their defaults?" = "Vil du gendanne standardværdierne for alle indstillinger?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Dine tilpassede tidsplaner, pausetekster og valg af automatisering fjernes.";
+"The history will be turned on again." = "Lagring af historik over pauser slås til igen.";
 "Launch at login will be turned off." = "Åbning ved login slås fra.";
 
 /* More about a setting, which the button after its title shows */

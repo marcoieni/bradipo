@@ -90,11 +90,13 @@ enum DefaultsKey {
         for kind in [BreakKind.short, .long] { forgetDefaultPhrases(for: kind, in: defaults, domain: domain) }
     }
 
-    @MainActor static func hasCustomSettings(in defaults: UserDefaults = .standard,
-                                            domain: String = kCFPreferencesCurrentApplication as String) -> Bool {
+    /// The keys of the settings that restoring changes, and of the banner placements saved. Any of them enables
+    /// Restore Defaults.
+    @MainActor static func customSettings(in defaults: UserDefaults = .standard,
+                                          domain: String = kCFPreferencesCurrentApplication as String) -> Set<String> {
         // Restore only removes values saved by this app. Launch arguments and other domains survive it.
         let saved = defaults.persistentDomain(forName: domain) ?? [:]
-        return saved.contains { key, stored in
+        return Set(saved.filter { key, stored in
             guard let initial = settings[key] else {
                 return BreakCardPlacement.isSavedPlacement(key: key, value: stored)
             }
@@ -121,7 +123,17 @@ enum DefaultsKey {
                 if initial is Bool { defaults.bool(forKey: key) } else { defaults.string(forKey: key) ?? "" }
             }
             return !(value as AnyObject).isEqual(initial)
-        }
+        }.keys)
+    }
+
+    /// What Restore Defaults says it does, given the `changedKeys` that `customSettings` lists and whether bradipo
+    /// `launchesAtLogin`. Turning the history on again clears none of the choices that the alert's first sentence
+    /// names, so the history's switch has a sentence of its own.
+    static func restoreDefaultsMessage(changedKeys: Set<String>, launchesAtLogin: Bool,
+                                       in locale: Locale = .interface) -> String {
+        Setting.restoreDefaultsMessage(clearsSettings: changedKeys.contains { $0 != keepBreakHistory },
+                                       turnsOnHistory: changedKeys.contains(keepBreakHistory),
+                                       turnsOffLaunchAtLogin: launchesAtLogin, in: locale)
     }
 
     @MainActor static func restoreSettings(in defaults: UserDefaults) {

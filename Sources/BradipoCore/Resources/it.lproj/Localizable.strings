@@ -235,6 +235,7 @@
 "Restore all settings to their defaults?" = "Ripristinare i valori predefiniti di tutte le impostazioni?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Gli orari personalizzati, le frasi delle pause e le automazioni selezionate verranno rimossi.";
 /* In the alert of Restore Defaults while Launch at login is on: alone, or on a line under the sentence above. */
+"The history will be turned on again." = "La conservazione della cronologia delle pause verrà riattivata.";
 "Launch at login will be turned off." = "L’apertura al login verrà disattivata.";
 
 

@@ -189,6 +189,7 @@
 "Restore Defaults" = "Obnovi privzete vrednosti";
 "Restore all settings to their defaults?" = "Želite obnoviti privzete vrednosti vseh nastavitev?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Vaši urniki po meri, besedila za odmore in izbire za avtomatizacijo bodo izbrisani.";
+"The history will be turned on again." = "Vodenje zgodovine odmorov bo znova vklopljeno.";
 "Launch at login will be turned off." = "Odpiranje ob prijavi bo izklopljeno.";
 
 /* More about a setting, which the button after its title shows */
