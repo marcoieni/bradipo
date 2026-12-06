@@ -15,14 +15,19 @@ import Testing
     defaults.set(["com.example.app": "Example"], forKey: DefaultsKey.appsHoldingBreaks)
     #expect(DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
 
-    // A timed pause and system preferences share the domain with the settings.
+    // A timed pause, system preferences and the Settings window's frame, which AppKit saves under the window's
+    // autosave name, share the domain with the settings.
     let deadline = Date(timeIntervalSince1970: 2_000_000_000)
     defaults.set(deadline, forKey: DefaultsKey.pauseEnd)
     defaults.set(["it"], forKey: "AppleLanguages")
+    let windowFrame = "NSWindow Frame \(SettingsWindow.frameName)"
+    defaults.set("100 200 900 600 0 0 1440 875 ", forKey: windowFrame)
     DefaultsKey.restoreSettings(in: defaults)
 
     let saved = try #require(defaults.persistentDomain(forName: suite))
-    #expect(Set(saved.keys) == [DefaultsKey.pauseEnd, "AppleLanguages"])
+    // The window keeps its size and place, as it isn't a setting. It doesn't count as one left to restore either,
+    // which the last expectation checks with the frame still saved.
+    #expect(Set(saved.keys) == [DefaultsKey.pauseEnd, "AppleLanguages", windowFrame])
     #expect(saved[DefaultsKey.pauseEnd] as? Date == deadline)
     #expect(saved["AppleLanguages"] as? [String] == ["it"])
     #expect(defaults.integer(forKey: DefaultsKey.workSeconds) == Int(BreakTimer.defaultWorkDuration))
