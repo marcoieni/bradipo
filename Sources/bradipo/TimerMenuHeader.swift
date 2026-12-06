@@ -71,6 +71,9 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         durations.toolTip = menuTitle
         durations.setAccessibilityRole(.menuButton)
         durations.setAccessibilityLabel(menuTitle)
+        // The tooltip repeats the label, so, as for the status item, it mustn't be the help too. The other buttons'
+        // tooltips add a shortcut, which makes them a useful hint.
+        durations.setAccessibilityHelp("")
         durations.target = self
         durations.action = #selector(openDurations)
         split.setButtons(toggle, durations)
