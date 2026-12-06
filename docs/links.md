@@ -14,7 +14,7 @@ With the menu open, press **⌘P** to pause or resume reminders, **⌘R** to res
 | `bradipo://take-break` | **Take a Short Break** or **Take a Long Break**, whichever is next |
 | `bradipo://take-long-break` | **Take a Long Break** |
 | `bradipo://stop-break` | **Stop Short Break** or **Stop Long Break** |
-| `bradipo://snooze-break` | **Snooze Short Break** or **Snooze Long Break** during a break, or the snooze button beside the countdown in the minute before one. Before a break, the snooze length must be longer than a minute, so that the break comes later than it would have. |
+| `bradipo://snooze-break` | **Snooze Short Break** or **Snooze Long Break** during a break, or the snooze button in the countdown's row in the minute before one. Before a break, the snooze length must be longer than a minute, so that the break comes later than it would have. |
 | `bradipo://restart-timer` | The restart button |
 | `bradipo://settings` | **Settings…** |
 
