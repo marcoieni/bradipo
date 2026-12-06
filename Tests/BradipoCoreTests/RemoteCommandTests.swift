@@ -29,8 +29,9 @@ private func rejection(_ link: String, at now: Date = mondayAfternoon) -> Remote
     #expect(try command("bradipo://stop-break") == .stopBreak)
     #expect(try command("bradipo://snooze-break") == .snoozeBreak)
     #expect(try command("bradipo://restart-timer") == .restartTimer)
-    #expect(try command("bradipo://add-minute") == .addMinute)
-    #expect(try command("bradipo://remove-minute") == .removeMinute)
+    // A minute, as the − and + buttons move the countdown.
+    #expect(try command("bradipo://remove-time") == .removeTime(minutes: 1))
+    #expect(try command("bradipo://add-time") == .addTime(minutes: 1))
     #expect(try command("bradipo://settings") == .openSettings)
 }
 
@@ -82,6 +83,33 @@ private func rejection(_ link: String, at now: Date = mondayAfternoon) -> Remote
 @Test func minutesStartFromOne() throws {
     #expect(try command("bradipo://pause?minutes=1") == .pause(until: moment("2026-11-30T14:01:00+01:00")))
     #expect(rejection("bradipo://pause?minutes=0") == .invalidMinutes)
+}
+
+@Test func bothTimeCommandsCanSayHowManyMinutes() throws {
+    #expect(try command("bradipo://remove-time?minutes=5") == .removeTime(minutes: 5))
+    #expect(try command("bradipo://add-time?minutes=5") == .addTime(minutes: 5))
+}
+
+@Test func theCountdownMovesByUpTo99Minutes() throws {
+    #expect(try command("bradipo://add-time?minutes=99") == .addTime(minutes: 99))
+    #expect(try command("bradipo://remove-time?minutes=99") == .removeTime(minutes: 99))
+    // The countdown goes no further than 99:59, so a longer move could never be made.
+    #expect(rejection("bradipo://add-time?minutes=100") == .invalidMinutes)
+    #expect(rejection("bradipo://remove-time?minutes=100") == .invalidMinutes)
+}
+
+@Test func theCountdownMovesByAtLeastAMinute() throws {
+    #expect(try command("bradipo://remove-time?minutes=1") == .removeTime(minutes: 1))
+    #expect(rejection("bradipo://remove-time?minutes=0") == .invalidMinutes)
+    #expect(rejection("bradipo://add-time?minutes=0") == .invalidMinutes)
+}
+
+@Test func minutesToMoveTheCountdownAreDigitsAlone() {
+    #expect(rejection("bradipo://add-time?minutes=five") == .invalidMinutes)
+    #expect(rejection("bradipo://add-time?minutes=1.5") == .invalidMinutes)
+    // A sign doesn't choose the direction: `remove-time` does. `Int` would read past the "+".
+    #expect(rejection("bradipo://add-time?minutes=+5") == .invalidMinutes)
+    #expect(rejection("bradipo://add-time?minutes=-5") == .invalidMinutes)
 }
 
 @Test func minutesTooManyForANumberAreTurnedAway() {
@@ -258,6 +286,14 @@ private func rejection(_ link: String, at now: Date = mondayAfternoon) -> Remote
     // Ignoring it would pause until resumed, rather than for the half hour that was asked for.
     #expect(rejection("bradipo://pause?minute=30") == .unexpectedParameter)
     #expect(rejection("bradipo://toggle-pause?Minutes=30") == .unexpectedParameter)
+    // Ignoring it would move the countdown a minute, rather than the five that were asked for.
+    #expect(rejection("bradipo://add-time?minute=5") == .unexpectedParameter)
+}
+
+@Test func theTimeCommandsTakeOnlyMinutes() {
+    // Unlike a pause, a move of the countdown has no moment to go until.
+    #expect(rejection("bradipo://add-time?until=17:00") == .unexpectedParameter)
+    #expect(rejection("bradipo://remove-time?minutes=5&until=17:00") == .unexpectedParameter)
 }
 
 @Test func commandsWithoutParametersTakeNone() {
@@ -265,9 +301,6 @@ private func rejection(_ link: String, at now: Date = mondayAfternoon) -> Remote
     #expect(rejection("bradipo://take-break?minutes=5") == .unexpectedParameter)
     // Nor can a link ask for a snooze of its own length.
     #expect(rejection("bradipo://snooze-break?minutes=5") == .unexpectedParameter)
-    // Nor can a link move the countdown by anything but the minute of the − and + buttons.
-    #expect(rejection("bradipo://add-minute?minutes=5") == .unexpectedParameter)
-    #expect(rejection("bradipo://remove-minute?minutes=5") == .unexpectedParameter)
     #expect(rejection("bradipo://resume?minutes=30") == .unexpectedParameter)
     #expect(rejection("bradipo://settings?section=rhythm") == .unexpectedParameter)
 }
@@ -275,6 +308,7 @@ private func rejection(_ link: String, at now: Date = mondayAfternoon) -> Remote
 @Test func aParameterComesOnce() {
     #expect(rejection("bradipo://pause?minutes=30&minutes=60") == .repeatedParameter)
     #expect(rejection("bradipo://pause?until=17:00&until=18:00") == .repeatedParameter)
+    #expect(rejection("bradipo://add-time?minutes=5&minutes=10") == .repeatedParameter)
 }
 
 @Test func minutesAndUntilDoNotGoTogether() {
@@ -291,6 +325,7 @@ private func rejection(_ link: String, at now: Date = mondayAfternoon) -> Remote
     #expect(rejection("bradipo://pause?minutes") == .missingValue)
     #expect(rejection("bradipo://pause?minutes=") == .missingValue)
     #expect(rejection("bradipo://pause?until=") == .missingValue)
+    #expect(rejection("bradipo://remove-time?minutes=") == .missingValue)
 }
 
 // What a command does depends on what the menu offers at that moment.
@@ -420,58 +455,109 @@ private var paused: BreakTimer {
     #expect(RemoteCommand.snoozeBreak.action(for: snoozed) == nil)
 }
 
-@Test func addMinuteIsOfferedWhileWorkingAndDuringABreak() {
-    #expect(RemoteCommand.addMinute.action(for: working) == .addMinute)
+@Test func addTimeIsOfferedWhileWorkingAndDuringABreak() {
+    #expect(RemoteCommand.addTime(minutes: 1).action(for: working) == .moveCountdown(by: 60))
     // It makes the break a minute longer, as the banner's + button does.
-    #expect(RemoteCommand.addMinute.action(for: resting) == .addMinute)
+    #expect(RemoteCommand.addTime(minutes: 1).action(for: resting) == .moveCountdown(by: 60))
 }
 
-@Test func addMinuteAt99Minutes59SecondsDoesNothing() {
+@Test func addingAMinuteAt99Minutes59SecondsDoesNothing() {
     // The menu greys out + there, as 99:59 is the longest length that Settings takes.
     let longest = BreakTimer(workDuration: 99 * 60 + 59, breakDuration: 20, now: 0)
-    #expect(RemoteCommand.addMinute.action(for: longest) == nil)
+    #expect(RemoteCommand.addTime(minutes: 1).action(for: longest) == nil)
 }
 
-@Test func removeMinuteIsOfferedWithMoreThanAMinuteToGo() {
+@Test func addTimeIsOfferedOnlyIfAllOfItFits() {
+    let timer = BreakTimer(workDuration: 90 * 60 + 59, breakDuration: 20, now: 0)
+    // 9 minutes take the 90:59 left to 99:59, the furthest the countdown goes.
+    #expect(RemoteCommand.addTime(minutes: 9).action(for: timer) == .moveCountdown(by: 540))
+    // 10 would go past it, and the link doesn't add the 9 that fit instead.
+    #expect(RemoteCommand.addTime(minutes: 10).action(for: timer) == nil)
+}
+
+@Test func addTimeDuringABreakIsOfferedOnlyIfTheBreaksLengthStaysWithin99Minutes59Seconds() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 90 * 60, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.tick(at: 10 * 60, activity: .active)
+    // 80:00 of the 90-minute break are left. 10 more minutes would leave 90:00, but make the break 100:00 long,
+    // which restarting it would start over at.
+    #expect(RemoteCommand.addTime(minutes: 10).action(for: timer) == nil)
+    // 9 make it 99:00 long.
+    #expect(RemoteCommand.addTime(minutes: 9).action(for: timer) == .moveCountdown(by: 540))
+}
+
+@Test func theActionMovesTheCountdownByTheLinksMinutes() throws {
+    // 20 minutes of work are left, so 5 can be added or taken.
+    #expect(try command("bradipo://remove-time?minutes=5").action(for: working) == .moveCountdown(by: -300))
+    #expect(try command("bradipo://add-time?minutes=5").action(for: working) == .moveCountdown(by: 300))
+}
+
+@Test func minutesThatNoLinkCanAskForDoNothing() {
+    // The commands are public, so code can make them with any number, which mustn't move the countdown the wrong way.
+    #expect(RemoteCommand.addTime(minutes: 0).action(for: working) == nil)
+    #expect(RemoteCommand.addTime(minutes: -1).action(for: working) == nil)
+    #expect(RemoteCommand.removeTime(minutes: -1).action(for: working) == nil)
+    #expect(RemoteCommand.removeTime(minutes: 100).action(for: working) == nil)
+    #expect(RemoteCommand.addTime(minutes: .max).action(for: working) == nil)
+}
+
+@Test func removeTimeIsOfferedWithMoreThanAMinuteToGo() {
     // 20 minutes of work are left.
-    #expect(RemoteCommand.removeMinute.action(for: working) == .removeMinute)
+    #expect(RemoteCommand.removeTime(minutes: 1).action(for: working) == .moveCountdown(by: -60))
 }
 
-@Test func removeMinuteWithAMinuteOrLessToGoDoesNothing() {
+@Test func removingAMinuteWithAMinuteOrLessToGoDoesNothing() {
     // Taking a minute would end the 20-second break, so the menu and the banner grey out −.
-    #expect(RemoteCommand.removeMinute.action(for: resting) == nil)
+    #expect(RemoteCommand.removeTime(minutes: 1).action(for: resting) == nil)
 }
 
-@Test func withUnderAMinuteOfWorkLeftOnlyAddMinuteIsOffered() {
+@Test func withUnderAMinuteOfWorkLeftOnlyAddTimeIsOffered() {
     var timer = working
     timer.tick(at: 20 * 60 - 30, activity: .active)
     // Taking a minute from the 30 seconds left would start the break, so the menu greys out − but not +.
-    #expect(RemoteCommand.removeMinute.action(for: timer) == nil)
-    #expect(RemoteCommand.addMinute.action(for: timer) == .addMinute)
+    #expect(RemoteCommand.removeTime(minutes: 1).action(for: timer) == nil)
+    #expect(RemoteCommand.addTime(minutes: 1).action(for: timer) == .moveCountdown(by: 60))
 }
 
-@Test func removeMinuteDuringABreakNeedsMoreThanAMinuteLeft() {
+@Test func removingAMinuteDuringABreakNeedsMoreThanAMinuteLeft() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
     timer.startBreak(at: 0, activity: .active)
     timer.tick(at: 59, activity: .active)
     // With 1:01 of the 2-minute break left, taking a minute leaves a second of it.
-    #expect(RemoteCommand.removeMinute.action(for: timer) == .removeMinute)
+    #expect(RemoteCommand.removeTime(minutes: 1).action(for: timer) == .moveCountdown(by: -60))
     timer.tick(at: 60, activity: .active)
     // With 1:00 left, it would end the break.
-    #expect(RemoteCommand.removeMinute.action(for: timer) == nil)
+    #expect(RemoteCommand.removeTime(minutes: 1).action(for: timer) == nil)
 }
 
-@Test func bothMinuteLinksWorkWhileRemindersArePaused() {
+@Test func removeTimeNeedsMoreTimeLeftThanItRemoves() {
+    var timer = working
+    timer.tick(at: 20 * 60 - 301, activity: .active)
+    // With 5:01 of work left, taking 5 minutes leaves a second of it.
+    #expect(RemoteCommand.removeTime(minutes: 5).action(for: timer) == .moveCountdown(by: -300))
+    timer.tick(at: 20 * 60 - 300, activity: .active)
+    // With 5:00 left, it would start the break. The link doesn't take the 4 minutes that fit instead.
+    #expect(RemoteCommand.removeTime(minutes: 5).action(for: timer) == nil)
+    #expect(RemoteCommand.removeTime(minutes: 4).action(for: timer) == .moveCountdown(by: -240))
+}
+
+@Test func removeTimeCanTake99MinutesAtOnce() {
+    // With 99:59 left, the most the countdown shows, taking the most a link can ask for leaves 0:59.
+    let longest = BreakTimer(workDuration: 99 * 60 + 59, breakDuration: 20, now: 0)
+    #expect(RemoteCommand.removeTime(minutes: 99).action(for: longest) == .moveCountdown(by: -5940))
+}
+
+@Test func bothTimeLinksWorkWhileRemindersArePaused() {
     // Unlike taking a break, which the menu greys out then, the countdown moves and waits at its new time.
-    #expect(RemoteCommand.addMinute.action(for: paused) == .addMinute)
-    #expect(RemoteCommand.removeMinute.action(for: paused) == .removeMinute)
+    #expect(RemoteCommand.addTime(minutes: 1).action(for: paused) == .moveCountdown(by: 60))
+    #expect(RemoteCommand.removeTime(minutes: 1).action(for: paused) == .moveCountdown(by: -60))
 }
 
-@Test func neitherMinuteLinkWorksWhileTheMacIsAway() {
+@Test func neitherTimeLinkWorksWhileTheMacIsAway() {
     // Each tick starts the countdown over at the full work interval, which would undo the move, so the menu greys
     // out both buttons.
     var away = working
     away.tick(at: 60, activity: .unavailable)
-    #expect(RemoteCommand.addMinute.action(for: away) == nil)
-    #expect(RemoteCommand.removeMinute.action(for: away) == nil)
+    #expect(RemoteCommand.addTime(minutes: 1).action(for: away) == nil)
+    #expect(RemoteCommand.removeTime(minutes: 1).action(for: away) == nil)
 }

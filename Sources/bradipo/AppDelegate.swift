@@ -254,8 +254,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .stopBreak: endBreak()
         case .snoozeBreak: snoozeBreak(for: nil)
         case .restartTimer: restartTimer()
-        case .addMinute: addMinute()
-        case .removeMinute: removeMinute()
+        case .moveCountdown(let seconds): moveCountdown(by: seconds)
         case .openSettings: presentSettings()
         case nil: break
         }
@@ -635,9 +634,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     /// Adds `seconds` to the countdown, or takes them from it if they're negative, as the − and + buttons in the menu
-    /// and on the banner, and their links, ask. The timer turns down a move that it no longer offers, such as taking
-    /// a minute once less than one is left, or lengthening a break that has run out, which the tick then finishes as
-    /// usual.
+    /// and on the banner, or a link, ask. The timer turns down a move that it no longer offers, such as taking a minute
+    /// once less than one is left, or lengthening a break that has run out, which the tick then finishes as usual.
     private func moveCountdown(by seconds: TimeInterval) {
         let phase = clock.phase
         let moved = clock.moveCountdown(by: seconds, at: now)
