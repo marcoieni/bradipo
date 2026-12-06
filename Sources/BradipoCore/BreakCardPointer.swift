@@ -6,7 +6,7 @@ import Foundation
 ///
 /// The banner's view takes every mouse event itself, so that a press anywhere, also on a button, can turn into a drag
 /// that moves the banner. This says what those events come to. Points and frames are measured from the card's top-left
-/// corner.
+/// corner, and locations on screen as AppKit measures them.
 public struct BreakCardPointer: Equatable, Sendable {
     /// A button on the banner.
     public enum Button: Hashable, Sendable {
@@ -33,16 +33,30 @@ public struct BreakCardPointer: Equatable, Sendable {
     /// Whether the banner shows its buttons: once the pointer has moved onto it, and for as long as it's held, as the
     /// pointer can run ahead of a banner it drags.
     ///
-    /// A banner that comes up under a pointer at rest is told of no move, so it shows its phrase until the pointer
-    /// moves.
+    /// A banner that comes up under a pointer at rest shows its phrase until the pointer moves.
     public private(set) var isOver = false
     public private(set) var hovered: Button?
     /// The button held down, until the press is let go or turns into a drag.
     public private(set) var pressed: Button?
     private var isHeld = false
     private var isDragging = false
+    /// Where the pointer was on screen as the banner came up, until it moves from there or presses the banner. A
+    /// banner that wasn't told has none, so the first move it's told of brings up its buttons.
+    private var restingAt: CGPoint?
+    /// Whether a press among the quick clicks under way, a click of its own and those that repeat it, came while the
+    /// banner showed its phrase, until the pointer leaves the banner.
+    private var clicksLandedOnPhrase = false
 
     public init() {}
+
+    /// The banner comes up on screen, with the pointer at `location`.
+    ///
+    /// AppKit tells a banner that comes up under the pointer that the pointer entered it, though the pointer didn't
+    /// move. So until the pointer is somewhere else than `location`, or presses the banner, the banner keeps showing
+    /// its phrase.
+    public mutating func appears(withPointerAt location: CGPoint) {
+        restingAt = location
+    }
 
     /// The button drawn at `point`, going by where `frames` put each one.
     ///
@@ -63,8 +77,20 @@ public struct BreakCardPointer: Equatable, Sendable {
         return hypot(point.x - nearest.x, point.y - nearest.y) <= radius ? button : nil
     }
 
-    /// The pointer moved to `point` on the banner, or off the banner, where there's no point.
-    public mutating func moved(to point: CGPoint?, over frames: [Button: CGRect]) {
+    /// The pointer moved to `point` on the banner, or off the banner, where there's no point. `location` is where it
+    /// is on screen, which tells a move from the pointer at rest where it was as the banner came up.
+    public mutating func moved(to point: CGPoint?, onScreen location: CGPoint, over frames: [Button: CGRect]) {
+        guard location != restingAt else { return }
+        restingAt = nil
+        // The clicks that landed on the phrase came with the pointer on the banner, also when the banner came up under
+        // it between them. Quick clicks that go on somewhere else take the pointer off the banner first, so one that
+        // then comes back lands on the buttons that show, and presses the one it's on.
+        if point == nil { clicksLandedOnPhrase = false }
+        track(point, over: frames)
+    }
+
+    /// Says where the pointer is: at `point` on the banner, or off the banner, where there's no point.
+    private mutating func track(_ point: CGPoint?, over frames: [Button: CGRect]) {
         isOver = point != nil || isHeld
         // A banner that's being dragged moves under the pointer, which is on whatever it grabbed.
         hovered = isDragging ? nil : point.flatMap { Self.button(at: $0, in: frames) }
@@ -72,11 +98,22 @@ public struct BreakCardPointer: Equatable, Sendable {
 
     /// A press began at `point`. It presses the button there, unless it's on one of the banner's resize handles, or
     /// comes before the pointer has moved onto the banner: the banner shows its phrase then, where a button will be.
-    public mutating func pressBegan(at point: CGPoint, onResizeHandle: Bool, over frames: [Button: CGRect]) {
-        pressed = isOver && !onResizeHandle ? Self.button(at: point, in: frames) : nil
+    /// The press brings up the buttons, as a move would.
+    ///
+    /// A press that `repeatsClick`, as the second of a double-click does, presses no button either if a click before it
+    /// came while the banner showed its phrase, and the pointer hasn't left the banner since. Those clicks were meant
+    /// for what was there before, and the first of them brought up the buttons under the rest. Quick clicks that began
+    /// on buttons that showed press them, also after one that pressed none, as when it was let go off the button it
+    /// pressed.
+    public mutating func pressBegan(at point: CGPoint, onResizeHandle: Bool, repeatsClick: Bool,
+                                    over frames: [Button: CGRect]) {
+        // A click of its own begins new quick clicks, and one that repeats it carries them on.
+        clicksLandedOnPhrase = !isOver || (repeatsClick && clicksLandedOnPhrase)
+        pressed = !clicksLandedOnPhrase && !onResizeHandle ? Self.button(at: point, in: frames) : nil
         isHeld = true
         isDragging = false
-        moved(to: point, over: frames)
+        restingAt = nil
+        track(point, over: frames)
     }
 
     /// The press moved far enough to move or resize the banner, so it's no click, whichever button it began on.
@@ -95,7 +132,7 @@ public struct BreakCardPointer: Equatable, Sendable {
         pressed = nil
         isHeld = false
         isDragging = false
-        moved(to: point, over: frames)
+        track(point, over: frames)
         return clicked
     }
 }
