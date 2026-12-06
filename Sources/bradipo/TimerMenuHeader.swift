@@ -44,7 +44,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         // A label's accessibility element is its cell, not the field, so the flag goes on the cell to keep the digits
         // from being a second element. Setting it on the field alone has no effect.
         countdown.cell?.setAccessibilityElement(false)
-        countdown.font = .monospacedDigitSystemFont(ofSize: 26, weight: .semibold)
+        countdown.font = .monospacedDigitSystemFont(ofSize: 22, weight: .semibold)
         countdown.textColor = .labelColor
         // Adding minutes can take a countdown under 10:00 past it, which takes another digit. Keeping room for one
         // keeps the buttons beside the countdown in place, so that clicking + again doesn't land on −.
@@ -53,7 +53,6 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         countdown.widthAnchor.constraint(greaterThanOrEqualToConstant: widest.intrinsicContentSize.width).isActive = true
 
         let reset = TimerMenuButton()
-        reset.bezelStyle = .circular
         for shortcut in shortcuts {
             shortcut.target = target
             shortcut.isHidden = true
@@ -61,8 +60,6 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         }
         for (button, shortcut) in [(toggle, toggleShortcut), (reset, restartShortcut),
                                    (removeMinute, removeMinuteShortcut), (addMinute, addMinuteShortcut)] {
-            button.title = ""
-            button.imagePosition = .imageOnly
             button.target = target
             button.action = shortcut.action
         }
@@ -70,22 +67,17 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         setSymbol("minus", title: String(bradipo: "Remove a minute"), shortcut: removeMinuteShortcut, on: removeMinute)
         setSymbol("plus", title: String(bradipo: "Add a minute"), shortcut: addMinuteShortcut, on: addMinute)
 
-        durations.title = ""
-        durations.imagePosition = .imageOnly
         durations.image = NSImage(systemSymbolName: "chevron.down", accessibilityDescription: nil)
-        durations.symbolConfiguration = .init(pointSize: 10, weight: .semibold)
         durations.toolTip = menuTitle
         durations.setAccessibilityRole(.menuButton)
         durations.setAccessibilityLabel(menuTitle)
         durations.target = self
         durations.action = #selector(openDurations)
-        for button in [toggle, durations, removeMinute, addMinute] { button.isBordered = false }
-        split.setHalves(toggle, width: 28, durations, width: 22)
-
-        // Beside the countdown, as the two halves of one control like the pause button and its arrow.
+        split.setButtons(toggle, durations)
         let minutes = ButtonCapsule()
-        for button in [removeMinute, addMinute] { button.symbolConfiguration = .init(pointSize: 11, weight: .semibold) }
-        minutes.setHalves(removeMinute, width: 25, addMinute, width: 25)
+        minutes.setButtons(removeMinute, addMinute)
+        let restart = ButtonCapsule()
+        restart.setButtons(reset)
 
         // A custom menu view can inherit the Mac's direction when only bradipo uses a right-to-left language.
         row.userInterfaceLayoutDirection = NSApp.userInterfaceLayoutDirection
@@ -94,10 +86,11 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         // The room kept for another digit is on the side of the buttons.
         countdown.alignment = row.userInterfaceLayoutDirection == .rightToLeft ? .right : .left
         row.autoresizingMask = [.width]
-        row.edgeInsets = NSEdgeInsets(top: 4, left: 14, bottom: 2, right: 12)
+        row.edgeInsets = NSEdgeInsets(top: 0, left: 14, bottom: 0, right: 14)
+        row.alignment = .centerY
         row.spacing = 8
-        row.setViews([countdown, minutes], in: .leading)
-        row.setViews([split, reset], in: .trailing)
+        row.setViews([countdown], in: .leading)
+        row.setViews([minutes, split, restart], in: .trailing)
         view = row
 
         // A section header's small, dim text is hard to read for information such as the end of a pause. The menu's
@@ -235,25 +228,23 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     }
 }
 
-/// Buttons that are the halves of one control, on the capsule they share.
+/// A control with one square button or two segments separated by a hairline.
 private class ButtonCapsule: NSStackView {
-    /// Puts `first` and `second` side by side, as wide as given, with a hairline between them.
-    func setHalves(_ first: NSView, width firstWidth: CGFloat, _ second: NSView, width secondWidth: CGFloat) {
-        let divider = NSBox()
-        divider.boxType = .separator
-        divider.setAccessibilityElement(false)
-        spacing = 0
-        setViews([first, divider, second], in: .leading)
-        NSLayoutConstraint.activate([
-            widthAnchor.constraint(equalToConstant: firstWidth + 1 + secondWidth),
-            heightAnchor.constraint(equalToConstant: 24),
-            first.widthAnchor.constraint(equalToConstant: firstWidth),
-            second.widthAnchor.constraint(equalToConstant: secondWidth),
-            first.heightAnchor.constraint(equalTo: heightAnchor),
-            second.heightAnchor.constraint(equalTo: heightAnchor),
-            divider.widthAnchor.constraint(equalToConstant: 1),
-            divider.heightAnchor.constraint(equalToConstant: 14),
-        ])
+    func setButtons(_ first: TimerMenuButton, _ second: TimerMenuButton? = nil) {
+        alignment = .centerY
+        spacing = 1
+        setHuggingPriority(.required, for: .horizontal)
+        heightAnchor.constraint(equalToConstant: 26).isActive = true
+        let symbols = NSImage.SymbolConfiguration(pointSize: 12, weight: .semibold)
+        for button in [first, second].compactMap({ $0 }) {
+            button.title = ""
+            button.imagePosition = .imageOnly
+            button.isBordered = false
+            button.symbolConfiguration = symbols
+            addArrangedSubview(button)
+            button.widthAnchor.constraint(equalTo: heightAnchor).isActive = true
+            button.heightAnchor.constraint(equalTo: heightAnchor).isActive = true
+        }
     }
 
     var outline: NSBezierPath {
@@ -263,6 +254,10 @@ private class ButtonCapsule: NSStackView {
     override func draw(_ dirtyRect: NSRect) {
         NSColor.quaternaryLabelColor.setFill()
         outline.fill()
+        if arrangedSubviews.count == 2 {
+            NSColor.separatorColor.setFill()
+            NSRect(x: bounds.midX - spacing / 2, y: bounds.midY - 7, width: spacing, height: 14).fill()
+        }
         super.draw(dirtyRect)
     }
 }
@@ -294,6 +289,9 @@ private final class PauseButtonGroup: ButtonCapsule {
 
 /// A press begun on the status item reaches a button by dragging, without sending it a mouse-down.
 private final class TimerMenuButton: NSButton {
+    // Each segment's full square is clickable, regardless of the symbol's alignment insets.
+    override var alignmentRectInsets: NSEdgeInsets { NSEdgeInsetsZero }
+
     override func mouseUp(with event: NSEvent) {
         guard isEnabled, bounds.contains(convert(event.locationInWindow, from: nil)) else {
             super.mouseUp(with: event)
