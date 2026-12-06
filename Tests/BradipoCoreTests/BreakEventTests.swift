@@ -9,6 +9,14 @@ private extension BreakTimer {
         change(&self)
         return BreakEvent(from: old, to: self)
     }
+
+    /// What one call did to a break by hand, found as the app finds it for a link: from the timer right before the
+    /// call and right after it.
+    mutating func byHand(of call: (inout BreakTimer) -> Void) -> BreakByHand? {
+        let old = self
+        call(&self)
+        return BreakByHand(from: old, to: self)
+    }
 }
 
 @Test func aBreakThatComesDueStarts() {
@@ -137,4 +145,70 @@ private extension BreakTimer {
     // It's the same break with as much left as before, which ends as any other does.
     #expect(timer.remainingSeconds == 2)
     #expect(timer.event { $0.tick(at: 25, activity: .active) } == .ended(.short))
+}
+
+@Test func aBreakTakenByHandIsStartedByHandAndNoTickReportsItAgain() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    #expect(timer.byHand { $0.startBreak(at: 3, activity: .active) } == .started(.short))
+    // The app also announces what a tick reports, and a tick while the break runs reports nothing, so a link that
+    // takes the break is announced once.
+    #expect(timer.tick(at: 4, activity: .active) == nil)
+}
+
+@Test func aBreakThatComesDueAsRemindersResumeIsntStartedByHand() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    // A call holds the break that's due, and reminders are then paused by hand until after it.
+    timer.tick(at: 20, activity: .meeting)
+    timer.setManuallyPaused(true, at: 21)
+    // Resuming, as a link can, starts no break itself.
+    #expect(timer.byHand { $0.setManuallyPaused(false, at: 30) } == nil)
+    // The tick after it starts the break that was due. The tick reports that as a break that comes due, and it isn't
+    // one started by hand.
+    let beforeTick = timer
+    #expect(timer.tick(at: 30, activity: .active) == .started)
+    #expect(BreakByHand(from: beforeTick, to: timer) == nil)
+}
+
+@Test func aStopThatComesOnceTheBreakHasRunOutStopsNothing() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 20, activity: .active)
+    // The break has run out by the time the link arrives, so the timer turns the stop down.
+    #expect(timer.byHand { $0.endBreak(at: 25) } == nil)
+    // The tick then finishes the break as having run its full length, which it reports, and that isn't a stop by hand
+    // either.
+    let beforeTick = timer
+    #expect(timer.tick(at: 25, activity: .active) == .finished)
+    #expect(BreakByHand(from: beforeTick, to: timer) == nil)
+}
+
+@Test func aStopIsStoppedByHandEvenWhenTheNextBreakStartsASecondLater() {
+    // A work interval of a second, the shortest that Settings takes.
+    var timer = BreakTimer(workDuration: 1, breakDuration: 5, now: 0)
+    timer.tick(at: 1, activity: .active)
+    let beforeStop = timer
+    #expect(timer.byHand { $0.endBreak(at: 2) } == .stopped(.short))
+    // A second later, the tick starts the next break. Compared across both calls, a break runs before and after, so
+    // the stop shows only around the call that made it.
+    #expect(timer.tick(at: 3, activity: .active) == .started)
+    #expect(BreakByHand(from: beforeStop, to: timer) == nil)
+}
+
+@Test func aSnoozeIsSnoozedByHandAndTheBreakItBringsBackIsnt() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, snoozeDuration: 10, now: 0)
+    timer.tick(at: 20, activity: .active)
+    #expect(timer.byHand { $0.snoozeBreak(at: 22) } == .snoozed(.short))
+    // Once the snooze has gone by, the break comes back on its own.
+    #expect(timer.byHand { $0.tick(at: 32, activity: .active) } == nil)
+    #expect(timer.phase == .resting)
+}
+
+@Test func aBreakSnoozedOutsideWorkingHoursIsSnoozedByHandThoughItWaitsForThem() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, snoozeDuration: 10, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    // Working hours end during the break, so the snooze has it wait for them rather than come back in 10 seconds.
+    timer.tick(at: 2, activity: .active, withinWorkingHours: false)
+    #expect(timer.byHand { $0.snoozeBreak(at: 3) } == .snoozed(.short))
+    // The timer then waits for working hours rather than counting down a snooze, so it isn't counted as snoozed, but
+    // what was done by hand is still a snooze.
+    #expect(!timer.isSnoozed)
 }

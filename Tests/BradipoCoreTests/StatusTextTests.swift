@@ -184,6 +184,8 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
     #expect(beforeShort.statusLine == "Until short break")
     #expect(beforeShort.toolTip == "bradipo · Until short break")
     #expect(beforeShort.accessibilityLabel == "bradipo, Until short break, 19 minutes, 59 seconds remaining")
+    // The countdown at the top of the menu reads the same without the app's name, as the menu is bradipo's.
+    #expect(beforeShort.menuAccessibilityLabel == "Until short break, 19 minutes, 59 seconds remaining")
 
     // A long break follows the cycle's only short break.
     timer.startBreak(at: 1, activity: .active)
@@ -200,6 +202,9 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
     timer.tick(at: 19, activity: .active)
     #expect(text(timer).toolTip == "bradipo · Short break")
     #expect(text(timer).accessibilityLabel == "bradipo, Short break, 1 second remaining")
+    // In the menu, the countdown says it too, though the line under it shows "Short break", so that whatever reads
+    // the countdown hears which break is running.
+    #expect(text(timer).menuAccessibilityLabel == "Short break, 1 second remaining")
 }
 
 @Test func duringALongBreakTheTooltipAndVoiceOverSayItsALongBreak() {
@@ -216,6 +221,9 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
     #expect(text(timer).toolTip == "bradipo · Reminders paused until 15:30")
     // The 12 minutes the pause holds would read as how long it lasts.
     #expect(text(timer).accessibilityLabel == "bradipo, Reminders paused until 15:30")
+    // In the menu too, the countdown says why reminders are held rather than the time it holds. The keyboard skips
+    // the line under it, which says the same, so the countdown is where it learns why.
+    #expect(text(timer).menuAccessibilityLabel == "Reminders paused until 15:30")
 }
 
 @Test func outsideWorkingHoursTheTooltipAndVoiceOverSayOnlyWhenRemindersAreBack() {
