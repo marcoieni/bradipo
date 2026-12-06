@@ -35,9 +35,8 @@ final class SettingsWindow: NSWindow {
         setContentSize(content.view.fittingSize)
         center()
         // Someone who resizes or moves Settings finds it that way after quitting too. AppKit saves the frame in the
-        // app's defaults as it changes, and setting the name puts a saved one back in place of the size and position
-        // above, which stay for the first launch. A frame saved on a display that has since gone comes back on one
-        // that's there. It's no setting, so Restore Defaults leaves it, as it leaves the window it's clicked in.
+        // app's defaults each time it changes, and naming the window puts a saved one back in place of the size and
+        // position above. Naming it saves nothing, so Settings opens as above until it's first moved or resized.
         setFrameAutosaveName(Self.frameName)
     }
 

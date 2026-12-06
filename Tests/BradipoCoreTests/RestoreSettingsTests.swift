@@ -21,7 +21,8 @@ import Testing
     defaults.set(deadline, forKey: DefaultsKey.pauseEnd)
     defaults.set(["it"], forKey: "AppleLanguages")
     let windowFrame = "NSWindow Frame \(SettingsWindow.frameName)"
-    defaults.set("100 200 900 600 0 0 1440 875 ", forKey: windowFrame)
+    let savedFrame = "100 200 900 600 0 0 1440 875 "
+    defaults.set(savedFrame, forKey: windowFrame)
     DefaultsKey.restoreSettings(in: defaults)
 
     let saved = try #require(defaults.persistentDomain(forName: suite))
@@ -30,6 +31,7 @@ import Testing
     #expect(Set(saved.keys) == [DefaultsKey.pauseEnd, "AppleLanguages", windowFrame])
     #expect(saved[DefaultsKey.pauseEnd] as? Date == deadline)
     #expect(saved["AppleLanguages"] as? [String] == ["it"])
+    #expect(saved[windowFrame] as? String == savedFrame)
     #expect(defaults.integer(forKey: DefaultsKey.workSeconds) == Int(BreakTimer.defaultWorkDuration))
     #expect(defaults.string(forKey: DefaultsKey.shortBreakPhrases) == BreakPhrases.initialText(for: .short))
     #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
