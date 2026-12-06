@@ -133,6 +133,14 @@ public struct BreakTimer: Sendable {
     public func timeUntilTideDrains(at now: TimeInterval) -> TimeInterval? {
         activeBreak == nil ? nil : max(0, breakLeft(at: now))
     }
+    /// How long Core Animation waits between frames as it moves the tide's edge, so that the edge moves about a pixel
+    /// each frame across a banner `pixels` wide, but no more often than 30 times a second. On a Retina display and a
+    /// banner 341 points wide, that's 30 frames a second for a 20-second break and about 2 for a 5-minute one. Between
+    /// breaks, when the tide stands still, it's for the break that's next.
+    public func tideRedrawInterval(bannerWidthInPixels pixels: Double) -> TimeInterval {
+        let duration = activeBreak?.duration ?? length(of: breakKind)
+        return max(1.0 / 30, duration / max(1, pixels))
+    }
     /// Also supplies the natural banner width between breaks.
     public var formattedBreakTime: String {
         if activeBreak != nil { return formattedRemainingTime }
