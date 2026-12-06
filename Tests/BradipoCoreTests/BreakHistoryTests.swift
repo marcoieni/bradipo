@@ -552,6 +552,44 @@ private func shortBreak(_ start: String, _ end: String, ended: BreakEnd) -> Entr
     #expect(history.entries.last == tooMany.last)
 }
 
+@Test func anEntryThatStartedBeforeTheOldestDayListedIsLeftOutWithNothingAdded() {
+    // A break 9 days before Monday 30 November, which lists the days back to Tuesday 24 November, as when reminders
+    // were paused since and no break ended to leave it out.
+    var history = BreakHistory(entries: [
+        shortBreak("2026-11-21T10:00:00+01:00", "2026-11-21T10:02:00+01:00", ended: .ranFullLength),
+        shortBreak("2026-11-30T09:20:00+01:00", "2026-11-30T09:22:00+01:00", ended: .stopped),
+    ])
+    // It says it left one out, so the store saves what's left.
+    let leftOut = history.leaveOutOldEntries(at: moment("2026-11-30T11:00:00+01:00"), in: rome)
+    #expect(leftOut)
+    #expect(history.entries == [shortBreak("2026-11-30T09:20:00+01:00", "2026-11-30T09:22:00+01:00", ended: .stopped)])
+}
+
+@Test func anEntryFromTheFirstMomentOfTheOldestDayListedIsKept() {
+    // Late on Sunday 6 December, the oldest day listed is Monday 30 November, which the break started on.
+    var history = BreakHistory(entries: [
+        shortBreak("2026-11-30T00:00:00+01:00", "2026-11-30T00:02:00+01:00", ended: .ranFullLength),
+    ])
+    // It says it left out none, so the store has nothing to save.
+    let leftOutOnSunday = history.leaveOutOldEntries(at: moment("2026-12-06T23:59:59+01:00"), in: rome)
+    #expect(!leftOutOnSunday)
+    #expect(history.entries.count == 1)
+    // A second later, Monday 7 December lists the days back to Tuesday 1 December.
+    let leftOutOnMonday = history.leaveOutOldEntries(at: moment("2026-12-07T00:00:00+01:00"), in: rome)
+    #expect(leftOutOnMonday)
+    #expect(history.entries.isEmpty)
+}
+
+@Test func anEntryThatStartsAfterTheMomentIsKept() {
+    // Recorded before the clock was set back, so it starts after the moment the old entries are left out at.
+    var history = BreakHistory(entries: [
+        shortBreak("2027-01-15T09:00:00+01:00", "2027-01-15T09:02:00+01:00", ended: .snoozed),
+    ])
+    let leftOut = history.leaveOutOldEntries(at: moment("2026-11-30T11:00:00+01:00"), in: rome)
+    #expect(!leftOut)
+    #expect(history.entries.count == 1)
+}
+
 // MARK: - Saving
 
 @Test func theHistoryReadsBackWhatItSaved() {
