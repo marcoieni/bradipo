@@ -140,6 +140,7 @@
 "Days and hours" = "Napok és órák";
 "Show the break banner" = "Szünetjelző sáv megjelenítése";
 "Without it, a break shows only the border glow." = "Enélkül a szünetet csak a képernyő szélének fénye jelzi.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "A szegélyfény 0%-on áll, így szünetjelző sáv nélkül a szünet alatt semmi sem látszik.";
 "Banner size and position" = "A sáv mérete és helyzete";
 "Drag the banner during a break to move or resize it." = "A sáv húzással mozgatható vagy méretezhető a szünet alatt.";
 "Short break phrases" = "Rövid szünetek üzenetei";

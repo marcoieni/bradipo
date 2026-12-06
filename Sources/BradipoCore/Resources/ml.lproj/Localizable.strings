@@ -140,6 +140,7 @@
 "Days and hours" = "ദിവസങ്ങളും സമയവും";
 "Show the break banner" = "ഇടവേളാ ബാനർ കാണിക്കുക";
 "Without it, a break shows only the border glow." = "ഇത് ഓഫാക്കിയാൽ ഇടവേളയിൽ അരികിലെ തിളക്കം മാത്രം കാണും.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "അരികിലെ തിളക്കം 0% ആണ്, അതിനാൽ ബാനർ ഇല്ലെങ്കിൽ ഇടവേളയിൽ ഒന്നും കാണില്ല.";
 "Banner size and position" = "ബാനറിന്റെ വലുപ്പവും സ്ഥാനവും";
 "Drag the banner during a break to move or resize it." = "ഇടവേളയിൽ ബാനർ വലിച്ച് അതിന്റെ സ്ഥാനമോ വലുപ്പമോ മാറ്റാം.";
 "Short break phrases" = "ചെറിയ ഇടവേളയിലെ വാക്യങ്ങൾ";

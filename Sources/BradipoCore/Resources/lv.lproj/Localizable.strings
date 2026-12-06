@@ -140,6 +140,7 @@
 "Days and hours" = "Dienas un stundas";
 "Show the break banner" = "Rādīt pārtraukuma joslu";
 "Without it, a break shows only the border glow." = "Ja josla ir izslēgta, pārtraukuma laikā redzams tikai mirdzums gar ekrāna malām.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Malu mirdzums ir 0%, tāpēc bez joslas pārtraukuma laikā nekas nav redzams.";
 "Banner size and position" = "Joslas izmērs un novietojums";
 "Drag the banner during a break to move or resize it." = "Pārtraukuma laikā velciet joslu, lai to pārvietotu vai mainītu tās izmēru.";
 "Short break phrases" = "Īso pārtraukumu teksti";

@@ -140,6 +140,7 @@
 "Days and hours" = "دن اور اوقات";
 "Show the break banner" = "وقفے کا بینر دکھائیں";
 "Without it, a break shows only the border glow." = "اسے بند کرنے پر وقفے کے دوران صرف کنارے کی روشنی دکھائی دیتی ہے۔";
+"The border glow is at 0%, so without the banner a break shows nothing." = "کنارے کی روشنی ۰٪ پر ہے، اس لیے بینر کے بغیر وقفے میں کچھ دکھائی نہیں دیتا۔";
 "Banner size and position" = "بینر کا سائز اور جگہ";
 "Drag the banner during a break to move or resize it." = "وقفے کے دوران بینر کو کھینچ کر اس کی جگہ یا سائز بدلیں۔";
 "Short break phrases" = "مختصر وقفے کے جملے";

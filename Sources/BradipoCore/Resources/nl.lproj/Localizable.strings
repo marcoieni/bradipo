@@ -140,6 +140,7 @@
 "Days and hours" = "Dagen en tijden";
 "Show the break banner" = "Toon de pauzebanner";
 "Without it, a break shows only the border glow." = "Als dit uitstaat, lichten tijdens een pauze alleen de schermranden op.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "De oplichtende rand staat op 0%, dus zonder banner toont een pauze niets.";
 "Banner size and position" = "Grootte en positie van de banner";
 "Drag the banner during a break to move or resize it." = "Versleep de banner tijdens een pauze om hem te verplaatsen of de grootte te wijzigen.";
 "Short break phrases" = "Teksten voor korte pauzes";

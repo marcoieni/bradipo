@@ -140,6 +140,7 @@
 "Days and hours" = "曜日と時間帯";
 "Show the break banner" = "休憩バナーを表示";
 "Without it, a break shows only the border glow." = "オフにすると、休憩中は画面の縁だけが光ります。";
+"The border glow is at 0%, so without the banner a break shows nothing." = "画面の縁の光が0%のため、バナーがないと休憩中に何も表示されません。";
 "Banner size and position" = "バナーのサイズと位置";
 "Drag the banner during a break to move or resize it." = "休憩中にバナーをドラッグすると位置やサイズを変更できます。";
 "Short break phrases" = "短い休憩のメッセージ";

@@ -140,6 +140,7 @@
 "Days and hours" = "日期和时段";
 "Show the break banner" = "显示休息横幅";
 "Without it, a break shows only the border glow." = "关闭后，休息时只有屏幕边缘发光。";
+"The border glow is at 0%, so without the banner a break shows nothing." = "边缘发光强度为 0%，因此没有横幅时，休息期间不会显示任何内容。";
 "Banner size and position" = "横幅大小和位置";
 "Drag the banner during a break to move or resize it." = "休息期间可拖动横幅来移动它或调整大小。";
 "Short break phrases" = "短休息提示语";

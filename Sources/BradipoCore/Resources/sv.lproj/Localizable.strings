@@ -140,6 +140,7 @@
 "Days and hours" = "Dagar och tider";
 "Show the break banner" = "Visa pausbanderollen";
 "Without it, a break shows only the border glow." = "Utan banderollen syns bara ljuset längs skärmkanten under pausen.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Kantljuset står på 0 %, så utan banderollen visar en paus ingenting.";
 "Banner size and position" = "Banderollens storlek och placering";
 "Drag the banner during a break to move or resize it." = "Dra i banderollen under en paus för att flytta den eller ändra storlek.";
 "Short break phrases" = "Texter för korta pauser";

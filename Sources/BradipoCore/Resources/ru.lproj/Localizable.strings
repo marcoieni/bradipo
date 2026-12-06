@@ -140,6 +140,7 @@
 "Days and hours" = "Дни и часы";
 "Show the break banner" = "Показывать баннер перерыва";
 "Without it, a break shows only the border glow." = "Без баннера во время перерыва видна только подсветка краёв экрана.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Подсветка краёв на 0 %, поэтому без баннера во время перерыва ничего не видно.";
 "Banner size and position" = "Размер и положение баннера";
 "Drag the banner during a break to move or resize it." = "Во время перерыва перетащите баннер, чтобы переместить его или изменить размер.";
 "Short break phrases" = "Фразы для коротких перерывов";

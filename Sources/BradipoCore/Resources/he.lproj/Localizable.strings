@@ -140,6 +140,7 @@
 "Days and hours" = "ימים ושעות";
 "Show the break banner" = "הצגת כרזת ההפסקה";
 "Without it, a break shows only the border glow." = "בלעדיה, בזמן ההפסקה יופיע רק הזוהר בשולי המסך.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "עוצמת הזוהר בשולי המסך היא 0%, ולכן בלי הכרזה לא יוצג דבר בזמן ההפסקה.";
 "Banner size and position" = "גודל הכרזה ומיקומה";
 "Drag the banner during a break to move or resize it." = "כדי להזיז את הכרזה או לשנות את גודלה, יש לגרור אותה בזמן הפסקה.";
 "Short break phrases" = "משפטים להפסקות קצרות";

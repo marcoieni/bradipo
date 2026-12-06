@@ -140,6 +140,7 @@
 "Days and hours" = "Päevad ja kellaajad";
 "Show the break banner" = "Näita pausiriba";
 "Without it, a break shows only the border glow." = "Kui see on välja lülitatud, helendavad pausi ajal ainult ekraani servad.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Servade helendus on 0%, seega ilma pausiribata ei näita paus midagi.";
 "Banner size and position" = "Pausiriba suurus ja asukoht";
 "Drag the banner during a break to move or resize it." = "Riba liigutamiseks või suuruse muutmiseks lohista seda pausi ajal.";
 "Short break phrases" = "Lühikese pausi sõnumid";

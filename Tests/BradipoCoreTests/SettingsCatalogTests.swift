@@ -87,6 +87,19 @@ private let english = Locale(identifier: "en")
         == "L’intervallo di lavoro è più breve, quindi un posticipo dura al massimo 5 min.")
 }
 
+@Test func theBannerRowSaysABreakShowsNothingWithoutTheBannerWhileTheGlowIsAtZero() {
+    // In place of its detail, which says that without the banner a break shows only the glow. It says so whether the
+    // banner is on or off: with it on, it's what turning it off would leave.
+    #expect(Setting.showBannerDetail(glowIntensity: 0, in: english)
+        == "The border glow is at 0%, so without the banner a break shows nothing.")
+}
+
+@Test func theBannerRowKeepsItsDetailWhileTheOverlayDrawsAGlow() {
+    // The slider shows 0.4% as 0%, but the overlay still draws it.
+    #expect(Setting.showBannerDetail(glowIntensity: 0.004, in: english) == nil)
+    #expect(Setting.showBannerDetail(glowIntensity: 0.26, in: english) == nil)
+}
+
 @Test func restoringDefaultsSaysItTurnsOffLaunchAtLoginWhenThatsAllItChanges() {
     // Launch at login alone enables the button, and there are no settings saved to clear.
     #expect(Setting.restoreDefaultsMessage(savedChanges: false, launchesAtLogin: true, in: english)

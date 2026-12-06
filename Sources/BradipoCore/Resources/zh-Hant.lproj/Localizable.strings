@@ -140,6 +140,7 @@
 "Days and hours" = "日期與時段";
 "Show the break banner" = "顯示休息橫幅";
 "Without it, a break shows only the border glow." = "關閉後，休息時只有螢幕邊緣會發光。";
+"The border glow is at 0%, so without the banner a break shows nothing." = "邊緣光暈強度為 0%，因此沒有橫幅時，休息期間不會顯示任何內容。";
 "Banner size and position" = "橫幅大小與位置";
 "Drag the banner during a break to move or resize it." = "休息時可拖移橫幅來移動位置或調整大小。";
 "Short break phrases" = "短休息提示語";

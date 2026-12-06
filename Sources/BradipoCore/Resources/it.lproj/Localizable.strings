@@ -179,6 +179,8 @@
 "Days and hours" = "Giorni e orari";
 "Show the break banner" = "Mostra il banner della pausa";
 "Without it, a break shows only the border glow." = "Senza banner, la pausa mostra solo il bagliore del bordo.";
+/* In place of the detail of the banner's switch while the border glow is at 0%, whether the switch is on or off. */
+"The border glow is at 0%, so without the banner a break shows nothing." = "Il bagliore del bordo è allo 0%, quindi senza banner la pausa non mostra nulla.";
 "Banner size and position" = "Dimensioni e posizione del banner";
 "Drag the banner during a break to move or resize it." = "Trascina il banner durante una pausa per spostarlo o ridimensionarlo.";
 "Short break phrases" = "Frasi delle pause brevi";

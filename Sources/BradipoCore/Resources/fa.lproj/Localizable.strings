@@ -140,6 +140,7 @@
 "Days and hours" = "روزها و ساعت‌ها";
 "Show the break banner" = "نمایش نوار یادآور استراحت";
 "Without it, a break shows only the border glow." = "با خاموش کردن این گزینه، هنگام استراحت فقط حاشیهٔ نورانی دیده می‌شود.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "شدت نور حاشیه ۰٪ است، پس بدون نوار یادآور، هنگام استراحت چیزی نمایش داده نمی‌شود.";
 "Banner size and position" = "اندازه و جای نوار یادآور";
 "Drag the banner during a break to move or resize it." = "هنگام استراحت، نوار را بکشید تا جایش یا اندازه‌اش را تغییر دهید.";
 "Short break phrases" = "عبارت‌های استراحت کوتاه";

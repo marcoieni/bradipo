@@ -140,6 +140,7 @@
 "Days and hours" = "Hari dan waktu";
 "Show the break banner" = "Tunjukkan sepanduk rehat";
 "Without it, a break shows only the border glow." = "Tanpanya, hanya cahaya di tepi skrin kelihatan semasa rehat.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Cahaya tepi berada pada 0%, jadi tanpa sepanduk, rehat tidak menunjukkan apa-apa.";
 "Banner size and position" = "Saiz dan kedudukan sepanduk";
 "Drag the banner during a break to move or resize it." = "Seret sepanduk semasa rehat untuk mengalih atau mengubah saiznya.";
 "Short break phrases" = "Frasa rehat pendek";

@@ -140,6 +140,7 @@
 "Days and hours" = "Dienos ir valandos";
 "Show the break banner" = "Rodyti pertraukos juostą";
 "Without it, a break shows only the border glow." = "Išjungus per pertrauką švytės tik ekrano kraštai.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Kraštų švytėjimas nustatytas ties 0%, todėl be juostos per pertrauką nieko nesimatys.";
 "Banner size and position" = "Juostos dydis ir vieta";
 "Drag the banner during a break to move or resize it." = "Norėdami perkelti juostą ar pakeisti jos dydį, vilkite ją per pertrauką.";
 "Short break phrases" = "Trumpų pertraukų žinutės";

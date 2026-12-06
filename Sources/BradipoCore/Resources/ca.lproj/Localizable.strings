@@ -140,6 +140,7 @@
 "Days and hours" = "Dies i hores";
 "Show the break banner" = "Mostra el bàner de pausa";
 "Without it, a break shows only the border glow." = "Sense el bàner, durant la pausa només s’il·lumina la vora de la pantalla.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "La vora il·luminada és al 0 %, així que sense el bàner una pausa no mostra res.";
 "Banner size and position" = "Mida i posició del bàner";
 "Drag the banner during a break to move or resize it." = "Arrossega el bàner durant una pausa per moure’l o canviar-ne la mida.";
 "Short break phrases" = "Frases per a pauses curtes";

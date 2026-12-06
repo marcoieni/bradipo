@@ -140,6 +140,7 @@
 "Days and hours" = "Dni a časy";
 "Show the break banner" = "Zobraziť banner prestávky";
 "Without it, a break shows only the border glow." = "Bez bannera počas prestávky svieti iba okraj obrazovky.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Žiara okraja je na 0 %, takže bez bannera prestávka nič nezobrazí.";
 "Banner size and position" = "Veľkosť a poloha bannera";
 "Drag the banner during a break to move or resize it." = "Potiahnutím bannera počas prestávky zmeníte jeho polohu alebo veľkosť.";
 "Short break phrases" = "Texty krátkych prestávok";

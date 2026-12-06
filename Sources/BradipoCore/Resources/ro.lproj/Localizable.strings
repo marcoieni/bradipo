@@ -140,6 +140,7 @@
 "Days and hours" = "Zile și ore";
 "Show the break banner" = "Afișează bannerul de pauză";
 "Without it, a break shows only the border glow." = "Fără banner, în timpul pauzei se luminează doar marginea ecranului.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Lumina de pe margine e la 0%, așa că fără banner o pauză nu afișează nimic.";
 "Banner size and position" = "Dimensiunea și poziția bannerului";
 "Drag the banner during a break to move or resize it." = "Trage de banner în timpul unei pauze pentru a-l muta sau redimensiona.";
 "Short break phrases" = "Mesaje pentru pauze scurte";

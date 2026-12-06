@@ -140,6 +140,7 @@
 "Days and hours" = "Dnevi in ure";
 "Show the break banner" = "Prikaži pasico za odmor";
 "Without it, a break shows only the border glow." = "Brez pasice med odmorom sveti samo rob zaslona.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Sij ob robu je na 0 %, zato brez pasice odmor ne prikaže ničesar.";
 "Banner size and position" = "Velikost in položaj pasice";
 "Drag the banner during a break to move or resize it." = "Med odmorom povlecite pasico, da jo premaknete ali ji spremenite velikost.";
 "Short break phrases" = "Besedila za kratke odmore";

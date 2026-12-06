@@ -140,6 +140,7 @@
 "Days and hours" = "நாட்களும் நேரங்களும்";
 "Show the break banner" = "இடைவேளைப் பட்டையைக் காட்டு";
 "Without it, a break shows only the border glow." = "இதை அணைத்தால் இடைவேளையின் போது திரையின் விளிம்பில் மட்டும் ஒளி தெரியும்.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "விளிம்பு ஒளி 0% இல் உள்ளது, எனவே பட்டை இல்லாமல் இடைவேளையில் எதுவும் தெரியாது.";
 "Banner size and position" = "பட்டையின் அளவும் இடமும்";
 "Drag the banner during a break to move or resize it." = "இடைவேளையின் போது பட்டையை இழுத்து நகர்த்தலாம் அல்லது அதன் அளவை மாற்றலாம்.";
 "Short break phrases" = "சிறிய இடைவேளைச் செய்திகள்";

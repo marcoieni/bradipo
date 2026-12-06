@@ -140,6 +140,7 @@
 "Days and hours" = "Dani i sati";
 "Show the break banner" = "Prikaži natpis za stanku";
 "Without it, a break shows only the border glow." = "Bez natpisa tijekom stanke svijetli samo rub zaslona.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Sjaj ruba je na 0 %, pa bez natpisa stanka ne prikazuje ništa.";
 "Banner size and position" = "Veličina i položaj natpisa";
 "Drag the banner during a break to move or resize it." = "Povucite natpis tijekom stanke kako biste ga premjestili ili mu promijenili veličinu.";
 "Short break phrases" = "Poruke za kratke stanke";

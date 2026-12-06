@@ -140,6 +140,7 @@
 "Days and hours" = "రోజులు, వేళలు";
 "Show the break banner" = "విరామ బ్యానర్ చూపు";
 "Without it, a break shows only the border glow." = "దీన్ని ఆఫ్ చేస్తే విరామంలో అంచుల వెలుగు మాత్రమే కనిపిస్తుంది.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "అంచుల వెలుగు 0% వద్ద ఉంది, కాబట్టి బ్యానర్ లేకుంటే విరామంలో ఏమీ కనిపించదు.";
 "Banner size and position" = "బ్యానర్ పరిమాణం, స్థానం";
 "Drag the banner during a break to move or resize it." = "స్థానం లేదా పరిమాణం మార్చడానికి విరామంలో బ్యానర్‌ను లాగండి.";
 "Short break phrases" = "చిన్న విరామం కోసం వాక్యాలు";

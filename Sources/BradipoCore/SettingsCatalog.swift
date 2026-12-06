@@ -204,6 +204,16 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         return String(bradipo: "The work interval is shorter, so a snooze lasts at most \(longest).", locale: locale)
     }
 
+    /// What the banner's row says in place of its detail, in the language of `locale`, while the border glow's
+    /// `glowIntensity`, from 0 to 1, is 0: that without the banner a break shows nothing, rather than only the glow as
+    /// the detail says. Nil while there's a glow, even one the slider rounds to 0%, since the overlay draws any glow
+    /// above 0.
+    public static func showBannerDetail(glowIntensity: Double, in locale: Locale = .interface) -> String? {
+        guard glowIntensity == 0 else { return nil }
+        return String(bradipo: "The border glow is at 0%, so without the banner a break shows nothing.",
+                      locale: locale)
+    }
+
     /// What Restore Defaults says it does, in the language of `locale`: it clears the settings saved, while there are
     /// `savedChanges`, and turns off Launch at login, while it `launchesAtLogin`. Either one enables the button, so the
     /// alert says only what restoring changes. Each sentence has a line of its own, so that no space comes between

@@ -140,6 +140,7 @@
 "Days and hours" = "วันและเวลา";
 "Show the break banner" = "แสดงแบนเนอร์พัก";
 "Without it, a break shows only the border glow." = "เมื่อปิด จะแสดงเพียงแสงเรืองที่ขอบหน้าจอขณะพัก";
+"The border glow is at 0%, so without the banner a break shows nothing." = "แสงที่ขอบหน้าจออยู่ที่ 0% ดังนั้นหากไม่มีแบนเนอร์ จะไม่มีอะไรแสดงขณะพัก";
 "Banner size and position" = "ขนาดและตำแหน่งแบนเนอร์";
 "Drag the banner during a break to move or resize it." = "ลากแบนเนอร์ขณะพักเพื่อย้ายหรือปรับขนาด";
 "Short break phrases" = "ข้อความสำหรับการพักสั้น";

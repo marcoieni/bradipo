@@ -140,6 +140,7 @@
 "Days and hours" = "Mga araw at oras";
 "Show the break banner" = "Ipakita ang banner ng pahinga";
 "Without it, a break shows only the border glow." = "Kapag naka-off, ang liwanag lang sa gilid ng screen ang makikita habang nagpapahinga.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Nasa 0% ang liwanag sa gilid, kaya walang makikita habang nagpapahinga kung walang banner.";
 "Banner size and position" = "Laki at puwesto ng banner";
 "Drag the banner during a break to move or resize it." = "Habang nagpapahinga, i-drag ang banner para ilipat ito o baguhin ang laki.";
 "Short break phrases" = "Mga mensahe sa maikling pahinga";

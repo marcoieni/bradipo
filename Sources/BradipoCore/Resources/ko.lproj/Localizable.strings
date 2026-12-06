@@ -140,6 +140,7 @@
 "Days and hours" = "요일 및 시간";
 "Show the break banner" = "휴식 배너 표시";
 "Without it, a break shows only the border glow." = "끄면 휴식 중에 화면 테두리만 빛납니다.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "테두리 밝기가 0%이므로 배너가 없으면 휴식 중에 아무것도 표시되지 않습니다.";
 "Banner size and position" = "배너 크기 및 위치";
 "Drag the banner during a break to move or resize it." = "휴식 중에 배너를 드래그하여 위치나 크기를 변경하세요.";
 "Short break phrases" = "짧은 휴식 문구";

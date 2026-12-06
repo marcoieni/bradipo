@@ -140,6 +140,7 @@
 "Days and hours" = "ದಿನಗಳು ಮತ್ತು ಸಮಯ";
 "Show the break banner" = "ವಿರಾಮದ ಬ್ಯಾನರ್ ತೋರಿಸಿ";
 "Without it, a break shows only the border glow." = "ಇದನ್ನು ಆಫ್ ಮಾಡಿದರೆ ವಿರಾಮದಲ್ಲಿ ಅಂಚಿನ ಹೊಳಪು ಮಾತ್ರ ಕಾಣಿಸುತ್ತದೆ.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "ಅಂಚಿನ ಹೊಳಪು 0% ಇದೆ, ಆದ್ದರಿಂದ ಬ್ಯಾನರ್ ಇಲ್ಲದೆ ವಿರಾಮದಲ್ಲಿ ಏನೂ ಕಾಣಿಸುವುದಿಲ್ಲ.";
 "Banner size and position" = "ಬ್ಯಾನರ್ ಗಾತ್ರ ಮತ್ತು ಸ್ಥಾನ";
 "Drag the banner during a break to move or resize it." = "ವಿರಾಮದ ವೇಳೆ ಬ್ಯಾನರ್ ಎಳೆದು ಅದರ ಸ್ಥಾನ ಅಥವಾ ಗಾತ್ರವನ್ನು ಬದಲಿಸಿ.";
 "Short break phrases" = "ಸಣ್ಣ ವಿರಾಮದ ಸಂದೇಶಗಳು";

@@ -140,6 +140,7 @@
 "Days and hours" = "Ημέρες και ώρες";
 "Show the break banner" = "Εμφάνιση πλαισίου διαλείμματος";
 "Without it, a break shows only the border glow." = "Χωρίς αυτό, στο διάλειμμα φωτίζεται μόνο το περίγραμμα της οθόνης.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Ο φωτισμός περιγράμματος είναι στο 0%, οπότε χωρίς το πλαίσιο ένα διάλειμμα δεν δείχνει τίποτα.";
 "Banner size and position" = "Μέγεθος και θέση πλαισίου";
 "Drag the banner during a break to move or resize it." = "Σύρετε το πλαίσιο στη διάρκεια ενός διαλείμματος για μετακίνηση ή αλλαγή μεγέθους.";
 "Short break phrases" = "Φράσεις σύντομων διαλειμμάτων";

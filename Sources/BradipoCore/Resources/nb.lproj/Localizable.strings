@@ -140,6 +140,7 @@
 "Days and hours" = "Dager og klokkeslett";
 "Show the break banner" = "Vis pausebanneret";
 "Without it, a break shows only the border glow." = "Uten banneret vises bare lyset langs skjermkanten i pausen.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Kantlyset står på 0 %, så uten banneret viser en pause ingenting.";
 "Banner size and position" = "Bannerets størrelse og plassering";
 "Drag the banner during a break to move or resize it." = "Dra i banneret i en pause for å flytte det eller endre størrelsen.";
 "Short break phrases" = "Tekster for korte pauser";

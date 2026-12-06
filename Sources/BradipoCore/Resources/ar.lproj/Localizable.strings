@@ -140,6 +140,7 @@
 "Days and hours" = "الأيام والساعات";
 "Show the break banner" = "إظهار لافتة الاستراحة";
 "Without it, a break shows only the border glow." = "عند إيقافها يظهر أثناء الاستراحة توهج الحواف فقط.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "توهج الحواف عند 0%، لذا لا يظهر شيء أثناء الاستراحة من دون اللافتة.";
 "Banner size and position" = "حجم اللافتة وموضعها";
 "Drag the banner during a break to move or resize it." = "اسحب اللافتة أثناء الاستراحة لتحريكها أو تغيير حجمها.";
 "Short break phrases" = "عبارات الاستراحة القصيرة";

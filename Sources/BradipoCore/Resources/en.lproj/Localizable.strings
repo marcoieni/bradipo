@@ -180,6 +180,8 @@
 "Days and hours" = "Days and hours";
 "Show the break banner" = "Show the break banner";
 "Without it, a break shows only the border glow." = "Without it, a break shows only the border glow.";
+/* In place of the detail of the banner's switch while the border glow is at 0%, whether the switch is on or off. */
+"The border glow is at 0%, so without the banner a break shows nothing." = "The border glow is at 0%, so without the banner a break shows nothing.";
 "Banner size and position" = "Banner size and position";
 "Drag the banner during a break to move or resize it." = "Drag the banner during a break to move or resize it.";
 "Short break phrases" = "Short break phrases";

@@ -140,6 +140,7 @@
 "Days and hours" = "Siku na saa";
 "Show the break banner" = "Onyesha bango la mapumziko";
 "Without it, a break shows only the border glow." = "Ukizima bango, utaona mwangaza wa ukingo pekee wakati wa mapumziko.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Mwangaza wa ukingo uko kwenye 0%, kwa hivyo bila bango, mapumziko hayaonyeshi chochote.";
 "Banner size and position" = "Ukubwa na mahali pa bango";
 "Drag the banner during a break to move or resize it." = "Buruta bango wakati wa mapumziko ili kulihamisha au kubadili ukubwa wake.";
 "Short break phrases" = "Ujumbe wa mapumziko mafupi";

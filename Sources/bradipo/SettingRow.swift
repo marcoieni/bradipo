@@ -33,7 +33,10 @@ struct SettingRow: View {
         case .workingHours:
             DependentRow(on: DefaultsKey.workingHoursOnly) { WorkingWeek(apply: host.apply) }
         case .showBanner:
-            SavedToggle(setting: setting, key: DefaultsKey.showBreakBanner, apply: host.apply)
+            // The glow's slider sets the overlay's intensity as it moves, so the detail follows it.
+            SavedToggle(setting: setting, key: DefaultsKey.showBreakBanner,
+                        detail: Setting.showBannerDetail(glowIntensity: host.overlay.intensity.value),
+                        apply: host.apply)
         case .bannerPlacement:
             BannerReset(host: host)
         case .shortBreakPhrases:
@@ -329,17 +332,23 @@ private struct DependentRow<Content: View>: View {
 
 private struct SavedToggle: View {
     let setting: Setting
+    /// What the row says in place of the catalog's detail while other settings change what the switch does, such as
+    /// that without the banner a break shows nothing while the glow is at 0%. The switch has it as its hint too: in the
+    /// grouped form, VoiceOver reads the switch with its title alone.
+    let detail: String?
     let apply: () -> Void
     @AppStorage private var isOn: Bool
 
-    init(setting: Setting, key: String, apply: @escaping () -> Void) {
+    init(setting: Setting, key: String, detail: String? = nil, apply: @escaping () -> Void) {
         self.setting = setting
+        self.detail = detail
         self.apply = apply
         _isOn = AppStorage(wrappedValue: false, key)
     }
 
     var body: some View {
-        Toggle(isOn: $isOn) { RowLabel(setting) }
+        Toggle(isOn: $isOn) { RowLabel(setting, detail: detail) }
+            .accessibilityHint(Text(detail ?? ""))
             .takesSearchFocus()
             .onChange(of: isOn) { apply() }
     }

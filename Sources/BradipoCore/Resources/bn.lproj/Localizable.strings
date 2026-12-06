@@ -140,6 +140,7 @@
 "Days and hours" = "দিন ও সময়";
 "Show the break banner" = "বিরতির ব্যানার দেখান";
 "Without it, a break shows only the border glow." = "এটি বন্ধ থাকলে বিরতির সময় শুধু পর্দার ধারে আভা দেখা যায়।";
+"The border glow is at 0%, so without the banner a break shows nothing." = "ধারের আভার তীব্রতা 0%, তাই ব্যানার ছাড়া বিরতির সময় কিছুই দেখা যায় না।";
 "Banner size and position" = "ব্যানারের আকার ও অবস্থান";
 "Drag the banner during a break to move or resize it." = "বিরতির সময় ব্যানারটি টেনে সরান বা তার আকার বদলান।";
 "Short break phrases" = "ছোট বিরতির বার্তা";

@@ -140,6 +140,7 @@
 "Days and hours" = "Päivät ja kellonajat";
 "Show the break banner" = "Näytä taukopalkki";
 "Without it, a break shows only the border glow." = "Muuten tauon aikana näkyy vain näytön reunan hohde.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Reunan hohde on 0 %, joten ilman taukopalkkia tauko ei näytä mitään.";
 "Banner size and position" = "Palkin koko ja sijainti";
 "Drag the banner during a break to move or resize it." = "Siirrä palkkia tai muuta sen kokoa vetämällä tauon aikana.";
 "Short break phrases" = "Lyhyen tauon tekstit";

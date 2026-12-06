@@ -140,6 +140,7 @@
 "Days and hours" = "Ngày và giờ";
 "Show the break banner" = "Hiện biểu ngữ nghỉ";
 "Without it, a break shows only the border glow." = "Khi tắt, chỉ có viền màn hình phát sáng trong giờ nghỉ.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Viền sáng đang ở mức 0%, nên khi không có biểu ngữ, giờ nghỉ không hiển thị gì.";
 "Banner size and position" = "Kích thước và vị trí biểu ngữ";
 "Drag the banner during a break to move or resize it." = "Kéo biểu ngữ trong giờ nghỉ để di chuyển hoặc đổi kích thước.";
 "Short break phrases" = "Thông điệp khi nghỉ ngắn";

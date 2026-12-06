@@ -140,6 +140,7 @@
 "Days and hours" = "दिवस आणि वेळा";
 "Show the break banner" = "विश्रांतीचा बॅनर दाखवा";
 "Without it, a break shows only the border glow." = "हे बंद केल्यास विश्रांतीत फक्त कडेचा प्रकाश दिसतो.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "कडेच्या प्रकाशाची तीव्रता ०% आहे, म्हणून बॅनरशिवाय विश्रांतीत काहीही दिसत नाही.";
 "Banner size and position" = "बॅनरचा आकार आणि जागा";
 "Drag the banner during a break to move or resize it." = "विश्रांतीदरम्यान बॅनर ओढून त्याची जागा किंवा आकार बदला.";
 "Short break phrases" = "लहान विश्रांतीसाठी वाक्ये";

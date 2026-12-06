@@ -140,6 +140,7 @@
 "Days and hours" = "Jours et horaires";
 "Show the break banner" = "Afficher la bannière de pause";
 "Without it, a break shows only the border glow." = "Sans la bannière, seul le bord de l’écran s’illumine pendant la pause.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "La lueur du bord est à 0 %, donc sans la bannière une pause n’affiche rien.";
 "Banner size and position" = "Taille et position de la bannière";
 "Drag the banner during a break to move or resize it." = "Pendant une pause, faites glisser la bannière pour la déplacer ou la redimensionner.";
 "Short break phrases" = "Messages des pauses courtes";
