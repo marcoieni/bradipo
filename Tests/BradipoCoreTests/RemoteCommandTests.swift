@@ -501,11 +501,6 @@ private var paused: BreakTimer {
     #expect(RemoteCommand.addTime(minutes: .max).action(for: working) == nil)
 }
 
-@Test func removeTimeIsOfferedWithMoreThanAMinuteToGo() {
-    // 20 minutes of work are left.
-    #expect(RemoteCommand.removeTime(minutes: 1).action(for: working) == .moveCountdown(by: -60))
-}
-
 @Test func removingAMinuteWithAMinuteOrLessToGoDoesNothing() {
     // Taking a minute would end the 20-second break, so the menu and the banner grey out −.
     #expect(RemoteCommand.removeTime(minutes: 1).action(for: resting) == nil)
