@@ -32,7 +32,9 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
              [.screenSharing]]
         case .sounds: [[.startSound, .endSound]]
         case .automation: [[.startScript, .endScript], [.startShortcut, .endShortcut]]
-        case .meetings: [[.deferDuringMeetings, .cameraHoldsBreaks], [.ignoredApps]]
+        // The grace period follows the apps in front that hold breaks too, so it doesn't depend on the meetings'
+        // switch.
+        case .meetings: [[.deferDuringMeetings, .cameraHoldsBreaks], [.ignoredApps], [.gracePeriod]]
         case .apps: [[.appsHoldingBreaks]]
         case .history: [[.keepHistory], [.recentDays], [.clearHistory]]
         case .general: [[.launchAtLogin], [.menuBarCountdown], [.version, .updates, .sourceCode], [.restoreDefaults]]
@@ -47,7 +49,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     case showBanner, bannerPlacement, shortBreakPhrases, longBreakPhrases, accentColor, glowIntensity, screenSharing
     case startSound, endSound
     case startScript, endScript, startShortcut, endShortcut
-    case deferDuringMeetings, cameraHoldsBreaks, ignoredApps
+    case deferDuringMeetings, cameraHoldsBreaks, ignoredApps, gracePeriod
     case appsHoldingBreaks
     case keepHistory, recentDays, clearHistory
     case launchAtLogin, menuBarCountdown, version, updates, sourceCode, restoreDefaults
@@ -79,6 +81,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .deferDuringMeetings: "Defer breaks during meetings"
         case .cameraHoldsBreaks: "Camera holds breaks"
         case .ignoredApps: "Ignored apps"
+        case .gracePeriod: "Grace period after a hold"
         case .appsHoldingBreaks: "Apps that hold breaks"
         case .keepHistory: "Keep a history of breaks"
         // As many days as `BreakHistory.dayCount`.
@@ -121,6 +124,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .cameraHoldsBreaks: ["Desk View", "Virtual camera", "Webcam", "Microphone only"]
         // What ignoring covers, and what the button says.
         case .ignoredApps: ["Microphone", "Add App…"]
+        // What the break does once the hold ends, Custom as for the other lengths, and the sections of the meetings and
+        // the apps in front that it follows, since a search doesn't look in the title of a setting's section.
+        case .gracePeriod: ["Delay", "Wait", "Custom", "Meetings", "Apps"]
         // What such an app is likely to be, where it holds breaks, and what the button says.
         case .appsHoldingBreaks: ["Games", "In front", "Add App…"]
         // What else someone might call a list of their breaks by day.
@@ -169,6 +175,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .deferDuringMeetings: "A break that comes due waits while another app uses the microphone."
         case .cameraHoldsBreaks: "Turn off if a virtual camera or Desk View keeps the camera on all day."
         case .ignoredApps: "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera."
+        case .gracePeriod: "Once a meeting or an app in front stops holding a break, the break waits before it starts."
         case .appsHoldingBreaks: "A break that comes due waits while one of them is in front."
         case .keepHistory: "Kept only on this Mac."
         case .menuBarCountdown: "Without it, the sloth takes its place. Near a break means the minute before it."
@@ -205,6 +212,11 @@ public enum Setting: CaseIterable, Hashable, Sendable {
             Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To \
             ignore one, turn on that service here while the app uses the microphone. That ignores every app that \
             records through the service.
+            """
+        case .gracePeriod:
+            """
+            If a meeting or an app in front holds the break again during the grace period, the grace period starts \
+            over when the hold ends.
             """
         case .appsHoldingBreaks:
             """

@@ -152,6 +152,34 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
     #expect(timeUntilNextTick(of: timer, countdown: .never) == 1)
 }
 
+@Test func theGracePeriodAfterACallRechecksEverySecondWhateverTheMenuBarShows() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, gracePeriod: 10, now: 0)
+    timer.tick(at: 20 * 60, activity: .meeting)
+    #expect(timeUntilNextTick(of: timer, countdown: .never) == 1)
+    // A quarter of a second into a second, the poll finds the call over, which starts the grace period.
+    timer.tick(at: 20 * 60 + 30.25, activity: .active)
+    #expect(timer.pauseReason == nil)
+    // A call that comes back during the grace period holds the break again, and nothing observes the camera, so the
+    // app goes on polling with the sloth in the countdown's place too. Sleeping the 10 seconds until the grace period
+    // ends, it would miss a call on the camera alone that comes back and ends again meanwhile, and the break would
+    // start less than the grace period after that call.
+    #expect(timeUntilNextTick(of: timer, countdown: .never) == 1)
+    // A countdown in the menu bar shows it a second at a time, also near breaks, as it's less than a minute.
+    #expect(MenuBarCountdown.nearBreaks.isShown(for: timer))
+    #expect(timeUntilNextTick(of: timer, countdown: .nearBreaks) == 1)
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == 1)
+    // A tick off the second, such as for the microphone starting, has the next one come as the countdown shows a new
+    // second, whatever the menu bar shows.
+    timer.tick(at: 20 * 60 + 33.5, activity: .active)
+    #expect(timeUntilNextTick(of: timer, countdown: .never) == 0.75)
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == 0.75)
+    // Half a second before the grace period ends, the next tick comes as it ends rather than a second later, and
+    // starts the break.
+    timer.tick(at: 20 * 60 + 39.75, activity: .active)
+    #expect(timeUntilNextTick(of: timer, countdown: .never) == 0.5)
+    #expect(timer.tick(at: 20 * 60 + 40.25, activity: .active) == .started)
+}
+
 @Test func neverTheEndOfWorkingHoursWakesTheAppWhenItComesBeforeTheBreak() {
     // At 16:55, with the hours ending at 17:00, the countdown starts over 5 minutes from now rather than run out in 15.
     #expect(timeUntilNextTick(of: workInterval(left: 15 * 60), countdown: .never,

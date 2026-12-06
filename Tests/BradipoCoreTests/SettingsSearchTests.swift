@@ -506,6 +506,23 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(SettingsSearch.results(for: "postpone").settings.map(\.place.setting) == [.snoozeLength])
 }
 
+@Test func searchFindsTheGracePeriodByWhatTheBreakDoesMeanwhile() {
+    // Someone who doesn't want a break the moment a call ends might look for a wait or a delay, not a grace period.
+    #expect(SettingsSearch.results(for: "wait").settings.map(\.place.setting) == [.gracePeriod])
+    // A snooze delays a break too.
+    #expect(SettingsSearch.results(for: "delay").settings.map(\.place.setting) == [.snoozeLength, .gracePeriod])
+}
+
+@Test func searchFindsTheGracePeriodFromTheMeetingsAndAppsThatHoldBreaks() {
+    // Someone might look for a delay after a call as "meeting delay". Each word of a query has to be in the title or a
+    // keyword, and the search doesn't look in the title of the Meetings section that the grace period is in, so the
+    // keywords take it.
+    #expect(SettingsSearch.results(for: "meeting delay").settings.map(\.place.setting) == [.gracePeriod])
+    // The grace period also follows an app in front that held the break, so someone might look for a delay after a
+    // game as "app delay". So the keywords take the name of the Apps section too, where those apps are chosen.
+    #expect(SettingsSearch.results(for: "app delay").settings.map(\.place.setting) == [.gracePeriod])
+}
+
 @Test func anItalianSearchFindsAndHighlightsTheItalianTitles() throws {
     // The window shows the titles in Italian, so someone types Italian words, and the highlight covers them.
     let italian = Locale(identifier: "it_IT")

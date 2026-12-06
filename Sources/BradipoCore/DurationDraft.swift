@@ -31,7 +31,8 @@ public struct DurationDraft: Equatable, Sendable {
     }
 
     /// What the row says when Return can't save the fields, or nil when it can. It names the shortest and longest
-    /// lengths the fields take, 0:01 and 99:59, the same limits as `ScheduleLimits.seconds`.
+    /// lengths the fields take, 0:01 and 99:59, the same limits as `ScheduleLimits.seconds`. A length that can be off
+    /// is turned off in its pop-up rather than typed as 0:00.
     public var problem: String? {
         duration == nil ? String(bradipo: "Enter a length from 0:01 to 99:59.") : nil
     }

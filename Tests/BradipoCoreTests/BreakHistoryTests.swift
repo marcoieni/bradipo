@@ -93,6 +93,46 @@ private struct Recorded {
                  outcome: .break(.short, started: .afterSnooze, ended: .ranFullLength)))
 }
 
+@Test func aSnoozedBreakThatWaitedOutAGracePeriodIsRecordedAsBackAfterTheSnoozeFromWhenItStarted() {
+    var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, snoozeDuration: 10, gracePeriod: 10,
+                                              now: 0))
+    recorded.entry(at: wallClock(20)) { $0.tick(at: 20, activity: .active) }
+    recorded.entry(at: wallClock(22)) { $0.snoozeBreak(at: 22) }
+    // The snooze runs out during a call, which holds the break until the call ends at 40. The grace period that starts
+    // then adds nothing.
+    recorded.entry(at: wallClock(32)) { $0.tick(at: 32, activity: .meeting) }
+    #expect(recorded.timer.pauseReason == .meeting)
+    #expect(recorded.entry(at: wallClock(40)) { $0.tick(at: 40, activity: .active) } == nil)
+    // The break starts once the grace period ends at 50, which is when it's recorded to have started, and it's still
+    // the one back after the snooze, as when the call alone holds it.
+    recorded.entry(at: wallClock(50)) { $0.tick(at: 50, activity: .active) }
+    #expect(recorded.entry(at: wallClock(55)) { $0.tick(at: 55, activity: .active) }
+        == Entry(start: wallClock(50), end: wallClock(55),
+                 outcome: .break(.short, started: .afterSnooze, ended: .ranFullLength)))
+}
+
+@Test func aBreakThatWaitedOutAGracePeriodIsRecordedAsDueFromWhenItStarted() {
+    var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0))
+    recorded.entry(at: wallClock(20)) { $0.tick(at: 20, activity: .meeting) }
+    // The call ends at 40, and the grace period that starts then adds nothing.
+    #expect(recorded.entry(at: wallClock(40)) { $0.tick(at: 40, activity: .active) } == nil)
+    recorded.entry(at: wallClock(50)) { $0.tick(at: 50, activity: .active) }
+    #expect(recorded.entry(at: wallClock(55)) { $0.tick(at: 55, activity: .active) }
+        == Entry(start: wallClock(50), end: wallClock(55),
+                 outcome: .break(.short, started: .due, ended: .ranFullLength)))
+}
+
+@Test func aBreakTakenByHandDuringAGracePeriodIsRecordedAsStartedByHand() {
+    var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0))
+    recorded.entry(at: wallClock(20)) { $0.tick(at: 20, activity: .meeting) }
+    recorded.entry(at: wallClock(40)) { $0.tick(at: 40, activity: .active) }
+    // Someone takes the break 3 seconds into the grace period, before it would start on its own.
+    recorded.entry(at: wallClock(43)) { $0.startBreak(at: 43, activity: .active) }
+    #expect(recorded.entry(at: wallClock(48)) { $0.tick(at: 48, activity: .active) }
+        == Entry(start: wallClock(43), end: wallClock(48),
+                 outcome: .break(.short, started: .byHand, ended: .ranFullLength)))
+}
+
 @Test func aSnoozedBreakAndTheOneThatComesBackAfterTheSnoozeAreRecordedEach() {
     var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, snoozeDuration: 10, now: 0))
     recorded.entry(at: wallClock(20)) { $0.tick(at: 20, activity: .active) }

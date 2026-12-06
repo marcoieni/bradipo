@@ -340,8 +340,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             return
         }
         // The tick reads the camera and microphone because `isOpeningOrTrackingMenu` is set, unless time away or an
-        // app in front settles the sample first. While the menu is closed, ticks that can't start a break leave them
-        // unread, which could leave a break action enabled during a call.
+        // app in front settles the sample first. While the menu is closed, ticks leave them unread unless a break is
+        // due or waits out its grace period, and an unread call could leave a break action enabled.
         tick()
     }
 
@@ -398,10 +398,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         overlay.refreshBannerCursor()
     }
 
-    /// Reads the camera and microphone only if the tick could start a break or the menu is open, since a call turns its
-    /// break actions off. Other ticks leave them unread: a meeting only holds a break that's due, and changes nothing
-    /// during a break. An ignored app can keep the microphone running all day, and a read then scans every audio
-    /// process, about 5 ms, unless the camera holds breaks and is on, or the call it last found is still recording.
+    /// Reads the camera and microphone only if the tick could start a break, or the break waits out the grace period
+    /// after a hold, which a call would hold again, or the menu is open, since a call turns its break actions off.
+    /// Other ticks leave them unread: a meeting only holds a break that's due, and changes nothing during a break. An
+    /// ignored app can keep the microphone running all day, and a read then scans every audio process, about 5 ms,
+    /// unless the camera holds breaks and is on, or the call it last found is still recording.
     @objc private func tick() {
         // Use one timestamp, so the tick that starts a break is the one whose sample read the camera and microphone.
         let time = now
@@ -799,8 +800,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 }
 
 private extension UserDefaults {
-    func duration(forKey key: String) -> TimeInterval {
-        TimeInterval(ScheduleLimits.seconds(integer(forKey: key)))
+    func duration(forKey key: String, canBeOff: Bool = false) -> TimeInterval {
+        TimeInterval(ScheduleLimits.seconds(integer(forKey: key), canBeOff: canBeOff))
     }
 
     var shortBreaks: Int {
@@ -825,7 +826,8 @@ private extension BreakTimer {
                   longBreakDuration: defaults.duration(forKey: DefaultsKey.longBreakSeconds),
                   shortBreaksBeforeLongBreak: defaults.shortBreaks,
                   longBreaksEnabled: defaults.bool(forKey: DefaultsKey.longBreaksEnabled),
-                  snoozeDuration: defaults.duration(forKey: DefaultsKey.snoozeSeconds), at: now)
+                  snoozeDuration: defaults.duration(forKey: DefaultsKey.snoozeSeconds),
+                  gracePeriod: defaults.duration(forKey: DefaultsKey.gracePeriodSeconds, canBeOff: true), at: now)
     }
 }
 

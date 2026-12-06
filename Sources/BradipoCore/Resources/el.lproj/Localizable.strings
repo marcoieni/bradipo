@@ -168,6 +168,8 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Απενεργοποιήστε το αν μια εικονική κάμερα ή η Προβολή γραφείου κρατά την κάμερα ενεργή όλη μέρα.";
 "Ignored apps" = "Εφαρμογές που αγνοούνται";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Μια εφαρμογή που αγνοείται μπορεί να χρησιμοποιεί το μικρόφωνο χωρίς να αναβάλλει τα διαλείμματα. Η εξαίρεση δεν ισχύει για την κάμερα.";
+"Grace period after a hold" = "Περίοδος χάριτος μετά από αναβολή";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Όταν μια συνάντηση ή μια εφαρμογή στο προσκήνιο σταματά να αναβάλλει ένα διάλειμμα, το διάλειμμα περιμένει πριν ξεκινήσει.";
 "Apps that hold breaks" = "Εφαρμογές που αναβάλλουν τα διαλείμματα";
 "A break that comes due waits while one of them is in front." = "Το προγραμματισμένο διάλειμμα περιμένει όσο μία από αυτές είναι στο προσκήνιο.";
 "Keep a history of breaks" = "Διατήρηση ιστορικού διαλειμμάτων";
@@ -192,6 +194,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Το αρχείο πρέπει να είναι εκτελέσιμο και ένα σκριπτ πρέπει να ξεκινά με μια γραμμή που ορίζει τον διερμηνέα του, όπως `#!/bin/sh`. Λαμβάνει δύο μεταβλητές περιβάλλοντος: η `BRADIPO_EVENT` είναι `break-start` ή `break-end` και η `BRADIPO_BREAK` είναι `short` ή `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Η συντόμευση λαμβάνει ένα λεξικό ως είσοδο: το `event` είναι `break-start` ή `break-end` και το `break` είναι `short` ή `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Ορισμένες εφαρμογές ηχογραφούν μέσω μιας κοινόχρηστης υπηρεσίας του macOS, όπως το Safari μέσω της `com.apple.WebKit.GPU`. Για να αγνοήσετε μια τέτοια εφαρμογή, ενεργοποιήστε εδώ αυτήν την υπηρεσία όσο η εφαρμογή χρησιμοποιεί το μικρόφωνο. Έτσι αγνοούνται όλες οι εφαρμογές που ηχογραφούν μέσω της υπηρεσίας.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "Αν μια συνάντηση ή μια εφαρμογή στο προσκήνιο αναβάλει ξανά το διάλειμμα κατά την περίοδο χάριτος, η περίοδος χάριτος ξεκινά από την αρχή όταν τελειώσει η αναβολή.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Μόνο μια εφαρμογή με εικονίδιο στο Dock μπορεί να είναι στο προσκήνιο. Μια εφαρμογή χωρίς εικονίδιο εκεί, όπως μια εφαρμογή της γραμμής μενού ή ο εκκινητής Raycast, δεν αναβάλλει ποτέ τα διαλείμματα, ακόμη κι αν την προσθέσετε εδώ.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "Το bradipo δεν μπορεί να ξέρει αν ξεκουραστήκατε, γι’ αυτό το ιστορικό δείχνει μόνο πώς τελείωσε κάθε διάλειμμα: διήρκεσε μέχρι το τέλος του, το τερματίσατε ή το αναβάλατε, ή τελείωσε όσο λείπατε, για παράδειγμα επειδή κλειδώσατε την οθόνη. Ένα διάλειμμα που αναβλήθηκε επιστρέφει ως ξεχωριστό διάλειμμα. Όταν ακολουθεί το μεγάλο διάλειμμα, η απουσία μπορεί να μετρήσει ως το μεγάλο διάλειμμα.";
 
@@ -199,6 +202,7 @@
 
 "%@, more information" = "%@, περισσότερες πληροφορίες";
 "Custom" = "Προσαρμογή";
+"Off" = "Απενεργοποιημένο";
 "%@, minutes" = "%@, λεπτά";
 "%@, seconds" = "%@, δευτερόλεπτα";
 "Day off" = "Ρεπό";
@@ -285,6 +289,7 @@
 "Virtual camera" = "Εικονική κάμερα";
 "Webcam" = "Κάμερα Ιστού";
 "Microphone only" = "Μόνο μικρόφωνο";
+"Wait" = "Αναμονή";
 "Games" = "Παιχνίδια";
 "In front" = "Στο προσκήνιο";
 "Icon" = "Εικονίδιο";

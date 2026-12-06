@@ -168,6 +168,8 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Schakel dit uit als een virtuele camera of Bureauweergave de camera de hele dag aan laat staan.";
 "Ignored apps" = "Genegeerde apps";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Deze apps mogen de microfoon gebruiken zonder pauzes uit te stellen. De uitzondering geldt alleen voor de microfoon.";
+"Grace period after a hold" = "Wachttijd na uitstel";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Zodra een vergadering of een app op de voorgrond een pauze niet meer uitstelt, wacht de pauze nog voordat die begint.";
 "Apps that hold breaks" = "Apps die pauzes uitstellen";
 "A break that comes due waits while one of them is in front." = "Een geplande pauze wacht zolang een van deze apps op de voorgrond staat.";
 "Keep a history of breaks" = "Houd een pauzegeschiedenis bij";
@@ -192,6 +194,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Het bestand moet uitvoerbaar zijn, en een script moet beginnen met een regel die de interpreter aangeeft, zoals `#!/bin/sh`. Het krijgt twee omgevingsvariabelen: `BRADIPO_EVENT` is `break-start` of `break-end`, en `BRADIPO_BREAK` is `short` of `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "De opdracht krijgt een woordenboek als invoer: `event` is `break-start` of `break-end`, en `break` is `short` of `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Sommige apps nemen op via een gedeelde macOS-service, zoals Safari via `com.apple.WebKit.GPU`. Om zo’n app te negeren, schakel je die service hier in terwijl de app de microfoon gebruikt. Daarmee worden alle apps genegeerd die via die service opnemen.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "Als een vergadering of een app op de voorgrond de pauze tijdens de wachttijd opnieuw uitstelt, begint de wachttijd opnieuw zodra het uitstel stopt.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Alleen een app met een symbool in het Dock kan op de voorgrond staan. Een app zonder symbool in het Dock, zoals een menubalk-app of de launcher Raycast, stelt pauzes nooit uit, ook niet als je die hier toevoegt.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo kan niet weten of je hebt uitgerust. Daarom laat de geschiedenis alleen zien hoe elke pauze eindigde: de pauze duurde de volledige tijd, je hebt hem beëindigd of uitgesteld, of hij eindigde terwijl je weg was, bijvoorbeeld omdat je het scherm vergrendelde. Een uitgestelde pauze komt terug als een aparte pauze. Als de lange pauze de volgende is, kan afwezigheid als de lange pauze tellen.";
 
@@ -199,6 +202,7 @@
 
 "%@, more information" = "%@, meer informatie";
 "Custom" = "Aangepast";
+"Off" = "Uit";
 "%@, minutes" = "%@, minuten";
 "%@, seconds" = "%@, seconden";
 "Day off" = "Vrije dag";
@@ -285,6 +289,7 @@
 "Virtual camera" = "Virtuele camera";
 "Webcam" = "Webcam";
 "Microphone only" = "Alleen microfoon";
+"Wait" = "Wachten";
 "Games" = "Games";
 "In front" = "Op de voorgrond";
 "Icon" = "Symbool";

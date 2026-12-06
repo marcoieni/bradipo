@@ -168,6 +168,8 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "വെർച്വൽ ക്യാമറയോ ഡെസ്ക് വ്യൂവോ ക്യാമറയെ ദിവസം മുഴുവൻ ഓണാക്കി വയ്ക്കുന്നുണ്ടെങ്കിൽ ഇത് ഓഫാക്കുക.";
 "Ignored apps" = "ഒഴിവാക്കിയ ആപ്പുകൾ";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "ഈ ആപ്പുകൾ മൈക്രോഫോൺ ഉപയോഗിച്ചാലും ഇടവേളകൾ മാറ്റിവയ്ക്കില്ല. ഈ ഇളവ് ക്യാമറയ്ക്ക് ബാധകമല്ല.";
+"Grace period after a hold" = "മാറ്റിവയ്ക്കലിനു ശേഷമുള്ള ഇളവ് സമയം";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "ഒരു യോഗമോ മുൻനിരയിലുള്ള ആപ്പോ ഇടവേള മാറ്റിവയ്ക്കുന്നത് നിർത്തിയാൽ, ഇടവേള തുടങ്ങുംമുമ്പ് കാത്തിരിക്കും.";
 "Apps that hold breaks" = "ഇടവേളകൾ മാറ്റിവയ്ക്കുന്ന ആപ്പുകൾ";
 "A break that comes due waits while one of them is in front." = "ഇടവേളയ്ക്കുള്ള സമയത്ത് ഇവയിലൊന്ന് മുൻനിരയിലാണെങ്കിൽ ഇടവേള കാത്തിരിക്കും.";
 "Keep a history of breaks" = "ഇടവേളകളുടെ ചരിത്രം സൂക്ഷിക്കുക";
@@ -192,6 +194,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "ഫയൽ പ്രവർത്തിപ്പിക്കാവുന്നതായിരിക്കണം, സ്ക്രിപ്റ്റ് അതിന്റെ ഇന്റർപ്രെട്ടർ വ്യക്തമാക്കുന്ന വരിയിൽ തുടങ്ങണം, ഉദാഹരണത്തിന് `#!/bin/sh`. അതിന് രണ്ട് എൻവയോൺമെന്റ് വേരിയബിളുകൾ ലഭിക്കും: `BRADIPO_EVENT` എന്നത് `break-start` അല്ലെങ്കിൽ `break-end` ആയിരിക്കും, `BRADIPO_BREAK` എന്നത് `short` അല്ലെങ്കിൽ `long` ആയിരിക്കും.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "കുറുക്കുവഴിക്ക് ഇൻപുട്ടായി ഒരു ഡിക്ഷണറി ലഭിക്കും: `event` എന്നത് `break-start` അല്ലെങ്കിൽ `break-end` ആയിരിക്കും, `break` എന്നത് `short` അല്ലെങ്കിൽ `long` ആയിരിക്കും.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "ചില ആപ്പുകൾ macOS-ന്റെ പങ്കിട്ട സേവനം വഴിയാണ് റെക്കോർഡ് ചെയ്യുന്നത്, ഉദാഹരണത്തിന് Safari `com.apple.WebKit.GPU` വഴി. അത്തരം ആപ്പിനെ ഒഴിവാക്കാൻ, ആപ്പ് മൈക്രോഫോൺ ഉപയോഗിക്കുമ്പോൾ ആ സേവനം ഇവിടെ ഓണാക്കുക. അപ്പോൾ ആ സേവനം വഴി റെക്കോർഡ് ചെയ്യുന്ന എല്ലാ ആപ്പുകളും ഒഴിവാക്കപ്പെടും.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "ഇളവ് സമയത്ത് ഒരു യോഗമോ മുൻനിരയിലുള്ള ആപ്പോ വീണ്ടും ഇടവേള മാറ്റിവച്ചാൽ, മാറ്റിവയ്ക്കൽ കഴിയുമ്പോൾ ഇളവ് സമയം വീണ്ടും ആദ്യം മുതൽ തുടങ്ങും.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Dock-ൽ ഐക്കൺ ഉള്ള ആപ്പിന് മാത്രമേ മുൻനിരയിലാകാൻ കഴിയൂ. അവിടെ ഐക്കൺ ഇല്ലാത്ത ആപ്പ്, ഉദാഹരണത്തിന് മെനു ബാറിലെ ആപ്പോ Raycast ലോഞ്ചറോ, ഇവിടെ ചേർത്താലും ഇടവേളകളെ ഒരിക്കലും മാറ്റിവയ്ക്കില്ല.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "നിങ്ങൾ വിശ്രമിച്ചോ എന്ന് bradipo-യ്ക്ക് അറിയാനാവില്ല, അതിനാൽ ഓരോ ഇടവേളയും എങ്ങനെ അവസാനിച്ചു എന്നു മാത്രമാണ് ചരിത്രം പറയുന്നത്: അത് മുഴുവൻ ദൈർഘ്യവും നീണ്ടുനിന്നു, നിങ്ങൾ അത് അവസാനിപ്പിച്ചു അല്ലെങ്കിൽ മാറ്റിവച്ചു, അല്ലെങ്കിൽ സ്ക്രീൻ ലോക്ക് ചെയ്യുന്നതുപോലെ Mac-ൽ നിന്ന് അകന്നതുകൊണ്ട് അത് അവസാനിച്ചു. മാറ്റിവച്ച ഇടവേള ഒരു പ്രത്യേക ഇടവേളയായി വീണ്ടും വരും. അടുത്തത് നീണ്ട ഇടവേളയാണെങ്കിൽ, നിങ്ങൾ അകന്നിരുന്ന സമയം നീണ്ട ഇടവേളയായി കണക്കാക്കിയേക്കാം.";
 
@@ -199,6 +202,7 @@
 
 "%@, more information" = "%@, കൂടുതൽ വിവരങ്ങൾ";
 "Custom" = "ഇഷ്ടാനുസൃതം";
+"Off" = "ഓഫ്";
 "%@, minutes" = "%@, മിനിറ്റ്";
 "%@, seconds" = "%@, സെക്കൻഡ്";
 "Day off" = "അവധി";
@@ -285,6 +289,7 @@
 "Virtual camera" = "വെർച്വൽ ക്യാമറ";
 "Webcam" = "വെബ്ക്യാം";
 "Microphone only" = "മൈക്രോഫോൺ മാത്രം";
+"Wait" = "കാത്തിരിക്കുക";
 "Games" = "ഗെയിമുകൾ";
 "In front" = "മുൻനിരയിൽ";
 "Icon" = "ചിഹ്നം";

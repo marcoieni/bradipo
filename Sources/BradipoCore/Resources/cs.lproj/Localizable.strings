@@ -168,6 +168,8 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Vypněte, pokud virtuální kamera nebo Pohled na stůl nechává kameru zapnutou celý den.";
 "Ignored apps" = "Ignorované aplikace";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ignorovaná aplikace může používat mikrofon bez odložení přestávek. Výjimka se nevztahuje na kameru.";
+"Grace period after a hold" = "Ochranná lhůta po odložení";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Když schůzka nebo aplikace v popředí přestane odkládat přestávku, přestávka ještě před začátkem počká.";
 "Apps that hold breaks" = "Aplikace odkládající přestávky";
 "A break that comes due waits while one of them is in front." = "Přestávka počká, dokud je některá z nich v popředí.";
 "Keep a history of breaks" = "Uchovávat historii přestávek";
@@ -192,6 +194,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Soubor musí být spustitelný a skript musí začínat řádkem, který určuje jeho interpret, například `#!/bin/sh`. Dostane dvě proměnné prostředí: `BRADIPO_EVENT` je `break-start` nebo `break-end` a `BRADIPO_BREAK` je `short` nebo `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Zkratka dostane jako vstup slovník: `event` je `break-start` nebo `break-end` a `break` je `short` nebo `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Některé aplikace nahrávají přes sdílenou službu macOS, jako Safari přes `com.apple.WebKit.GPU`. Chcete-li takovou aplikaci ignorovat, zapněte zde tuto službu, zatímco aplikace používá mikrofon. Ignorují se pak všechny aplikace, které přes tuto službu nahrávají.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "Pokud schůzka nebo aplikace v popředí během ochranné lhůty přestávku znovu odloží, ochranná lhůta začne znovu, až odložení skončí.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "V popředí může být jen aplikace, která má ikonu v Docku. Aplikace bez ní, například aplikace z řádku nabídek nebo spouštěč Raycast, přestávky nikdy neodkládá, ani když ji sem přidáte.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo nepozná, jestli jste si odpočinuli, a tak historie uvádí jen to, jak která přestávka skončila: doběhla do konce, ukončili jste ji či odložili nebo skončila během vaší nepřítomnosti, například když jste zamkli obrazovku. Odložená přestávka se vrátí jako samostatná přestávka. Když je na řadě dlouhá přestávka, může se nepřítomnost počítat jako dlouhá přestávka.";
 
@@ -199,6 +202,7 @@
 
 "%@, more information" = "%@, další informace";
 "Custom" = "Vlastní";
+"Off" = "Vypnuto";
 "%@, minutes" = "%@, minuty";
 "%@, seconds" = "%@, sekundy";
 "Day off" = "Volný den";
@@ -285,6 +289,7 @@
 "Virtual camera" = "Virtuální kamera";
 "Webcam" = "Webkamera";
 "Microphone only" = "Pouze mikrofon";
+"Wait" = "Počkat";
 "Games" = "Hry";
 "In front" = "V popředí";
 "Icon" = "Ikona";

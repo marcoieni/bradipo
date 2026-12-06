@@ -168,6 +168,8 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Desative se uma câmara virtual ou a Vista de Secretária mantiver a câmara ligada o dia todo.";
 "Ignored apps" = "Aplicações ignoradas";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Uma aplicação ignorada pode usar o microfone sem adiar as pausas. A exceção não abrange a câmara.";
+"Grace period after a hold" = "Período de tolerância após um adiamento";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Quando uma reunião ou uma aplicação em primeiro plano deixa de adiar uma pausa, a pausa aguarda antes de começar.";
 "Apps that hold breaks" = "Aplicações que adiam as pausas";
 "A break that comes due waits while one of them is in front." = "A pausa aguarda enquanto uma destas aplicações estiver em primeiro plano.";
 "Keep a history of breaks" = "Manter um histórico das pausas";
@@ -192,6 +194,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "O ficheiro tem de ser executável, e um script tem de começar com uma linha que indique o interpretador, como `#!/bin/sh`. Recebe duas variáveis de ambiente: `BRADIPO_EVENT` é `break-start` ou `break-end`, e `BRADIPO_BREAK` é `short` ou `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "O atalho recebe um dicionário como entrada: `event` é `break-start` ou `break-end`, e `break` é `short` ou `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Algumas aplicações gravam através de um serviço partilhado do macOS, como o Safari com `com.apple.WebKit.GPU`. Para ignorar uma delas, ative aqui esse serviço enquanto a aplicação usa o microfone. Assim são ignoradas todas as aplicações que gravam através do serviço.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "Se uma reunião ou uma aplicação em primeiro plano voltar a adiar a pausa durante o período de tolerância, este recomeça quando o adiamento terminar.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Só uma aplicação com ícone na Dock pode estar em primeiro plano. Uma aplicação sem ícone na Dock, como uma aplicação da barra de menus ou o lançador Raycast, nunca adia as pausas, mesmo que a adicione aqui.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "O bradipo não consegue saber se descansou, por isso o histórico indica apenas como terminou cada pausa: chegou ao fim do tempo previsto, terminou-a ou adiou-a, ou esta terminou durante a sua ausência, por exemplo, ao bloquear o ecrã. Uma pausa adiada volta como uma pausa à parte. Quando a próxima pausa é a longa, a ausência pode contar como pausa longa.";
 
@@ -199,6 +202,7 @@
 
 "%@, more information" = "%@, mais informações";
 "Custom" = "Personalizado";
+"Off" = "Desativado";
 "%@, minutes" = "%@, minutos";
 "%@, seconds" = "%@, segundos";
 "Day off" = "Dia de folga";
@@ -285,6 +289,7 @@
 "Virtual camera" = "Câmara virtual";
 "Webcam" = "Webcam";
 "Microphone only" = "Apenas microfone";
+"Wait" = "Aguardar";
 "Games" = "Jogos";
 "In front" = "Em primeiro plano";
 "Icon" = "Ícone";

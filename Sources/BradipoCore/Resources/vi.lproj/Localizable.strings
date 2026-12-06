@@ -168,6 +168,8 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Tắt nếu camera ảo hoặc Desk View khiến camera bật cả ngày.";
 "Ignored apps" = "Ứng dụng được bỏ qua";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Các ứng dụng này có thể dùng micrô mà không hoãn giờ nghỉ. Ngoại lệ không áp dụng cho camera.";
+"Grace period after a hold" = "Thời gian chờ sau khi hoãn";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Khi cuộc họp hoặc ứng dụng ở phía trước không còn làm hoãn giờ nghỉ, giờ nghỉ sẽ chờ trước khi bắt đầu.";
 "Apps that hold breaks" = "Ứng dụng làm hoãn giờ nghỉ";
 "A break that comes due waits while one of them is in front." = "Nếu đến giờ nghỉ khi một trong các ứng dụng này đang ở phía trước, giờ nghỉ sẽ được hoãn.";
 "Keep a history of breaks" = "Lưu lịch sử các lần nghỉ";
@@ -192,6 +194,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Tệp phải có quyền thực thi và tập lệnh phải bắt đầu bằng một dòng chỉ định trình thông dịch, chẳng hạn như `#!/bin/sh`. Tập lệnh nhận hai biến môi trường: `BRADIPO_EVENT` là `break-start` hoặc `break-end`, còn `BRADIPO_BREAK` là `short` hoặc `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Phím tắt nhận một từ điển làm đầu vào: `event` là `break-start` hoặc `break-end`, còn `break` là `short` hoặc `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Một số ứng dụng ghi âm thông qua một dịch vụ dùng chung của macOS, chẳng hạn Safari ghi qua `com.apple.WebKit.GPU`. Để bỏ qua ứng dụng như vậy, hãy bật dịch vụ đó tại đây trong lúc ứng dụng đang dùng micrô. Khi đó, mọi ứng dụng ghi âm qua dịch vụ này đều được bỏ qua.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "Nếu cuộc họp hoặc ứng dụng ở phía trước làm hoãn giờ nghỉ lần nữa trong thời gian chờ, thời gian chờ sẽ bắt đầu lại khi việc hoãn kết thúc.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Chỉ ứng dụng có biểu tượng trên Dock mới có thể ở phía trước. Ứng dụng không có biểu tượng ở đó, chẳng hạn như ứng dụng trên thanh menu hoặc trình khởi chạy Raycast, không bao giờ làm hoãn giờ nghỉ, kể cả khi bạn thêm vào đây.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo không thể biết bạn có nghỉ ngơi hay không, nên lịch sử chỉ cho biết mỗi lần nghỉ kết thúc thế nào: kéo dài hết thời lượng, bị bạn kết thúc hoặc hoãn, hoặc kết thúc do bạn rời máy, chẳng hạn khi khóa màn hình. Lần nghỉ bị hoãn sẽ quay lại thành một lần nghỉ riêng. Khi lượt nghỉ tiếp theo là nghỉ dài, thời gian rời máy có thể được tính là nghỉ dài.";
 
@@ -199,6 +202,7 @@
 
 "%@, more information" = "%@, thông tin thêm";
 "Custom" = "Tùy chỉnh";
+"Off" = "Tắt";
 "%@, minutes" = "%@, phút";
 "%@, seconds" = "%@, giây";
 "Day off" = "Ngày nghỉ";
@@ -285,6 +289,7 @@
 "Virtual camera" = "Camera ảo";
 "Webcam" = "Webcam";
 "Microphone only" = "Chỉ micrô";
+"Wait" = "Chờ";
 "Games" = "Trò chơi";
 "In front" = "Ở phía trước";
 "Icon" = "Biểu tượng";

@@ -2,7 +2,8 @@ import Foundation
 
 /// How a break started, as the break history keeps it. Its raw value is what the history saves, so it can't change.
 public enum BreakStart: String, Sendable {
-    /// The work interval ran out, possibly after a meeting or an app in front held the break for a while.
+    /// The work interval ran out, possibly after a meeting or an app in front held the break for a while, and the
+    /// grace period after that.
     case due
     /// Someone started it, such as from the menu or with a link, also as it was coming due.
     case byHand = "hand"
