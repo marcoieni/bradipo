@@ -1,6 +1,6 @@
 # Scripts and shortcuts
 
-bradipo can run a script of yours, a shortcut from the Shortcuts app, or both, when a break starts and when it ends. For example, they can pause your music, turn on a Focus, or keep a log of your breaks. Choose them in the Automation section of Settings. Until you choose one, nothing runs.
+bradipo can run a script of yours, a shortcut from the Shortcuts app, or both, when a break starts and when it ends. For example, they can pause your music, turn on a Focus with the **Set Focus** action, or keep a log of your breaks. Choose them in the Automation section of Settings. Until you choose one, nothing runs.
 
 To control bradipo from a script or a shortcut instead, see [Links](links.md).
 
