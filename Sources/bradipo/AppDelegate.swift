@@ -110,7 +110,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             }
             // The history compares the timer around each call too, for a break that ends and for time away that
             // counts as the long break.
-            history.record(from: oldValue, to: clock, at: Date(), in: calendar)
+            history.record(from: oldValue, to: clock, at: Date())
         }
     }
     /// The breaks that ended, and the times away that counted as the long break, kept on this Mac while Settings has

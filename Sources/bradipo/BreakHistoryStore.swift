@@ -25,8 +25,10 @@ final class BreakHistoryStore {
 
     /// - Parameters:
     ///   - notifications: Where the store learns that the day may have changed.
-    ///   - calendar: The days by which the store leaves out old entries as it's made and as the day may have changed.
-    ///   - now: The moment on the wall clock, for the same.
+    ///   - calendar: The days of the history: those that `recentDays` lists, and by which the store leaves out old
+    ///     entries.
+    ///   - now: The moment on the wall clock, at which the store leaves out old entries as it's made and as the day may
+    ///     have changed, and whose day `recentDays` lists first.
     init(defaults: UserDefaults = .standard, notifications: NotificationCenter = .default,
          calendar: Calendar = .autoupdatingCurrent, now: @escaping () -> Date = Date.init) {
         self.defaults = defaults
@@ -43,10 +45,10 @@ final class BreakHistoryStore {
         }
     }
 
-    /// Reads the history as saved, and leaves out the entries older than the days that `calendar` lists now, as
-    /// `BreakHistory.leaveOutOldEntries` explains. It saves the history only if it left out any, so a launch or a
-    /// change of day with nothing to leave out writes nothing. Like `record`, it reads what's saved rather than the
-    /// copy in memory, and the copy in memory follows, so Clear History is off once there's nothing left to show.
+    /// Reads the history as saved, and leaves out the entries older than the days that the store's calendar lists
+    /// now, as `BreakHistory.leaveOutOldEntries` explains. It saves the history only if it left out any, so a launch
+    /// or a change of day with nothing to leave out writes nothing. Like `record`, it reads what's saved rather than
+    /// the copy in memory, and the copy in memory follows, so Clear History is off once there's nothing left to show.
     private func readLeavingOutOldEntries() {
         var saved = savedHistory
         if saved.leaveOutOldEntries(at: now(), in: calendar) { save(saved) }
@@ -58,14 +60,13 @@ final class BreakHistoryStore {
 
     /// Adds what one change to the timer amounts to, if anything, as `BreakHistory.Recorder` finds it from the timer
     /// before the change and after it, at `date` on the wall clock, and leaves out the entries older than the days
-    /// that `calendar` lists, as `BreakHistory.add` explains. While the history is off, the recorder forgets the
-    /// break that's running, so one that started then isn't added once the history is back on either.
+    /// that the store's calendar lists then, as `BreakHistory.add` explains. While the history is off, the recorder
+    /// forgets the break that's running, so one that started then isn't added once the history is back on either.
     ///
     /// The entry goes into the history as saved, read again just before, rather than into the copy in memory. Two
     /// instances of bradipo can share the preferences for a moment, as an update opens the new one before the old one
     /// quits, and saving the copy would lose an entry that the other one saved since, or bring back what it cleared.
-    func record(from old: BreakTimer, to new: BreakTimer, at date: Date,
-                in calendar: Calendar = .autoupdatingCurrent) {
+    func record(from old: BreakTimer, to new: BreakTimer, at date: Date) {
         guard isKept else {
             recorder = BreakHistory.Recorder()
             return
@@ -98,11 +99,10 @@ final class BreakHistoryStore {
         defaults.removeObject(forKey: DefaultsKey.breakHistory)
     }
 
-    /// The day of `date` and the days before it, `count` in all and newest first, in the days of `calendar`, as
-    /// `BreakHistory.recentDays` explains. By default, it's today in the person's calendar and time zone.
-    func recentDays(_ count: Int, at date: Date = Date(),
-                    in calendar: Calendar = .autoupdatingCurrent) -> [BreakHistory.Day] {
+    /// Today and the days before it, `count` in all and newest first, by the store's clock and in the days of its
+    /// calendar, as `BreakHistory.recentDays` explains. In the app, that's the person's calendar and time zone.
+    func recentDays(_ count: Int) -> [BreakHistory.Day] {
         _ = dayChanges
-        return history.recentDays(count, at: date, in: calendar)
+        return history.recentDays(count, at: now(), in: calendar)
     }
 }

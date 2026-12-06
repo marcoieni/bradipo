@@ -5,19 +5,18 @@ import Testing
 @testable import bradipo
 
 extension BreakHistoryStore {
-    /// Makes one change to `timer` and records it, as the app does with its own timer, in the days of `calendar`.
-    func record(_ timer: inout BreakTimer, at date: Date, in calendar: Calendar = .autoupdatingCurrent,
-                _ change: (inout BreakTimer) -> Void) {
+    /// Makes one change to `timer` and records it, as the app does with its own timer.
+    func record(_ timer: inout BreakTimer, at date: Date, _ change: (inout BreakTimer) -> Void) {
         let old = timer
         change(&timer)
-        record(from: old, to: timer, at: date, in: calendar)
+        record(from: old, to: timer, at: date)
     }
 
-    /// Records a short break that comes due at `start` and runs its full length, a second, in the days of `calendar`.
-    func recordBreak(at start: Date, in calendar: Calendar = .autoupdatingCurrent) {
+    /// Records a short break that comes due at `start` and runs its full length, a second.
+    func recordBreak(at start: Date) {
         var timer = BreakTimer(workDuration: 20, breakDuration: 1, now: 0)
-        record(&timer, at: start, in: calendar) { $0.tick(at: 20, activity: .active) }
-        record(&timer, at: start.addingTimeInterval(1), in: calendar) { $0.tick(at: 21, activity: .active) }
+        record(&timer, at: start) { $0.tick(at: 20, activity: .active) }
+        record(&timer, at: start.addingTimeInterval(1)) { $0.tick(at: 21, activity: .active) }
     }
 }
 
@@ -25,8 +24,8 @@ extension BreakHistoryStore {
 private let nine = moment("2026-11-30T09:00:00+01:00")
 
 /// A store for `defaults`, as made at launch, with a notification center of its own, so a test's notifications don't
-/// reach other tests. Its wall clock says `now`, by default 9:00 on 30 November in Rome, around which the tests record
-/// their breaks, so it doesn't leave them out as old, whatever the date the tests run on.
+/// reach other tests. Its days are those of Rome, and its wall clock says `now`, by default 9:00 on 30 November, around
+/// which the tests record their breaks, so it doesn't leave them out as old, whatever the date the tests run on.
 @MainActor private func launch(with defaults: UserDefaults, notifications: NotificationCenter = NotificationCenter(),
                                now: @escaping () -> Date = { nine }) -> BreakHistoryStore {
     BreakHistoryStore(defaults: defaults, notifications: notifications, calendar: rome, now: now)
@@ -241,8 +240,7 @@ private func fullBreak(at start: Date) -> BreakHistory.Entry {
     let notifications = NotificationCenter()
     var today = nine
     let store = launch(with: defaults, notifications: notifications, now: { today })
-    // In the days of Rome, as the store leaves out old entries.
-    store.recordBreak(at: nine, in: rome)
+    store.recordBreak(at: nine)
 
     // No break ends after it, as while reminders are paused. At midnight on Sunday 6 December, the oldest day listed
     // is still Monday 30 November, so it stays.
@@ -255,6 +253,28 @@ private func fullBreak(at start: Date) -> BreakHistory.Entry {
     notifications.post(name: .NSCalendarDayChanged, object: nil)
     #expect(store.history.entries.isEmpty)
     #expect(defaults.object(forKey: DefaultsKey.breakHistory) == nil)
+}
+
+@MainActor @Test func entriesOlderThanTheDaysListedAreLeftOutAsSoonAsTheClockIsSetAhead() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
+    let notifications = NotificationCenter()
+    var today = nine
+    let store = launch(with: defaults, notifications: notifications, now: { today })
+    store.recordBreak(at: nine)
+
+    // The clock is set ahead to Friday 25 December, which lists the days back to Saturday 19 December. The break is
+    // left out right away, rather than once the next break ends.
+    today = moment("2026-12-25T09:00:00+01:00")
+    notifications.post(name: .NSSystemClockDidChange, object: nil)
+    #expect(store.history.entries.isEmpty)
+    #expect(defaults.object(forKey: DefaultsKey.breakHistory) == nil)
+    // Setting the clock back doesn't bring it back.
+    today = nine
+    notifications.post(name: .NSSystemClockDidChange, object: nil)
+    #expect(store.history.entries.isEmpty)
 }
 
 @MainActor @Test func entriesOlderThanTheDaysListedAreLeftOutAlsoWhileTheHistoryIsOff() throws {
@@ -285,8 +305,7 @@ private func fullBreak(at start: Date) -> BreakHistory.Entry {
     var today = nine
     let old = launch(with: defaults, notifications: notifications, now: { today })
     let new = launch(with: defaults)
-    // In the days of Rome, as the stores leave out old entries.
-    new.recordBreak(at: nine, in: rome)
+    new.recordBreak(at: nine)
 
     // At midnight, Tuesday 1 December lists the days back to Wednesday 25 November. The old one leaves out the break
     // on the 24th from what's saved, read again rather than from its own copy, so the new one's break stays.
@@ -318,11 +337,12 @@ private func fullBreak(at start: Date) -> BreakHistory.Entry {
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
     DefaultsKey.registerSettings(in: defaults, domain: suite)
-    let store = launch(with: defaults)
+    // Settings lists the days later on Monday.
+    let store = launch(with: defaults, now: { moment("2026-11-30T15:00:00+01:00") })
     store.recordBreak(at: nine)
     store.recordBreak(at: moment("2026-11-29T15:00:00+01:00"))
 
-    let days = store.recentDays(7, at: moment("2026-11-30T15:00:00+01:00"), in: rome)
+    let days = store.recentDays(7)
     #expect(days.count == 7)
     #expect(days[0].ranFullLength == 1)
     #expect(days[1].ranFullLength == 1)
