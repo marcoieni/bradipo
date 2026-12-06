@@ -784,7 +784,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func askForPauseEnd() {
         let date = Date()
         let prompt = String(bradipo: "Pause reminders until")
-        let picker = NSDatePicker()
+        let picker = StepperlessDatePicker()
         picker.datePickerStyle = .textFieldAndStepper
         picker.datePickerElements = [.yearMonthDay, .hourMinute]
         // In the person's own locale, as the time pickers in Settings, so that it has the clock that the menu then
@@ -797,7 +797,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         picker.minDate = calendar.dateInterval(of: .minute, for: date)?.end
         picker.dateValue = start
         picker.sizeToFit()
-        picker.setAccessibilityLabelHidingStepper(prompt)
+        picker.setAccessibilityLabel(prompt)
         let alert = NSAlert()
         alert.messageText = prompt
         alert.accessoryView = picker
