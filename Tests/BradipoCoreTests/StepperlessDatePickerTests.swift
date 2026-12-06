@@ -2,10 +2,11 @@ import AppKit
 import Testing
 @testable import bradipo
 
-/// A time picker like the ones in Settings › Working Hours, in a window, so that it can be hit-tested. The window
-/// never comes on screen.
-@MainActor private func timePicker(_ picker: NSDatePicker, in window: NSWindow, at origin: NSPoint) -> NSDatePicker {
-    picker.datePickerElements = .hourMinute
+/// A picker in a window, so that it can be hit-tested. The window never comes on screen. Only the hours and minutes
+/// make a picker like the ones in Settings › Working Hours, and with the date too, it's like the one in Until….
+@MainActor private func place(_ picker: NSDatePicker, showing elements: NSDatePicker.ElementFlags = .hourMinute,
+                              in window: NSWindow, at origin: NSPoint) -> NSDatePicker {
+    picker.datePickerElements = elements
     picker.timeZone = .gmt
     // AppKit makes the stepper as it sizes the picker.
     picker.sizeToFit()
@@ -17,23 +18,18 @@ import Testing
 /// A window for the pickers, with the app that windows need.
 @MainActor private func window() -> NSWindow {
     _ = NSApplication.shared
-    return NSWindow(contentRect: NSRect(x: 200, y: 200, width: 300, height: 200), styleMask: [.titled],
+    return NSWindow(contentRect: NSRect(x: 200, y: 200, width: 400, height: 400), styleMask: [.titled],
                     backing: .buffered, defer: false)
 }
 
-/// Where the stepper of `picker` is on screen: at its trailing edge, halfway up, in a left-to-right layout.
-@MainActor private func overStepper(of picker: NSDatePicker, in window: NSWindow) -> NSPoint {
-    let point = NSPoint(x: picker.bounds.maxX - 8, y: picker.bounds.midY)
-    return window.convertPoint(toScreen: picker.convert(point, to: nil))
+@MainActor private func onScreen(_ picker: NSDatePicker) -> NSRect {
+    picker.window?.convertToScreen(picker.convert(picker.bounds, to: nil)) ?? .zero
 }
 
 @MainActor @Test func aPickersStepperIsntAmongItsFieldsAccessibilityChildren() throws {
     let window = window()
-    let plain = timePicker(NSDatePicker(), in: window, at: NSPoint(x: 20, y: 20))
-    let picker = StepperlessDatePicker()
-    // The label is the picker's, set before AppKit makes the stepper, as nothing has to wait for the stepper now.
-    picker.setAccessibilityLabel("Monday, block 1, start")
-    _ = timePicker(picker, in: window, at: NSPoint(x: 20, y: 80))
+    let plain = place(NSDatePicker(), in: window, at: NSPoint(x: 20, y: 20))
+    let picker = place(StepperlessDatePicker(), in: window, at: NSPoint(x: 20, y: 80))
 
     // AppKit's own picker lists its stepper, so the stepper exists by now.
     let plainChildren = try #require(plain.cell?.accessibilityChildren())
@@ -41,18 +37,49 @@ import Testing
     // bradipo's leaves it out, so VoiceOver has only the field to stop on.
     let children = try #require(picker.cell?.accessibilityChildren())
     #expect(!children.contains { $0 is NSStepperCell })
-    #expect(picker.accessibilityLabel() == "Monday, block 1, start")
 }
 
-@MainActor @Test func pointingAtAPickersStepperFindsItsField() {
+@MainActor @Test func onlyTheStepperIsLeftOutOfAPickersChildren() throws {
     let window = window()
-    let plain = timePicker(NSDatePicker(), in: window, at: NSPoint(x: 20, y: 20))
-    let picker = timePicker(StepperlessDatePicker(), in: window, at: NSPoint(x: 20, y: 80))
+    let plain = place(NSDatePicker(), showing: [.yearMonthDay, .hourMinute], in: window, at: NSPoint(x: 20, y: 20))
+    let picker = place(StepperlessDatePicker(), showing: [.yearMonthDay, .hourMinute], in: window,
+                       at: NSPoint(x: 20, y: 200))
 
-    // Over AppKit's own picker, the point finds the stepper, so it's a point over a stepper.
-    #expect(window.accessibilityHitTest(overStepper(of: plain, in: window)) is NSStepperCell)
-    // Over bradipo's, the same point finds the date field, which is the picker's cell. So VoiceOver's cursor or Hover
-    // Text following the pointer there reads the field's label and time.
-    let hit = window.accessibilityHitTest(overStepper(of: picker, in: window))
-    #expect(hit as AnyObject === picker.cell)
+    // As a calendar, AppKit's picker has buttons for the month before, today and the month after, and no stepper.
+    plain.datePickerStyle = .clockAndCalendar
+    plain.sizeToFit()
+    let plainCalendar = try #require(plain.cell?.accessibilityChildren())
+    #expect(!plainCalendar.isEmpty)
+    // bradipo's keeps them all, as it leaves out only the stepper.
+    picker.datePickerStyle = .clockAndCalendar
+    picker.sizeToFit()
+    #expect(picker.cell?.accessibilityChildren()?.count == plainCalendar.count)
+
+    // Back to a field, AppKit's picker has a stepper again.
+    plain.datePickerStyle = .textFieldAndStepper
+    plain.sizeToFit()
+    #expect(plain.cell?.accessibilityChildren()?.contains { $0 is NSStepperCell } == true)
+    // bradipo's leaves that one out too.
+    picker.datePickerStyle = .textFieldAndStepper
+    picker.sizeToFit()
+    let children = try #require(picker.cell?.accessibilityChildren())
+    #expect(!children.contains { $0 is NSStepperCell })
+}
+
+@MainActor @Test func pointingAtAPickersStepperFindsItsField() throws {
+    let window = window()
+    let plain = place(NSDatePicker(), in: window, at: NSPoint(x: 20, y: 20))
+    let picker = place(StepperlessDatePicker(), in: window, at: NSPoint(x: 20, y: 80))
+
+    // The middle of the stepper, from where AppKit says it is: at the field's trailing edge, which is on the left in a
+    // right-to-left layout.
+    let stepper = try #require(plain.cell?.accessibilityChildren()?.first { $0 is NSStepperCell } as? NSStepperCell)
+    let overPlainStepper = NSPoint(x: stepper.accessibilityFrame().midX, y: stepper.accessibilityFrame().midY)
+    #expect(window.accessibilityHitTest(overPlainStepper) is NSStepperCell)
+    // bradipo's picker is laid out like AppKit's, so its stepper is in the same place on it. There, the point finds
+    // the date field, which is the picker's cell. So VoiceOver's cursor or Hover Text following the pointer there
+    // reads the field's label and time.
+    let overStepper = NSPoint(x: overPlainStepper.x + onScreen(picker).minX - onScreen(plain).minX,
+                              y: overPlainStepper.y + onScreen(picker).minY - onScreen(plain).minY)
+    #expect(window.accessibilityHitTest(overStepper) as AnyObject === picker.cell)
 }

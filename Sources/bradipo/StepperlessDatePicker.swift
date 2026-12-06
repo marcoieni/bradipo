@@ -15,9 +15,10 @@ final class StepperlessDatePicker: NSDatePicker {
         set {}
     }
 
-    /// The date field, which is the picker's accessibility element. AppKit makes the stepper as the picker is first
-    /// sized, and again if its style changes, so the stepper is left out each time, rather than once. Marking the
-    /// stepper as no element isn't enough: it stays among the field's children, without its arrows.
+    /// The date field, which is the picker's accessibility element. It leaves the stepper out of AppKit's children
+    /// each time they're read, so it doesn't matter when AppKit makes the stepper, which it does as the picker is
+    /// first sized, and any other children stay. Marking the stepper as no element isn't enough: it stays among the
+    /// field's children, without its arrows, and under the pointer.
     private final class Cell: NSDatePickerCell {
         override func accessibilityChildren() -> [Any]? {
             super.accessibilityChildren()?.filter { !($0 is NSStepperCell) }
