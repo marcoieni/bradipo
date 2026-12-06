@@ -1316,6 +1316,7 @@ private struct HistoryToggle: View {
         }) {
             RowLabel(.keepHistory)
         }
+        .takesSearchFocus()
         .alert(String(bradipo: "Turn off the history and clear it?"), isPresented: $confirming) {
             Button(String(bradipo: "Cancel"), role: .cancel) {}
             Button(String(bradipo: "Turn Off"), role: .destructive) {
@@ -1366,6 +1367,7 @@ private struct ClearHistory: View {
     var body: some View {
         LabeledContent {
             Button(String(bradipo: "Clear History")) { confirming = true }
+                .takesSearchFocus()
                 .disabled(history.history.entries.isEmpty)
                 .alert(String(bradipo: "Clear all history?"), isPresented: $confirming) {
                     Button(String(bradipo: "Cancel"), role: .cancel) {}

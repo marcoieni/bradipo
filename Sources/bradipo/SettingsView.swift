@@ -76,7 +76,8 @@ struct SettingsView: View {
                         Section {
                             ForEach(group, id: \.self) { setting in
                                 let whole = SettingsSearch.Place(section: section, setting: setting)
-                                // The working hours and the lists of apps take more than one row of the form.
+                                // The working hours, the lists of apps and the history's days take more than one row
+                                // of the form.
                                 Group(subviews: SettingRow(setting: setting, host: host)
                                     .environment(\.searchFocus, SearchFocus(place: whole, focus: $focus))) { rows in
                                     ForEach(rows) { row in
