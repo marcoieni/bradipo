@@ -75,6 +75,37 @@ private func highlights(of query: String, in title: String) -> [String]? {
         .map(\.item) == ["Reset timer", "Banner size"])
 }
 
+@Test func aKeywordThatIsTheWholeQueryComesBeforeOneThatOnlyContainsIt() {
+    // In Czech, "záznam" is a log, and also the first word of "záznam obrazovky", a screen recording.
+    let keywords = ["Screen sharing": ["Záznam obrazovky"], "Recent days": ["Záznam"]]
+    func found(_ query: String) -> [String] {
+        SettingsSearch.search(query, in: ["Screen sharing", "Recent days"], locale: Locale(identifier: "cs"),
+                              title: { $0 }, keywords: { keywords[$0] ?? [] }).map(\.item)
+    }
+    #expect(found("záznam") == ["Recent days", "Screen sharing"])
+    // As with a whole title, case, accents and spaces around the words don't count.
+    #expect(found(" ZAZNAM ") == ["Recent days", "Screen sharing"])
+}
+
+@Test func aKeywordThatIsTheWholeQueryComesAfterATitleThatStartsWithIt() {
+    // The keyword doesn't start a word of the title, which says whether a section is listed.
+    let hits = SettingsSearch.search("log", in: ["Recent days", "Launch at login"], title: { $0 },
+                                     keywords: { $0 == "Recent days" ? ["Log"] : [] })
+    #expect(hits.map(\.item) == ["Launch at login", "Recent days"])
+    #expect(hits.map(\.startsWords) == [true, false])
+}
+
+@Test func whatAKeywordSaysInFullOpensBeforeWhereItIsOnlyInsideAWord() {
+    func preview(_ query: String, in language: String) -> SettingsSearch.Place? {
+        SettingsSearch.results(for: query, in: Locale(identifier: language)).preview
+    }
+    // German "Spiele", games, is also inside "abspielen", to play, which ends the titles of the sounds.
+    #expect(preview("Spiele", in: "de") == .init(section: .apps, setting: .appsHoldingBreaks))
+    // Swedish "Återställ förval" is what the button says, and the accent color's keywords "Återställ dimblå" and
+    // "Förvald färg", its default color, contain both words.
+    #expect(preview("Återställ förval", in: "sv") == .init(section: .general, setting: .restoreDefaults))
+}
+
 @Test func searchIgnoresCharacterWidth() {
     // Japanese input methods can type Latin letters at full width.
     #expect(titles(matching: "ＧＬＯＷ", in: ["Border glow intensity"]) == ["Border glow intensity"])
@@ -136,8 +167,9 @@ private func highlights(of query: String, in title: String) -> [String]? {
 }
 
 @Test func searchFindsTheMeetingSettingsByTheirDevices() {
+    // The ignored apps have the word as a keyword, and the camera switch has it only in "Microphone only".
     #expect(SettingsSearch.results(for: "microphone").settings.map(\.place.setting)
-        == [.deferDuringMeetings, .cameraHoldsBreaks, .ignoredApps])
+        == [.deferDuringMeetings, .ignoredApps, .cameraHoldsBreaks])
     // The switch has the word in its title, and Defer breaks during meetings only in a keyword, so the switch comes
     // first, and it's what opens as someone types.
     #expect(SettingsSearch.results(for: "camera").settings.map(\.place.setting)
