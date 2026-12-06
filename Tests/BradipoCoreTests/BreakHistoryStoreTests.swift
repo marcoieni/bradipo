@@ -5,18 +5,19 @@ import Testing
 @testable import bradipo
 
 extension BreakHistoryStore {
-    /// Makes one change to `timer` and records it, as the app does with its own timer.
-    func record(_ timer: inout BreakTimer, at date: Date, _ change: (inout BreakTimer) -> Void) {
+    /// Makes one change to `timer` and records it, as the app does with its own timer, in the days of `calendar`.
+    func record(_ timer: inout BreakTimer, at date: Date, in calendar: Calendar = .autoupdatingCurrent,
+                _ change: (inout BreakTimer) -> Void) {
         let old = timer
         change(&timer)
-        record(from: old, to: timer, at: date)
+        record(from: old, to: timer, at: date, in: calendar)
     }
 
-    /// Records a short break that comes due at `start` and runs its full length, a second.
-    func recordBreak(at start: Date) {
+    /// Records a short break that comes due at `start` and runs its full length, a second, in the days of `calendar`.
+    func recordBreak(at start: Date, in calendar: Calendar = .autoupdatingCurrent) {
         var timer = BreakTimer(workDuration: 20, breakDuration: 1, now: 0)
-        record(&timer, at: start) { $0.tick(at: 20, activity: .active) }
-        record(&timer, at: start.addingTimeInterval(1)) { $0.tick(at: 21, activity: .active) }
+        record(&timer, at: start, in: calendar) { $0.tick(at: 20, activity: .active) }
+        record(&timer, at: start.addingTimeInterval(1), in: calendar) { $0.tick(at: 21, activity: .active) }
     }
 }
 
@@ -240,7 +241,8 @@ private func fullBreak(at start: Date) -> BreakHistory.Entry {
     let notifications = NotificationCenter()
     var today = nine
     let store = launch(with: defaults, notifications: notifications, now: { today })
-    store.recordBreak(at: nine)
+    // In the days of Rome, as the store leaves out old entries.
+    store.recordBreak(at: nine, in: rome)
 
     // No break ends after it, as while reminders are paused. At midnight on Sunday 6 December, the oldest day listed
     // is still Monday 30 November, so it stays.
@@ -283,13 +285,14 @@ private func fullBreak(at start: Date) -> BreakHistory.Entry {
     var today = nine
     let old = launch(with: defaults, notifications: notifications, now: { today })
     let new = launch(with: defaults)
-    new.recordBreak(at: nine)
+    // In the days of Rome, as the stores leave out old entries.
+    new.recordBreak(at: nine, in: rome)
 
     // At midnight, Tuesday 1 December lists the days back to Wednesday 25 November. The old one leaves out the break
     // on the 24th from what's saved, read again rather than from its own copy, so the new one's break stays.
     today = moment("2026-12-01T00:00:00+01:00")
     notifications.post(name: .NSCalendarDayChanged, object: nil)
-    #expect(launch(with: defaults, now: { today }).history.entries == [fullBreak(at: nine)])
+    #expect(BreakHistory(savedData: defaults.data(forKey: DefaultsKey.breakHistory)).entries == [fullBreak(at: nine)])
     #expect(old.history.entries == [fullBreak(at: nine)])
 }
 

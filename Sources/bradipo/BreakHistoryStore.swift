@@ -45,18 +45,11 @@ final class BreakHistoryStore {
 
     /// Reads the history as saved, and leaves out the entries older than the days that `calendar` lists now, as
     /// `BreakHistory.leaveOutOldEntries` explains. It saves the history only if it left out any, so a launch or a
-    /// change of day with nothing to leave out writes nothing, and removes it once there's nothing left, as `clear`
-    /// does. Like `record`, it reads what's saved rather than the copy in memory, which another instance can have
-    /// changed since, and the copy in memory follows, so Clear History is off once there's nothing left to show.
+    /// change of day with nothing to leave out writes nothing. Like `record`, it reads what's saved rather than the
+    /// copy in memory, and the copy in memory follows, so Clear History is off once there's nothing left to show.
     private func readLeavingOutOldEntries() {
-        var saved = BreakHistory(savedData: defaults.data(forKey: DefaultsKey.breakHistory))
-        if saved.leaveOutOldEntries(at: now(), in: calendar) {
-            if saved.entries.isEmpty {
-                defaults.removeObject(forKey: DefaultsKey.breakHistory)
-            } else {
-                defaults.set(saved.savedData, forKey: DefaultsKey.breakHistory)
-            }
-        }
+        var saved = savedHistory
+        if saved.leaveOutOldEntries(at: now(), in: calendar) { save(saved) }
         history = saved
     }
 
@@ -78,10 +71,24 @@ final class BreakHistoryStore {
             return
         }
         guard let entry = recorder.entry(from: old, to: new, at: date) else { return }
-        var saved = BreakHistory(savedData: defaults.data(forKey: DefaultsKey.breakHistory))
+        var saved = savedHistory
         saved.add(entry, at: date, in: calendar)
-        defaults.set(saved.savedData, forKey: DefaultsKey.breakHistory)
+        save(saved)
         history = saved
+    }
+
+    /// The history as saved, read again, rather than the copy in memory, which another instance can have changed.
+    private var savedHistory: BreakHistory {
+        BreakHistory(savedData: defaults.data(forKey: DefaultsKey.breakHistory))
+    }
+
+    /// Saves `history`, or removes what's saved once it has no entries left, as `clear` does.
+    private func save(_ history: BreakHistory) {
+        if history.entries.isEmpty {
+            defaults.removeObject(forKey: DefaultsKey.breakHistory)
+        } else {
+            defaults.set(history.savedData, forKey: DefaultsKey.breakHistory)
+        }
     }
 
     /// Removes every entry, and forgets the break that's running, so it isn't added as it ends either.
