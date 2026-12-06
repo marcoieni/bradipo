@@ -21,19 +21,23 @@ public struct SettingsSearch: Sendable {
         static func < (lhs: Self, rhs: Self) -> Bool { lhs.rawValue < rhs.rawValue }
     }
 
-    /// A place in the window: a section, or one setting in its section.
+    /// A place in the window: a section, one setting in its section, or a day's row of the working hours.
     public struct Place: Hashable, Sendable {
         public let section: SettingsSection
         /// Nil for the section itself.
         public let setting: Setting?
+        /// The day of the working hours, from 1 for Sunday as in `Calendar`, whose row a search for the day's name
+        /// points at. Nil for the hours as a whole and for every other place.
+        public let weekday: Int?
         /// The place's name in the language of `locale`: its setting's title, or else its section's.
         public func title(in locale: Locale = .interface) -> String {
             setting?.title(in: locale) ?? section.title(in: locale)
         }
 
-        public init(section: SettingsSection, setting: Setting? = nil) {
+        public init(section: SettingsSection, setting: Setting? = nil, weekday: Int? = nil) {
             self.section = section
             self.setting = setting
+            self.weekday = weekday
         }
     }
 
@@ -64,6 +68,8 @@ public struct SettingsSearch: Sendable {
 
     let locale: Locale
     private let entries: [Entry]
+    /// The names of the days from Sunday, which the working hours' keywords include.
+    private let weekdays: [String]
 
     /// Resolve the labels once per locale for the settings window. Looking them up on every keystroke can stall typing.
     init(in locale: Locale) {
@@ -75,6 +81,7 @@ public struct SettingsSearch: Sendable {
         entries = (sections + settings).map {
             Entry(place: $0, title: $0.title(in: locale), keywords: $0.setting?.keywords(in: locale) ?? [])
         }
+        weekdays = Calendar.current.weekdayNames(in: locale)
     }
 
     /// Complete titles come first, followed by word starts and partial matches. Sections win ties and are only
@@ -85,23 +92,71 @@ public struct SettingsSearch: Sendable {
 
     func results(for query: String) -> Results {
         let found = Self.search(query, in: entries, locale: locale, title: \.title, keywords: \.keywords)
-        func normalized(_ text: String) -> String {
-            Self.searchable(text.split(whereSeparator: \.isWhitespace).joined(separator: " "), in: locale)
-        }
         let queryTitle = normalized(query)
         var exact: [Hit] = []
         var partial: [Hit] = []
         for match in found where match.item.place.setting != nil || match.startsWords {
             let title = match.item.title
+            let place = match.item.place.setting == .workingHours ? day(of: match.item, namedIn: query) : match.item.place
             if normalized(title).compare(queryTitle, options: Self.comparison, locale: locale) == .orderedSame {
-                exact.append(Hit(place: match.item.place, matches: [title.startIndex..<title.endIndex]))
+                exact.append(Hit(place: place, matches: [title.startIndex..<title.endIndex]))
             } else {
-                partial.append(Hit(place: match.item.place, matches: match.matches))
+                partial.append(Hit(place: place, matches: match.matches))
             }
         }
         let hits = exact + partial
         return Results(sections: hits.filter { $0.place.setting == nil }, settings: hits.filter { $0.place.setting != nil },
                        preview: hits.first?.place)
+    }
+
+    /// The working hours, at the row of the day that the query names, as with "Sunday", "sun" or "hours sun". A long
+    /// week can have that row out of sight below the others.
+    private func day(of hours: Entry, namedIn query: String) -> Place {
+        // A word of neither the title nor a day's name, such as the keyword "time", doesn't say which day.
+        let words = query.split(whereSeparator: \.isWhitespace).filter { word in
+            let word = QueryWord(word, locale: locale)
+            return Self.range(of: word, in: hours.title, locale: locale) == nil
+                && weekdays.contains { Self.range(of: word, in: $0, locale: locale) != nil }
+        }.joined(separator: " ")
+        // Names can share words: each Hebrew one starts with "יום", day, and Vietnamese "Thứ Ba" is Tuesday, while
+        // "Ba" also starts Saturday's "Bảy" without its accents. So the only day whose whole name is in the query comes
+        // first, whatever words are around it, as Tuesday's "Martes" is in Filipino "oras ng Martes", Tuesday's hours.
+        // Two whole names, as in Turkish "Pazar Pazartesi", Sunday and Monday, name no one day. Without a whole name,
+        // it's the only day whose name has a word starting with each word. A word that starts several names, as
+        // Chinese "星期", week, starts each, or that's only inside a name, as "ng" is in Sunday's "Linggo", names no
+        // day.
+        // Whether the name's words follow one another among the words. As in a title, accents don't count, so a name
+        // typed with only some of them is still the name.
+        func isNamed(_ name: String, in words: [String]) -> Bool {
+            let nameWords = name.split(whereSeparator: \.isWhitespace).map { Self.searchable(String($0), in: locale) }
+            return words.indices.dropLast(nameWords.count - 1).contains { start in
+                zip(words[start...], nameWords).allSatisfy {
+                    $0.compare($1, options: Self.comparison, locale: locale) == .orderedSame
+                }
+            }
+        }
+        // Persian writes Tuesday as one word, "سه‌شنبه", but it's often typed "سه شنبه", whose last word is Saturday's
+        // whole name, "شنبه". So two words that make a day's name when written together are that name. The comparison
+        // ignores the zero-width non-joiner between the parts of "سه‌شنبه".
+        var typed: [String] = []
+        for word in query.split(whereSeparator: \.isWhitespace).map({ Self.searchable(String($0), in: locale) }) {
+            if let last = typed.last, weekdays.contains(where: { isNamed($0, in: [last + word]) }) {
+                typed[typed.count - 1] = last + word
+            } else {
+                typed.append(word)
+            }
+        }
+        let named = weekdays.indices.filter { isNamed(weekdays[$0], in: typed) }
+        let starts = Self.search(words, in: Array(weekdays.indices), locale: locale) { weekdays[$0] }
+            .filter(\.startsWords)
+        let day = named.count == 1 ? named.first : named.isEmpty && starts.count == 1 ? starts.first?.item : nil
+        guard let day else { return hours.place }
+        return Place(section: hours.place.section, setting: hours.place.setting, weekday: day + 1)
+    }
+
+    /// The text as the search compares it, with single spaces between its words.
+    private func normalized(_ text: String) -> String {
+        Self.searchable(text.split(whereSeparator: \.isWhitespace).joined(separator: " "), in: locale)
     }
 
     /// The items that every word of the query finds, in their title or else in one of their keywords,
