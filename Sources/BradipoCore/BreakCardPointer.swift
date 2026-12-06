@@ -15,9 +15,7 @@ public struct BreakCardPointer: Equatable, Sendable {
         /// The arrow beside it, which opens the menu of other lengths.
         case snoozeFor
         case stop
-        /// Takes a minute from the break.
         case removeMinute
-        /// Adds a minute to the break.
         case addMinute
 
         /// How far the button moves the countdown, back or forward, if it's one of the buttons that do.

@@ -914,7 +914,6 @@ private struct StatusItemLook {
     }
 }
 
-/// Shows an image over another view without taking its clicks.
 private final class ClickThroughImageView: NSImageView {
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
 }

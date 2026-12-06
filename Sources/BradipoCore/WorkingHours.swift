@@ -83,7 +83,6 @@ public struct WorkingHours: Equatable, Sendable {
         set { week[weekday - 1] = newValue }
     }
 
-    /// How many blocks there are in the whole week.
     private var blockCount: Int {
         week.reduce(0) { $0 + $1.count }
     }
