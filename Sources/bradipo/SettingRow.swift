@@ -1211,10 +1211,13 @@ private struct AppList: View {
 
     var body: some View {
         LabeledContent {
-            // VoiceOver can read a button's label without its row's, so the label names the list. It starts with
-            // what the button shows, which is what Voice Control expects to be told to click.
-            Button(String(bradipo: "Add App…"), action: add)
-                .accessibilityLabel(String(bradipo: "Add App to \(setting.title())"))
+            // VoiceOver can read a button's label without its row's, so the label names the list. Voice Control can
+            // also use what the button shows, which the label doesn't start with in every language.
+            let addTitle = String(bradipo: "Add App…")
+            let addToList = String(bradipo: "Add App to \(setting.title())")
+            Button(addTitle, action: add)
+                .accessibilityLabel(addToList)
+                .accessibilityInputLabels([Text(verbatim: addTitle), Text(verbatim: addToList)])
                 .takesSearchFocus()
         } label: {
             RowLabel(setting)
