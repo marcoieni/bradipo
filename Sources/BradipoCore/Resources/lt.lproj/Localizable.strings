@@ -168,6 +168,9 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Išjunkite, jei virtuali kamera arba Stalo vaizdas visą dieną laiko kamerą įjungtą.";
 "Ignored apps" = "Nepaisomos programos";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Šios programos gali naudoti mikrofoną neatidėdamos pertraukų. Kamerai ši išimtis netaikoma.";
+"Grace period after a hold" = "Lengvatinis laikotarpis po atidėjimo";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Kai susitikimas ar pirmame plane esanti programa nebeatideda pertraukos, pertrauka dar palaukia prieš prasidėdama.";
+"Grace period length" = "Lengvatinio laikotarpio trukmė";
 "Apps that hold breaks" = "Pertraukas atidedančios programos";
 "A break that comes due waits while one of them is in front." = "Atėjus pertraukos laikui palaukiama, jei kuri nors iš šių programų yra pirmame plane.";
 "Keep a history of breaks" = "Saugoti pertraukų istoriją";
@@ -192,6 +195,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Failas turi būti vykdomasis, o scenarijus turi prasidėti eilute, nurodančia jo interpretatorių, pavyzdžiui, `#!/bin/sh`. Jis gauna du aplinkos kintamuosius: `BRADIPO_EVENT` yra `break-start` arba `break-end`, o `BRADIPO_BREAK` yra `short` arba `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Sparčioji komanda kaip įvestį gauna žodyną: `event` yra `break-start` arba `break-end`, o `break` yra `short` arba `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Kai kurios programos įrašo per bendrą „macOS“ tarnybą, pavyzdžiui, „Safari“ – per `com.apple.WebKit.GPU`. Jei norite nepaisyti tokios programos, įjunkite čia šią tarnybą, kol programa naudoja mikrofoną. Tada nepaisoma visų programų, kurios įrašo per šią tarnybą.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "Jei per lengvatinį laikotarpį susitikimas ar pirmame plane esanti programa vėl atideda pertrauką, lengvatinis laikotarpis prasideda iš naujo, kai atidėjimas baigiasi.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Pirmame plane gali būti tik programa, turinti piktogramą „Dock“ juostoje. Programa be piktogramos, pavyzdžiui, meniu juostos programa arba paleidyklė „Raycast“, niekada neatideda pertraukų, net jei ją čia pridėsite.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "„bradipo“ negali žinoti, ar pailsėjote, todėl istorijoje rodoma tik tai, kaip baigėsi kiekviena pertrauka: ji truko visą nustatytą laiką, jūs ją baigėte ar atidėjote arba ji baigėsi jums pasitraukus nuo kompiuterio, pavyzdžiui, užrakinus ekraną. Atidėta pertrauka grįžta kaip atskira pertrauka. Kai kita pertrauka yra ilgoji, pasitraukimo laikas gali būti įskaitytas kaip ilgoji pertrauka.";
 
@@ -285,6 +289,7 @@
 "Virtual camera" = "Virtuali kamera";
 "Webcam" = "Internetinė kamera";
 "Microphone only" = "Tik mikrofonas";
+"Wait" = "Laukti";
 "Games" = "Žaidimai";
 "In front" = "Pirmame plane";
 "Icon" = "Piktograma";

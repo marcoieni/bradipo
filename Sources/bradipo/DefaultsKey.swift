@@ -38,6 +38,10 @@ enum DefaultsKey {
     static let deferBreaksDuringMeetings = "pauseDuringMeetings"
     static let cameraHoldsBreaks = "cameraHoldsBreaks"
     static let ignoredMeetingApps = "ignoredMeetingApps"
+    /// Whether a break that a meeting or an app in front held waits a while once neither holds it, and for how many
+    /// seconds.
+    static let gracePeriodEnabled = "gracePeriodEnabled"
+    static let gracePeriodSeconds = "gracePeriodSeconds"
     /// The apps that hold a due break while they're in front, as names by identifier.
     static let appsHoldingBreaks = "appsHoldingBreaks"
     static let workingHoursOnly = "workingHoursOnly"
@@ -75,6 +79,7 @@ enum DefaultsKey {
         breakStartScript: "", breakEndScript: "", breakStartShortcut: "", breakEndShortcut: "",
         breakStartShortcutName: "", breakEndShortcutName: "",
         deferBreaksDuringMeetings: true, cameraHoldsBreaks: true, ignoredMeetingApps: [:], appsHoldingBreaks: [:],
+        gracePeriodEnabled: false, gracePeriodSeconds: Int(BreakTimer.defaultGracePeriod),
         menuBarCountdown: MenuBarCountdown.default.rawValue,
         keepBreakHistory: true,
     ]
@@ -109,7 +114,7 @@ enum DefaultsKey {
             case ignoredMeetingApps, appsHoldingBreaks: defaults.appNames(forKey: key)
             // A cached shortcut name only labels a chosen identifier, which already counts as a change.
             case breakStartShortcutName, breakEndShortcutName: ""
-            case workSeconds, breakSeconds, longBreakSeconds, snoozeSeconds:
+            case workSeconds, breakSeconds, longBreakSeconds, snoozeSeconds, gracePeriodSeconds:
                 ScheduleLimits.seconds(defaults.integer(forKey: key))
             case shortBreaksBeforeLongBreak: ScheduleLimits.shortBreaks(defaults.integer(forKey: key))
             default:

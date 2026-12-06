@@ -168,6 +168,9 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "आभासी कॅमेरा किंवा डेस्क व्ह्यू कॅमेरा दिवसभर चालू ठेवत असेल तर हे बंद करा.";
 "Ignored apps" = "दुर्लक्षित अ‍ॅप्स";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "या अ‍ॅप्सनी मायक्रोफोन वापरला तरी विश्रांती पुढे ढकलली जात नाही. ही सूट कॅमेऱ्यासाठी नाही.";
+"Grace period after a hold" = "पुढे ढकलल्यानंतरची सवलत वेळ";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "बैठकीने किंवा समोरच्या अ‍ॅपने विश्रांती पुढे ढकलणे थांबवल्यावर, विश्रांती सुरू होण्यापूर्वी थांबून राहते.";
+"Grace period length" = "सवलत वेळेचा कालावधी";
 "Apps that hold breaks" = "विश्रांती पुढे ढकलणारी अ‍ॅप्स";
 "A break that comes due waits while one of them is in front." = "विश्रांतीची वेळ झाली असताना यांपैकी एखादे अ‍ॅप समोर असेल तर विश्रांती थांबून राहते.";
 "Keep a history of breaks" = "विश्रांतींचा इतिहास ठेवा";
@@ -192,6 +195,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "फाइल चालवता येण्याजोगी असली पाहिजे आणि स्क्रिप्टची सुरुवात तिचा इंटरप्रिटर सांगणाऱ्या ओळीने झाली पाहिजे, उदा. `#!/bin/sh`. तिला दोन एन्व्हायर्नमेंट व्हेरिएबल्स मिळतात: `BRADIPO_EVENT` चे मूल्य `break-start` किंवा `break-end` असते आणि `BRADIPO_BREAK` चे मूल्य `short` किंवा `long` असते.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "शॉर्टकटला इनपुट म्हणून एक डिक्शनरी मिळते: `event` चे मूल्य `break-start` किंवा `break-end` असते आणि `break` चे मूल्य `short` किंवा `long` असते.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "काही अ‍ॅप्स macOS च्या सामायिक सेवेमार्फत रेकॉर्ड करतात, जसे Safari `com.apple.WebKit.GPU` मार्फत करते. अशा अ‍ॅपकडे दुर्लक्ष करण्यासाठी, ते अ‍ॅप मायक्रोफोन वापरत असताना ती सेवा येथे चालू करा. त्यामुळे त्या सेवेमार्फत रेकॉर्ड करणाऱ्या सर्व अ‍ॅप्सकडे दुर्लक्ष केले जाते.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "सवलत वेळेत बैठकीने किंवा समोरच्या अ‍ॅपने विश्रांती पुन्हा पुढे ढकलल्यास, पुढे ढकलणे थांबल्यावर सवलत वेळ पुन्हा सुरुवातीपासून सुरू होते.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "फक्त Dock मध्ये आयकॉन असलेले अ‍ॅप समोर असू शकते. आयकॉन नसलेले अ‍ॅप, जसे की मेन्यू बारमधील अ‍ॅप किंवा Raycast लाँचर, कधीही विश्रांती पुढे ढकलत नाही, तुम्ही ते इथे जोडले तरीही.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "तुम्ही आराम केला की नाही हे bradipo ला कळू शकत नाही, म्हणून इतिहासात फक्त प्रत्येक विश्रांती कशी संपली ते दिसते: तिचा पूर्ण कालावधी संपला, तुम्ही ती संपवली किंवा पुढे ढकलली, किंवा Mac पासून दूर असल्यामुळे, उदा. स्क्रीन लॉक केल्यामुळे, ती संपली. पुढे ढकललेली विश्रांती स्वतंत्र विश्रांती म्हणून परत येते. पुढची विश्रांती मोठी असताना, Mac पासून दूर असलेला वेळ मोठी विश्रांती म्हणून धरला जाऊ शकतो.";
 
@@ -285,6 +289,7 @@
 "Virtual camera" = "आभासी कॅमेरा";
 "Webcam" = "वेबकॅम";
 "Microphone only" = "फक्त मायक्रोफोन";
+"Wait" = "प्रतीक्षा";
 "Games" = "खेळ";
 "In front" = "समोर";
 "Icon" = "चिन्ह";

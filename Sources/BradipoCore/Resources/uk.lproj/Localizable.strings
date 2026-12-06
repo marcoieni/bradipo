@@ -168,6 +168,9 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Вимкніть, якщо віртуальна камера або «Вид на стіл» тримає камеру ввімкненою цілий день.";
 "Ignored apps" = "Ігноровані програми";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ці програми можуть використовувати мікрофон без відкладання перерв. Виняток не поширюється на камеру.";
+"Grace period after a hold" = "Очікування після відкладення";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Коли зустріч або програма на передньому плані перестає відкладати перерву, перерва ще чекає, перш ніж почнеться.";
+"Grace period length" = "Тривалість очікування";
 "Apps that hold breaks" = "Програми, що відкладають перерви";
 "A break that comes due waits while one of them is in front." = "Якщо настає час перерви, вона відкладається, поки одна з цих програм на передньому плані.";
 "Keep a history of breaks" = "Зберігати історію перерв";
@@ -192,6 +195,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Файл має бути виконуваним, а скрипт має починатися з рядка, що вказує його інтерпретатор, наприклад `#!/bin/sh`. Він отримує дві змінні середовища: `BRADIPO_EVENT` має значення `break-start` або `break-end`, а `BRADIPO_BREAK` — `short` або `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Швидка команда отримує на вході словник: `event` має значення `break-start` або `break-end`, а `break` — `short` або `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Деякі програми записують звук через спільну службу macOS, як Safari через `com.apple.WebKit.GPU`. Щоб ігнорувати таку програму, увімкніть тут цю службу, поки програма використовує мікрофон. Тоді ігноруються всі програми, які записують через цю службу.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "Якщо під час очікування зустріч або програма на передньому плані знову відкладає перерву, очікування починається спочатку, коли відкладення закінчується.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "На передньому плані може бути лише програма з іконкою в Dock. Програма без іконки в Dock, як-от програма зі смуги меню чи лаунчер Raycast, ніколи не відкладає перерви, навіть якщо додати її сюди.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo не може знати, чи ви відпочили, тож в історії вказано лише, як закінчилася кожна перерва: вона тривала весь відведений час, ви завершили чи відклали її або вона закінчилася за вашої відсутності, наприклад, коли ви заблокували екран. Відкладена перерва повертається як окрема перерва. Якщо наступною є довга перерва, відсутність може зараховуватися як довга перерва.";
 
@@ -285,6 +289,7 @@
 "Virtual camera" = "Віртуальна камера";
 "Webcam" = "Вебкамера";
 "Microphone only" = "Лише мікрофон";
+"Wait" = "Чекати";
 "Games" = "Ігри";
 "In front" = "На передньому плані";
 "Icon" = "Іконка";

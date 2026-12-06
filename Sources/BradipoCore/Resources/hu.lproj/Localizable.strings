@@ -168,6 +168,9 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Kapcsolja ki, ha egy virtuális kamera vagy az Íróasztal nézet egész nap bekapcsolva tartja a kamerát.";
 "Ignored apps" = "Figyelmen kívül hagyott appok";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ezek az appok a szünet elhalasztása nélkül használhatják a mikrofont. A kivétel a kamerára nem vonatkozik.";
+"Grace period after a hold" = "Türelmi idő késleltetés után";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Amikor egy értekezlet vagy egy előtérben lévő app már nem késlelteti a szünetet, a szünet még vár, mielőtt elkezdődik.";
+"Grace period length" = "Türelmi idő hossza";
 "Apps that hold breaks" = "Szüneteket késleltető appok";
 "A break that comes due waits while one of them is in front." = "Az esedékes szünet vár, amíg valamelyikük az előtérben van.";
 "Keep a history of breaks" = "Szünetelőzmények megőrzése";
@@ -192,6 +195,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "A fájlnak futtathatónak kell lennie, a szkriptnek pedig olyan sorral kell kezdődnie, amely megadja az értelmezőjét, például `#!/bin/sh`. Két környezeti változót kap: a `BRADIPO_EVENT` értéke `break-start` vagy `break-end`, a `BRADIPO_BREAK` értéke `short` vagy `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "A parancs bemenetként egy szótárat kap: az `event` értéke `break-start` vagy `break-end`, a `break` értéke `short` vagy `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Egyes appok egy megosztott macOS-szolgáltatáson keresztül rögzítenek hangot, ahogy a Safari a `com.apple.WebKit.GPU` szolgáltatáson keresztül. Ha figyelmen kívül szeretne hagyni egy ilyen appot, kapcsolja be itt ezt a szolgáltatást, amíg az app használja a mikrofont. Ezzel minden olyan app figyelmen kívül marad, amely ezen a szolgáltatáson keresztül rögzít.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "Ha egy értekezlet vagy egy előtérben lévő app a türelmi idő alatt újra késlelteti a szünetet, a türelmi idő elölről kezdődik, amikor a késleltetés véget ér.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Csak olyan app lehet az előtérben, amelynek van ikonja a Dockban. Az olyan app, amelynek nincs, például egy menüsoron futó app vagy a Raycast indító, soha nem késlelteti a szüneteket, akkor sem, ha hozzáadja ide.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "A bradipo nem tudhatja, hogy pihent-e, ezért az előzmények csak azt mutatják, hogyan ért véget egy-egy szünet: a teljes időtartamig tartott, befejezte vagy elhalasztotta, vagy a távolléte vetett véget neki, például mert zárolta a képernyőt. Az elhalasztott szünet külön szünetként tér vissza. Ha a hosszú szünet következik, a távollét hosszú szünetnek számíthat.";
 
@@ -285,6 +289,7 @@
 "Virtual camera" = "Virtuális kamera";
 "Webcam" = "Webkamera";
 "Microphone only" = "Csak mikrofon";
+"Wait" = "Várakozás";
 "Games" = "Játékok";
 "In front" = "Előtérben";
 "Icon" = "Ikon";

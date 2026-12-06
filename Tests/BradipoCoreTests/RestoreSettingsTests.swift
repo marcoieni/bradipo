@@ -82,6 +82,27 @@ import Testing
     #expect(DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
 }
 
+@MainActor @Test func theGracePeriodIsOffUntilTurnedOnAndThenLasts10Seconds() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
+    #expect(!defaults.bool(forKey: DefaultsKey.gracePeriodEnabled))
+    #expect(defaults.integer(forKey: DefaultsKey.gracePeriodSeconds) == 10)
+
+    // Turning it on is a change that restoring settings undoes.
+    defaults.set(true, forKey: DefaultsKey.gracePeriodEnabled)
+    #expect(DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
+    DefaultsKey.restoreSettings(in: defaults)
+    #expect(!defaults.bool(forKey: DefaultsKey.gracePeriodEnabled))
+    #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
+    // Like a sound chosen while its switch is off, another length counts while the grace period is off.
+    defaults.set(30, forKey: DefaultsKey.gracePeriodSeconds)
+    #expect(DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
+    defaults.set(10, forKey: DefaultsKey.gracePeriodSeconds)
+    #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
+}
+
 @MainActor @Test func onlySettingsAndBannerPlacementsSavedByThisAppCanBeRestored() throws {
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let inheritedSuite = "bradipo-tests-\(UUID().uuidString)"

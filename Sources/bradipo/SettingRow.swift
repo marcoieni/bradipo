@@ -79,6 +79,13 @@ struct SettingRow: View {
                         addedBundle: NamedApp.outermostAppBundlePath(of:),
                         readCandidates: MicrophoneMonitor.recordingApps)
             }
+        case .gracePeriod:
+            SavedToggle(setting: setting, key: DefaultsKey.gracePeriodEnabled, apply: host.apply)
+        case .gracePeriodLength:
+            DependentRow(on: DefaultsKey.gracePeriodEnabled) {
+                DurationPicker(setting: setting, key: DefaultsKey.gracePeriodSeconds, presets: [5, 10, 20, 30, 60],
+                               apply: host.apply)
+            }
         case .appsHoldingBreaks:
             // The apps that hold breaks, then the other open apps. An app inside another, such as Simulator inside
             // Xcode, is in front as itself, so choosing it on disk adds it.
@@ -634,7 +641,7 @@ private struct DurationPicker: View {
             HStack {
                 if isEditing {
                     HStack(spacing: 4) {
-                        // Four rows have these fields, and VoiceOver can read a field's label without its row's.
+                        // Five rows have these fields, and VoiceOver can read a field's label without its row's.
                         field(String(bradipo: "\(setting.title()), minutes"), text: $draft.minutes, focus: .minutes)
                         unit(String(bradipo: "min"))
                         field(String(bradipo: "\(setting.title()), seconds"), text: $draft.seconds, focus: .seconds)

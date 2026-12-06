@@ -168,6 +168,9 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "వర్చువల్ కెమెరా లేదా డెస్క్ వ్యూ కెమెరాను రోజంతా ఆన్‌లో ఉంచుతుంటే దీన్ని ఆఫ్ చేయండి.";
 "Ignored apps" = "విస్మరించిన యాప్‌లు";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "ఈ యాప్‌లు మైక్రోఫోన్‌ను ఉపయోగించినా విరామాలు వాయిదా పడవు. ఈ మినహాయింపు కెమెరాకు వర్తించదు.";
+"Grace period after a hold" = "వాయిదా తర్వాత అదనపు సమయం";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "సమావేశం లేదా ముందుభాగంలోని యాప్ విరామాన్ని వాయిదా వేయడం ఆపినప్పుడు, విరామం మొదలయ్యే ముందు వేచి ఉంటుంది.";
+"Grace period length" = "అదనపు సమయ వ్యవధి";
 "Apps that hold breaks" = "విరామాలను వాయిదా వేసే యాప్‌లు";
 "A break that comes due waits while one of them is in front." = "విరామానికి సమయమైనప్పుడు వీటిలో ఏదైనా యాప్ ముందుభాగంలో ఉంటే విరామం వేచి ఉంటుంది.";
 "Keep a history of breaks" = "విరామాల చరిత్రను భద్రపరచు";
@@ -192,6 +195,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "ఫైల్ అమలు చేయగలిగేదై ఉండాలి, స్క్రిప్ట్ దాని ఇంటర్‌ప్రెటర్‌ను సూచించే లైన్‌తో మొదలవ్వాలి, ఉదాహరణకు `#!/bin/sh`. దానికి రెండు ఎన్విరాన్‌మెంట్ వేరియబుల్‌లు అందుతాయి: `BRADIPO_EVENT` విలువ `break-start` లేదా `break-end`, `BRADIPO_BREAK` విలువ `short` లేదా `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "షార్ట్‌కట్‌కు ఇన్‌పుట్‌గా ఒక డిక్షనరీ అందుతుంది: `event` విలువ `break-start` లేదా `break-end`, `break` విలువ `short` లేదా `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "కొన్ని యాప్‌లు macOS షేర్డ్ సర్వీస్ ద్వారా రికార్డ్ చేస్తాయి, ఉదాహరణకు Safari `com.apple.WebKit.GPU` ద్వారా. అలాంటి యాప్‌ను విస్మరించడానికి, ఆ యాప్ మైక్రోఫోన్‌ను ఉపయోగిస్తున్నప్పుడు ఇక్కడ ఆ సర్వీస్‌ను ఆన్ చేయండి. అప్పుడు ఆ సర్వీస్ ద్వారా రికార్డ్ చేసే అన్ని యాప్‌లు విస్మరించబడతాయి.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "అదనపు సమయంలో సమావేశం లేదా ముందుభాగంలోని యాప్ మళ్లీ విరామాన్ని వాయిదా వేస్తే, వాయిదా ముగిసినప్పుడు అదనపు సమయం మళ్లీ మొదటి నుంచి మొదలవుతుంది.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Dock‌లో ఐకాన్ ఉన్న యాప్ మాత్రమే ముందుభాగంలో ఉండగలదు. అక్కడ ఐకాన్ లేని యాప్, ఉదాహరణకు మెనూ బార్ యాప్ లేదా Raycast లాంచర్, ఇక్కడ జోడించినా విరామాలను ఎప్పుడూ వాయిదా వేయదు.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "మీరు విశ్రాంతి తీసుకున్నారో లేదో bradipo తెలుసుకోలేదు, కాబట్టి ప్రతి విరామం ఎలా ముగిసిందో మాత్రమే చరిత్ర చెబుతుంది: అది పూర్తి వ్యవధి సాగింది, మీరు దాన్ని ముగించారు లేదా వాయిదా వేశారు, లేదా స్క్రీన్‌ను లాక్ చేయడం వంటి కారణాలతో మీరు Macకి దూరంగా ఉన్నందున అది ముగిసింది. వాయిదా వేసిన విరామం మళ్లీ ఒక ప్రత్యేక విరామంగా వస్తుంది. తదుపరిది సుదీర్ఘ విరామం అయితే, మీరు దూరంగా ఉన్న సమయం సుదీర్ఘ విరామంగా లెక్కించబడవచ్చు.";
 
@@ -285,6 +289,7 @@
 "Virtual camera" = "వర్చువల్ కెమెరా";
 "Webcam" = "వెబ్‌క్యామ్";
 "Microphone only" = "మైక్రోఫోన్ మాత్రమే";
+"Wait" = "వేచి ఉండు";
 "Games" = "గేమ్‌లు";
 "In front" = "ముందుభాగంలో";
 "Icon" = "చిహ్నం";

@@ -168,6 +168,9 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Izklopite, če navidezna kamera ali Pogled pisalne mize pusti kamero vklopljeno ves dan.";
 "Ignored apps" = "Prezrte aplikacije";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Prezrta aplikacija lahko uporablja mikrofon brez odloga odmorov. Izjema ne velja za kamero.";
+"Grace period after a hold" = "Čakalni čas po odlogu";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Ko sestanek ali aplikacija v ospredju neha odlagati odmor, odmor pred začetkom počaka.";
+"Grace period length" = "Trajanje čakalnega časa";
 "Apps that hold breaks" = "Aplikacije, ki preložijo odmore";
 "A break that comes due waits while one of them is in front." = "Odmor počaka, dokler je katera od njih v ospredju.";
 "Keep a history of breaks" = "Vodi zgodovino odmorov";
@@ -192,6 +195,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Datoteka mora biti izvršljiva, skript pa se mora začeti z vrstico, ki določa njegov tolmač, na primer `#!/bin/sh`. Prejme dve spremenljivki okolja: `BRADIPO_EVENT` je `break-start` ali `break-end`, `BRADIPO_BREAK` pa `short` ali `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Bližnjica kot vhod prejme slovar: `event` je `break-start` ali `break-end`, `break` pa `short` ali `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Nekatere aplikacije snemajo prek skupne storitve sistema macOS, na primer Safari prek `com.apple.WebKit.GPU`. Če želite tako aplikacijo prezreti, tukaj vklopite to storitev, medtem ko aplikacija uporablja mikrofon. S tem so prezrte vse aplikacije, ki snemajo prek te storitve.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "Če sestanek ali aplikacija v ospredju med čakalnim časom znova odloži odmor, čakalni čas začne znova, ko se odlog konča.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "V ospredju je lahko samo aplikacija, ki ima ikono v Docku. Aplikacija brez nje, na primer aplikacija iz menijske vrstice ali zaganjalnik Raycast, odmorov nikoli ne preloži, tudi če jo dodate sem.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo ne more vedeti, ali ste si odpočili, zato zgodovina navaja le, kako se je posamezen odmor končal: trajal je do konca, končali ali preložili ste ga oziroma se je končal med vašo odsotnostjo, na primer, ko ste zaklenili zaslon. Preložen odmor se vrne kot samostojen odmor. Ko je naslednji dolgi odmor, se lahko odsotnost šteje kot dolgi odmor.";
 
@@ -285,6 +289,7 @@
 "Virtual camera" = "Navidezna kamera";
 "Webcam" = "Spletna kamera";
 "Microphone only" = "Samo mikrofon";
+"Wait" = "Počakaj";
 "Games" = "Igre";
 "In front" = "V ospredju";
 "Icon" = "Ikona";

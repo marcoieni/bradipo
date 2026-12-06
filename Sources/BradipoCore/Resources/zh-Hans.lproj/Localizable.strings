@@ -168,6 +168,9 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "如果虚拟摄像头或桌上视角让摄像头整天保持开启，请关闭此项。";
 "Ignored apps" = "忽略的 App";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "这些 App 使用麦克风时不会暂缓休息。此例外不适用于摄像头。";
+"Grace period after a hold" = "暂缓后的宽限时间";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "会议或前台 App 不再暂缓休息后，休息仍会等待一段时间再开始。";
+"Grace period length" = "宽限时长";
 "Apps that hold breaks" = "暂缓休息的 App";
 "A break that comes due waits while one of them is in front." = "这些 App 中有一个位于前台时，已到时间的休息会暂缓开始。";
 "Keep a history of breaks" = "保留休息历史记录";
@@ -192,6 +195,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "文件必须具有执行权限，脚本还必须以指定解释器的一行开头，例如 `#!/bin/sh`。脚本会收到两个环境变量：`BRADIPO_EVENT` 为 `break-start` 或 `break-end`，`BRADIPO_BREAK` 为 `short` 或 `long`。";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "快捷指令会收到一个字典作为输入：`event` 为 `break-start` 或 `break-end`，`break` 为 `short` 或 `long`。";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "部分 App 通过共享的 macOS 服务录音，例如 Safari 通过 `com.apple.WebKit.GPU`。要忽略这类 App，请在该 App 使用麦克风时在此处打开这项服务。这样会忽略所有通过该服务录音的 App。";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "如果会议或前台 App 在宽限时间内再次暂缓休息，宽限时间会在暂缓结束后重新开始。";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "只有在程序坞中有图标的 App 才能位于前台。在程序坞中没有图标的 App（如菜单栏 App 或启动器 Raycast）即使添加到这里，也不会暂缓休息。";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo 无法判断你是否休息了，所以历史记录只说明每次休息是如何结束的：休息时间自然结束、你手动结束或推迟了休息，或者因离开电脑（例如锁定屏幕）而结束。推迟的休息会作为一次单独的休息再次出现。如果接下来是长休息，离开时间可以算作长休息。";
 
@@ -285,6 +289,7 @@
 "Virtual camera" = "虚拟摄像头";
 "Webcam" = "网络摄像头";
 "Microphone only" = "仅麦克风";
+"Wait" = "等待";
 "Games" = "游戏";
 "In front" = "前台";
 "Icon" = "图标";

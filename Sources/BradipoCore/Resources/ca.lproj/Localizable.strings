@@ -168,6 +168,9 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Desactiva-ho si una càmera virtual o la Vista de l’Escriptori manté la càmera encesa tot el dia.";
 "Ignored apps" = "Apps ignorades";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Una app ignorada pot fer servir el micròfon sense ajornar les pauses. L’excepció no s’aplica a la càmera.";
+"Grace period after a hold" = "Període de gràcia després d’un ajornament";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Quan una reunió o una app en primer pla deixa d’ajornar una pausa, la pausa s’espera abans de començar.";
+"Grace period length" = "Durada del període de gràcia";
 "Apps that hold breaks" = "Apps que ajornen les pauses";
 "A break that comes due waits while one of them is in front." = "Quan toca fer una pausa, s’espera mentre una d’aquestes apps és en primer pla.";
 "Keep a history of breaks" = "Conserva un historial de pauses";
@@ -192,6 +195,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "L’arxiu ha de ser executable, i un script ha de començar amb una línia que n’indiqui l’intèrpret, com ara `#!/bin/sh`. Rep dues variables d’entorn: `BRADIPO_EVENT` és `break-start` o `break-end`, i `BRADIPO_BREAK` és `short` o `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "La drecera rep un diccionari com a entrada: `event` és `break-start` o `break-end`, i `break` és `short` o `long`.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Algunes apps graven a través d’un servei compartit del macOS, com fa el Safari amb `com.apple.WebKit.GPU`. Per ignorar-ne una, activa aquí aquest servei mentre l’app fa servir el micròfon. Així s’ignoren totes les apps que graven a través del servei.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "Si una reunió o una app en primer pla torna a ajornar la pausa durant el període de gràcia, aquest torna a començar quan acaba l’ajornament.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Només una app amb icona al Dock pot ser en primer pla. Una app que no en té, com ara una app de la barra de menús o el llançador Raycast, no ajorna mai les pauses, encara que l’afegeixis aquí.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "El bradipo no pot saber si has descansat, així que l’historial només indica com ha acabat cada pausa: ha durat tot el temps previst, l’has acabada o ajornada, o s’ha acabat mentre eres fora, per exemple amb la pantalla bloquejada. Una pausa ajornada torna com una pausa a part. Quan la pausa següent és la llarga, l’absència pot comptar com a pausa llarga.";
 
@@ -285,6 +289,7 @@
 "Virtual camera" = "Càmera virtual";
 "Webcam" = "Càmera web";
 "Microphone only" = "Només micròfon";
+"Wait" = "Espera";
 "Games" = "Jocs";
 "In front" = "En primer pla";
 "Icon" = "Icona";

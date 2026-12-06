@@ -168,6 +168,9 @@
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "가상 카메라나 데스크뷰가 카메라를 하루 종일 켜 둔다면 끄세요.";
 "Ignored apps" = "제외할 앱";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "제외한 앱이 마이크를 사용해도 휴식은 보류되지 않습니다. 이 예외는 카메라에 적용되지 않습니다.";
+"Grace period after a hold" = "보류 후 유예 시간";
+"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "회의나 맨 앞의 앱이 휴식을 더 이상 보류하지 않으면, 휴식은 시작하기 전에 기다립니다.";
+"Grace period length" = "유예 시간 길이";
 "Apps that hold breaks" = "휴식을 보류하는 앱";
 "A break that comes due waits while one of them is in front." = "이 앱 중 하나가 맨 앞에 있는 동안에는 예정된 휴식을 보류합니다.";
 "Keep a history of breaks" = "휴식 기록 보관";
@@ -192,6 +195,7 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "파일은 실행 가능해야 하며, 스크립트는 `#!/bin/sh`처럼 인터프리터를 지정하는 줄로 시작해야 합니다. 스크립트에는 환경 변수 두 개가 전달됩니다. `BRADIPO_EVENT`는 `break-start` 또는 `break-end`이고, `BRADIPO_BREAK`는 `short` 또는 `long`입니다.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "단축어는 입력으로 사전을 받습니다. `event`는 `break-start` 또는 `break-end`이고, `break`는 `short` 또는 `long`입니다.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "일부 앱은 macOS 공유 서비스를 통해 녹음합니다. 예를 들어 Safari는 `com.apple.WebKit.GPU`를 사용합니다. 이런 앱을 제외하려면 앱이 마이크를 사용하는 동안 여기에서 해당 서비스를 켜세요. 그러면 그 서비스를 통해 녹음하는 모든 앱이 제외됩니다.";
+"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "유예 시간 중에 회의나 맨 앞의 앱이 휴식을 다시 보류하면, 보류가 끝날 때 유예 시간이 처음부터 다시 시작됩니다.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Dock에 아이콘이 있는 앱만 맨 앞에 있을 수 있습니다. 메뉴 막대 앱이나 Raycast 실행기처럼 Dock에 아이콘이 없는 앱은 여기에 추가해도 휴식을 보류하지 않습니다.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo는 실제로 쉬었는지 알 수 없으므로 기록에는 각 휴식이 어떻게 끝났는지만 남습니다. 휴식 시간이 모두 지났는지, 직접 끝내거나 미뤘는지, 또는 화면 잠금처럼 자리를 비워 휴식이 끝났는지입니다. 미룬 휴식은 나중에 별개의 휴식으로 다시 돌아옵니다. 다음 휴식이 긴 휴식일 때는 자리를 비운 시간이 긴 휴식으로 인정될 수 있습니다.";
 
@@ -285,6 +289,7 @@
 "Virtual camera" = "가상 카메라";
 "Webcam" = "웹캠";
 "Microphone only" = "마이크만";
+"Wait" = "대기";
 "Games" = "게임";
 "In front" = "맨 앞";
 "Icon" = "아이콘";
