@@ -134,7 +134,8 @@
 "Long break length" = "लंबे ब्रेक की अवधि";
 "Short breaks before a long break" = "लंबे ब्रेक से पहले छोटे ब्रेक की संख्या";
 "Snooze length" = "ब्रेक टालने की अवधि";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "टाला गया ब्रेक गिना नहीं जाता। तय अवधि के बाद उसी तरह का ब्रेक फिर आता है।";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "टाला गया ब्रेक लंबे ब्रेक से पहले की गिनती में नहीं जुड़ता। इतनी देर बाद उसी तरह का ब्रेक लौट आता है।";
+"The work interval is shorter, so a snooze lasts at most %@." = "काम का अंतराल इससे छोटा है, इसलिए ब्रेक ज़्यादा से ज़्यादा %@ के लिए टलता है।";
 "Remind only during working hours" = "केवल काम के समय रिमाइंडर दें";
 "Outside them, no break comes due, and the countdown waits at its full length." = "इसके बाहर किसी ब्रेक का समय नहीं आता और टाइमर अपनी पूरी अवधि पर रुका रहता है।";
 "Days and hours" = "दिन और समय";

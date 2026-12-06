@@ -134,7 +134,8 @@
 "Long break length" = "Продължителност на дългата почивка";
 "Short breaks before a long break" = "Кратки почивки преди дълга";
 "Snooze length" = "Време за отлагане";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Отложената почивка не се брои. След зададеното време се връща почивка от същия вид.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Отложената почивка не се брои към почивките преди дългата. След толкова време се връща почивка от същия вид.";
+"The work interval is shorter, so a snooze lasts at most %@." = "Работният интервал е по-кратък, затова отлагането трае най-много %@.";
 "Remind only during working hours" = "Напомняй само в работно време";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Извън работно време няма напомняния за почивка и таймерът изчаква на началната си стойност.";
 "Days and hours" = "Дни и часове";

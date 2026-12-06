@@ -134,7 +134,8 @@
 "Long break length" = "Hosszú szünet hossza";
 "Short breaks before a long break" = "Rövid szünetek száma hosszú szünet előtt";
 "Snooze length" = "Halasztás hossza";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Az elhalasztott szünet nem számít bele a ciklusba. A halasztás után azonos típusú szünet következik.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Az elhalasztott szünet nem számít bele a hosszú szünetig tartó ciklusba. Ennyi idő múlva azonos típusú szünet következik.";
+"The work interval is shorter, so a snooze lasts at most %@." = "A munkaszakasz rövidebb, ezért a halasztás időtartama legfeljebb %@.";
 "Remind only during working hours" = "Emlékeztetés csak munkaidőben";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Munkaidőn kívül nincs esedékes szünet, a visszaszámláló a teljes időtartamon várakozik.";
 "Days and hours" = "Napok és órák";

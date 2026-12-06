@@ -57,3 +57,32 @@ private let english = Locale(identifier: "en")
         }
     }
 }
+
+@Test func theSnoozeRowSaysTheLongestASnoozeLastsWhileTheWorkIntervalIsShorter() {
+    // The pop-up shows the 10 minutes set, but no snooze lasts longer than the 5 of the work interval: the banner's
+    // button and the menu's "Back in 5 min" say so during a break. The shorter lengths they offer last as they say.
+    #expect(Setting.snoozeLengthNote(snoozeDuration: 600, workDuration: 300, in: english)
+        == "The work interval is shorter, so a snooze lasts at most 5 min.")
+}
+
+@Test func theSnoozeRowAddsNothingWhileASnoozeLastsAsLongAsTheLengthSet() {
+    // The default 2-minute snooze length within the default 20-minute work interval.
+    #expect(Setting.snoozeLengthNote(snoozeDuration: 120, workDuration: 1200, in: english) == nil)
+}
+
+@Test func aSnoozeLengthAsLongAsTheWorkIntervalLastsInFull() {
+    // Nothing is cut short, so the row has nothing to add.
+    #expect(Setting.snoozeLengthNote(snoozeDuration: 300, workDuration: 300, in: english) == nil)
+}
+
+@Test func theSnoozeRowWritesTheLongestSnoozeAsThePopUpWritesLengths() {
+    // A custom work interval of 1:30 holds a 2-minute snooze to 1:30, written in the units of the pop-up's lengths.
+    #expect(Setting.snoozeLengthNote(snoozeDuration: 120, workDuration: 90, in: english)
+        == "The work interval is shorter, so a snooze lasts at most 1 min 30 sec.")
+}
+
+@Test func theSnoozeRowSaysTheLongestSnoozeInTheLanguageOfTheWindow() {
+    // The line and the length in it are both in Italian, as the rest of the row is.
+    #expect(Setting.snoozeLengthNote(snoozeDuration: 600, workDuration: 300, in: Locale(identifier: "it"))
+        == "L’intervallo di lavoro è più breve, quindi un posticipo dura al massimo 5 min.")
+}

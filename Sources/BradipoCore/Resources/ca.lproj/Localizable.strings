@@ -134,7 +134,8 @@
 "Long break length" = "Durada de la pausa llarga";
 "Short breaks before a long break" = "Pauses curtes abans d’una de llarga";
 "Snooze length" = "Durada de l’ajornament";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Les pauses ajornades no compten. Quan s’acaba l’ajornament, torna una pausa del mateix tipus.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Una pausa ajornada no compta per a la pausa llarga. Passat aquest temps, torna una pausa del mateix tipus.";
+"The work interval is shorter, so a snooze lasts at most %@." = "L’interval de feina és més curt, així que un ajornament dura com a màxim %@.";
 "Remind only during working hours" = "Recorda les pauses només en horari laboral";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Fora d’aquest horari no toca cap pausa i el compte enrere espera amb tot l’interval disponible.";
 "Days and hours" = "Dies i hores";

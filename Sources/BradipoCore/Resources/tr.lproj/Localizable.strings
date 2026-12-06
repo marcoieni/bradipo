@@ -134,7 +134,8 @@
 "Long break length" = "Uzun mola süresi";
 "Short breaks before a long break" = "Uzun moladan önceki kısa mola sayısı";
 "Snooze length" = "Erteleme süresi";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Ertelenen mola sayılmaz. Erteleme süresi dolunca aynı tür mola tekrar başlar.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Ertelenen mola, uzun molaya kadarki sayıma dahil edilmez. Bu süre dolunca aynı tür mola geri gelir.";
+"The work interval is shorter, so a snooze lasts at most %@." = "Çalışma süresi daha kısa olduğundan erteleme en fazla %@ sürer.";
 "Remind only during working hours" = "Yalnızca çalışma saatlerinde anımsat";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Bu saatler dışında mola zamanı gelmez ve sayaç tam süresinde bekler.";
 "Days and hours" = "Günler ve saatler";

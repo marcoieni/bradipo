@@ -134,7 +134,8 @@
 "Long break length" = "Dĺžka dlhej prestávky";
 "Short breaks before a long break" = "Počet krátkych prestávok pred dlhou";
 "Snooze length" = "Dĺžka odkladu";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Odložená prestávka sa nepočíta. Po uplynutí odkladu príde prestávka rovnakého typu.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Odložená prestávka sa nezapočítava do počtu pred dlhou prestávkou. Po tomto čase sa vráti prestávka rovnakého typu.";
+"The work interval is shorter, so a snooze lasts at most %@." = "Pracovný interval je kratší, preto odklad trvá najviac %@.";
 "Remind only during working hours" = "Pripomínať len počas pracovného času";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Mimo pracovného času prestávky nezačínajú a odpočítavanie čaká s celým intervalom pred sebou.";
 "Days and hours" = "Dni a časy";

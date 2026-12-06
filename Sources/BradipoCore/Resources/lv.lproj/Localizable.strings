@@ -134,7 +134,8 @@
 "Long break length" = "Garā pārtraukuma ilgums";
 "Short breaks before a long break" = "Īso pārtraukumu skaits pirms garā";
 "Snooze length" = "Atlikšanas ilgums";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Atlikts pārtraukums netiek ieskaitīts. Pēc norādītā laika atkal pienāk tāda paša veida pārtraukums.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Atlikts pārtraukums netiek ieskaitīts pārtraukumos līdz garajam. Pēc tik ilga laika atkal pienāk tāda paša veida pārtraukums.";
+"The work interval is shorter, so a snooze lasts at most %@." = "Darba posms ir īsāks, tāpēc atlikšana ilgst ne vairāk kā %@.";
 "Remind only during working hours" = "Atgādināt tikai darba laikā";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Ārpus darba laika pārtraukumi nesākas un taimeris gaida ar pilnu darba posma ilgumu.";
 "Days and hours" = "Dienas un stundas";

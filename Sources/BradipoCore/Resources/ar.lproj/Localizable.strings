@@ -134,7 +134,8 @@
 "Long break length" = "مدة الاستراحة الطويلة";
 "Short breaks before a long break" = "عدد الاستراحات القصيرة قبل استراحة طويلة";
 "Snooze length" = "مدة التأجيل";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "لا تُحتسب الاستراحة المؤجلة. بعد انقضاء مدة التأجيل يحين موعد استراحة من النوع نفسه.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "لا تُحتسب الاستراحة المؤجلة ضمن الاستراحات التي تسبق الاستراحة الطويلة. وبعد هذه المدة تعود استراحة من النوع نفسه.";
+"The work interval is shorter, so a snooze lasts at most %@." = "فترة العمل أقصر، لذا لا يتجاوز التأجيل %@.";
 "Remind only during working hours" = "التذكير خلال ساعات العمل فقط";
 "Outside them, no break comes due, and the countdown waits at its full length." = "خارج هذه الساعات لا يحين موعد أي استراحة ويبقى المؤقت عند مدته الكاملة.";
 "Days and hours" = "الأيام والساعات";

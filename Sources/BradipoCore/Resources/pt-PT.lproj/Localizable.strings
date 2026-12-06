@@ -134,7 +134,8 @@
 "Long break length" = "Duração da pausa longa";
 "Short breaks before a long break" = "Pausas curtas antes de uma pausa longa";
 "Snooze length" = "Duração do adiamento";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Uma pausa adiada não conta. Quando termina o adiamento, segue-se uma pausa do mesmo tipo.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Uma pausa adiada não conta para a pausa longa. Passado este tempo, volta uma pausa do mesmo tipo.";
+"The work interval is shorter, so a snooze lasts at most %@." = "O período de trabalho é mais curto, por isso um adiamento dura no máximo %@.";
 "Remind only during working hours" = "Lembrar apenas durante o horário de trabalho";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Fora desse horário, não há pausas e a contagem decrescente aguarda com o intervalo completo.";
 "Days and hours" = "Dias e horas";

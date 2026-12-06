@@ -27,8 +27,7 @@ struct SettingRow: View {
         case .longBreakFrequency:
             DependentRow(on: DefaultsKey.longBreaksEnabled) { ShortBreakCount(apply: host.apply) }
         case .snoozeLength:
-            DurationPicker(setting: setting, key: DefaultsKey.snoozeSeconds,
-                           presets: BreakTimer.snoozePresets.map { Int($0) }, apply: host.apply)
+            SnoozeLength(apply: host.apply)
         case .workingHoursOnly:
             SavedToggle(setting: setting, key: DefaultsKey.workingHoursOnly, apply: host.apply)
         case .workingHours:
@@ -610,6 +609,10 @@ private struct DurationPicker: View {
     let setting: Setting
     let presets: [Int]
     let canBeOff: Bool
+    /// A line under the catalog's detail about the length saved, such as the longest a snooze lasts while the work
+    /// interval is shorter. The pop-up has it as its hint too: VoiceOver can reach the pop-up without the row's text,
+    /// such as from a search.
+    let note: String?
     let apply: () -> Void
     @AppStorage private var saved: Int
     /// Shows the fields from choosing Custom until Return or leaving them saves the length in them. Choosing a preset
@@ -627,13 +630,19 @@ private struct DurationPicker: View {
     private var lengths: [Int] {
         seconds == 0 || presets.contains(seconds) ? presets : (presets + [seconds]).sorted()
     }
+    /// What to enter, while the fields show text that Return turned away. The row says it in place of its detail.
+    private var problem: String? { isEditing && rejected == draft ? draft.problem : nil }
+    /// The note, unless the row says what to enter in its place. The pop-up's hint goes with what the row shows.
+    private var shownNote: String? { problem == nil ? note : nil }
 
     private enum Field { case minutes, seconds }
 
-    init(setting: Setting, key: String, presets: [Int], canBeOff: Bool = false, apply: @escaping () -> Void) {
+    init(setting: Setting, key: String, presets: [Int], canBeOff: Bool = false, note: String? = nil,
+         apply: @escaping () -> Void) {
         self.setting = setting
         self.presets = presets
         self.canBeOff = canBeOff
+        self.note = note
         self.apply = apply
         _saved = AppStorage(wrappedValue: 0, key)
     }
@@ -667,6 +676,7 @@ private struct DurationPicker: View {
                 }
                 .labelsHidden()
                 .fixedSize()
+                .accessibilityHint(Text(shownNote ?? ""))
                 .takesSearchFocus()
             }
             // A row's title and the space around the rows don't take the keyboard, so a click there would
@@ -675,7 +685,9 @@ private struct DurationPicker: View {
                 if isEditing { ClickOutside(perform: commit).accessibilityHidden(true) }
             }
         } label: {
-            RowLabel(setting, detail: isEditing && rejected == draft ? draft.problem : nil)
+            RowLabel(setting, detail: problem ?? shownNote.map {
+                [setting.detail(), $0].compactMap(\.self).joined(separator: "\n")
+            })
         }
         // Moving between the two fields keeps editing the same length, so only leaving both saves it.
         .onChange(of: focus) {
@@ -750,6 +762,23 @@ private struct DurationPicker: View {
         guard value != seconds else { return }
         saved = value
         apply()
+    }
+}
+
+/// The snooze length's pop-up, which also says the longest a snooze lasts while the work interval is shorter than the
+/// length set. The pop-up keeps showing the length set, which stays saved for when the work interval is long enough
+/// again.
+private struct SnoozeLength: View {
+    let apply: () -> Void
+    @AppStorage(DefaultsKey.snoozeSeconds) private var snooze = 0
+    @AppStorage(DefaultsKey.workSeconds) private var work = 0
+
+    var body: some View {
+        DurationPicker(setting: .snoozeLength, key: DefaultsKey.snoozeSeconds,
+                       presets: BreakTimer.snoozePresets.map { Int($0) },
+                       note: Setting.snoozeLengthNote(snoozeDuration: TimeInterval(ScheduleLimits.seconds(snooze)),
+                                                      workDuration: TimeInterval(ScheduleLimits.seconds(work))),
+                       apply: apply)
     }
 }
 

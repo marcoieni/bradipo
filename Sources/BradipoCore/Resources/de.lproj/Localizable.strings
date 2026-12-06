@@ -134,7 +134,8 @@
 "Long break length" = "Dauer der langen Pause";
 "Short breaks before a long break" = "Kurze Pausen vor einer langen Pause";
 "Snooze length" = "Aufschubdauer";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "Eine verschobene Pause zählt nicht mit. Nach dem Aufschub folgt eine Pause derselben Art.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Eine verschobene Pause zählt nicht zu den Pausen vor der langen Pause. Nach dieser Zeit kommt wieder eine Pause derselben Art.";
+"The work interval is shorter, so a snooze lasts at most %@." = "Ein Aufschub dauert höchstens %@, da das Arbeitsintervall kürzer ist.";
 "Remind only during working hours" = "Nur während der Arbeitszeit erinnern";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Außerhalb der Arbeitszeit sind keine Pausen fällig. Der Timer wartet mit der vollen Intervalldauer.";
 "Days and hours" = "Tage und Uhrzeiten";

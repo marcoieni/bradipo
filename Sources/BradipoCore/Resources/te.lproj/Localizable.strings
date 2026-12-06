@@ -134,7 +134,8 @@
 "Long break length" = "సుదీర్ఘ విరామం వ్యవధి";
 "Short breaks before a long break" = "సుదీర్ఘ విరామానికి ముందున్న చిన్న విరామాల సంఖ్య";
 "Snooze length" = "వాయిదా వ్యవధి";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "వాయిదా వేసిన విరామం లెక్కలోకి రాదు. ఈ వ్యవధి ముగిశాక అదే రకమైన విరామం వస్తుంది.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "వాయిదా వేసిన విరామం సుదీర్ఘ విరామానికి ముందున్న లెక్కలోకి రాదు. ఇంత సమయం తర్వాత అదే రకమైన విరామం మళ్లీ వస్తుంది.";
+"The work interval is shorter, so a snooze lasts at most %@." = "పని వ్యవధి దీనికంటే తక్కువ కాబట్టి, విరామాన్ని గరిష్ఠంగా %@ మాత్రమే వాయిదా వేయవచ్చు.";
 "Remind only during working hours" = "పని వేళల్లో మాత్రమే గుర్తుచేయి";
 "Outside them, no break comes due, and the countdown waits at its full length." = "ఇతర సమయాల్లో విరామం మొదలవదు. టైమర్ పూర్తి వ్యవధి దగ్గరే ఆగి ఉంటుంది.";
 "Days and hours" = "రోజులు, వేళలు";

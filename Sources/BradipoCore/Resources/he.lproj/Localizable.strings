@@ -134,7 +134,8 @@
 "Long break length" = "משך הפסקה ארוכה";
 "Short breaks before a long break" = "מספר ההפסקות הקצרות לפני הפסקה ארוכה";
 "Snooze length" = "משך הדחייה";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "הפסקה שנדחתה אינה נספרת. בתום הדחייה תגיע הפסקה מאותו סוג.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "הפסקה שנדחתה אינה נספרת במניין ההפסקות שלפני ההפסקה הארוכה. בתום הזמן הזה תחזור הפסקה מאותו סוג.";
+"The work interval is shorter, so a snooze lasts at most %@." = "פרק העבודה קצר יותר, ולכן דחייה נמשכת לכל היותר %@.";
 "Remind only during working hours" = "תזכורות בשעות העבודה בלבד";
 "Outside them, no break comes due, and the countdown waits at its full length." = "מחוץ לשעות העבודה אין הפסקות מתוכננות, והטיימר ממתין כשמלוא הזמן נותר בו.";
 "Days and hours" = "ימים ושעות";

@@ -134,7 +134,8 @@
 "Long break length" = "Længde på lang pause";
 "Short breaks before a long break" = "Korte pauser før en lang pause";
 "Snooze length" = "Udsættelsens længde";
-"Snoozing a break doesn't count it. A break of the same kind comes after the snooze length." = "En udsat pause tæller ikke med. Efter udsættelsen kommer en pause af samme type.";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "En udsat pause tælles ikke med blandt pauserne før den lange. Efter så lang tid kommer en pause af samme type igen.";
+"The work interval is shorter, so a snooze lasts at most %@." = "En udsættelse varer højst %@, da arbejdsintervallet er kortere.";
 "Remind only during working hours" = "Mind kun om pauser i arbejdstiden";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Uden for arbejdstid starter ingen pauser, og nedtællingen venter med hele tiden tilbage.";
 "Days and hours" = "Dage og tider";
