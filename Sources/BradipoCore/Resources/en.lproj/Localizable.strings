@@ -53,7 +53,6 @@
 "Stop Long Break" = "Stop Long Break";
 /* Under the break action, during the last short break of a cycle. */
 "Long break next" = "Long break next";
-"Starts a new cycle" = "Starts a new cycle";
 "Snooze Short Break" = "Snooze Short Break";
 "Snooze Long Break" = "Snooze Long Break";
 /* Under the snooze action: when the break comes back, such as "2 min". */
