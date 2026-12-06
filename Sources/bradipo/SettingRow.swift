@@ -622,6 +622,10 @@ private struct DurationPicker: View {
     private var seconds: Int { ScheduleLimits.seconds(saved) }
     /// The presets, with a saved length that isn't one among them, so the pop-up shows what's saved.
     private var lengths: [Int] { presets.contains(seconds) ? presets : (presets + [seconds]).sorted() }
+    /// What to enter, while the fields show text that Return turned away. The row says it in place of its detail.
+    private var problem: String? { isEditing && rejected == draft ? draft.problem : nil }
+    /// The note, unless the row says what to enter in its place. The pop-up's hint goes with what the row shows.
+    private var shownNote: String? { problem == nil ? note : nil }
 
     private enum Field { case minutes, seconds }
 
@@ -658,7 +662,7 @@ private struct DurationPicker: View {
                 }
                 .labelsHidden()
                 .fixedSize()
-                .accessibilityHint(Text(note ?? ""))
+                .accessibilityHint(Text(shownNote ?? ""))
                 .takesSearchFocus()
             }
             // A row's title and the space around the rows don't take the keyboard, so a click there would
@@ -667,8 +671,9 @@ private struct DurationPicker: View {
                 if isEditing { ClickOutside(perform: commit).accessibilityHidden(true) }
             }
         } label: {
-            RowLabel(setting, detail: isEditing && rejected == draft ? draft.problem
-                : note.map { [setting.detail(), $0].compactMap(\.self).joined(separator: "\n") })
+            RowLabel(setting, detail: problem ?? shownNote.map {
+                [setting.detail(), $0].compactMap(\.self).joined(separator: "\n")
+            })
         }
         // Moving between the two fields keeps editing the same length, so only leaving both saves it.
         .onChange(of: focus) {
@@ -757,8 +762,8 @@ private struct SnoozeLength: View {
     var body: some View {
         DurationPicker(setting: .snoozeLength, key: DefaultsKey.snoozeSeconds,
                        presets: BreakTimer.snoozePresets.map { Int($0) },
-                       note: Setting.snoozeLengthLimit(snoozeDuration: TimeInterval(ScheduleLimits.seconds(snooze)),
-                                                       workDuration: TimeInterval(ScheduleLimits.seconds(work))),
+                       note: Setting.snoozeLengthNote(snoozeDuration: TimeInterval(ScheduleLimits.seconds(snooze)),
+                                                      workDuration: TimeInterval(ScheduleLimits.seconds(work))),
                        apply: apply)
     }
 }

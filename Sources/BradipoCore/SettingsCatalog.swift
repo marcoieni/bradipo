@@ -152,7 +152,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         let detail: String.LocalizationValue? = switch self {
         case .longBreaks: "Turn off to take only short breaks."
         // The break that comes back counts toward the long break as any other does. A snooze can last less than the
-        // length set, which `snoozeLengthLimit` adds.
+        // length set, which `snoozeLengthNote` adds.
         case .snoozeLength:
             "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long."
         case .workingHoursOnly: "Outside them, no break comes due, and the countdown waits at its full length."
@@ -184,8 +184,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     /// than the snooze length saved: the longest a snooze lasts then, as `BreakTimer.cappedSnoozeLength` has it. The
     /// row's pop-up still shows the length set, which the banner and the menu don't offer then. The shorter lengths
     /// that they offer last as long as they say. Nil while a snooze can last as long as the length set.
-    public static func snoozeLengthLimit(snoozeDuration: TimeInterval, workDuration: TimeInterval,
-                                         in locale: Locale = .interface) -> String? {
+    public static func snoozeLengthNote(snoozeDuration: TimeInterval, workDuration: TimeInterval,
+                                        in locale: Locale = .interface) -> String? {
         let length = BreakTimer.cappedSnoozeLength(snoozeDuration, workDuration: workDuration)
         guard length < snoozeDuration else { return nil }
         let longest = DurationDraft.title(Int(length), in: locale)
