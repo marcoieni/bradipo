@@ -34,7 +34,6 @@ final class BreakHistoryStore {
         self.defaults = defaults
         self.calendar = calendar
         self.now = now
-        readLeavingOutOldEntries()
         for name in [Notification.Name.NSCalendarDayChanged, .NSSystemClockDidChange, .NSSystemTimeZoneDidChange] {
             notifications.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
                 MainActor.assumeIsolated {
@@ -43,6 +42,8 @@ final class BreakHistoryStore {
                 }
             }
         }
+        // Only once the store listens, so that a midnight between this first read and listening isn't missed.
+        readLeavingOutOldEntries()
     }
 
     /// Reads the history as saved, and leaves out the entries older than the days that the store's calendar lists
@@ -83,12 +84,12 @@ final class BreakHistoryStore {
         BreakHistory(savedData: defaults.data(forKey: DefaultsKey.breakHistory))
     }
 
-    /// Saves `history`, or removes what's saved once it has no entries left, as `clear` does.
-    private func save(_ history: BreakHistory) {
-        if history.entries.isEmpty {
+    /// Saves `saved`, or removes what's saved once it has no entries left, as `clear` does.
+    private func save(_ saved: BreakHistory) {
+        if saved.entries.isEmpty {
             defaults.removeObject(forKey: DefaultsKey.breakHistory)
         } else {
-            defaults.set(history.savedData, forKey: DefaultsKey.breakHistory)
+            defaults.set(saved.savedData, forKey: DefaultsKey.breakHistory)
         }
     }
 
