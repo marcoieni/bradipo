@@ -909,8 +909,8 @@ private struct Tide: NSViewRepresentable {
     }
 
     /// SwiftUI calls this again as the countdown's timer changes, since it's read here, and as the environment changes.
-    /// The tide is worked out from the timer at that moment either way, so a change of appearance doesn't send the edge
-    /// back to where it was at the last update.
+    /// A moving tide is worked out from the timer at that moment either way, so a change of appearance doesn't send its
+    /// edge back to where it was at the last update.
     func updateNSView(_ view: TideView, context: Context) {
         view.show(timer: countdown.timer, moving: !context.environment.accessibilityReduceMotion,
                   scale: context.environment.displayScale, tint: tint.resolve(in: context.environment).cgColor)
@@ -968,24 +968,27 @@ private final class TideView: NSView {
         drain()
     }
 
-    /// Covers as much of the banner as is left of the break by now, and moves the edge to the banner's left for as long
-    /// as the break has left, unless it stands still.
+    /// Covers as much of the banner as is left of the break, and moves the edge to the banner's left for as long as the
+    /// break has left, unless it stands still.
     private func drain() {
         guard let timer else { return }
         let now = BreakTimer.now
-        let left = timer.fractionOfBreakLeft(at: now)
+        // With Reduce Motion, the edge stays where the last tick put it until the next, as the countdown does, also
+        // when the banner is resized or changes appearance in between.
+        let left = moving ? timer.fractionOfBreakLeft(at: now) : timer.fractionOfBreakLeftAtLastTick
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        if moving, let time = timer.timeUntilTideDrains(at: now), time > 0 {
+        if moving, let time = timer.timeUntilTideDrains(at: now), time > 0,
+           let interval = timer.tideRedrawInterval(bannerWidthInPixels: bounds.width * scale) {
             shade.anchorPoint.x = 1
             let move = CABasicAnimation(keyPath: "anchorPoint.x")
             move.fromValue = 1 - left
             move.toValue = 1
             move.duration = time
             move.beginTime = shade.convertTime(CACurrentMediaTime(), from: nil)
-            // About a frame for each pixel the edge moves, as often as the app drew it, which moves it smoothly. More
-            // frames would only keep the window server busier.
-            let rate = Float(1 / timer.tideRedrawInterval(bannerWidthInPixels: bounds.width * scale))
+            // About a frame for each pixel the edge moves, as often as the app used to draw it, so the edge still moves
+            // about a pixel at a time, and a long break asks for fewer frames than a short one.
+            let rate = Float(1 / interval)
             move.preferredFrameRateRange = CAFrameRateRange(minimum: rate, maximum: rate, preferred: rate)
             // It takes the place of the last move.
             shade.add(move, forKey: "drain")
