@@ -13,6 +13,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     private let split = PauseButtonGroup()
     private let removeMinute = TimerMenuButton()
     private let addMinute = TimerMenuButton()
+    private let row = NSStackView(frame: NSRect(x: 0, y: 0, width: 250, height: 46))
     private let toggleShortcut: NSMenuItem
     private let restartShortcut: NSMenuItem
     private let removeMinuteShortcut: NSMenuItem
@@ -36,6 +37,12 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         super.init(title: menuTitle, action: nil, keyEquivalent: "")
         submenu = pauseDurations
         pauseDurations.delegate = self
+        // Accessibility reads the countdown as the item's title, as for the status item. The item's own title, Pause
+        // duration, names its submenu and stays as its help.
+        setAccessibilityHelp(menuTitle)
+        // A label's accessibility element is its cell, not the field, so the flag goes on the cell to keep the digits
+        // from being a second element. Setting it on the field alone has no effect.
+        countdown.cell?.setAccessibilityElement(false)
         countdown.font = .monospacedDigitSystemFont(ofSize: 26, weight: .semibold)
         countdown.textColor = .labelColor
         // Adding minutes can take a countdown under 10:00 past it, which takes another digit. Keeping room for one
@@ -79,7 +86,6 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         for button in [removeMinute, addMinute] { button.symbolConfiguration = .init(pointSize: 11, weight: .semibold) }
         minutes.setHalves(removeMinute, width: 25, addMinute, width: 25)
 
-        let row = NSStackView(frame: NSRect(x: 0, y: 0, width: 250, height: 46))
         // A custom menu view can inherit the Mac's direction when only bradipo uses a right-to-left language.
         row.userInterfaceLayoutDirection = NSApp.userInterfaceLayoutDirection
         split.userInterfaceLayoutDirection = row.userInterfaceLayoutDirection
@@ -162,6 +168,31 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         return super.isAccessibilitySelectorAllowed(selector)
     }
 
+    // For an item with a submenu, AppKit lists only the submenu, so VoiceOver and Voice Control can't find the buttons
+    // beside the countdown. List the row's controls after the submenu, as AppKit does for a custom view without one,
+    // such as the status line's.
+    override func accessibilityChildren() -> [Any]? {
+        let submenu = super.accessibilityChildren() ?? []
+        guard Thread.isMainThread else { return submenu }
+        // AppKit asks on the main thread, and the elements only go back to it.
+        nonisolated(unsafe) var controls: [Any] = []
+        MainActor.assumeIsolated { [row] in controls = row.accessibilityChildren() ?? [] }
+        return submenu + controls
+    }
+
+    // For an item with a submenu, AppKit answers with the item anywhere in its row, whose actions only open the
+    // submenu. Answer with the control under the point instead, as for a custom view without a submenu.
+    override func accessibilityHitTest(_ point: NSPoint) -> Any? {
+        guard Thread.isMainThread else { return super.accessibilityHitTest(point) }
+        let control = MainActor.assumeIsolated { [row] () -> NSView? in
+            guard let window = row.window, let superview = row.superview,
+                  let view = row.hitTest(superview.convert(window.convertPoint(fromScreen: point), from: nil)),
+                  view !== row else { return nil }
+            return view
+        }
+        return control?.accessibilityHitTest(point) ?? super.accessibilityHitTest(point)
+    }
+
     func update(timer: BreakTimer, text: StatusText) {
         countdown.stringValue = timer.formattedRemainingTime
         // The first break action names the upcoming break. Keep the extra row for breaks, snoozes and holds.
@@ -174,8 +205,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
                                                  height: ceil(status.intrinsicContentSize.height) + 4))
         }
         if statusLine.isHidden != hideStatus { statusLine.isHidden = hideStatus }
-        countdown.setAccessibilityLabel(text.accessibilityLabel)
-        setAccessibilityHelp(text.accessibilityLabel)
+        setAccessibilityTitle(text.accessibilityLabel)
         let paused = timer.isManuallyPaused
         let action = String(bradipo: paused ? "Resume Reminders" : "Pause Reminders")
         if toggleShortcut.title != action {
