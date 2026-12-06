@@ -3,29 +3,61 @@ import Foundation
 import Observation
 
 /// The break history, kept on this Mac in bradipo's own preferences, which `brew uninstall --zap` removes with the
-/// rest of them. The store keeps a copy in memory for Settings to list. It reads the preferences as it's made, and
-/// again as it adds an entry, which it saves right away.
+/// rest of them. The store keeps a copy in memory for Settings to list. It reads the preferences as it's made, again
+/// as it adds an entry, which it saves right away, and again as the day may have changed.
+///
+/// The history keeps only the days that Settings lists. The store leaves out older entries as a break ends, and also
+/// as it's made and as the day may have changed, so that none stays while no break ends, such as while reminders are
+/// paused or the history is off.
 ///
 /// A view that reads `recentDays` refreshes as an entry is added, as the history is cleared, and as the day changes,
 /// also when the clock or the time zone is set.
 @MainActor @Observable
 final class BreakHistoryStore {
-    private(set) var history: BreakHistory
+    private(set) var history = BreakHistory()
     /// Counts the times the day may have changed: at midnight, and as the clock or the time zone is set. Reading it in
     /// `recentDays` makes a view that shows the days refresh then.
     private var dayChanges = 0
     @ObservationIgnored private var recorder = BreakHistory.Recorder()
     @ObservationIgnored private let defaults: UserDefaults
+    @ObservationIgnored private let calendar: Calendar
+    @ObservationIgnored private let now: () -> Date
 
-    /// - Parameter notifications: Where the store learns that the day may have changed.
-    init(defaults: UserDefaults = .standard, notifications: NotificationCenter = .default) {
+    /// - Parameters:
+    ///   - notifications: Where the store learns that the day may have changed.
+    ///   - calendar: The days by which the store leaves out old entries as it's made and as the day may have changed.
+    ///   - now: The moment on the wall clock, for the same.
+    init(defaults: UserDefaults = .standard, notifications: NotificationCenter = .default,
+         calendar: Calendar = .autoupdatingCurrent, now: @escaping () -> Date = Date.init) {
         self.defaults = defaults
-        history = BreakHistory(savedData: defaults.data(forKey: DefaultsKey.breakHistory))
+        self.calendar = calendar
+        self.now = now
+        readLeavingOutOldEntries()
         for name in [Notification.Name.NSCalendarDayChanged, .NSSystemClockDidChange, .NSSystemTimeZoneDidChange] {
             notifications.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated { self?.dayChanges += 1 }
+                MainActor.assumeIsolated {
+                    self?.readLeavingOutOldEntries()
+                    self?.dayChanges += 1
+                }
             }
         }
+    }
+
+    /// Reads the history as saved, and leaves out the entries older than the days that `calendar` lists now, as
+    /// `BreakHistory.leaveOutOldEntries` explains. It saves the history only if it left out any, so a launch or a
+    /// change of day with nothing to leave out writes nothing, and removes it once there's nothing left, as `clear`
+    /// does. Like `record`, it reads what's saved rather than the copy in memory, which another instance can have
+    /// changed since, and the copy in memory follows, so Clear History is off once there's nothing left to show.
+    private func readLeavingOutOldEntries() {
+        var saved = BreakHistory(savedData: defaults.data(forKey: DefaultsKey.breakHistory))
+        if saved.leaveOutOldEntries(at: now(), in: calendar) {
+            if saved.entries.isEmpty {
+                defaults.removeObject(forKey: DefaultsKey.breakHistory)
+            } else {
+                defaults.set(saved.savedData, forKey: DefaultsKey.breakHistory)
+            }
+        }
+        history = saved
     }
 
     /// Whether breaks are added to the history, as set in Settings.
