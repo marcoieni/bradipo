@@ -16,6 +16,8 @@ public enum RemoteCommand: Equatable, Sendable {
     case stopBreak
     case snoozeBreak
     case restartTimer
+    case addMinute
+    case removeMinute
     case openSettings
 
     /// The longest pause a link can ask for in minutes, which is a week.
@@ -51,6 +53,8 @@ public enum RemoteCommand: Equatable, Sendable {
         case stopBreak
         case snoozeBreak
         case restartTimer
+        case addMinute
+        case removeMinute
         case openSettings
     }
 
@@ -88,7 +92,8 @@ public enum RemoteCommand: Equatable, Sendable {
 
     private static let commandsWithoutParameters: [String: RemoteCommand] = [
         "resume": .resume, "take-break": .takeBreak, "take-long-break": .takeLongBreak, "stop-break": .stopBreak,
-        "snooze-break": .snoozeBreak, "restart-timer": .restartTimer, "settings": .openSettings,
+        "snooze-break": .snoozeBreak, "restart-timer": .restartTimer, "add-minute": .addMinute,
+        "remove-minute": .removeMinute, "settings": .openSettings,
     ]
 
     /// What the menu would do for the command while the timer is in `timer`'s state, or nil if the menu doesn't
@@ -111,6 +116,9 @@ public enum RemoteCommand: Equatable, Sendable {
         // The menu shows it only during a break.
         case .snoozeBreak: return timer.canSnooze ? .snoozeBreak : nil
         case .restartTimer: return .restartTimer
+        // The menu and the banner grey out a button that can't move the countdown, such as − with 1:00 or less to go.
+        case .addMinute: return timer.canMoveCountdown(by: BreakTimer.countdownStep) ? .addMinute : nil
+        case .removeMinute: return timer.canMoveCountdown(by: -BreakTimer.countdownStep) ? .removeMinute : nil
         case .openSettings: return .openSettings
         }
     }

@@ -16,9 +16,11 @@ With the menu open, press **⌘P** to pause or resume reminders, **⌘R** to res
 | `bradipo://stop-break` | **Stop Short Break** or **Stop Long Break** |
 | `bradipo://snooze-break` | **Snooze Short Break** or **Snooze Long Break** |
 | `bradipo://restart-timer` | The restart button |
+| `bradipo://remove-minute` | The minus button |
+| `bradipo://add-minute` | The plus button |
 | `bradipo://settings` | **Settings…** |
 
-An action that the menu doesn't offer at the moment does nothing, such as pausing during a break, or taking a break while reminders are paused.
+An action that the menu doesn't offer at the moment does nothing, such as pausing during a break, taking a break while reminders are paused, or removing a minute with a minute or less to go.
 
 ## How long a pause lasts
 

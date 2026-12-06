@@ -29,6 +29,8 @@ private func rejection(_ link: String, at now: Date = mondayAfternoon) -> Remote
     #expect(try command("bradipo://stop-break") == .stopBreak)
     #expect(try command("bradipo://snooze-break") == .snoozeBreak)
     #expect(try command("bradipo://restart-timer") == .restartTimer)
+    #expect(try command("bradipo://add-minute") == .addMinute)
+    #expect(try command("bradipo://remove-minute") == .removeMinute)
     #expect(try command("bradipo://settings") == .openSettings)
 }
 
@@ -263,6 +265,9 @@ private func rejection(_ link: String, at now: Date = mondayAfternoon) -> Remote
     #expect(rejection("bradipo://take-break?minutes=5") == .unexpectedParameter)
     // Nor can a link ask for a snooze of its own length.
     #expect(rejection("bradipo://snooze-break?minutes=5") == .unexpectedParameter)
+    // Nor can a link move the countdown by anything but the minute of the − and + buttons.
+    #expect(rejection("bradipo://add-minute?minutes=5") == .unexpectedParameter)
+    #expect(rejection("bradipo://remove-minute?minutes=5") == .unexpectedParameter)
     #expect(rejection("bradipo://resume?minutes=30") == .unexpectedParameter)
     #expect(rejection("bradipo://settings?section=rhythm") == .unexpectedParameter)
 }
@@ -413,4 +418,60 @@ private var paused: BreakTimer {
     var snoozed = resting
     snoozed.snoozeBreak(at: 1)
     #expect(RemoteCommand.snoozeBreak.action(for: snoozed) == nil)
+}
+
+@Test func addMinuteIsOfferedWhileWorkingAndDuringABreak() {
+    #expect(RemoteCommand.addMinute.action(for: working) == .addMinute)
+    // It makes the break a minute longer, as the banner's + button does.
+    #expect(RemoteCommand.addMinute.action(for: resting) == .addMinute)
+}
+
+@Test func addMinuteAt99Minutes59SecondsDoesNothing() {
+    // The menu greys out + there, as 99:59 is the longest length that Settings takes.
+    let longest = BreakTimer(workDuration: 99 * 60 + 59, breakDuration: 20, now: 0)
+    #expect(RemoteCommand.addMinute.action(for: longest) == nil)
+}
+
+@Test func removeMinuteIsOfferedWithMoreThanAMinuteToGo() {
+    // 20 minutes of work are left.
+    #expect(RemoteCommand.removeMinute.action(for: working) == .removeMinute)
+}
+
+@Test func removeMinuteWithAMinuteOrLessToGoDoesNothing() {
+    // Taking a minute would end the 20-second break, so the menu and the banner grey out −.
+    #expect(RemoteCommand.removeMinute.action(for: resting) == nil)
+}
+
+@Test func withUnderAMinuteOfWorkLeftOnlyAddMinuteIsOffered() {
+    var timer = working
+    timer.tick(at: 20 * 60 - 30, activity: .active)
+    // Taking a minute from the 30 seconds left would start the break, so the menu greys out − but not +.
+    #expect(RemoteCommand.removeMinute.action(for: timer) == nil)
+    #expect(RemoteCommand.addMinute.action(for: timer) == .addMinute)
+}
+
+@Test func removeMinuteDuringABreakNeedsMoreThanAMinuteLeft() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.tick(at: 59, activity: .active)
+    // With 1:01 of the 2-minute break left, taking a minute leaves a second of it.
+    #expect(RemoteCommand.removeMinute.action(for: timer) == .removeMinute)
+    timer.tick(at: 60, activity: .active)
+    // With 1:00 left, it would end the break.
+    #expect(RemoteCommand.removeMinute.action(for: timer) == nil)
+}
+
+@Test func bothMinuteLinksWorkWhileRemindersArePaused() {
+    // Unlike taking a break, which the menu greys out then, the countdown moves and waits at its new time.
+    #expect(RemoteCommand.addMinute.action(for: paused) == .addMinute)
+    #expect(RemoteCommand.removeMinute.action(for: paused) == .removeMinute)
+}
+
+@Test func neitherMinuteLinkWorksWhileTheMacIsAway() {
+    // Each tick starts the countdown over at the full work interval, which would undo the move, so the menu greys
+    // out both buttons.
+    var away = working
+    away.tick(at: 60, activity: .unavailable)
+    #expect(RemoteCommand.addMinute.action(for: away) == nil)
+    #expect(RemoteCommand.removeMinute.action(for: away) == nil)
 }

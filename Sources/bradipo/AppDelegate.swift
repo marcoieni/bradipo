@@ -254,6 +254,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .stopBreak: endBreak()
         case .snoozeBreak: snoozeBreak(for: nil)
         case .restartTimer: restartTimer()
+        case .addMinute: addMinute()
+        case .removeMinute: removeMinute()
         case .openSettings: presentSettings()
         case nil: break
         }
@@ -633,15 +635,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     /// Adds `seconds` to the countdown, or takes them from it if they're negative, as the − and + buttons in the menu
-    /// and on the banner ask. The timer turns down a move that it no longer offers, such as taking a minute once less
-    /// than one is left, or lengthening a break that has run out, which the tick then finishes as usual.
+    /// and on the banner, and their links, ask. The timer turns down a move that it no longer offers, such as taking
+    /// a minute once less than one is left, or lengthening a break that has run out, which the tick then finishes as
+    /// usual.
     private func moveCountdown(by seconds: TimeInterval) {
         let phase = clock.phase
         let moved = clock.moveCountdown(by: seconds, at: now)
         tick()
         // A move can leave a break a fraction of a second, which the tick then ends. VoiceOver announces that instead.
         guard moved, clock.phase == phase else { return }
-        // Pressing a button says nothing of what it did, so VoiceOver reads the new time. Each press's time cuts off
+        // A button or a link says nothing of what it did, so VoiceOver reads the new time. Each move's time cuts off
         // the last one's, rather than queueing behind it.
         NSAccessibility.post(element: NSApplication.shared, notification: .announcementRequested, userInfo: [
             .announcement: clock.spokenRemainingTime(),
