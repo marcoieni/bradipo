@@ -33,7 +33,7 @@ final class ActivityMonitor {
     private var microphone: MicrophoneMonitor?
     private var systemAsleep = false
     private var screensAsleep = CGDisplayIsAsleep(CGMainDisplayID()) != 0
-    private var sessionInactive = false
+    private var sessionSwitches = SessionSwitches()
     private var screenLocked = false
     /// A screen saver that is already running at launch isn't detected.
     private var screenSaverRunning = false
@@ -44,8 +44,11 @@ final class ActivityMonitor {
         observe(NSWorkspace.didWakeNotification, in: workspace) { $0.systemAsleep = false; $0.returned() }
         observe(NSWorkspace.screensDidSleepNotification, in: workspace) { $0.screensAsleep = true }
         observe(NSWorkspace.screensDidWakeNotification, in: workspace) { $0.screensAsleep = false; $0.returned() }
-        observe(NSWorkspace.sessionDidResignActiveNotification, in: workspace) { $0.sessionInactive = true }
-        observe(NSWorkspace.sessionDidBecomeActiveNotification, in: workspace) { $0.sessionInactive = false; $0.returned() }
+        observe(NSWorkspace.sessionDidResignActiveNotification, in: workspace) { $0.sessionSwitches.resignedActive() }
+        observe(NSWorkspace.sessionDidBecomeActiveNotification, in: workspace) {
+            $0.sessionSwitches.becameActive()
+            $0.returned()
+        }
         // Unlike the other observers, this one needs what its notification says.
         let activation = workspace.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil,
                                                queue: .main) { [weak self] notification in
@@ -73,7 +76,7 @@ final class ActivityMonitor {
 
         // Reading after registering means a change in between still arrives as a notification.
         let session = Self.currentSession()
-        if let onConsole = session.onConsole { sessionInactive = !onConsole }
+        sessionSwitches.launched(onConsole: session.onConsole)
         screenLocked = session.screenLocked
     }
 
@@ -98,7 +101,7 @@ final class ActivityMonitor {
         if detectMeetings && includingCamera { _ = cameras }
         microphone?.observe()
         meetingCause = nil
-        if systemAsleep || screensAsleep || sessionInactive || screenLocked || screenSaverRunning {
+        if systemAsleep || screensAsleep || sessionSwitches.isAway || screenLocked || screenSaverRunning {
             return .unavailable
         }
         // An app that quit isn't in front, even before another app is activated. Some quits go unreported, and the
@@ -139,11 +142,14 @@ final class ActivityMonitor {
         screenSaverRunning = false
     }
 
-    /// Clears a dropped unlock or `didstop`. Call it only for input that can't arrive behind the lock screen or a screen saver.
+    /// Clears a dropped unlock or `didstop`, and a switch away from a session that someone goes on using, as they can
+    /// over Screen Sharing, where no return to it follows. Call it only for input that can't arrive behind the lock
+    /// screen or a screen saver, or in a session nobody is using.
     func notePersonPresent() {
-        guard screenLocked || screenSaverRunning else { return }
+        guard screenLocked || screenSaverRunning || sessionSwitches.isAway else { return }
         screenLocked = false
         screenSaverRunning = false
+        sessionSwitches.notePersonPresent()
         onChange?()
     }
 
@@ -170,6 +176,36 @@ final class ActivityMonitor {
             }
         }
         observers.append((center, token))
+    }
+}
+
+/// Which switches between login sessions are time away: only one from a session on the console, as of launch or the
+/// last return to it. A session off the console can still be in use, such as over Screen Sharing, and AppKit reports
+/// it resigning as bradipo launches.
+struct SessionSwitches {
+    private var onConsole = false
+    private(set) var isAway = false
+
+    /// A session without a reading counts as off the console: a switch away that goes uncounted only lets the
+    /// countdown run, while one counted wrongly would silence reminders.
+    mutating func launched(onConsole: Bool?) {
+        self.onConsole = onConsole ?? false
+    }
+
+    mutating func resignedActive() {
+        if onConsole { isAway = true }
+        onConsole = false
+    }
+
+    mutating func becameActive() {
+        onConsole = true
+        isAway = false
+    }
+
+    /// Someone can go on using a session after a switch away from it, as over Screen Sharing. That's no return to the
+    /// console, so another switch away still isn't from it.
+    mutating func notePersonPresent() {
+        isAway = false
     }
 }
 
