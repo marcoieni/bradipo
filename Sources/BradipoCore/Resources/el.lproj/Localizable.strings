@@ -273,6 +273,11 @@
 "Ideas" = "Ιδέες";
 "Exercises" = "Ασκήσεις";
 "Default color" = "Προεπιλεγμένο χρώμα";
+"Screenshot" = "Στιγμιότυπο οθόνης";
+"Screenshots" = "Στιγμιότυπα οθόνης";
+"Recording" = "Εγγραφή οθόνης";
+"Recordings" = "Εγγραφές";
+"Capture" = "Καταγραφή";
 "Play Sound When Breaks Start" = "Ήχος στην αρχή των διαλειμμάτων";
 "Play Sound When Breaks End" = "Ήχος στο τέλος των διαλειμμάτων";
 "Shell" = "Κέλυφος";

@@ -273,6 +273,11 @@
 "Ideas" = "Ideed";
 "Exercises" = "Harjutused";
 "Default color" = "Vaikevärv";
+"Screenshot" = "Ekraanipilt";
+"Screenshots" = "Kuvatõmmised";
+"Recording" = "Ekraanisalvestused";
+"Recordings" = "Ekraanisalvestised";
+"Capture" = "Jäädvustamine";
 "Play Sound When Breaks Start" = "Esita heli pausi alguses";
 "Play Sound When Breaks End" = "Esita heli pausi lõpus";
 "Shell" = "Käsukest";

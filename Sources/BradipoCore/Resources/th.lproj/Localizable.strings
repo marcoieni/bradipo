@@ -273,6 +273,11 @@
 "Ideas" = "ไอเดีย";
 "Exercises" = "ท่าบริหาร";
 "Default color" = "สีเริ่มต้น";
+"Screenshot" = "จับภาพหน้าจอ";
+"Screenshots" = "ภาพถ่ายหน้าจอ";
+"Recording" = "อัดหน้าจอ";
+"Recordings" = "การบันทึกหน้าจอ";
+"Capture" = "แคปหน้าจอ";
 "Play Sound When Breaks Start" = "เล่นเสียงตอนเริ่มพัก";
 "Play Sound When Breaks End" = "เล่นเสียงตอนจบการพัก";
 "Shell" = "เชลล์";

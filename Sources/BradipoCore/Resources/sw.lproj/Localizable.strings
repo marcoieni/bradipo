@@ -273,6 +273,11 @@
 "Ideas" = "Mawazo";
 "Exercises" = "Mazoezi";
 "Default color" = "Rangi chaguomsingi";
+"Screenshot" = "Picha ya skrini";
+"Screenshots" = "Picha za skrini";
+"Recording" = "Rekodi ya skrini";
+"Recordings" = "Rekodi";
+"Capture" = "Kunasa skrini";
 "Play Sound When Breaks Start" = "Cheza sauti mapumziko yanapoanza";
 "Play Sound When Breaks End" = "Cheza sauti mapumziko yanapoisha";
 "Shell" = "Shell";

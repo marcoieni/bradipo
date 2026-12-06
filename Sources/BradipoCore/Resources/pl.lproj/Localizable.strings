@@ -273,6 +273,11 @@
 "Ideas" = "Pomysły";
 "Exercises" = "Ćwiczenia";
 "Default color" = "Kolor domyślny";
+"Screenshot" = "Zrzut ekranu";
+"Screenshots" = "Zrzuty ekranu";
+"Recording" = "Nagranie ekranu";
+"Recordings" = "Nagrania";
+"Capture" = "Przechwytywanie";
 "Play Sound When Breaks Start" = "Odtwarzaj dźwięk na początku przerw";
 "Play Sound When Breaks End" = "Odtwarzaj dźwięk na końcu przerw";
 "Shell" = "Powłoka";

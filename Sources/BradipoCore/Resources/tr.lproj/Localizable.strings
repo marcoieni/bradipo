@@ -273,6 +273,11 @@
 "Ideas" = "Fikirler";
 "Exercises" = "Egzersizler";
 "Default color" = "Saptanmış renk";
+"Screenshot" = "Ekran görüntüsü";
+"Screenshots" = "Ekran görüntüleri";
+"Recording" = "Ekran kaydı";
+"Recordings" = "Ekran kayıtları";
+"Capture" = "Yakalama";
 "Play Sound When Breaks Start" = "Molalar başladığında ses çal";
 "Play Sound When Breaks End" = "Molalar bittiğinde ses çal";
 "Shell" = "Kabuk";

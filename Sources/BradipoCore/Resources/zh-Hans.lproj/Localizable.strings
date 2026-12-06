@@ -273,6 +273,11 @@
 "Ideas" = "点子";
 "Exercises" = "练习";
 "Default color" = "默认颜色";
+"Screenshot" = "屏幕截图";
+"Screenshots" = "截屏";
+"Recording" = "屏幕录制";
+"Recordings" = "录屏";
+"Capture" = "截图";
 "Play Sound When Breaks Start" = "休息开始提示音";
 "Play Sound When Breaks End" = "休息结束提示音";
 "Shell" = "Shell";

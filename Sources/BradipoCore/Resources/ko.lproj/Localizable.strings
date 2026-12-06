@@ -273,6 +273,11 @@
 "Ideas" = "아이디어";
 "Exercises" = "운동";
 "Default color" = "기본 색상";
+"Screenshot" = "스크린샷";
+"Screenshots" = "스크린샷";
+"Recording" = "화면 녹화";
+"Recordings" = "화면 기록";
+"Capture" = "캡처";
 "Play Sound When Breaks Start" = "휴식 시작음";
 "Play Sound When Breaks End" = "휴식 종료음";
 "Shell" = "셸";

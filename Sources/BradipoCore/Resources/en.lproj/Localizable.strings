@@ -352,6 +352,12 @@
 "Ideas" = "Ideas";
 "Exercises" = "Exercises";
 "Default color" = "Default color";
+/* What someone whose screenshots or recordings lack the breaks looks for. */
+"Screenshot" = "Screenshot";
+"Screenshots" = "Screenshots";
+"Recording" = "Recording";
+"Recordings" = "Recordings";
+"Capture" = "Capture";
 "Play Sound When Breaks Start" = "Play Sound When Breaks Start";
 "Play Sound When Breaks End" = "Play Sound When Breaks End";
 "Shell" = "Shell";

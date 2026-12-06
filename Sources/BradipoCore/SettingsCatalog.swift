@@ -111,6 +111,11 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .bannerPlacement: ["Reset on All Displays"]
         case .shortBreakPhrases, .longBreakPhrases: ["Banner text", "Message", "Suggestions", "Ideas", "Exercises"]
         case .accentColor: ["Restore Mist Blue", "Default color"]
+        // What someone whose screenshots or recordings lack the breaks looks for. A keyword matches anywhere in it, but
+        // in many languages the singular isn't inside the plural, as Italian "registrazione" isn't in "registrazioni",
+        // so each has a keyword. A plural is the whole word, as Danish "skærmoptagelser" rather than "optagelser", and
+        // one that contains its singular, as German "Screenshots", can stand for both.
+        case .screenSharing: ["Screenshot", "Screenshots", "Recording", "Recordings", "Capture"]
         case .startSound: ["Play Sound When Breaks Start"]
         case .endSound: ["Play Sound When Breaks End"]
         // What the button says, and other words for a script and for what it's for.

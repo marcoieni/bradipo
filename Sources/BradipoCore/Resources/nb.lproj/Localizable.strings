@@ -273,6 +273,11 @@
 "Ideas" = "Ideer";
 "Exercises" = "Øvelser";
 "Default color" = "Standardfarge";
+"Screenshot" = "Skjermbilde";
+"Screenshots" = "Skjermbilder";
+"Recording" = "Skjermopptak";
+"Recordings" = "Opptak";
+"Capture" = "Skjermdumper";
 "Play Sound When Breaks Start" = "Spill lyd ved pausestart";
 "Play Sound When Breaks End" = "Spill lyd ved pauseslutt";
 "Shell" = "Skall";

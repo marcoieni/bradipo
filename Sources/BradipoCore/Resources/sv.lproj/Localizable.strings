@@ -273,6 +273,11 @@
 "Ideas" = "Idéer";
 "Exercises" = "Övningar";
 "Default color" = "Förvald färg";
+"Screenshot" = "Skärmavbild";
+"Screenshots" = "Skärmavbilder";
+"Recording" = "Skärminspelning";
+"Recordings" = "Skärminspelningar";
+"Capture" = "Skärmdumpar";
 "Play Sound When Breaks Start" = "Spela ljud vid pausens början";
 "Play Sound When Breaks End" = "Spela ljud vid pausens slut";
 "Shell" = "Skal";

@@ -273,6 +273,11 @@
 "Ideas" = "Ideeën";
 "Exercises" = "Oefeningen";
 "Default color" = "Standaardkleur";
+"Screenshot" = "Schermafbeelding";
+"Screenshots" = "Schermafbeeldingen";
+"Recording" = "Schermopnames";
+"Recordings" = "Schermopnamen";
+"Capture" = "Screenshots";
 "Play Sound When Breaks Start" = "Speel geluid af bij het begin van pauzes";
 "Play Sound When Breaks End" = "Speel geluid af aan het einde van pauzes";
 "Shell" = "Shell";

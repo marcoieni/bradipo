@@ -273,6 +273,11 @@
 "Ideas" = "アイデア";
 "Exercises" = "エクササイズ";
 "Default color" = "デフォルトの色";
+"Screenshot" = "スクショ";
+"Screenshots" = "スクリーンショット";
+"Recording" = "画面録画";
+"Recordings" = "画面収録";
+"Capture" = "画面キャプチャ";
 "Play Sound When Breaks Start" = "休憩開始音";
 "Play Sound When Breaks End" = "休憩終了音";
 "Shell" = "シェル";

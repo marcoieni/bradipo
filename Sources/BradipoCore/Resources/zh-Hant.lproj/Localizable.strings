@@ -273,6 +273,11 @@
 "Ideas" = "點子";
 "Exercises" = "運動";
 "Default color" = "預設顏色";
+"Screenshot" = "螢幕快照";
+"Screenshots" = "螢幕截圖";
+"Recording" = "螢幕錄製";
+"Recordings" = "螢幕錄影";
+"Capture" = "擷取";
 "Play Sound When Breaks Start" = "休息開始提示音";
 "Play Sound When Breaks End" = "休息結束提示音";
 "Shell" = "Shell";

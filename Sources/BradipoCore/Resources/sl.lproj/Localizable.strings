@@ -273,6 +273,11 @@
 "Ideas" = "Zamisli";
 "Exercises" = "Vaje";
 "Default color" = "Privzeta barva";
+"Screenshot" = "Slika zaslona";
+"Screenshots" = "Slike zaslona";
+"Recording" = "Posnetek";
+"Recordings" = "Posnetki";
+"Capture" = "Zajem zaslona";
 "Play Sound When Breaks Start" = "Zvok na začetku odmora";
 "Play Sound When Breaks End" = "Zvok na koncu odmora";
 "Shell" = "Lupina";

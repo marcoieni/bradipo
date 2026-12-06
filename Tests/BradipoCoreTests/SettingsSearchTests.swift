@@ -533,6 +533,65 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(!app.contains(.endShortcut))
 }
 
+@Test func searchFindsTheScreenSharingSwitchByScreenshotsAndRecordings() {
+    // Breaks are hidden from screen capture unless the switch is on. Someone whose screenshots or recordings lack them
+    // looks for those, rather than for screen sharing.
+    #expect(SettingsSearch.results(for: "screenshot").settings.map(\.place.setting) == [.screenSharing])
+    #expect(SettingsSearch.results(for: "recording").settings.map(\.place.setting) == [.screenSharing])
+    #expect(SettingsSearch.results(for: "screen recording").settings.map(\.place.setting) == [.screenSharing])
+    #expect(SettingsSearch.results(for: "capture").settings.map(\.place.setting) == [.screenSharing])
+}
+
+@Test func searchFindsTheScreenSharingSwitchByTheSingularAndThePluralInOtherLanguages() {
+    // In these languages neither is inside the other, as Italian "registrazione" isn't in "registrazioni".
+    func found(_ query: String, in language: String) -> [Setting?] {
+        SettingsSearch.results(for: query, in: Locale(identifier: language)).settings.map(\.place.setting)
+    }
+    #expect(found("registrazione", in: "it") == [.screenSharing])
+    #expect(found("registrazioni", in: "it") == [.screenSharing])
+    #expect(found("registrazione dello schermo", in: "it") == [.screenSharing])
+    #expect(found("снимок экрана", in: "ru") == [.screenSharing])
+    #expect(found("запись экрана", in: "ru") == [.screenSharing])
+    #expect(found("צילום מסך", in: "he") == [.screenSharing])
+    #expect(found("צילומי מסך", in: "he") == [.screenSharing])
+    #expect(found("لقطة شاشة", in: "ar") == [.screenSharing])
+    #expect(found("لقطات الشاشة", in: "ar") == [.screenSharing])
+    // Where a screen recording is one word, its plural isn't inside the plural without "screen", as Danish
+    // "skærmoptagelser" isn't in "optagelser".
+    #expect(found("skærmoptagelser", in: "da") == [.screenSharing])
+    #expect(found("skärminspelningar", in: "sv") == [.screenSharing])
+    #expect(found("schermopnamen", in: "nl") == [.screenSharing])
+    // German and Russian have their own words as well as the English one, which takes their plural too.
+    #expect(found("Bildschirmfoto", in: "de") == [.screenSharing])
+    #expect(found("Bildschirmfotos", in: "de") == [.screenSharing])
+    #expect(found("Screenshot", in: "de") == [.screenSharing])
+    #expect(found("Screenshots", in: "de") == [.screenSharing])
+    #expect(found("Скриншот", in: "ru") == [.screenSharing])
+    #expect(found("Скриншоты", in: "ru") == [.screenSharing])
+    // What the switch's own detail calls recordings and screenshots.
+    #expect(found("화면 기록", in: "ko") == [.screenSharing])
+    #expect(found("ภาพถ่ายหน้าจอ", in: "th") == [.screenSharing])
+    #expect(found("bản ghi", in: "vi") == [.screenSharing])
+}
+
+@Test func theWordForALogStillOpensTheHistoryWhereItIsInsideTheWordsForARecording() {
+    // The History's last days have the word for a log as a keyword, and the recordings of the screen sharing switch
+    // only contain it.
+    func results(_ query: String, in language: String) -> SettingsSearch.Results {
+        SettingsSearch.results(for: query, in: Locale(identifier: language))
+    }
+    let recentDays = SettingsSearch.Place(section: .history, setting: .recentDays)
+    #expect(results("záznam", in: "cs").preview == recentDays)
+    #expect(results("záznamy", in: "cs").settings.map(\.place.setting) == [.screenSharing])
+    #expect(results("záznam obrazovky", in: "cs").settings.map(\.place.setting) == [.screenSharing])
+    #expect(results("บันทึก", in: "th").preview == recentDays)
+    #expect(results("การบันทึกหน้าจอ", in: "th").settings.map(\.place.setting) == [.screenSharing])
+    #expect(results("பதிவு", in: "ta").preview == recentDays)
+    #expect(results("திரைப் பதிவுகள்", in: "ta").settings.map(\.place.setting) == [.screenSharing])
+    #expect(results("ریکارڈ", in: "ur").preview == recentDays)
+    #expect(results("ریکارڈنگ", in: "ur").settings.map(\.place.setting) == [.screenSharing])
+}
+
 @Test func searchFindsTheSnoozeSettingByOtherWordsForPuttingABreakOff() {
     // Someone looking for a way to put a break off might not think of the word "snooze".
     #expect(SettingsSearch.results(for: "postpone").settings.map(\.place.setting) == [.snoozeLength])

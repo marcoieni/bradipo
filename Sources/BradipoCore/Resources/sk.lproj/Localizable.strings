@@ -273,6 +273,11 @@
 "Ideas" = "Nápady";
 "Exercises" = "Cvičenia";
 "Default color" = "Predvolená farba";
+"Screenshot" = "Snímka obrazovky";
+"Screenshots" = "Snímky obrazovky";
+"Recording" = "Nahrávka obrazovky";
+"Recordings" = "Nahrávky";
+"Capture" = "Zachytávanie";
 "Play Sound When Breaks Start" = "Zvuk na začiatku prestávky";
 "Play Sound When Breaks End" = "Zvuk na konci prestávky";
 "Shell" = "Shell";

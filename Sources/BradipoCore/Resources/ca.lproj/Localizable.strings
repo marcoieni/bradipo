@@ -273,6 +273,11 @@
 "Ideas" = "Idees";
 "Exercises" = "Exercicis";
 "Default color" = "Color per omissió";
+"Screenshot" = "Captura de pantalla";
+"Screenshots" = "Captures de pantalla";
+"Recording" = "Gravació de pantalla";
+"Recordings" = "Gravacions";
+"Capture" = "Capturar";
 "Play Sound When Breaks Start" = "Reprodueix un so a l’inici de les pauses";
 "Play Sound When Breaks End" = "Reprodueix un so al final de les pauses";
 "Shell" = "Intèrpret d’ordres";

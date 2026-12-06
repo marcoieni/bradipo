@@ -273,6 +273,11 @@
 "Ideas" = "Ideat";
 "Exercises" = "Harjoitukset";
 "Default color" = "Oletusväri";
+"Screenshot" = "Kuvakaappaus";
+"Screenshots" = "Näyttökuvat";
+"Recording" = "Näyttötallenne";
+"Recordings" = "Näyttötallenteet";
+"Capture" = "Näytön tallennus";
 "Play Sound When Breaks Start" = "Ääni tauon alussa";
 "Play Sound When Breaks End" = "Ääni tauon lopussa";
 "Shell" = "Komentotulkki";

@@ -273,6 +273,11 @@
 "Ideas" = "Ötletek";
 "Exercises" = "Gyakorlatok";
 "Default color" = "Alapértelmezett szín";
+"Screenshot" = "Képernyőképek";
+"Screenshots" = "Képernyőfotók";
+"Recording" = "Képernyőfelvétel";
+"Recordings" = "Képernyőfelvételek";
+"Capture" = "Rögzítés";
 "Play Sound When Breaks Start" = "Hangjelzés a szünet elején";
 "Play Sound When Breaks End" = "Hangjelzés a szünet végén";
 "Shell" = "Parancsértelmező";

@@ -273,6 +273,11 @@
 "Ideas" = "Idėjos";
 "Exercises" = "Pratimai";
 "Default color" = "Numatytoji spalva";
+"Screenshot" = "Ekrano kopija";
+"Screenshots" = "Ekrano kopijos";
+"Recording" = "Ekrano įrašas";
+"Recordings" = "Įrašai";
+"Capture" = "Fiksavimas";
 "Play Sound When Breaks Start" = "Paleisti garsą prasidėjus pertraukai";
 "Play Sound When Breaks End" = "Paleisti garsą pasibaigus pertraukai";
 "Shell" = "Komandų apvalkalas";

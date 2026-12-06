@@ -273,6 +273,11 @@
 "Ideas" = "أفكار";
 "Exercises" = "تمارين";
 "Default color" = "اللون الافتراضي";
+"Screenshot" = "لقطة شاشة";
+"Screenshots" = "لقطات الشاشة";
+"Recording" = "تسجيل الشاشة";
+"Recordings" = "التسجيلات";
+"Capture" = "التقاط";
 "Play Sound When Breaks Start" = "تشغيل صوت عند بدء الاستراحات";
 "Play Sound When Breaks End" = "تشغيل صوت عند انتهاء الاستراحات";
 "Shell" = "سطر الأوامر";

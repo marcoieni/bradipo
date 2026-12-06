@@ -273,6 +273,11 @@
 "Ideas" = "Идеи";
 "Exercises" = "Упражнения";
 "Default color" = "Цвет по умолчанию";
+"Screenshot" = "Снимок экрана";
+"Screenshots" = "Снимки экрана";
+"Recording" = "Запись экрана";
+"Recordings" = "Записи";
+"Capture" = "Скриншоты";
 "Play Sound When Breaks Start" = "Звук в начале перерыва";
 "Play Sound When Breaks End" = "Звук в конце перерыва";
 "Shell" = "Оболочка";

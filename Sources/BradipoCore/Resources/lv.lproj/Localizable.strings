@@ -273,6 +273,11 @@
 "Ideas" = "Idejas";
 "Exercises" = "Vingrinājumi";
 "Default color" = "Noklusējuma krāsa";
+"Screenshot" = "Ekrānuzņēmums";
+"Screenshots" = "Ekrānuzņēmumi";
+"Recording" = "Ekrāna ieraksts";
+"Recordings" = "Ieraksti";
+"Capture" = "Tveršana";
 "Play Sound When Breaks Start" = "Atskaņot skaņu pārtraukuma sākumā";
 "Play Sound When Breaks End" = "Atskaņot skaņu pārtraukuma beigās";
 "Shell" = "Čaula";

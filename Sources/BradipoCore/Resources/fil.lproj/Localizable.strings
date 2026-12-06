@@ -273,6 +273,11 @@
 "Ideas" = "Mga ideya";
 "Exercises" = "Mga ehersisyo";
 "Default color" = "Default na kulay";
+"Screenshot" = "Screenshot";
+"Screenshots" = "Mga screenshot";
+"Recording" = "Pag-record ng screen";
+"Recordings" = "Mga recording";
+"Capture" = "Pagkuha ng screen";
 "Play Sound When Breaks Start" = "Magpatunog sa simula ng pahinga";
 "Play Sound When Breaks End" = "Magpatunog sa pagtatapos ng pahinga";
 "Shell" = "Shell";

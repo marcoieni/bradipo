@@ -273,6 +273,11 @@
 "Ideas" = "Idei";
 "Exercises" = "Exerciții";
 "Default color" = "Culoare implicită";
+"Screenshot" = "Captură de ecran";
+"Screenshots" = "Capturi de ecran";
+"Recording" = "Înregistrare ecran";
+"Recordings" = "Înregistrări";
+"Capture" = "Captură";
 "Play Sound When Breaks Start" = "Sunet la începutul pauzelor";
 "Play Sound When Breaks End" = "Sunet la sfârșitul pauzelor";
 "Shell" = "Shell";

@@ -273,6 +273,11 @@
 "Ideas" = "Idea";
 "Exercises" = "Senaman";
 "Default color" = "Warna lalai";
+"Screenshot" = "Tangkapan skrin";
+"Screenshots" = "Tangkapan skrin";
+"Recording" = "Rakaman skrin";
+"Recordings" = "Rakaman";
+"Capture" = "Screenshot";
 "Play Sound When Breaks Start" = "Mainkan bunyi pada awal rehat";
 "Play Sound When Breaks End" = "Mainkan bunyi pada akhir rehat";
 "Shell" = "Shell";

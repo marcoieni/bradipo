@@ -273,6 +273,11 @@
 "Ideas" = "Ideas";
 "Exercises" = "Ejercicios";
 "Default color" = "Color predeterminado";
+"Screenshot" = "Captura de pantalla";
+"Screenshots" = "Capturas de pantalla";
+"Recording" = "Grabación de pantalla";
+"Recordings" = "Grabaciones";
+"Capture" = "Capturar";
 "Play Sound When Breaks Start" = "Sonido al iniciar las pausas";
 "Play Sound When Breaks End" = "Sonido al terminar las pausas";
 "Shell" = "Shell";

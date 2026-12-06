@@ -351,6 +351,12 @@
 "Ideas" = "Idee";
 "Exercises" = "Esercizi";
 "Default color" = "Colore predefinito";
+/* What someone whose screenshots or recordings lack the breaks looks for. */
+"Screenshot" = "Schermata";
+"Screenshots" = "Screenshot";
+"Recording" = "Registrazione dello schermo";
+"Recordings" = "Registrazioni";
+"Capture" = "Acquisizione";
 "Play Sound When Breaks Start" = "Riproduci suono all’inizio delle pause";
 "Play Sound When Breaks End" = "Riproduci suono alla fine delle pause";
 "Shell" = "Shell";

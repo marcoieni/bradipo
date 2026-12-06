@@ -273,6 +273,11 @@
 "Ideas" = "विचार";
 "Exercises" = "व्यायाम";
 "Default color" = "डिफ़ॉल्ट रंग";
+"Screenshot" = "स्क्रीनशॉट";
+"Screenshots" = "स्क्रीनशॉट";
+"Recording" = "रिकॉर्डिंग";
+"Recordings" = "रिकॉर्डिंग";
+"Capture" = "कैप्चर";
 "Play Sound When Breaks Start" = "ब्रेक शुरू होने पर ध्वनि बजाएँ";
 "Play Sound When Breaks End" = "ब्रेक खत्म होने पर ध्वनि बजाएँ";
 "Shell" = "शेल";
