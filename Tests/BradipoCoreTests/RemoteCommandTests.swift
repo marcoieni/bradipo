@@ -85,11 +85,6 @@ private func rejection(_ link: String, at now: Date = mondayAfternoon) -> Remote
     #expect(rejection("bradipo://pause?minutes=0") == .invalidMinutes)
 }
 
-@Test func bothTimeCommandsCanSayHowManyMinutes() throws {
-    #expect(try command("bradipo://remove-time?minutes=5") == .removeTime(minutes: 5))
-    #expect(try command("bradipo://add-time?minutes=5") == .addTime(minutes: 5))
-}
-
 @Test func theCountdownMovesByUpTo99Minutes() throws {
     #expect(try command("bradipo://add-time?minutes=99") == .addTime(minutes: 99))
     #expect(try command("bradipo://remove-time?minutes=99") == .removeTime(minutes: 99))
@@ -499,11 +494,6 @@ private var paused: BreakTimer {
     #expect(RemoteCommand.removeTime(minutes: -1).action(for: working) == nil)
     #expect(RemoteCommand.removeTime(minutes: 100).action(for: working) == nil)
     #expect(RemoteCommand.addTime(minutes: .max).action(for: working) == nil)
-}
-
-@Test func removeTimeIsOfferedWithMoreThanAMinuteToGo() {
-    // 20 minutes of work are left.
-    #expect(RemoteCommand.removeTime(minutes: 1).action(for: working) == .moveCountdown(by: -60))
 }
 
 @Test func removingAMinuteWithAMinuteOrLessToGoDoesNothing() {

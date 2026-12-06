@@ -8,16 +8,13 @@ import Foundation
 /// that moves the banner. This says what those events come to. Points and frames are measured from the card's top-left
 /// corner, and locations on screen as AppKit measures them.
 public struct BreakCardPointer: Equatable, Sendable {
-    /// A button on the banner.
     public enum Button: Hashable, Sendable {
         /// Snoozes the break for the snooze length set.
         case snooze
         /// The arrow beside it, which opens the menu of other lengths.
         case snoozeFor
         case stop
-        /// Takes a minute from the break.
         case removeMinute
-        /// Adds a minute to the break.
         case addMinute
 
         /// How far the button moves the countdown, back or forward, if it's one of the buttons that do.

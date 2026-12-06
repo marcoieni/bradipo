@@ -1797,7 +1797,7 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
 }
 
 @Test func voiceOverReadsALengthInWords() {
-    // The banner's snooze action names the snooze length this way, as in "Snooze for 2 minutes".
+    // VoiceOver names the banner's Snooze button and its actions for other lengths this way: "Snooze for 2 minutes".
     let locale = Locale(identifier: "en_US")
     #expect(BreakTimer.spoken(seconds: 120, locale: locale) == "2 minutes")
     #expect(BreakTimer.spoken(seconds: 20, locale: locale) == "20 seconds")

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Finds sections and settings of the settings window by the words in their titles.
+/// Finds sections and settings of the settings window by the words in their titles and keywords.
 public struct SettingsSearch: Sendable {
     private static let comparison: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]
 

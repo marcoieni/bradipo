@@ -1004,7 +1004,6 @@ private struct PhrasesEditor: View {
     /// How many lines show. Even an empty list has room enough to be plainly a place to type, and a long one
     /// scrolls instead of making the section endless.
     private static let lines = 4...10
-    /// The height of a line of the editor's text.
     private static let lineHeight = NSLayoutManager().defaultLineHeight(for: .preferredFont(forTextStyle: .body))
 
     let setting: Setting

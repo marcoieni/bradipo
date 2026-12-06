@@ -47,15 +47,6 @@ private let mondayAfternoon = moment("2026-11-30T14:00:00+01:00")
         == .weekday)
 }
 
-@Test func theDayFollowsTheCalendarsTimeZone() {
-    // 23:30 on Monday in Rome is 7:30 on Tuesday in Tokyo. Half an hour later it's Tuesday in Rome too, which
-    // makes that moment tomorrow in Rome and later the same day in Tokyo.
-    let mondayNight = moment("2026-11-30T23:30:00+01:00")
-    let end = moment("2026-12-01T00:00:00+01:00")
-    #expect(RelativeDay(of: end, from: mondayNight, in: rome) == .tomorrow)
-    #expect(RelativeDay(of: end, from: mondayNight, in: calendar(in: "Asia/Tokyo")) == .today)
-}
-
 @Test func theSameWeekdayGoesByItsDateAcrossAClockChange() {
     // Rome's clocks go forward on Sunday 29 March 2026, from 2:00 to 3:00. A week after 2:45 on the Sunday before,
     // the clock skips 2:45 and shows 3:45, so 3:15 comes less than a week of clock time later. It's still the

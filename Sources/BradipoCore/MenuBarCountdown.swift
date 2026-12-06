@@ -31,7 +31,6 @@ public enum MenuBarCountdown: String, CaseIterable, Sendable {
         }
     }
 
-    /// Whether the menu bar shows the countdown of `timer`.
     public func isShown(for timer: BreakTimer) -> Bool {
         switch self {
         case .always: true

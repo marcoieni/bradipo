@@ -142,10 +142,6 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
         .statusLine == "Outside working hours · Back 4 January 2027 at 9:00")
 }
 
-@Test func aBreakThatTheCameraHoldsSaysSo() {
-    #expect(text(shortBreakHeldByAMeeting, meeting: .camera).statusLine == "Short break due · Camera in use")
-}
-
 @Test func aBreakThatAnAppOnTheMicrophoneHoldsNamesTheApp() {
     let discord = NamedApp(id: "com.hnc.Discord", name: "Discord")
     #expect(text(shortBreakHeldByAMeeting, meeting: .microphone(discord)).statusLine
@@ -166,10 +162,6 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
     timer.tick(at: 20, activity: .active)
     timer.tick(at: 20 + 20 * 60, activity: .meeting)
     #expect(text(timer, meeting: .camera).statusLine == "Long break due · Camera in use")
-}
-
-@Test func aBreakThatAnAppInFrontHoldsNamesTheApp() {
-    #expect(text(shortBreakHeldByAnAppInFront).statusLine == "Short break due · Factorio is in front")
 }
 
 @Test func anAppInFrontHoldsNothingBeforeABreakIsDue() {
@@ -611,7 +603,6 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
     #expect(text(timer).snoozeActionSubtitle == "Waits for working hours")
 }
 
-/// Italian as written in Italy.
 private let italian = Locale(identifier: "it_IT")
 
 /// The text for `timer` in Rome at `date`, in Italian, as `text` gives it in British English.

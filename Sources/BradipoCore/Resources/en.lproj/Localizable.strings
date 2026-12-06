@@ -98,10 +98,11 @@
 "Snooze for another length" = "Snooze for another length";
 /* Above the lengths in the menu of the snooze button's arrow. */
 "Snooze for" = "Snooze for";
-/* VoiceOver reads the banner as a button that ends the break. */
+/* VoiceOver's name for the banner's Stop button. */
 "End short break" = "End short break";
 "End long break" = "End long break";
-/* A VoiceOver action of the banner, with a length such as "2 minutes". */
+/* VoiceOver's name for the banner's Snooze button, and for its actions that snooze for other lengths, with a length
+   such as "2 minutes". */
 "Snooze for %@" = "Snooze for %@";
 "Snooze until working hours" = "Snooze until working hours";
 
