@@ -97,10 +97,11 @@
 "Snooze for another length" = "Scegli di quanto posticipare";
 /* Above the lengths in the menu of the snooze button's arrow. */
 "Snooze for" = "Posticipa di";
-/* VoiceOver reads the banner as a button that ends the break. */
+/* VoiceOver's name for the banner's Stop button. */
 "End short break" = "Interrompi pausa breve";
 "End long break" = "Interrompi pausa lunga";
-/* A VoiceOver action of the banner, with a length such as "2 minutes". */
+/* VoiceOver's name for the banner's Snooze button, and for its actions that snooze for other lengths, with a length
+   such as "2 minutes". */
 "Snooze for %@" = "Posticipa di %@";
 "Snooze until working hours" = "Posticipa fino all’orario di lavoro";
 
