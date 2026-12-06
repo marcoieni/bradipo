@@ -89,8 +89,8 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         row.edgeInsets = NSEdgeInsets(top: 0, left: 14, bottom: 0, right: 14)
         row.alignment = .centerY
         row.spacing = 8
-        row.setViews([countdown], in: .leading)
-        row.setViews([minutes, split, restart], in: .trailing)
+        row.setViews([countdown, minutes], in: .leading)
+        row.setViews([split, restart], in: .trailing)
         view = row
 
         // A section header's small, dim text is hard to read for information such as the end of a pause. The menu's
