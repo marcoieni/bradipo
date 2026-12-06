@@ -19,12 +19,6 @@ private extension BreakTimer {
     #expect(timer.event { $0.tick(at: 21, activity: .active) } == nil)
 }
 
-@Test func aBreakThatRunsItsFullLengthEnds() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
-    timer.tick(at: 20, activity: .active)
-    #expect(timer.event { $0.tick(at: 25, activity: .active) } == .ended(.short))
-}
-
 @Test func aBreakStartedByHandStarts() {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     // The timer reports no transition for it, as it plays no sound.

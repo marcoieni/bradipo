@@ -309,7 +309,6 @@ private final class CardHostingView: NSHostingView<BreakCard> {
     }
 
     var placement: BreakCardPlacement?
-    /// Runs a button that was clicked.
     var onClick: ((BreakCardPointer.Button) -> Void)?
     private var grab: Grab?
     private var isDragging = false

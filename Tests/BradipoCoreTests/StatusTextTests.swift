@@ -603,7 +603,6 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
     #expect(text(timer).snoozeActionSubtitle == "Waits for working hours")
 }
 
-/// Italian as written in Italy.
 private let italian = Locale(identifier: "it_IT")
 
 /// The text for `timer` in Rome at `date`, in Italian, as `text` gives it in British English.

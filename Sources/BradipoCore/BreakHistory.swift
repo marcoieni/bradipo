@@ -40,7 +40,6 @@ public struct BreakHistory: Equatable, Sendable {
     /// A break that ran, or time away that counted as the long break.
     public struct Entry: Equatable, Sendable {
         public enum Outcome: Equatable, Sendable {
-            /// A break of this kind ran, and started and ended as these say.
             case `break`(BreakKind, started: BreakStart, ended: BreakEnd)
             /// Time away counted as the long break and started a new cycle, as `BreakTimer.tick` explains. No break
             /// ran: the entry spans the time away, from when the person left until they came back.

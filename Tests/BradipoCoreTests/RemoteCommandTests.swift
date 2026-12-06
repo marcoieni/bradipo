@@ -85,11 +85,6 @@ private func rejection(_ link: String, at now: Date = mondayAfternoon) -> Remote
     #expect(rejection("bradipo://pause?minutes=0") == .invalidMinutes)
 }
 
-@Test func bothTimeCommandsCanSayHowManyMinutes() throws {
-    #expect(try command("bradipo://remove-time?minutes=5") == .removeTime(minutes: 5))
-    #expect(try command("bradipo://add-time?minutes=5") == .addTime(minutes: 5))
-}
-
 @Test func theCountdownMovesByUpTo99Minutes() throws {
     #expect(try command("bradipo://add-time?minutes=99") == .addTime(minutes: 99))
     #expect(try command("bradipo://remove-time?minutes=99") == .removeTime(minutes: 99))
