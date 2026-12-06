@@ -652,6 +652,10 @@ private struct BreakCard: View {
         }
         .background {
             Tide(countdown: countdown, tint: accent.tide)
+                // Drains towards the right in a right-to-left interface, as the banner's other contents are mirrored.
+                .flipsForRightToLeftLayoutDirection(true)
+                // The time left says what the shade shows, so VoiceOver has no reason to stop on its view.
+                .accessibilityHidden(true)
                 .clipShape(shape)
                 .allowsHitTesting(false)
         }
@@ -887,42 +891,112 @@ private struct BreakCard: View {
 /// A lighter shade over as much of the banner as is left of the break, from the left, so the banner drains as the break
 /// runs.
 ///
-/// It isn't an animation. Each time it's drawn, it works out how much of the break is left by now and covers that much
-/// of the banner as wide as it is then. So it's right at once on a banner that's resized and for a break that starts
-/// over, and it runs on when a tick comes late. With Reduce Motion, it's drawn only as the countdown changes, and
-/// steps along with it.
-private struct Tide: View {
+/// Core Animation moves its edge, outside the app, so the app sleeps while the edge moves. Each time the countdown is
+/// updated, about once a second, the tide works out how much of the break is left by now and hands Core Animation a
+/// move of the edge from there to the banner's left, for as long as the break has left. So it's right at once on a
+/// banner that's resized and for a break that starts over or gets longer or shorter, and it runs on when a tick comes
+/// late. With Reduce Motion, the edge only moves as the countdown is updated, and steps along with it.
+///
+/// Redrawing the tide in SwiftUI instead, even only as often as its edge moved a pixel, woke the app for every frame of
+/// each display with a banner whenever the next drawing was less than about a quarter of a second away. That's the case
+/// for a 2-minute break on a banner 446 points wide on a Retina display, whose edge moves a pixel every 0.13 s.
+private struct Tide: NSViewRepresentable {
     let countdown: BreakCountdown
     let tint: Color
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.displayScale) private var displayScale
 
-    var body: some View {
-        GeometryReader { area in
-            if reduceMotion {
-                fill(area.size)
-            } else {
-                // The edge takes the whole break to cross the banner. Drawing it about once for each pixel it moves,
-                // but no more than 30 times a second, moves it smoothly. Measured, SwiftUI woke the app for every frame
-                // of the display while the next drawing was less than about a quarter of a second away. So the app
-                // sleeps between drawings only when they're further apart, as for a 5-minute break on a 341-point
-                // banner on a Retina display.
-                let interval = countdown.timer.tideRedrawInterval(bannerWidthInPixels: area.size.width * displayScale)
-                TimelineView(.animation(minimumInterval: interval)) { _ in fill(area.size) }
-            }
-        }
+    func makeNSView(context: Context) -> TideView {
+        TideView()
     }
 
-    /// As much of a banner of `size` as is left of the break at the moment it's drawn.
-    private func fill(_ size: CGSize) -> some View {
-        let left = countdown.timer.fractionOfBreakLeft(at: BreakTimer.now)
-        let width = max(size.width, 1)
+    /// SwiftUI calls this again as the countdown's timer changes, since it's read here, and as the environment changes.
+    /// A moving tide is worked out from the timer at that moment either way, so a change of appearance doesn't send its
+    /// edge back to where it was at the last update.
+    func updateNSView(_ view: TideView, context: Context) {
+        view.show(timer: countdown.timer, moving: !context.environment.accessibilityReduceMotion,
+                  scale: context.environment.displayScale, tint: tint.resolve(in: context.environment).cgColor)
+    }
+}
+
+/// Draws the tide's shade on a layer of its own, whose edge Core Animation can move without the app.
+///
+/// The shade is as wide as the banner, and its anchor point is on the banner's left edge. The anchor point's x is how
+/// much of the shade has gone past that edge, as a fraction of its width, so a move of it keeps its place across a
+/// banner that's resized.
+private final class TideView: NSView {
+    private let shade = CAGradientLayer()
+    private var timer: BreakTimer?
+    /// Whether the edge moves between updates, which it doesn't with Reduce Motion.
+    private var moving = false
+    /// Pixels per point on the banner's display, for how often the edge is drawn.
+    private var scale: CGFloat = 1
+
+    override init(frame: NSRect) {
+        super.init(frame: frame)
+        wantsLayer = true
+        shade.startPoint = CGPoint(x: 0, y: 0.5)
+        shade.endPoint = CGPoint(x: 1, y: 0.5)
+        layer?.addSublayer(shade)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    func show(timer: BreakTimer, moving: Bool, scale: CGFloat, tint: CGColor) {
+        self.timer = timer
+        self.moving = moving
+        self.scale = scale
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        shade.colors = [tint, tint, tint.copy(alpha: 0) ?? tint]
+        CATransaction.commit()
+        drain()
+    }
+
+    override func layout() {
+        super.layout()
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        shade.bounds = CGRect(origin: .zero, size: bounds.size)
+        shade.position = CGPoint(x: 0, y: bounds.height / 2)
         // The tide ends in a soft edge, 22 points wide on a banner of its natural height.
-        let edge = min(1, 22 * size.height / 58 / width)
-        return LinearGradient(stops: [.init(color: tint, location: 0), .init(color: tint, location: 1 - edge),
-                                      .init(color: tint.opacity(0), location: 1)],
-                              startPoint: .leading, endPoint: .trailing)
-            .offset(x: -(1 - left) * width)
+        let edge = min(1, 22 * bounds.height / 58 / max(bounds.width, 1))
+        shade.locations = [0, NSNumber(value: 1 - edge), 1]
+        CATransaction.commit()
+        // The edge moves faster across a wider banner, so it's drawn more often.
+        drain()
+    }
+
+    /// Covers as much of the banner as is left of the break, and moves the edge to the banner's left for as long as the
+    /// break has left, unless it stands still.
+    private func drain() {
+        guard let timer else { return }
+        let now = BreakTimer.now
+        // With Reduce Motion, the edge stays where the last tick put it until the next, as the countdown does, also
+        // when the banner is resized or changes appearance in between.
+        let left = moving ? timer.fractionOfBreakLeft(at: now) : timer.fractionOfBreakLeftAtLastTick
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        if moving, let time = timer.timeUntilTideDrains(at: now), time > 0,
+           let interval = timer.tideRedrawInterval(bannerWidthInPixels: bounds.width * scale) {
+            shade.anchorPoint.x = 1
+            let move = CABasicAnimation(keyPath: "anchorPoint.x")
+            move.fromValue = 1 - left
+            move.toValue = 1
+            move.duration = time
+            move.beginTime = shade.convertTime(CACurrentMediaTime(), from: nil)
+            // About a frame for each pixel the edge moves, as often as the app used to draw it, so the edge still moves
+            // about a pixel at a time, and a long break asks for fewer frames than a short one.
+            let rate = Float(1 / interval)
+            move.preferredFrameRateRange = CAFrameRateRange(minimum: rate, maximum: rate, preferred: rate)
+            // It takes the place of the last move.
+            shade.add(move, forKey: "drain")
+        } else {
+            shade.removeAnimation(forKey: "drain")
+            shade.anchorPoint.x = 1 - left
+        }
+        CATransaction.commit()
     }
 }
 
