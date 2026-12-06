@@ -20,6 +20,22 @@ Change any of it in **Settings…** in the menu, where each row says what it doe
 
 <br clear="right">
 
+## Screenshots
+
+### Short break
+
+<img src="docs/screenshots/break.png" alt="The break banner reads “Look into the distance and blink slowly” with 1:49 remaining. A glow runs along the bottom of the screen." width="580">
+
+### Menu bar
+
+<img src="docs/screenshots/menu-bar.png#gh-light-mode-only" alt="The sloth’s menu shows the time until the next break, with buttons to add or remove a minute, pause reminders, or restart the timer, and options to take a short or long break or open Settings." width="296">
+<img src="docs/screenshots/menu-bar-dark.png#gh-dark-mode-only" alt="The sloth’s menu shows the time until the next break, with buttons to add or remove a minute, pause reminders, or restart the timer, and options to take a short or long break or open Settings." width="296">
+
+### Settings
+
+<img src="docs/screenshots/settings.png#gh-light-mode-only" alt="The Rhythm settings show a 20-minute work interval, 2-minute short breaks, and a 5-minute long break after two short breaks." width="832">
+<img src="docs/screenshots/settings-dark.png#gh-dark-mode-only" alt="The Rhythm settings show a 20-minute work interval, 2-minute short breaks, and a 5-minute long break after two short breaks." width="832">
+
 ## Documentation
 
 - [Scripts and shortcuts](docs/automation.md): what they're told, when and how they run, and why one might not.
