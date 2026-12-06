@@ -44,6 +44,8 @@
 "Snooze Short Break For" = "短休息推迟时长";
 "Snooze Long Break For" = "长休息推迟时长";
 "Restart Timer" = "重新开始计时";
+"Add a minute" = "增加一分钟";
+"Remove a minute" = "减少一分钟";
 "Settings…" = "设置…";
 "Quit bradipo" = "退出 bradipo";
 "Starting…" = "正在启动…";

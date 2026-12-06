@@ -314,6 +314,249 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     #expect(timer.remainingSeconds == 110)
 }
 
+@Test func theButtonsMoveTheCountdownAMinuteAtATime() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
+    timer.moveCountdown(by: BreakTimer.countdownStep, at: 0)
+    #expect(timer.formattedRemainingTime == "21:00")
+    timer.moveCountdown(by: -BreakTimer.countdownStep, at: 0)
+    #expect(timer.formattedRemainingTime == "20:00")
+}
+
+@Test func addingAMinuteBetweenBreaksMakesTheNextBreakComeAMinuteLater() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
+    timer.tick(at: 5 * 60, activity: .active)
+    let moved = timer.moveCountdown(by: 60, at: 5 * 60)
+    #expect(moved)
+    #expect(timer.remainingSeconds == 16 * 60)
+    // The break was due at 20 minutes, and now comes at 21.
+    #expect(timer.tick(at: 20 * 60, activity: .active) == nil)
+    #expect(timer.tick(at: 21 * 60, activity: .active) == .started)
+}
+
+@Test func takingAMinuteBetweenBreaksMakesTheNextBreakComeAMinuteSooner() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
+    timer.tick(at: 5 * 60, activity: .active)
+    timer.moveCountdown(by: -60, at: 5 * 60)
+    #expect(timer.remainingSeconds == 14 * 60)
+    #expect(timer.tick(at: 19 * 60, activity: .active) == .started)
+}
+
+@Test func movingTheCountdownCountsTheTimeSinceTheLastTick() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
+    // With the sloth in the countdown's place, the last tick can be minutes before the click.
+    timer.tick(at: 60, activity: .active)
+    timer.moveCountdown(by: 60, at: 5 * 60)
+    #expect(timer.remainingSeconds == 16 * 60)
+    #expect(timer.tick(at: 21 * 60, activity: .active) == .started)
+}
+
+@Test func aMinuteCanBeTakenOnlyWithMoreThanAMinuteToGo() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
+    timer.tick(at: 18 * 60 + 59, activity: .active)
+    // With 1:01 to go, taking a minute leaves a second.
+    #expect(timer.canMoveCountdown(by: -60))
+    timer.tick(at: 19 * 60, activity: .active)
+    // With 1:00 to go, it would leave nothing and start the break, so only adding is offered.
+    #expect(!timer.canMoveCountdown(by: -60))
+    #expect(timer.canMoveCountdown(by: 60))
+    let moved = timer.moveCountdown(by: -60, at: 19 * 60)
+    #expect(!moved)
+    #expect(timer.phase == .working)
+    #expect(timer.remainingSeconds == 60)
+}
+
+@Test func aMinuteTakenOnceTheCountdownHasRunBelowAMinuteIsTurnedDown() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
+    timer.tick(at: 18 * 60 + 30, activity: .active)
+    #expect(timer.canMoveCountdown(by: -60))
+    // The click lands 40 seconds after the tick that offered it, with 50 seconds to go.
+    let moved = timer.moveCountdown(by: -60, at: 19 * 60 + 10)
+    #expect(!moved)
+    // The break still comes when it was due.
+    #expect(timer.tick(at: 20 * 60 - 1, activity: .active) == nil)
+    #expect(timer.tick(at: 20 * 60, activity: .active) == .started)
+}
+
+@Test func aMinuteCanBeAddedOnlyUpTo99Minutes59Seconds() {
+    // 99:59 is the longest length that Settings takes, and the countdown has room for two digits of minutes.
+    var timer = BreakTimer(workDuration: 98 * 60 + 59, breakDuration: 120, now: 0)
+    #expect(timer.canMoveCountdown(by: 60))
+    timer.moveCountdown(by: 60, at: 0)
+    #expect(timer.formattedRemainingTime == "99:59")
+    #expect(!timer.canMoveCountdown(by: 60))
+    let moved = timer.moveCountdown(by: 60, at: 0)
+    #expect(!moved)
+    #expect(timer.formattedRemainingTime == "99:59")
+    // Taking a minute is still offered.
+    #expect(timer.canMoveCountdown(by: -60))
+}
+
+@Test func aBreakCanBeMadeNoLongerThan99Minutes59Seconds() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, longBreakDuration: 98 * 60 + 59, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    timer.tick(at: 60, activity: .active)
+    // A minute makes the break 99:59 long, with 98:59 of it left.
+    timer.moveCountdown(by: 60, at: 60)
+    #expect(timer.formattedRemainingTime == "98:59")
+    // Another would leave only 99:59, but make the break 100:59 long, which restarting it would start over at.
+    #expect(!timer.canMoveCountdown(by: 60))
+    let moved = timer.moveCountdown(by: 60, at: 60)
+    #expect(!moved)
+    timer.restart(at: 60)
+    #expect(timer.formattedRemainingTime == "99:59")
+}
+
+@Test func addingAMinuteToABreakMakesItAMinuteLonger() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.tick(at: 30, activity: .active)
+    // The click comes 10 seconds after the last tick, with 1:20 left.
+    timer.moveCountdown(by: 60, at: 40)
+    #expect(timer.formattedRemainingTime == "2:20")
+    // The break now lasts 3 minutes, 40 seconds of which have gone, so the tide rises without going past full.
+    #expect(timer.fractionOfBreakLeft(at: 40) == 140.0 / 180)
+    #expect(timer.tick(at: 179, activity: .active) == nil)
+    #expect(timer.tick(at: 180, activity: .active) == .finished)
+}
+
+@Test func aBreakMadeLongerThan10MinutesShowsTwoDigitsOfMinutes() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 9 * 60 + 30, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    #expect(timer.formattedBreakTime == "9:30")
+    timer.moveCountdown(by: 60, at: 0)
+    #expect(timer.formattedBreakTime == "10:30")
+    // The break now lasts 10:30, and keeps two digits below 10:00 too, as a long break of 10 minutes or more does.
+    timer.tick(at: 60, activity: .active)
+    #expect(timer.formattedBreakTime == "09:30")
+}
+
+@Test func takingAMinuteFromABreakMakesItAMinuteShorter() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, longBreakDuration: 300, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    timer.tick(at: 60, activity: .active)
+    timer.moveCountdown(by: -60, at: 60)
+    #expect(timer.remainingSeconds == 180)
+    // 3 of the 4 minutes that the break now lasts are left.
+    #expect(timer.fractionOfBreakLeft(at: 60) == 0.75)
+    #expect(timer.tick(at: 240, activity: .active) == .finished)
+}
+
+@Test func takingAMinuteNeverEndsABreak() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.tick(at: 60, activity: .active)
+    #expect(!timer.canMoveCountdown(by: -60))
+    let moved = timer.moveCountdown(by: -60, at: 60)
+    #expect(!moved)
+    #expect(timer.phase == .resting)
+    #expect(timer.remainingSeconds == 60)
+}
+
+@Test func aBreakThatHasRunOutIsLeftForTheTickToFinishRatherThanLengthened() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.tick(at: 100, activity: .active)
+    #expect(timer.canMoveCountdown(by: 60))
+    // The click lands as the break runs out, just before the tick that finishes it.
+    let moved = timer.moveCountdown(by: 60, at: 120)
+    #expect(!moved)
+    #expect(timer.tick(at: 120, activity: .active) == .finished)
+}
+
+@Test func restartingABreakThatWasMadeLongerStartsItOverAtItsNewLength() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.moveCountdown(by: 60, at: 10)
+    timer.restart(at: 20)
+    #expect(timer.remainingSeconds == 180)
+    #expect(timer.fractionOfBreakLeft(at: 20) == 1)
+}
+
+@Test func movingTheCountdownLeavesTheNextBreaksAsTheyWere() {
+    var timer = BreakTimer(workDuration: 600, breakDuration: 120, longBreakDuration: 300,
+                           shortBreaksBeforeLongBreak: 2, now: 0)
+    timer.moveCountdown(by: 60, at: 0)
+    #expect(timer.tick(at: 660, activity: .active) == .started)
+    timer.moveCountdown(by: 60, at: 660)
+    #expect(timer.breakKind == .short)
+    #expect(timer.shortBreaksRemaining == 1)
+    #expect(timer.tick(at: 840, activity: .active) == .finished)
+    // The next work interval and break have the lengths that Settings gives them, and the cycle goes on as usual.
+    #expect(timer.remainingSeconds == 600)
+    #expect(timer.tick(at: 1440, activity: .active) == .started)
+    #expect(timer.remainingSeconds == 120)
+    #expect(timer.shortBreaksRemaining == 0)
+    #expect(timer.tick(at: 1560, activity: .active) == .finished)
+    #expect(timer.breakKind == .long)
+}
+
+@Test func aPausedCountdownWaitsAtItsNewTime() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
+    timer.setManuallyPaused(true, at: 5 * 60)
+    // Both buttons work while paused.
+    #expect(timer.canMoveCountdown(by: 60))
+    #expect(timer.canMoveCountdown(by: -60))
+    // The countdown stopped at 15:00, and stays there however long the pause has lasted.
+    timer.moveCountdown(by: 60, at: 15 * 60)
+    #expect(timer.isManuallyPaused)
+    #expect(timer.remainingSeconds == 16 * 60)
+    timer.tick(at: 30 * 60, activity: .active)
+    #expect(timer.remainingSeconds == 16 * 60)
+    timer.moveCountdown(by: -60, at: 30 * 60)
+    #expect(timer.isManuallyPaused)
+    #expect(timer.remainingSeconds == 15 * 60)
+}
+
+@Test func aMinuteAddedToACountdownThatAMeetingHoldsAtZeroRunsBeforeTheBreakIsDueAgain() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    // The work countdown runs out during a call, which keeps the break from starting.
+    timer.tick(at: 20, activity: .meeting)
+    #expect(timer.pauseReason == .meeting)
+    // Nothing is left to take.
+    #expect(!timer.canMoveCountdown(by: -60))
+    timer.moveCountdown(by: 60, at: 25)
+    #expect(timer.pauseReason == nil)
+    #expect(timer.remainingSeconds == 60)
+    // The call goes on, so a minute later it holds the break again.
+    timer.tick(at: 84, activity: .meeting)
+    #expect(timer.remainingSeconds == 1)
+    timer.tick(at: 85, activity: .meeting)
+    #expect(timer.pauseReason == .meeting)
+}
+
+@Test func aSnoozeCanBeMadeLongerAndTheSnoozedBreakStillComes() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, longBreakDuration: 300, now: 0)
+    timer.startBreak(.long, at: 0, activity: .active)
+    timer.snoozeBreak(at: 10)
+    timer.moveCountdown(by: 60, at: 10)
+    #expect(timer.isSnoozed)
+    #expect(timer.remainingSeconds == 180)
+    #expect(timer.tick(at: 190, activity: .active) == .started)
+    #expect(timer.breakKind == .long)
+    #expect(timer.remainingSeconds == 300)
+}
+
+@Test func theCountdownDoesntMoveOutsideWorkingHours() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
+    timer.tick(at: 60, activity: .active, withinWorkingHours: false)
+    // Each tick starts the countdown over at the full work interval, which would undo the move.
+    #expect(!timer.canMoveCountdown(by: 60))
+    let moved = timer.moveCountdown(by: 60, at: 60)
+    #expect(!moved)
+    #expect(timer.remainingSeconds == 20 * 60)
+}
+
+@Test func theCountdownDoesntMoveWhileTheMacIsAway() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
+    timer.tick(at: 60, activity: .unavailable)
+    // Each tick starts the countdown over at the full work interval, which would undo the move.
+    #expect(!timer.canMoveCountdown(by: 60))
+    #expect(!timer.canMoveCountdown(by: -60))
+    let moved = timer.moveCountdown(by: 60, at: 60)
+    #expect(!moved)
+    #expect(timer.remainingSeconds == 20 * 60)
+}
+
 @Test func twoShortBreaksThenALongBreakRepeatAcrossWorkIntervals() {
     var timer = BreakTimer(workDuration: 10, breakDuration: 2, longBreakDuration: 8,
                            shortBreaksBeforeLongBreak: 2, now: 0)

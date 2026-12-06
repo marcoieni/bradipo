@@ -1,4 +1,5 @@
 import CoreGraphics
+import Foundation
 
 /// What the pointer is doing on a break banner: whether it has moved onto the banner, which brings up the banner's
 /// buttons in place of its phrase, and the button it's on or holds down.
@@ -14,6 +15,19 @@ public struct BreakCardPointer: Equatable, Sendable {
         /// The arrow beside it, which opens the menu of other lengths.
         case snoozeFor
         case stop
+        /// Takes a minute from the break.
+        case removeMinute
+        /// Adds a minute to the break.
+        case addMinute
+
+        /// How far the button moves the countdown, back or forward, if it's one of the buttons that do.
+        public var countdownStep: TimeInterval? {
+            switch self {
+            case .removeMinute: -BreakTimer.countdownStep
+            case .addMinute: BreakTimer.countdownStep
+            case .snooze, .snoozeFor, .stop: nil
+            }
+        }
     }
 
     /// Whether the banner shows its buttons: once the pointer has moved onto it, and for as long as it's held, as the
@@ -32,11 +46,16 @@ public struct BreakCardPointer: Equatable, Sendable {
 
     /// The button drawn at `point`, going by where `frames` put each one.
     ///
-    /// The buttons are drawn as capsules, Snooze and its arrow as the two ends of one. The corners of a frame that its
-    /// capsule rounds off show the banner, so a click there is none on the button.
+    /// The buttons are drawn as capsules, Snooze and its arrow as the two ends of one, and so are the buttons that take
+    /// and add a minute. The corners of a frame that its capsule rounds off show the banner, so a click there is none
+    /// on the button.
     public static func button(at point: CGPoint, in frames: [Button: CGRect]) -> Button? {
         guard let (button, frame) = frames.first(where: { $0.value.contains(point) }) else { return nil }
-        let halves: [Button] = button == .stop ? [] : [.snooze, .snoozeFor]
+        let halves: [Button] = switch button {
+        case .snooze, .snoozeFor: [.snooze, .snoozeFor]
+        case .removeMinute, .addMinute: [.removeMinute, .addMinute]
+        case .stop: []
+        }
         let capsule = halves.compactMap { frames[$0] }.reduce(frame) { $0.union($1) }
         // A capsule is every point within its radius of the line between the centers of its round ends.
         let radius = capsule.height / 2

@@ -44,6 +44,8 @@ public struct BreakTimer: Sendable {
     public static let defaultSnoozeDuration: TimeInterval = 120
     /// The snooze lengths that Settings lists, and that the banner and the menu offer for one snooze.
     public static let snoozePresets: [TimeInterval] = [20, 60, 120, 300, 600]
+    /// How far the − and + buttons, in the menu and on the banner, move the countdown: a minute.
+    public static let countdownStep: TimeInterval = 60
 
     public var phase: BreakPhase { activeBreak == nil ? .working : .resting }
     /// The current break while resting, or the next scheduled break while working.
@@ -336,6 +338,65 @@ public struct BreakTimer: Sendable {
         restart(at: now)
     }
 
+    /// Adds `seconds` to the countdown, or takes them from it if they're negative. Between breaks, the next break
+    /// comes that much later or sooner. During a break, the break gets that much longer or shorter, its length
+    /// included, so that the banner's tide still drains from full to empty, and restarting the break starts it over
+    /// at its new length. Either way, the next break's kind and length stay as they were, and so does a snooze or a
+    /// pause.
+    ///
+    /// Does nothing unless the countdown can move as `canMoveCountdown` says, at `now` rather than at the last tick.
+    /// Returns whether it moved.
+    @discardableResult
+    public mutating func moveCountdown(by seconds: TimeInterval, at now: TimeInterval) -> Bool {
+        guard canMoveCountdown(by: seconds, at: now) else { return false }
+        switch phase {
+        case .working:
+            remaining = workLeft(at: now) + seconds
+        case .resting:
+            remaining = breakLeft(at: now) + seconds
+            activeBreak?.duration += seconds
+        }
+        lastTick = max(lastTick, now)
+        return true
+    }
+
+    /// Whether `moveCountdown` would move the countdown by `seconds`, as of the last tick, which is what the menu and
+    /// the banner show. Taking time needs more than that much left, so that it never starts or ends a break: with
+    /// 1:00 or less to go, a minute can only be added. Adding time goes no further than 99:59, the longest length that
+    /// Settings takes, so the countdown never needs a third digit of minutes. During a break, that's as long as the
+    /// break can get, since restarting it starts it over at its length.
+    ///
+    /// A paused work countdown moves either way, and waits at the new time. One that a meeting or an app in front
+    /// holds at zero has nothing to take, but time can be added to it: it runs again, and the break comes due once more
+    /// when it runs out. Time can't be added or taken while time away or the end of working hours start the work
+    /// countdown over at each tick, nor once a break has run out, which the next tick finishes. A move of no time is
+    /// no move.
+    public func canMoveCountdown(by seconds: TimeInterval) -> Bool {
+        canMoveCountdown(by: seconds, at: lastTick)
+    }
+
+    private func canMoveCountdown(by seconds: TimeInterval, at now: TimeInterval) -> Bool {
+        guard seconds != 0 else { return false }
+        let left: TimeInterval
+        switch phase {
+        case .working:
+            guard activity != .unavailable, !outsideWorkingHours else { return false }
+            left = workLeft(at: now)
+        case .resting:
+            left = breakLeft(at: now)
+            guard left > 0 else { return false }
+        }
+        if seconds < 0 { return left + seconds > 0 }
+        // A break's length is never less than what's left of it.
+        return (activeBreak?.duration ?? left) + seconds <= TimeInterval(ScheduleLimits.longestSeconds)
+    }
+
+    /// What's left of the work countdown at `now`. It runs on from the last tick unless something holds it. A moment
+    /// before the last tick counts as that tick.
+    private func workLeft(at now: TimeInterval) -> TimeInterval {
+        pauseReason == nil ? max(0, remaining - max(0, now - lastTick)) : remaining
+    }
+
     /// Ends the break, and once `snoozeLength` has gone by, a break of the same kind starts at its full length. A
     /// `length`, of at least a second, snoozes it for that long instead, though no longer than the work interval
     /// either. It's a new break, so the banner can pick another phrase for it. A break that has run out by `now` is
@@ -384,7 +445,7 @@ public struct BreakTimer: Sendable {
         guard phase == .working else { return }
         pauseEnd = paused ? end : nil
         guard paused != isManuallyPaused else { return }
-        if paused && pauseReason == nil { remaining = max(0, remaining - max(0, now - lastTick)) }
+        if paused { remaining = workLeft(at: now) }
         isManuallyPaused = paused
         lastTick = now
     }

@@ -133,3 +133,14 @@ private extension BreakTimer {
     #expect(timer.remainingSeconds == 5)
     #expect(timer.event { $0.tick(at: 28, activity: .active) } == .ended(.short))
 }
+
+@Test func addingOrTakingAMinuteDuringABreakIsNeitherAStartNorAnEnd() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 20, activity: .active)
+    timer.tick(at: 23, activity: .active)
+    #expect(timer.event { $0.moveCountdown(by: 60, at: 23) } == nil)
+    #expect(timer.event { $0.moveCountdown(by: -60, at: 23) } == nil)
+    // It's the same break with as much left as before, which ends as any other does.
+    #expect(timer.remainingSeconds == 2)
+    #expect(timer.event { $0.tick(at: 25, activity: .active) } == .ended(.short))
+}

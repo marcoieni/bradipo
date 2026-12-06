@@ -44,6 +44,8 @@
 "Snooze Short Break For" = "சிறிய இடைவேளையை ஒத்திவைக்கும் காலம்";
 "Snooze Long Break For" = "நீண்ட இடைவேளையை ஒத்திவைக்கும் காலம்";
 "Restart Timer" = "டைமரை மீண்டும் தொடங்கவும்";
+"Add a minute" = "ஒரு நிமிடம் சேர்க்கவும்";
+"Remove a minute" = "ஒரு நிமிடம் குறைக்கவும்";
 "Settings…" = "அமைப்புகள்…";
 "Quit bradipo" = "bradipo-விலிருந்து வெளியேறு";
 "Starting…" = "தொடங்குகிறது…";

@@ -44,6 +44,8 @@
 "Snooze Short Break For" = "Kısa molayı şu süreyle ertele";
 "Snooze Long Break For" = "Uzun molayı şu süreyle ertele";
 "Restart Timer" = "Sayacı yeniden başlat";
+"Add a minute" = "Bir dakika ekle";
+"Remove a minute" = "Bir dakika azalt";
 "Settings…" = "Ayarlar…";
 "Quit bradipo" = "bradipo’dan çık";
 "Starting…" = "Başlatılıyor…";

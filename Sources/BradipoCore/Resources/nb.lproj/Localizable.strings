@@ -44,6 +44,8 @@
 "Snooze Short Break For" = "Utsett kort pause med";
 "Snooze Long Break For" = "Utsett lang pause med";
 "Restart Timer" = "Start nedtellingen på nytt";
+"Add a minute" = "Legg til ett minutt";
+"Remove a minute" = "Trekk fra ett minutt";
 "Settings…" = "Innstillinger…";
 "Quit bradipo" = "Avslutt bradipo";
 "Starting…" = "Starter…";

@@ -44,6 +44,8 @@
 "Snooze Short Break For" = "Siirrä lyhyttä taukoa ajalla";
 "Snooze Long Break For" = "Siirrä pitkää taukoa ajalla";
 "Restart Timer" = "Käynnistä ajastin uudelleen";
+"Add a minute" = "Lisää minuutti";
+"Remove a minute" = "Vähennä minuutti";
 "Settings…" = "Asetukset…";
 "Quit bradipo" = "Lopeta bradipo";
 "Starting…" = "Käynnistetään…";

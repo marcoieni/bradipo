@@ -5,11 +5,14 @@ import Testing
 private typealias Button = BreakCardPointer.Button
 
 /// Where a banner of its natural size draws its buttons, from its top-left corner: Snooze and its arrow as one
-/// capsule with a hairline between them, then Stop as another.
+/// capsule with a hairline between them, then Stop as another, then the buttons that take and add a minute as a third
+/// with a hairline between them.
 private let frames: [Button: CGRect] = [
     .snooze: CGRect(x: 62, y: 12, width: 128, height: 34),
     .snoozeFor: CGRect(x: 191, y: 12, width: 29, height: 34),
     .stop: CGRect(x: 226, y: 12, width: 56, height: 34),
+    .removeMinute: CGRect(x: 288, y: 12, width: 33, height: 34),
+    .addMinute: CGRect(x: 322, y: 12, width: 33, height: 34),
 ]
 private let onSnooze = CGPoint(x: 126, y: 29)
 private let onArrow = CGPoint(x: 205, y: 29)
@@ -163,8 +166,22 @@ private var onBanner: BreakCardPointer {
     #expect(BreakCardPointer.button(at: CGPoint(x: 193, y: 14), in: frames) == .snoozeFor)
 }
 
+@Test func theButtonsThatTakeAndAddAMinuteAreTheTwoEndsOfOneCapsule() {
+    // The capsule's round ends are the left one of the button that takes a minute, and the right one of the button
+    // that adds one.
+    #expect(BreakCardPointer.button(at: CGPoint(x: 290, y: 14), in: frames) == nil)
+    #expect(BreakCardPointer.button(at: CGPoint(x: 353, y: 14), in: frames) == nil)
+    // Where the two meet, both are square.
+    #expect(BreakCardPointer.button(at: CGPoint(x: 320, y: 14), in: frames) == .removeMinute)
+    #expect(BreakCardPointer.button(at: CGPoint(x: 323, y: 14), in: frames) == .addMinute)
+}
+
 @Test func theHairlineBetweenSnoozeAndItsArrowIsNeither() {
     #expect(BreakCardPointer.button(at: CGPoint(x: 190.5, y: 29), in: frames) == nil)
+}
+
+@Test func theHairlineBetweenTheButtonsThatTakeAndAddAMinuteIsNeither() {
+    #expect(BreakCardPointer.button(at: CGPoint(x: 321.5, y: 29), in: frames) == nil)
 }
 
 @Test func withoutItsArrowSnoozeIsACapsuleOfItsOwn() {

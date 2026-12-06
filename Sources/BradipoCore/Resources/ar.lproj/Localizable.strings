@@ -44,6 +44,8 @@
 "Snooze Short Break For" = "تأجيل الاستراحة القصيرة لمدة";
 "Snooze Long Break For" = "تأجيل الاستراحة الطويلة لمدة";
 "Restart Timer" = "إعادة تشغيل المؤقت";
+"Add a minute" = "إضافة دقيقة";
+"Remove a minute" = "إنقاص دقيقة";
 "Settings…" = "الإعدادات…";
 "Quit bradipo" = "إنهاء bradipo";
 "Starting…" = "جارٍ بدء التشغيل…";

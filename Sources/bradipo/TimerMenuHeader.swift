@@ -1,7 +1,7 @@
 import AppKit
 import BradipoCore
 
-/// The countdown and its pause, resume, and restart controls.
+/// The countdown and its controls: a minute more or less, pause or resume, and restart.
 @MainActor
 final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     let pauseDurations = NSMenu()
@@ -11,32 +11,56 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     private let toggle = TimerMenuButton()
     private let durations = TimerMenuButton()
     private let split = PauseButtonGroup()
+    private let removeMinute = TimerMenuButton()
+    private let addMinute = TimerMenuButton()
     private let toggleShortcut: NSMenuItem
     private let restartShortcut: NSMenuItem
+    private let removeMinuteShortcut: NSMenuItem
+    private let addMinuteShortcut: NSMenuItem
+    /// ⌘= for ⌘+, which takes Shift on many layouts, as Safari's Zoom In has.
+    private let addMinuteUnshiftedShortcut: NSMenuItem
+    /// While tracking a popup, AppKit matches shortcuts on its menu items, which are hidden. The buttons show theirs
+    /// in tooltips.
+    private var shortcuts: [NSMenuItem] {
+        [toggleShortcut, restartShortcut, removeMinuteShortcut, addMinuteShortcut, addMinuteUnshiftedShortcut]
+    }
 
-    init(target: AnyObject, togglePause: Selector, restart: Selector) {
+    init(target: AnyObject, togglePause: Selector, restart: Selector, addMinute addMinuteAction: Selector,
+         removeMinute removeMinuteAction: Selector) {
         toggleShortcut = NSMenuItem(title: "", action: togglePause, keyEquivalent: "p")
         restartShortcut = NSMenuItem(title: "", action: restart, keyEquivalent: "r")
+        removeMinuteShortcut = NSMenuItem(title: "", action: removeMinuteAction, keyEquivalent: "-")
+        addMinuteShortcut = NSMenuItem(title: "", action: addMinuteAction, keyEquivalent: "+")
+        addMinuteUnshiftedShortcut = NSMenuItem(title: "", action: addMinuteAction, keyEquivalent: "=")
         let menuTitle = String(bradipo: "Pause duration")
         super.init(title: menuTitle, action: nil, keyEquivalent: "")
         submenu = pauseDurations
         pauseDurations.delegate = self
         countdown.font = .monospacedDigitSystemFont(ofSize: 26, weight: .semibold)
         countdown.textColor = .labelColor
+        // Adding minutes can take a countdown under 10:00 past it, which takes another digit. Keeping room for one
+        // keeps the buttons beside the countdown in place, so that clicking + again doesn't land on −.
+        let widest = NSTextField(labelWithString: "00:00")
+        widest.font = countdown.font
+        countdown.widthAnchor.constraint(greaterThanOrEqualToConstant: widest.intrinsicContentSize.width).isActive = true
 
         let reset = TimerMenuButton()
         reset.bezelStyle = .circular
-        for (button, shortcut) in [(toggle, toggleShortcut), (reset, restartShortcut)] {
-            button.title = ""
-            button.imagePosition = .imageOnly
-            button.target = target
-            button.action = shortcut.action
-            // While tracking a popup, AppKit matches shortcuts on its menu items. The buttons show them in tooltips.
+        for shortcut in shortcuts {
             shortcut.target = target
             shortcut.isHidden = true
             shortcut.allowsKeyEquivalentWhenHidden = true
         }
+        for (button, shortcut) in [(toggle, toggleShortcut), (reset, restartShortcut),
+                                   (removeMinute, removeMinuteShortcut), (addMinute, addMinuteShortcut)] {
+            button.title = ""
+            button.imagePosition = .imageOnly
+            button.target = target
+            button.action = shortcut.action
+        }
         setSymbol("arrow.counterclockwise", title: String(bradipo: "Restart Timer"), shortcut: restartShortcut, on: reset)
+        setSymbol("minus", title: String(bradipo: "Remove a minute"), shortcut: removeMinuteShortcut, on: removeMinute)
+        setSymbol("plus", title: String(bradipo: "Add a minute"), shortcut: addMinuteShortcut, on: addMinute)
 
         durations.title = ""
         durations.imagePosition = .imageOnly
@@ -47,32 +71,25 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         durations.setAccessibilityLabel(menuTitle)
         durations.target = self
         durations.action = #selector(openDurations)
-        toggle.isBordered = false
-        durations.isBordered = false
-        let divider = NSBox()
-        divider.boxType = .separator
-        divider.setAccessibilityElement(false)
-        split.spacing = 0
-        split.setViews([toggle, divider, durations], in: .leading)
-        NSLayoutConstraint.activate([
-            split.widthAnchor.constraint(equalToConstant: 51),
-            split.heightAnchor.constraint(equalToConstant: 24),
-            toggle.widthAnchor.constraint(equalToConstant: 28),
-            durations.widthAnchor.constraint(equalToConstant: 22),
-            toggle.heightAnchor.constraint(equalTo: split.heightAnchor),
-            durations.heightAnchor.constraint(equalTo: split.heightAnchor),
-            divider.widthAnchor.constraint(equalToConstant: 1),
-            divider.heightAnchor.constraint(equalToConstant: 14),
-        ])
+        for button in [toggle, durations, removeMinute, addMinute] { button.isBordered = false }
+        split.setHalves(toggle, width: 28, durations, width: 22)
 
-        let row = NSStackView(frame: NSRect(x: 0, y: 0, width: 204, height: 46))
+        // Beside the countdown, as the two halves of one control like the pause button and its arrow.
+        let minutes = ButtonCapsule()
+        for button in [removeMinute, addMinute] { button.symbolConfiguration = .init(pointSize: 11, weight: .semibold) }
+        minutes.setHalves(removeMinute, width: 25, addMinute, width: 25)
+
+        let row = NSStackView(frame: NSRect(x: 0, y: 0, width: 250, height: 46))
         // A custom menu view can inherit the Mac's direction when only bradipo uses a right-to-left language.
         row.userInterfaceLayoutDirection = NSApp.userInterfaceLayoutDirection
         split.userInterfaceLayoutDirection = row.userInterfaceLayoutDirection
+        minutes.userInterfaceLayoutDirection = row.userInterfaceLayoutDirection
+        // The room kept for another digit is on the side of the buttons.
+        countdown.alignment = row.userInterfaceLayoutDirection == .rightToLeft ? .right : .left
         row.autoresizingMask = [.width]
         row.edgeInsets = NSEdgeInsets(top: 4, left: 14, bottom: 2, right: 12)
         row.spacing = 8
-        row.setViews([countdown], in: .leading)
+        row.setViews([countdown, minutes], in: .leading)
         row.setViews([split, reset], in: .trailing)
         view = row
 
@@ -91,13 +108,12 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
 
     func add(to menu: NSMenu) {
         menu.addItem(self)
-        menu.addItem(toggleShortcut)
-        menu.addItem(restartShortcut)
+        for shortcut in shortcuts { menu.addItem(shortcut) }
         menu.addItem(statusLine)
     }
 
     // A native submenu opens automatically on hovering anywhere in its item's frame. During pointer
-    // tracking let the three buttons handle the row instead. AppKit queries the item again for a key,
+    // tracking let the buttons handle the row instead. AppKit queries the item again for a key,
     // so the submenu also opens with Right (Left in RTL) after the pointer has highlighted the header.
     override var submenu: NSMenu? {
         get {
@@ -173,6 +189,11 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         toggle.isEnabled = canPause
         durations.isEnabled = canPause
         toggleShortcut.isEnabled = canPause
+        removeMinute.isEnabled = timer.canMoveCountdown(by: -BreakTimer.countdownStep)
+        addMinute.isEnabled = timer.canMoveCountdown(by: BreakTimer.countdownStep)
+        removeMinuteShortcut.isEnabled = removeMinute.isEnabled
+        addMinuteShortcut.isEnabled = addMinute.isEnabled
+        addMinuteUnshiftedShortcut.isEnabled = addMinute.isEnabled
     }
 
     private func setSymbol(_ symbol: String, title: String, shortcut: NSMenuItem, on button: NSButton) {
@@ -183,7 +204,39 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     }
 }
 
-private final class PauseButtonGroup: NSStackView {
+/// Buttons that are the halves of one control, on the capsule they share.
+private class ButtonCapsule: NSStackView {
+    /// Puts `first` and `second` side by side, as wide as given, with a hairline between them.
+    func setHalves(_ first: NSView, width firstWidth: CGFloat, _ second: NSView, width secondWidth: CGFloat) {
+        let divider = NSBox()
+        divider.boxType = .separator
+        divider.setAccessibilityElement(false)
+        spacing = 0
+        setViews([first, divider, second], in: .leading)
+        NSLayoutConstraint.activate([
+            widthAnchor.constraint(equalToConstant: firstWidth + 1 + secondWidth),
+            heightAnchor.constraint(equalToConstant: 24),
+            first.widthAnchor.constraint(equalToConstant: firstWidth),
+            second.widthAnchor.constraint(equalToConstant: secondWidth),
+            first.heightAnchor.constraint(equalTo: heightAnchor),
+            second.heightAnchor.constraint(equalTo: heightAnchor),
+            divider.widthAnchor.constraint(equalToConstant: 1),
+            divider.heightAnchor.constraint(equalToConstant: 14),
+        ])
+    }
+
+    var outline: NSBezierPath {
+        NSBezierPath(roundedRect: bounds.insetBy(dx: 1, dy: 1), xRadius: bounds.height / 2, yRadius: bounds.height / 2)
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        NSColor.quaternaryLabelColor.setFill()
+        outline.fill()
+        super.draw(dirtyRect)
+    }
+}
+
+private final class PauseButtonGroup: ButtonCapsule {
     var presentingChoices = false
     var suppressesSubmenu: Bool {
         guard !presentingChoices, window != nil else { return false }
@@ -199,16 +252,12 @@ private final class PauseButtonGroup: NSStackView {
     }
 
     override func draw(_ dirtyRect: NSRect) {
-        let path = NSBezierPath(roundedRect: bounds.insetBy(dx: 1, dy: 1), xRadius: bounds.height / 2,
-                                yRadius: bounds.height / 2)
-        NSColor.quaternaryLabelColor.setFill()
-        path.fill()
-        if showsMenuFocus {
-            NSColor.keyboardFocusIndicatorColor.setStroke()
-            path.lineWidth = 2
-            path.stroke()
-        }
         super.draw(dirtyRect)
+        guard showsMenuFocus else { return }
+        let path = outline
+        NSColor.keyboardFocusIndicatorColor.setStroke()
+        path.lineWidth = 2
+        path.stroke()
     }
 }
 

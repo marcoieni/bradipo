@@ -44,6 +44,8 @@
 "Snooze Short Break For" = "Rövid szünet elhalasztása ennyivel";
 "Snooze Long Break For" = "Hosszú szünet elhalasztása ennyivel";
 "Restart Timer" = "Időzítő újraindítása";
+"Add a minute" = "Egy perc hozzáadása";
+"Remove a minute" = "Egy perc levonása";
 "Settings…" = "Beállítások…";
 "Quit bradipo" = "Kilépés a bradipóból";
 "Starting…" = "Indítás…";

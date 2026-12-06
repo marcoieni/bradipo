@@ -44,6 +44,8 @@
 "Snooze Short Break For" = "短い休憩の延期時間";
 "Snooze Long Break For" = "長い休憩の延期時間";
 "Restart Timer" = "タイマーを再スタート";
+"Add a minute" = "1分延長";
+"Remove a minute" = "1分短縮";
 "Settings…" = "設定…";
 "Quit bradipo" = "bradipoを終了";
 "Starting…" = "起動中…";

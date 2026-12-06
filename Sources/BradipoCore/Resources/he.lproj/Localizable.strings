@@ -44,6 +44,8 @@
 "Snooze Short Break For" = "דחיית ההפסקה הקצרה למשך";
 "Snooze Long Break For" = "דחיית ההפסקה הארוכה למשך";
 "Restart Timer" = "הפעלה מחדש של הטיימר";
+"Add a minute" = "הוספת דקה";
+"Remove a minute" = "הפחתת דקה";
 "Settings…" = "הגדרות…";
 "Quit bradipo" = "יציאה מ‑bradipo";
 "Starting…" = "בהפעלה…";

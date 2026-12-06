@@ -44,6 +44,8 @@
 "Snooze Short Break For" = "Ajorna la pausa curta durant";
 "Snooze Long Break For" = "Ajorna la pausa llarga durant";
 "Restart Timer" = "Reinicia el temporitzador";
+"Add a minute" = "Afegeix un minut";
+"Remove a minute" = "Treu un minut";
 "Settings…" = "Configuració…";
 "Quit bradipo" = "Surt del bradipo";
 "Starting…" = "S’està iniciant…";
