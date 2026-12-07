@@ -129,9 +129,12 @@ public struct WorkingHours: Equatable, Sendable {
     public func dayWithoutBlocksText(on weekday: Int, locale: Locale? = nil) -> String {
         let textLocale = locale ?? .interface
         guard let end = endOfOvernightHours(on: weekday) else { return String(bradipo: "Day off", locale: textLocale) }
-        // In the time pickers' style, as one of them shows the same time in the row of the day before. It keeps the
-        // leading zero that a locale can write, as in "06:00", which `Date.FormatStyle`'s shortened time leaves out.
-        // Like the pickers, it's on a day in GMT, which never changes its clocks.
+        // In the time pickers' format, the short style, which keeps the leading zero that a locale can write, as in
+        // "06:00", where `Date.FormatStyle`'s shortened time leaves it out. As a time inside bradipo's text, though,
+        // it's in the language of that text with the person's 12- or 24-hour clock, as in the menu, while the pickers
+        // are in the person's own locale (see `Locale.own`). Where bradipo's language isn't the person's, it can read
+        // differently from the picker that shows the same time in the row of the day before. Like the pickers, it's
+        // on a day in GMT, which never changes its clocks.
         let formatter = DateFormatter()
         formatter.dateStyle = .none
         formatter.timeStyle = .short

@@ -267,7 +267,8 @@ private let nightShift = WorkingHours(start: 22 * 60, end: 6 * 60, days: .monday
     #expect(!nightShift.contains(moment("2026-12-05T06:00:00+01:00"), in: rome))
     // Tuesday has its own block in the evening, and Monday's night in the morning.
     #expect(nightShift.endOfOvernightHours(on: 3) == 6 * 60)
-    // Sunday is a day off, so nothing goes on into Monday, and Saturday is one too, so nothing goes on into Sunday.
+    // Sunday is a day off, so nothing goes on into Monday, and no block starts on Saturday, so nothing goes on into
+    // Sunday.
     #expect(nightShift.endOfOvernightHours(on: 2) == nil)
     #expect(!nightShift.contains(moment("2026-11-30T05:00:00+01:00"), in: rome))
     #expect(nightShift.endOfOvernightHours(on: 1) == nil)
@@ -288,11 +289,25 @@ private let nightShift = WorkingHours(start: 22 * 60, end: 6 * 60, days: .monday
     #expect(nightShift.dayWithoutBlocksText(on: 7, locale: Locale(identifier: "de_DE")) == "Bis 06:00")
 }
 
+@Test func theEndOfTheHoursOfTheDayBeforeIsOnTheClockThatThePersonChose() {
+    // German with the 12-hour clock chosen in System Settings, built the way `Locale.interface` keeps the person's
+    // clock. German's own clock has 24 hours, so a fixed 24-hour format, or one that took the language's clock over
+    // the person's, would say "Bis 06:35" instead. The minutes show that the time isn't rounded to the hour.
+    var components = Locale.Components(locale: Locale(identifier: "de_DE"))
+    components.hourCycle = .oneToTwelve
+    let germanOnTwelveHours = Locale(components: components)
+    let fridayNights = WorkingHours(start: 22 * 60, end: 6 * 60 + 35, days: .friday)
+    #expect(fridayNights.dayWithoutBlocksText(on: 7, locale: germanOnTwelveHours) == "Bis 6:35\u{202F}AM")
+}
+
 @Test func hoursThatEndAtMidnightLeaveTheNextDayOff() {
     // An end of 0:00 is before the start, as in a block that runs past midnight, but nothing of it is left after.
     let mondayEvenings = WorkingHours(start: 22 * 60, end: 0, days: .monday)
     #expect(mondayEvenings.endOfOvernightHours(on: 3) == nil)
     #expect(mondayEvenings.dayWithoutBlocksText(on: 3, locale: Locale(identifier: "en_GB")) == "Day off")
+    // Reminders agree: they come until the end of Monday, and not from the start of Tuesday.
+    #expect(mondayEvenings.contains(moment("2026-12-07T23:59:00+01:00"), in: rome))
+    #expect(!mondayEvenings.contains(moment("2026-12-08T00:00:00+01:00"), in: rome))
 }
 
 @Test func aWholeDayGoesOnIntoTheNextUntilTheTimeItStarted() {
@@ -303,6 +318,9 @@ private let nightShift = WorkingHours(start: 22 * 60, end: 6 * 60, days: .monday
     // From 0:00 to 0:00, the whole day is the day it starts on.
     let wholeFridays = WorkingHours(start: 0, end: 0, days: .friday)
     #expect(wholeFridays.endOfOvernightHours(on: 7) == nil)
+    // Reminders come until the end of Friday, and not from the start of Saturday.
+    #expect(wholeFridays.contains(moment("2026-12-04T23:59:00+01:00"), in: rome))
+    #expect(!wholeFridays.contains(moment("2026-12-05T00:00:00+01:00"), in: rome))
 }
 
 @Test func onlyTheBlocksThatRunPastMidnightGoOnIntoTheNextDay() {
@@ -312,6 +330,9 @@ private let nightShift = WorkingHours(start: 22 * 60, end: 6 * 60, days: .monday
         Block(start: 8 * 60, end: 12 * 60), Block(start: 13 * 60, end: 17 * 60), Block(start: 21 * 60, end: 60),
     ]])
     #expect(fridays.endOfOvernightHours(on: 7) == 60)
+    // Reminders go on into Saturday until 1:00, when the night ends, and not until 17:00.
+    #expect(fridays.contains(moment("2026-12-05T00:59:00+01:00"), in: rome))
+    #expect(!fridays.contains(moment("2026-12-05T01:00:00+01:00"), in: rome))
 }
 
 @Test func overnightBlocksGoOnUntilTheLatestOfTheirEnds() {
