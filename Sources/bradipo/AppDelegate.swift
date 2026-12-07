@@ -741,7 +741,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     /// Pauses until `end` on the wall clock, or until resumed if it's nil. During a break, which a link can pause in,
     /// or which can start while the list of pause lengths or the chooser is open, the timer snoozes the break first,
-    /// so the break comes back once reminders resume, and the end script and shortcut run as for any snooze.
+    /// and the end script and shortcut run as for any snooze.
     private func pause(until end: Date?, announcing: Bool = false) {
         // The moment can go by while the chooser is open, or while a link waits for its tick. Pausing until then
         // would end at once, and take a pause that's already running with it.
