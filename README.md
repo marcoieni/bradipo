@@ -31,6 +31,8 @@ Change any of it in **Settings…** in the menu, where each row says what it doe
 
 bradipo runs on macOS 26 or later.
 
+Once it's installed, click the sloth and turn on **Launch at login** in **Settings > General** to have bradipo start whenever you log in.
+
 ### Install with Homebrew (recommended)
 
 ```sh
