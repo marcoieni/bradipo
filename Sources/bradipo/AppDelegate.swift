@@ -967,7 +967,8 @@ private extension NSMenu {
 extension NSMenu {
     /// Adds an item under a heading for each length that the arrows beside the snooze buttons, in the menu and on the
     /// banner, offer to snooze the break of `timer` for, which leaves out the snooze buttons' own. Each item holds its
-    /// length in seconds as its tag.
+    /// length in seconds as its tag. None is checked: a length chosen here is for that snooze alone and leaves the one
+    /// set as it is, while a check would read as a choice that moves to the item picked.
     func addSnoozeLengths(of timer: BreakTimer, action: Selector, target: AnyObject) {
         addItem(.sectionHeader(title: String(bradipo: "Snooze for")))
         for length in timer.otherSnoozeLengths {
