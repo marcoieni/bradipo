@@ -1564,7 +1564,8 @@ private struct WeekTable: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .accessibilityHidden(true)
                     ForEach(row.counts.indices, id: \.self) { column in
-                        Text(row.numbers[column])
+                        // In Western digits without grouping, as bradipo writes numbers everywhere.
+                        Text(String(row.counts[column]))
                             .monospacedDigit()
                             .rowTextStyle(row.counts[column] == 0 ? .secondary : .primary)
                             .fixedSize()
@@ -1576,10 +1577,11 @@ private struct WeekTable: View {
     }
 }
 
-/// Text whose ideal width is the narrowest, to within a point, at which it takes no more than two lines without
-/// breaking a word in the middle, as "Stop" and "ped". `ViewThatFits` measures a view at its ideal size, at which text
-/// takes one line, so the table would only fit where the names of its rows fit on one line beside the days. Given a
-/// width, the text takes it as it would by itself.
+/// Text whose ideal width is the narrowest, to within a point, at which it takes no more than two lines, but never
+/// narrower than its widest word, so that "Stopped" doesn't take two lines as "Stop" and "ped". Where the lines break
+/// is up to the text system, which can wrap Japanese between two characters of a word, as is usual there.
+/// `ViewThatFits` measures a view at its ideal size, at which text takes one line, so the table would only fit where
+/// the names of its rows fit on one line beside the days. Given a width, the text takes it as it would by itself.
 struct TwoLineWidth: View {
     let text: String
 
@@ -1604,8 +1606,8 @@ struct TwoLineWidth: View {
     }
 
     /// Lays out the text, its first subview, at the narrowest width at which it takes no more than two lines, but no
-    /// narrower than its widest word, which its second subview is as wide as. The height of the text alone doesn't
-    /// tell whether a word was broken in the middle.
+    /// narrower than its widest word, which its second subview is as wide as. The text's height alone would allow a
+    /// width that only fits a word broken in two.
     private struct Narrowest: Layout {
         func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
             guard let text = subviews.first, let words = subviews.last else { return .zero }

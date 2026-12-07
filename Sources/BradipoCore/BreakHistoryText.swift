@@ -55,11 +55,6 @@ public struct BreakHistoryText: Sendable {
             /// How many breaks did it on each day, in the order of the columns. A day with none keeps its zero, so
             /// that each count stays in its place.
             public let counts: [Int]
-
-            /// The counts as bradipo writes numbers, as in "4", in every language, as the list of the days says them.
-            public var numbers: [String] {
-                counts.map(\.written.description)
-            }
         }
 
         /// The days of the columns, oldest first and today last, as a week runs in Screen Time.

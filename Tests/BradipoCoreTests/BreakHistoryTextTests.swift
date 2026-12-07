@@ -127,7 +127,6 @@ private func week(of entries: [Entry] = [], locale: Locale = english) -> BreakHi
     #expect(rows.map(\.name) == ["Ran their full length", "Snoozed"])
     // A day without any keeps its zero, so each count stays under its day.
     #expect(rows.map(\.counts) == [[0, 0, 0, 0, 0, 0, 2], [0, 0, 0, 0, 1, 0, 1]])
-    #expect(rows.map(\.numbers) == [["0", "0", "0", "0", "0", "0", "2"], ["0", "0", "0", "0", "1", "0", "1"]])
 }
 
 @Test func theWeekListsEveryWayInTheOrderThatADayDoes() {
@@ -156,16 +155,15 @@ private func week(of entries: [Entry] = [], locale: Locale = english) -> BreakHi
     #expect(week().days.count == BreakHistory.dayCount)
 }
 
-@Test func theWeeksNumbersAreInWesternDigitsWithoutGrouping() {
-    // As the list of the days and VoiceOver say them, though Persian has its own digits.
+@Test func aPersianDaySaysItsCountInWesternDigits() {
+    // As bradipo writes numbers everywhere, and as the table writes them, though Persian has its own digits.
     let persian = week(of: breaks(12, from: "2026-11-30T09:00:00", ended: .snoozed), locale: Locale(identifier: "fa"))
     #expect(persian.rows.map(\.name) == ["به تعویق افتاد"])
-    #expect(persian.rows.map(\.numbers) == [["0", "0", "0", "0", "0", "0", "12"]])
-    // Foundation puts invisible directionality isolates around the number in Persian text.
-    #expect(persian.days.last?.counts == ["\u{2068}12\u{2069} به تعویق افتاد"])
-    // Formatted for German, it would be "1.200".
-    let many = breaks(1200, from: "2026-11-30T00:00:00", ended: .ranFullLength)
-    #expect(week(of: many, locale: Locale(identifier: "de")).rows[0].numbers.last == "1200")
+    #expect(persian.rows.map(\.counts) == [[0, 0, 0, 0, 0, 0, 12]])
+    // Foundation can surround a Western number in Persian text with invisible directionality isolates.
+    let today = persian.days.last?.counts
+        .map { $0.replacingOccurrences(of: "\u{2068}", with: "").replacingOccurrences(of: "\u{2069}", with: "") }
+    #expect(today == ["12 به تعویق افتاد"])
 }
 
 @Test func theSettingsSayHowManyDaysTheHistoryKeeps() {
