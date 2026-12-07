@@ -215,6 +215,7 @@
 "to" = "iki";
 "Lasts 24 hours." = "Trunka 24 valandas.";
 "Ends the next day." = "Baigiasi kitą dieną.";
+"Until %@" = "Iki %@";
 "Reset on All Displays" = "Atkurti visuose ekranuose";
 "Restore Mist Blue" = "Grąžinti miglos melsvumo spalvą";
 "%@, sound" = "%@, garsas";

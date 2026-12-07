@@ -215,6 +215,7 @@
 "to" = "až";
 "Lasts 24 hours." = "Trvá 24 hodin.";
 "Ends the next day." = "Končí následující den.";
+"Until %@" = "Do %@";
 "Reset on All Displays" = "Obnovit na všech monitorech";
 "Restore Mist Blue" = "Obnovit mlžnou modř";
 "%@, sound" = "%@, zvuk";

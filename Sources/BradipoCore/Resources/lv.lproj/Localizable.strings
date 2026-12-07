@@ -215,6 +215,7 @@
 "to" = "līdz";
 "Lasts 24 hours." = "Ilgst 24 stundas.";
 "Ends the next day." = "Beidzas nākamajā dienā.";
+"Until %@" = "Līdz plkst. %@";
 "Reset on All Displays" = "Atiestatīt visos ekrānos";
 "Restore Mist Blue" = "Atjaunot miglas zilo krāsu";
 "%@, sound" = "%@, skaņa";

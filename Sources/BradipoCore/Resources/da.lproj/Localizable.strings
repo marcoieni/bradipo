@@ -215,6 +215,7 @@
 "to" = "til";
 "Lasts 24 hours." = "Varer 24 timer.";
 "Ends the next day." = "Slutter næste dag.";
+"Until %@" = "Indtil kl. %@";
 "Reset on All Displays" = "Nulstil på alle skærme";
 "Restore Mist Blue" = "Gendan tågeblå";
 "%@, sound" = "%@, lyd";

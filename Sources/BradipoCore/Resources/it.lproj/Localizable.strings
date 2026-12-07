@@ -280,6 +280,7 @@
 "to" = "–";
 "Lasts 24 hours." = "Dura 24 ore.";
 "Ends the next day." = "Finisce il giorno dopo.";
+"Until %@" = "Fino alle ore %@";
 "Reset on All Displays" = "Ripristina su tutti gli schermi";
 "Restore Mist Blue" = "Ripristina il blu nebbia";
 /* The name of a setting, such as "Play a sound when a break starts", for VoiceOver to read with its pop-up. */

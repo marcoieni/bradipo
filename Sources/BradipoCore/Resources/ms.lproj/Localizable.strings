@@ -215,6 +215,7 @@
 "to" = "hingga";
 "Lasts 24 hours." = "Berlangsung selama 24 jam.";
 "Ends the next day." = "Tamat pada hari berikutnya.";
+"Until %@" = "Hingga %@";
 "Reset on All Displays" = "Set semula pada semua paparan";
 "Restore Mist Blue" = "Pulihkan biru kabus";
 "%@, sound" = "%@, bunyi";

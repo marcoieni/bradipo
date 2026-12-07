@@ -875,7 +875,7 @@ private struct ShortBreakCount: View {
 }
 
 /// The title of the hours, and a row under it for each day of the week, in the order weeks start in the person's
-/// region, with the day's blocks of working hours, or Day off.
+/// region, with the day's blocks of working hours, or Day off, or when the hours of the day before end.
 private struct WorkingWeek: View {
     let apply: () -> Void
     @AppStorage(DefaultsKey.workingHours) private var week = WorkingHours.default
@@ -911,7 +911,10 @@ private struct WorkingWeek: View {
         }
         .help(String(bradipo: "Add hours"))
         if blocks.isEmpty {
-            Text(String(bradipo: "Day off")).rowTextStyle(.secondary)
+            // Day off would be wrong where the blocks of the day before run into the day. A row with blocks lists only
+            // those that start on its day, and doesn't repeat the day before's: a block that runs into the next day
+            // says so under its times.
+            Text(week.dayWithoutBlocksText(on: weekday)).rowTextStyle(.secondary)
             add.takesSearchFocus(weekday: weekday)
         } else {
             // Columns keep the remove buttons in line, as only the last block has an add button beside it, and put

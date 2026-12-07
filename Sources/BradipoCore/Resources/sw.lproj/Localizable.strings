@@ -215,6 +215,7 @@
 "to" = "hadi";
 "Lasts 24 hours." = "Hudumu saa 24.";
 "Ends the next day." = "Huisha siku inayofuata.";
+"Until %@" = "Hadi saa %@";
 "Reset on All Displays" = "Rejesha hali ya awali kwenye skrini zote";
 "Restore Mist Blue" = "Rejesha rangi ya samawati ya ukungu";
 "%@, sound" = "%@, sauti";

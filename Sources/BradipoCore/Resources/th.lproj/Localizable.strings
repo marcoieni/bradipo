@@ -215,6 +215,7 @@
 "to" = "ถึง";
 "Lasts 24 hours." = "ระยะเวลา 24 ชั่วโมง";
 "Ends the next day." = "สิ้นสุดในวันถัดไป";
+"Until %@" = "จนถึงเวลา %@";
 "Reset on All Displays" = "รีเซ็ตบนจอภาพทุกจอ";
 "Restore Mist Blue" = "คืนค่าสีฟ้าหมอก";
 "%@, sound" = "%@ เสียง";

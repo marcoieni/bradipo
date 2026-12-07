@@ -215,6 +215,7 @@
 "to" = "đến";
 "Lasts 24 hours." = "Kéo dài 24 giờ.";
 "Ends the next day." = "Kết thúc vào ngày hôm sau.";
+"Until %@" = "Đến %@";
 "Reset on All Displays" = "Đặt lại trên mọi màn hình";
 "Restore Mist Blue" = "Khôi phục màu xanh sương";
 "%@, sound" = "%@, âm thanh";

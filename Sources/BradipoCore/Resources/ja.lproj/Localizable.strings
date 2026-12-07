@@ -215,6 +215,7 @@
 "to" = "〜";
 "Lasts 24 hours." = "24時間の時間帯です。";
 "Ends the next day." = "終了は翌日です。";
+"Until %@" = "%@まで";
 "Reset on All Displays" = "すべてのディスプレイでリセット";
 "Restore Mist Blue" = "ミストブルーに戻す";
 "%@, sound" = "%@、サウンド";
