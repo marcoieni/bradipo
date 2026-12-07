@@ -247,15 +247,15 @@ private struct RowLabel: View {
 }
 
 /// A row's problem, after a triangle like the one that System Settings marks a warning with. Only the triangle is
-/// colored: colored words wouldn't be legible on a light background, while a hint's grey and a link's blue are, in
-/// either appearance and with Increase Contrast.
+/// colored: words in its yellow wouldn't be legible on a light background, as even the darker one is short of the 4.5:1
+/// that WCAG asks of text, while a hint's grey and a link's blue are, in either appearance and with Increase Contrast.
 private struct ProblemLine: View {
     let problem: RowLabel.Problem
     @Environment(\.colorScheme) private var colorScheme
 
-    /// The triangle's color in the light appearance. On a light row, System Settings' yellow stands out by only about
-    /// 1.4:1, and its white exclamation mark by 1.5:1 from the yellow, which is less than the 3:1 that WCAG asks of an
-    /// icon that has to be seen. This darker yellow has about 3.6:1 to the row, and the mark has 3.8:1 to it.
+    /// The triangle's color in the light appearance. What has to be seen is the triangle against the row: on a dark
+    /// row, System Settings' yellow stands out by about 11:1, but on a light one by only about 1.4:1, less than the 3:1
+    /// that WCAG asks of an icon. This darker yellow has about 3.6:1 to a light row.
     private static let lightYellow = Color(.sRGB, red: 0.72, green: 0.45, blue: 0)
 
     var body: some View {
@@ -715,9 +715,9 @@ private struct DurationPicker: View {
         seconds == 0 || presets.contains(seconds) ? presets : (presets + [seconds]).sorted()
     }
     /// What to enter, while the fields show text that Return turned away. The row says it in place of its detail, as
-    /// a hint rather than a problem: it comes right after Return, beside the fields, and VoiceOver says it, so it's
-    /// hard to miss, while a problem's triangle would widen the line, and where that moves the fields under the title,
-    /// the field being typed in would jump as Return is pressed.
+    /// a hint rather than as a `RowLabel.Problem`. It comes right after Return, beside the fields, and VoiceOver
+    /// announces it, so it's hard to miss. A problem's triangle would widen the line, and where that moved the fields
+    /// under the title, the field being typed in would jump as Return is pressed.
     private var problem: String? { isEditing && rejected == draft ? draft.problem : nil }
     /// The note, unless the row says what to enter in its place. The pop-up's hint goes with what the row shows.
     private var shownNote: String? { problem == nil ? note : nil }

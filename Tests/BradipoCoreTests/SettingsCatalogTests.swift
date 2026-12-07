@@ -9,9 +9,9 @@ import Testing
     #expect(Set(placed) == Set(Setting.allCases))
 }
 
-/// The code in an info, in the order it comes, read the way the info button reads it: the text that Foundation's
-/// Markdown parser marks as code. Splitting at the backticks instead would still count the code after a backtick that
-/// a translation lost, which shows as words.
+/// The code in an info or a row's problem, in the order it comes, read the way the row reads it: the text that
+/// Foundation's Markdown parser marks as code. Splitting at the backticks instead would still count the code after a
+/// backtick that a translation lost, which shows as words.
 private func code(in info: String?) throws -> [String] {
     guard let info else { return [] }
     let inline = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
