@@ -15,8 +15,9 @@ public struct SettingsSearch: Sendable {
         }
     }
 
+    /// How well an item matches the query. A title that's the whole query ranks above any match that `search` finds.
     private enum MatchRank: Int, Comparable {
-        case partial, wholeKeyword, foldedWordStart, wordStart
+        case partial, wholeKeyword, foldedWordStart, wordStart, wholeTitle
 
         static func < (lhs: Self, rhs: Self) -> Bool { lhs.rawValue < rhs.rawValue }
     }
@@ -86,29 +87,70 @@ public struct SettingsSearch: Sendable {
 
     /// Complete titles come first, followed by word starts, keywords that are the whole query, and partial matches.
     /// Sections win ties and are only listed when the query starts the words of their title: "in" finds Work interval
-    /// rather than Meetings.
+    /// rather than Meetings. When that lists nothing, words that start a section's title can stand for that section, as
+    /// in "general updates".
     public static func results(for query: String, in locale: Locale = .interface) -> Results {
         Self(in: locale).results(for: query)
     }
 
     func results(for query: String) -> Results {
-        let found = Self.search(query, in: entries, locale: locale, title: \.title, keywords: \.keywords)
+        var hits = hits(for: query, in: entries).map(\.hit)
+        // A query that lists anything keeps exactly what it lists.
+        if hits.isEmpty { hits = settings(inSectionsNamedIn: query) }
+        return Results(sections: hits.filter { $0.place.setting == nil }, settings: hits.filter { $0.place.setting != nil },
+                       preview: hits.first?.place)
+    }
+
+    /// A place that a search found, with how well it matches.
+    private typealias RankedHit = (hit: Hit, rank: MatchRank)
+
+    /// The places of `candidates` that the query finds, those whose title is the whole query first, each with how well
+    /// it matches. The `sectionWords` are highlighted where a title has them too.
+    private func hits(for query: String, in candidates: [Entry], highlighting sectionWords: [Substring] = [])
+        -> [RankedHit] {
+        let found = Self.rankedSearch(query, in: candidates, locale: locale, title: \.title, keywords: \.keywords)
         let queryTitle = Self.normalized(query, in: locale)
-        var exact: [Hit] = []
-        var partial: [Hit] = []
-        for match in found where match.item.place.setting != nil || match.startsWords {
+        var exact: [RankedHit] = []
+        var partial: [RankedHit] = []
+        for match in found where match.item.place.setting != nil || match.rank >= .foldedWordStart {
             let title = match.item.title
             let place = match.item.place.setting == .workingHours ? day(of: match.item, namedIn: query) : match.item.place
             if Self.normalized(title, in: locale).compare(queryTitle, options: Self.comparison, locale: locale)
                 == .orderedSame {
-                exact.append(Hit(place: place, matches: [title.startIndex..<title.endIndex]))
+                exact.append((Hit(place: place, matches: [title.startIndex..<title.endIndex]), .wholeTitle))
             } else {
-                partial.append(Hit(place: place, matches: match.matches))
+                let sectionMatches = sectionWords.compactMap {
+                    Self.range(of: QueryWord($0, locale: locale), in: title, locale: locale)?.range
+                }
+                partial.append((Hit(place: place, matches: match.matches + sectionMatches), match.rank))
             }
         }
-        let hits = exact + partial
-        return Results(sections: hits.filter { $0.place.setting == nil }, settings: hits.filter { $0.place.setting != nil },
-                       preview: hits.first?.place)
+        return exact + partial
+    }
+
+    /// The settings of each section that some of the query's words name, found by the other words, as "general updates"
+    /// finds Updates in General. Words name a section by starting words of its title, as for the section to be listed,
+    /// and are highlighted where the setting's title has them too. The settings come in the order of how well the
+    /// other words match them, and then in the sidebar's.
+    private func settings(inSectionsNamedIn query: String) -> [Hit] {
+        let words = query.split(whereSeparator: \.isWhitespace)
+        let found = entries.filter { $0.place.setting == nil }.flatMap { section in
+            // A repeated word is highlighted once, as in `search`.
+            var seen: Set<Substring> = []
+            let sectionWords = words.filter { word in
+                seen.insert(word).inserted
+                    && Self.range(of: QueryWord(word, locale: locale), in: section.title, locale: locale)
+                        .map { $0.rank >= .foldedWordStart } ?? false
+            }
+            guard !sectionWords.isEmpty else { return [RankedHit]() }
+            let sectionSettings = entries.filter { entry in
+                entry.place.section == section.place.section && entry.place.setting != nil
+            }
+            // The other words keep their order and repetitions, which say whether they name one day or two.
+            let otherWords = words.filter { !sectionWords.contains($0) }.joined(separator: " ")
+            return hits(for: otherWords, in: sectionSettings, highlighting: sectionWords)
+        }
+        return found.sorted { $0.rank > $1.rank }.map(\.hit)
     }
 
     /// The working hours, at the row of the day that the query names, as with "Sunday", "sun" or "hours sun". A long
@@ -173,6 +215,15 @@ public struct SettingsSearch: Sendable {
     public static func search<Item>(_ query: String, in items: [Item], locale: Locale = .interface, title: (Item) -> String,
                                     keywords: (Item) -> [String] = { _ in [] })
         -> [(item: Item, matches: [Range<String.Index>], startsWords: Bool)] {
+        // A keyword says nothing about where the title's words start.
+        rankedSearch(query, in: items, locale: locale, title: title, keywords: keywords)
+            .map { ($0.item, $0.matches, $0.rank >= .foldedWordStart) }
+    }
+
+    /// What `search` finds, in the same order, each with how well it matches.
+    private static func rankedSearch<Item>(_ query: String, in items: [Item], locale: Locale, title: (Item) -> String,
+                                           keywords: (Item) -> [String])
+        -> [(item: Item, matches: [Range<String.Index>], rank: MatchRank)] {
         var seen: Set<Substring> = []
         let words = query.split(whereSeparator: \.isWhitespace).filter { seen.insert($0).inserted }
             .map { QueryWord($0, locale: locale) }
@@ -200,8 +251,7 @@ public struct SettingsSearch: Sendable {
             }
             found.append((item, matches, rank))
         }
-        // A keyword says nothing about where the title's words start.
-        return found.sorted { $0.rank > $1.rank }.map { ($0.item, $0.matches, $0.rank >= .foldedWordStart) }
+        return found.sorted { $0.rank > $1.rank }
     }
 
     // Foundation's width-insensitive substring search can miss voiced kana across widths, e.g. ﾊﾞﾅｰ in バナー.

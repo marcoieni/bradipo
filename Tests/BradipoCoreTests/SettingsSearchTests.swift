@@ -161,6 +161,69 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(SettingsSearch.results(for: "m").sections.map(\.place.section) == [.meetings])
 }
 
+@Test func searchFindsASettingWithTheNameOfItsSection() {
+    // Someone may type the section they saw a setting in along with the setting. "general" is in neither the title nor
+    // the keywords of Updates, but it starts the title of the General section, which Updates is in.
+    let updates = SettingsSearch.Place(section: .general, setting: .updates)
+    let results = SettingsSearch.results(for: "general updates")
+    #expect(results.settings.map(\.place) == [updates])
+    #expect(results.preview == updates)
+    // Only some of the words are in the section's title, so the section itself isn't listed.
+    #expect(results.sections.isEmpty)
+    // The start of the section's name is enough, as it is to list the section.
+    #expect(SettingsSearch.results(for: "gen updates").settings.map(\.place) == [updates])
+    // The other words find the section's settings as they would on their own.
+    #expect(SettingsSearch.results(for: "automation shortcut").settings.map(\.place.setting)
+        == [.startShortcut, .endShortcut])
+    // When they find none of them, there's nothing to open, not even the section, which the search didn't ask for.
+    let nothing = SettingsSearch.results(for: "general zzz")
+    #expect(nothing.sections.isEmpty)
+    #expect(nothing.settings.isEmpty)
+    #expect(nothing.preview == nil)
+}
+
+@Test func aSettingFoundWithTheNameOfItsSectionComesInTheOrderOfHowWellItMatches() {
+    // "au" starts "Automation", where "scr" starts a word of Run a script when a break starts. "scr" also starts
+    // "Screen" of Break screen, where "au" is only inside "Default color", a keyword of Accent color. The window opens
+    // the first result, which should be the script, although Break screen comes before Automation in the sidebar.
+    #expect(SettingsSearch.results(for: "au scr").preview
+        == SettingsSearch.Place(section: .automation, setting: .startScript))
+    // In Filipino, "pa" starts "pahinga", break, of "Screen ng pahinga", Break screen, and "Pangkalahatan", General.
+    // "lahat", all, is a word of "I-reset ang lahat ng setting", Reset all settings, in General, but only of a keyword
+    // of Banner size and position, on the break screen.
+    #expect(SettingsSearch.results(for: "pa lahat", in: Locale(identifier: "fil")).settings.map(\.place.setting)
+        == [.restoreDefaults, .bannerPlacement])
+}
+
+@Test func anItalianSearchFindsASettingWithTheNameOfItsSection() throws {
+    // "Generali" is General, and "Aggiornamenti" Updates, whose title the highlight covers.
+    let italian = Locale(identifier: "it_IT")
+    let hit = try #require(SettingsSearch.results(for: "generali aggiornamenti", in: italian).settings.first)
+    #expect(hit.place == SettingsSearch.Place(section: .general, setting: .updates))
+    let title = hit.place.title(in: italian)
+    #expect(hit.matches.map { String(title[$0]) } == ["Aggiornamenti"])
+}
+
+@Test func aWordOfASectionsNameIsHighlightedWhereTheSettingsTitleHasItToo() throws {
+    // "working" and "hours" name the Working Hours section, and Days and hours has "hours" too. "tuesday" is a
+    // keyword, which isn't highlighted.
+    let hit = try #require(SettingsSearch.results(for: "working hours tuesday").settings.first)
+    let title = hit.place.title()
+    #expect(hit.matches.map { String(title[$0]) } == ["hours"])
+    // Typing the section's name and then the setting's title can repeat a word, as "break" in Break screen and Show the
+    // break banner. It's highlighted once, as a repeated word is in any search.
+    let banner = try #require(SettingsSearch.results(for: "break screen show the break banner").settings.first)
+    let bannerTitle = banner.place.title()
+    #expect(banner.matches.map { String(bannerTitle[$0]) } == ["Show", "the", "banner", "break"])
+}
+
+@Test func aSearchWithTheNameOfASectionKeepsWhatItFindsWithoutIt() {
+    // Defer breaks during meetings has "meetings" in its title and "microphone" as a keyword, so the query finds it as
+    // it did before. "meetings" also names the Meetings section, where "microphone" would find the ignored apps and the
+    // camera switch too, but the section's name only counts for a query that finds nothing otherwise.
+    #expect(SettingsSearch.results(for: "meetings microphone").settings.map(\.place.setting) == [.deferDuringMeetings])
+}
+
 @Test func searchFindsSettingsByWhatTheMenuCalledThem() {
     #expect(SettingsSearch.results(for: "check for updates").settings.map(\.place.setting) == [.updates])
     #expect(SettingsSearch.results(for: "about").settings.map(\.place.setting) == [.version, .sourceCode])
@@ -405,6 +468,31 @@ private func highlights(of query: String, in title: String) -> [String]? {
         == SettingsSearch.Place(section: .workingHours, setting: .workingHours))
 }
 
+@Test func aSearchForADayWithTheNameOfItsSectionPointsAtTheDaysRow() {
+    // "working" is in neither the title nor the keywords of the hours, but it starts the title of the Working Hours
+    // section, which they're in.
+    let tuesday = SettingsSearch.Place(section: .workingHours, setting: .workingHours, weekday: 3)
+    #expect(SettingsSearch.results(for: "working hours tuesday").preview == tuesday)
+    // One word of the section's title names it, as it lists the section, and the start of the day's name is enough.
+    #expect(SettingsSearch.results(for: "working tue").preview == tuesday)
+}
+
+@Test func theWordsOfAnItalianSectionsNameDoNotKeepASearchFromItsDay() {
+    // "Orario di lavoro" is Working Hours. "di", of, is inside most days' names, as in "martedì", Tuesday, but starts
+    // none of their words. Counted toward the day, it would leave no day whose name has a word starting with each
+    // word, and point at the hours as a whole, where Return would put the keyboard on the first day with hours.
+    #expect(SettingsSearch.results(for: "orario di lavoro mar", in: Locale(identifier: "it_IT")).preview
+        == SettingsSearch.Place(section: .workingHours, setting: .workingHours, weekday: 3))
+}
+
+@Test func aSearchForTwoDaysWithTheNameOfTheirSectionPointsAtNoDay() {
+    // "Giờ làm việc" is Working Hours, "Thứ Tư" Wednesday, and "Thứ Bảy" Saturday. The search names two days, so it
+    // points at the hours as a whole. Counting "Thứ" once would leave "Thứ Tư Bảy", where only Wednesday's whole name
+    // is, and Return would put the keyboard on Wednesday's hours, and what's typed next change them.
+    #expect(SettingsSearch.results(for: "Giờ làm việc Thứ Tư Thứ Bảy", in: Locale(identifier: "vi")).preview
+        == SettingsSearch.Place(section: .workingHours, setting: .workingHours))
+}
+
 @Test func aSearchThatNamesTwoDaysPointsAtNoDay() {
     let hours = SettingsSearch.Place(section: .workingHours, setting: .workingHours)
     // Turkish "Pazar" is Sunday's whole name, and also starts Monday's, "Pazartesi". With both names in the search,
@@ -460,6 +548,22 @@ private func highlights(of query: String, in title: String) -> [String]? {
             let hours = search.results(for: name).settings.first { $0.place.setting == .workingHours }
             #expect(hours?.place == SettingsSearch.Place(section: .workingHours, setting: .workingHours, weekday: index + 1),
                     "\(language): \(name)")
+        }
+    }
+}
+
+@Test func aSearchForEachDayWithTheNameOfItsSectionPointsAtThatDayInEveryLanguage() throws {
+    // A word of the section's name can be inside the days' names, as Italian "di", of, in "Orario di lavoro", Working
+    // Hours, is inside "martedì", Tuesday. Someone may type the section's name before the day or after it.
+    for language in try languages() {
+        let locale = Locale(identifier: language)
+        let search = SettingsSearch(in: locale)
+        let section = SettingsSection.workingHours.title(in: locale)
+        for (index, name) in Calendar.current.weekdayNames(in: locale).enumerated() {
+            let day = SettingsSearch.Place(section: .workingHours, setting: .workingHours, weekday: index + 1)
+            for query in ["\(section) \(name)", "\(name) \(section)"] {
+                #expect(search.results(for: query).preview == day, "\(language): \(query)")
+            }
         }
     }
 }
@@ -605,12 +709,16 @@ private func highlights(of query: String, in title: String) -> [String]? {
 }
 
 @Test func searchFindsTheGracePeriodFromTheMeetingsAndAppsThatHoldBreaks() {
-    // Someone might look for a delay after a call as "meeting delay". Each word of a query has to be in the title or a
-    // keyword, and the search doesn't look in the title of the Meetings section that the grace period is in, so the
-    // keywords take it.
+    // Someone might look for a delay after a call as "meeting delay", or for whatever follows a meeting as "meeting".
+    // The search looks in the title of the Meetings section, which the grace period is in, only when nothing else
+    // matches, and Defer breaks during meetings has "meeting" in its title. So the keywords take the section's name,
+    // for the grace period to be listed with it.
+    #expect(SettingsSearch.results(for: "meeting").settings.map(\.place.setting)
+        == [.deferDuringMeetings, .gracePeriod])
     #expect(SettingsSearch.results(for: "meeting delay").settings.map(\.place.setting) == [.gracePeriod])
     // The grace period also follows an app in front that held the break, so someone might look for a delay after a
-    // game as "app delay". So the keywords take the name of the Apps section too, where those apps are chosen.
+    // game as "app delay". Those apps are chosen in the Apps section, whose title never stands for the grace period, so
+    // the keywords take its name too.
     #expect(SettingsSearch.results(for: "app delay").settings.map(\.place.setting) == [.gracePeriod])
 }
 

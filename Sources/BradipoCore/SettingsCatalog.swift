@@ -130,7 +130,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         // What ignoring covers, and what the button says.
         case .ignoredApps: ["Microphone", "Add App…"]
         // What the break does once the hold ends, Custom as for the other lengths, and the sections of the meetings and
-        // the apps in front that it follows, since a search doesn't look in the title of a setting's section.
+        // the apps in front that it follows. A search looks in the title of a setting's own section only when nothing
+        // else matches, so "meeting" alone still needs the keyword to list the grace period, and the title of Apps,
+        // where the apps in front are chosen, never stands for it, as it's in Meetings.
         case .gracePeriod: ["Delay", "Wait", "Custom", "Meetings", "Apps"]
         // What such an app is likely to be, where it holds breaks, and what the button says.
         case .appsHoldingBreaks: ["Games", "In front", "Add App…"]
