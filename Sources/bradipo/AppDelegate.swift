@@ -44,9 +44,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var linksBeforeCountdown: [URL]? = []
     /// Starts the scripts off the main thread, one after the other, so they start in the order of their events.
     private let scriptQueue = DispatchQueue(label: "com.marcoieni.bradipo.scripts")
-    /// Drawn over the countdown's colon, or over the sloth in the countdown's place, while reminders are paused or it's
-    /// outside working hours. It's a subview because AppKit places an `.imageOverlaps` button image without the status
-    /// item's padding, so it lands left of the digits, and a wide image shifts the digits instead.
+    /// Drawn over the countdown's colon, or over the sloth in the countdown's place, while reminders are paused, it's
+    /// outside working hours, or a call or an app in front holds a break that's due. It's a subview because AppKit
+    /// places an `.imageOverlaps` button image without the status item's padding, so it lands left of the digits, and a
+    /// wide image shifts the digits instead.
     private let stateSymbol = ClickThroughImageView()
     /// The countdown's digits behind the state symbol, dimmed, drawn where the button draws its title, which is left
     /// invisible to keep the button's width and the digits' place. They're a template image, as the sloth is, because
@@ -466,7 +467,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .manual: .init(name: "pause.fill", size: NSFont.systemFontSize)
         // At the text's size the moon would be wider than the pause symbol and cover the digits beside the colon.
         case .outsideWorkingHours: .init(name: "moon.fill", size: 9)
-        case .meeting, .appInFront, .unavailable, nil: nil
+        // A break that a call or an app in front holds would otherwise look like any other moment, and with the sloth
+        // there isn't even a 0:00: an app that keeps the microphone on, such as dictation, could hold breaks for hours
+        // unseen. Its sand is all in the bottom half, as the time is up. At the text's size the hourglass would be no
+        // wider than the pause symbol, but most of a point taller.
+        case .meeting, .appInFront: .init(name: "hourglass.bottomhalf.filled", size: 12)
+        case .unavailable, nil: nil
         }
         // `menuBarCountdown` already always shows the countdown without the sloth. Checking here too keeps the button
         // from going blank if that changes.
