@@ -361,5 +361,9 @@
 
 /* Launch at login */
 
+"bradipo is in the menu bar" = "A bradipo a menüsoron található";
+"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac. You can change this in Settings." = "Kattintson a lajhárra az emlékeztetők szüneteltetéséhez, egy szünet megkezdéséhez vagy a beállítások megnyitásához. Nyissa meg a bradipót bejelentkezéskor, hogy az emlékeztetők a Mac újraindítása után is megérkezzenek. Ezt a beállításokban módosíthatja.";
+"Open at Login" = "Megnyitás bejelentkezéskor";
+"Not Now" = "Most nem";
 "Couldn’t change Launch at Login" = "A bejelentkezéskori megnyitás módosítása sikertelen";
 "Open Login Items…" = "Bejelentkezési elemek megnyitása…";

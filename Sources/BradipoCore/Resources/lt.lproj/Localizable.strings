@@ -361,5 +361,9 @@
 
 /* Launch at login */
 
+"bradipo is in the menu bar" = "„bradipo“ yra meniu juostoje";
+"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac. You can change this in Settings." = "Spustelėkite tinginį, kad pristabdytumėte priminimus, padarytumėte pertrauką arba atvertumėte nuostatas. Paleiskite „bradipo“ prisijungus, kad priminimai būtų rodomi ir iš naujo paleidus „Mac“. Tai galite pakeisti nuostatose.";
+"Open at Login" = "Paleisti prisijungus";
+"Not Now" = "Ne dabar";
 "Couldn’t change Launch at Login" = "Nepavyko pakeisti paleidimo prisijungus nuostatos";
 "Open Login Items…" = "Atverti prisijungimo elementus…";

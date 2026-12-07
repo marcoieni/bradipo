@@ -361,5 +361,9 @@
 
 /* Launch at login */
 
+"bradipo is in the menu bar" = "bradipo ir izvēļņu joslā";
+"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac. You can change this in Settings." = "Noklikšķiniet uz sliņķa, lai apturētu atgādinājumus, sāktu pārtraukumu vai atvērtu iestatījumus. Palaidiet bradipo, piesakoties sistēmā, lai atgādinājumi pienāktu arī pēc Mac restartēšanas. To varat mainīt iestatījumos.";
+"Open at Login" = "Palaist, piesakoties sistēmā";
+"Not Now" = "Ne tagad";
 "Couldn’t change Launch at Login" = "Neizdevās mainīt palaišanu, piesakoties sistēmā";
 "Open Login Items…" = "Atvērt pieteikšanās vienumus…";

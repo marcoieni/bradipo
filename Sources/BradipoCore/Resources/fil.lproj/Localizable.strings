@@ -361,5 +361,9 @@
 
 /* Launch at login */
 
+"bradipo is in the menu bar" = "Nasa menu bar ang bradipo";
+"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac. You can change this in Settings." = "I-click ang sloth para ihinto muna ang mga paalala, magpahinga, o buksan ang Mga setting. Buksan ang bradipo sa pag-log in para tuloy pa rin ang mga paalala kahit i-restart mo ang iyong Mac. Mababago mo ito sa Mga setting.";
+"Open at Login" = "Buksan sa pag-log in";
+"Not Now" = "Hindi ngayon";
 "Couldn’t change Launch at Login" = "Hindi mabago ang pagbukas sa pag-log in";
 "Open Login Items…" = "Buksan ang Login Items…";

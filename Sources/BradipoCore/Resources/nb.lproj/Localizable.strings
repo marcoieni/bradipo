@@ -361,5 +361,9 @@
 
 /* Launch at login */
 
+"bradipo is in the menu bar" = "bradipo er i menylinjen";
+"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac. You can change this in Settings." = "Klikk på dovendyret for å sette påminnelser på pause, ta en pause eller åpne innstillingene. Åpne bradipo ved pålogging, så fortsetter påminnelsene etter at du har startet Macen på nytt. Du kan endre dette i innstillingene.";
+"Open at Login" = "Åpne ved pålogging";
+"Not Now" = "Ikke nå";
 "Couldn’t change Launch at Login" = "Kunne ikke endre Åpne ved pålogging";
 "Open Login Items…" = "Åpne Påloggingsobjekter…";

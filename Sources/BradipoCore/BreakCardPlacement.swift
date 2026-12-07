@@ -43,7 +43,8 @@ public struct BreakCardPlacement {
         }
     }
 
-    private static let keyPrefix = "breakCardPlacement."
+    /// What a display's placement is saved under, followed by the display's identifier.
+    public static let keyPrefix = "breakCardPlacement."
     private let defaults: any Store
     private let key: String
     private let visibleFrame: CGRect

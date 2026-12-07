@@ -361,5 +361,9 @@
 
 /* Launch at login */
 
+"bradipo is in the menu bar" = "bradipo nằm trên thanh menu";
+"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac. You can change this in Settings." = "Bấm vào con lười để tạm dừng lời nhắc, bắt đầu nghỉ hoặc mở cài đặt. Mở bradipo khi đăng nhập để tiếp tục nhận lời nhắc sau khi khởi động lại máy Mac. Bạn có thể thay đổi điều này trong cài đặt.";
+"Open at Login" = "Mở khi đăng nhập";
+"Not Now" = "Không phải bây giờ";
 "Couldn’t change Launch at Login" = "Không thể thay đổi cài đặt mở khi đăng nhập";
 "Open Login Items…" = "Mở Mục đăng nhập…";
