@@ -161,8 +161,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 button.addSubview(view)
             }
             // Where the button draws its title depends on where it sits in the status item's window, not only on its
-            // bounds. The window takes its size on the menu bar only as it first shows, after a launch straight into
-            // a pause has already drawn the dimmed digits.
+            // bounds. The window takes its height on the menu bar only as it first shows, after a launch straight
+            // into a pause has already drawn the dimmed digits.
             NotificationCenter.default.addObserver(forName: NSWindow.didResizeNotification, object: button.window,
                                                    queue: .main) { [weak self] _ in
                 MainActor.assumeIsolated {
@@ -524,6 +524,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         shownLook = look
         let face = look.face
         if face != shown?.face {
+            // The window resizes as the title or the image changes, and would have the digits drawn again from a title
+            // on its way out. Where they show, they're drawn once the title is in place.
+            dimmedCountdown.isHidden = true
             if let time = face.countdown {
                 button.image = nil
                 button.imagePosition = .noImage
