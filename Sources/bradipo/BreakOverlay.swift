@@ -681,14 +681,22 @@ private struct BreakCard: View {
             if let naturalSize {
                 GeometryReader { area in
                     let scale = min(area.size.width / naturalSize.width, area.size.height / naturalSize.height)
-                    // Font widths needn't change in proportion to their point size. Keep the phrase wrapping
-                    // within the scaled row, even if it would now fit on one line at the wider phrase limit.
-                    label(scale: scale)
-                        .frame(width: naturalSize.width * scale)
-                        .frame(width: area.size.width, height: area.size.height)
+                    // The label is at least its natural width scaled. Font widths needn't change in proportion to
+                    // their point size, so the phrase may not fill that, but the sloth, the divider and the time
+                    // stay where scaling puts them. A phrase that needs more takes it from the banner, up to its
+                    // width, rather than stopping at the natural size's limit: a banner made wider than its scale
+                    // shows more of a long phrase, on fewer lines.
+                    PreferredWidth(minimum: naturalSize.width * scale) {
+                        label(scale: scale, phraseWidth: .infinity)
+                    }
+                    .frame(width: area.size.width, height: area.size.height)
                 }
             } else {
-                label(scale: 1).fixedSize()
+                // A phrase can be any length. Left alone, the banner would grow to the display's width and then
+                // shrink its text to fit. So a phrase wider than this goes on to a second line, which the banner
+                // is tall enough for, and ends in an ellipsis if it's longer still. A line takes about 60 Latin
+                // letters, and fewer of wider characters.
+                label(scale: 1, phraseWidth: 480).fixedSize()
             }
         }
         .background {
@@ -717,8 +725,10 @@ private struct BreakCard: View {
     }
 
     /// Draws text and symbols at their displayed size so they stay sharp as the banner grows.
-    /// - Parameter scale: The displayed size as a multiple of the label's natural size.
-    private func label(scale: CGFloat) -> some View {
+    /// - Parameters:
+    ///   - scale: The displayed size as a multiple of the label's natural size.
+    ///   - phraseWidth: The widest the phrase can be.
+    private func label(scale: CGFloat, phraseWidth: CGFloat) -> some View {
         HStack(spacing: 12 * scale) {
             if let sloth = Self.sloth {
                 Image(nsImage: sloth)
@@ -733,11 +743,7 @@ private struct BreakCard: View {
             // as the wider of the two needs, so that it's the same size with either. They fade in place: the banner's
             // view finds the button at the pointer by where each is drawn, which mustn't move meanwhile.
             ZStack(alignment: .leading) {
-                // A phrase can be any length. Left alone, the banner would grow to the display's width and then
-                // shrink its text to fit. So a phrase wider than this goes on to a second line, which the banner
-                // is tall enough for, and ends in an ellipsis if it's longer still. A line takes about 60 Latin
-                // letters, and fewer of wider characters.
-                WidthLimit(width: 480 * scale) {
+                WidthLimit(width: phraseWidth) {
                     Text(verbatim: countdown.phrase)
                         .font(.system(size: 16 * scale, weight: .semibold, design: .rounded))
                         .foregroundStyle(cream)
@@ -1057,5 +1063,21 @@ private struct WidthLimit: Layout {
 
     private func limited(_ proposal: ProposedViewSize) -> ProposedViewSize {
         ProposedViewSize(width: min(proposal.width ?? width, width), height: proposal.height)
+    }
+}
+
+/// Lays its view out as wide as the view would like to be, but no narrower than `minimum` and no wider than it's
+/// offered.
+private struct PreferredWidth: Layout {
+    let minimum: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let view = subviews.first else { return .zero }
+        let ideal = max(minimum, view.sizeThatFits(.unspecified).width)
+        return view.sizeThatFits(ProposedViewSize(width: min(ideal, proposal.width ?? ideal), height: proposal.height))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
     }
 }
