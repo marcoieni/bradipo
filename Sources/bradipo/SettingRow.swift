@@ -90,7 +90,7 @@ struct SettingRow: View {
         case .keepHistory:
             HistoryToggle(history: host.history)
         case .recentDays:
-            // Without the history, every day would say No breaks.
+            // Without the history, the week would only say No breaks.
             DependentRow(on: DefaultsKey.keepBreakHistory) { RecentDays(history: host.history) }
         case .clearHistory:
             ClearHistory(history: host.history)

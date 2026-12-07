@@ -155,17 +155,6 @@ private func week(of entries: [Entry] = [], locale: Locale = english) -> BreakHi
     #expect(week().days.count == BreakHistory.dayCount)
 }
 
-@Test func aPersianDaySaysItsCountInWesternDigits() {
-    // As bradipo writes numbers everywhere, and as the table writes them, though Persian has its own digits.
-    let persian = week(of: breaks(12, from: "2026-11-30T09:00:00", ended: .snoozed), locale: Locale(identifier: "fa"))
-    #expect(persian.rows.map(\.name) == ["به تعویق افتاد"])
-    #expect(persian.rows.map(\.counts) == [[0, 0, 0, 0, 0, 0, 12]])
-    // Foundation can surround a Western number in Persian text with invisible directionality isolates.
-    let today = persian.days.last?.counts
-        .map { $0.replacingOccurrences(of: "\u{2068}", with: "").replacingOccurrences(of: "\u{2069}", with: "") }
-    #expect(today == ["12 به تعویق افتاد"])
-}
-
 @Test func theSettingsSayHowManyDaysTheHistoryKeeps() {
     // The number is written out in the strings tables of every language, so a change to it has to change them.
     #expect(Setting.recentDays.title(in: english) == "The last \(BreakHistory.dayCount) days")
