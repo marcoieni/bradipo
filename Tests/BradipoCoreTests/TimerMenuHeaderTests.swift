@@ -78,8 +78,12 @@ private var resting: BreakTimer {
     show(timer, in: header)
     #expect(header.submenu == nil)
     // With nothing to open, VoiceOver isn't offered a press on the row, which would do nothing. It finds the snooze
-    // button among the row's controls instead.
+    // button among the row's controls instead, and no chevron beside it.
     #expect(!header.isAccessibilitySelectorAllowed(#selector(NSMenuItem.accessibilityPerformPress)))
+    let buttons = (header.accessibilityChildren() ?? []).compactMap { $0 as? NSButtonCell }
+    #expect(buttons.map { $0.accessibilityLabel() } == [
+        "Remove a minute", "Add a minute", "Snooze Short Break", "Restart Timer",
+    ])
 }
 
 @MainActor @Test func voiceOverAndVoiceControlKnowTheRowsButtonsByWhatTheyDo() throws {
