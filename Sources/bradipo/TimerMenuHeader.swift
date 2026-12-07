@@ -138,7 +138,8 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     }
 
     func willHighlight(_ highlighted: Bool) {
-        split.showsMenuFocus = highlighted && NSApp.currentEvent?.type == .keyDown
+        // Return doesn't reach an item with a view, so without a list there's nothing for the keyboard to do here.
+        split.showsMenuFocus = highlighted && NSApp.currentEvent?.type == .keyDown && super.submenu != nil
         if !highlighted { split.presentingChoices = false }
     }
 
@@ -181,15 +182,25 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         return true
     }
 
+    // Without a list, VoiceOver's press snoozes the break, as the button beside the countdown does. AppKit's own press
+    // on an item with a view only closes the menu.
     override func accessibilityPerformPress() -> Bool {
-        accessibilityPerformShowMenu()
+        guard Thread.isMainThread else { return false }
+        if super.submenu != nil { return accessibilityPerformShowMenu() }
+        // The guard makes this the main thread, where the item belongs.
+        nonisolated(unsafe) let header = self
+        MainActor.assumeIsolated { header.snoozeBreak() }
+        return true
+    }
+
+    private func snoozeBreak() {
+        menu?.cancelTracking()
+        NSApp.sendAction(snooze, to: actionTarget, from: self)
     }
 
     // During a break without another length to snooze it for, there's no list to show.
     override func isAccessibilitySelectorAllowed(_ selector: Selector) -> Bool {
-        if selector == #selector(accessibilityPerformShowMenu) || selector == #selector(accessibilityPerformPress) {
-            return super.submenu != nil
-        }
+        if selector == #selector(accessibilityPerformShowMenu) { return super.submenu != nil }
         return super.isAccessibilitySelectorAllowed(selector)
     }
 
@@ -273,21 +284,23 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     /// a pause chosen from it during a break snoozes the break first, and a snooze length chosen once the break is over
     /// beeps.
     ///
-    /// A break can have no other length to snooze it for, such as outside working hours. The chevron is hidden then.
-    /// The item's title names the list, as its help for VoiceOver, which reads the countdown as the item's title
-    /// instead (see `StatusText.menuAccessibilityLabel`).
+    /// A break can have no other length to snooze it for, such as outside working hours. The chevron is hidden then,
+    /// and VoiceOver's press on the row snoozes the break as the button beside it does. The item's title names what
+    /// pressing it does, as its help for VoiceOver, which reads the countdown as the item's title instead (see
+    /// `StatusText.menuAccessibilityLabel`).
     @objc private func showList() {
         let list = timer?.phase != .resting ? pauseDurations : timer?.hasSnoozeChoice == true ? snoozeLengths : nil
         guard openedList == nil, super.submenu !== list else { return }
         submenu = list
         let name = list === pauseDurations ? String(bradipo: "Pause duration")
-            : list === snoozeLengths ? String(bradipo: "Snooze for another length") : ""
+            : list === snoozeLengths ? String(bradipo: "Snooze for another length") : String(bradipo: "Snooze")
         title = name
         setAccessibilityHelp(name)
         chevron.toolTip = name
         chevron.setAccessibilityLabel(name)
         chevron.isHidden = list == nil
-        // The hairline between the two buttons goes with the chevron.
+        // The hairline between the two buttons goes with the chevron, and the focus ring with the list.
+        if list == nil { split.showsMenuFocus = false }
         split.needsDisplay = true
     }
 }
