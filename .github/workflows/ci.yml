@@ -29,16 +29,16 @@ jobs:
           persist-credentials: false
       # A build copies the committed Resources/Assets.car, which only Xcode can
       # compile, so check that it's bradipo.icon compiled. compile-icon.sh keeps
-      # Assets.car when the icon compiles to the same one, so git status shows
-      # whether it's out of date or missing. This runs before the tests, so that
-      # a failed test doesn't hide the compiled one, which a pull request without
-      # Xcode takes from this run's artifacts.
+      # Assets.car when the icon compiles to the same one, so it differs from the
+      # committed file when that's out of date, missing or can't be read. This
+      # runs before the tests, so that a failed test doesn't hide the compiled
+      # one, which a pull request without Xcode takes from this run's artifacts.
       - run: ./scripts/compile-icon.sh
       - name: Check that Resources/Assets.car is bradipo.icon compiled
         id: icon
         run: |
-          if [ -n "$(git status --porcelain Resources/Assets.car)" ]; then
-            echo "::error::The committed Resources/Assets.car isn't bradipo.icon compiled. Run ./scripts/compile-icon.sh with Xcode, or put the Assets.car artifact of this run in Resources, and commit it. If the icon didn't change, the runner's Xcode probably did, and the artifact is the new Assets.car to commit. See docs/development.md"
+          if ! git show HEAD:Resources/Assets.car | cmp -s - Resources/Assets.car; then
+            echo "::error::The committed Resources/Assets.car isn't bradipo.icon compiled. Run ./scripts/compile-icon.sh with the Xcode that DEVELOPER_DIR in .github/workflows/ci.yml names, or put the Assets.car artifact of this run in Resources, and commit it. Another Xcode may compile one that doesn't match. If the icon didn't change, the runner's Xcode probably did, and the artifact is the new Assets.car to commit. See docs/development.md"
             exit 1
           fi
       - if: failure() && steps.icon.outcome == 'failure'

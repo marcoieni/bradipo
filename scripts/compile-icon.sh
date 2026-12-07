@@ -28,24 +28,25 @@ xcrun actool Resources/bradipo.icon --compile "$out" \
 # Writes to $2 what the asset catalog $1 holds, without what changes from one
 # compile to the next: the names and digests that actool gives the icon's flat
 # images, and the header with the time of the compile. Only the header's
-# platform version is kept. assetutil writes to a file of its own, so that
-# set -e stops the script when it can't read $1, rather than compare two empty
-# files.
+# platform version is kept. assetutil writes to a file of its own, so that it
+# fails when it can't read $1, rather than compare two empty files.
 contents() {
-    assetutil --info "$1" >"$2.json"
-    jq -S '[.[0].PlatformVersion] + (.[1:] | map(if .AssetType == "Icon Image" then del(.RenditionName, .SHA1Digest) else . end)) | sort' \
-        "$2.json" >"$2"
+    assetutil --info "$1" >"$2.json" &&
+        jq -S '[.[0].PlatformVersion] + (.[1:] | map(if .AssetType == "Icon Image" then del(.RenditionName, .SHA1Digest) else . end)) | sort' \
+            "$2.json" >"$2"
 }
 
+# Stop when the icon compiled to an Assets.car that can't be read.
+contents "$out/Assets.car" "$out/compiled"
 # Keep the committed Assets.car when the icon compiles to the same one, so it
-# doesn't change for nothing.
-if [ -e "$car" ]; then
-    contents "$car" "$out/committed"
-    contents "$out/Assets.car" "$out/compiled"
+# doesn't change for nothing. One that can't be read is replaced.
+if [ -e "$car" ] && contents "$car" "$out/committed"; then
     if cmp -s "$out/committed" "$out/compiled"; then
         echo "Kept $car, since compiling bradipo.icon gives the same icon"
         exit 0
     fi
+    # Show what changed: the icon, or the Xcode that compiled it.
+    diff "$out/committed" "$out/compiled" || true
 fi
 cp "$out/Assets.car" "$car"
 echo "Wrote $car"
