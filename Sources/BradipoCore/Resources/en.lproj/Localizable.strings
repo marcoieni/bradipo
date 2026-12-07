@@ -354,6 +354,9 @@
 "Break frequency" = "Break frequency";
 "Time between breaks" = "Time between breaks";
 "How often" = "How often";
+/* What someone who wants longer or shorter breaks might search for, to find the lengths of the short and the long
+   break: the words people type for how long a break lasts, as one phrase. */
+"Break time" = "Break time";
 "Long break after" = "Long break after";
 "Long break frequency" = "Long break frequency";
 "Postpone" = "Postpone";

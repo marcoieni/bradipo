@@ -262,6 +262,7 @@
 "Break frequency" = "Hyppighed af pauser";
 "Time between breaks" = "Tid mellem pauser";
 "How often" = "Hvor ofte";
+"Break time" = "Pausetid";
 "Long break after" = "Lang pause efter";
 "Long break frequency" = "Hyppighed af lange pauser";
 "Postpone" = "Udsæt";

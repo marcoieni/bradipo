@@ -348,6 +348,9 @@
 "Break frequency" = "Frequenza delle pause";
 "Time between breaks" = "Tempo tra una pausa e l’altra";
 "How often" = "Ogni quanto";
+/* What someone who wants longer or shorter breaks might search for, to find the lengths of the short and the long
+   break: the words people type for how long a break lasts, as one phrase. */
+"Break time" = "Tempo di pausa";
 "Long break after" = "Pausa lunga dopo";
 "Long break frequency" = "Frequenza della pausa lunga";
 "Postpone" = "Posticipa";

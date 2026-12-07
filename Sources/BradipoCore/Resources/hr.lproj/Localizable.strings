@@ -262,6 +262,7 @@
 "Break frequency" = "Učestalost stanki";
 "Time between breaks" = "Vrijeme između stanki";
 "How often" = "Koliko često";
+"Break time" = "Duljina stanke";
 "Long break after" = "Duga stanka nakon";
 "Long break frequency" = "Učestalost dugih stanki";
 "Postpone" = "Odgodi";

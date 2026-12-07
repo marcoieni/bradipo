@@ -262,6 +262,7 @@
 "Break frequency" = "Частота перерывов";
 "Time between breaks" = "Время между перерывами";
 "How often" = "Как часто";
+"Break time" = "Время перерыва";
 "Long break after" = "Длинный перерыв после";
 "Long break frequency" = "Частота длинных перерывов";
 "Postpone" = "Отложить";

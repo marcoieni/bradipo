@@ -729,6 +729,15 @@ private func highlights(of query: String, in title: String) -> [String]? {
         == [.shortBreakLength, .longBreakLength])
 }
 
+@Test func breakTimeOpensTheLengthsAheadOfTheWorkInterval() {
+    // Someone who types "break time" more likely means how long a break lasts. The work interval's "Time between
+    // breaks" has both words, but only the lengths have the query as a whole keyword, so they come first and the
+    // short break's opens.
+    let found = SettingsSearch.results(for: "break time")
+    #expect(found.settings.map(\.place.setting) == [.shortBreakLength, .longBreakLength, .workInterval])
+    #expect(found.preview == .init(section: .rhythm, setting: .shortBreakLength))
+}
+
 @Test func searchFindsTheSnoozeSettingByOtherWordsForPuttingABreakOff() {
     // Someone looking for a way to put a break off might not think of the word "snooze".
     #expect(SettingsSearch.results(for: "postpone").settings.map(\.place.setting) == [.snoozeLength])
