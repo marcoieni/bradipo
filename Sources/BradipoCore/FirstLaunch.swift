@@ -6,12 +6,12 @@ public enum FirstLaunch {
     public struct LoginQuestion: Equatable, Sendable {
         /// Whether bradipo asks once its countdown starts.
         public var asksNow: Bool
-        /// Whether a later launch still asks, which bradipo saves, or nil to save nothing. It's true while bradipo
-        /// asks now, and turns false as the question shows. A link or a click on the sloth that comes first leaves the
-        /// question to the next launch.
-        public var asksLater: Bool?
+        /// Whether a later launch still asks, which bradipo saves. It's true while bradipo asks now, and turns false
+        /// as the question shows. A link, a click on the sloth that comes first, or a read-only volume leaves the
+        /// question to a later launch.
+        public var asksLater: Bool
 
-        public init(asksNow: Bool, asksLater: Bool?) {
+        public init(asksNow: Bool, asksLater: Bool) {
             self.asksNow = asksNow
             self.asksLater = asksLater
         }
@@ -24,6 +24,8 @@ public enum FirstLaunch {
     /// clear, such as a pause, doesn't change it:
     /// - Someone who used bradipo before is never asked.
     /// - A fresh install that a link launched does what the link asks, and asks on the next launch without a link.
+    /// - A fresh install that runs from a disk image, or from where it was downloaded, asks once it runs from
+    ///   Applications.
     /// - A fresh install launched otherwise asks now.
     ///
     /// bradipo was used before if it saved something of its own. That can't tell a fresh install from an earlier
@@ -39,13 +41,13 @@ public enum FirstLaunch {
     ///   - launchesAtLogin: Whether bradipo is a login item already, as after the person turned it on and then
     ///     deleted bradipo's settings.
     ///   - runsFromReadOnlyVolume: Whether bradipo runs from a disk image, or from the read-only copy that App
-    ///     Translocation makes of an app opened where it was downloaded.
+    ///     Translocation makes of an app opened where it was downloaded. Such a copy is about to be replaced by one in
+    ///     Applications, which is the one to ask in: as a login item, it would add a bundle that goes away. It still
+    ///     decides, and saves what it decided, because that copy shares its settings: what this one saves there, such
+    ///     as the break history, would otherwise look like earlier use.
     public static func loginQuestion(saved: Bool?, usedBefore: Bool, launchedByLink: Bool, launchesAtLogin: Bool,
                                      runsFromReadOnlyVolume: Bool) -> LoginQuestion {
-        // Such a copy is about to be replaced by one in Applications, which is the one to ask in. As a login item,
-        // it would add a bundle that goes away.
-        guard !runsFromReadOnlyVolume else { return LoginQuestion(asksNow: false, asksLater: nil) }
         guard saved ?? !usedBefore, !launchesAtLogin else { return LoginQuestion(asksNow: false, asksLater: false) }
-        return LoginQuestion(asksNow: !launchedByLink, asksLater: true)
+        return LoginQuestion(asksNow: !launchedByLink && !runsFromReadOnlyVolume, asksLater: true)
     }
 }

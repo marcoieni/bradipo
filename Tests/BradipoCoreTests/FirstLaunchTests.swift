@@ -3,14 +3,21 @@ import Foundation
 import Testing
 @testable import bradipo
 
-@Test func aFreshInstallAsksOnItsFirstLaunchAndNeverAgain() {
+@MainActor @Test func aFreshInstallAsksOnItsFirstLaunchAndNeverAgain() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+
     let first = FirstLaunch.loginQuestion(saved: nil, usedBefore: false, launchedByLink: false, launchesAtLogin: false,
                                           runsFromReadOnlyVolume: false)
     #expect(first == FirstLaunch.LoginQuestion(asksNow: true, asksLater: true))
+    defaults.set(first.asksLater, forKey: DefaultsKey.asksToLaunchAtLogin)
 
-    // The question saved false as it showed.
-    let second = FirstLaunch.loginQuestion(saved: false, usedBefore: false, launchedByLink: false,
-                                           launchesAtLogin: false, runsFromReadOnlyVolume: false)
+    // The question showed, which saves that bradipo doesn't ask again, whatever the answer.
+    DefaultsKey.stopAskingToLaunchAtLogin(in: defaults)
+    let second = FirstLaunch.loginQuestion(
+        saved: defaults.object(forKey: DefaultsKey.asksToLaunchAtLogin) as? Bool, usedBefore: false,
+        launchedByLink: false, launchesAtLogin: false, runsFromReadOnlyVolume: false)
     #expect(!second.asksNow)
 }
 
@@ -52,15 +59,33 @@ import Testing
     #expect(DefaultsKey.showEarlierUse(savedKeys: ["NSUserKeyEquivalents", DefaultsKey.workSeconds]))
 }
 
-@Test func aCopyOnADiskImageLeavesTheQuestionToTheCopyInApplications() {
+@MainActor @Test func aCopyOnADiskImageLeavesTheQuestionToTheCopyInApplications() {
     let fromDiskImage = FirstLaunch.loginQuestion(saved: nil, usedBefore: false, launchedByLink: false,
                                                   launchesAtLogin: false, runsFromReadOnlyVolume: true)
-    #expect(fromDiskImage == FirstLaunch.LoginQuestion(asksNow: false, asksLater: nil))
+    #expect(fromDiskImage == FirstLaunch.LoginQuestion(asksNow: false, asksLater: true))
 
-    // It saved nothing, so the installed copy decides as on a first launch.
-    let installed = FirstLaunch.loginQuestion(saved: nil, usedBefore: false, launchedByLink: false,
-                                              launchesAtLogin: false, runsFromReadOnlyVolume: false)
+    // A break ended while bradipo ran from the disk image, which saved the history, so bradipo has been used now.
+    // What the copy on the disk image decided still holds.
+    let installed = FirstLaunch.loginQuestion(
+        saved: fromDiskImage.asksLater,
+        usedBefore: DefaultsKey.showEarlierUse(savedKeys: [DefaultsKey.breakHistory, DefaultsKey.asksToLaunchAtLogin]),
+        launchedByLink: false, launchesAtLogin: false, runsFromReadOnlyVolume: false)
     #expect(installed.asksNow)
+}
+
+@MainActor @Test func someoneWhoUsedBradipoBeforeAndOpensAnUpdateOnADiskImageIsNeverAsked() {
+    // The history has only breaks older than a week, which this launch clears.
+    let fromDiskImage = FirstLaunch.loginQuestion(
+        saved: nil, usedBefore: DefaultsKey.showEarlierUse(savedKeys: [DefaultsKey.breakHistory]),
+        launchedByLink: false, launchesAtLogin: false, runsFromReadOnlyVolume: true)
+    #expect(fromDiskImage == FirstLaunch.LoginQuestion(asksNow: false, asksLater: false))
+
+    // The copy in Applications finds nothing else of bradipo's own, and goes by what the disk image's copy decided.
+    let installed = FirstLaunch.loginQuestion(
+        saved: fromDiskImage.asksLater,
+        usedBefore: DefaultsKey.showEarlierUse(savedKeys: [DefaultsKey.asksToLaunchAtLogin]),
+        launchedByLink: false, launchesAtLogin: false, runsFromReadOnlyVolume: false)
+    #expect(!installed.asksNow)
 }
 
 @Test func aLoginItemThatIsOnAlreadyIsNotAskedAbout() {

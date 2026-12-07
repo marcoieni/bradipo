@@ -102,6 +102,11 @@ enum DefaultsKey {
         savedKeys.contains { settings[$0] != nil || $0 == pauseEnd || $0 == breakHistory }
     }
 
+    /// Saves that bradipo no longer asks to open at login, as the question shows: it asks once.
+    static func stopAskingToLaunchAtLogin(in defaults: UserDefaults) {
+        defaults.set(false, forKey: asksToLaunchAtLogin)
+    }
+
     /// The keys of the settings that restoring changes, and of the banner placements saved. Any of them enables
     /// Restore Defaults.
     @MainActor static func customSettings(in defaults: UserDefaults = .standard,

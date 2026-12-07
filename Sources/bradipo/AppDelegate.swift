@@ -241,7 +241,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             saved: defaults.object(forKey: DefaultsKey.asksToLaunchAtLogin) as? Bool,
             usedBefore: DefaultsKey.showEarlierUse(savedKeys: keysSavedBeforeLaunch), launchedByLink: !links.isEmpty,
             launchesAtLogin: login.isRegistered, runsFromReadOnlyVolume: runsFromReadOnlyVolume)
-        if let later = question.asksLater { defaults.set(later, forKey: DefaultsKey.asksToLaunchAtLogin) }
+        defaults.set(question.asksLater, forKey: DefaultsKey.asksToLaunchAtLogin)
         // From the run loop, once the launch is done. A link or a click on the sloth before then cancels it.
         if question.asksNow { perform(#selector(askToLaunchAtLogin), with: nil, afterDelay: 0, inModes: [.default]) }
     }
@@ -256,7 +256,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// login as the switch in Settings does. A failure shows the same alert as the switch, and the switch shows what
     /// was chosen.
     @objc private func askToLaunchAtLogin() {
-        defaults.set(false, forKey: DefaultsKey.asksToLaunchAtLogin)
+        DefaultsKey.stopAskingToLaunchAtLogin(in: defaults)
         let alert = NSAlert()
         alert.messageText = String(bradipo: "bradipo is in the menu bar")
         alert.informativeText = String(bradipo: """
