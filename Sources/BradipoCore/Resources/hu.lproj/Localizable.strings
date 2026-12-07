@@ -266,10 +266,8 @@
 "Ended by time away" = "Távollétében értek véget";
 "Long breaks counted from time away" = "Hosszú szünetnek számított távollétek";
 "Clear History" = "Előzmények törlése";
-"Turn off the history and clear it?" = "Kikapcsolja és törli az előzményeket?";
 "Clear all history?" = "Törli az összes előzményt?";
 "Every break in it will be deleted from this Mac." = "Minden benne lévő szünet törlődik erről a Macről.";
-"Turn Off" = "Kikapcsolás";
 
 /* Other words that find a setting in a search of Settings */
 

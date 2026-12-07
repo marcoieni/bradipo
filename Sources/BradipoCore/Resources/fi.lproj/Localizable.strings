@@ -266,10 +266,8 @@
 "Ended by time away" = "Päättyivät poissaolosi aikana";
 "Long breaks counted from time away" = "Pitkäksi tauoksi lasketut poissaolot";
 "Clear History" = "Tyhjennä historia";
-"Turn off the history and clear it?" = "Poistetaanko historia käytöstä ja tyhjennetäänkö se?";
 "Clear all history?" = "Tyhjennetäänkö koko historia?";
 "Every break in it will be deleted from this Mac." = "Kaikki sen tauot poistetaan tästä Macista.";
-"Turn Off" = "Poista käytöstä";
 
 /* Other words that find a setting in a search of Settings */
 

@@ -266,10 +266,8 @@
 "Ended by time away" = "Viliisha ukiwa mbali na Mac";
 "Long breaks counted from time away" = "Vipindi vya mapumziko marefu vilivyohesabiwa kutokana na muda wa kuwa mbali";
 "Clear History" = "Futa historia";
-"Turn off the history and clear it?" = "Ungependa kuzima historia na kuifuta?";
 "Clear all history?" = "Ungependa kufuta historia yote?";
 "Every break in it will be deleted from this Mac." = "Mapumziko yote yaliyomo yatafutwa kwenye Mac hii.";
-"Turn Off" = "Zima";
 
 /* Other words that find a setting in a search of Settings */
 

@@ -266,10 +266,8 @@
 "Ended by time away" = "أنهاها ابتعادك عن الجهاز";
 "Long breaks counted from time away" = "استراحات طويلة احتُسبت من ابتعادك";
 "Clear History" = "مسح السجل";
-"Turn off the history and clear it?" = "هل تريد إيقاف السجل ومسحه؟";
 "Clear all history?" = "هل تريد مسح السجل بالكامل؟";
 "Every break in it will be deleted from this Mac." = "ستُحذف كل الاستراحات المسجلة فيه من جهاز Mac هذا.";
-"Turn Off" = "إيقاف";
 
 /* Other words that find a setting in a search of Settings */
 

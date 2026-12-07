@@ -266,10 +266,8 @@
 "Ended by time away" = "離席で終了";
 "Long breaks counted from time away" = "長い休憩として扱った離席";
 "Clear History" = "履歴を消去";
-"Turn off the history and clear it?" = "履歴をオフにして消去しますか？";
 "Clear all history?" = "すべての履歴を消去しますか？";
 "Every break in it will be deleted from this Mac." = "履歴内のすべての休憩がこの Mac から削除されます。";
-"Turn Off" = "オフにする";
 
 /* Other words that find a setting in a search of Settings */
 

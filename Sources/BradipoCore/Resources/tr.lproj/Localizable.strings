@@ -266,10 +266,8 @@
 "Ended by time away" = "Siz uzaktayken bitti";
 "Long breaks counted from time away" = "Uzak kalmanız uzun mola sayıldı";
 "Clear History" = "Geçmişi temizle";
-"Turn off the history and clear it?" = "Geçmiş kapatılıp temizlensin mi?";
 "Clear all history?" = "Tüm geçmiş temizlensin mi?";
 "Every break in it will be deleted from this Mac." = "İçindeki tüm molalar bu Mac’ten silinecek.";
-"Turn Off" = "Kapat";
 
 /* Other words that find a setting in a search of Settings */
 

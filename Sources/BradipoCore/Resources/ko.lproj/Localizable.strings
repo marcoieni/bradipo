@@ -266,10 +266,8 @@
 "Ended by time away" = "자리를 비워 끝남";
 "Long breaks counted from time away" = "긴 휴식으로 인정된 자리 비움";
 "Clear History" = "기록 지우기";
-"Turn off the history and clear it?" = "기록을 끄고 지울까요?";
 "Clear all history?" = "모든 기록을 지울까요?";
 "Every break in it will be deleted from this Mac." = "기록에 있는 모든 휴식이 이 Mac에서 삭제됩니다.";
-"Turn Off" = "끄기";
 
 /* Other words that find a setting in a search of Settings */
 

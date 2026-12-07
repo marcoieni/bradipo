@@ -266,10 +266,8 @@
 "Ended by time away" = "நீங்கள் விலகியிருந்ததால் முடிந்தன";
 "Long breaks counted from time away" = "நீங்கள் விலகியிருந்த நேரத்திலிருந்து கணக்கிடப்பட்ட நீண்ட இடைவேளைகள்";
 "Clear History" = "வரலாற்றை அழி";
-"Turn off the history and clear it?" = "வரலாற்றை அணைத்து, அதை அழிக்கவா?";
 "Clear all history?" = "எல்லா வரலாற்றையும் அழிக்கவா?";
 "Every break in it will be deleted from this Mac." = "அதிலுள்ள ஒவ்வொரு இடைவேளையும் இந்த Mac-இலிருந்து நீக்கப்படும்.";
-"Turn Off" = "அணை";
 
 /* Other words that find a setting in a search of Settings */
 

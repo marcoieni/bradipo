@@ -249,8 +249,7 @@
 "Restore all settings to their defaults?" = "Restore all settings to their defaults?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Your custom schedules, break phrases, and automation choices will be cleared.";
 /* In the alert of Restore Defaults while Keep a history of breaks is off: alone, or on a line under the sentence
-   above. Turned on again, the history records the breaks to come: those that turning it off cleared don't come
-   back. */
+   above. Turned on again, the history adds the breaks to come to those it kept. */
 "The history will be turned on again." = "The history will be turned on again.";
 /* In the alert of Restore Defaults while Launch at login is on: alone, or on a line under the sentences above. */
 "Launch at login will be turned off." = "Launch at login will be turned off.";
@@ -366,14 +365,10 @@
 "Long breaks counted from time away" = "Long breaks counted from time away";
 /* The button that clears the history, also in the question that it asks first. */
 "Clear History" = "Clear History";
-/* Asked before Keep a history of breaks turns off, which clears the history. */
-"Turn off the history and clear it?" = "Turn off the history and clear it?";
 /* Asked before Clear History clears the history. */
 "Clear all history?" = "Clear all history?";
-/* Under both questions. */
+/* Under that question. */
 "Every break in it will be deleted from this Mac." = "Every break in it will be deleted from this Mac.";
-/* The button that turns the history off and clears it. */
-"Turn Off" = "Turn Off";
 
 
 /* Other words that find a setting in a search of Settings */

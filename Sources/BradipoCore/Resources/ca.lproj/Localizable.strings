@@ -266,10 +266,8 @@
 "Ended by time away" = "Acabades per absència";
 "Long breaks counted from time away" = "Absències comptades com a pausa llarga";
 "Clear History" = "Esborra l’historial";
-"Turn off the history and clear it?" = "Vols desactivar i esborrar l’historial?";
 "Clear all history?" = "Vols esborrar tot l’historial?";
 "Every break in it will be deleted from this Mac." = "S’esborraran d’aquest Mac totes les pauses que conté.";
-"Turn Off" = "Desactiva";
 
 /* Other words that find a setting in a search of Settings */
 

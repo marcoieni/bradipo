@@ -15,6 +15,9 @@ import Observation
 @MainActor @Observable
 final class BreakHistoryStore {
     private(set) var history = BreakHistory()
+    /// Whether anything is saved, for Clear History to remove. Saved data can read as no entries, as damaged data or
+    /// data that a later version saved does, and while the history is off, no break replaces it.
+    private(set) var hasSavedData = false
     /// Counts the times the day may have changed: at midnight, and as the clock or the time zone is set. Reading it in
     /// `recentDays` makes a view that shows the days refresh then.
     private var dayChanges = 0
@@ -49,11 +52,11 @@ final class BreakHistoryStore {
     /// Reads the history as saved, and leaves out the entries older than the days that the store's calendar lists
     /// now, as `BreakHistory.leaveOutOldEntries` explains. It saves the history only if it left out any, so a launch
     /// or a change of day with nothing to leave out writes nothing. Like `record`, it reads what's saved rather than
-    /// the copy in memory, and the copy in memory follows, so Clear History is off once there's nothing left to show.
+    /// the copy in memory, and the copy in memory follows, so Clear History is off once nothing is left saved.
     private func readLeavingOutOldEntries() {
         var saved = savedHistory
         if saved.leaveOutOldEntries(at: now(), in: calendar) { save(saved) }
-        history = saved
+        show(saved)
     }
 
     /// Whether breaks are added to the history, as set in Settings.
@@ -63,6 +66,7 @@ final class BreakHistoryStore {
     /// before the change and after it, at `date` on the wall clock, and leaves out the entries older than the days
     /// that the store's calendar lists then, as `BreakHistory.add` explains. While the history is off, the recorder
     /// forgets the break that's running, so one that started then isn't added once the history is back on either.
+    /// Settings sets the timer as the switch turns off, so a break that's running then is forgotten too.
     ///
     /// The entry goes into the history as saved, read again just before, rather than into the copy in memory. Two
     /// instances of bradipo can share the preferences for a moment, as an update opens the new one before the old one
@@ -76,7 +80,7 @@ final class BreakHistoryStore {
         var saved = savedHistory
         saved.add(entry, at: date, in: calendar)
         save(saved)
-        history = saved
+        show(saved)
     }
 
     /// The history as saved, read again, rather than the copy in memory, which another instance can have changed.
@@ -93,11 +97,18 @@ final class BreakHistoryStore {
         }
     }
 
-    /// Removes every entry, and forgets the break that's running, so it isn't added as it ends either.
+    /// Shows `saved`, and whether anything is saved for Clear History to remove.
+    private func show(_ saved: BreakHistory) {
+        history = saved
+        hasSavedData = defaults.object(forKey: DefaultsKey.breakHistory) != nil
+    }
+
+    /// Removes every entry, and what's saved even if it reads as none, and forgets the break that's running, so it
+    /// isn't added as it ends either.
     func clear() {
-        history = BreakHistory()
-        recorder = BreakHistory.Recorder()
         defaults.removeObject(forKey: DefaultsKey.breakHistory)
+        show(BreakHistory())
+        recorder = BreakHistory.Recorder()
     }
 
     /// Today and the days before it, `count` in all and newest first, by the store's clock and in the days of its

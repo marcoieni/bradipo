@@ -266,10 +266,8 @@
 "Ended by time away" = "আপনি সরে যাওয়ায় শেষ হয়েছে";
 "Long breaks counted from time away" = "সরে থাকার সময় থেকে ধরা দীর্ঘ বিরতি";
 "Clear History" = "ইতিহাস মুছুন";
-"Turn off the history and clear it?" = "ইতিহাস বন্ধ করে মুছে ফেলবেন?";
 "Clear all history?" = "সব ইতিহাস মুছে ফেলবেন?";
 "Every break in it will be deleted from this Mac." = "এর প্রতিটি বিরতি এই Mac থেকে মুছে ফেলা হবে।";
-"Turn Off" = "বন্ধ করুন";
 
 /* Other words that find a setting in a search of Settings */
 

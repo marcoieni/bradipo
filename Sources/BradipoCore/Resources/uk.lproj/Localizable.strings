@@ -266,10 +266,8 @@
 "Ended by time away" = "Закінчилися за вашої відсутності";
 "Long breaks counted from time away" = "Довгі перерви, зараховані за вашої відсутності";
 "Clear History" = "Очистити історію";
-"Turn off the history and clear it?" = "Вимкнути історію та очистити її?";
 "Clear all history?" = "Очистити всю історію?";
 "Every break in it will be deleted from this Mac." = "Усі перерви в ній буде видалено з цього Mac.";
-"Turn Off" = "Вимкнути";
 
 /* Other words that find a setting in a search of Settings */
 

@@ -266,10 +266,8 @@
 "Ended by time away" = "Beidzās prombūtnes dēļ";
 "Long breaks counted from time away" = "Prombūtnes, ieskaitītas kā garais pārtraukums";
 "Clear History" = "Notīrīt vēsturi";
-"Turn off the history and clear it?" = "Vai izslēgt vēsturi un notīrīt to?";
 "Clear all history?" = "Vai notīrīt visu vēsturi?";
 "Every break in it will be deleted from this Mac." = "Visi tajā esošie pārtraukumi tiks dzēsti no šī Mac datora.";
-"Turn Off" = "Izslēgt";
 
 /* Other words that find a setting in a search of Settings */
 

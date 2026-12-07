@@ -356,14 +356,10 @@
 "Long breaks counted from time away" = "Assenze contate come pausa lunga";
 /* The button that clears the history, also in the question that it asks first. */
 "Clear History" = "Cancella cronologia";
-/* Asked before Keep a history of breaks turns off, which clears the history. */
-"Turn off the history and clear it?" = "Disattivare e cancellare la cronologia?";
 /* Asked before Clear History clears the history. */
 "Clear all history?" = "Cancellare tutta la cronologia?";
-/* Under both questions. */
+/* Under that question. */
 "Every break in it will be deleted from this Mac." = "Tutte le pause che contiene verranno eliminate da questo Mac.";
-/* The button that turns the history off and clears it. */
-"Turn Off" = "Disattiva";
 
 
 /* Other words that find a setting in a search of Settings */

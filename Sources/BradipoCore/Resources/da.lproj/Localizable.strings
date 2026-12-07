@@ -266,10 +266,8 @@
 "Ended by time away" = "Sluttede, mens du var væk";
 "Long breaks counted from time away" = "Lange pauser i form af fravær";
 "Clear History" = "Ryd historik";
-"Turn off the history and clear it?" = "Vil du slå historikken fra og rydde den?";
 "Clear all history?" = "Vil du rydde al historik?";
 "Every break in it will be deleted from this Mac." = "Alle pauser i den slettes fra denne Mac.";
-"Turn Off" = "Slå fra";
 
 /* Other words that find a setting in a search of Settings */
 
