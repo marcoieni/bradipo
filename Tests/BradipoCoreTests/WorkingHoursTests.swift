@@ -278,7 +278,7 @@ private let nightShift = WorkingHours(start: 22 * 60, end: 6 * 60, days: .monday
     let british = Locale(identifier: "en_GB")
     // Saturday, after Friday's night.
     #expect(nightShift.dayWithoutBlocksText(on: 7, locale: british) == "Until 06:00")
-    // Sunday, after Saturday, a day off.
+    // Sunday, as no block starts on Saturday to go on into it.
     #expect(nightShift.dayWithoutBlocksText(on: 1, locale: british) == "Day off")
 }
 
@@ -336,10 +336,14 @@ private let nightShift = WorkingHours(start: 22 * 60, end: 6 * 60, days: .monday
 }
 
 @Test func overnightBlocksGoOnUntilTheLatestOfTheirEnds() {
-    // Friday from 20:00 to 5:00 and from 23:00 to 2:00. The block added last ends first.
-    let fridays = WorkingHours([6: [Block(start: 20 * 60, end: 5 * 60), Block(start: 23 * 60, end: 2 * 60)]])
+    // Friday from 23:00 to 2:00, from 20:00 to 5:00 and from 22:00 to 3:00. The block that ends latest is neither
+    // the first nor the last, so taking either of those would end the hours too early.
+    let fridays = WorkingHours([6: [
+        Block(start: 23 * 60, end: 2 * 60), Block(start: 20 * 60, end: 5 * 60), Block(start: 22 * 60, end: 3 * 60),
+    ]])
     #expect(fridays.endOfOvernightHours(on: 7) == 5 * 60)
     #expect(fridays.contains(moment("2026-12-05T04:59:00+01:00"), in: rome))
+    #expect(!fridays.contains(moment("2026-12-05T05:00:00+01:00"), in: rome))
 }
 
 @Test func saturdayNightGoesOnIntoSundayAcrossTheEndOfTheWeek() {
