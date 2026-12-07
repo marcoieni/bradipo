@@ -110,6 +110,8 @@
 
 "Settings" = "설정";
 "Search" = "검색";
+"No Results for “%@”" = "‘%@’에 대한 결과 없음";
+"Check the spelling or try a new search." = "맞춤법을 확인하거나 새로 검색해 보세요.";
 "Rhythm" = "휴식 주기";
 "Working Hours" = "근무 시간";
 "Break Screen" = "휴식 화면";

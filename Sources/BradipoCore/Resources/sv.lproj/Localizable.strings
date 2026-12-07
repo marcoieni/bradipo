@@ -110,6 +110,8 @@
 
 "Settings" = "Inställningar";
 "Search" = "Sök";
+"No Results for “%@”" = "Inga träffar för ”%@”";
+"Check the spelling or try a new search." = "Kontrollera stavningen eller försök med en ny sökning.";
 "Rhythm" = "Rytm";
 "Working Hours" = "Arbetstid";
 "Break Screen" = "Pausskärm";

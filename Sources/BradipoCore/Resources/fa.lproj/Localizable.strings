@@ -110,6 +110,8 @@
 
 "Settings" = "تنظیمات";
 "Search" = "جست‌وجو";
+"No Results for “%@”" = "نتیجه‌ای برای «%@» پیدا نشد";
+"Check the spelling or try a new search." = "املا را بررسی کنید یا جست‌وجوی دیگری را امتحان کنید.";
 "Rhythm" = "ریتم کار";
 "Working Hours" = "ساعت کاری";
 "Break Screen" = "نمای استراحت";

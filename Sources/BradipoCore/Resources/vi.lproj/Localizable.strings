@@ -110,6 +110,8 @@
 
 "Settings" = "Cài đặt";
 "Search" = "Tìm kiếm";
+"No Results for “%@”" = "Không có kết quả nào cho “%@”";
+"Check the spelling or try a new search." = "Kiểm tra chính tả hoặc thử một tìm kiếm mới.";
 "Rhythm" = "Nhịp làm việc";
 "Working Hours" = "Giờ làm việc";
 "Break Screen" = "Màn hình nghỉ";

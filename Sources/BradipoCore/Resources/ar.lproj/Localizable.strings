@@ -110,6 +110,8 @@
 
 "Settings" = "الإعدادات";
 "Search" = "بحث";
+"No Results for “%@”" = "لا توجد نتائج للبحث عن «%@»";
+"Check the spelling or try a new search." = "تحقق من التهجئة أو جرّب بحثًا جديدًا.";
 "Rhythm" = "الإيقاع";
 "Working Hours" = "ساعات العمل";
 "Break Screen" = "شاشة الاستراحة";

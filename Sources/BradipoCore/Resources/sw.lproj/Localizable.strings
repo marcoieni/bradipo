@@ -110,6 +110,8 @@
 
 "Settings" = "Mipangilio";
 "Search" = "Tafuta";
+"No Results for “%@”" = "Hakuna matokeo ya “%@”";
+"Check the spelling or try a new search." = "Angalia tahajia au jaribu utafutaji mpya.";
 "Rhythm" = "Kazi na mapumziko";
 "Working Hours" = "Saa za kazi";
 "Break Screen" = "Skrini ya mapumziko";

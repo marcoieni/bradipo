@@ -149,6 +149,9 @@
 
 "Settings" = "Impostazioni";
 "Search" = "Cerca";
+/* In place of the list when a search finds nothing: the words searched for, as typed, and under them what to try. */
+"No Results for “%@”" = "Nessun risultato per “%@”";
+"Check the spelling or try a new search." = "Verifica che non ci siano errori di battitura o esegui una nuova ricerca.";
 "Rhythm" = "Ritmo";
 "Working Hours" = "Orario di lavoro";
 "Break Screen" = "Schermata della pausa";

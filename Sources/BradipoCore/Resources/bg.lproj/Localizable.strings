@@ -110,6 +110,8 @@
 
 "Settings" = "Настройки";
 "Search" = "Търсене";
+"No Results for “%@”" = "Няма резултати за „%@“";
+"Check the spelling or try a new search." = "Проверете правописа или опитайте с друго търсене.";
 "Rhythm" = "Ритъм";
 "Working Hours" = "Работно време";
 "Break Screen" = "Екран за почивка";

@@ -110,6 +110,8 @@
 
 "Settings" = "Mga setting";
 "Search" = "Maghanap";
+"No Results for “%@”" = "Walang resulta para sa “%@”";
+"Check the spelling or try a new search." = "Suriin ang spelling o sumubok ng bagong paghahanap.";
 "Rhythm" = "Ritmo";
 "Working Hours" = "Oras ng trabaho";
 "Break Screen" = "Screen ng pahinga";

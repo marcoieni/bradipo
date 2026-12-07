@@ -110,6 +110,8 @@
 
 "Settings" = "Seaded";
 "Search" = "Otsi";
+"No Results for “%@”" = "Otsingule „%@“ tulemusi ei leitud";
+"Check the spelling or try a new search." = "Kontrolli õigekirja või proovi uut otsingut.";
 "Rhythm" = "Rütm";
 "Working Hours" = "Tööaeg";
 "Break Screen" = "Pausikuva";

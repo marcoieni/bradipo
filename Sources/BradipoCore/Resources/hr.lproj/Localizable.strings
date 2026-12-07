@@ -110,6 +110,8 @@
 
 "Settings" = "Postavke";
 "Search" = "Pretraži";
+"No Results for “%@”" = "Nema rezultata za „%@”";
+"Check the spelling or try a new search." = "Provjerite pravopis ili pokušajte s novom pretragom.";
 "Rhythm" = "Ritam";
 "Working Hours" = "Radno vrijeme";
 "Break Screen" = "Zaslon stanke";

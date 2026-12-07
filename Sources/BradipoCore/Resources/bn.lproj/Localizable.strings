@@ -110,6 +110,8 @@
 
 "Settings" = "সেটিংস";
 "Search" = "খুঁজুন";
+"No Results for “%@”" = "“%@”-এর জন্য কোনো ফলাফল নেই";
+"Check the spelling or try a new search." = "বানান যাচাই করুন বা নতুন করে খুঁজুন।";
 "Rhythm" = "বিরতির ছন্দ";
 "Working Hours" = "কাজের সময়সূচি";
 "Break Screen" = "বিরতির পর্দা";

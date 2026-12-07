@@ -110,6 +110,8 @@
 
 "Settings" = "सेटिंग";
 "Search" = "खोजें";
+"No Results for “%@”" = "“%@” के लिए कोई परिणाम नहीं";
+"Check the spelling or try a new search." = "वर्तनी जाँचें या नई खोज करें।";
 "Rhythm" = "लय";
 "Working Hours" = "काम का समय";
 "Break Screen" = "ब्रेक स्क्रीन";

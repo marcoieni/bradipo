@@ -150,6 +150,9 @@
 
 "Settings" = "Settings";
 "Search" = "Search";
+/* In place of the list when a search finds nothing: the words searched for, as typed, and under them what to try. */
+"No Results for “%@”" = "No Results for “%@”";
+"Check the spelling or try a new search." = "Check the spelling or try a new search.";
 "Rhythm" = "Rhythm";
 "Working Hours" = "Working Hours";
 "Break Screen" = "Break Screen";

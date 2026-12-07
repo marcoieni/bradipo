@@ -110,6 +110,8 @@
 
 "Settings" = "Iestatījumi";
 "Search" = "Meklēt";
+"No Results for “%@”" = "Vaicājumam “%@” nav rezultātu";
+"Check the spelling or try a new search." = "Pārbaudiet pareizrakstību vai mēģiniet meklēt ko citu.";
 "Rhythm" = "Ritms";
 "Working Hours" = "Darba laiks";
 "Break Screen" = "Pārtraukuma ekrāns";
