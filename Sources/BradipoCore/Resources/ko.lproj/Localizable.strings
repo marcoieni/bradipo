@@ -134,11 +134,13 @@
 "Remind only during working hours" = "근무 시간에만 알림";
 "Outside them, no break comes due, and the countdown waits at its full length." = "근무 시간 외에는 휴식이 시작되지 않으며 타이머는 처음 설정한 시간으로 대기합니다.";
 "Days and hours" = "요일 및 시간";
+"Preview a break" = "휴식 미리 보기";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "짧은 휴식처럼 테두리의 빛과 배너를 표시합니다. 휴식으로 계산되지 않습니다.";
 "Show the break banner" = "휴식 배너 표시";
 "Without it, a break shows only the border glow." = "끄면 휴식 중에 화면 테두리만 빛납니다.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "테두리 밝기가 0%이므로 배너가 없으면 휴식 중에 아무것도 표시되지 않습니다.";
 "Banner size and position" = "배너 크기 및 위치";
-"Drag the banner during a break to move or resize it." = "휴식 중에 배너를 드래그하여 위치나 크기를 변경하세요.";
+"Drag the banner during a break or a preview to move or resize it." = "휴식 또는 미리 보기 중에 배너를 드래그하여 위치나 크기를 변경하세요.";
 "Short break phrases" = "짧은 휴식 문구";
 "One per line. Each short break shows one of them at random in the banner." = "한 줄에 하나씩 입력하세요. 짧은 휴식마다 임의의 문구 하나가 배너에 표시됩니다.";
 "Long break phrases" = "긴 휴식 문구";
@@ -216,6 +218,8 @@
 "Lasts 24 hours." = "24시간 동안 지속됩니다.";
 "Ends the next day." = "다음 날 끝납니다.";
 "Until %@" = "%@까지";
+"Preview" = "미리 보기";
+"End Preview" = "미리 보기 종료";
 "Reset on All Displays" = "모든 디스플레이에서 재설정";
 "Restore Default Phrases" = "기본 문구 복원";
 "%@, restore the defaults" = "%@, 기본값 복원";
@@ -270,6 +274,9 @@
 "Time" = "시간";
 "Weekdays" = "평일";
 "Weekends" = "주말";
+"Test" = "테스트";
+"Try" = "체험";
+"Demo" = "데모";
 "Banner text" = "배너 텍스트";
 "Message" = "메시지";
 "Suggestions" = "제안";

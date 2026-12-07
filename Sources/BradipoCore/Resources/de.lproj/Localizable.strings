@@ -134,11 +134,13 @@
 "Remind only during working hours" = "Nur während der Arbeitszeit erinnern";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Außerhalb der Arbeitszeit sind keine Pausen fällig. Der Timer wartet mit der vollen Intervalldauer.";
 "Days and hours" = "Tage und Uhrzeiten";
+"Preview a break" = "Vorschau einer Pause";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Zeigt den leuchtenden Rand und das Banner wie eine kurze Pause. Zählt nicht als Pause.";
 "Show the break banner" = "Pausenbanner anzeigen";
 "Without it, a break shows only the border glow." = "Ohne Banner leuchtet während der Pause nur der Bildschirmrand.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Die Leuchtstärke des Rands steht auf 0 %, daher zeigt eine Pause ohne Banner nichts an.";
 "Banner size and position" = "Bannergröße und -position";
-"Drag the banner during a break to move or resize it." = "Das Banner während einer Pause ziehen, um es zu verschieben oder seine Größe zu ändern.";
+"Drag the banner during a break or a preview to move or resize it." = "Das Banner während einer Pause oder einer Vorschau ziehen, um es zu verschieben oder seine Größe zu ändern.";
 "Short break phrases" = "Sprüche für kurze Pausen";
 "One per line. Each short break shows one of them at random in the banner." = "Ein Spruch pro Zeile. Bei jeder kurzen Pause erscheint ein zufälliger Spruch im Banner.";
 "Long break phrases" = "Sprüche für lange Pausen";
@@ -216,6 +218,8 @@
 "Lasts 24 hours." = "Dauert 24 Stunden.";
 "Ends the next day." = "Endet am nächsten Tag.";
 "Until %@" = "Bis %@";
+"Preview" = "Vorschau";
+"End Preview" = "Vorschau beenden";
 "Reset on All Displays" = "Auf allen Displays zurücksetzen";
 "Restore Default Phrases" = "Originalsprüche wiederherstellen";
 "%@, restore the defaults" = "%@, Standardwerte wiederherstellen";
@@ -270,6 +274,9 @@
 "Time" = "Uhrzeit";
 "Weekdays" = "Wochentage";
 "Weekends" = "Wochenenden";
+"Test" = "Testen";
+"Try" = "Ausprobieren";
+"Demo" = "Demo";
 "Banner text" = "Bannertext";
 "Message" = "Nachricht";
 "Suggestions" = "Vorschläge";

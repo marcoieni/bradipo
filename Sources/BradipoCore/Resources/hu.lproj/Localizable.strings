@@ -134,11 +134,13 @@
 "Remind only during working hours" = "Emlékeztetés csak munkaidőben";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Munkaidőn kívül nincs esedékes szünet, a visszaszámláló a teljes időtartamon várakozik.";
 "Days and hours" = "Napok és órák";
+"Preview a break" = "Szünet előnézete";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Úgy jeleníti meg a szegélyfényt és a sávot, ahogy egy rövid szünet. Nem számít szünetnek.";
 "Show the break banner" = "Szünetjelző sáv megjelenítése";
 "Without it, a break shows only the border glow." = "Enélkül a szünetet csak a képernyő szélének fénye jelzi.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "A szegélyfény 0%-on áll, így szünetjelző sáv nélkül a szünet alatt semmi sem látszik.";
 "Banner size and position" = "A sáv mérete és helyzete";
-"Drag the banner during a break to move or resize it." = "A sáv húzással mozgatható vagy méretezhető a szünet alatt.";
+"Drag the banner during a break or a preview to move or resize it." = "A sáv húzással mozgatható vagy méretezhető a szünet vagy az előnézet alatt.";
 "Short break phrases" = "Rövid szünetek üzenetei";
 "One per line. Each short break shows one of them at random in the banner." = "Soronként egy üzenet. Minden rövid szünetben egy véletlenszerűen kiválasztott üzenet jelenik meg a sávban.";
 "Long break phrases" = "Hosszú szünetek üzenetei";
@@ -216,6 +218,8 @@
 "Lasts 24 hours." = "24 órán át tart.";
 "Ends the next day." = "Másnap ér véget.";
 "Until %@" = "%@-ig";
+"Preview" = "Előnézet";
+"End Preview" = "Előnézet befejezése";
 "Reset on All Displays" = "Visszaállítás minden kijelzőn";
 "Restore Default Phrases" = "Alapértelmezett üzenetek visszaállítása";
 "%@, restore the defaults" = "%@, alapértékek visszaállítása";
@@ -270,6 +274,9 @@
 "Time" = "Idő";
 "Weekdays" = "Hétköznapok";
 "Weekends" = "Hétvégék";
+"Test" = "Teszt";
+"Try" = "Kipróbálás";
+"Demo" = "Bemutató";
 "Banner text" = "Sáv szövege";
 "Message" = "Üzenet";
 "Suggestions" = "Javaslatok";

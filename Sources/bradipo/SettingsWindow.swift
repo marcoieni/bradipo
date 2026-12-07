@@ -22,8 +22,11 @@ struct SettingsHost {
 final class SettingsWindow: NSWindow {
     /// AppKit saves the window's frame in the app's defaults under this name, as `NSWindow Frame Settings`.
     static let frameName: NSWindow.FrameAutosaveName = "Settings"
+    /// Where a preview of a break shows, which closing the window ends.
+    private let overlay: BreakOverlay
 
     init(host: SettingsHost) {
+        overlay = host.overlay
         super.init(contentRect: .zero, styleMask: [.titled, .closable, .resizable, .fullSizeContentView],
                    backing: .buffered, defer: true)
         isReleasedWhenClosed = false
@@ -57,7 +60,8 @@ final class SettingsWindow: NSWindow {
 
     /// A field still being edited saves what it shows, as when the keyboard leaves it. Otherwise the edit
     /// would stay open in the hidden window and be saved only when Settings opens again. The Colors panel closes
-    /// too, which would otherwise stay on screen by itself and pass for a window in use.
+    /// too, which would otherwise stay on screen by itself and pass for a window in use. A preview of a break ends,
+    /// whichever section shows: with the banner off, nothing would be left on screen to end it from.
     ///
     /// The undo steps go as well. The window lasts as long as the app, and so would they: a ⌘Z in the search field
     /// days later would put back phrases that were replaced by the original ones before, or apply old typing to
@@ -66,6 +70,7 @@ final class SettingsWindow: NSWindow {
         makeFirstResponder(nil)
         undoManager?.removeAllActions()
         NSColorPanel.closeIfCreated()
+        overlay.endBreakPreview()
         super.close()
     }
 }

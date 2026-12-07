@@ -134,11 +134,13 @@
 "Remind only during working hours" = "勤務時間内のみ通知";
 "Outside them, no break comes due, and the countdown waits at its full length." = "勤務時間外は休憩が入らず、タイマーは作業時間の初期値で待機します。";
 "Days and hours" = "曜日と時間帯";
+"Preview a break" = "休憩をプレビュー";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "短い休憩と同じように画面の縁の光とバナーを表示します。休憩としては数えられません。";
 "Show the break banner" = "休憩バナーを表示";
 "Without it, a break shows only the border glow." = "オフにすると、休憩中は画面の縁だけが光ります。";
 "The border glow is at 0%, so without the banner a break shows nothing." = "画面の縁の光が0%のため、バナーがないと休憩中に何も表示されません。";
 "Banner size and position" = "バナーのサイズと位置";
-"Drag the banner during a break to move or resize it." = "休憩中にバナーをドラッグすると位置やサイズを変更できます。";
+"Drag the banner during a break or a preview to move or resize it." = "休憩中またはプレビュー中にバナーをドラッグすると位置やサイズを変更できます。";
 "Short break phrases" = "短い休憩のメッセージ";
 "One per line. Each short break shows one of them at random in the banner." = "1行に1つ入力してください。短い休憩のたびに、いずれかがランダムにバナーに表示されます。";
 "Long break phrases" = "長い休憩のメッセージ";
@@ -216,6 +218,8 @@
 "Lasts 24 hours." = "24時間の時間帯です。";
 "Ends the next day." = "終了は翌日です。";
 "Until %@" = "%@まで";
+"Preview" = "プレビュー";
+"End Preview" = "プレビューを終了";
 "Reset on All Displays" = "すべてのディスプレイでリセット";
 "Restore Default Phrases" = "デフォルトのメッセージに戻す";
 "%@, restore the defaults" = "%@、デフォルトに戻す";
@@ -270,6 +274,9 @@
 "Time" = "時刻";
 "Weekdays" = "平日";
 "Weekends" = "週末";
+"Test" = "テスト";
+"Try" = "試す";
+"Demo" = "デモ";
 "Banner text" = "バナーのテキスト";
 "Message" = "メッセージ";
 "Suggestions" = "提案";

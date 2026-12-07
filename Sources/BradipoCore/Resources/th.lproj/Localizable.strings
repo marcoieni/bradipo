@@ -134,11 +134,13 @@
 "Remind only during working hours" = "เตือนเฉพาะในเวลาทำงาน";
 "Outside them, no break comes due, and the countdown waits at its full length." = "นอกเวลาทำงานจะไม่มีการเตือนให้พัก และตัวจับเวลาจะรอที่ระยะเวลาเต็ม";
 "Days and hours" = "วันและเวลา";
+"Preview a break" = "ดูตัวอย่างการพัก";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "แสดงแสงที่ขอบหน้าจอและแบนเนอร์เหมือนการพักสั้น โดยไม่นับเป็นการพัก";
 "Show the break banner" = "แสดงแบนเนอร์พัก";
 "Without it, a break shows only the border glow." = "เมื่อปิด จะแสดงเพียงแสงเรืองที่ขอบหน้าจอขณะพัก";
 "The border glow is at 0%, so without the banner a break shows nothing." = "แสงที่ขอบหน้าจออยู่ที่ 0% ดังนั้นหากไม่มีแบนเนอร์ จะไม่มีอะไรแสดงขณะพัก";
 "Banner size and position" = "ขนาดและตำแหน่งแบนเนอร์";
-"Drag the banner during a break to move or resize it." = "ลากแบนเนอร์ขณะพักเพื่อย้ายหรือปรับขนาด";
+"Drag the banner during a break or a preview to move or resize it." = "ลากแบนเนอร์ขณะพักหรือขณะดูตัวอย่างเพื่อย้ายหรือปรับขนาด";
 "Short break phrases" = "ข้อความสำหรับการพักสั้น";
 "One per line. Each short break shows one of them at random in the banner." = "ใส่บรรทัดละหนึ่งข้อความ แบนเนอร์จะสุ่มแสดงหนึ่งข้อความทุกครั้งที่พักสั้น";
 "Long break phrases" = "ข้อความสำหรับการพักยาว";
@@ -216,6 +218,8 @@
 "Lasts 24 hours." = "ระยะเวลา 24 ชั่วโมง";
 "Ends the next day." = "สิ้นสุดในวันถัดไป";
 "Until %@" = "จนถึงเวลา %@";
+"Preview" = "ดูตัวอย่าง";
+"End Preview" = "จบการดูตัวอย่าง";
 "Reset on All Displays" = "รีเซ็ตบนจอภาพทุกจอ";
 "Restore Default Phrases" = "คืนข้อความเริ่มต้น";
 "%@, restore the defaults" = "%@ คืนค่าเริ่มต้น";
@@ -270,6 +274,9 @@
 "Time" = "เวลา";
 "Weekdays" = "วันธรรมดา";
 "Weekends" = "วันสุดสัปดาห์";
+"Test" = "ทดสอบ";
+"Try" = "ลองดู";
+"Demo" = "สาธิต";
 "Banner text" = "ข้อความแบนเนอร์";
 "Message" = "ข้อความ";
 "Suggestions" = "คำแนะนำ";

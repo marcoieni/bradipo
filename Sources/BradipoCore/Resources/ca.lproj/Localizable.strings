@@ -134,11 +134,13 @@
 "Remind only during working hours" = "Recorda les pauses només en horari laboral";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Fora d’aquest horari no toca cap pausa i el compte enrere espera amb tot l’interval disponible.";
 "Days and hours" = "Dies i hores";
+"Preview a break" = "Previsualitza una pausa";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Mostra la vora il·luminada i el bàner com ho faria una pausa curta. No compta com a pausa.";
 "Show the break banner" = "Mostra el bàner de pausa";
 "Without it, a break shows only the border glow." = "Sense el bàner, durant la pausa només s’il·lumina la vora de la pantalla.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "La vora il·luminada és al 0 %, així que sense el bàner una pausa no mostra res.";
 "Banner size and position" = "Mida i posició del bàner";
-"Drag the banner during a break to move or resize it." = "Arrossega el bàner durant una pausa per moure’l o canviar-ne la mida.";
+"Drag the banner during a break or a preview to move or resize it." = "Arrossega el bàner durant una pausa o una previsualització per moure’l o canviar-ne la mida.";
 "Short break phrases" = "Frases per a pauses curtes";
 "One per line. Each short break shows one of them at random in the banner." = "Una per línia. A cada pausa curta el bàner en mostra una a l’atzar.";
 "Long break phrases" = "Frases per a pauses llargues";
@@ -216,6 +218,8 @@
 "Lasts 24 hours." = "Dura 24 hores.";
 "Ends the next day." = "Acaba l’endemà.";
 "Until %@" = "Fins a %@";
+"Preview" = "Previsualitza";
+"End Preview" = "Acaba la previsualització";
 "Reset on All Displays" = "Restableix en totes les pantalles";
 "Restore Default Phrases" = "Recupera les frases per omissió";
 "%@, restore the defaults" = "%@, recupera els valors per omissió";
@@ -270,6 +274,9 @@
 "Time" = "Hora";
 "Weekdays" = "Dies feiners";
 "Weekends" = "Caps de setmana";
+"Test" = "Prova";
+"Try" = "Provar";
+"Demo" = "Demo";
 "Banner text" = "Text del bàner";
 "Message" = "Missatge";
 "Suggestions" = "Suggeriments";

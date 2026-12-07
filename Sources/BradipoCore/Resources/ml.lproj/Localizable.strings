@@ -134,11 +134,13 @@
 "Remind only during working hours" = "ജോലിസമയത്ത് മാത്രം ഓർമ്മപ്പെടുത്തുക";
 "Outside them, no break comes due, and the countdown waits at its full length." = "മറ്റു സമയങ്ങളിൽ ഇടവേളകൾ തുടങ്ങില്ല. ടൈമർ മുഴുവൻ സമയവും ബാക്കിയുള്ള നിലയിൽ കാത്തിരിക്കും.";
 "Days and hours" = "ദിവസങ്ങളും സമയവും";
+"Preview a break" = "ഇടവേളയുടെ പ്രിവ്യൂ";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "ചെറിയ ഇടവേളയിലെപ്പോലെ അരികിലെ തിളക്കവും ബാനറും കാണിക്കും. ഇത് ഇടവേളയായി കണക്കാക്കില്ല.";
 "Show the break banner" = "ഇടവേളാ ബാനർ കാണിക്കുക";
 "Without it, a break shows only the border glow." = "ഇത് ഓഫാക്കിയാൽ ഇടവേളയിൽ അരികിലെ തിളക്കം മാത്രം കാണും.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "അരികിലെ തിളക്കം 0% ആണ്, അതിനാൽ ബാനർ ഇല്ലെങ്കിൽ ഇടവേളയിൽ ഒന്നും കാണില്ല.";
 "Banner size and position" = "ബാനറിന്റെ വലുപ്പവും സ്ഥാനവും";
-"Drag the banner during a break to move or resize it." = "ഇടവേളയിൽ ബാനർ വലിച്ച് അതിന്റെ സ്ഥാനമോ വലുപ്പമോ മാറ്റാം.";
+"Drag the banner during a break or a preview to move or resize it." = "ഇടവേളയിലോ പ്രിവ്യൂവിലോ ബാനർ വലിച്ച് അതിന്റെ സ്ഥാനമോ വലുപ്പമോ മാറ്റാം.";
 "Short break phrases" = "ചെറിയ ഇടവേളയിലെ വാക്യങ്ങൾ";
 "One per line. Each short break shows one of them at random in the banner." = "ഓരോ വരിയിലും ഒരു വാക്യം എഴുതുക. ഓരോ ചെറിയ ഇടവേളയിലും ഇവയിൽ ഏതെങ്കിലും ഒന്ന് ബാനറിൽ കാണിക്കും.";
 "Long break phrases" = "നീണ്ട ഇടവേളയിലെ വാക്യങ്ങൾ";
@@ -216,6 +218,8 @@
 "Lasts 24 hours." = "24 മണിക്കൂർ നീളും.";
 "Ends the next day." = "അടുത്ത ദിവസം അവസാനിക്കും.";
 "Until %@" = "%@ വരെ";
+"Preview" = "പ്രിവ്യൂ";
+"End Preview" = "പ്രിവ്യൂ അവസാനിപ്പിക്കുക";
 "Reset on All Displays" = "എല്ലാ ഡിസ്പ്ലേകളിലും പഴയ നിലയിലാക്കുക";
 "Restore Default Phrases" = "സ്ഥിര വാക്യങ്ങൾ പുനഃസ്ഥാപിക്കുക";
 "%@, restore the defaults" = "%@, സ്ഥിരമൂല്യങ്ങൾ പുനഃസ്ഥാപിക്കുക";
@@ -270,6 +274,9 @@
 "Time" = "സമയം";
 "Weekdays" = "പ്രവൃത്തിദിനങ്ങൾ";
 "Weekends" = "വാരാന്ത്യങ്ങൾ";
+"Test" = "പരീക്ഷണം";
+"Try" = "പരീക്ഷിക്കുക";
+"Demo" = "ഡെമോ";
 "Banner text" = "ബാനറിലെ എഴുത്ത്";
 "Message" = "സന്ദേശം";
 "Suggestions" = "നിർദേശങ്ങൾ";

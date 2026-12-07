@@ -32,6 +32,8 @@ struct SettingRow: View {
             SavedToggle(setting: setting, key: DefaultsKey.workingHoursOnly, apply: host.apply)
         case .workingHours:
             DependentRow(on: DefaultsKey.workingHoursOnly) { WorkingWeek(apply: host.apply) }
+        case .previewBreak:
+            PreviewBreak(overlay: host.overlay)
         case .showBanner:
             // The glow's slider sets the overlay's intensity as it moves, so the detail follows it.
             SavedToggle(setting: setting, key: DefaultsKey.showBreakBanner,
@@ -1119,6 +1121,30 @@ private struct TimeOfDayPicker: NSViewRepresentable {
         @objc func dateChanged(_ picker: NSDatePicker) {
             let time = TimeOfDayPicker.calendar.dateComponents([.hour, .minute], from: picker.dateValue)
             parent.minutes = (time.hour ?? 0) * 60 + (time.minute ?? 0)
+        }
+    }
+}
+
+/// Shows a preview of a break, and ends the preview on screen. A break on screen already shows what a preview would,
+/// and takes its place, so the button waits for it to end.
+///
+/// Going to another section, as a search can, leaves the preview on screen, unlike the glow's preview, so that its
+/// banner shows what a change there does, such as to the snooze length. Closing Settings ends it, which the window
+/// does whatever section it shows: with the banner off, nothing would be left on screen to end it from. The banner
+/// floats above the window, so dragging it into place, which much of a preview is for, doesn't need the window gone.
+private struct PreviewBreak: View {
+    let overlay: BreakOverlay
+
+    var body: some View {
+        let breakScreen = overlay.breakScreen
+        LabeledContent {
+            Button(breakScreen.showing == .preview ? String(bradipo: "End Preview") : String(bradipo: "Preview")) {
+                if breakScreen.showing == .preview { overlay.endBreakPreview() } else { overlay.startBreakPreview() }
+            }
+            .takesSearchFocus()
+            .disabled(breakScreen.showing == .break)
+        } label: {
+            RowLabel(.previewBreak)
         }
     }
 }

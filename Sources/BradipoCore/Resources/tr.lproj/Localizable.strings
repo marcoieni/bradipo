@@ -134,11 +134,13 @@
 "Remind only during working hours" = "Yalnızca çalışma saatlerinde anımsat";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Bu saatler dışında mola zamanı gelmez ve sayaç tam süresinde bekler.";
 "Days and hours" = "Günler ve saatler";
+"Preview a break" = "Molayı önizle";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Kenar parıltısını ve başlığı kısa bir molada olduğu gibi gösterir. Mola olarak sayılmaz.";
 "Show the break banner" = "Mola başlığını göster";
 "Without it, a break shows only the border glow." = "Kapalıyken molalarda yalnızca ekran kenarları parlar.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Kenar parıltısı %0 düzeyinde, bu yüzden başlık olmadan molada hiçbir şey görünmez.";
 "Banner size and position" = "Başlık boyutu ve konumu";
-"Drag the banner during a break to move or resize it." = "Taşımak veya boyutunu değiştirmek için mola sırasında başlığı sürükleyin.";
+"Drag the banner during a break or a preview to move or resize it." = "Taşımak veya boyutunu değiştirmek için mola ya da önizleme sırasında başlığı sürükleyin.";
 "Short break phrases" = "Kısa mola iletileri";
 "One per line. Each short break shows one of them at random in the banner." = "Her satıra bir ileti yazın. Her kısa molada başlıkta bunlardan biri rastgele gösterilir.";
 "Long break phrases" = "Uzun mola iletileri";
@@ -216,6 +218,8 @@
 "Lasts 24 hours." = "24 saat sürer.";
 "Ends the next day." = "Ertesi gün biter.";
 "Until %@" = "%@ saatine kadar";
+"Preview" = "Önizle";
+"End Preview" = "Önizlemeyi Bitir";
 "Reset on All Displays" = "Tüm ekranlarda sıfırla";
 "Restore Default Phrases" = "Saptanmış İletileri Geri Yükle";
 "%@, restore the defaults" = "%@, saptanmışları geri yükle";
@@ -270,6 +274,9 @@
 "Time" = "Zaman";
 "Weekdays" = "Hafta içi";
 "Weekends" = "Hafta sonu";
+"Test" = "Test";
+"Try" = "Dene";
+"Demo" = "Demo";
 "Banner text" = "Başlık metni";
 "Message" = "İleti";
 "Suggestions" = "Öneriler";
