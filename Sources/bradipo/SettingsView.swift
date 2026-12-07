@@ -51,8 +51,11 @@ struct SettingsView: View {
                             ContentUnavailableView.search(text: navigation.query).environment(\.locale, .interface)
                         }
                     }
-                    // The arrow keys move the selection from the search field, which doesn't scroll the list.
-                    .onChange(of: navigation.selection) { list.scrollTo(navigation.selection) }
+                    // The arrow keys move the selection from the search field, which doesn't scroll the list. It
+                    // scrolls to the row selected, which after a link to a setting is the setting's section.
+                    .onChange(of: navigation.selection) {
+                        if let row = navigation.selectedRow { list.scrollTo(row) }
+                    }
                     // Tab into the list chooses the result that typing selected, and leaves the keyboard there.
                     .focused($listHasKeyboard)
                     // Return in the list uses the selected result, as it does in the search field.

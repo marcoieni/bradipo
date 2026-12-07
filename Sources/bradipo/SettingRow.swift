@@ -263,6 +263,9 @@ private struct RowLabel: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .buttonStyle(.link)
+                // Voice Control can also use the name of what it shows, which is shorter to say. That setting is in
+                // another section, so the two are never on screen together.
+                .accessibilityInputLabels([Text(verbatim: link.words), Text(verbatim: link.place.title())])
                 // It leads to what turns the row on, so it works while the row is greyed out.
                 .environment(\.isEnabled, true)
             } else if let detail {

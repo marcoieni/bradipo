@@ -77,7 +77,9 @@ public struct SettingsNavigation: Sendable {
     }
 
     /// For Return, and for a click on the row that typing already selected: chooses the selection and says so,
-    /// unless a search that found nothing left it unlisted.
+    /// unless the sidebar doesn't list it, as after a search that found nothing, or after a link to a setting, which
+    /// leaves the setting's section selected. Choosing that section instead would end the setting's mark in the form
+    /// early.
     @discardableResult
     public mutating func chooseSelection() -> Bool {
         guard places.contains(selection) else { return false }
