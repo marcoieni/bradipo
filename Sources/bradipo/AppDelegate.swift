@@ -466,8 +466,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .outsideWorkingHours: .init(name: "moon.fill", size: 9)
         // A break that a call or an app in front holds would otherwise look like any other moment, and with the sloth
         // there isn't even a 0:00: an app that keeps the microphone on, such as dictation, could hold breaks for hours
-        // unseen. At the text's size the hourglass would be taller than the pause symbol and cover the digits.
-        case .meeting, .appInFront: .init(name: "hourglass", size: 12)
+        // unseen. Its sand is all in the bottom half, as the time is up. At the text's size the hourglass would be no
+        // wider than the pause symbol, but most of a point taller.
+        case .meeting, .appInFront: .init(name: "hourglass.bottomhalf.filled", size: 12)
         case .unavailable, nil: nil
         }
         // `menuBarCountdown` already always shows the countdown without the sloth. Checking here too keeps the button
