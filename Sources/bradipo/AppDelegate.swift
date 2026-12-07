@@ -48,10 +48,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// outside working hours. It's a subview because AppKit places an `.imageOverlaps` button image without the status
     /// item's padding, so it lands left of the digits, and a wide image shifts the digits instead.
     private let stateSymbol = ClickThroughImageView()
-    /// The countdown's digits behind the state symbol, dimmed, over the title, which is left invisible to keep the
-    /// button's width and the digits' place. They're a template image, as the sloth is, because macOS tints that to
-    /// match the menu bar. A title in a dimmed label color doesn't follow the menu bar: on a dark one, it comes out
-    /// dark grey.
+    /// The countdown's digits behind the state symbol, dimmed, drawn where the button draws its title, which is left
+    /// invisible to keep the button's width and the digits' place. They're a template image, as the sloth is, because
+    /// macOS tints that to match the menu bar. A title in a dimmed color doesn't follow the menu bar:
+    /// `tertiaryLabelColor` comes out dark grey on a dark one, and `labelColor` with less alpha stays bright on a
+    /// display that isn't active, brighter than the running countdown there.
     private let dimmedCountdown = ClickThroughImageView()
     /// How much of the countdown or the sloth shows behind the state symbol.
     private static let dimmedOpacity: CGFloat = 0.3
@@ -158,6 +159,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 view.setAccessibilityElement(false)
                 view.isHidden = true
                 button.addSubview(view)
+            }
+            // Where the button draws its title depends on where it sits in the status item's window, not only on its
+            // bounds. The window takes its size on the menu bar only as it first shows, after a launch straight into
+            // a pause has already drawn the dimmed digits.
+            NotificationCenter.default.addObserver(forName: NSWindow.didResizeNotification, object: button.window,
+                                                   queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    if self?.dimmedCountdown.isHidden == false { self?.drawDimmedCountdown() }
+                }
             }
             // A link that launches bradipo skips the peek, so that what it asks for shows at once. The peek ends by
             // making way for the countdown, which is sure to be there only if it always shows: what could put the
@@ -519,17 +529,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 button.imagePosition = .noImage
                 button.title = time
                 if face.symbol != nil {
-                    // Only the alpha of a template image counts. The colon would show through the symbol, such as
-                    // between the pause symbol's bars. The digits follow the menu bar's appearance as it changes,
-                    // without being set again.
-                    let title = button.attributedTitle
-                    let digits = title.withForegroundColor(.black.withAlphaComponent(Self.dimmedOpacity))
-                    let colon = (time as NSString).range(of: ":")
-                    digits.addAttribute(.foregroundColor, value: NSColor.clear, range: colon)
-                    // Drawn in the rect where the button draws its title, the digits land where the title's would.
-                    dimmedCountdown.frame = button.cell?.titleRect(forBounds: button.bounds) ?? button.bounds
-                    dimmedCountdown.image = .template(of: digits, size: dimmedCountdown.frame.size)
-                    button.attributedTitle = title.withForegroundColor(.clear)
+                    button.attributedTitle = button.attributedTitle.withForegroundColor(.clear)
+                    dimmedCountdown.frame = button.bounds
+                    drawDimmedCountdown()
                 }
                 // The title is monospaced, so in m:ss the colon sits half a character left of center.
                 let halfCharacter = button.attributedTitle.size().width / CGFloat(time.count) / 2
@@ -551,6 +553,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if look.accessibilityLabel != shown?.accessibilityLabel {
             button.setAccessibilityLabel(look.accessibilityLabel)
         }
+    }
+
+    /// Draws the button's title, which is invisible, into the dimmed digits, in the rect where the button draws it.
+    /// The digits' view covers the button, so it sits on whole points, as the button does, and the digits are drawn
+    /// the way the title is, even where its rect is half a point off. A view placed at that rect would be left for a
+    /// 1× display to resample.
+    private func drawDimmedCountdown() {
+        guard let button = statusItem.button else { return }
+        // The digits are black because only the alpha of a template image counts. The colon would show through the
+        // symbol, such as between the pause symbol's bars. The digits follow the menu bar's appearance as it changes,
+        // without being drawn again.
+        let digits = button.attributedTitle.withForegroundColor(.black.withAlphaComponent(Self.dimmedOpacity))
+        digits.addAttribute(.foregroundColor, value: NSColor.clear, range: (button.title as NSString).range(of: ":"))
+        let titleRect = button.cell?.titleRect(forBounds: button.bounds) ?? button.bounds
+        dimmedCountdown.image = .template(of: digits, in: titleRect, size: button.bounds.size)
     }
 
     /// The banner never takes VoiceOver's focus and the sounds are off by default, so this is how VoiceOver tells
@@ -929,10 +946,11 @@ private extension NSImage {
         return icon
     }
 
-    /// `text` drawn in a template image of `size`, from its top, as a button draws its title in its title rect.
-    static func template(of text: NSAttributedString, size: NSSize) -> NSImage {
-        let image = NSImage(size: size, flipped: false) { bounds in
-            text.draw(in: bounds)
+    /// `text` drawn in a template image of `size`, from the top of `rect`, as a button draws its title in its title
+    /// rect. The image is flipped, as a button is, so `rect` can be a rect on the button.
+    static func template(of text: NSAttributedString, in rect: NSRect, size: NSSize) -> NSImage {
+        let image = NSImage(size: size, flipped: true) { _ in
+            text.draw(in: rect)
             return true
         }
         image.isTemplate = true
