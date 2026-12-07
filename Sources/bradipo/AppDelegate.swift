@@ -337,7 +337,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             .target = self
         menu.addItem(.separator())
         let quit = menu.addItem(withTitle: String(bradipo: "Quit bradipo"),
-                                action: #selector(NSApplication.terminate(_:)), keyEquivalent: "")
+                                action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         quit.target = NSApp
     }
 
@@ -995,6 +995,7 @@ private extension NSMenu {
         for (title, action, key) in [
             ("Close", #selector(NSWindow.performClose(_:)), "w"),
             (String(bradipo: "Search"), #selector(SettingsWindow.searchSettings(_:)), "f"),
+            (String(bradipo: "Quit bradipo"), #selector(SettingsWindow.quit(_:)), "q"),
             ("Undo", Selector(("undo:")), "z"),
             ("Redo", Selector(("redo:")), "Z"),
             ("Cut", #selector(NSText.cut(_:)), "x"),
