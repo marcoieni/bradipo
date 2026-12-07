@@ -277,7 +277,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     }
 
     /// Makes the list for the timer the one the chevron and the item's submenu open: the pause lengths, or during a
-    /// break the other lengths to snooze it for, as the banner's arrow lists. A list that's open stays until it closes:
+    /// break the lengths to snooze it for, as the banner's arrow lists. A list that's open stays until it closes:
     /// a pause chosen from it during a break snoozes the break first, and a snooze length chosen once the break is over
     /// beeps.
     ///

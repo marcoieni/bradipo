@@ -2,7 +2,7 @@
 
 Other apps can run the actions in bradipo's menu by opening a `bradipo://` link. That way you can give them keyboard shortcuts in Raycast or Shortcuts, or run them from a script. If bradipo isn't running, the link opens it first.
 
-With the menu open, press **⌘P** to pause or resume reminders, **⌘R** to restart the timer, and **⌘-** or **⌘+** to take a minute from the countdown or add one. Click the down chevron beside the pause or play button to choose or change when a pause ends. During a break, a snooze button takes the pause button's place, so **⌘P** snoozes the break, and the chevron lists other lengths to snooze it for. With the keyboard, highlight the countdown row and open its submenu with the Right Arrow (Left Arrow in a right-to-left interface). During a break with no other length to snooze it for, such as outside working hours, the chevron is hidden and the row has no submenu.
+With the menu open, press **⌘P** to pause or resume reminders, **⌘R** to restart the timer, and **⌘-** or **⌘+** to take a minute from the countdown or add one. Click the down chevron beside the pause or play button to choose or change when a pause ends. During a break, a snooze button takes the pause button's place, so **⌘P** snoozes the break, and the chevron lists the lengths to snooze it for. With the keyboard, highlight the countdown row and open its submenu with the Right Arrow (Left Arrow in a right-to-left interface). During a break with no other length to snooze it for, such as outside working hours, the chevron is hidden and the row has no submenu.
 
 | Link | Menu action |
 | --- | --- |

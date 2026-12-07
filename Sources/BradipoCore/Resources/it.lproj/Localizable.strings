@@ -88,7 +88,7 @@
 /* The button that snoozes the break outside working hours, until they begin. */
 "Snooze" = "Posticipa";
 "Stop" = "Interrompi";
-/* The arrow beside the snooze button, on the banner and in the menu, that lists other lengths. */
+/* The arrow beside the snooze button, on the banner and in the menu, that lists the lengths to snooze for. */
 "Snooze for another length" = "Scegli di quanto posticipare";
 /* Above the lengths in the menu of the snooze button's arrow. */
 "Snooze for" = "Posticipa di";
