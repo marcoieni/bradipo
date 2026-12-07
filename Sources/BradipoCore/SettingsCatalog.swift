@@ -27,9 +27,10 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
             [[.workInterval, .shortBreakLength], [.longBreaks, .longBreakLength, .longBreakFrequency],
              [.snoozeLength]]
         case .workingHours: [[.workingHoursOnly], [.workingHours]]
+        // The preview comes first, as it shows what the settings below it do.
         case .breakScreen:
-            [[.showBanner, .bannerPlacement], [.shortBreakPhrases, .longBreakPhrases], [.accentColor, .glowIntensity],
-             [.screenSharing]]
+            [[.previewBreak], [.showBanner, .bannerPlacement], [.shortBreakPhrases, .longBreakPhrases],
+             [.accentColor, .glowIntensity], [.screenSharing]]
         case .sounds: [[.startSound, .endSound]]
         case .automation: [[.startScript, .endScript], [.startShortcut, .endShortcut]]
         case .meetings: [[.deferDuringMeetings, .cameraHoldsBreaks, .meetingGracePeriod], [.ignoredApps]]
@@ -45,7 +46,8 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
 public enum Setting: CaseIterable, Hashable, Sendable {
     case workInterval, shortBreakLength, longBreaks, longBreakLength, longBreakFrequency, snoozeLength
     case workingHoursOnly, workingHours
-    case showBanner, bannerPlacement, shortBreakPhrases, longBreakPhrases, accentColor, glowIntensity, screenSharing
+    case previewBreak, showBanner, bannerPlacement, shortBreakPhrases, longBreakPhrases, accentColor, glowIntensity
+    case screenSharing
     case startSound, endSound
     case startScript, endScript, startShortcut, endShortcut
     case deferDuringMeetings, cameraHoldsBreaks, meetingGracePeriod, ignoredApps
@@ -64,6 +66,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .snoozeLength: "Snooze length"
         case .workingHoursOnly: "Remind only during working hours"
         case .workingHours: "Days and hours"
+        case .previewBreak: "Preview a break"
         case .showBanner: "Show the break banner"
         case .bannerPlacement: "Banner size and position"
         case .shortBreakPhrases: "Short break phrases"
@@ -125,6 +128,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         // The rows are named after the days, each with its blocks of hours, and the days without any say Day off,
         // unless the hours of the day before run into them.
         case .workingHours: ["Schedule", "Blocks", "Start", "End", "Time", "Weekdays", "Weekends", "Day off"]
+        // What the button says, also while it ends a preview, and what else someone who wants to see a break might
+        // call it.
+        case .previewBreak: ["Preview", "End Preview", "Test", "Try", "Demo"]
         case .bannerPlacement: ["Reset on All Displays"]
         // Other words for the phrases, and what the button says.
         case .shortBreakPhrases, .longBreakPhrases:
@@ -186,8 +192,11 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .snoozeLength:
             "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long."
         case .workingHoursOnly: "Outside them, no break comes due, and the countdown waits at its full length."
+        // The preview is a short break, as most are. Nothing but the screen knows of it.
+        case .previewBreak: "Shows the border glow and the banner as a short break would. It doesn't count as a break."
         case .showBanner: "Without it, a break shows only the border glow."
-        case .bannerPlacement: "Drag the banner during a break to move or resize it."
+        // A preview's banner is the one to drag without waiting for a break.
+        case .bannerPlacement: "Drag the banner during a break or a preview to move or resize it."
         case .shortBreakPhrases: "One per line. Each short break shows one of them at random in the banner."
         case .longBreakPhrases: "One per line. Each long break shows one of them at random in the banner."
         case .accentColor: "Colors the border glow and the banner."

@@ -136,11 +136,13 @@
 "Remind only during working hours" = "Pripomínať len počas pracovného času";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Mimo pracovného času prestávky nezačínajú a odpočítavanie čaká s celým intervalom pred sebou.";
 "Days and hours" = "Dni a časy";
+"Preview a break" = "Ukážka prestávky";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Zobrazí svietiaci okraj a banner ako krátka prestávka. Nezapočítava sa ako prestávka.";
 "Show the break banner" = "Zobraziť banner prestávky";
 "Without it, a break shows only the border glow." = "Bez bannera počas prestávky svieti iba okraj obrazovky.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Žiara okraja je na 0 %, takže bez bannera prestávka nič nezobrazí.";
 "Banner size and position" = "Veľkosť a poloha bannera";
-"Drag the banner during a break to move or resize it." = "Potiahnutím bannera počas prestávky zmeníte jeho polohu alebo veľkosť.";
+"Drag the banner during a break or a preview to move or resize it." = "Potiahnutím bannera počas prestávky alebo ukážky zmeníte jeho polohu alebo veľkosť.";
 "Short break phrases" = "Texty krátkych prestávok";
 "One per line. Each short break shows one of them at random in the banner." = "Jeden na riadok. Pri každej krátkej prestávke sa v banneri zobrazí náhodne vybraný text.";
 "Long break phrases" = "Texty dlhých prestávok";
@@ -222,6 +224,8 @@
 "Lasts 24 hours." = "Trvá 24 hodín.";
 "Ends the next day." = "Končí sa nasledujúci deň.";
 "Until %@" = "Do %@";
+"Preview" = "Ukážka";
+"End Preview" = "Ukončiť ukážku";
 "Reset on All Displays" = "Obnoviť na všetkých displejoch";
 "Restore Default Phrases" = "Obnoviť predvolené texty";
 "%@, restore the defaults" = "%@, obnoviť predvolené hodnoty";
@@ -281,6 +285,9 @@
 "Time" = "Čas";
 "Weekdays" = "Pracovné dni";
 "Weekends" = "Víkendy";
+"Test" = "Test";
+"Try" = "Vyskúšať";
+"Demo" = "Demo";
 "Banner text" = "Text bannera";
 "Message" = "Správa";
 "Suggestions" = "Návrhy";

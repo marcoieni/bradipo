@@ -136,11 +136,13 @@
 "Remind only during working hours" = "صرف اوقاتِ کار میں یاد دلائیں";
 "Outside them, no break comes due, and the countdown waits at its full length." = "ان اوقات سے باہر وقفے کا وقت نہیں آتا اور ٹائمر اپنے پورے دورانیے پر رکا رہتا ہے۔";
 "Days and hours" = "دن اور اوقات";
+"Preview a break" = "وقفے کا پیش نظارہ";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "مختصر وقفے کی طرح کنارے کی روشنی اور بینر دکھاتا ہے۔ اسے وقفہ شمار نہیں کیا جاتا۔";
 "Show the break banner" = "وقفے کا بینر دکھائیں";
 "Without it, a break shows only the border glow." = "اسے بند کرنے پر وقفے کے دوران صرف کنارے کی روشنی دکھائی دیتی ہے۔";
 "The border glow is at 0%, so without the banner a break shows nothing." = "کنارے کی روشنی ۰٪ پر ہے، اس لیے بینر کے بغیر وقفے میں کچھ دکھائی نہیں دیتا۔";
 "Banner size and position" = "بینر کا سائز اور جگہ";
-"Drag the banner during a break to move or resize it." = "وقفے کے دوران بینر کو کھینچ کر اس کی جگہ یا سائز بدلیں۔";
+"Drag the banner during a break or a preview to move or resize it." = "وقفے یا پیش نظارے کے دوران بینر کو کھینچ کر اس کی جگہ یا سائز بدلیں۔";
 "Short break phrases" = "مختصر وقفے کے جملے";
 "One per line. Each short break shows one of them at random in the banner." = "ہر سطر پر ایک جملہ لکھیں۔ ہر مختصر وقفے پر ان میں سے کوئی ایک جملہ بینر پر دکھائی دیتا ہے۔";
 "Long break phrases" = "طویل وقفے کے جملے";
@@ -222,6 +224,8 @@
 "Lasts 24 hours." = "۲۴ گھنٹے جاری رہتا ہے۔";
 "Ends the next day." = "اگلے دن ختم ہوتا ہے۔";
 "Until %@" = "%@ بجے تک";
+"Preview" = "پیش نظارہ";
+"End Preview" = "پیش نظارہ ختم کریں";
 "Reset on All Displays" = "تمام ڈسپلے پر اصل حالت بحال کریں";
 "Restore Default Phrases" = "طے شدہ جملے بحال کریں";
 "%@, restore the defaults" = "%@، طے شدہ جملے بحال کریں";
@@ -281,6 +285,9 @@
 "Time" = "وقت";
 "Weekdays" = "کام کے دن";
 "Weekends" = "ہفتے کی چھٹیاں";
+"Test" = "ٹیسٹ";
+"Try" = "آزمائیں";
+"Demo" = "ڈیمو";
 "Banner text" = "بینر کا متن";
 "Message" = "پیغام";
 "Suggestions" = "تجاویز";

@@ -136,11 +136,13 @@
 "Remind only during working hours" = "Υπομνήσεις μόνο εντός ωραρίου εργασίας";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Εκτός ωραρίου δεν ξεκινούν διαλείμματα και η αντίστροφη μέτρηση περιμένει στην αρχική της τιμή.";
 "Days and hours" = "Ημέρες και ώρες";
+"Preview a break" = "Προεπισκόπηση διαλείμματος";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Εμφανίζει το φωτεινό περίγραμμα και το πλαίσιο όπως ένα σύντομο διάλειμμα. Δεν μετράει ως διάλειμμα.";
 "Show the break banner" = "Εμφάνιση πλαισίου διαλείμματος";
 "Without it, a break shows only the border glow." = "Χωρίς αυτό, στο διάλειμμα φωτίζεται μόνο το περίγραμμα της οθόνης.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Ο φωτισμός περιγράμματος είναι στο 0%, οπότε χωρίς το πλαίσιο ένα διάλειμμα δεν δείχνει τίποτα.";
 "Banner size and position" = "Μέγεθος και θέση πλαισίου";
-"Drag the banner during a break to move or resize it." = "Σύρετε το πλαίσιο στη διάρκεια ενός διαλείμματος για μετακίνηση ή αλλαγή μεγέθους.";
+"Drag the banner during a break or a preview to move or resize it." = "Σύρετε το πλαίσιο στη διάρκεια ενός διαλείμματος ή μιας προεπισκόπησης για μετακίνηση ή αλλαγή μεγέθους.";
 "Short break phrases" = "Φράσεις σύντομων διαλειμμάτων";
 "One per line. Each short break shows one of them at random in the banner." = "Μία ανά γραμμή. Σε κάθε σύντομο διάλειμμα εμφανίζεται τυχαία μία από αυτές στο πλαίσιο.";
 "Long break phrases" = "Φράσεις μεγάλων διαλειμμάτων";
@@ -222,6 +224,8 @@
 "Lasts 24 hours." = "Διαρκεί 24 ώρες.";
 "Ends the next day." = "Τελειώνει την επόμενη ημέρα.";
 "Until %@" = "Έως %@";
+"Preview" = "Προεπισκόπηση";
+"End Preview" = "Τέλος προεπισκόπησης";
 "Reset on All Displays" = "Επαναφορά σε όλες τις οθόνες";
 "Restore Default Phrases" = "Επαναφορά προεπιλεγμένων φράσεων";
 "%@, restore the defaults" = "%@, επαναφορά προεπιλογών";
@@ -281,6 +285,9 @@
 "Time" = "Ώρα";
 "Weekdays" = "Καθημερινές";
 "Weekends" = "Σαββατοκύριακα";
+"Test" = "Δοκιμή";
+"Try" = "Δοκιμάστε";
+"Demo" = "Επίδειξη";
 "Banner text" = "Κείμενο πλαισίου";
 "Message" = "Μήνυμα";
 "Suggestions" = "Προτάσεις";

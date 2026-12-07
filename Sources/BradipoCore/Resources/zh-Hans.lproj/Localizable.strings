@@ -136,11 +136,13 @@
 "Remind only during working hours" = "仅在工作时间提醒";
 "Outside them, no break comes due, and the countdown waits at its full length." = "非工作时间不安排休息，倒计时保持在初始时长。";
 "Days and hours" = "日期和时段";
+"Preview a break" = "预览休息";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "像短休息一样显示屏幕边缘的光效和横幅。不计为休息。";
 "Show the break banner" = "显示休息横幅";
 "Without it, a break shows only the border glow." = "关闭后，休息时只有屏幕边缘发光。";
 "The border glow is at 0%, so without the banner a break shows nothing." = "边缘发光强度为 0%，因此没有横幅时，休息期间不会显示任何内容。";
 "Banner size and position" = "横幅大小和位置";
-"Drag the banner during a break to move or resize it." = "休息期间可拖动横幅来移动它或调整大小。";
+"Drag the banner during a break or a preview to move or resize it." = "休息或预览期间可拖动横幅来移动它或调整大小。";
 "Short break phrases" = "短休息提示语";
 "One per line. Each short break shows one of them at random in the banner." = "每行一句。每次短休息时，横幅会随机显示其中一句。";
 "Long break phrases" = "长休息提示语";
@@ -222,6 +224,8 @@
 "Lasts 24 hours." = "持续 24 小时。";
 "Ends the next day." = "于次日结束。";
 "Until %@" = "持续至 %@";
+"Preview" = "预览";
+"End Preview" = "结束预览";
 "Reset on All Displays" = "在所有显示器上还原";
 "Restore Default Phrases" = "恢复默认提示语";
 "%@, restore the defaults" = "%@，恢复默认值";
@@ -281,6 +285,9 @@
 "Time" = "时间";
 "Weekdays" = "工作日";
 "Weekends" = "周末";
+"Test" = "测试";
+"Try" = "试用";
+"Demo" = "演示";
 "Banner text" = "横幅文字";
 "Message" = "消息";
 "Suggestions" = "建议";

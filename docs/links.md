@@ -26,7 +26,7 @@ An action that the menu doesn't offer at the moment does nothing, such as taking
 
 During a break, `pause` and `toggle-pause` snooze the current break, then pause reminders. The end script and shortcut run, and **History** counts the break as snoozed.
 
-A hotkey leaves VoiceOver no menu item to read, so with VoiceOver on, a link that starts, stops or snoozes a break has it say so, such as **Short break over**. A link that pauses reminders during a break says that it snoozed the break, such as **Short break snoozed**.
+A hotkey leaves VoiceOver no menu item to read, so with VoiceOver on, a link that starts, stops or snoozes a break has it say so, such as **Short break over**. A link that pauses reminders during a break says that it snoozed the break, such as **Short break snoozed**. A link that restarts the timer, or adds or removes time, has it read the new time while the countdown runs, such as **19 minutes, 59 seconds remaining**.
 
 `remove-time` and `add-time` move the countdown by all the minutes they ask for, or not at all. As with the buttons, `remove-time` needs more time left than it takes, so it never starts or ends a break, and `add-time` doesn't take the countdown, or a break's length, past 99:59. For example, `remove-time?minutes=5` with 3:00 to go does nothing, and so does `add-time?minutes=10` at 95:00.
 

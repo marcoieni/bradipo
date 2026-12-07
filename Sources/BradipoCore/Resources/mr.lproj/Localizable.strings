@@ -136,11 +136,13 @@
 "Remind only during working hours" = "फक्त कामाच्या वेळेत आठवण द्या";
 "Outside them, no break comes due, and the countdown waits at its full length." = "इतर वेळी विश्रांती सुरू होत नाही आणि उलटगणती पूर्ण कालावधीवर थांबलेली असते.";
 "Days and hours" = "दिवस आणि वेळा";
+"Preview a break" = "विश्रांतीचे पूर्वावलोकन";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "लहान विश्रांतीप्रमाणेच कडेचा प्रकाश आणि बॅनर दिसतात. हे पूर्वावलोकन विश्रांती म्हणून मोजले जात नाही.";
 "Show the break banner" = "विश्रांतीचा बॅनर दाखवा";
 "Without it, a break shows only the border glow." = "हे बंद केल्यास विश्रांतीत फक्त कडेचा प्रकाश दिसतो.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "कडेच्या प्रकाशाची तीव्रता ०% आहे, म्हणून बॅनरशिवाय विश्रांतीत काहीही दिसत नाही.";
 "Banner size and position" = "बॅनरचा आकार आणि जागा";
-"Drag the banner during a break to move or resize it." = "विश्रांतीदरम्यान बॅनर ओढून त्याची जागा किंवा आकार बदला.";
+"Drag the banner during a break or a preview to move or resize it." = "विश्रांती किंवा पूर्वावलोकनादरम्यान बॅनर ओढून त्याची जागा किंवा आकार बदला.";
 "Short break phrases" = "लहान विश्रांतीसाठी वाक्ये";
 "One per line. Each short break shows one of them at random in the banner." = "प्रत्येक ओळीवर एक वाक्य लिहा. प्रत्येक लहान विश्रांतीत त्यांपैकी एखादे वाक्य बॅनरवर दिसते.";
 "Long break phrases" = "मोठ्या विश्रांतीसाठी वाक्ये";
@@ -222,6 +224,8 @@
 "Lasts 24 hours." = "२४ तास चालते.";
 "Ends the next day." = "दुसऱ्या दिवशी संपते.";
 "Until %@" = "%@ वाजेपर्यंत";
+"Preview" = "पूर्वावलोकन";
+"End Preview" = "पूर्वावलोकन संपवा";
 "Reset on All Displays" = "सर्व डिस्प्लेवर मूळ स्थिती आणा";
 "Restore Default Phrases" = "मूळ वाक्ये परत आणा";
 "%@, restore the defaults" = "%@, मूळ स्थिती परत आणा";
@@ -281,6 +285,9 @@
 "Time" = "वेळ";
 "Weekdays" = "आठवड्यातील कामाचे दिवस";
 "Weekends" = "आठवड्याची सुट्टी";
+"Test" = "चाचणी";
+"Try" = "करून पाहा";
+"Demo" = "डेमो";
 "Banner text" = "बॅनरचा मजकूर";
 "Message" = "संदेश";
 "Suggestions" = "सूचना";

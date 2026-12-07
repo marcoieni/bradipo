@@ -136,11 +136,13 @@
 "Remind only during working hours" = "केवल काम के समय रिमाइंडर दें";
 "Outside them, no break comes due, and the countdown waits at its full length." = "इसके बाहर किसी ब्रेक का समय नहीं आता और टाइमर अपनी पूरी अवधि पर रुका रहता है।";
 "Days and hours" = "दिन और समय";
+"Preview a break" = "ब्रेक का प्रीव्यू देखें";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "छोटे ब्रेक की तरह किनारों की चमक और बैनर दिखाता है। इसे ब्रेक नहीं गिना जाता।";
 "Show the break banner" = "ब्रेक का बैनर दिखाएँ";
 "Without it, a break shows only the border glow." = "इसे बंद करने पर ब्रेक के दौरान सिर्फ़ स्क्रीन के किनारे चमकते हैं।";
 "The border glow is at 0%, so without the banner a break shows nothing." = "किनारों की चमक 0% पर है, इसलिए बैनर के बिना ब्रेक में कुछ भी नहीं दिखता।";
 "Banner size and position" = "बैनर का आकार और जगह";
-"Drag the banner during a break to move or resize it." = "ब्रेक के दौरान बैनर को खींचकर उसकी जगह या आकार बदलें।";
+"Drag the banner during a break or a preview to move or resize it." = "ब्रेक या प्रीव्यू के दौरान बैनर को खींचकर उसकी जगह या आकार बदलें।";
 "Short break phrases" = "छोटे ब्रेक के संदेश";
 "One per line. Each short break shows one of them at random in the banner." = "हर पंक्ति में एक संदेश लिखें। हर छोटे ब्रेक में इनमें से कोई एक संदेश बैनर पर दिखता है।";
 "Long break phrases" = "लंबे ब्रेक के संदेश";
@@ -222,6 +224,8 @@
 "Lasts 24 hours." = "अवधि 24 घंटे है।";
 "Ends the next day." = "अगले दिन समाप्त होता है।";
 "Until %@" = "%@ बजे तक";
+"Preview" = "प्रीव्यू";
+"End Preview" = "प्रीव्यू समाप्त करें";
 "Reset on All Displays" = "सभी डिस्प्ले पर रीसेट करें";
 "Restore Default Phrases" = "डिफ़ॉल्ट संदेश बहाल करें";
 "%@, restore the defaults" = "%@, डिफ़ॉल्ट बहाल करें";
@@ -281,6 +285,9 @@
 "Time" = "समय";
 "Weekdays" = "कामकाजी दिन";
 "Weekends" = "सप्ताहांत";
+"Test" = "टेस्ट";
+"Try" = "आज़माएँ";
+"Demo" = "डेमो";
 "Banner text" = "बैनर टेक्स्ट";
 "Message" = "संदेश";
 "Suggestions" = "सुझाव";

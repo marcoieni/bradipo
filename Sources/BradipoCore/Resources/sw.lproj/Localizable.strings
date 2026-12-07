@@ -136,11 +136,13 @@
 "Remind only during working hours" = "Nikumbushe wakati wa saa za kazi pekee";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Nje ya saa hizo, hakuna mapumziko yanayoanza na kipima muda hubaki kwenye muda wake kamili.";
 "Days and hours" = "Siku na saa";
+"Preview a break" = "Onyesho la awali la mapumziko";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Huonyesha mwangaza wa ukingo na bango kama mapumziko mafupi. Halihesabiwi kama mapumziko.";
 "Show the break banner" = "Onyesha bango la mapumziko";
 "Without it, a break shows only the border glow." = "Ukizima bango, utaona mwangaza wa ukingo pekee wakati wa mapumziko.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Mwangaza wa ukingo uko kwenye 0%, kwa hivyo bila bango, mapumziko hayaonyeshi chochote.";
 "Banner size and position" = "Ukubwa na mahali pa bango";
-"Drag the banner during a break to move or resize it." = "Buruta bango wakati wa mapumziko ili kulihamisha au kubadili ukubwa wake.";
+"Drag the banner during a break or a preview to move or resize it." = "Buruta bango wakati wa mapumziko au onyesho la awali ili kulihamisha au kubadili ukubwa wake.";
 "Short break phrases" = "Ujumbe wa mapumziko mafupi";
 "One per line. Each short break shows one of them at random in the banner." = "Weka ujumbe mmoja kwa kila mstari. Kwa kila mapumziko mafupi, bango huonyesha mmoja uliochaguliwa bila mpangilio.";
 "Long break phrases" = "Ujumbe wa mapumziko marefu";
@@ -222,6 +224,8 @@
 "Lasts 24 hours." = "Hudumu saa 24.";
 "Ends the next day." = "Huisha siku inayofuata.";
 "Until %@" = "Hadi saa %@";
+"Preview" = "Onyesho la awali";
+"End Preview" = "Maliza onyesho la awali";
 "Reset on All Displays" = "Rejesha hali ya awali kwenye skrini zote";
 "Restore Default Phrases" = "Rejesha ujumbe chaguomsingi";
 "%@, restore the defaults" = "%@, rejesha ujumbe chaguomsingi";
@@ -281,6 +285,9 @@
 "Time" = "Muda";
 "Weekdays" = "Siku za kazi";
 "Weekends" = "Mwisho wa wiki";
+"Test" = "Jaribio";
+"Try" = "Jaribu";
+"Demo" = "Maonyesho";
 "Banner text" = "Maandishi ya bango";
 "Message" = "Ujumbe";
 "Suggestions" = "Mapendekezo";

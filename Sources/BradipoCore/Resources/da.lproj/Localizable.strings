@@ -136,11 +136,13 @@
 "Remind only during working hours" = "Mind kun om pauser i arbejdstiden";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Uden for arbejdstid starter ingen pauser, og nedtællingen venter med hele tiden tilbage.";
 "Days and hours" = "Dage og tider";
+"Preview a break" = "Forhåndsvis en pause";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Viser kantlyset og banneret, som en kort pause ville. Det tæller ikke som en pause.";
 "Show the break banner" = "Vis pausebanneret";
 "Without it, a break shows only the border glow." = "Uden banneret lyser kun skærmens kant under pausen.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Kantlyset står på 0 %, så uden banneret viser en pause ingenting.";
 "Banner size and position" = "Bannerets størrelse og placering";
-"Drag the banner during a break to move or resize it." = "Træk i banneret under en pause for at flytte det eller ændre dets størrelse.";
+"Drag the banner during a break or a preview to move or resize it." = "Træk i banneret under en pause eller en forhåndsvisning for at flytte det eller ændre dets størrelse.";
 "Short break phrases" = "Tekster til korte pauser";
 "One per line. Each short break shows one of them at random in the banner." = "Én pr. linje. Ved hver kort pause viser banneret en tilfældig tekst fra listen.";
 "Long break phrases" = "Tekster til lange pauser";
@@ -222,6 +224,8 @@
 "Lasts 24 hours." = "Varer 24 timer.";
 "Ends the next day." = "Slutter næste dag.";
 "Until %@" = "Indtil kl. %@";
+"Preview" = "Forhåndsvis";
+"End Preview" = "Afslut forhåndsvisning";
 "Reset on All Displays" = "Nulstil på alle skærme";
 "Restore Default Phrases" = "Gendan standardtekster";
 "%@, restore the defaults" = "%@, gendan standardtekster";
@@ -281,6 +285,9 @@
 "Time" = "Tid";
 "Weekdays" = "Hverdage";
 "Weekends" = "Weekender";
+"Test" = "Test";
+"Try" = "Prøv";
+"Demo" = "Demo";
 "Banner text" = "Bannertekst";
 "Message" = "Besked";
 "Suggestions" = "Forslag";

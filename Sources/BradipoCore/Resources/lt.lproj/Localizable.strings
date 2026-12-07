@@ -136,11 +136,13 @@
 "Remind only during working hours" = "Priminti tik darbo valandomis";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Ne darbo valandomis pertraukos neprasideda, o laikmatis laukia rodydamas visą darbo tarpsnio trukmę.";
 "Days and hours" = "Dienos ir valandos";
+"Preview a break" = "Pertraukos peržiūra";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Rodo kraštų švytėjimą ir juostą kaip trumpa pertrauka. Neskaičiuojama kaip pertrauka.";
 "Show the break banner" = "Rodyti pertraukos juostą";
 "Without it, a break shows only the border glow." = "Išjungus per pertrauką švytės tik ekrano kraštai.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Kraštų švytėjimas nustatytas ties 0%, todėl be juostos per pertrauką nieko nesimatys.";
 "Banner size and position" = "Juostos dydis ir vieta";
-"Drag the banner during a break to move or resize it." = "Norėdami perkelti juostą ar pakeisti jos dydį, vilkite ją per pertrauką.";
+"Drag the banner during a break or a preview to move or resize it." = "Norėdami perkelti juostą ar pakeisti jos dydį, vilkite ją per pertrauką arba peržiūrą.";
 "Short break phrases" = "Trumpų pertraukų žinutės";
 "One per line. Each short break shows one of them at random in the banner." = "Po vieną eilutėje. Per kiekvieną trumpą pertrauką juostoje rodoma atsitiktinai parinkta žinutė.";
 "Long break phrases" = "Ilgų pertraukų žinutės";
@@ -222,6 +224,8 @@
 "Lasts 24 hours." = "Trunka 24 valandas.";
 "Ends the next day." = "Baigiasi kitą dieną.";
 "Until %@" = "Iki %@";
+"Preview" = "Peržiūrėti";
+"End Preview" = "Baigti peržiūrą";
 "Reset on All Displays" = "Atkurti visuose ekranuose";
 "Restore Default Phrases" = "Atkurti numatytąsias žinutes";
 "%@, restore the defaults" = "%@, atkurti numatytąsias reikšmes";
@@ -281,6 +285,9 @@
 "Time" = "Laikas";
 "Weekdays" = "Darbo dienos";
 "Weekends" = "Savaitgaliai";
+"Test" = "Testas";
+"Try" = "Išbandyti";
+"Demo" = "Demonstracija";
 "Banner text" = "Juostos tekstas";
 "Message" = "Žinutė";
 "Suggestions" = "Pasiūlymai";

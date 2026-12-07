@@ -136,11 +136,13 @@
 "Remind only during working hours" = "Przypominaj tylko w godzinach pracy";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Poza godzinami pracy przerwy nie są planowane, a minutnik czeka z pełnym czasem do odliczenia.";
 "Days and hours" = "Dni i godziny";
+"Preview a break" = "Podgląd przerwy";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Pokazuje poświatę na krawędziach ekranu i baner tak jak krótka przerwa. Nie liczy się jako przerwa.";
 "Show the break banner" = "Pokaż baner przerwy";
 "Without it, a break shows only the border glow." = "Po wyłączeniu widoczna będzie tylko poświata na krawędziach ekranu.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Poświata na krawędziach jest ustawiona na 0%, więc bez banera przerwa nic nie pokazuje.";
 "Banner size and position" = "Rozmiar i położenie banera";
-"Drag the banner during a break to move or resize it." = "Podczas przerwy przeciągnij baner, aby go przesunąć lub zmienić jego rozmiar.";
+"Drag the banner during a break or a preview to move or resize it." = "Podczas przerwy lub podglądu przeciągnij baner, aby go przesunąć lub zmienić jego rozmiar.";
 "Short break phrases" = "Teksty krótkich przerw";
 "One per line. Each short break shows one of them at random in the banner." = "Jeden tekst na wiersz. Przy każdej krótkiej przerwie baner wyświetla jeden z nich losowo.";
 "Long break phrases" = "Teksty długich przerw";
@@ -222,6 +224,8 @@
 "Lasts 24 hours." = "Trwa 24 godziny.";
 "Ends the next day." = "Kończy się następnego dnia.";
 "Until %@" = "Do %@";
+"Preview" = "Podgląd";
+"End Preview" = "Zakończ podgląd";
 "Reset on All Displays" = "Wyzeruj na wszystkich monitorach";
 "Restore Default Phrases" = "Przywróć domyślne teksty";
 "%@, restore the defaults" = "%@, przywróć domyślne teksty";
@@ -281,6 +285,9 @@
 "Time" = "Czas";
 "Weekdays" = "Dni robocze";
 "Weekends" = "Weekendy";
+"Test" = "Test";
+"Try" = "Wypróbuj";
+"Demo" = "Demo";
 "Banner text" = "Tekst banera";
 "Message" = "Wiadomość";
 "Suggestions" = "Sugestie";

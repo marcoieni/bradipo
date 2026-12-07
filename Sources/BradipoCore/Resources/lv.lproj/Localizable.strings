@@ -136,11 +136,13 @@
 "Remind only during working hours" = "Atgādināt tikai darba laikā";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Ārpus darba laika pārtraukumi nesākas un taimeris gaida ar pilnu darba posma ilgumu.";
 "Days and hours" = "Dienas un stundas";
+"Preview a break" = "Pārtraukuma priekšskatījums";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Rāda malu mirdzumu un joslu tāpat kā īsais pārtraukums. Netiek ieskaitīts kā pārtraukums.";
 "Show the break banner" = "Rādīt pārtraukuma joslu";
 "Without it, a break shows only the border glow." = "Ja josla ir izslēgta, pārtraukuma laikā redzams tikai mirdzums gar ekrāna malām.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Malu mirdzums ir 0%, tāpēc bez joslas pārtraukuma laikā nekas nav redzams.";
 "Banner size and position" = "Joslas izmērs un novietojums";
-"Drag the banner during a break to move or resize it." = "Pārtraukuma laikā velciet joslu, lai to pārvietotu vai mainītu tās izmēru.";
+"Drag the banner during a break or a preview to move or resize it." = "Pārtraukuma vai priekšskatījuma laikā velciet joslu, lai to pārvietotu vai mainītu tās izmēru.";
 "Short break phrases" = "Īso pārtraukumu teksti";
 "One per line. Each short break shows one of them at random in the banner." = "Viens teksts katrā rindā. Katrā īsajā pārtraukumā joslā parādās nejauši izvēlēts teksts.";
 "Long break phrases" = "Garo pārtraukumu teksti";
@@ -222,6 +224,8 @@
 "Lasts 24 hours." = "Ilgst 24 stundas.";
 "Ends the next day." = "Beidzas nākamajā dienā.";
 "Until %@" = "Līdz plkst. %@";
+"Preview" = "Priekšskatīt";
+"End Preview" = "Beigt priekšskatījumu";
 "Reset on All Displays" = "Atiestatīt visos ekrānos";
 "Restore Default Phrases" = "Atjaunot noklusējuma tekstus";
 "%@, restore the defaults" = "%@, atjaunot noklusējuma vērtības";
@@ -281,6 +285,9 @@
 "Time" = "Laiks";
 "Weekdays" = "Darbdienas";
 "Weekends" = "Nedēļas nogales";
+"Test" = "Tests";
+"Try" = "Izmēģināt";
+"Demo" = "Demonstrācija";
 "Banner text" = "Joslas teksts";
 "Message" = "Ziņojums";
 "Suggestions" = "Ieteikumi";

@@ -90,23 +90,24 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         chevron.action = #selector(openList(_:))
         split.setButtons(toggle, chevron)
         showList()
-        let minutes = ButtonCapsule()
-        minutes.setButtons(removeMinute, addMinute)
-        let restart = ButtonCapsule()
-        restart.setButtons(reset)
+        // −, + and restart set the countdown: a minute less or more, or back to its full length. So they share a
+        // capsule, apart from the pause button, which decides whether the countdown runs. Restart comes after +, so
+        // that − and + stay right beside the countdown.
+        let countdownControls = ButtonCapsule()
+        countdownControls.setButtons(removeMinute, addMinute, reset)
 
         // A custom menu view can inherit the Mac's direction when only bradipo uses a right-to-left language.
         row.userInterfaceLayoutDirection = NSApp.userInterfaceLayoutDirection
         split.userInterfaceLayoutDirection = row.userInterfaceLayoutDirection
-        minutes.userInterfaceLayoutDirection = row.userInterfaceLayoutDirection
+        countdownControls.userInterfaceLayoutDirection = row.userInterfaceLayoutDirection
         // The room kept for another digit is on the side of the buttons.
         countdown.alignment = row.userInterfaceLayoutDirection == .rightToLeft ? .right : .left
         row.autoresizingMask = [.width]
         row.edgeInsets = NSEdgeInsets(top: 0, left: 14, bottom: 0, right: 14)
         row.alignment = .centerY
         row.spacing = 8
-        row.setViews([countdown, minutes], in: .leading)
-        row.setViews([split, restart], in: .trailing)
+        row.setViews([countdown, countdownControls], in: .leading)
+        row.setViews([split], in: .trailing)
         view = row
 
         // A section header's small, dim text is hard to read for information such as the end of a pause. The menu's
@@ -307,9 +308,9 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     }
 }
 
-/// A control with one round button or two segments separated by a hairline.
+/// A control with one round button, or with segments separated by hairlines.
 private class ButtonCapsule: NSStackView {
-    func setButtons(_ first: TimerMenuButton, _ second: TimerMenuButton? = nil) {
+    func setButtons(_ buttons: TimerMenuButton...) {
         alignment = .centerY
         spacing = 1
         // The outline is drawn a point inside the ends, which leaves room for the focus ring. The buttons start and end
@@ -318,7 +319,7 @@ private class ButtonCapsule: NSStackView {
         setHuggingPriority(.required, for: .horizontal)
         heightAnchor.constraint(equalToConstant: 26).isActive = true
         let symbols = NSImage.SymbolConfiguration(pointSize: 12, weight: .semibold)
-        for button in [first, second].compactMap({ $0 }) {
+        for button in buttons {
             button.title = ""
             button.imagePosition = .imageOnly
             button.isBordered = false
@@ -338,9 +339,12 @@ private class ButtonCapsule: NSStackView {
     override func draw(_ dirtyRect: NSRect) {
         NSColor.quaternaryLabelColor.setFill()
         outline.fill()
-        if arrangedSubviews.count(where: { !$0.isHidden }) == 2 {
-            NSColor.separatorColor.setFill()
-            NSRect(x: bounds.midX - spacing / 2, y: bounds.midY - 7, width: spacing, height: 14).fill()
+        // A hairline fills the gap left of each segment that shows, except the leftmost. The segments go by where they
+        // are, as a right-to-left layout puts the first button on the right.
+        NSColor.separatorColor.setFill()
+        let starts = arrangedSubviews.filter { !$0.isHidden }.map(\.frame.minX).sorted()
+        for start in starts.dropFirst() {
+            NSRect(x: start - spacing, y: bounds.midY - 7, width: spacing, height: 14).fill()
         }
         super.draw(dirtyRect)
     }

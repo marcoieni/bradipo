@@ -136,11 +136,13 @@
 "Remind only during working hours" = "Ingatkan hanya selama jam kerja";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Di luar jam tersebut, tidak ada jadwal istirahat dan pewaktu tetap pada durasi penuh.";
 "Days and hours" = "Hari dan jam";
+"Preview a break" = "Pratinjau istirahat";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Menampilkan cahaya tepi layar dan spanduk seperti istirahat singkat. Tidak dihitung sebagai istirahat.";
 "Show the break banner" = "Tampilkan spanduk istirahat";
 "Without it, a break shows only the border glow." = "Jika dimatikan, hanya tepi layar yang bercahaya saat istirahat.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Cahaya tepi layar ada di 0%, jadi tanpa spanduk, istirahat tidak menampilkan apa pun.";
 "Banner size and position" = "Ukuran dan posisi spanduk";
-"Drag the banner during a break to move or resize it." = "Seret spanduk saat istirahat untuk memindahkan atau mengubah ukurannya.";
+"Drag the banner during a break or a preview to move or resize it." = "Seret spanduk saat istirahat atau pratinjau untuk memindahkan atau mengubah ukurannya.";
 "Short break phrases" = "Pesan istirahat singkat";
 "One per line. Each short break shows one of them at random in the banner." = "Satu pesan per baris. Setiap istirahat singkat, spanduk menampilkan salah satunya secara acak.";
 "Long break phrases" = "Pesan istirahat panjang";
@@ -222,6 +224,8 @@
 "Lasts 24 hours." = "Berlangsung 24 jam.";
 "Ends the next day." = "Berakhir keesokan harinya.";
 "Until %@" = "Hingga pukul %@";
+"Preview" = "Pratinjau";
+"End Preview" = "Akhiri Pratinjau";
 "Reset on All Displays" = "Atur ulang di semua layar";
 "Restore Default Phrases" = "Pulihkan Pesan Default";
 "%@, restore the defaults" = "%@, pulihkan ke default";
@@ -281,6 +285,9 @@
 "Time" = "Waktu";
 "Weekdays" = "Hari kerja";
 "Weekends" = "Akhir pekan";
+"Test" = "Uji";
+"Try" = "Coba";
+"Demo" = "Demo";
 "Banner text" = "Teks spanduk";
 "Message" = "Pesan";
 "Suggestions" = "Saran";
