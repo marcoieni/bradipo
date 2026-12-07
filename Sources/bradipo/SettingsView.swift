@@ -52,11 +52,13 @@ struct SettingsView: View {
                         // Latin query does in Urdu. Foundation adds them by itself only in some cases, and not for a
                         // Latin query at the start of the string, where Urdu has it. The locale is bradipo's, as
                         // SwiftUI's view had, so that accessibility reads the words in their own language, not the
-                        // person's.
+                        // person's. SwiftUI greys the title as much as the description. It's in the primary color
+                        // instead, as in System Settings.
                         if navigation.places.isEmpty {
                             ContentUnavailableView {
                                 Label(String(bradipo: "No Results for “\("\u{2068}\(navigation.query)\u{2069}")”"),
                                       systemImage: "magnifyingglass")
+                                .foregroundStyle(.primary)
                             } description: {
                                 Text(String(bradipo: "Check the spelling or try a new search."))
                             }
