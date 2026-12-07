@@ -306,8 +306,8 @@ private struct SidebarLabel: View {
         case .sounds: "speaker.wave.2.fill"
         case .automation: "bolt.fill"
         case .meetings: "video.fill"
-        case .apps: "macwindow"
-        case .history: "clock.arrow.circlepath"
+        case .apps: "square.grid.2x2.fill"
+        case .history: "chart.bar.fill"
         case .general: "gearshape.fill"
         }
     }
