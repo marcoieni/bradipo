@@ -85,7 +85,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         chevron.cell?.setAccessibilityRole(.menuButton)
         // The tooltip repeats the label, so, as for the status item, it mustn't be the help too. The other buttons'
         // tooltips add a shortcut, which makes them a useful hint.
-        chevron.setAccessibilityHelp("")
+        chevron.cell?.setAccessibilityHelp("")
         chevron.target = self
         chevron.action = #selector(openList(_:))
         split.setButtons(toggle, chevron)

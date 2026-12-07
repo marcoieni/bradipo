@@ -94,6 +94,8 @@ private var resting: BreakTimer {
     // The chevron opens a list.
     let chevron = try #require(buttons.first { $0.accessibilityLabel() == "Snooze for another length" })
     #expect(chevron.accessibilityRole() == .menuButton)
+    // A cell's help is otherwise its button's tooltip, which for the chevron only repeats its name.
+    #expect(chevron.accessibilityHelp() == "")
 }
 
 @MainActor @Test func commandPPausesBetweenBreaksAndSnoozesDuringOne() throws {
