@@ -688,9 +688,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     /// Snoozes the break for the length that the chosen item holds as its tag, in seconds. The list stays open as the
-    /// break ends or working hours do (see `TimerMenuHeader`). A length that's no longer offered then is turned down
-    /// with a beep, as a pause's end that has gone by is, rather than doing nothing or having the break wait for
-    /// working hours.
+    /// break ends or working hours do (see `TimerMenuHeader`). A length that the break can no longer be snoozed for
+    /// then is turned down with a beep, as a pause's end that has gone by is, rather than doing nothing or having the
+    /// break wait for working hours.
     @objc private func snoozeBreakForLength(_ sender: NSMenuItem) {
         let length = TimeInterval(sender.tag)
         // `snoozeChoices` lists lengths between breaks too.
@@ -965,16 +965,17 @@ private extension NSMenu {
 }
 
 extension NSMenu {
-    /// Adds an item for each length that `timer` offers to snooze its break for, under a heading, as the arrows beside
-    /// the snooze buttons in the menu and on the banner list them. Each item holds its length in seconds as its tag,
-    /// and the snooze length set is checked.
+    /// Adds an item under a heading for each length that the arrows beside the snooze buttons, in the menu and on the
+    /// banner, offer to snooze the break of `timer` for: all but the snooze buttons' own, as `otherSnoozeLengths` lists
+    /// them. Each item holds its length in seconds as its tag. None is checked: a length chosen here is for that
+    /// snooze alone and leaves the one set as it is, while a check would read as a choice that moves to the item
+    /// picked.
     func addSnoozeLengths(of timer: BreakTimer, action: Selector, target: AnyObject) {
         addItem(.sectionHeader(title: String(bradipo: "Snooze for")))
-        for length in timer.snoozeChoices {
+        for length in timer.otherSnoozeLengths {
             let item = addItem(withTitle: DurationDraft.title(Int(length)), action: action, keyEquivalent: "")
             item.target = target
             item.tag = Int(length)
-            item.state = length == timer.snoozeLength ? .on : .off
         }
     }
 }

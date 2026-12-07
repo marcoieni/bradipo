@@ -89,7 +89,8 @@
 /* The button that snoozes the break outside working hours, until they begin. */
 "Snooze" = "Snooze";
 "Stop" = "Stop";
-/* The arrow beside the snooze button, on the banner and in the menu, that lists the lengths to snooze for. */
+/* The arrow beside the snooze button, on the banner and in the menu, that lists the other lengths to snooze for,
+   besides the snooze button's own. */
 "Snooze for another length" = "Snooze for another length";
 /* Above the lengths in the menu of the snooze button's arrow. */
 "Snooze for" = "Snooze for";
@@ -284,6 +285,9 @@
 "to" = "to";
 "Lasts 24 hours." = "Lasts 24 hours.";
 "Ends the next day." = "Ends the next day.";
+/* Takes the place of "Day off" for a day without working hours of its own, when the hours of the day before
+   run past midnight into it: a time such as "6:00", when they end. */
+"Until %@" = "Until %@";
 "Reset on All Displays" = "Reset on All Displays";
 "Restore Mist Blue" = "Restore Mist Blue";
 /* The name of a setting, such as "Play a sound when a break starts", for VoiceOver to read with its pop-up. */

@@ -215,6 +215,7 @@
 "to" = "עד";
 "Lasts 24 hours." = "נמשך 24 שעות.";
 "Ends the next day." = "מסתיים למחרת.";
+"Until %@" = "עד השעה %@";
 "Reset on All Displays" = "איפוס בכל הצגים";
 "Restore Mist Blue" = "שחזור הצבע כחול ערפילי";
 "%@, sound" = "%@, צליל";

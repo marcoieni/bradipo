@@ -215,6 +215,7 @@
 "to" = "–";
 "Lasts 24 hours." = "24 órán át tart.";
 "Ends the next day." = "Másnap ér véget.";
+"Until %@" = "%@-ig";
 "Reset on All Displays" = "Visszaállítás minden kijelzőn";
 "Restore Mist Blue" = "Ködkék visszaállítása";
 "%@, sound" = "%@, hang";

@@ -215,6 +215,7 @@
 "to" = "do";
 "Lasts 24 hours." = "Trwa 24 godziny.";
 "Ends the next day." = "Kończy się następnego dnia.";
+"Until %@" = "Do %@";
 "Reset on All Displays" = "Wyzeruj na wszystkich monitorach";
 "Restore Mist Blue" = "Przywróć mglisty błękit";
 "%@, sound" = "%@, dźwięk";

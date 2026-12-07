@@ -2,8 +2,8 @@ import AppKit
 import BradipoCore
 
 /// The countdown and its controls: a minute more or less, pause or resume, and restart. During a break, the pause
-/// button snoozes the break instead, as the banner's snooze button does, and its chevron lists the lengths to snooze it
-/// for in place of the pause lengths.
+/// button snoozes the break instead, as the banner's snooze button does, and its chevron lists the other lengths to
+/// snooze it for in place of the pause lengths.
 @MainActor
 final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     let pauseDurations = NSMenu()
@@ -279,7 +279,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     }
 
     /// Makes the list for the timer the one the chevron and the item's submenu open: the pause lengths, or during a
-    /// break the lengths to snooze it for, as the banner's arrow lists. A list that's open stays until it closes:
+    /// break the other lengths to snooze it for, as the banner's arrow lists. A list that's open stays until it closes:
     /// a pause chosen from it during a break snoozes the break first, and a snooze length chosen once the break is over
     /// beeps.
     ///
