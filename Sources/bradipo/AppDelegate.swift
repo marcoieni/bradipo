@@ -31,7 +31,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private lazy var login = LoginItem()
     private lazy var overlay = BreakOverlay(onEndBreak: { [weak self] in self?.endBreak() },
                                             onSnoozeBreak: { [weak self] in self?.snoozeBreak(for: $0) },
-                                            onMoveCountdown: { [weak self] in self?.moveCountdown(by: $0) })
+                                            onMoveCountdown: { [weak self] in self?.moveCountdown(by: $0) },
+                                            onRestart: { [weak self] in self?.restartBreak() })
     private let activity = ActivityMonitor()
     private var timer: Timer?
     /// Ticks as VoiceOver starts or stops, which decides whether a countdown with the sloth in its place ticks every
@@ -690,6 +691,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // As for − and + beside it, the button, its shortcut or a link says nothing of what it did, so VoiceOver reads
         // the new time.
         announce(clock.spokenRemainingTime())
+    }
+
+    /// VoiceOver can press the restart button of a banner that's gone, which mustn't restart work or end a pause.
+    private func restartBreak() {
+        guard clock.phase == .resting else { return }
+        restartTimer()
     }
 
     @objc private func addMinute() {
