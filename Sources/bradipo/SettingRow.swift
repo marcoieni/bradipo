@@ -194,8 +194,8 @@ private struct SearchFocusTarget: ViewModifier {
 /// A row's title, with a line of detail under it where there's something to add, and a button after the title that
 /// shows more about a setting that has more to say. A problem with the setting takes the detail's place.
 private struct RowLabel: View {
-    /// What keeps a setting from working, such as a script's file that's missing, or a typed length that can't be
-    /// saved. The row marks it as a warning, so that it doesn't pass for a hint.
+    /// What keeps a setting from working, such as a script's file that's missing. The row marks it as a warning, so
+    /// that it doesn't pass for a hint.
     struct Problem {
         /// Inline Markdown, whose code shows in a monospaced font, as in an info.
         let words: String
@@ -714,8 +714,10 @@ private struct DurationPicker: View {
     private var lengths: [Int] {
         seconds == 0 || presets.contains(seconds) ? presets : (presets + [seconds]).sorted()
     }
-    /// What to enter, while the fields show text that Return turned away. The row shows it as a problem, in place of
-    /// its detail.
+    /// What to enter, while the fields show text that Return turned away. The row says it in place of its detail, as
+    /// a hint rather than a problem: it comes right after Return, beside the fields, and VoiceOver says it, so it's
+    /// hard to miss, while a problem's triangle would widen the line, and where that moves the fields under the title,
+    /// the field being typed in would jump as Return is pressed.
     private var problem: String? { isEditing && rejected == draft ? draft.problem : nil }
     /// The note, unless the row says what to enter in its place. The pop-up's hint goes with what the row shows.
     private var shownNote: String? { problem == nil ? note : nil }
@@ -770,9 +772,9 @@ private struct DurationPicker: View {
                 if isEditing { ClickOutside(perform: commit).accessibilityHidden(true) }
             }
         } label: {
-            RowLabel(setting,
-                     detail: shownNote.map { [setting.detail(), $0].compactMap(\.self).joined(separator: "\n") },
-                     problem: problem.map { RowLabel.Problem($0) })
+            RowLabel(setting, detail: problem ?? shownNote.map {
+                [setting.detail(), $0].compactMap(\.self).joined(separator: "\n")
+            })
         }
         // Moving between the two fields keeps editing the same length, so only leaving both saves it.
         .onChange(of: focus) {
