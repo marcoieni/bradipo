@@ -278,8 +278,12 @@ private struct SidebarLabel: View {
             // Two settings can differ only in their last words.
             Text(title).lineLimit(2)
         } icon: {
+            // A sidebar draws its icons' symbols at a large image scale, at which the widest, such as the chart, come
+            // close to the tile's edges. The medium scale keeps them clear and, unlike fitting each into a square,
+            // keeps their sizes relative to each other.
             Image(systemName: symbol)
-                .font(.system(size: 11, weight: .semibold))
+                .font(.system(size: 12, weight: .semibold))
+                .imageScale(.medium)
                 .foregroundStyle(.white)
                 .frame(width: 20, height: 20)
                 .background(tint.gradient, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
