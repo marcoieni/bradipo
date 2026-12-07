@@ -105,16 +105,20 @@ public struct BreakTimer: Sendable {
     public static func cappedGracePeriod(_ length: TimeInterval, workDuration: TimeInterval) -> TimeInterval {
         min(length, workDuration)
     }
-    /// The lengths that the banner and the menu offer to snooze a break for, shortest first: `snoozeLength`, and the
-    /// presets that are no longer than the work interval, which is as long as a snooze lasts. There's none outside
-    /// working hours, where no snooze has a length.
+    /// The lengths that the snooze controls offer to snooze a break for, shortest first: `snoozeLength`, which the
+    /// snooze buttons use, and the presets that are no longer than the work interval, which is as long as a snooze
+    /// lasts. There's none outside working hours, where no snooze has a length.
     public var snoozeChoices: [TimeInterval] {
         guard let snoozeLength else { return [] }
         return Set(Self.snoozePresets.filter { $0 <= workDuration } + [snoozeLength]).sorted()
     }
-    /// Whether there's a choice of snooze lengths: one besides `snoozeLength`, for the arrows beside the snooze buttons
-    /// on the banner and in the menu to offer. A work interval shorter than every other preset leaves none.
-    public var hasSnoozeChoice: Bool { snoozeChoices.count > 1 }
+    /// The lengths that the arrows beside the snooze buttons, on the banner and in the menu, list to snooze a break
+    /// for, and that the banner's snooze button offers VoiceOver as actions, shortest first: `snoozeChoices` without
+    /// `snoozeLength`, which the snooze buttons already snooze for.
+    public var otherSnoozeLengths: [TimeInterval] { snoozeChoices.filter { $0 != snoozeLength } }
+    /// Whether there's a length in `otherSnoozeLengths`, so that the arrows beside the snooze buttons show. A work
+    /// interval shorter than every other preset leaves none.
+    public var hasSnoozeChoice: Bool { !otherSnoozeLengths.isEmpty }
     /// Whether the work countdown is running down to a break of the kind that was snoozed, which is next. A countdown
     /// that starts over, as after time away, ends the snooze, and so does a break that starts.
     public private(set) var isSnoozed = false
