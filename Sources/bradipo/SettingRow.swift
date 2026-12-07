@@ -47,7 +47,7 @@ struct SettingRow: View {
                 DependentRow(on: DefaultsKey.longBreaksEnabled) { PhrasesEditor(setting: setting, kind: .long) }
             }
         case .accentColor:
-            AccentPicker()
+            AccentPicker(overlay: host.overlay)
         case .glowIntensity:
             GlowSlider(overlay: host.overlay)
         case .screenSharing:
@@ -1138,14 +1138,15 @@ private struct PhrasesEditor: View {
 }
 
 private struct AccentPicker: View {
+    let overlay: BreakOverlay
     @AppStorage(DefaultsKey.accentColor) private var accent = BreakAccent.mistBlue
 
     var body: some View {
         LabeledContent {
-            Button(String(bradipo: "Restore Mist Blue")) { accent = .mistBlue }
+            Button(String(bradipo: "Restore Mist Blue")) { setAccent(.mistBlue) }
                 .disabled(accent == .mistBlue)
             ColorPicker(Setting.accentColor.title(), selection: Binding { accent.glow } set: { color in
-                if let color = BreakAccent(color: NSColor(color)) { accent = color }
+                if let color = BreakAccent(color: NSColor(color)) { setAccent(color) }
             }, supportsOpacity: false)
             .labelsHidden()
             .takesSearchFocus()
@@ -1155,13 +1156,21 @@ private struct AccentPicker: View {
         } label: {
             RowLabel(.accentColor)
         }
+        .endsGlowPreview(of: overlay)
+    }
+
+    /// Saves a color chosen in the well, in the Colors panel or with the button, and previews the glow in it, as the
+    /// slider below previews its intensity. At 0% there's no glow to show. A color saved some other way, such as by
+    /// Restore Defaults, shows no preview.
+    private func setAccent(_ color: BreakAccent) {
+        guard color != accent else { return }
+        accent = color
+        overlay.previewGlowBriefly()
     }
 }
 
 private struct GlowSlider: View {
     let overlay: BreakOverlay
-    @ViewState private var isDragging = false
-    @ViewState private var previewEnd: Task<Void, Never>?
 
     var body: some View {
         let percent = Text(overlay.intensity.value, format: .percent.precision(.fractionLength(0)))
@@ -1170,12 +1179,7 @@ private struct GlowSlider: View {
                 Text(Setting.glowIntensity.title())
             } onEditingChanged: { editing in
                 // Accessibility adjustments can also send both editing callbacks in one turn.
-                let dragging = editing && NSEvent.pressedMouseButtons & 1 != 0
-                if dragging != isDragging {
-                    isDragging = dragging
-                    previewEnd?.cancel()
-                    overlay.setGlowPreview(dragging)
-                }
+                overlay.setGlowPreview(editing && NSEvent.pressedMouseButtons & 1 != 0)
             }
             .labelsHidden()
             .accessibilityValue(percent)
@@ -1188,28 +1192,23 @@ private struct GlowSlider: View {
         } label: {
             RowLabel(.glowIntensity)
         }
-        .onDisappear(perform: endPreview)
-        // Closing Settings keeps its form alive for the next time it opens.
-        .onReceive(NotificationCenter.default.publisher(for: NSWindow.willCloseNotification)) { event in
-            if event.object is SettingsWindow { endPreview() }
-        }
+        .endsGlowPreview(of: overlay)
     }
 
     private func adjust(_ value: Double) {
         overlay.setGlowIntensity(value)
-        guard !isDragging else { return }
-        overlay.setGlowPreview(true)
-        previewEnd?.cancel()
-        previewEnd = Task {
-            try? await Task.sleep(for: .seconds(1))
-            if !Task.isCancelled { overlay.setGlowPreview(false) }
-        }
+        overlay.previewGlowBriefly()
     }
+}
 
-    private func endPreview() {
-        isDragging = false
-        previewEnd?.cancel()
-        overlay.setGlowPreview(false)
+private extension View {
+    /// Ends the glow's preview as the row leaves the window, as when Settings shows another section, and as Settings
+    /// closes, which keeps its form alive for the next time it opens.
+    func endsGlowPreview(of overlay: BreakOverlay) -> some View {
+        onDisappear(perform: overlay.endGlowPreview)
+            .onReceive(NotificationCenter.default.publisher(for: NSWindow.willCloseNotification)) { event in
+                if event.object is SettingsWindow { overlay.endGlowPreview() }
+            }
     }
 }
 
