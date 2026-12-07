@@ -224,7 +224,7 @@
 "Remove the file" = "Fájl eltávolítása";
 "Choose" = "Kiválasztás";
 "The file is missing." = "A fájl nem található.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "A fájl nem futtatható. Adjon neki futtatási jogot a Terminalban a chmod +x paranccsal.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "A fájl nem futtatható. Adjon neki futtatási jogot a Terminalban a `chmod +x` paranccsal.";
 "%@, shortcut" = "%@, parancs";
 "None" = "Nincs";
 "The shortcut is missing." = "A parancs nem található.";

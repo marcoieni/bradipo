@@ -224,7 +224,7 @@
 "Remove the file" = "حذف فایل";
 "Choose" = "انتخاب";
 "The file is missing." = "فایل پیدا نشد.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "فایل قابل اجرا نیست. در Terminal دستور chmod +x را روی آن اجرا کنید.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "فایل قابل اجرا نیست. در Terminal دستور `chmod +x` را روی آن اجرا کنید.";
 "%@, shortcut" = "%@، میان‌بر";
 "None" = "هیچ‌کدام";
 "The shortcut is missing." = "میان‌بر پیدا نشد.";

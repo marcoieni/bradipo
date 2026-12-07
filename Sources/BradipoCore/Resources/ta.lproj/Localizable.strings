@@ -224,7 +224,7 @@
 "Remove the file" = "கோப்பை நீக்கு";
 "Choose" = "தேர்ந்தெடு";
 "The file is missing." = "கோப்பு கிடைக்கவில்லை.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "கோப்பை இயக்க முடியாது. Terminal-இல் அந்தக் கோப்புக்கு chmod +x கட்டளையை இயக்கவும்.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "கோப்பை இயக்க முடியாது. Terminal-இல் அந்தக் கோப்புக்கு `chmod +x` கட்டளையை இயக்கவும்.";
 "%@, shortcut" = "%@, குறுக்குவழி";
 "None" = "ஏதுமில்லை";
 "The shortcut is missing." = "குறுக்குவழி கிடைக்கவில்லை.";

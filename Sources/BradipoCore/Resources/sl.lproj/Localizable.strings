@@ -224,7 +224,7 @@
 "Remove the file" = "Odstrani datoteko";
 "Choose" = "Izberi";
 "The file is missing." = "Datoteka manjka.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Datoteka ni izvršljiva. V Terminalu ji z ukazom chmod +x dodelite dovoljenje za izvajanje.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Datoteka ni izvršljiva. V Terminalu ji z ukazom `chmod +x` dodelite dovoljenje za izvajanje.";
 "%@, shortcut" = "%@, bližnjica";
 "None" = "Brez";
 "The shortcut is missing." = "Bližnjica manjka.";

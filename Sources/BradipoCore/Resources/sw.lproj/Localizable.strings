@@ -224,7 +224,7 @@
 "Remove the file" = "Ondoa faili";
 "Choose" = "Chagua";
 "The file is missing." = "Faili haipatikani.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Faili haiwezi kutekelezwa. Tumia chmod +x kwenye faili hiyo katika Terminal.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Faili haiwezi kutekelezwa. Tumia `chmod +x` kwenye faili hiyo katika Terminal.";
 "%@, shortcut" = "%@, njia ya mkato";
 "None" = "Hakuna";
 "The shortcut is missing." = "Njia ya mkato haipatikani.";

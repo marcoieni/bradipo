@@ -224,7 +224,7 @@
 "Remove the file" = "Noņemt failu";
 "Choose" = "Izvēlēties";
 "The file is missing." = "Fails nav atrasts.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Fails nav izpildāms. Terminālī piešķiriet failam izpildes tiesības ar chmod +x.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Fails nav izpildāms. Terminālī piešķiriet failam izpildes tiesības ar `chmod +x`.";
 "%@, shortcut" = "%@, saīsne";
 "None" = "Nav";
 "The shortcut is missing." = "Saīsne nav atrasta.";

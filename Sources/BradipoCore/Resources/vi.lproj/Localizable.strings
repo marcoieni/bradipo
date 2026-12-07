@@ -224,7 +224,7 @@
 "Remove the file" = "Bỏ chọn tệp";
 "Choose" = "Chọn";
 "The file is missing." = "Không tìm thấy tệp.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Tệp không có quyền thực thi. Chạy lệnh chmod +x cho tệp trong Terminal.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Tệp không có quyền thực thi. Chạy lệnh `chmod +x` cho tệp trong Terminal.";
 "%@, shortcut" = "%@, phím tắt";
 "None" = "Không có";
 "The shortcut is missing." = "Không tìm thấy phím tắt.";

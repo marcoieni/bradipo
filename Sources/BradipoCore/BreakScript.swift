@@ -2,7 +2,8 @@ import Foundation
 
 /// Runs the file that Settings chooses for a break that starts or ends.
 public enum BreakScript {
-    /// What keeps a chosen file from running, in the words that its row in Settings and the log say it with.
+    /// What keeps a chosen file from running, in the words that its row in Settings and the log say it with. They're
+    /// inline Markdown, whose code the row shows in a monospaced font.
     public enum Problem: LocalizedError, Equatable, Sendable {
         case missing
         case notExecutable
@@ -10,7 +11,7 @@ public enum BreakScript {
         public var errorDescription: String? {
             switch self {
             case .missing: String(bradipo: "The file is missing.")
-            case .notExecutable: String(bradipo: "The file isn't executable. Run chmod +x on it in Terminal.")
+            case .notExecutable: String(bradipo: "The file isn't executable. Run `chmod +x` on it in Terminal.")
             }
         }
     }

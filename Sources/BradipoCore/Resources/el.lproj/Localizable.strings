@@ -224,7 +224,7 @@
 "Remove the file" = "Αφαίρεση αρχείου";
 "Choose" = "Επιλογή";
 "The file is missing." = "Το αρχείο λείπει.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Το αρχείο δεν είναι εκτελέσιμο. Εκτελέστε chmod +x για το αρχείο στο Τερματικό.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Το αρχείο δεν είναι εκτελέσιμο. Εκτελέστε `chmod +x` για το αρχείο στο Τερματικό.";
 "%@, shortcut" = "%@, συντόμευση";
 "None" = "Καμία";
 "The shortcut is missing." = "Η συντόμευση λείπει.";

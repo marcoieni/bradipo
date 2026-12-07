@@ -224,7 +224,7 @@
 "Remove the file" = "Usuń plik z ustawienia";
 "Choose" = "Wybierz";
 "The file is missing." = "Nie znaleziono pliku.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Plik nie jest wykonywalny. W Terminalu nadaj mu uprawnienie poleceniem chmod +x.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Plik nie jest wykonywalny. W Terminalu nadaj mu uprawnienie poleceniem `chmod +x`.";
 "%@, shortcut" = "%@, skrót";
 "None" = "Brak";
 "The shortcut is missing." = "Nie znaleziono skrótu.";

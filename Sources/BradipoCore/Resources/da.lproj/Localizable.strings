@@ -224,7 +224,7 @@
 "Remove the file" = "Fjern arkivet";
 "Choose" = "Vælg";
 "The file is missing." = "Arkivet mangler.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Arkivet kan ikke køres. Kør chmod +x på det i Terminal.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Arkivet kan ikke køres. Kør `chmod +x` på det i Terminal.";
 "%@, shortcut" = "%@, genvej";
 "None" = "Ingen";
 "The shortcut is missing." = "Genvejen mangler.";

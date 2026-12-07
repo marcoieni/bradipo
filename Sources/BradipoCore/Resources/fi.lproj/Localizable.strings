@@ -224,7 +224,7 @@
 "Remove the file" = "Poista tiedosto";
 "Choose" = "Valitse";
 "The file is missing." = "Tiedosto puuttuu.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Tiedostoa ei voi suorittaa. Anna sille suoritusoikeus Päätteessä komennolla chmod +x.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Tiedostoa ei voi suorittaa. Anna sille suoritusoikeus Päätteessä komennolla `chmod +x`.";
 "%@, shortcut" = "%@, pikakomento";
 "None" = "Ei mitään";
 "The shortcut is missing." = "Pikakomento puuttuu.";

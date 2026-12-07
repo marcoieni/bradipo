@@ -224,7 +224,7 @@
 "Remove the file" = "ఫైల్‌ను తీసివేయి";
 "Choose" = "ఎంచుకోండి";
 "The file is missing." = "ఫైల్ కనిపించలేదు.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "ఈ ఫైల్‌ను అమలు చేయలేరు. Terminalలో ఈ ఫైల్‌పై chmod +x అమలు చేయండి.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "ఈ ఫైల్‌ను అమలు చేయలేరు. Terminalలో ఈ ఫైల్‌పై `chmod +x` అమలు చేయండి.";
 "%@, shortcut" = "%@, షార్ట్‌కట్";
 "None" = "ఏదీ లేదు";
 "The shortcut is missing." = "షార్ట్‌కట్ కనిపించలేదు.";

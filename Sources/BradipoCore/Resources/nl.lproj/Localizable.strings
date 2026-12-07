@@ -224,7 +224,7 @@
 "Remove the file" = "Verwijder het bestand";
 "Choose" = "Kies";
 "The file is missing." = "Het bestand ontbreekt.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Het bestand is niet uitvoerbaar. Voer in Terminal chmod +x uit op dit bestand.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Het bestand is niet uitvoerbaar. Voer in Terminal `chmod +x` uit op dit bestand.";
 "%@, shortcut" = "%@, opdracht";
 "None" = "Geen";
 "The shortcut is missing." = "De opdracht ontbreekt.";

@@ -224,7 +224,7 @@
 "Remove the file" = "Dosyayı kaldır";
 "Choose" = "Seç";
 "The file is missing." = "Dosya bulunamadı.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Dosya çalıştırılabilir değil. Terminal’de dosya için chmod +x komutunu çalıştırın.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Dosya çalıştırılabilir değil. Terminal’de dosya için `chmod +x` komutunu çalıştırın.";
 "%@, shortcut" = "%@, kestirme";
 "None" = "Yok";
 "The shortcut is missing." = "Kestirme bulunamadı.";

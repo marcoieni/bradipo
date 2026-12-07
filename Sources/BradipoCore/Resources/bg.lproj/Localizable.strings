@@ -224,7 +224,7 @@
 "Remove the file" = "Премахни файла";
 "Choose" = "Избери";
 "The file is missing." = "Файлът липсва.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Файлът не е изпълним. Използвайте chmod +x за файла в Терминал.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Файлът не е изпълним. Използвайте `chmod +x` за файла в Терминал.";
 "%@, shortcut" = "%@, бърза команда";
 "None" = "Няма";
 "The shortcut is missing." = "Бързата команда липсва.";

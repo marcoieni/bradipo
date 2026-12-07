@@ -58,6 +58,16 @@ private let english = Locale(identifier: "en")
     }
 }
 
+@Test func theCommandThatAScriptRowAsksForIsCodeInEveryLanguage() throws {
+    // The row reads its problem as inline Markdown, as the info button reads an info, so the command shows in a
+    // monospaced font. A translation that changed it or lost a backtick would show it as words, or with a stray
+    // backtick.
+    let notExecutable = "The file isn't executable. Run `chmod +x` on it in Terminal."
+    for language in try languages() {
+        #expect(try code(in: try strings(in: language)[notExecutable]) == ["chmod +x"], "\(language)")
+    }
+}
+
 @Test func theSnoozeRowSaysTheLongestASnoozeLastsWhileTheWorkIntervalIsShorter() {
     // The pop-up shows the 10 minutes set, but no snooze lasts longer than the 5 of the work interval: the banner's
     // button and the tooltip of the menu's say so during a break. The shorter lengths they offer last as they say.

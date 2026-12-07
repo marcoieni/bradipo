@@ -224,7 +224,7 @@
 "Remove the file" = "Odstrániť súbor";
 "Choose" = "Vybrať";
 "The file is missing." = "Súbor chýba.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Súbor nie je spustiteľný. V Termináli preň spustite chmod +x.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Súbor nie je spustiteľný. V Termináli preň spustite `chmod +x`.";
 "%@, shortcut" = "%@, skratka";
 "None" = "Žiadna";
 "The shortcut is missing." = "Skratka chýba.";

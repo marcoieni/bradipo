@@ -224,7 +224,7 @@
 "Remove the file" = "ഫയൽ നീക്കുക";
 "Choose" = "തിരഞ്ഞെടുക്കുക";
 "The file is missing." = "ഫയൽ കണ്ടെത്തിയില്ല.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "ഫയൽ പ്രവർത്തിപ്പിക്കാനാവില്ല. Terminal ഉപയോഗിച്ച് ഈ ഫയലിൽ chmod +x പ്രവർത്തിപ്പിക്കുക.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "ഫയൽ പ്രവർത്തിപ്പിക്കാനാവില്ല. Terminal ഉപയോഗിച്ച് ഈ ഫയലിൽ `chmod +x` പ്രവർത്തിപ്പിക്കുക.";
 "%@, shortcut" = "%@, കുറുക്കുവഴി";
 "None" = "ഒന്നുമില്ല";
 "The shortcut is missing." = "കുറുക്കുവഴി കണ്ടെത്തിയില്ല.";

@@ -224,7 +224,7 @@
 "Remove the file" = "Alisin ang file";
 "Choose" = "Piliin";
 "The file is missing." = "Hindi makita ang file.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Hindi puwedeng patakbuhin ang file. Gamitin ang chmod +x sa file sa Terminal.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Hindi puwedeng patakbuhin ang file. Gamitin ang `chmod +x` sa file sa Terminal.";
 "%@, shortcut" = "%@, shortcut";
 "None" = "Wala";
 "The shortcut is missing." = "Hindi makita ang shortcut.";

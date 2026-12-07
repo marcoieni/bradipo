@@ -224,7 +224,7 @@
 "Remove the file" = "הסרת הקובץ";
 "Choose" = "בחירה";
 "The file is missing." = "הקובץ חסר.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "אין לקובץ הרשאת הרצה. יש להעניק לו הרשאה באמצעות chmod +x ב״מסוף״.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "אין לקובץ הרשאת הרצה. יש להעניק לו הרשאה באמצעות `chmod +x` ב״מסוף״.";
 "%@, shortcut" = "%@, קיצור";
 "None" = "ללא";
 "The shortcut is missing." = "הקיצור חסר.";

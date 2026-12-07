@@ -224,7 +224,7 @@
 "Remove the file" = "Retirer le fichier";
 "Choose" = "Choisir";
 "The file is missing." = "Le fichier est introuvable.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Le fichier n’est pas exécutable. Utilisez chmod +x dans Terminal pour le rendre exécutable.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Le fichier n’est pas exécutable. Utilisez `chmod +x` dans Terminal pour le rendre exécutable.";
 "%@, shortcut" = "%@, raccourci";
 "None" = "Aucun";
 "The shortcut is missing." = "Le raccourci est introuvable.";
