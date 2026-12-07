@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Satu pesan per baris. Setiap istirahat singkat, spanduk menampilkan salah satunya secara acak.";
 "Long break phrases" = "Pesan istirahat panjang";
 "One per line. Each long break shows one of them at random in the banner." = "Satu pesan per baris. Setiap istirahat panjang, spanduk menampilkan salah satunya secara acak.";
+"Turn on %@ in %@ to edit them." = "Nyalakan “%@” di bagian “%@” untuk mengeditnya.";
 "Accent color" = "Warna aksen";
 "Colors the border glow and the banner." = "Menentukan warna cahaya tepi layar dan spanduk.";
 "Border glow intensity" = "Intensitas cahaya tepi layar";

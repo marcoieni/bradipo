@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "প্রতি লাইনে একটি করে লিখুন। প্রতিটি ছোট বিরতিতে ব্যানারে যেকোনো একটি বার্তা দেখানো হবে।";
 "Long break phrases" = "দীর্ঘ বিরতির বার্তা";
 "One per line. Each long break shows one of them at random in the banner." = "প্রতি লাইনে একটি করে লিখুন। প্রতিটি দীর্ঘ বিরতিতে ব্যানারে যেকোনো একটি বার্তা দেখানো হবে।";
+"Turn on %@ in %@ to edit them." = "এগুলো সম্পাদনা করতে “%2$@” বিভাগে “%1$@” চালু করুন।";
 "Accent color" = "বিশেষ রং";
 "Colors the border glow and the banner." = "পর্দার ধারের আভা ও ব্যানারে এই রং দেখা যায়।";
 "Border glow intensity" = "ধারের আভার তীব্রতা";

@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Én pr. linje. Ved hver kort pause viser banneret en tilfældig tekst fra listen.";
 "Long break phrases" = "Tekster til lange pauser";
 "One per line. Each long break shows one of them at random in the banner." = "Én pr. linje. Ved hver lang pause viser banneret en tilfældig tekst fra listen.";
+"Turn on %@ in %@ to edit them." = "Slå ”%@” til i ”%@” for at redigere dem.";
 "Accent color" = "Accentfarve";
 "Colors the border glow and the banner." = "Bestemmer farven på kantlyset og banneret.";
 "Border glow intensity" = "Kantlysets styrke";

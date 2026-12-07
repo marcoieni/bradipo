@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "每行一句。每次短休息時，橫幅會隨機顯示其中一句。";
 "Long break phrases" = "長休息提示語";
 "One per line. Each long break shows one of them at random in the banner." = "每行一句。每次長休息時，橫幅會隨機顯示其中一句。";
+"Turn on %@ in %@ to edit them." = "在「%2$@」中開啟「%1$@」後即可編輯。";
 "Accent color" = "強調顏色";
 "Colors the border glow and the banner." = "套用至螢幕邊緣的光暈和橫幅。";
 "Border glow intensity" = "邊緣光暈強度";

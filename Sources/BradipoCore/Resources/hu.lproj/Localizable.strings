@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Soronként egy üzenet. Minden rövid szünetben egy véletlenszerűen kiválasztott üzenet jelenik meg a sávban.";
 "Long break phrases" = "Hosszú szünetek üzenetei";
 "One per line. Each long break shows one of them at random in the banner." = "Soronként egy üzenet. Minden hosszú szünetben egy véletlenszerűen kiválasztott üzenet jelenik meg a sávban.";
+"Turn on %@ in %@ to edit them." = "A szerkesztésükhöz kapcsolja be ezt a beállítást: %2$@ > %1$@.";
 "Accent color" = "Kiemelőszín";
 "Colors the border glow and the banner." = "A képernyő szélének és a sávnak a színét adja meg.";
 "Border glow intensity" = "Szegélyfény erőssége";

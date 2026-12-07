@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "வரிக்கு ஒரு செய்தி. ஒவ்வொரு சிறிய இடைவேளையிலும் இவற்றில் ஒன்று சீரற்ற முறையில் தேர்ந்தெடுக்கப்பட்டுப் பட்டையில் தெரியும்.";
 "Long break phrases" = "நீண்ட இடைவேளைச் செய்திகள்";
 "One per line. Each long break shows one of them at random in the banner." = "வரிக்கு ஒரு செய்தி. ஒவ்வொரு நீண்ட இடைவேளையிலும் இவற்றில் ஒன்று சீரற்ற முறையில் தேர்ந்தெடுக்கப்பட்டுப் பட்டையில் தெரியும்.";
+"Turn on %@ in %@ to edit them." = "இவற்றைத் திருத்த, “%2$@” பிரிவில் “%1$@” என்பதை இயக்கவும்.";
 "Accent color" = "சிறப்பு நிறம்";
 "Colors the border glow and the banner." = "விளிம்பின் ஒளிக்கும் பட்டைக்கும் இந்த நிறம் பயன்படும்.";
 "Border glow intensity" = "விளிம்பு ஒளியின் செறிவு";

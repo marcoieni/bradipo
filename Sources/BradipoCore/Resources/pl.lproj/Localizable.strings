@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Jeden tekst na wiersz. Przy każdej krótkiej przerwie baner wyświetla jeden z nich losowo.";
 "Long break phrases" = "Teksty długich przerw";
 "One per line. Each long break shows one of them at random in the banner." = "Jeden tekst na wiersz. Przy każdej długiej przerwie baner wyświetla jeden z nich losowo.";
+"Turn on %@ in %@ to edit them." = "Włącz „%@” w sekcji „%@”, aby je edytować.";
 "Accent color" = "Kolor akcentu";
 "Colors the border glow and the banner." = "Określa kolor poświaty i banera.";
 "Border glow intensity" = "Intensywność poświaty na krawędziach";

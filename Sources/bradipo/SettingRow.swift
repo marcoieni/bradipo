@@ -42,10 +42,7 @@ struct SettingRow: View {
         case .shortBreakPhrases:
             DependentRow(on: DefaultsKey.showBreakBanner) { PhrasesEditor(setting: setting, kind: .short) }
         case .longBreakPhrases:
-            // Like the other long-break rows, it doesn't matter while there are no long breaks either.
-            DependentRow(on: DefaultsKey.showBreakBanner) {
-                DependentRow(on: DefaultsKey.longBreaksEnabled) { PhrasesEditor(setting: setting, kind: .long) }
-            }
+            DependentRow(on: DefaultsKey.showBreakBanner) { LongBreakPhrases(setting: setting) }
         case .accentColor:
             AccentPicker(overlay: host.overlay)
         case .glowIntensity:
@@ -161,6 +158,17 @@ extension EnvironmentValues {
     private struct SearchFocusKey: EnvironmentKey {
         static var defaultValue: SearchFocus? { nil }
     }
+
+    /// Shows a setting elsewhere in the settings window, as a click on a search result does. A row links to the setting
+    /// with it.
+    var showSetting: (@MainActor (SettingsSearch.Place) -> Void)? {
+        get { self[ShowSettingKey.self] }
+        set { self[ShowSettingKey.self] = newValue }
+    }
+
+    private struct ShowSettingKey: EnvironmentKey {
+        static var defaultValue: (@MainActor (SettingsSearch.Place) -> Void)? { nil }
+    }
 }
 
 /// Takes the keyboard for a search result that points at the row's setting, or at a day of the working hours. It's on
@@ -192,8 +200,16 @@ private struct SearchFocusTarget: ViewModifier {
 }
 
 /// A row's title, with a line of detail under it where there's something to add, and a button after the title that
-/// shows more about a setting that has more to say. A problem with the setting takes the detail's place.
+/// shows more about a setting that has more to say. A link to another setting, or a problem with the setting, takes
+/// the detail's place.
 private struct RowLabel: View {
+    /// A link to a setting elsewhere in Settings, out of sight, such as the switch in another section that a greyed-out
+    /// row waits for.
+    struct SettingLink {
+        let words: String
+        let place: SettingsSearch.Place
+    }
+
     /// What keeps a setting from working, such as a script's file that's missing. The row marks it as a warning, so
     /// that it doesn't pass for a hint.
     struct Problem {
@@ -212,18 +228,22 @@ private struct RowLabel: View {
     let title: String
     let detail: String?
     let info: String?
+    let link: SettingLink?
     let problem: Problem?
+    @Environment(\.showSetting) private var showSetting
 
-    init(title: String, detail: String?, info: String? = nil, problem: Problem? = nil) {
+    init(title: String, detail: String?, info: String? = nil, link: SettingLink? = nil, problem: Problem? = nil) {
         self.title = title
         self.detail = detail
         self.info = info
+        self.link = link
         self.problem = problem
     }
 
     /// Labels a setting with the catalog's words. A detail given here replaces the catalog's.
-    init(_ setting: Setting, detail: String? = nil, problem: Problem? = nil) {
-        self.init(title: setting.title(), detail: detail ?? setting.detail(), info: setting.info(), problem: problem)
+    init(_ setting: Setting, detail: String? = nil, link: SettingLink? = nil, problem: Problem? = nil) {
+        self.init(title: setting.title(), detail: detail ?? setting.detail(), info: setting.info(), link: link,
+                  problem: problem)
     }
 
     var body: some View {
@@ -236,6 +256,15 @@ private struct RowLabel: View {
             }
             if let problem {
                 ProblemLine(problem: problem)
+            } else if let link {
+                Button { showSetting?(link.place) } label: {
+                    Text(link.words)
+                        .font(.subheadline)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .buttonStyle(.link)
+                // It leads to what turns the row on, so it works while the row is greyed out.
+                .environment(\.isEnabled, true)
             } else if let detail {
                 Text(detail)
                     .font(.subheadline)
@@ -1145,6 +1174,25 @@ private struct BannerReset: View {
     }
 }
 
+/// The long breaks' phrases, which, like the other long-break rows, don't matter while there are no long breaks. Every
+/// other row that greys out sits under the switch it waits for, but the long breaks' is in another section, out of
+/// sight, so the row says where it is, as a link to it. It says so only while the long breaks alone grey the list out:
+/// while the banner is off too, the banner's switch at the top of the section says why, as it does for the short
+/// breaks' phrases, and turning on long breaks alone wouldn't let anyone edit them.
+private struct LongBreakPhrases: View {
+    let setting: Setting
+    @AppStorage(DefaultsKey.longBreaksEnabled) private var longBreaks = false
+    /// Whether the banner is on, as the list waits for it too.
+    @Environment(\.isEnabled) private var isEnabled
+
+    var body: some View {
+        let link = RowLabel.SettingLink(words: Setting.longBreakPhrasesOffDetail(),
+                                        place: .init(section: Setting.longBreaks.section, setting: .longBreaks))
+        PhrasesEditor(setting: setting, kind: .long, offSwitch: isEnabled && !longBreaks ? link : nil)
+            .disabled(!longBreaks)
+    }
+}
+
 /// The phrases the banner can show for a kind of break, typed one on each line.
 /// A break reads them as it starts, so there's nothing to apply.
 private struct PhrasesEditor: View {
@@ -1155,13 +1203,17 @@ private struct PhrasesEditor: View {
 
     let setting: Setting
     let kind: BreakKind
+    /// What the row says in place of the catalog's detail while a switch in another section greys the list out: a link
+    /// to the switch. The editor has its words as its hint too, as VoiceOver reads the editor with its title alone.
+    let offSwitch: RowLabel.SettingLink?
     @AppStorage private var saved: String
     @Environment(\.undoManager) private var undoManager
     @Environment(\.searchFocus) private var searchFocus
 
-    init(setting: Setting, kind: BreakKind) {
+    init(setting: Setting, kind: BreakKind, offSwitch: RowLabel.SettingLink? = nil) {
         self.setting = setting
         self.kind = kind
+        self.offSwitch = offSwitch
         _saved = AppStorage(wrappedValue: "", kind.phrasesKey)
     }
 
@@ -1180,7 +1232,7 @@ private struct PhrasesEditor: View {
                     // The row updates with each change of the saved list, which is what this reads.
                     .disabled(!DefaultsKey.hasCustomPhrases(for: kind))
             } label: {
-                RowLabel(setting)
+                RowLabel(setting, link: offSwitch)
             }
             TextEditor(text: $saved)
                 // Typing back the original phrases leaves nothing saved, so they go on following the app's language.
@@ -1188,6 +1240,7 @@ private struct PhrasesEditor: View {
                 .font(.body)
                 .takesSearchFocus(typing: true)
                 .accessibilityLabel(setting.title())
+                .accessibilityHint(Text(offSwitch?.words ?? ""))
                 // A phrase takes one line, where a tab has no use, so Tab and Shift-Tab move to the next and the
                 // previous control as in a text field, rather than only Control-Tab. Shift-Tab arrives as a backtab.
                 .onKeyPress(keys: [.tab, KeyEquivalent("\u{19}")]) { press in

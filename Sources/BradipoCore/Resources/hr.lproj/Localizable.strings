@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Jedna po retku. Pri svakoj kratkoj stanci na natpisu se prikazuje nasumično odabrana poruka.";
 "Long break phrases" = "Poruke za duge stanke";
 "One per line. Each long break shows one of them at random in the banner." = "Jedna po retku. Pri svakoj dugoj stanci na natpisu se prikazuje nasumično odabrana poruka.";
+"Turn on %@ in %@ to edit them." = "Uključite „%@” u odjeljku „%@” kako biste ih uređivali.";
 "Accent color" = "Boja naglaska";
 "Colors the border glow and the banner." = "Određuje boju sjaja ruba i natpisa.";
 "Border glow intensity" = "Intenzitet sjaja ruba";

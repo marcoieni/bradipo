@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "هر عبارت در یک خط. در هر استراحت کوتاه، یکی از آن‌ها به‌تصادف روی نوار نمایش داده می‌شود.";
 "Long break phrases" = "عبارت‌های استراحت طولانی";
 "One per line. Each long break shows one of them at random in the banner." = "هر عبارت در یک خط. در هر استراحت طولانی، یکی از آن‌ها به‌تصادف روی نوار نمایش داده می‌شود.";
+"Turn on %@ in %@ to edit them." = "برای ویرایش آن‌ها، «%@» را در بخش «%@» روشن کنید.";
 "Accent color" = "رنگ تأکیدی";
 "Colors the border glow and the banner." = "رنگ حاشیهٔ نورانی و نوار یادآور را تعیین می‌کند.";
 "Border glow intensity" = "شدت نور حاشیه";

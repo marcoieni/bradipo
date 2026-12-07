@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Üks sõnum rea kohta. Iga lühikese pausi ajal kuvab riba üht juhuslikult valitud sõnumit.";
 "Long break phrases" = "Pika pausi sõnumid";
 "One per line. Each long break shows one of them at random in the banner." = "Üks sõnum rea kohta. Iga pika pausi ajal kuvab riba üht juhuslikult valitud sõnumit.";
+"Turn on %@ in %@ to edit them." = "Nende muutmiseks lülita „%@“ jaotises „%@“ sisse.";
 "Accent color" = "Rõhuvärv";
 "Colors the border glow and the banner." = "Määrab helendavate servade ja pausiriba värvi.";
 "Border glow intensity" = "Servade helenduse tugevus";

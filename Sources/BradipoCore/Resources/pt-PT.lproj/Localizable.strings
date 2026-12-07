@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Uma por linha. Em cada pausa curta, a faixa mostra uma das frases ao acaso.";
 "Long break phrases" = "Frases para pausas longas";
 "One per line. Each long break shows one of them at random in the banner." = "Uma por linha. Em cada pausa longa, a faixa mostra uma das frases ao acaso.";
+"Turn on %@ in %@ to edit them." = "Ative «%@» em «%@» para as editar.";
 "Accent color" = "Cor de destaque";
 "Colors the border glow and the banner." = "Define a cor do contorno luminoso e da faixa.";
 "Border glow intensity" = "Intensidade do contorno luminoso";

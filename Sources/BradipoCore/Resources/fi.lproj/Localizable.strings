@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Yksi teksti riville. Jokaisella lyhyellä tauolla palkissa näkyy yksi satunnaisesti valittu teksti.";
 "Long break phrases" = "Pitkän tauon tekstit";
 "One per line. Each long break shows one of them at random in the banner." = "Yksi teksti riville. Jokaisella pitkällä tauolla palkissa näkyy yksi satunnaisesti valittu teksti.";
+"Turn on %@ in %@ to edit them." = "Ota ”%@” käyttöön osiossa ”%@”, jotta voit muokata niitä.";
 "Accent color" = "Korostusväri";
 "Colors the border glow and the banner." = "Määrittää reunan hohteen ja palkin värin.";
 "Border glow intensity" = "Reunan hohteen voimakkuus";

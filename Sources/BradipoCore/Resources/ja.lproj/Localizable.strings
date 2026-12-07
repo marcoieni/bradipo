@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "1行に1つ入力してください。短い休憩のたびに、いずれかがランダムにバナーに表示されます。";
 "Long break phrases" = "長い休憩のメッセージ";
 "One per line. Each long break shows one of them at random in the banner." = "1行に1つ入力してください。長い休憩のたびに、いずれかがランダムにバナーに表示されます。";
+"Turn on %@ in %@ to edit them." = "編集するには、「%2$@」で「%1$@」をオンにしてください。";
 "Accent color" = "アクセントカラー";
 "Colors the border glow and the banner." = "画面の縁の光とバナーに使う色です。";
 "Border glow intensity" = "画面の縁の光の強さ";

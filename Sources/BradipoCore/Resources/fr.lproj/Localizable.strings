@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Un message par ligne. À chaque pause courte, la bannière en affiche un au hasard.";
 "Long break phrases" = "Messages des pauses longues";
 "One per line. Each long break shows one of them at random in the banner." = "Un message par ligne. À chaque pause longue, la bannière en affiche un au hasard.";
+"Turn on %@ in %@ to edit them." = "Activez « %@ » dans la section « %@ » pour les modifier.";
 "Accent color" = "Couleur d’accentuation";
 "Colors the border glow and the banner." = "S’applique à la lueur du bord de l’écran et à la bannière.";
 "Border glow intensity" = "Intensité de la lueur du bord";

@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Po vieną eilutėje. Per kiekvieną trumpą pertrauką juostoje rodoma atsitiktinai parinkta žinutė.";
 "Long break phrases" = "Ilgų pertraukų žinutės";
 "One per line. Each long break shows one of them at random in the banner." = "Po vieną eilutėje. Per kiekvieną ilgą pertrauką juostoje rodoma atsitiktinai parinkta žinutė.";
+"Turn on %@ in %@ to edit them." = "Kad galėtumėte jas redaguoti, įjunkite „%@“ skiltyje „%@“.";
 "Accent color" = "Akcento spalva";
 "Colors the border glow and the banner." = "Nustato kraštų švytėjimo ir juostos spalvą.";
 "Border glow intensity" = "Kraštų švytėjimo stiprumas";

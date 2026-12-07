@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "ใส่บรรทัดละหนึ่งข้อความ แบนเนอร์จะสุ่มแสดงหนึ่งข้อความทุกครั้งที่พักสั้น";
 "Long break phrases" = "ข้อความสำหรับการพักยาว";
 "One per line. Each long break shows one of them at random in the banner." = "ใส่บรรทัดละหนึ่งข้อความ แบนเนอร์จะสุ่มแสดงหนึ่งข้อความทุกครั้งที่พักยาว";
+"Turn on %@ in %@ to edit them." = "เปิด “%@” ใน “%@” เพื่อแก้ไขข้อความเหล่านี้";
 "Accent color" = "สีเน้น";
 "Colors the border glow and the banner." = "กำหนดสีของแสงที่ขอบหน้าจอและแบนเนอร์";
 "Border glow intensity" = "ความเข้มแสงที่ขอบหน้าจอ";

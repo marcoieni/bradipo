@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "ఒక్కో పంక్తిలో ఒక వాక్యం రాయండి. ప్రతి చిన్న విరామంలో వీటిలో ఏదో ఒకటి బ్యానర్‌లో కనిపిస్తుంది.";
 "Long break phrases" = "సుదీర్ఘ విరామం కోసం వాక్యాలు";
 "One per line. Each long break shows one of them at random in the banner." = "ఒక్కో పంక్తిలో ఒక వాక్యం రాయండి. ప్రతి సుదీర్ఘ విరామంలో వీటిలో ఏదో ఒకటి బ్యానర్‌లో కనిపిస్తుంది.";
+"Turn on %@ in %@ to edit them." = "వీటిని మార్చడానికి “%2$@” విభాగంలో “%1$@” ఆన్ చేయండి.";
 "Accent color" = "ప్రధాన రంగు";
 "Colors the border glow and the banner." = "అంచుల వెలుగుకు, బ్యానర్‌కు ఈ రంగు వర్తిస్తుంది.";
 "Border glow intensity" = "అంచుల వెలుగు తీవ్రత";

@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "ഓരോ വരിയിലും ഒരു വാക്യം എഴുതുക. ഓരോ ചെറിയ ഇടവേളയിലും ഇവയിൽ ഏതെങ്കിലും ഒന്ന് ബാനറിൽ കാണിക്കും.";
 "Long break phrases" = "നീണ്ട ഇടവേളയിലെ വാക്യങ്ങൾ";
 "One per line. Each long break shows one of them at random in the banner." = "ഓരോ വരിയിലും ഒരു വാക്യം എഴുതുക. ഓരോ നീണ്ട ഇടവേളയിലും ഇവയിൽ ഏതെങ്കിലും ഒന്ന് ബാനറിൽ കാണിക്കും.";
+"Turn on %@ in %@ to edit them." = "ഇവ എഡിറ്റ് ചെയ്യാൻ “%2$@” വിഭാഗത്തിൽ “%1$@” ഓണാക്കുക.";
 "Accent color" = "പ്രധാന നിറം";
 "Colors the border glow and the banner." = "അരികിലെ തിളക്കത്തിനും ബാനറിനും ഈ നിറം നൽകും.";
 "Border glow intensity" = "അരികിലെ തിളക്കത്തിന്റെ തീവ്രത";

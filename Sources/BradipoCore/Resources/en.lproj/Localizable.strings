@@ -186,6 +186,9 @@
 "One per line. Each short break shows one of them at random in the banner." = "One per line. Each short break shows one of them at random in the banner.";
 "Long break phrases" = "Long break phrases";
 "One per line. Each long break shows one of them at random in the banner." = "One per line. Each long break shows one of them at random in the banner.";
+/* In place of the line above while long breaks are off, which greys out their phrases: the name of the setting
+   that turns them on, "Long breaks", and of its section, "Rhythm". A link that shows the setting. */
+"Turn on %@ in %@ to edit them." = "Turn on %@ in %@ to edit them.";
 "Accent color" = "Accent color";
 "Colors the border glow and the banner." = "Colors the border glow and the banner.";
 "Border glow intensity" = "Border glow intensity";

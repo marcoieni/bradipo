@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "한 줄에 하나씩 입력하세요. 짧은 휴식마다 임의의 문구 하나가 배너에 표시됩니다.";
 "Long break phrases" = "긴 휴식 문구";
 "One per line. Each long break shows one of them at random in the banner." = "한 줄에 하나씩 입력하세요. 긴 휴식마다 임의의 문구 하나가 배너에 표시됩니다.";
+"Turn on %@ in %@ to edit them." = "편집하려면 ‘%2$@’에서 ‘%1$@’ 설정을 켜세요.";
 "Accent color" = "강조 색상";
 "Colors the border glow and the banner." = "테두리의 빛과 배너에 적용됩니다.";
 "Border glow intensity" = "테두리 밝기";

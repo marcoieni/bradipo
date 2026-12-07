@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Weka ujumbe mmoja kwa kila mstari. Kwa kila mapumziko mafupi, bango huonyesha mmoja uliochaguliwa bila mpangilio.";
 "Long break phrases" = "Ujumbe wa mapumziko marefu";
 "One per line. Each long break shows one of them at random in the banner." = "Weka ujumbe mmoja kwa kila mstari. Kwa kila mapumziko marefu, bango huonyesha mmoja uliochaguliwa bila mpangilio.";
+"Turn on %@ in %@ to edit them." = "Washa “%@” katika “%@” ili uweze kuhariri ujumbe huu.";
 "Accent color" = "Rangi ya kuangazia";
 "Colors the border glow and the banner." = "Hubadili rangi ya mwangaza wa ukingo na ya bango.";
 "Border glow intensity" = "Kiwango cha mwangaza wa ukingo";

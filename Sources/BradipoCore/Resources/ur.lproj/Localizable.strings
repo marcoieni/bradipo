@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "ہر سطر پر ایک جملہ لکھیں۔ ہر مختصر وقفے پر ان میں سے کوئی ایک جملہ بینر پر دکھائی دیتا ہے۔";
 "Long break phrases" = "طویل وقفے کے جملے";
 "One per line. Each long break shows one of them at random in the banner." = "ہر سطر پر ایک جملہ لکھیں۔ ہر طویل وقفے پر ان میں سے کوئی ایک جملہ بینر پر دکھائی دیتا ہے۔";
+"Turn on %@ in %@ to edit them." = "ان جملوں میں ترمیم کے لیے ”%2$@“ میں ”%1$@“ آن کریں۔";
 "Accent color" = "نمایاں رنگ";
 "Colors the border glow and the banner." = "کنارے کی روشنی اور بینر کا رنگ بدلتا ہے۔";
 "Border glow intensity" = "کنارے کی روشنی کی شدت";

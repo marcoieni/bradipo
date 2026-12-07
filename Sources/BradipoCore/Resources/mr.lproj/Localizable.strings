@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "प्रत्येक ओळीवर एक वाक्य लिहा. प्रत्येक लहान विश्रांतीत त्यांपैकी एखादे वाक्य बॅनरवर दिसते.";
 "Long break phrases" = "मोठ्या विश्रांतीसाठी वाक्ये";
 "One per line. Each long break shows one of them at random in the banner." = "प्रत्येक ओळीवर एक वाक्य लिहा. प्रत्येक मोठ्या विश्रांतीत त्यांपैकी एखादे वाक्य बॅनरवर दिसते.";
+"Turn on %@ in %@ to edit them." = "ही वाक्ये संपादित करण्यासाठी “%2$@” विभागात “%1$@” चालू करा.";
 "Accent color" = "उठावाचा रंग";
 "Colors the border glow and the banner." = "कडेचा प्रकाश आणि बॅनर यांचा रंग ठरवतो.";
 "Border glow intensity" = "कडेच्या प्रकाशाची तीव्रता";

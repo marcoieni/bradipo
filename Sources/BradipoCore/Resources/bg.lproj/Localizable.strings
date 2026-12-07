@@ -143,6 +143,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "По едно на ред. При всяка кратка почивка банерът показва произволно послание от списъка.";
 "Long break phrases" = "Послания за дългите почивки";
 "One per line. Each long break shows one of them at random in the banner." = "По едно на ред. При всяка дълга почивка банерът показва произволно послание от списъка.";
+"Turn on %@ in %@ to edit them." = "Включете „%@“ в раздела „%@“, за да ги редактирате.";
 "Accent color" = "Акцентен цвят";
 "Colors the border glow and the banner." = "Определя цвета на сиянието и банера.";
 "Border glow intensity" = "Сила на сиянието по ръба";
