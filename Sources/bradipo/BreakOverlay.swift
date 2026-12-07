@@ -668,6 +668,11 @@ private struct BreakCard: View {
     /// The coordinate space that buttons are measured in: the whole card's, whatever scale the label is drawn at.
     /// It's read where the buttons are measured, which isn't on the main actor.
     private nonisolated static let space = "card"
+    /// The widest the phrase can be at the banner's natural size. A phrase can be any length. Left alone, the banner
+    /// would grow to the display's width and then shrink its text to fit. So a phrase wider than this goes on to a
+    /// second line, which the banner is tall enough for, and ends in an ellipsis if it's longer still. A line takes
+    /// about 60 Latin letters, and fewer of wider characters.
+    private static let phraseLimit: CGFloat = 480
     @AppStorage(DefaultsKey.accentColor) private var accent = BreakAccent.mistBlue
     @Environment(\.colorSchemeContrast) private var contrast
     private let cream = Color(red: 0.97, green: 0.96, blue: 0.89)
@@ -680,23 +685,27 @@ private struct BreakCard: View {
         Group {
             if let naturalSize {
                 GeometryReader { area in
-                    let scale = min(area.size.width / naturalSize.width, area.size.height / naturalSize.height)
-                    // The label is at least its natural width scaled. Font widths needn't change in proportion to
-                    // their point size, so the phrase may not fill that, but the sloth, the divider and the time
-                    // stay where scaling puts them. A phrase that needs more takes it from the banner, up to its
-                    // width, rather than stopping at the natural size's limit: a banner made wider than its scale
-                    // shows more of a long phrase, on fewer lines.
+                    let widthScale = area.size.width / naturalSize.width
+                    let heightScale = area.size.height / naturalSize.height
+                    let scale = min(widthScale, heightScale)
+                    // In a banner stretched wider than its height scales it, a phrase that needs more room takes
+                    // it, with the label growing up to the banner's width, so the banner shows more of a long
+                    // phrase, on fewer lines. Any other banner keeps the phrase within its limit, scaled: the
+                    // natural width is rounded up to a whole point, which leaves the row a little wider than
+                    // that: enough to let a word move up a line.
+                    let phraseWidth = widthScale > heightScale ? .infinity : Self.phraseLimit * scale
+                    // The label is at least its natural width scaled, so the sloth, the divider and the time stay
+                    // where scaling puts them, also where the label would like to be narrower. Font widths needn't
+                    // change in proportion to their point size. And with the natural width rounded up, even at
+                    // the natural size the label would like a fraction of a point less: with a short phrase, the
+                    // sloth and the time would sit a quarter of a point in from their places.
                     PreferredWidth(minimum: naturalSize.width * scale) {
-                        label(scale: scale, phraseWidth: .infinity)
+                        label(scale: scale, phraseWidth: phraseWidth)
                     }
                     .frame(width: area.size.width, height: area.size.height)
                 }
             } else {
-                // A phrase can be any length. Left alone, the banner would grow to the display's width and then
-                // shrink its text to fit. So a phrase wider than this goes on to a second line, which the banner
-                // is tall enough for, and ends in an ellipsis if it's longer still. A line takes about 60 Latin
-                // letters, and fewer of wider characters.
-                label(scale: 1, phraseWidth: 480).fixedSize()
+                label(scale: 1, phraseWidth: Self.phraseLimit).fixedSize()
             }
         }
         .background {
@@ -1073,6 +1082,9 @@ private struct PreferredWidth: Layout {
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         guard let view = subviews.first else { return .zero }
+        // Offered no more than its minimum, the view takes all it's offered, however wide it would like to be. That
+        // spares measuring it again at each tick of the countdown, as in a banner that isn't stretched.
+        if let width = proposal.width, width <= minimum { return view.sizeThatFits(proposal) }
         let ideal = max(minimum, view.sizeThatFits(.unspecified).width)
         return view.sizeThatFits(ProposedViewSize(width: min(ideal, proposal.width ?? ideal), height: proposal.height))
     }
