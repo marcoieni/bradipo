@@ -109,8 +109,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         // singular for a break isn't inside the plural, as Italian "pausa" isn't in "pause", one of them has the
         // singular, so that a search with it doesn't find only the long breaks' frequency.
         case .workInterval: ["Custom", "Break interval", "Break frequency", "Time between breaks", "How often"]
-        // Custom, and what someone who wants longer or shorter breaks calls how long one lasts. "Time between breaks"
-        // has both its words, but the lengths have it as a whole keyword, so "break time" opens them first.
+        // Custom, and what someone who wants longer or shorter breaks calls how long one lasts. The work interval's
+        // "Time between breaks" has both words of "Break time", but only the lengths have it as a whole keyword, so a
+        // search for it opens them first.
         case .shortBreakLength, .longBreakLength: ["Custom", "Break time"]
         case .longBreakFrequency: ["Long break after", "Long break frequency"]
         case .snoozeLength: ["Postpone", "Delay", "Later", "Custom"]
