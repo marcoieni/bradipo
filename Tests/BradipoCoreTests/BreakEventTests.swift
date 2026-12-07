@@ -212,3 +212,14 @@ private extension BreakTimer {
     // what was done by hand is still a snooze.
     #expect(!timer.isSnoozed)
 }
+
+@Test func aPauseDuringABreakEndsItAsASnoozeByHand() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, snoozeDuration: 10, now: 0)
+    timer.tick(at: 20, activity: .active)
+    let beforePause = timer
+    timer.pause(until: nil, at: 22)
+    // The pause snoozes the break first, so the end script and shortcut run, as for any snooze.
+    #expect(BreakEvent(from: beforePause, to: timer) == .ended(.short))
+    // A link that pauses has VoiceOver say the break is snoozed, as `snooze-break` does.
+    #expect(BreakByHand(from: beforePause, to: timer) == .snoozed(.short))
+}

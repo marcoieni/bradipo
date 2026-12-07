@@ -38,10 +38,6 @@
 "Long break next" = "Следва дълга почивка";
 "Snooze Short Break" = "Отложи кратката почивка";
 "Snooze Long Break" = "Отложи дългата почивка";
-"Back in %@" = "Отново след %@";
-"Waits for working hours" = "Изчаква началото на работното време";
-"Snooze Short Break For" = "Отложи кратката почивка с";
-"Snooze Long Break For" = "Отложи дългата почивка с";
 "Restart Timer" = "Рестартирай таймера";
 "Add a minute" = "Добави минута";
 "Remove a minute" = "Премахни минута";

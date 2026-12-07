@@ -38,10 +38,6 @@
 "Long break next" = "下次為長休息";
 "Snooze Short Break" = "延後短休息";
 "Snooze Long Break" = "延後長休息";
-"Back in %@" = "%@後恢復";
-"Waits for working hours" = "等到工作時間開始";
-"Snooze Short Break For" = "短休息延後時間";
-"Snooze Long Break For" = "長休息延後時間";
 "Restart Timer" = "重新開始計時";
 "Add a minute" = "增加一分鐘";
 "Remove a minute" = "減少一分鐘";

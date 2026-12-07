@@ -112,9 +112,8 @@ public struct BreakTimer: Sendable {
         guard let snoozeLength else { return [] }
         return Set(Self.snoozePresets.filter { $0 <= workDuration } + [snoozeLength]).sorted()
     }
-    /// Whether there's a choice of snooze lengths: one besides `snoozeLength`, for the arrow on the banner's snooze
-    /// button and the item below the menu's snooze action to offer. A work interval shorter than every other preset
-    /// leaves none.
+    /// Whether there's a choice of snooze lengths: one besides `snoozeLength`, for the arrows beside the snooze buttons
+    /// on the banner and in the menu to offer. A work interval shorter than every other preset leaves none.
     public var hasSnoozeChoice: Bool { snoozeChoices.count > 1 }
     /// Whether the work countdown is running down to a break of the kind that was snoozed, which is next. A countdown
     /// that starts over, as after time away, ends the snooze, and so does a break that starts.
@@ -538,6 +537,18 @@ public struct BreakTimer: Sendable {
         if paused { remaining = workLeft(at: now) }
         isManuallyPaused = paused
         lastTick = now
+    }
+
+    /// Pauses reminders by hand, as the menu's pause choices and the `pause` link ask: until `end`, or until they're
+    /// resumed if it's nil. During a break, which the timer holds no pause for, it snoozes the break first, as
+    /// `snoozeBreak(for:at:)` does, and then pauses, as the menu's snooze and pause buttons would one after the
+    /// other.
+    ///
+    /// A break that has run out by `now` is left for the next tick to finish, as for a snooze, and then nothing is
+    /// paused.
+    public mutating func pause(until end: Date?, at now: TimeInterval) {
+        snoozeBreak(at: now)
+        setManuallyPaused(true, until: end, at: now)
     }
 
     /// The end of a pause that lasts `minutes` from `date`, rounded up to the whole minute, so that reminders resume

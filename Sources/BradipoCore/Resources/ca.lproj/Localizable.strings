@@ -38,10 +38,6 @@
 "Long break next" = "La propera pausa és llarga";
 "Snooze Short Break" = "Ajorna la pausa curta";
 "Snooze Long Break" = "Ajorna la pausa llarga";
-"Back in %@" = "Torna d’aquí a %@";
-"Waits for working hours" = "Espera que comenci l’horari laboral";
-"Snooze Short Break For" = "Ajorna la pausa curta durant";
-"Snooze Long Break For" = "Ajorna la pausa llarga durant";
 "Restart Timer" = "Reinicia el temporitzador";
 "Add a minute" = "Afegeix un minut";
 "Remove a minute" = "Treu un minut";

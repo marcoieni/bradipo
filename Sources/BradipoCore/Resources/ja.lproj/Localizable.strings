@@ -38,10 +38,6 @@
 "Long break next" = "次は長い休憩";
 "Snooze Short Break" = "短い休憩を延期";
 "Snooze Long Break" = "長い休憩を延期";
-"Back in %@" = "%@後に再開";
-"Waits for working hours" = "勤務時間まで待機";
-"Snooze Short Break For" = "短い休憩の延期時間";
-"Snooze Long Break For" = "長い休憩の延期時間";
 "Restart Timer" = "タイマーを再スタート";
 "Add a minute" = "1分延長";
 "Remove a minute" = "1分短縮";

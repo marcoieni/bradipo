@@ -1,16 +1,19 @@
 import AppKit
 import BradipoCore
 
-/// The countdown and its controls: a minute more or less, pause or resume, and restart.
+/// The countdown and its controls: a minute more or less, pause or resume, and restart. During a break, the pause
+/// button snoozes the break instead, as the banner's snooze button does, and its chevron lists the lengths to snooze it
+/// for in place of the pause lengths.
 @MainActor
 final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     let pauseDurations = NSMenu()
+    private let snoozeLengths = NSMenu()
     private let countdown = NSTextField(labelWithString: "")
     private let status = NSTextField(labelWithString: "")
     private let statusLine = NSMenuItem.sectionHeader(title: "")
     private let toggle = TimerMenuButton()
-    private let durations = TimerMenuButton()
-    private let split = PauseButtonGroup()
+    private let chevron = TimerMenuButton()
+    private let split = SplitButtonGroup()
     private let removeMinute = TimerMenuButton()
     private let addMinute = TimerMenuButton()
     private let row = NSStackView(frame: NSRect(x: 0, y: 0, width: 250, height: 46))
@@ -25,22 +28,33 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     private var shortcuts: [NSMenuItem] {
         [toggleShortcut, restartShortcut, removeMinuteShortcut, addMinuteShortcut, addMinuteUnshiftedShortcut]
     }
+    /// What the snooze lengths send their action to, as the buttons do.
+    private weak var actionTarget: AnyObject?
+    private let togglePause: Selector
+    private let snooze: Selector
+    private let snoozeForLength: Selector
+    /// The timer as of the last update, whose phase picks the list, and whose snooze lengths the list shows as it opens.
+    private var timer: BreakTimer?
+    /// Whether the keyboard has the row highlighted, which shows the focus ring while there's a list to open.
+    private var highlightedByKeyboard = false
+    /// The list of pause or snooze lengths while it's open. It stays the item's submenu until it closes, also if a
+    /// break starts or ends meanwhile.
+    private var openedList: NSMenu?
 
-    init(target: AnyObject, togglePause: Selector, restart: Selector, addMinute addMinuteAction: Selector,
-         removeMinute removeMinuteAction: Selector) {
+    init(target: AnyObject, togglePause: Selector, snooze: Selector, snoozeForLength: Selector, restart: Selector,
+         addMinute addMinuteAction: Selector, removeMinute removeMinuteAction: Selector) {
+        actionTarget = target
+        self.togglePause = togglePause
+        self.snooze = snooze
+        self.snoozeForLength = snoozeForLength
         toggleShortcut = NSMenuItem(title: "", action: togglePause, keyEquivalent: "p")
         restartShortcut = NSMenuItem(title: "", action: restart, keyEquivalent: "r")
         removeMinuteShortcut = NSMenuItem(title: "", action: removeMinuteAction, keyEquivalent: "-")
         addMinuteShortcut = NSMenuItem(title: "", action: addMinuteAction, keyEquivalent: "+")
         addMinuteUnshiftedShortcut = NSMenuItem(title: "", action: addMinuteAction, keyEquivalent: "=")
-        let menuTitle = String(bradipo: "Pause duration")
-        super.init(title: menuTitle, action: nil, keyEquivalent: "")
-        submenu = pauseDurations
+        super.init(title: "", action: nil, keyEquivalent: "")
         pauseDurations.delegate = self
-        // Accessibility reads the countdown as the item's title, as for the status item but without the app's name
-        // (see `StatusText.menuAccessibilityLabel`). The item's own title, Pause duration, names its submenu and stays
-        // as its help.
-        setAccessibilityHelp(menuTitle)
+        snoozeLengths.delegate = self
         // A label's accessibility element is its cell, not the field, so the flag goes on the cell to keep the digits
         // from being a second element. Setting it on the field alone has no effect.
         countdown.cell?.setAccessibilityElement(false)
@@ -67,16 +81,15 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         setSymbol("minus", title: String(bradipo: "Remove a minute"), shortcut: removeMinuteShortcut, on: removeMinute)
         setSymbol("plus", title: String(bradipo: "Add a minute"), shortcut: addMinuteShortcut, on: addMinute)
 
-        durations.image = NSImage(systemSymbolName: "chevron.down", accessibilityDescription: nil)
-        durations.toolTip = menuTitle
-        durations.setAccessibilityRole(.menuButton)
-        durations.setAccessibilityLabel(menuTitle)
+        chevron.image = NSImage(systemSymbolName: "chevron.down", accessibilityDescription: nil)
+        chevron.cell?.setAccessibilityRole(.menuButton)
         // The tooltip repeats the label, so, as for the status item, it mustn't be the help too. The other buttons'
         // tooltips add a shortcut, which makes them a useful hint.
-        durations.setAccessibilityHelp("")
-        durations.target = self
-        durations.action = #selector(openDurations)
-        split.setButtons(toggle, durations)
+        chevron.cell?.setAccessibilityHelp("")
+        chevron.target = self
+        chevron.action = #selector(openList(_:))
+        split.setButtons(toggle, chevron)
+        showList()
         let minutes = ButtonCapsule()
         minutes.setButtons(removeMinute, addMinute)
         let restart = ButtonCapsule()
@@ -127,26 +140,47 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     }
 
     func willHighlight(_ highlighted: Bool) {
-        split.showsMenuFocus = highlighted && NSApp.currentEvent?.type == .keyDown
+        highlightedByKeyboard = highlighted && NSApp.currentEvent?.type == .keyDown
+        updateFocusRing()
         if !highlighted { split.presentingChoices = false }
     }
 
+    /// The focus ring shows while the keyboard has the row highlighted and there's a list to open. Return doesn't
+    /// reach an item with a view, so without a list there's nothing for the keyboard to do here.
+    private func updateFocusRing() {
+        split.showsMenuFocus = highlightedByKeyboard && super.submenu != nil
+    }
+
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        // The snooze lengths are listed as the list opens, not with each update, which comes every second while it's
+        // open: an item made again under the pointer could lose its highlight. The pause lengths never change.
+        guard menu === snoozeLengths, let timer, let actionTarget else { return }
+        menu.removeAllItems()
+        menu.addSnoozeLengths(of: timer, action: snoozeForLength, target: actionTarget)
+    }
+
+    func menuWillOpen(_ menu: NSMenu) {
+        openedList = menu
+    }
+
     func menuDidClose(_ menu: NSMenu) {
+        openedList = nil
         // A submenu opened by mouse can return keyboard focus to the header when the user presses Left.
         split.presentingChoices = false
         let event = NSApp.currentEvent?.type
-        if self.menu?.highlightedItem === self, event == .keyDown || event == .keyUp {
-            split.showsMenuFocus = true
-        }
+        if self.menu?.highlightedItem === self, event == .keyDown || event == .keyUp { highlightedByKeyboard = true }
+        // A break that started or ended while the list was open changes the list, and the focus ring with it. It
+        // changes once AppKit is done closing this one, while the menu is still open too.
+        perform(#selector(showList), with: nil, afterDelay: 0, inModes: [.eventTracking, .default])
     }
 
-    @objc private func openDurations() {
+    @objc private func openList(_ sender: Any?) {
         guard view?.window != nil else { return }
         _ = accessibilityPerformShowMenu()
     }
 
     override func accessibilityPerformShowMenu() -> Bool {
-        guard Thread.isMainThread, isEnabled else { return false }
+        guard Thread.isMainThread, super.submenu != nil else { return false }
         MainActor.assumeIsolated { [split] in split.presentingChoices = true }
         // AppKit selects the first choice in the same tracking session. It returns false for this
         // custom-view item even when it opens the submenu.
@@ -158,19 +192,21 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         accessibilityPerformShowMenu()
     }
 
+    // During a break without another length to snooze it for, there's no list to show. The snooze button is among
+    // the row's controls then.
     override func isAccessibilitySelectorAllowed(_ selector: Selector) -> Bool {
         if selector == #selector(accessibilityPerformShowMenu) || selector == #selector(accessibilityPerformPress) {
-            return isEnabled
+            return super.submenu != nil
         }
         return super.isAccessibilitySelectorAllowed(selector)
     }
 
     // For an item with a submenu, AppKit lists only the submenu, so VoiceOver and Voice Control can't find the buttons
     // beside the countdown. List the row's controls after the submenu, as AppKit does for a custom view without one,
-    // such as the status line's.
+    // such as the status line's, and as it does for this row while there's no list.
     override func accessibilityChildren() -> [Any]? {
         let submenu = super.accessibilityChildren() ?? []
-        guard Thread.isMainThread else { return submenu }
+        guard Thread.isMainThread, super.submenu != nil else { return submenu }
         // AppKit asks on the main thread, and the elements only go back to it.
         nonisolated(unsafe) var controls: [Any] = []
         MainActor.assumeIsolated { [row] in controls = row.accessibilityChildren() ?? [] }
@@ -203,19 +239,24 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         }
         if statusLine.isHidden != hideStatus { statusLine.isHidden = hideStatus }
         setAccessibilityTitle(text.menuAccessibilityLabel)
-        let paused = timer.isManuallyPaused
-        let action = String(bradipo: paused ? "Resume Reminders" : "Pause Reminders")
-        if toggleShortcut.title != action {
-            setSymbol(paused ? "play.fill" : "pause.fill", title: action, shortcut: toggleShortcut, on: toggle)
+        self.timer = timer
+        let resting = timer.phase == .resting
+        // During a break the button, and ⌘P with it, snoozes the break for the snooze length set, as the banner's
+        // snooze button does: a pause button would be a second way to end the break, beside Stop below it. Its tooltip
+        // says how long the snooze lasts, and VoiceOver and Voice Control know it by the action's name, Snooze Short
+        // Break or Snooze Long Break.
+        if resting {
+            setSymbol("zzz", title: text.snoozeActionTitle, help: text.snoozeActionHelp, shortcut: toggleShortcut,
+                      on: toggle)
+        } else {
+            let paused = timer.isManuallyPaused
+            setSymbol(paused ? "play.fill" : "pause.fill",
+                      title: String(bradipo: paused ? "Resume Reminders" : "Pause Reminders"), shortcut: toggleShortcut,
+                      on: toggle)
         }
-        let canPause = timer.phase == .working
-        if isEnabled != canPause {
-            isEnabled = canPause
-            split.showsMenuFocus = false
-        }
-        toggle.isEnabled = canPause
-        durations.isEnabled = canPause
-        toggleShortcut.isEnabled = canPause
+        toggle.action = resting ? snooze : togglePause
+        toggleShortcut.action = toggle.action
+        showList()
         removeMinute.isEnabled = timer.canMoveCountdown(by: -BreakTimer.countdownStep)
         addMinute.isEnabled = timer.canMoveCountdown(by: BreakTimer.countdownStep)
         removeMinuteShortcut.isEnabled = removeMinute.isEnabled
@@ -223,11 +264,43 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         addMinuteUnshiftedShortcut.isEnabled = addMinute.isEnabled
     }
 
-    private func setSymbol(_ symbol: String, title: String, shortcut: NSMenuItem, on button: NSButton) {
+    /// The tooltip says `help`, or else `title`, with the shortcut. Setting the same again changes nothing, which an
+    /// update every second would otherwise redraw.
+    private func setSymbol(_ symbol: String, title: String, help: String? = nil, shortcut: NSMenuItem,
+                           on button: NSButton) {
+        let toolTip = "\(help ?? title) (⌘\(shortcut.keyEquivalent.uppercased()))"
+        guard shortcut.title != title || button.toolTip != toolTip else { return }
         shortcut.title = title
         button.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
-        button.toolTip = "\(title) (⌘\(shortcut.keyEquivalent.uppercased()))"
-        button.setAccessibilityLabel(title)
+        button.toolTip = toolTip
+        // As for a label, a button's accessibility element is its cell, which otherwise goes by the symbol's own
+        // description, such as "Utility Alarms (Snooze)".
+        button.cell?.setAccessibilityLabel(title)
+    }
+
+    /// Makes the list for the timer the one the chevron and the item's submenu open: the pause lengths, or during a
+    /// break the lengths to snooze it for, as the banner's arrow lists. A list that's open stays until it closes:
+    /// a pause chosen from it during a break snoozes the break first, and a snooze length chosen once the break is over
+    /// beeps.
+    ///
+    /// A break can have no other length to snooze it for, such as outside working hours. The chevron is hidden then.
+    /// The item's title names the list, as its help for VoiceOver, which reads the countdown as the item's title
+    /// instead (see `StatusText.menuAccessibilityLabel`).
+    @objc private func showList() {
+        // Also when the list stays, as the keyboard can have come back to the row from it.
+        defer { updateFocusRing() }
+        let list = timer?.phase != .resting ? pauseDurations : timer?.hasSnoozeChoice == true ? snoozeLengths : nil
+        guard openedList == nil, super.submenu !== list else { return }
+        submenu = list
+        let name = list === pauseDurations ? String(bradipo: "Pause duration")
+            : list === snoozeLengths ? String(bradipo: "Snooze for another length") : ""
+        title = name
+        setAccessibilityHelp(name)
+        chevron.toolTip = name
+        chevron.cell?.setAccessibilityLabel(name)
+        chevron.isHidden = list == nil
+        // The hairline between the two buttons goes with the chevron.
+        split.needsDisplay = true
     }
 }
 
@@ -257,7 +330,7 @@ private class ButtonCapsule: NSStackView {
     override func draw(_ dirtyRect: NSRect) {
         NSColor.quaternaryLabelColor.setFill()
         outline.fill()
-        if arrangedSubviews.count == 2 {
+        if arrangedSubviews.count(where: { !$0.isHidden }) == 2 {
             NSColor.separatorColor.setFill()
             NSRect(x: bounds.midX - spacing / 2, y: bounds.midY - 7, width: spacing, height: 14).fill()
         }
@@ -265,7 +338,8 @@ private class ButtonCapsule: NSStackView {
     }
 }
 
-private final class PauseButtonGroup: ButtonCapsule {
+/// The pause or snooze button and its chevron.
+private final class SplitButtonGroup: ButtonCapsule {
     var presentingChoices = false
     var suppressesSubmenu: Bool {
         guard !presentingChoices, window != nil else { return false }
@@ -277,7 +351,7 @@ private final class PauseButtonGroup: ButtonCapsule {
     }
 
     var showsMenuFocus = false {
-        didSet { needsDisplay = true }
+        didSet { if showsMenuFocus != oldValue { needsDisplay = true } }
     }
 
     override func draw(_ dirtyRect: NSRect) {

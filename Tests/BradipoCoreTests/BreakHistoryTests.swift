@@ -43,7 +43,6 @@ private struct Recorded {
 @Test func aBreakStartedByHandAndStoppedIsRecordedAsSuch() {
     var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, now: 0))
     #expect(recorded.entry(at: wallClock(3)) { $0.startBreak(at: 3, activity: .active) } == nil)
-    // Pausing reminders during a break stops it this way too, before the pause starts.
     #expect(recorded.entry(at: wallClock(4)) { $0.endBreak(at: 4) }
         == Entry(start: wallClock(3), end: wallClock(4), outcome: .break(.short, started: .byHand, ended: .stopped)))
 }
@@ -142,6 +141,14 @@ private struct Recorded {
     #expect(recorded.entry(at: wallClock(37)) { $0.tick(at: 37, activity: .active) }
         == Entry(start: wallClock(32), end: wallClock(37),
                  outcome: .break(.short, started: .afterSnooze, ended: .ranFullLength)))
+}
+
+@Test func aBreakThatAPauseSnoozesIsRecordedAsSnoozed() {
+    var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, snoozeDuration: 10, now: 0))
+    recorded.entry(at: wallClock(20)) { $0.tick(at: 20, activity: .active) }
+    // Pausing reminders during a break, as a link can, snoozes the break before the pause starts.
+    #expect(recorded.entry(at: wallClock(22)) { $0.pause(until: nil, at: 22) }
+        == Entry(start: wallClock(20), end: wallClock(22), outcome: .break(.short, started: .due, ended: .snoozed)))
 }
 
 @Test func aBreakSnoozedOutsideWorkingHoursIsRecordedAsSnoozedThoughNoSnoozeFollows() {

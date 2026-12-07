@@ -350,9 +350,10 @@ private var paused: BreakTimer {
     #expect(RemoteCommand.pause(until: halfPastTwo).action(for: paused) == .pause(until: halfPastTwo))
 }
 
-@Test func pauseDuringABreakDoesNothing() {
-    // The menu greys out the pause choices during a break, which the timer wouldn't hold for a pause anyway.
-    #expect(RemoteCommand.pause(until: nil).action(for: resting) == nil)
+@Test func pauseWorksDuringABreak() {
+    // The menu has no pause button then, but the timer's pause snoozes the break first, as the menu's snooze and
+    // pause buttons would one after the other.
+    #expect(RemoteCommand.pause(until: nil).action(for: resting) == .pause(until: nil))
 }
 
 @Test func resumeEndsAPauseByHand() {
@@ -372,9 +373,11 @@ private var paused: BreakTimer {
     #expect(RemoteCommand.togglePause(until: halfPastTwo).action(for: working) == .pause(until: halfPastTwo))
 }
 
-@Test func toggleDuringABreakDoesNothing() {
-    // It would pause, which the menu doesn't offer during a break.
-    #expect(RemoteCommand.togglePause(until: nil).action(for: resting) == nil)
+@Test func toggleDuringABreakPauses() {
+    // Reminders aren't paused by hand during a break, as the timer holds no pause then, so there's nothing to resume.
+    #expect(!resting.isManuallyPaused)
+    #expect(RemoteCommand.togglePause(until: nil).action(for: resting) == .pause(until: nil))
+    #expect(RemoteCommand.togglePause(until: halfPastTwo).action(for: resting) == .pause(until: halfPastTwo))
 }
 
 @Test func takeBreakStartsOneWhileWorking() {

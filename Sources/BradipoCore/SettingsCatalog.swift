@@ -180,6 +180,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .endSound: "Only after a break that runs its full length."
         // A shortcut runs for the same breaks as a script.
         case .startScript, .startShortcut: "Also when you start the break yourself."
+        // Pausing reminders during a break snoozes it first, so "snooze" covers that too.
         case .endScript, .endShortcut: "Also when you stop or snooze the break, or time away ends it."
         case .deferDuringMeetings: "A break that comes due waits while another app uses the microphone."
         case .cameraHoldsBreaks: "Turn off if a virtual camera or Desk View keeps the camera on all day."

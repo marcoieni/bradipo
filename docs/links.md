@@ -2,19 +2,19 @@
 
 Other apps can run the actions in bradipo's menu by opening a `bradipo://` link. That way you can give them keyboard shortcuts in Raycast or Shortcuts, or run them from a script. If bradipo isn't running, the link opens it first.
 
-With the menu open, press **⌘P** to pause or resume reminders, **⌘R** to restart the timer, and **⌘-** or **⌘+** to take a minute from the countdown or add one. Click the down chevron beside the pause or play button to choose or change when a pause ends. With the keyboard, highlight the countdown row and open its submenu with the Right Arrow (Left Arrow in a right-to-left interface).
+With the menu open, press **⌘P** to pause or resume reminders, **⌘R** to restart the timer, and **⌘-** or **⌘+** to take a minute from the countdown or add one. Click the down chevron beside the pause or play button to choose or change when a pause ends. During a break, a snooze button takes the pause button's place, so **⌘P** snoozes the break, and the chevron lists the lengths to snooze it for. With the keyboard, highlight the countdown row and open its submenu with the Right Arrow (Left Arrow in a right-to-left interface). During a break with no other length to snooze it for, such as outside working hours, the chevron is hidden and the row has no submenu.
 
 | Link | Menu action |
 | --- | --- |
-| `bradipo://pause` | The pause button |
+| `bradipo://pause` | The pause button. During a break, the snooze button and then the pause button. |
 | `bradipo://pause?minutes=30` | **For 30 Minutes**, for 1 to 10080 minutes |
 | `bradipo://pause?until=17:30` | **Until…** |
 | `bradipo://resume` | The play button |
-| `bradipo://toggle-pause` | The pause or play button. The link can also set a pause end with `minutes` or `until`. |
+| `bradipo://toggle-pause` | The pause or play button, or during a break the snooze button and then the pause button. The link can also set a pause end with `minutes` or `until`. |
 | `bradipo://take-break` | **Take a Short Break** or **Take a Long Break**, whichever is next |
 | `bradipo://take-long-break` | **Take a Long Break** |
 | `bradipo://stop-break` | **Stop Short Break** or **Stop Long Break** |
-| `bradipo://snooze-break` | **Snooze Short Break** or **Snooze Long Break** |
+| `bradipo://snooze-break` | The snooze button, which takes the pause button's place during a break |
 | `bradipo://restart-timer` | The restart button |
 | `bradipo://remove-time` | The minus button |
 | `bradipo://remove-time?minutes=5` | The minus button, for 1 to 99 minutes at once |
@@ -22,9 +22,11 @@ With the menu open, press **⌘P** to pause or resume reminders, **⌘R** to res
 | `bradipo://add-time?minutes=5` | The plus button, for 1 to 99 minutes at once |
 | `bradipo://settings` | **Settings…** |
 
-An action that the menu doesn't offer at the moment does nothing, such as pausing during a break, or taking a break while reminders are paused.
+An action that the menu doesn't offer at the moment does nothing, such as taking a break while reminders are paused, or snoozing between breaks.
 
-A hotkey leaves VoiceOver no menu item to read, so with VoiceOver on, a link that starts, stops or snoozes a break has it say so, such as **Short break over**.
+During a break, `pause` and `toggle-pause` snooze the current break, then pause reminders. The end script and shortcut run, and **History** counts the break as snoozed.
+
+A hotkey leaves VoiceOver no menu item to read, so with VoiceOver on, a link that starts, stops or snoozes a break has it say so, such as **Short break over**. A link that pauses reminders during a break says that it snoozed the break, such as **Short break snoozed**.
 
 `remove-time` and `add-time` move the countdown by all the minutes they ask for, or not at all. As with the buttons, `remove-time` needs more time left than it takes, so it never starts or ends a break, and `add-time` doesn't take the countdown, or a break's length, past 99:59. For example, `remove-time?minutes=5` with 3:00 to go does nothing, and so does `add-time?minutes=10` at 95:00.
 
@@ -75,7 +77,7 @@ For the other way around, to have bradipo run a shortcut when a break starts or 
 
 bradipo can't tell when a Focus is on, but an automation in the Shortcuts app can pause reminders while one is. Make an automation for when the Focus you choose turns on, with the **Open URLs** action and `bradipo://pause`. Make a second one for when that Focus turns off, with `bradipo://resume`. Set both to run without asking you first, with **Run Immediately** or by turning off **Confirm Before Run**.
 
-- If the Focus turns on during a break, the link does nothing, as the menu can't pause during a break either. So breaks keep coming during that Focus until you pause reminders in the menu.
+- If the Focus turns on during a break, the link snoozes the current break, then pauses reminders. So if your [start shortcut](automation.md#when-they-run) turns on that Focus, each break is snoozed as soon as it starts. Have the shortcut turn on a different Focus instead.
 - A pause with no end isn't kept when bradipo relaunches, such as after an update or a restart of the Mac, so reminders come back even if the Focus is still on. Pause them in the menu then.
 - bradipo has only one pause. So turning the Focus on drops the end you chose for a pause, and turning it off resumes reminders even if you paused them yourself.
 - When reminders resume, the countdown goes on from where it stopped, unless time away or the end of working hours started it over.
@@ -84,4 +86,4 @@ bradipo can't tell when a Focus is on, but an automation in the Shortcuts app ca
 
 Links can only run the actions above. They can't change settings or quit bradipo, and they don't send anything back. So a link can't choose or change the [scripts and shortcuts](automation.md) that run when a break starts or ends.
 
-A link that starts, stops or snoozes a break does run the script and the shortcut you've chosen for that, as the menu does. Web pages can open links too, and so make your own script or shortcut run, but browsers usually ask you first, unless you've let the site open such links without asking.
+A link that starts, stops or snoozes a break, or pauses reminders during one, does run the script and the shortcut you've chosen for that, as the menu does. Web pages can open links too, and so make your own script or shortcut run, but browsers usually ask you first, unless you've let the site open such links without asking.

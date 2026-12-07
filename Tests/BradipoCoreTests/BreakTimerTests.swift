@@ -2122,7 +2122,7 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
 @Test func aTimedPauseCannotStartDuringABreak() {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.startBreak(at: 0, activity: .active)
-    // The timer ignores a pause during a break, which is why the app ends one before it pauses. The ignored
+    // The timer ignores a pause during a break, which is why `pause(until:at:)` snoozes one first. The ignored
     // pause leaves no end behind for the app to wake for or save.
     timer.setManuallyPaused(true, until: moment("2026-11-30T15:00:00+01:00"), at: 2)
     #expect(timer.pauseEnd == nil)
@@ -2597,6 +2597,101 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     timer.setManuallyPaused(false, at: 100)
     #expect(timer.tick(at: 114.999, activity: .active) == nil)
     #expect(timer.tick(at: 115, activity: .active) == .started)
+}
+
+@Test func pausingDuringABreakSnoozesItAndItComesBackOnceRemindersResume() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 90, shortBreaksBeforeLongBreak: 2,
+                           snoozeDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    // As a `pause` link asks during a break. The timer holds no pause during one, so the break is snoozed first.
+    timer.pause(until: nil, at: 1)
+    #expect(timer.phase == .working)
+    #expect(timer.isSnoozed)
+    #expect(timer.pauseReason == .manual)
+    // Like any snooze, it takes the break off the count, so both short breaks of the cycle are still to come.
+    #expect(timer.shortBreaksRemaining == 2)
+
+    // The pause holds the snooze for as long as it lasts.
+    #expect(timer.tick(at: 3600, activity: .active) == nil)
+    #expect(timer.remainingSeconds == 20)
+    // Once reminders resume, the snoozed break comes when the rest of the snooze has gone by, and only then counts.
+    timer.setManuallyPaused(false, at: 3600)
+    #expect(timer.tick(at: 3619.999, activity: .active) == nil)
+    #expect(timer.tick(at: 3620, activity: .active) == .started)
+    #expect(timer.breakKind == .short)
+    #expect(timer.shortBreaksRemaining == 1)
+}
+
+@Test func aLongBreakPausedDuringItComesBackLongWithoutMovingTheCycle() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, longBreakDuration: 90, shortBreaksBeforeLongBreak: 1,
+                           snoozeDuration: 20, now: 0)
+    // The cycle's one short break runs in full, so the break after it is long.
+    #expect(timer.tick(at: 60, activity: .active) == .started)
+    #expect(timer.tick(at: 70, activity: .active) == .finished)
+    #expect(timer.tick(at: 130, activity: .active) == .started)
+    #expect(timer.breakKind == .long)
+
+    timer.pause(until: nil, at: 131)
+    // Starting the long break began a new cycle, which the snooze undoes, so the long break is still next.
+    #expect(timer.breakKind == .long)
+    timer.setManuallyPaused(false, at: 500)
+    #expect(timer.tick(at: 520, activity: .active) == .started)
+    #expect(timer.breakKind == .long)
+    #expect(timer.remainingSeconds == 90)
+}
+
+@Test func aTimedPauseDuringABreakEndsWithTheSnoozedBreakStillToCome() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, snoozeDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    // As `pause?minutes=30` asks, at 14:30 on the wall clock.
+    let end = moment("2026-11-30T15:00:00+01:00")
+    timer.pause(until: end, at: 1)
+    #expect(timer.pauseEnd == end)
+    #expect(timer.isSnoozed)
+
+    // The pause ends on its own, and the snoozed break comes 20 seconds later rather than a full work interval.
+    timer.resumeIfPauseEnded(by: end, at: 1801)
+    #expect(timer.pauseReason == nil)
+    #expect(timer.tick(at: 1820.999, activity: .active) == nil)
+    #expect(timer.tick(at: 1821, activity: .active) == .started)
+}
+
+@Test func pausingDuringABreakOutsideWorkingHoursLeavesTheWorkCountdownWaiting() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, snoozeDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    // Working hours end during the break, so a snooze has no length.
+    timer.tick(at: 2, activity: .active, withinWorkingHours: false)
+    timer.pause(until: nil, at: 3)
+    // The break still ends and reminders pause, with the work countdown at its full length, as for any snooze then.
+    #expect(timer.phase == .working)
+    #expect(timer.pauseReason == .manual)
+    #expect(!timer.isSnoozed)
+    #expect(timer.remainingSeconds == 60)
+}
+
+@Test func aPauseOnceTheBreakHasRunOutLeavesItForTheTickAndPausesNothing() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, snoozeDuration: 20, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    // The break has run out by the time the link arrives, so the timer turns the snooze down, and with it the pause,
+    // which the timer can't hold during the break.
+    timer.pause(until: nil, at: 10)
+    #expect(timer.phase == .resting)
+    #expect(!timer.isManuallyPaused)
+    // The tick finishes the break in full, which the app lets it do before it pauses again, and nothing is snoozed.
+    #expect(timer.tick(at: 10, activity: .active) == .finished)
+    timer.pause(until: nil, at: 10)
+    #expect(timer.pauseReason == .manual)
+    #expect(!timer.isSnoozed)
+}
+
+@Test func pausingBetweenBreaksSnoozesNothing() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 10, snoozeDuration: 20, now: 0)
+    timer.tick(at: 5, activity: .active)
+    timer.pause(until: nil, at: 5)
+    // The countdown stops where it was, rather than at the snooze length.
+    #expect(timer.pauseReason == .manual)
+    #expect(!timer.isSnoozed)
+    #expect(timer.remainingSeconds == 55)
 }
 
 @Test func takingABreakDuringASnoozeBringsTheSnoozedBreakBackNow() {
