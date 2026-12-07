@@ -1146,8 +1146,10 @@ private struct PhrasesEditor: View {
     }
 
     /// Brings back the original phrases, which ⌘Z undoes. The keyboard goes to the list, where ⌘Z reaches the window's
-    /// undo manager, and someone can go on to edit the phrases. In the search field, where a search that led here
-    /// leaves it, ⌘Z would only undo the search, as the field keeps its own.
+    /// undo manager, and someone can go on to edit the phrases. A search typed to find the list leaves the keyboard in
+    /// the search field until a result is chosen, which moves it to the list, and ⌘Z there would only undo the search,
+    /// as the field keeps its own. With keyboard navigation on, the keyboard can be on the button, which greys out
+    /// under it as the phrases come back.
     private func restore() {
         DefaultsKey.restorePhrases(for: kind, undoManager: undoManager)
         searchFocus?.focus.wrappedValue = searchFocus?.place

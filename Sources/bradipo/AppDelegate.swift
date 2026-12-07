@@ -802,7 +802,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     private func restoreDefaults() {
-        DefaultsKey.restoreSettings(in: defaults)
+        DefaultsKey.restoreSettings(in: defaults, undoManager: settings.undoManager)
         applyAppLists()
         overlay.resetBanners()
         applySettings()

@@ -58,8 +58,12 @@ final class SettingsWindow: NSWindow {
     /// A field still being edited saves what it shows, as when the keyboard leaves it. Otherwise the edit
     /// would stay open in the hidden window and be saved only when Settings opens again. The Colors panel closes
     /// too, which would otherwise stay on screen by itself and pass for a window in use.
+    ///
+    /// The undo steps go as well. The window lasts as long as the app, and so would they: a ⌘Z in the search field
+    /// days later would save a list of phrases that was restored before, or apply old typing to phrases changed since.
     override func close() {
         makeFirstResponder(nil)
+        undoManager?.removeAllActions()
         NSColorPanel.closeIfCreated()
         super.close()
     }

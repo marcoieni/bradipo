@@ -136,8 +136,13 @@ enum DefaultsKey {
                                        turnsOffLaunchAtLogin: launchesAtLogin, in: locale)
     }
 
-    @MainActor static func restoreSettings(in defaults: UserDefaults) {
+    /// Removes every setting, so each falls back to its default. Restore Defaults can't be undone, and so nothing
+    /// before it can be either: `undoManager` forgets all its steps. A step of Restore Default Phrases would bring a
+    /// list back after a reset the person confirmed, and one of the editor's typing would apply to the text that
+    /// replaced what was typed, and garble it.
+    @MainActor static func restoreSettings(in defaults: UserDefaults, undoManager: UndoManager? = nil) {
         for key in settings.keys { defaults.removeObject(forKey: key) }
+        undoManager?.removeAllActions()
     }
 
     /// Removes the phrases saved for a kind of break if they're the kind's phrases on a fresh install, in the app's
