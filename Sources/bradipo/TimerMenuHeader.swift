@@ -35,6 +35,8 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     private let snoozeForLength: Selector
     /// The timer as of the last update, whose phase picks the list, and whose snooze lengths the list shows as it opens.
     private var timer: BreakTimer?
+    /// Whether the keyboard has the row highlighted, which shows the focus ring while there's a list to open.
+    private var highlightedByKeyboard = false
     /// The list of pause or snooze lengths while it's open. It stays the item's submenu until it closes, also if a
     /// break starts or ends meanwhile.
     private var openedList: NSMenu?
@@ -138,8 +140,9 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     }
 
     func willHighlight(_ highlighted: Bool) {
+        highlightedByKeyboard = highlighted && NSApp.currentEvent?.type == .keyDown
         // Return doesn't reach an item with a view, so without a list there's nothing for the keyboard to do here.
-        split.showsMenuFocus = highlighted && NSApp.currentEvent?.type == .keyDown && super.submenu != nil
+        split.showsMenuFocus = highlightedByKeyboard && super.submenu != nil
         if !highlighted { split.presentingChoices = false }
     }
 
@@ -164,6 +167,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         split.presentingChoices = false
         let event = NSApp.currentEvent?.type
         if self.menu?.highlightedItem === self, event == .keyDown || event == .keyUp {
+            highlightedByKeyboard = true
             split.showsMenuFocus = true
         }
     }
@@ -290,7 +294,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         chevron.setAccessibilityLabel(name)
         chevron.isHidden = list == nil
         // The hairline between the two buttons goes with the chevron, and the focus ring with the list.
-        if list == nil { split.showsMenuFocus = false }
+        split.showsMenuFocus = highlightedByKeyboard && list != nil
         split.needsDisplay = true
     }
 }
