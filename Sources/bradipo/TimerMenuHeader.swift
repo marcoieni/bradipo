@@ -304,11 +304,14 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     }
 }
 
-/// A control with one square button or two segments separated by a hairline.
+/// A control with one round button or two segments separated by a hairline.
 private class ButtonCapsule: NSStackView {
     func setButtons(_ first: TimerMenuButton, _ second: TimerMenuButton? = nil) {
         alignment = .centerY
         spacing = 1
+        // The outline is drawn a point inside the ends, which leaves room for the focus ring. The buttons start and end
+        // there too, so that each symbol is centered in the part of its segment that shows.
+        edgeInsets = NSEdgeInsets(top: 0, left: 1, bottom: 0, right: 1)
         setHuggingPriority(.required, for: .horizontal)
         heightAnchor.constraint(equalToConstant: 26).isActive = true
         let symbols = NSImage.SymbolConfiguration(pointSize: 12, weight: .semibold)
@@ -318,7 +321,9 @@ private class ButtonCapsule: NSStackView {
             button.isBordered = false
             button.symbolConfiguration = symbols
             addArrangedSubview(button)
-            button.widthAnchor.constraint(equalTo: heightAnchor).isActive = true
+            // Two points narrower than the capsule is tall, so that with the insets a capsule with one button is
+            // a circle.
+            button.widthAnchor.constraint(equalTo: heightAnchor, constant: -2).isActive = true
             button.heightAnchor.constraint(equalTo: heightAnchor).isActive = true
         }
     }
@@ -366,7 +371,7 @@ private final class SplitButtonGroup: ButtonCapsule {
 
 /// A press begun on the status item reaches a button by dragging, without sending it a mouse-down.
 private final class TimerMenuButton: NSButton {
-    // Each segment's full square is clickable, regardless of the symbol's alignment insets.
+    // Each segment is clickable to its edges, regardless of the symbol's alignment insets.
     override var alignmentRectInsets: NSEdgeInsets { NSEdgeInsetsZero }
 
     override func mouseUp(with event: NSEvent) {
