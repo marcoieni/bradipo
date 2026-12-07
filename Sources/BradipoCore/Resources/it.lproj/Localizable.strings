@@ -178,12 +178,14 @@
 "Remind only during working hours" = "Promemoria solo durante l’orario di lavoro";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Fuori orario non arriva nessuna pausa e il conto alla rovescia resta fermo alla durata intera.";
 "Days and hours" = "Giorni e orari";
+"Preview a break" = "Anteprima di una pausa";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Mostra il bagliore del bordo e il banner come farebbe una pausa breve. Non conta come pausa.";
 "Show the break banner" = "Mostra il banner della pausa";
 "Without it, a break shows only the border glow." = "Senza banner, la pausa mostra solo il bagliore del bordo.";
 /* In place of the detail of the banner's switch while the border glow is at 0%, whether the switch is on or off. */
 "The border glow is at 0%, so without the banner a break shows nothing." = "Il bagliore del bordo è allo 0%, quindi senza banner la pausa non mostra nulla.";
 "Banner size and position" = "Dimensioni e posizione del banner";
-"Drag the banner during a break to move or resize it." = "Trascina il banner durante una pausa per spostarlo o ridimensionarlo.";
+"Drag the banner during a break or a preview to move or resize it." = "Trascina il banner durante una pausa o un’anteprima per spostarlo o ridimensionarlo.";
 "Short break phrases" = "Frasi delle pause brevi";
 "One per line. Each short break shows one of them at random in the banner." = "Una per riga. Ogni pausa breve ne mostra una a caso nel banner.";
 "Long break phrases" = "Frasi delle pause lunghe";
@@ -286,6 +288,8 @@
 "Lasts 24 hours." = "Dura 24 ore.";
 "Ends the next day." = "Finisce il giorno dopo.";
 "Until %@" = "Fino alle ore %@";
+"Preview" = "Anteprima";
+"End Preview" = "Termina anteprima";
 "Reset on All Displays" = "Ripristina su tutti gli schermi";
 "Restore Default Phrases" = "Ripristina le frasi predefinite";
 /* For VoiceOver: the name of a list of phrases, such as "Short break phrases". */
@@ -369,6 +373,9 @@
 "Time" = "Ora";
 "Weekdays" = "Giorni feriali";
 "Weekends" = "Fine settimana";
+"Test" = "Test";
+"Try" = "Prova";
+"Demo" = "Demo";
 "Banner text" = "Testo del banner";
 "Message" = "Messaggio";
 "Suggestions" = "Suggerimenti";

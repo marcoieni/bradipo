@@ -136,11 +136,13 @@
 "Remind only during working hours" = "Lembrar apenas no horário de trabalho";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Fora desse horário, nenhuma pausa é agendada e o temporizador aguarda com a duração integral do intervalo.";
 "Days and hours" = "Dias e horários";
+"Preview a break" = "Visualizar uma pausa";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Mostra o brilho da borda e o banner como uma pausa curta faria. Não conta como pausa.";
 "Show the break banner" = "Mostrar o banner de pausa";
 "Without it, a break shows only the border glow." = "Sem o banner, apenas a borda da tela se ilumina durante a pausa.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "O brilho da borda está em 0%, então sem o banner uma pausa não mostra nada.";
 "Banner size and position" = "Tamanho e posição do banner";
-"Drag the banner during a break to move or resize it." = "Arraste o banner durante uma pausa para movê-lo ou redimensioná-lo.";
+"Drag the banner during a break or a preview to move or resize it." = "Arraste o banner durante uma pausa ou uma visualização para movê-lo ou redimensioná-lo.";
 "Short break phrases" = "Frases para pausas curtas";
 "One per line. Each short break shows one of them at random in the banner." = "Uma por linha. A cada pausa curta, o banner mostra uma delas ao acaso.";
 "Long break phrases" = "Frases para pausas longas";
@@ -219,6 +221,8 @@
 "Lasts 24 hours." = "Dura 24 horas.";
 "Ends the next day." = "Termina no dia seguinte.";
 "Until %@" = "Até %@";
+"Preview" = "Visualizar";
+"End Preview" = "Encerrar Visualização";
 "Reset on All Displays" = "Redefinir em todas as telas";
 "Restore Default Phrases" = "Restaurar Frases Padrão";
 "%@, restore the defaults" = "%@, restaurar padrões";
@@ -278,6 +282,9 @@
 "Time" = "Hora";
 "Weekdays" = "Dias úteis";
 "Weekends" = "Fins de semana";
+"Test" = "Testar";
+"Try" = "Experimentar";
+"Demo" = "Demonstração";
 "Banner text" = "Texto do banner";
 "Message" = "Mensagem";
 "Suggestions" = "Sugestões";

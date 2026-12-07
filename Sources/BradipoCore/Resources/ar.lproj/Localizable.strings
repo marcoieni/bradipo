@@ -136,11 +136,13 @@
 "Remind only during working hours" = "التذكير خلال ساعات العمل فقط";
 "Outside them, no break comes due, and the countdown waits at its full length." = "خارج هذه الساعات لا يحين موعد أي استراحة ويبقى المؤقت عند مدته الكاملة.";
 "Days and hours" = "الأيام والساعات";
+"Preview a break" = "معاينة استراحة";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "يعرض توهج الحواف واللافتة كما تعرضهما الاستراحة القصيرة. ولا تُحتسب المعاينة استراحة.";
 "Show the break banner" = "إظهار لافتة الاستراحة";
 "Without it, a break shows only the border glow." = "عند إيقافها يظهر أثناء الاستراحة توهج الحواف فقط.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "توهج الحواف عند 0%، لذا لا يظهر شيء أثناء الاستراحة من دون اللافتة.";
 "Banner size and position" = "حجم اللافتة وموضعها";
-"Drag the banner during a break to move or resize it." = "اسحب اللافتة أثناء الاستراحة لتحريكها أو تغيير حجمها.";
+"Drag the banner during a break or a preview to move or resize it." = "اسحب اللافتة أثناء الاستراحة أو المعاينة لتحريكها أو تغيير حجمها.";
 "Short break phrases" = "عبارات الاستراحة القصيرة";
 "One per line. Each short break shows one of them at random in the banner." = "اكتب عبارة في كل سطر. تعرض اللافتة عبارة عشوائية منها في كل استراحة قصيرة.";
 "Long break phrases" = "عبارات الاستراحة الطويلة";
@@ -219,6 +221,8 @@
 "Lasts 24 hours." = "تستمر 24 ساعة.";
 "Ends the next day." = "تنتهي في اليوم التالي.";
 "Until %@" = "حتى الساعة %@";
+"Preview" = "معاينة";
+"End Preview" = "إنهاء المعاينة";
 "Reset on All Displays" = "إعادة التعيين على جميع الشاشات";
 "Restore Default Phrases" = "استعادة العبارات الافتراضية";
 "%@, restore the defaults" = "%@، استعادة القيم الافتراضية";
@@ -278,6 +282,9 @@
 "Time" = "الوقت";
 "Weekdays" = "أيام الأسبوع";
 "Weekends" = "عطلات نهاية الأسبوع";
+"Test" = "اختبار";
+"Try" = "تجربة";
+"Demo" = "عرض توضيحي";
 "Banner text" = "نص اللافتة";
 "Message" = "رسالة";
 "Suggestions" = "اقتراحات";

@@ -136,11 +136,13 @@
 "Remind only during working hours" = "תזכורות בשעות העבודה בלבד";
 "Outside them, no break comes due, and the countdown waits at its full length." = "מחוץ לשעות העבודה אין הפסקות מתוכננות, והטיימר ממתין כשמלוא הזמן נותר בו.";
 "Days and hours" = "ימים ושעות";
+"Preview a break" = "תצוגה מקדימה של הפסקה";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "מציגה את הזוהר בשולי המסך ואת הכרזה כמו בהפסקה קצרה. היא לא נחשבת להפסקה.";
 "Show the break banner" = "הצגת כרזת ההפסקה";
 "Without it, a break shows only the border glow." = "בלעדיה, בזמן ההפסקה יופיע רק הזוהר בשולי המסך.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "עוצמת הזוהר בשולי המסך היא 0%, ולכן בלי הכרזה לא יוצג דבר בזמן ההפסקה.";
 "Banner size and position" = "גודל הכרזה ומיקומה";
-"Drag the banner during a break to move or resize it." = "כדי להזיז את הכרזה או לשנות את גודלה, יש לגרור אותה בזמן הפסקה.";
+"Drag the banner during a break or a preview to move or resize it." = "כדי להזיז את הכרזה או לשנות את גודלה, יש לגרור אותה בזמן הפסקה או תצוגה מקדימה.";
 "Short break phrases" = "משפטים להפסקות קצרות";
 "One per line. Each short break shows one of them at random in the banner." = "משפט אחד בכל שורה. בכל הפסקה קצרה יופיע בכרזה משפט שייבחר באקראי.";
 "Long break phrases" = "משפטים להפסקות ארוכות";
@@ -219,6 +221,8 @@
 "Lasts 24 hours." = "נמשך 24 שעות.";
 "Ends the next day." = "מסתיים למחרת.";
 "Until %@" = "עד השעה %@";
+"Preview" = "תצוגה מקדימה";
+"End Preview" = "סיום התצוגה המקדימה";
 "Reset on All Displays" = "איפוס בכל הצגים";
 "Restore Default Phrases" = "שחזור משפטי ברירת המחדל";
 "%@, restore the defaults" = "%@, שחזור ברירות המחדל";
@@ -278,6 +282,9 @@
 "Time" = "שעה";
 "Weekdays" = "ימי חול";
 "Weekends" = "סופי שבוע";
+"Test" = "בדיקה";
+"Try" = "ניסיון";
+"Demo" = "הדגמה";
 "Banner text" = "טקסט הכרזה";
 "Message" = "הודעה";
 "Suggestions" = "הצעות";

@@ -136,11 +136,13 @@
 "Remind only during working hours" = "Напоминать только в рабочее время";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Вне рабочего времени перерывы не назначаются, а таймер остаётся на полной длительности интервала.";
 "Days and hours" = "Дни и часы";
+"Preview a break" = "Предпросмотр перерыва";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Показывает подсветку краёв и баннер так же, как короткий перерыв. Не засчитывается как перерыв.";
 "Show the break banner" = "Показывать баннер перерыва";
 "Without it, a break shows only the border glow." = "Без баннера во время перерыва видна только подсветка краёв экрана.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Подсветка краёв на 0 %, поэтому без баннера во время перерыва ничего не видно.";
 "Banner size and position" = "Размер и положение баннера";
-"Drag the banner during a break to move or resize it." = "Во время перерыва перетащите баннер, чтобы переместить его или изменить размер.";
+"Drag the banner during a break or a preview to move or resize it." = "Во время перерыва или предпросмотра перетащите баннер, чтобы переместить его или изменить размер.";
 "Short break phrases" = "Фразы для коротких перерывов";
 "One per line. Each short break shows one of them at random in the banner." = "По одной фразе на строку. При каждом коротком перерыве в баннере появляется случайная фраза из списка.";
 "Long break phrases" = "Фразы для длинных перерывов";
@@ -219,6 +221,8 @@
 "Lasts 24 hours." = "Длится 24 часа.";
 "Ends the next day." = "Заканчивается на следующий день.";
 "Until %@" = "До %@";
+"Preview" = "Предпросмотр";
+"End Preview" = "Закончить предпросмотр";
 "Reset on All Displays" = "Сбросить на всех дисплеях";
 "Restore Default Phrases" = "Восстановить фразы по умолчанию";
 "%@, restore the defaults" = "%@, восстановить по умолчанию";
@@ -278,6 +282,9 @@
 "Time" = "Время";
 "Weekdays" = "Будни";
 "Weekends" = "Выходные";
+"Test" = "Тест";
+"Try" = "Попробовать";
+"Demo" = "Демо";
 "Banner text" = "Текст баннера";
 "Message" = "Сообщение";
 "Suggestions" = "Подсказки";

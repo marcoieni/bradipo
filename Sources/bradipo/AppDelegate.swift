@@ -593,7 +593,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .started: overlay.bannerPhrase.flatMap { $0 == title ? nil : String(bradipo: "\(title). \($0)") } ?? title
         case .finished: kind == .short ? String(bradipo: "Short break over") : String(bradipo: "Long break over")
         }
-        announce(text)
+        NSApp.announce(text)
     }
 
     /// A link can come from a hotkey in Raycast or Shortcuts, with no menu item for VoiceOver to read, and the banner
@@ -608,17 +608,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .started(let kind)?: announce(.started, of: kind)
         case .stopped(let kind)?: announce(.finished, of: kind)
         case .snoozed(let kind)?:
-            announce(kind == .short ? String(bradipo: "Short break snoozed") : String(bradipo: "Long break snoozed"))
+            NSApp.announce(
+                kind == .short ? String(bradipo: "Short break snoozed") : String(bradipo: "Long break snoozed"))
         case nil: break
         }
-    }
-
-    /// Has VoiceOver say `text` at once, cutting off what it was saying rather than queueing behind it.
-    private func announce(_ text: String) {
-        NSAccessibility.post(element: NSApplication.shared, notification: .announcementRequested, userInfo: [
-            .announcement: text,
-            .priority: NSAccessibilityPriorityLevel.high.rawValue,
-        ])
     }
 
     /// Runs the file chosen in Settings for a break that starts or ends, if there's one, and doesn't wait for it.
@@ -718,7 +711,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard moved, clock.phase == phase else { return }
         // A button or a link says nothing of what it did, so VoiceOver reads the new time. Each move's time cuts off
         // the last one's, rather than queueing behind it.
-        announce(clock.spokenRemainingTime())
+        NSApp.announce(clock.spokenRemainingTime())
     }
 
     /// The timer turns a stop down for a break that has run out, which the tick then finishes as usual.
@@ -879,8 +872,8 @@ private extension UserDefaults {
     }
 }
 
-private extension BreakTimer {
-    /// A timer that runs with the lengths and the cycle saved in Settings.
+extension BreakTimer {
+    /// A timer with the lengths and the cycle saved in Settings, for the app's own timer and for a preview of a break.
     init(savedIn defaults: UserDefaults, now: TimeInterval) {
         // A timer can't be made without these two. Configuring it with the same two leaves its countdown alone, and
         // applies every setting the way a change in Settings does, so a setting added there applies from launch too.
@@ -941,6 +934,16 @@ extension Logger {
     /// A shortcut that fails to run is noted here, for the same reason as a script, and its row in Settings says when
     /// it has been deleted. A list of the shortcuts that fails shows nowhere in Settings, so it's noted here too.
     static let shortcuts = Logger(subsystem: subsystem, category: "shortcuts")
+}
+
+extension NSApplication {
+    /// Has VoiceOver say `text` at once, cutting off what it was saying rather than queueing behind it.
+    func announce(_ text: String) {
+        NSAccessibility.post(element: self, notification: .announcementRequested, userInfo: [
+            .announcement: text,
+            .priority: NSAccessibilityPriorityLevel.high.rawValue,
+        ])
+    }
 }
 
 extension NSAttributedString {

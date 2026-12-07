@@ -136,11 +136,13 @@
 "Remind only during working hours" = "Muistuta vain työaikana";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Työajan ulkopuolella taukoja ei tule ja ajastin odottaa täydessä ajassaan.";
 "Days and hours" = "Päivät ja kellonajat";
+"Preview a break" = "Esikatsele taukoa";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Näyttää reunan hohteen ja palkin kuten lyhyt tauko. Sitä ei lasketa tauoksi.";
 "Show the break banner" = "Näytä taukopalkki";
 "Without it, a break shows only the border glow." = "Muuten tauon aikana näkyy vain näytön reunan hohde.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Reunan hohde on 0 %, joten ilman taukopalkkia tauko ei näytä mitään.";
 "Banner size and position" = "Palkin koko ja sijainti";
-"Drag the banner during a break to move or resize it." = "Siirrä palkkia tai muuta sen kokoa vetämällä tauon aikana.";
+"Drag the banner during a break or a preview to move or resize it." = "Siirrä palkkia tai muuta sen kokoa vetämällä tauon tai esikatselun aikana.";
 "Short break phrases" = "Lyhyen tauon tekstit";
 "One per line. Each short break shows one of them at random in the banner." = "Yksi teksti riville. Jokaisella lyhyellä tauolla palkissa näkyy yksi satunnaisesti valittu teksti.";
 "Long break phrases" = "Pitkän tauon tekstit";
@@ -219,6 +221,8 @@
 "Lasts 24 hours." = "Kestää 24 tuntia.";
 "Ends the next day." = "Päättyy seuraavana päivänä.";
 "Until %@" = "Klo %@ asti";
+"Preview" = "Esikatsele";
+"End Preview" = "Lopeta esikatselu";
 "Reset on All Displays" = "Nollaa kaikilla näytöillä";
 "Restore Default Phrases" = "Palauta oletustekstit";
 "%@, restore the defaults" = "%@, palauta oletukset";
@@ -278,6 +282,9 @@
 "Time" = "Aika";
 "Weekdays" = "Arkipäivät";
 "Weekends" = "Viikonloput";
+"Test" = "Testaa";
+"Try" = "Kokeile";
+"Demo" = "Demo";
 "Banner text" = "Palkin teksti";
 "Message" = "Viesti";
 "Suggestions" = "Ehdotukset";

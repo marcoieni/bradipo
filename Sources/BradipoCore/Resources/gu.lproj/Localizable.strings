@@ -136,11 +136,13 @@
 "Remind only during working hours" = "ફક્ત કામના સમયે યાદ અપાવો";
 "Outside them, no break comes due, and the countdown waits at its full length." = "બીજા સમયે કોઈ વિરામ આવતો નથી અને ટાઇમર તેના પૂરા સમયગાળા પર થોભેલું રહે છે.";
 "Days and hours" = "દિવસો અને સમય";
+"Preview a break" = "વિરામનું પૂર્વાવલોકન";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "ટૂંકા વિરામની જેમ જ કિનારીનો પ્રકાશ અને બૅનર બતાવે છે. તેને વિરામ તરીકે ગણવામાં આવતો નથી.";
 "Show the break banner" = "વિરામનું બૅનર બતાવો";
 "Without it, a break shows only the border glow." = "આ બંધ હોય ત્યારે વિરામ દરમિયાન ફક્ત કિનારીનો પ્રકાશ દેખાય છે.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "કિનારીના પ્રકાશની તીવ્રતા ૦% છે, તેથી બૅનર વિના વિરામ દરમિયાન કંઈ દેખાતું નથી.";
 "Banner size and position" = "બૅનરનું કદ અને સ્થાન";
-"Drag the banner during a break to move or resize it." = "વિરામ દરમિયાન બૅનર ખેંચીને તેનું સ્થાન કે કદ બદલો.";
+"Drag the banner during a break or a preview to move or resize it." = "વિરામ કે પૂર્વાવલોકન દરમિયાન બૅનર ખેંચીને તેનું સ્થાન કે કદ બદલો.";
 "Short break phrases" = "ટૂંકા વિરામનાં વાક્યો";
 "One per line. Each short break shows one of them at random in the banner." = "દરેક લીટીમાં એક વાક્ય લખો. દરેક ટૂંકા વિરામમાં બૅનર પર તેમાંથી કોઈ એક વાક્ય દેખાશે.";
 "Long break phrases" = "લાંબા વિરામનાં વાક્યો";
@@ -219,6 +221,8 @@
 "Lasts 24 hours." = "૨૪ કલાક ચાલે છે.";
 "Ends the next day." = "બીજે દિવસે પૂરો થાય છે.";
 "Until %@" = "%@ વાગ્યા સુધી";
+"Preview" = "પૂર્વાવલોકન";
+"End Preview" = "પૂર્વાવલોકન પૂરું કરો";
 "Reset on All Displays" = "બધા ડિસ્પ્લે પર મૂળ સ્થિતિ લાવો";
 "Restore Default Phrases" = "મૂળભૂત વાક્યો પાછાં લાવો";
 "%@, restore the defaults" = "%@, મૂળભૂત સ્થિતિ પાછી લાવો";
@@ -278,6 +282,9 @@
 "Time" = "સમય";
 "Weekdays" = "કામના દિવસો";
 "Weekends" = "અઠવાડિયાનો અંત";
+"Test" = "પરીક્ષણ";
+"Try" = "અજમાવો";
+"Demo" = "ડેમો";
 "Banner text" = "બૅનરનું લખાણ";
 "Message" = "સંદેશ";
 "Suggestions" = "સૂચનો";

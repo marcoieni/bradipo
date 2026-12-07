@@ -13,7 +13,8 @@ final class BreakOverlay: NSObject {
     /// Hides the glow a second after `previewGlowBriefly()` was last called. After a change made with the mouse button
     /// down, it then also waits while the button is down. Nil while none is pending.
     private var glowPreviewEnd: Task<Void, Never>?
-    /// The glow shows without a break while a drag of its slider holds it or a brief preview is pending.
+    /// The glow shows without a break, or a preview of one, while a drag of its slider holds it or a brief preview of
+    /// it is pending.
     private var isPreviewingGlow: Bool { isHoldingGlowPreview || glowPreviewEnd != nil }
     private var showsBanner: Bool { UserDefaults.standard.bool(forKey: DefaultsKey.showBreakBanner) }
     /// Off until turned on, so people watching a screen share or recording don't see the glow or the banner.
@@ -21,7 +22,15 @@ final class BreakOverlay: NSObject {
         UserDefaults.standard.bool(forKey: DefaultsKey.showBreaksInScreenSharing) ? .readOnly : .none
     }
     let intensity = BorderGlowIntensity()
-    private var countdown: BreakCountdown?
+    /// Whether a break or a preview of one is on screen, which the row in Settings that previews a break follows.
+    let breakScreen = BreakScreen()
+    /// The break on screen, or the preview of one. It's set only as one starts or ends: a tick changes its timer.
+    private var countdown: BreakCountdown? {
+        didSet { breakScreen.showing = countdown.map { $0.isPreview ? .preview : .break } }
+    }
+    /// The next tick of a preview, which runs on a timer of its own: the app ticks only its own timer, and with the
+    /// sloth in the countdown's place, its ticks can be 20 minutes apart. Nil while there's no preview.
+    private var previewTick: Timer?
     private var phrases = BreakPhrases()
     /// What the banners on screen say, for VoiceOver to announce. Nil while none shows.
     var bannerPhrase: String? { banners.isEmpty ? nil : countdown?.phrase }
@@ -45,37 +54,141 @@ final class BreakOverlay: NSObject {
             name: NSApplication.didChangeScreenParametersNotification,
             object: nil
         )
+        NSWorkspace.shared.notificationCenter.addObserver(
+            self,
+            selector: #selector(systemWillSleep),
+            name: NSWorkspace.willSleepNotification,
+            object: nil
+        )
     }
 
     func show(timer: BreakTimer) {
-        if let countdown {
-            // The snooze button names its length, with an arrow beside it if there are others, and a banner is
-            // measured once, as wide as its buttons need. Both can change during a break: working hours begin or end,
-            // or Settings changes the snooze length or the work interval. The banners are made again then, so that
-            // none is too narrow for what it shows.
-            let changesSnoozeButton = countdown.timer.snoozeLength != timer.snoozeLength
-                || countdown.timer.hasSnoozeChoice != timer.hasSnoozeChoice
-            countdown.timer = timer
-            if changesSnoozeButton {
-                dismissBanners()
-                updatePanels()
-            }
-            // Another app can change the cursor without moving the pointer, so the banner that holds it checks it
-            // again. The others don't need the tick: banners take the cursor as the pointer comes to one, as they
-            // appear or move, and as the snooze menu or the menu bar menu closes.
-            CardHostingView.cursorOwner?.scheduleCursorUpdate()
+        if let countdown, !countdown.isPreview {
+            update(countdown, to: timer)
             return
         }
-        let kind = timer.breakKind
-        let saved = UserDefaults.standard.string(forKey: kind.phrasesKey)
-        countdown = BreakCountdown(timer: timer, phrase: phrases.pick(for: kind, saved: saved, default: kind.title()))
+        // A break takes the screen over from a preview, with a phrase and a timer of its own. The glow stays, and the
+        // break's banner comes up in place of the preview's. With nothing on screen, there are no ticks to stop, and
+        // no banners to dismiss, nor a snooze menu, which opens from one.
+        stopPreviewTicks()
+        dismissBanners()
+        countdown = BreakCountdown(timer: timer, phrase: pickPhrase(for: timer.breakKind), isPreview: false)
         updatePanels(animated: !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)
     }
 
+    /// Takes the break off the screen. A preview stays: the app hides the screen at each tick between breaks, which
+    /// is when a preview runs.
     func hide() {
-        guard countdown != nil else { return }
-        countdown = nil
+        guard let countdown, !countdown.isPreview else { return }
+        self.countdown = nil
         updatePanels()
+    }
+
+    /// Shows a short break on every display as one would show with the settings saved, from the glow and the banner
+    /// to the phrase and the short break's length counting down, until it runs out. Nothing else of a break happens:
+    /// the app's timer, the menu bar, the history, the sounds, the scripts and the shortcuts don't know of it, and the
+    /// phrase keeps its turn for a break. The banner's buttons act on the preview alone, while a drag of the banner
+    /// saves where it is, as during a break: that's much of what a preview is for. Does nothing while a break or a
+    /// preview is on screen.
+    func startBreakPreview() {
+        guard countdown == nil else { return }
+        let now = BreakTimer.now
+        let date = Date()
+        var timer = BreakTimer(savedIn: .standard, now: now)
+        // Nothing holds it, as a pause, a meeting, an app in front, time away or working hours would hold a break.
+        // Within working hours, as the break that comes due is, the snooze button names its length.
+        timer.startBreak(.short, at: now, activity: .active)
+        countdown = BreakCountdown(timer: timer, phrase: pickPhrase(for: .short), isPreview: true)
+        updatePanels(animated: !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)
+        schedulePreviewTick(from: date)
+    }
+
+    /// Ends the preview, as its countdown running out, its banner's Stop or Snooze, the button in Settings, closing
+    /// Settings, or the Mac going to sleep do. Does nothing while there's none.
+    func endBreakPreview() {
+        guard let countdown, countdown.isPreview else { return }
+        stopPreviewTicks()
+        self.countdown = nil
+        updatePanels()
+    }
+
+    /// The phrase for a break of `kind` that's starting, or for a preview of one.
+    private func pickPhrase(for kind: BreakKind) -> String {
+        phrases.pick(for: kind, saved: UserDefaults.standard.string(forKey: kind.phrasesKey), default: kind.title())
+    }
+
+    /// Shows the break on screen, or the preview, with `timer` as it is now.
+    private func update(_ countdown: BreakCountdown, to timer: BreakTimer) {
+        // The snooze button names its length, with an arrow beside it if there are others, and a banner is measured
+        // once, as wide as its buttons need. Both can change during a break: working hours begin or end, or Settings
+        // changes the snooze length or the work interval. The banners are made again then, so that none is too narrow
+        // for what it shows.
+        let changesSnoozeButton = countdown.timer.snoozeLength != timer.snoozeLength
+            || countdown.timer.hasSnoozeChoice != timer.hasSnoozeChoice
+        countdown.timer = timer
+        if changesSnoozeButton {
+            dismissBanners()
+            updatePanels()
+        }
+        // Another app can change the cursor without moving the pointer, so the banner that holds it checks it again.
+        // The others don't need the tick: banners take the cursor as the pointer comes to one, as they appear or
+        // move, and as the snooze menu or the menu bar menu closes.
+        CardHostingView.cursorOwner?.scheduleCursorUpdate()
+    }
+
+    /// Runs the preview on as the app's ticks run a break: its countdown and its tide move on, and it ends as it runs
+    /// out, which no one else is told of.
+    @objc private func tickPreview() {
+        guard let countdown, countdown.isPreview else { return }
+        runPreview(countdown, on: countdown.timer)
+    }
+
+    /// Shows the preview with `timer` ticked up to now, and wakes for its next tick, or ends the preview if `timer` has
+    /// run out by now. Returns whether the preview runs on.
+    ///
+    /// A change to the preview's timer, from Settings or from its banner's − and +, goes through here too, as the app
+    /// ticks its own timer after changing it. Settings leaves the timer as of its last tick, which while the banner is
+    /// off can be as far back as the preview's start: a next tick timed from there would come late, and a banner
+    /// turned on would show that time for a moment.
+    @discardableResult
+    private func runPreview(_ countdown: BreakCountdown, on timer: BreakTimer) -> Bool {
+        var timer = timer
+        let now = BreakTimer.now
+        let date = Date()
+        guard timer.tick(at: now, activity: .active) != .finished else {
+            endBreakPreview()
+            return false
+        }
+        update(countdown, to: timer)
+        schedulePreviewTick(from: date)
+        return true
+    }
+
+    /// Wakes for the preview's next tick, timed from its last one, as the app wakes for a break's: at each second that
+    /// its banner counts down, or, while the banner is off, only as it runs out. The menu bar's countdown is the app's
+    /// own, and VoiceOver reads the preview's time only on its banner.
+    ///
+    /// `date` is when the preview last ticked or started, read just after `BreakTimer.now`, as the app's tick reads it.
+    /// The delay counts from it, so the time it took to show the preview since, such as making its banners, doesn't
+    /// make the tick late. Read before `now`, it could have the tick come just before what it's for.
+    private func schedulePreviewTick(from date: Date) {
+        stopPreviewTicks()
+        guard let countdown, countdown.isPreview,
+              let delay = countdown.timer.timeUntilNextTick(menuBarCountdown: .never, menuIsOpen: false,
+                                                            voiceOverIsRunning: false, showsBreakBanner: showsBanner,
+                                                            at: date, nextWorkingHoursBoundary: nil)
+        else { return }
+        let next = Timer(fireAt: date.addingTimeInterval(delay), interval: 0, target: self,
+                         selector: #selector(tickPreview), userInfo: nil, repeats: false)
+        next.tolerance = 0.1
+        // Also while a menu is open, such as the banner's snooze lengths, as the app's ticks do.
+        RunLoop.main.add(next, forMode: .common)
+        previewTick = next
+    }
+
+    private func stopPreviewTicks() {
+        previewTick?.invalidate()
+        previewTick = nil
     }
 
     /// Holds the glow on every display while its slider in Settings is dragged, from the start of the drag to the end.
@@ -111,7 +224,7 @@ final class BreakOverlay: NSObject {
         if starts { updatePanels() }
     }
 
-    /// Hides the preview however it was shown, as when its row leaves the window or Settings closes.
+    /// Hides the glow's preview however it was shown, as when its row leaves the window or Settings closes.
     func endGlowPreview() {
         guard isPreviewingGlow else { return }
         isHoldingGlowPreview = false
@@ -120,9 +233,18 @@ final class BreakOverlay: NSObject {
         updatePanels()
     }
 
-    /// Applies the saved glow, banner and screen-sharing settings to a break or preview that's on screen.
+    /// Applies the saved glow, banner and screen-sharing settings to a break, a preview of one, or the glow's preview,
+    /// whichever is on screen. A preview of a break takes the lengths saved too, as the app's timer does for a break,
+    /// such as for the snooze button.
     func applySettings() {
         intensity.value = BorderGlowIntensity.savedValue()
+        if let countdown, countdown.isPreview {
+            var timer = countdown.timer
+            timer.configure(savedIn: .standard, at: BreakTimer.now)
+            // Then ticked up to now, as the app's timer is. With the banner turned on or off, the preview ticks with
+            // each second or only as it runs out.
+            runPreview(countdown, on: timer)
+        }
         updatePanels()
         for panel in glows + banners { panel.sharingType = sharingType }
     }
@@ -159,6 +281,14 @@ final class BreakOverlay: NSObject {
         updatePanels()
     }
 
+    /// A preview's timer runs on `BreakTimer.now`, the Mac's uptime, which stands still while the Mac sleeps. A
+    /// preview still on screen then would come back on waking, maybe hours later, with the time it had left, while the
+    /// app's own timer has started the work interval over. The display sleeping or the screen locking alone doesn't
+    /// stop uptime, so a preview runs out then by itself.
+    @objc private func systemWillSleep() {
+        endBreakPreview()
+    }
+
     /// Closes the menu of snooze lengths too, which opens from a banner.
     private func dismissBanners() {
         snoozeMenu?.cancelTrackingWithoutAnimation()
@@ -186,8 +316,11 @@ final class BreakOverlay: NSObject {
             if banners.isEmpty {
                 banners = NSScreen.screens.map { makeBanner(on: $0, countdown: countdown) }
                 added += banners
-                // The break picked its phrase as it started, but it takes its turn only once someone can see it.
-                if !banners.isEmpty { phrases.markShown(countdown.phrase, for: countdown.timer.breakKind) }
+                // The break picked its phrase as it started, but it takes its turn only once someone can see it. A
+                // preview's phrase doesn't take one: the next break can show it too.
+                if !banners.isEmpty, !countdown.isPreview {
+                    phrases.markShown(countdown.phrase, for: countdown.timer.breakKind)
+                }
             }
         } else {
             dismissBanners()
@@ -220,12 +353,43 @@ final class BreakOverlay: NSObject {
         }
     }
 
+    /// Stops the break on screen, as the banner's Stop asks, or ends the preview.
+    private func endBreak() {
+        if countdown?.isPreview == true { endBreakPreview() } else { onEndBreak() }
+    }
+
+    /// Snoozes the break on screen for `length`, or for the snooze length set, as the banner asks. A preview isn't
+    /// a break that can come back, so a snooze ends it, as Stop does.
+    private func snoozeBreak(for length: TimeInterval?) {
+        if countdown?.isPreview == true { endBreakPreview() } else { onSnoozeBreak(length) }
+    }
+
+    /// Adds `seconds` to the break on screen, or takes them from it, as the banner's − and + ask. A preview's own
+    /// timer moves as the app's would, and VoiceOver reads the time it's left with, as it does for a break.
+    ///
+    /// The preview ticks after the move, also one its timer turns down, as the app's timer does. The banner shows the
+    /// time and the buttons as of the last tick, so a move turned down since, such as − at 1:01 a second later, would
+    /// otherwise leave 1:01 on it, with − still enabled, until the next tick.
+    private func moveCountdown(by seconds: TimeInterval) {
+        guard let countdown, countdown.isPreview else {
+            onMoveCountdown(seconds)
+            return
+        }
+        var timer = countdown.timer
+        let moved = timer.moveCountdown(by: seconds, at: BreakTimer.now)
+        // The tick comes first, so that it runs whatever the move did. VoiceOver reads nothing for a move turned down,
+        // as for a break's, nor for one that leaves the preview a fraction of a second, which the tick then ends, as
+        // the app's tick ends a break: there's no time to read then.
+        guard runPreview(countdown, on: timer), moved else { return }
+        NSApp.announce(countdown.timer.spokenRemainingTime())
+    }
+
     private func clicked(_ button: BreakCardPointer.Button, on card: CardHostingView) {
         switch button {
-        case .stop: onEndBreak()
-        case .snooze: onSnoozeBreak(nil)
+        case .stop: endBreak()
+        case .snooze: snoozeBreak(for: nil)
         case .removeMinute, .addMinute:
-            if let step = button.countdownStep { onMoveCountdown(step) }
+            if let step = button.countdownStep { moveCountdown(by: step) }
         // Return the click to macOS before entering menu tracking. While an alert or a file chooser waits for an
         // answer, the run loop runs only the modal panel mode. Queued in the default mode alone, the menu would open
         // by itself once the window is answered.
@@ -256,7 +420,7 @@ final class BreakOverlay: NSObject {
     }
 
     @objc private func snooze(for item: NSMenuItem) {
-        onSnoozeBreak(TimeInterval(item.tag))
+        snoozeBreak(for: TimeInterval(item.tag))
     }
 
     /// While an alert or a file chooser waits for an answer, AppKit greys out a menu item unless its target works then,
@@ -264,9 +428,13 @@ final class BreakOverlay: NSObject {
     @objc private var worksWhenModal: Bool { true }
 
     private func makeBanner(on screen: NSScreen, countdown: BreakCountdown) -> ReminderPanel {
-        let card = CardHostingView(rootView: BreakCard(countdown: countdown, pointer: CardPointer(),
-                                                       onEndBreak: onEndBreak, onSnoozeBreak: onSnoozeBreak,
-                                                       onMoveCountdown: onMoveCountdown))
+        // What VoiceOver presses goes where a click does, to the break or to the preview.
+        let card = CardHostingView(rootView: BreakCard(
+            countdown: countdown, pointer: CardPointer(),
+            onEndBreak: { [weak self] in self?.endBreak() },
+            onSnoozeBreak: { [weak self] in self?.snoozeBreak(for: $0) },
+            onMoveCountdown: { [weak self] in self?.moveCountdown(by: $0) }
+        ))
         card.onClick = { [weak self, weak card] button in
             if let card { self?.clicked(button, on: card) }
         }
@@ -288,6 +456,21 @@ final class BreakOverlay: NSObject {
     func refreshBannerCursor() {
         for panel in banners { (panel.contentView as? CardHostingView)?.scheduleCursorUpdate() }
     }
+}
+
+/// What the break screen shows, which the row in Settings that previews a break follows: it offers a preview while
+/// neither a break nor a preview is on screen, and ends the preview that is.
+@Observable @MainActor
+final class BreakScreen {
+    enum Content {
+        /// A break, as the app's timer runs one, whatever of it the settings show.
+        case `break`
+        /// A preview of a break, on a timer of its own.
+        case preview
+    }
+
+    /// Nil while neither is on screen.
+    fileprivate(set) var showing: Content?
 }
 
 extension Notification.Name {
@@ -628,10 +811,13 @@ private final class BreakCountdown {
     /// What the banner says. A break keeps the phrase it starts with, which every display shows, also if the banner
     /// only shows once it's turned on during the break.
     let phrase: String
+    /// Whether it's a preview of a break, which runs on its own timer, rather than the break the app's timer runs.
+    let isPreview: Bool
 
-    init(timer: BreakTimer, phrase: String) {
+    init(timer: BreakTimer, phrase: String, isPreview: Bool) {
         self.timer = timer
         self.phrase = phrase
+        self.isPreview = isPreview
     }
 }
 

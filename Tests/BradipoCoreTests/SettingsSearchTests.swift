@@ -611,6 +611,22 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(SettingsSearch.results(for: "message").settings.map(\.place.setting) == [.shortBreakPhrases, .longBreakPhrases])
 }
 
+@Test func searchFindsThePreviewOfABreakByOtherWordsForTryingOneOut() {
+    // Someone who wants to see a break without waiting for one might look for a test or a demo of it, rather than a
+    // preview, which the title says.
+    #expect(SettingsSearch.results(for: "test").settings.map(\.place.setting) == [.previewBreak])
+    #expect(SettingsSearch.results(for: "try").settings.map(\.place.setting) == [.previewBreak])
+    #expect(SettingsSearch.results(for: "demo").settings.map(\.place.setting) == [.previewBreak])
+}
+
+@Test func searchFindsThePreviewOfABreakByWhatItsButtonSaysDuringOne() {
+    // During a preview, the button says End Preview, which someone who left the row to change another setting may
+    // look for to end it. The title has "preview" but not "end". The row is on the break screen, whose settings it
+    // shows.
+    #expect(SettingsSearch.results(for: "end preview").settings.map(\.place)
+        == [SettingsSearch.Place(section: .breakScreen, setting: .previewBreak)])
+}
+
 @Test func searchFindsThePhrasesByTheIdeasTheyStartWith() {
     // The lists start with ideas for what to do in a break, such as rolling your shoulders, and someone looking
     // for them wouldn't know that they're called phrases.

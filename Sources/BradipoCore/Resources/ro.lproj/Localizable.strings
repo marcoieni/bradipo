@@ -136,11 +136,13 @@
 "Remind only during working hours" = "Amintește-mi doar în timpul programului";
 "Outside them, no break comes due, and the countdown waits at its full length." = "În afara programului nu se declanșează pauze, iar cronometrul așteaptă cu întreaga durată disponibilă.";
 "Days and hours" = "Zile și ore";
+"Preview a break" = "Previzualizează o pauză";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Afișează marginea luminoasă și bannerul așa cum ar face-o o pauză scurtă. Nu contează ca pauză.";
 "Show the break banner" = "Afișează bannerul de pauză";
 "Without it, a break shows only the border glow." = "Fără banner, în timpul pauzei se luminează doar marginea ecranului.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Lumina de pe margine e la 0%, așa că fără banner o pauză nu afișează nimic.";
 "Banner size and position" = "Dimensiunea și poziția bannerului";
-"Drag the banner during a break to move or resize it." = "Trage de banner în timpul unei pauze pentru a-l muta sau redimensiona.";
+"Drag the banner during a break or a preview to move or resize it." = "Trage de banner în timpul unei pauze sau al unei previzualizări pentru a-l muta sau redimensiona.";
 "Short break phrases" = "Mesaje pentru pauze scurte";
 "One per line. Each short break shows one of them at random in the banner." = "Câte unul pe rând. La fiecare pauză scurtă, bannerul afișează un mesaj ales aleatoriu.";
 "Long break phrases" = "Mesaje pentru pauze lungi";
@@ -219,6 +221,8 @@
 "Lasts 24 hours." = "Durează 24 de ore.";
 "Ends the next day." = "Se încheie a doua zi.";
 "Until %@" = "Până la %@";
+"Preview" = "Previzualizează";
+"End Preview" = "Oprește previzualizarea";
 "Reset on All Displays" = "Resetează pe toate ecranele";
 "Restore Default Phrases" = "Restabilește mesajele implicite";
 "%@, restore the defaults" = "%@, restabilește valorile implicite";
@@ -278,6 +282,9 @@
 "Time" = "Oră";
 "Weekdays" = "Zile lucrătoare";
 "Weekends" = "Weekenduri";
+"Test" = "Testează";
+"Try" = "Încearcă";
+"Demo" = "Demonstrație";
 "Banner text" = "Textul bannerului";
 "Message" = "Mesaj";
 "Suggestions" = "Sugestii";

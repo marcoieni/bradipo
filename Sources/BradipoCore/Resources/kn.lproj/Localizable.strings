@@ -136,11 +136,13 @@
 "Remind only during working hours" = "ಕೆಲಸದ ಸಮಯದಲ್ಲಿ ಮಾತ್ರ ನೆನಪಿಸಿ";
 "Outside them, no break comes due, and the countdown waits at its full length." = "ಉಳಿದ ಸಮಯದಲ್ಲಿ ವಿರಾಮಗಳು ಬರುವುದಿಲ್ಲ. ಟೈಮರ್ ಪೂರ್ಣ ಅವಧಿಯಲ್ಲೇ ನಿಂತಿರುತ್ತದೆ.";
 "Days and hours" = "ದಿನಗಳು ಮತ್ತು ಸಮಯ";
+"Preview a break" = "ವಿರಾಮದ ಮುನ್ನೋಟ";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "ಸಣ್ಣ ವಿರಾಮದಂತೆಯೇ ಅಂಚಿನ ಹೊಳಪು ಮತ್ತು ಬ್ಯಾನರ್ ತೋರಿಸುತ್ತದೆ. ಇದನ್ನು ವಿರಾಮವೆಂದು ಎಣಿಸಲಾಗುವುದಿಲ್ಲ.";
 "Show the break banner" = "ವಿರಾಮದ ಬ್ಯಾನರ್ ತೋರಿಸಿ";
 "Without it, a break shows only the border glow." = "ಇದನ್ನು ಆಫ್ ಮಾಡಿದರೆ ವಿರಾಮದಲ್ಲಿ ಅಂಚಿನ ಹೊಳಪು ಮಾತ್ರ ಕಾಣಿಸುತ್ತದೆ.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "ಅಂಚಿನ ಹೊಳಪು 0% ಇದೆ, ಆದ್ದರಿಂದ ಬ್ಯಾನರ್ ಇಲ್ಲದೆ ವಿರಾಮದಲ್ಲಿ ಏನೂ ಕಾಣಿಸುವುದಿಲ್ಲ.";
 "Banner size and position" = "ಬ್ಯಾನರ್ ಗಾತ್ರ ಮತ್ತು ಸ್ಥಾನ";
-"Drag the banner during a break to move or resize it." = "ವಿರಾಮದ ವೇಳೆ ಬ್ಯಾನರ್ ಎಳೆದು ಅದರ ಸ್ಥಾನ ಅಥವಾ ಗಾತ್ರವನ್ನು ಬದಲಿಸಿ.";
+"Drag the banner during a break or a preview to move or resize it." = "ವಿರಾಮ ಅಥವಾ ಮುನ್ನೋಟದ ವೇಳೆ ಬ್ಯಾನರ್ ಎಳೆದು ಅದರ ಸ್ಥಾನ ಅಥವಾ ಗಾತ್ರವನ್ನು ಬದಲಿಸಿ.";
 "Short break phrases" = "ಸಣ್ಣ ವಿರಾಮದ ಸಂದೇಶಗಳು";
 "One per line. Each short break shows one of them at random in the banner." = "ಸಾಲಿಗೆ ಒಂದು ಸಂದೇಶ ಬರೆಯಿರಿ. ಪ್ರತಿ ಸಣ್ಣ ವಿರಾಮದಲ್ಲಿ ಅವುಗಳಲ್ಲಿ ಯಾವುದಾದರೂ ಒಂದು ಬ್ಯಾನರ್‌ನಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.";
 "Long break phrases" = "ದೀರ್ಘ ವಿರಾಮದ ಸಂದೇಶಗಳು";
@@ -219,6 +221,8 @@
 "Lasts 24 hours." = "24 ಗಂಟೆ ಇರುತ್ತದೆ.";
 "Ends the next day." = "ಮರುದಿನ ಮುಗಿಯುತ್ತದೆ.";
 "Until %@" = "%@ ವರೆಗೆ";
+"Preview" = "ಮುನ್ನೋಟ";
+"End Preview" = "ಮುನ್ನೋಟ ಮುಗಿಸಿ";
 "Reset on All Displays" = "ಎಲ್ಲ ಪರದೆಗಳಲ್ಲಿ ಮೂಲ ಸ್ಥಿತಿಗೆ ತನ್ನಿ";
 "Restore Default Phrases" = "ಪೂರ್ವನಿಯೋಜಿತ ಸಂದೇಶಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಿ";
 "%@, restore the defaults" = "%@, ಪೂರ್ವನಿಯೋಜಿತ ಮೌಲ್ಯಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಿ";
@@ -278,6 +282,9 @@
 "Time" = "ಸಮಯ";
 "Weekdays" = "ಕೆಲಸದ ದಿನಗಳು";
 "Weekends" = "ವಾರಾಂತ್ಯ";
+"Test" = "ಪರೀಕ್ಷೆ";
+"Try" = "ಪ್ರಯತ್ನಿಸಿ ನೋಡಿ";
+"Demo" = "ಡೆಮೊ";
 "Banner text" = "ಬ್ಯಾನರ್ ಪಠ್ಯ";
 "Message" = "ಸಂದೇಶ";
 "Suggestions" = "ಸಲಹೆಗಳು";

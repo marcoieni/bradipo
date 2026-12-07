@@ -136,11 +136,13 @@
 "Remind only during working hours" = "வேலை நேரத்தில் மட்டும் நினைவூட்டு";
 "Outside them, no break comes due, and the countdown waits at its full length." = "வேலை நேரத்திற்கு வெளியே இடைவேளை வராது. டைமர் தனது தொடக்க நேரத்திலேயே காத்திருக்கும்.";
 "Days and hours" = "நாட்களும் நேரங்களும்";
+"Preview a break" = "இடைவேளையின் முன்னோட்டம்";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "சிறிய இடைவேளையைப் போலவே விளிம்பின் ஒளியையும் பட்டையையும் காட்டும். இது இடைவேளையாகக் கணக்கிடப்படாது.";
 "Show the break banner" = "இடைவேளைப் பட்டையைக் காட்டு";
 "Without it, a break shows only the border glow." = "இதை அணைத்தால் இடைவேளையின் போது திரையின் விளிம்பில் மட்டும் ஒளி தெரியும்.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "விளிம்பு ஒளி 0% இல் உள்ளது, எனவே பட்டை இல்லாமல் இடைவேளையில் எதுவும் தெரியாது.";
 "Banner size and position" = "பட்டையின் அளவும் இடமும்";
-"Drag the banner during a break to move or resize it." = "இடைவேளையின் போது பட்டையை இழுத்து நகர்த்தலாம் அல்லது அதன் அளவை மாற்றலாம்.";
+"Drag the banner during a break or a preview to move or resize it." = "இடைவேளை அல்லது முன்னோட்டத்தின் போது பட்டையை இழுத்து நகர்த்தலாம் அல்லது அதன் அளவை மாற்றலாம்.";
 "Short break phrases" = "சிறிய இடைவேளைச் செய்திகள்";
 "One per line. Each short break shows one of them at random in the banner." = "வரிக்கு ஒரு செய்தி. ஒவ்வொரு சிறிய இடைவேளையிலும் இவற்றில் ஒன்று சீரற்ற முறையில் தேர்ந்தெடுக்கப்பட்டுப் பட்டையில் தெரியும்.";
 "Long break phrases" = "நீண்ட இடைவேளைச் செய்திகள்";
@@ -219,6 +221,8 @@
 "Lasts 24 hours." = "24 மணி நேரம் நீடிக்கும்.";
 "Ends the next day." = "அடுத்த நாள் முடியும்.";
 "Until %@" = "%@ வரை";
+"Preview" = "முன்னோட்டம்";
+"End Preview" = "முன்னோட்டத்தை முடி";
 "Reset on All Displays" = "எல்லாத் திரைகளிலும் மீட்டமை";
 "Restore Default Phrases" = "இயல்புநிலைச் செய்திகளை மீட்டெடு";
 "%@, restore the defaults" = "%@, இயல்புநிலைகளை மீட்டெடு";
@@ -278,6 +282,9 @@
 "Time" = "நேரம்";
 "Weekdays" = "வார நாட்கள்";
 "Weekends" = "வார இறுதி";
+"Test" = "சோதனை";
+"Try" = "முயன்று பார்";
+"Demo" = "டெமோ";
 "Banner text" = "பட்டையின் உரை";
 "Message" = "செய்தி";
 "Suggestions" = "பரிந்துரைகள்";

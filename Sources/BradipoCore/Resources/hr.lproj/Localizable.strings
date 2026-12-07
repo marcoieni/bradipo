@@ -136,11 +136,13 @@
 "Remind only during working hours" = "Podsjeti samo tijekom radnog vremena";
 "Outside them, no break comes due, and the countdown waits at its full length." = "Izvan radnog vremena nema novih stanki, a odbrojavanje čeka s punim trajanjem intervala.";
 "Days and hours" = "Dani i sati";
+"Preview a break" = "Pretpregled stanke";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Prikazuje sjaj ruba i natpis kao što bi to učinila kratka stanka. Ne računa se kao stanka.";
 "Show the break banner" = "Prikaži natpis za stanku";
 "Without it, a break shows only the border glow." = "Bez natpisa tijekom stanke svijetli samo rub zaslona.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Sjaj ruba je na 0 %, pa bez natpisa stanka ne prikazuje ništa.";
 "Banner size and position" = "Veličina i položaj natpisa";
-"Drag the banner during a break to move or resize it." = "Povucite natpis tijekom stanke kako biste ga premjestili ili mu promijenili veličinu.";
+"Drag the banner during a break or a preview to move or resize it." = "Povucite natpis tijekom stanke ili pretpregleda kako biste ga premjestili ili mu promijenili veličinu.";
 "Short break phrases" = "Poruke za kratke stanke";
 "One per line. Each short break shows one of them at random in the banner." = "Jedna po retku. Pri svakoj kratkoj stanci na natpisu se prikazuje nasumično odabrana poruka.";
 "Long break phrases" = "Poruke za duge stanke";
@@ -219,6 +221,8 @@
 "Lasts 24 hours." = "Traje 24 sata.";
 "Ends the next day." = "Završava sljedeći dan.";
 "Until %@" = "Do %@";
+"Preview" = "Pretpregled";
+"End Preview" = "Završi pretpregled";
 "Reset on All Displays" = "Vrati na početno na svim zaslonima";
 "Restore Default Phrases" = "Vrati zadane poruke";
 "%@, restore the defaults" = "%@, vrati zadane vrijednosti";
@@ -278,6 +282,9 @@
 "Time" = "Vrijeme";
 "Weekdays" = "Radni dani";
 "Weekends" = "Vikendi";
+"Test" = "Test";
+"Try" = "Isprobaj";
+"Demo" = "Demonstracija";
 "Banner text" = "Tekst natpisa";
 "Message" = "Poruka";
 "Suggestions" = "Prijedlozi";
