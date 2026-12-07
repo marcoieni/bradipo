@@ -688,8 +688,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     /// The timer turns a restart down for a break that has run out, which the tick then finishes as usual.
     @objc private func restartTimer() {
+        let phase = clock.phase
         clock.restart(at: now)
         tick()
+        // The tick announces the end of a break whose restart was turned down. A countdown that's still held after the
+        // restart, such as outside working hours, isn't running, so, as in `StatusText`, its time isn't read.
+        guard clock.phase == phase, clock.pauseReason == nil else { return }
+        // As for − and + beside it, the button, its shortcut or a link says nothing of what it did, so VoiceOver reads
+        // the new time.
+        announce(clock.spokenRemainingTime())
     }
 
     @objc private func addMinute() {
