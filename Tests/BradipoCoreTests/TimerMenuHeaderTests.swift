@@ -27,10 +27,11 @@ import Testing
                            removeMinute: #selector(MenuActions.removeMinute))
 }
 
-/// Shows `timer` in the row, as each tick does while the menu is open.
-@MainActor private func show(_ timer: BreakTimer, in header: TimerMenuHeader) {
+/// Shows `timer` in the row, as each tick does while the menu is open, with the countdown `dimmed` or not.
+@MainActor private func show(_ timer: BreakTimer, in header: TimerMenuHeader, dimmed: Bool = false) {
     header.update(timer: timer, text: StatusText(for: timer, meetingCause: nil, nextWorkingHoursBoundary: nil,
-                                                 at: moment("2026-11-30T14:00:00+01:00"), in: rome))
+                                                 at: moment("2026-11-30T14:00:00+01:00"), in: rome),
+                  dimmed: dimmed)
 }
 
 /// The items of `list` that snooze the break, filled in as AppKit has the list's delegate do as it opens.
@@ -244,4 +245,16 @@ private var resting: BreakTimer {
     #expect(capsule.bounds.width == capsule.bounds.height)
     let circle = try visibleSegments(of: capsule)
     #expect(circle == [restart.frame.minX..<restart.frame.maxX])
+}
+
+@MainActor @Test func theCountdownIsDimmedOnlyWhileTheMenuBarsIs() throws {
+    let header = header()
+    let countdown = try #require((header.view as? NSStackView)?.views(in: .leading).first as? NSTextField)
+    var paused = working
+    paused.pause(until: nil, at: 1)
+    show(paused, in: header, dimmed: true)
+    #expect(countdown.textColor == .tertiaryLabelColor)
+    // Resuming brings the countdown back to the color of the menu's text.
+    show(working, in: header)
+    #expect(countdown.textColor == .labelColor)
 }

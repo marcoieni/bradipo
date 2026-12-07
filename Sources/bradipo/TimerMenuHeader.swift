@@ -226,8 +226,14 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         return control?.accessibilityHitTest(point) ?? super.accessibilityHitTest(point)
     }
 
-    func update(timer: BreakTimer, text: StatusText) {
+    /// With `dimmed`, the countdown is dimmed, as the menu bar's is behind the symbol of a pause by hand or outside
+    /// working hours.
+    func update(timer: BreakTimer, text: StatusText, dimmed: Bool) {
         countdown.stringValue = timer.formattedRemainingTime
+        // The tertiary color is about as dim as the menu bar's digits, and follows the menu's appearance. Setting the
+        // same color again would redraw the digits with each update.
+        let color: NSColor = dimmed ? .tertiaryLabelColor : .labelColor
+        if countdown.textColor != color { countdown.textColor = color }
         // The first break action names the upcoming break. Keep the extra row for breaks, snoozes and holds.
         let hideStatus = timer.phase == .working && timer.pauseReason == nil && !timer.isSnoozed
         if !hideStatus, status.stringValue != text.statusLine {
