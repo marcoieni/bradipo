@@ -7,16 +7,12 @@
 # a build doesn't need Xcode.
 #
 # It needs actool, which comes with Xcode and not with the Command Line Tools.
-# Without Xcode, push the branch: CI runs this and uploads the result as the
-# Assets.car artifact of its run.
+# Without Xcode, open or update a pull request: its CI run fails the check of
+# Assets.car and uploads the compiled one as an artifact.
 set -eu
 cd "$(dirname "$0")/.."
 output=${1-Resources/Assets.car}
 
-if ! xcrun --find actool >/dev/null 2>&1; then
-    echo "Compiling bradipo.icon needs actool, which comes with Xcode. With Xcode installed but the Command Line Tools selected, select Xcode with xcode-select -s or DEVELOPER_DIR. Without Xcode, push the branch and take Assets.car from the artifacts of its CI run" >&2
-    exit 1
-fi
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 minimum=$(plutil -extract LSMinimumSystemVersion raw -o - Resources/Info.plist)
