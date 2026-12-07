@@ -215,6 +215,7 @@
 "to" = "tot";
 "Lasts 24 hours." = "Duurt 24 uur.";
 "Ends the next day." = "Eindigt de volgende dag.";
+"Until %@" = "Tot %@";
 "Reset on All Displays" = "Herstel op alle beeldschermen";
 "Restore Mist Blue" = "Herstel mistblauw";
 "%@, sound" = "%@, geluid";

@@ -215,6 +215,7 @@
 "to" = "a";
 "Lasts 24 hours." = "Dura 24 hores.";
 "Ends the next day." = "Acaba l’endemà.";
+"Until %@" = "Fins a %@";
 "Reset on All Displays" = "Restableix en totes les pantalles";
 "Restore Mist Blue" = "Recupera el blau boira";
 "%@, sound" = "%@, so";

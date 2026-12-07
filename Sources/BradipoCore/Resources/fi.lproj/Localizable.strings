@@ -215,6 +215,7 @@
 "to" = "–";
 "Lasts 24 hours." = "Kestää 24 tuntia.";
 "Ends the next day." = "Päättyy seuraavana päivänä.";
+"Until %@" = "Klo %@ asti";
 "Reset on All Displays" = "Nollaa kaikilla näytöillä";
 "Restore Mist Blue" = "Palauta usvansininen";
 "%@, sound" = "%@, ääni";

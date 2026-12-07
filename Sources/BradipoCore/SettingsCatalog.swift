@@ -106,7 +106,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .longBreakFrequency: ["Long break after", "Long break frequency"]
         case .snoozeLength: ["Postpone", "Delay", "Later", "Custom"]
         case .workingHoursOnly: ["Schedule"]
-        // The rows are named after the days, each with its blocks of hours, and the days without any say Day off.
+        // The rows are named after the days, each with its blocks of hours, and the days without any say Day off,
+        // unless the hours of the day before run into them.
         case .workingHours: ["Schedule", "Blocks", "Start", "End", "Time", "Weekdays", "Weekends", "Day off"]
         case .bannerPlacement: ["Reset on All Displays"]
         case .shortBreakPhrases, .longBreakPhrases: ["Banner text", "Message", "Suggestions", "Ideas", "Exercises"]

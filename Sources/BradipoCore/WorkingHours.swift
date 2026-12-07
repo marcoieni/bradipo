@@ -24,7 +24,7 @@ public struct DaysOfWeek: OptionSet, Sendable {
 }
 
 /// The hours of each day of the week during which breaks come due, in blocks from one time of day to another.
-/// A day without blocks is a day off.
+/// A day without blocks is a day off, but for the hours of the day before that run past midnight into it.
 ///
 /// A block that ends at or before it starts runs past midnight, and the day it starts on decides whether it applies:
 /// 22:00 to 6:00 on Fridays covers Friday night, not Thursday night. Equal times cover 24 hours. Blocks that overlap
@@ -108,6 +108,42 @@ public struct WorkingHours: Equatable, Sendable {
     public mutating func removeBlock(at index: Int, on weekday: Int) {
         guard canRemoveBlock, self[weekday: weekday].indices.contains(index) else { return }
         self[weekday: weekday].remove(at: index)
+    }
+
+    /// The time of day, in minutes after midnight, until which the blocks that start the day before the day with this
+    /// `Calendar` weekday number go on into it, or nil when they all end by midnight. A block that ends at 0:00 ends
+    /// as the day begins, and one that lasts 24 hours goes on until the time it started. The day before Sunday is
+    /// Saturday, whichever day the person's week starts on.
+    public func endOfOvernightHours(on weekday: Int) -> Int? {
+        // The blocks that run past midnight all go on from the start of the day, so together they last until the
+        // latest of their ends.
+        self[weekday: weekday == 1 ? 7 : weekday - 1].filter { $0.runsOvernight && $0.end > 0 }.map(\.end).max()
+    }
+
+    /// What Settings says of a day without blocks of its own: "Day off", or, when the blocks of the day before go on
+    /// into it, when they end, such as "Until 6:00". A night shift's Saturday morning is working time, and reminders
+    /// come then.
+    ///
+    /// - Parameter locale: An explicit locale for both the text and the time. By default the text uses the app's
+    ///   translation, and the time that language with the person's own clock, as in the menu.
+    public func dayWithoutBlocksText(on weekday: Int, locale: Locale? = nil) -> String {
+        let textLocale = locale ?? .interface
+        guard let end = endOfOvernightHours(on: weekday) else { return String(bradipo: "Day off", locale: textLocale) }
+        // In the time pickers' format, the short style, which keeps the leading zero that a locale can write, as in
+        // "06:00", where `Date.FormatStyle`'s shortened time leaves it out. As a time inside bradipo's text, though,
+        // it's in the language of that text with the person's 12- or 24-hour clock, as in the menu, while the pickers
+        // are in the person's own locale (see `Locale.own`). Where bradipo's language isn't the person's, it can read
+        // differently from the picker that shows the same time in the row of the day before. Like the pickers, it's
+        // on a day in GMT, which never changes its clocks.
+        let formatter = DateFormatter()
+        formatter.dateStyle = .none
+        formatter.timeStyle = .short
+        // Setting the locale resets the calendar, so the calendar comes after it.
+        formatter.locale = locale ?? .interfaceDates
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.timeZone = .gmt
+        let time = formatter.string(from: Date(timeIntervalSinceReferenceDate: TimeInterval(end * 60)))
+        return String(bradipo: "Until \(time)", locale: textLocale)
     }
 
     public func contains(_ date: Date, in calendar: Calendar) -> Bool {

@@ -215,6 +215,7 @@
 "to" = "hanggang";
 "Lasts 24 hours." = "Tumatagal nang 24 na oras.";
 "Ends the next day." = "Matatapos sa susunod na araw.";
+"Until %@" = "Hanggang %@";
 "Reset on All Displays" = "I-reset sa lahat ng screen";
 "Restore Mist Blue" = "Ibalik ang asul na parang hamog";
 "%@, sound" = "%@, tunog";

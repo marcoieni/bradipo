@@ -215,6 +215,7 @@
 "to" = "至";
 "Lasts 24 hours." = "持续 24 小时。";
 "Ends the next day." = "于次日结束。";
+"Until %@" = "持续至 %@";
 "Reset on All Displays" = "在所有显示器上还原";
 "Restore Mist Blue" = "恢复雾蓝色";
 "%@, sound" = "%@，声音";

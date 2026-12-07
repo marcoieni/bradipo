@@ -215,6 +215,7 @@
 "to" = "–";
 "Lasts 24 hours." = "24 saat sürer.";
 "Ends the next day." = "Ertesi gün biter.";
+"Until %@" = "%@ saatine kadar";
 "Reset on All Displays" = "Tüm ekranlarda sıfırla";
 "Restore Mist Blue" = "Sis mavisine dön";
 "%@, sound" = "%@, ses";

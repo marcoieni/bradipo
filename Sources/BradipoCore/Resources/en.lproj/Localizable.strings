@@ -285,6 +285,9 @@
 "to" = "to";
 "Lasts 24 hours." = "Lasts 24 hours.";
 "Ends the next day." = "Ends the next day.";
+/* Takes the place of "Day off" for a day without working hours of its own, when the hours of the day before
+   run past midnight into it: a time such as "6:00", when they end. */
+"Until %@" = "Until %@";
 "Reset on All Displays" = "Reset on All Displays";
 "Restore Mist Blue" = "Restore Mist Blue";
 /* The name of a setting, such as "Play a sound when a break starts", for VoiceOver to read with its pop-up. */

@@ -215,6 +215,7 @@
 "to" = "până la";
 "Lasts 24 hours." = "Durează 24 de ore.";
 "Ends the next day." = "Se încheie a doua zi.";
+"Until %@" = "Până la %@";
 "Reset on All Displays" = "Resetează pe toate ecranele";
 "Restore Mist Blue" = "Restabilește albastrul cețos";
 "%@, sound" = "%@, sunet";

@@ -215,6 +215,7 @@
 "to" = "do";
 "Lasts 24 hours." = "Traja 24 ur.";
 "Ends the next day." = "Konča se naslednji dan.";
+"Until %@" = "Do %@";
 "Reset on All Displays" = "Ponastavi na vseh zaslonih";
 "Restore Mist Blue" = "Obnovi megleno modro";
 "%@, sound" = "%@, zvok";
