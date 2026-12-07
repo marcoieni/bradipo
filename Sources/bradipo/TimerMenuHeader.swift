@@ -33,7 +33,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     private let togglePause: Selector
     private let snooze: Selector
     private let snoozeForLength: Selector
-    /// The timer as of the last update, whose snooze lengths the list shows as it opens.
+    /// The timer as of the last update, whose phase picks the list, and whose snooze lengths the list shows as it opens.
     private var timer: BreakTimer?
     /// The list of pause or snooze lengths while it's open. It stays the item's submenu until it closes, also if a
     /// break starts or ends meanwhile.
@@ -87,7 +87,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         chevron.target = self
         chevron.action = #selector(openList(_:))
         split.setButtons(toggle, chevron)
-        show(pauseDurations)
+        showList()
         let minutes = ButtonCapsule()
         minutes.setButtons(removeMinute, addMinute)
         let restart = ButtonCapsule()
@@ -156,6 +156,9 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
 
     func menuDidClose(_ menu: NSMenu) {
         openedList = nil
+        // A break that started or ended while the list was open changes the list. It changes once AppKit is done
+        // closing this one, while the menu is still open too.
+        perform(#selector(showList), with: nil, afterDelay: 0, inModes: [.eventTracking, .default])
         // A submenu opened by mouse can return keyboard focus to the header when the user presses Left.
         split.presentingChoices = false
         let event = NSApp.currentEvent?.type
@@ -245,11 +248,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         }
         toggle.action = resting ? snooze : togglePause
         toggleShortcut.action = toggle.action
-        // The snooze button's chevron lists other lengths, as the banner's arrow does, so it needs one to offer, which
-        // there isn't outside working hours. The list that's open stays until it closes: a pause chosen from it
-        // during a break snoozes the break first, and a snooze length chosen once the break is over beeps.
-        let list = resting ? (timer.hasSnoozeChoice ? snoozeLengths : nil) : pauseDurations
-        if openedList == nil, super.submenu !== list { show(list) }
+        showList()
         removeMinute.isEnabled = timer.canMoveCountdown(by: -BreakTimer.countdownStep)
         addMinute.isEnabled = timer.canMoveCountdown(by: BreakTimer.countdownStep)
         removeMinuteShortcut.isEnabled = removeMinute.isEnabled
@@ -269,13 +268,20 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         button.setAccessibilityLabel(title)
     }
 
-    /// Makes `list` the one the chevron and the item's submenu open, or hides the chevron if there's none. The item's
-    /// title names the list, as its help for VoiceOver, which reads the countdown as the item's title instead (see
-    /// `StatusText.menuAccessibilityLabel`).
-    private func show(_ list: NSMenu?) {
+    /// Makes the list for the timer the one the chevron and the item's submenu open: the pause lengths, or during a
+    /// break the other lengths to snooze it for, as the banner's arrow lists. A list that's open stays until it closes:
+    /// a pause chosen from it during a break snoozes the break first, and a snooze length chosen once the break is over
+    /// beeps.
+    ///
+    /// A break can have no other length to snooze it for, such as outside working hours. The chevron is hidden then.
+    /// The item's title names the list, as its help for VoiceOver, which reads the countdown as the item's title
+    /// instead (see `StatusText.menuAccessibilityLabel`).
+    @objc private func showList() {
+        let list = timer?.phase != .resting ? pauseDurations : timer?.hasSnoozeChoice == true ? snoozeLengths : nil
+        guard openedList == nil, super.submenu !== list else { return }
         submenu = list
-        let name = list === snoozeLengths ? String(bradipo: "Snooze for another length")
-            : list == nil ? "" : String(bradipo: "Pause duration")
+        let name = list === pauseDurations ? String(bradipo: "Pause duration")
+            : list === snoozeLengths ? String(bradipo: "Snooze for another length") : ""
         title = name
         setAccessibilityHelp(name)
         chevron.toolTip = name
