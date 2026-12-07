@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "Tumatagal nang 24 na oras.";
 "Ends the next day." = "Matatapos sa susunod na araw.";
 "Reset on All Displays" = "I-reset sa lahat ng screen";
+"Restore Default Phrases" = "Ibalik ang Mga Default na Mensahe";
+"%@, restore the defaults" = "%@, ibalik sa default";
 "Restore Mist Blue" = "Ibalik ang asul na parang hamog";
 "%@, sound" = "%@, tunog";
 "Choose…" = "Pumili…";

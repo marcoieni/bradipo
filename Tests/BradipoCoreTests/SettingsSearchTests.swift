@@ -106,6 +106,16 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(preview("Återställ förval", in: "sv") == .init(section: .general, setting: .restoreDefaults))
 }
 
+@Test func theWordsOfTheButtonThatRestoresThePhrasesFindBothLists() {
+    func settings(_ query: String) -> [Setting?] {
+        SettingsSearch.results(for: query, in: Locale(identifier: "en")).settings.map(\.place.setting)
+    }
+    // Neither list's title says "restore" or "default", which only the button says, and Restore Defaults is about
+    // every setting rather than the phrases.
+    #expect(settings("restore phrases") == [.shortBreakPhrases, .longBreakPhrases])
+    #expect(settings("default phrases") == [.shortBreakPhrases, .longBreakPhrases])
+}
+
 @Test func searchIgnoresCharacterWidth() {
     // Japanese input methods can type Latin letters at full width.
     #expect(titles(matching: "ＧＬＯＷ", in: ["Border glow intensity"]) == ["Border glow intensity"])

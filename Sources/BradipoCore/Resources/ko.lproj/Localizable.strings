@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "24시간 동안 지속됩니다.";
 "Ends the next day." = "다음 날 끝납니다.";
 "Reset on All Displays" = "모든 디스플레이에서 재설정";
+"Restore Default Phrases" = "기본 문구 복원";
+"%@, restore the defaults" = "%@, 기본값 복원";
 "Restore Mist Blue" = "안개빛 파란색으로 복원";
 "%@, sound" = "%@, 사운드";
 "Choose…" = "선택…";

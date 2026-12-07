@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "Dura 24 hores.";
 "Ends the next day." = "Acaba l’endemà.";
 "Reset on All Displays" = "Restableix en totes les pantalles";
+"Restore Default Phrases" = "Recupera les frases per omissió";
+"%@, restore the defaults" = "%@, recupera els valors per omissió";
 "Restore Mist Blue" = "Recupera el blau boira";
 "%@, sound" = "%@, so";
 "Choose…" = "Tria…";

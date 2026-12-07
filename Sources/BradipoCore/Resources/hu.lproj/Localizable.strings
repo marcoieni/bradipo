@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "24 órán át tart.";
 "Ends the next day." = "Másnap ér véget.";
 "Reset on All Displays" = "Visszaállítás minden kijelzőn";
+"Restore Default Phrases" = "Alapértelmezett üzenetek visszaállítása";
+"%@, restore the defaults" = "%@, alapértékek visszaállítása";
 "Restore Mist Blue" = "Ködkék visszaállítása";
 "%@, sound" = "%@, hang";
 "Choose…" = "Kiválasztás…";

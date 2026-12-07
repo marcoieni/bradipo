@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "Traje 24 sata.";
 "Ends the next day." = "Završava sljedeći dan.";
 "Reset on All Displays" = "Vrati na početno na svim zaslonima";
+"Restore Default Phrases" = "Vrati zadane poruke";
+"%@, restore the defaults" = "%@, vrati zadane vrijednosti";
 "Restore Mist Blue" = "Vrati magličasto plavu";
 "%@, sound" = "%@, zvuk";
 "Choose…" = "Odaberi…";

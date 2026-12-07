@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "૨૪ કલાક ચાલે છે.";
 "Ends the next day." = "બીજે દિવસે પૂરો થાય છે.";
 "Reset on All Displays" = "બધા ડિસ્પ્લે પર મૂળ સ્થિતિ લાવો";
+"Restore Default Phrases" = "મૂળભૂત વાક્યો પાછાં લાવો";
+"%@, restore the defaults" = "%@, મૂળભૂત સ્થિતિ પાછી લાવો";
 "Restore Mist Blue" = "મૂળ ધૂંધળો વાદળી રંગ લાવો";
 "%@, sound" = "%@, અવાજ";
 "Choose…" = "પસંદ કરો…";

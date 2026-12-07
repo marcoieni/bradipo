@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "Durează 24 de ore.";
 "Ends the next day." = "Se încheie a doua zi.";
 "Reset on All Displays" = "Resetează pe toate ecranele";
+"Restore Default Phrases" = "Restabilește mesajele implicite";
+"%@, restore the defaults" = "%@, restabilește valorile implicite";
 "Restore Mist Blue" = "Restabilește albastrul cețos";
 "%@, sound" = "%@, sunet";
 "Choose…" = "Alege…";

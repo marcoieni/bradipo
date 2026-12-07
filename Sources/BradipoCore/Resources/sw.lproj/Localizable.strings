@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "Hudumu saa 24.";
 "Ends the next day." = "Huisha siku inayofuata.";
 "Reset on All Displays" = "Rejesha hali ya awali kwenye skrini zote";
+"Restore Default Phrases" = "Rejesha jumbe chaguomsingi";
+"%@, restore the defaults" = "%@, rejesha mipangilio chaguomsingi";
 "Restore Mist Blue" = "Rejesha rangi ya samawati ya ukungu";
 "%@, sound" = "%@, sauti";
 "Choose…" = "Chagua…";

@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "Berlangsung selama 24 jam.";
 "Ends the next day." = "Tamat pada hari berikutnya.";
 "Reset on All Displays" = "Set semula pada semua paparan";
+"Restore Default Phrases" = "Pulihkan Frasa Lalai";
+"%@, restore the defaults" = "%@, pulihkan nilai lalai";
 "Restore Mist Blue" = "Pulihkan biru kabus";
 "%@, sound" = "%@, bunyi";
 "Choose…" = "Pilih…";

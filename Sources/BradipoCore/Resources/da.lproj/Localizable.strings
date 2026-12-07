@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "Varer 24 timer.";
 "Ends the next day." = "Slutter næste dag.";
 "Reset on All Displays" = "Nulstil på alle skærme";
+"Restore Default Phrases" = "Gendan standardtekster";
+"%@, restore the defaults" = "%@, gendan standardindstillinger";
 "Restore Mist Blue" = "Gendan tågeblå";
 "%@, sound" = "%@, lyd";
 "Choose…" = "Vælg…";

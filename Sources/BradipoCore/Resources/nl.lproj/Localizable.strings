@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "Duurt 24 uur.";
 "Ends the next day." = "Eindigt de volgende dag.";
 "Reset on All Displays" = "Herstel op alle beeldschermen";
+"Restore Default Phrases" = "Herstel standaardteksten";
+"%@, restore the defaults" = "%@, herstel standaardwaarden";
 "Restore Mist Blue" = "Herstel mistblauw";
 "%@, sound" = "%@, geluid";
 "Choose…" = "Kies…";

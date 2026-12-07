@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "נמשך 24 שעות.";
 "Ends the next day." = "מסתיים למחרת.";
 "Reset on All Displays" = "איפוס בכל הצגים";
+"Restore Default Phrases" = "שחזור משפטי ברירת המחדל";
+"%@, restore the defaults" = "%@, שחזור ברירות המחדל";
 "Restore Mist Blue" = "שחזור הצבע כחול ערפילי";
 "%@, sound" = "%@, צליל";
 "Choose…" = "בחירה…";

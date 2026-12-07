@@ -153,6 +153,36 @@ enum DefaultsKey {
             defaults.removeObject(forKey: key)
         }
     }
+
+    /// Whether a kind of break's phrases are a list that this app saved, which Restore Default Phrases removes. It's a
+    /// list that Restore Defaults counts as changed too, so the two buttons agree. A list read instead of it, such as a
+    /// launch argument, is one that removing the saved list wouldn't change.
+    @MainActor static func hasCustomPhrases(for kind: BreakKind, in defaults: UserDefaults = .standard,
+                                            domain: String = kCFPreferencesCurrentApplication as String) -> Bool {
+        customSettings(in: defaults, domain: domain).contains(kind.phrasesKey)
+    }
+
+    /// Removes the phrases saved for a kind of break, as Restore Defaults does, so the list is the kind's phrases on a
+    /// fresh install again and follows the app's language as if it had never been edited. A long list typed by hand
+    /// is easy to lose to a stray click, so `undoManager` can put it back.
+    @MainActor static func restorePhrases(for kind: BreakKind, in defaults: UserDefaults = .standard,
+                                          domain: String = kCFPreferencesCurrentApplication as String,
+                                          undoManager: UndoManager?) {
+        savePhrases(nil, for: kind, in: defaults, domain: domain, undoManager: undoManager)
+    }
+
+    /// Saves `text` as a kind of break's phrases, or removes them if it's nil, and registers the opposite with
+    /// `undoManager`, which then registers this again for redo. The editor's own undo steps are for the text it showed
+    /// before, so this one, on top of them, puts that text back before any of them applies to it.
+    @MainActor private static func savePhrases(_ text: String?, for kind: BreakKind, in defaults: UserDefaults,
+                                               domain: String, undoManager: UndoManager?) {
+        let key = kind.phrasesKey
+        let saved = defaults.persistentDomain(forName: domain)?[key] as? String
+        if let text { defaults.set(text, forKey: key) } else { defaults.removeObject(forKey: key) }
+        undoManager?.registerUndo(withTarget: defaults) { [weak undoManager] defaults in
+            savePhrases(saved, for: kind, in: defaults, domain: domain, undoManager: undoManager)
+        }
+    }
 }
 
 extension UserDefaults {

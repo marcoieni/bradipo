@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "Varer i 24 timer.";
 "Ends the next day." = "Slutter neste dag.";
 "Reset on All Displays" = "Nullstill på alle skjermer";
+"Restore Default Phrases" = "Gjenopprett standardtekster";
+"%@, restore the defaults" = "%@, gjenopprett standardinnstillinger";
 "Restore Mist Blue" = "Gjenopprett tåkeblå";
 "%@, sound" = "%@, lyd";
 "Choose…" = "Velg…";

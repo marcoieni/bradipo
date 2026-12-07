@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "24 saat sürer.";
 "Ends the next day." = "Ertesi gün biter.";
 "Reset on All Displays" = "Tüm ekranlarda sıfırla";
+"Restore Default Phrases" = "Saptanmış İletileri Geri Yükle";
+"%@, restore the defaults" = "%@, saptanmışları geri yükle";
 "Restore Mist Blue" = "Sis mavisine dön";
 "%@, sound" = "%@, ses";
 "Choose…" = "Seç…";

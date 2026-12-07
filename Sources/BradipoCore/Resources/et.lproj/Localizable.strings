@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "Kestab 24 tundi.";
 "Ends the next day." = "Lõpeb järgmisel päeval.";
 "Reset on All Displays" = "Lähtesta kõigil ekraanidel";
+"Restore Default Phrases" = "Taasta vaikesõnumid";
+"%@, restore the defaults" = "%@, taasta vaikeseaded";
 "Restore Mist Blue" = "Taasta udusinine";
 "%@, sound" = "%@, heli";
 "Choose…" = "Vali…";

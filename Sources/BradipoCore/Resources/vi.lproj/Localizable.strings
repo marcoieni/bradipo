@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "Kéo dài 24 giờ.";
 "Ends the next day." = "Kết thúc vào ngày hôm sau.";
 "Reset on All Displays" = "Đặt lại trên mọi màn hình";
+"Restore Default Phrases" = "Khôi phục thông điệp mặc định";
+"%@, restore the defaults" = "%@, khôi phục mặc định";
 "Restore Mist Blue" = "Khôi phục màu xanh sương";
 "%@, sound" = "%@, âm thanh";
 "Choose…" = "Chọn…";

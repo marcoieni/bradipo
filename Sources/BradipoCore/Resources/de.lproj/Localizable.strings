@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "Dauert 24 Stunden.";
 "Ends the next day." = "Endet am nächsten Tag.";
 "Reset on All Displays" = "Auf allen Displays zurücksetzen";
+"Restore Default Phrases" = "Standardsprüche wiederherstellen";
+"%@, restore the defaults" = "%@, Standardwerte wiederherstellen";
 "Restore Mist Blue" = "Nebelblau wiederherstellen";
 "%@, sound" = "%@, Ton";
 "Choose…" = "Auswählen …";

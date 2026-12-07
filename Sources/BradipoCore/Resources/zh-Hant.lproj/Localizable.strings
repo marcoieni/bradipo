@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "持續 24 小時。";
 "Ends the next day." = "於隔天結束。";
 "Reset on All Displays" = "在所有顯示器上重置";
+"Restore Default Phrases" = "還原預設提示語";
+"%@, restore the defaults" = "%@，還原預設值";
 "Restore Mist Blue" = "還原霧藍色";
 "%@, sound" = "%@，聲音";
 "Choose…" = "選擇…";

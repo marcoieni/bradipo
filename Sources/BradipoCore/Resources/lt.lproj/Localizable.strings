@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "Trunka 24 valandas.";
 "Ends the next day." = "Baigiasi kitą dieną.";
 "Reset on All Displays" = "Atkurti visuose ekranuose";
+"Restore Default Phrases" = "Atkurti numatytąsias žinutes";
+"%@, restore the defaults" = "%@, atkurti numatytąsias reikšmes";
 "Restore Mist Blue" = "Grąžinti miglos melsvumo spalvą";
 "%@, sound" = "%@, garsas";
 "Choose…" = "Pasirinkti…";

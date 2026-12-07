@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "Kestää 24 tuntia.";
 "Ends the next day." = "Päättyy seuraavana päivänä.";
 "Reset on All Displays" = "Nollaa kaikilla näytöillä";
+"Restore Default Phrases" = "Palauta oletustekstit";
+"%@, restore the defaults" = "%@, palauta oletukset";
 "Restore Mist Blue" = "Palauta usvansininen";
 "%@, sound" = "%@, ääni";
 "Choose…" = "Valitse…";

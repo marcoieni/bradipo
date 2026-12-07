@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "Длится 24 часа.";
 "Ends the next day." = "Заканчивается на следующий день.";
 "Reset on All Displays" = "Сбросить на всех дисплеях";
+"Restore Default Phrases" = "Восстановить фразы по умолчанию";
+"%@, restore the defaults" = "%@, восстановить по умолчанию";
 "Restore Mist Blue" = "Вернуть туманно-голубой цвет";
 "%@, sound" = "%@, звук";
 "Choose…" = "Выбрать…";

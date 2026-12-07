@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "Ilgst 24 stundas.";
 "Ends the next day." = "Beidzas nākamajā dienā.";
 "Reset on All Displays" = "Atiestatīt visos ekrānos";
+"Restore Default Phrases" = "Atjaunot noklusējuma tekstus";
+"%@, restore the defaults" = "%@, atjaunot noklusējuma vērtības";
 "Restore Mist Blue" = "Atjaunot miglas zilo krāsu";
 "%@, sound" = "%@, skaņa";
 "Choose…" = "Izvēlēties…";

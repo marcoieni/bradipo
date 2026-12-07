@@ -216,6 +216,8 @@
 "Lasts 24 hours." = "Trvá 24 hodin.";
 "Ends the next day." = "Končí následující den.";
 "Reset on All Displays" = "Obnovit na všech monitorech";
+"Restore Default Phrases" = "Obnovit výchozí texty";
+"%@, restore the defaults" = "%@, obnovit výchozí hodnoty";
 "Restore Mist Blue" = "Obnovit mlžnou modř";
 "%@, sound" = "%@, zvuk";
 "Choose…" = "Vybrat…";
