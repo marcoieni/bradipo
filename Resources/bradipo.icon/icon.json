@@ -1,0 +1,58 @@
+{
+  "fill" : {
+    "solid" : "srgb:0.55686,0.82353,0.99216,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "image-name" : "Eyes.svg",
+          "name" : "Eyes"
+        },
+        {
+          "fill-specializations" : [
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "srgb:0.99608,0.90980,0.81961,1.00000"
+              }
+            }
+          ],
+          "image-name" : "Face.svg",
+          "name" : "Face"
+        }
+      ],
+      "name" : "Face",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
+      }
+    },
+    {
+      "layers" : [
+        {
+          "image-name" : "Fur.svg",
+          "name" : "Fur"
+        }
+      ],
+      "name" : "Fur",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : [
+      "macOS"
+    ]
+  }
+}

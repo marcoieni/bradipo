@@ -39,6 +39,30 @@ jobs:
             exit 1
           fi
       - run: swift test --skip-build
+      # Compiling the app icon needs Xcode, so a branch that changes the icon
+      # can take Assets.car from this run's artifacts.
+      - run: ./scripts/compile-icon.sh "$RUNNER_TEMP/Assets.car"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Assets.car
+          path: ${{ runner.temp }}/Assets.car
+          if-no-files-found: error
+      # TEMPORARY: is actool's output reproducible, and how large is it without its fallback images?
+      - name: Icon experiment
+        run: |
+          ./scripts/compile-icon.sh "$RUNNER_TEMP/Assets-again.car"
+          if cmp "$RUNNER_TEMP/Assets.car" "$RUNNER_TEMP/Assets-again.car"; then echo "Reproducible"; else echo "Not reproducible"; fi
+          mkdir -p "$RUNNER_TEMP/no-fallback"
+          xcrun actool Resources/bradipo.icon --compile "$RUNNER_TEMP/no-fallback" \
+            --platform macosx --target-device mac --minimum-deployment-target 26.0 \
+            --app-icon bradipo --output-partial-info-plist "$RUNNER_TEMP/no-fallback/Info.plist" \
+            --output-format human-readable-text --errors --warnings \
+            --enable-icon-stack-fallback-generation=disabled
+          ls -la "$RUNNER_TEMP"/*.car "$RUNNER_TEMP/no-fallback"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: no-fallback
+          path: ${{ runner.temp }}/no-fallback
       # Stamp a version like release.yml does, so that path runs before a tag.
       - run: ./scripts/build-app.sh 0.0.0
       - run: ./scripts/package-dmg.sh

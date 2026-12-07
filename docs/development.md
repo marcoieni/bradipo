@@ -29,7 +29,13 @@ A new language needs a folder there with both `Localizable.strings` and `Localiz
 
 ## Icons
 
-The menu bar uses a monochrome sloth in `Resources/MenuBarSloth.svg`. macOS tints it to match the menu bar. The break banner uses the color illustration in `Resources/Sloth.svg`. The app icon, `Resources/bradipo.icns`, is that illustration on a blue square. After changing the color illustration, run `./scripts/make-icon.swift` to draw the app icon again, and commit both files.
+The menu bar uses a monochrome sloth in `Resources/MenuBarSloth.svg`. macOS tints it to match the menu bar. The break banner uses the color illustration in `Resources/Sloth.svg`.
+
+The app icon is that illustration on a blue square. `Resources/bradipo.icon` is an Icon Composer icon with a layer for each shape of the sloth: its fur, face and eyes. That lets macOS darken, tint, or make clear each layer on its own, for the icon styles in **System Settings > Appearance**. `Resources/bradipo.icns` is a flat copy of the icon, as a fallback.
+
+- **Changing the illustration.** Run `./scripts/make-icon.swift`. It draws `bradipo.icns` and writes the layers of `bradipo.icon` from `Sloth.svg`. Then compile the icon.
+- **Changing the layers' colors, depth or glass.** Open `bradipo.icon` in Icon Composer, which comes with Xcode: choose **Xcode > Open Developer Tool > Icon Composer**. Then compile the icon.
+- **Compiling the icon.** macOS reads the icon from `Resources/Assets.car`. Run `./scripts/compile-icon.sh` to make it, which needs Xcode. Without Xcode, push your branch: CI compiles the icon and uploads it as the `Assets.car` artifact of its run, to put in `Resources`. Commit `Assets.car` with the files you changed.
 
 ## Release
 
