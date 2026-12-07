@@ -151,10 +151,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             // The tooltip says what the accessibility label already says. Without help of its own, the button would
             // give accessibility the tooltip as its help, which VoiceOver reads after the label.
             button.setAccessibilityHelp("")
-            // Between changes to what's drawn, the mask keeps the frames of the symbol and the dimmed digits on the
-            // button as the button resizes. Where on the button they go changes only with the countdown's text or the
-            // sloth, which sets them again. The symbol is added last, to be drawn over the digits.
+            // The mask keeps the symbol and the dimmed digits on the button as it resizes. Each starts out covering the
+            // button: the button already holds the countdown's title, and a view with no frame would keep that whole
+            // width as its right margin, so the button couldn't narrow for the sloth. Only the symbol's frame is set
+            // again, with the countdown's text or the sloth, to put it over the colon or the sloth. The symbol is added
+            // last, to be drawn over the digits.
             for view in [dimmedCountdown, stateSymbol] {
+                view.frame = button.bounds
                 view.autoresizingMask = [.width, .height]
                 view.setAccessibilityElement(false)
                 view.isHidden = true
@@ -533,7 +536,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 button.title = time
                 if face.symbol != nil {
                     button.attributedTitle = button.attributedTitle.withForegroundColor(.clear)
-                    dimmedCountdown.frame = button.bounds
                     drawDimmedCountdown()
                 }
                 // The title is monospaced, so in m:ss the colon sits half a character left of center.
