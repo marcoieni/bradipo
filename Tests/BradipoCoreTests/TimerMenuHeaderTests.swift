@@ -39,11 +39,14 @@ import Testing
     return list.items.filter { $0.action == #selector(MenuActions.snoozeForLength(_:)) }
 }
 
-/// Runs the run loop until `done`, or for a second at most, for what the row does once AppKit is done with a list.
-@MainActor private func runRunLoop(until done: () -> Bool) {
+/// Runs the run loop as AppKit runs it while the status menu is open, until `done` or for a second at most, for what
+/// the row does once AppKit is done with a list.
+@MainActor private func runMenuTracking(until done: () -> Bool) {
     let deadline = Date(timeIntervalSinceNow: 1)
     while !done(), Date() < deadline {
-        RunLoop.current.run(mode: .default, before: Date(timeIntervalSinceNow: 0.01))
+        // A list closes back into the status menu, which is still open, so only what runs while a menu tracks the
+        // pointer and keys gets to run here.
+        RunLoop.current.run(mode: .eventTracking, before: Date(timeIntervalSinceNow: 0.01))
     }
 }
 
@@ -124,10 +127,10 @@ private var resting: BreakTimer {
     show(resting, in: header)
     #expect(header.submenu === header.pauseDurations)
 
-    // Once AppKit is done closing the list, on a later pass of the run loop, the row swaps it for the break's,
-    // without waiting for the next update.
+    // Once AppKit is done closing the list, on a later pass of the run loop while the status menu is still open, the
+    // row swaps it for the break's, without waiting for the next update.
     header.menuDidClose(header.pauseDurations)
-    runRunLoop { header.submenu !== header.pauseDurations }
+    runMenuTracking { header.submenu !== header.pauseDurations }
     #expect(!snoozeLengths(in: try #require(header.submenu)).isEmpty)
 }
 
@@ -135,6 +138,8 @@ private var resting: BreakTimer {
     let header = header()
     show(resting, in: header)
     let snoozeList = try #require(header.submenu)
+    // The snooze list, which is to give way once it closes.
+    #expect(!snoozeLengths(in: snoozeList).isEmpty)
     header.menuWillOpen(snoozeList)
 
     // A link that pauses during the break snoozes it, then pauses reminders. The list stays while it's open.
@@ -146,6 +151,6 @@ private var resting: BreakTimer {
     // A pause with no end brings no tick, and so no update, so the snooze list would otherwise stay for as long as
     // the menu is open, with lengths that only beep.
     header.menuDidClose(snoozeList)
-    runRunLoop { header.submenu !== snoozeList }
+    runMenuTracking { header.submenu !== snoozeList }
     #expect(header.submenu === header.pauseDurations)
 }
