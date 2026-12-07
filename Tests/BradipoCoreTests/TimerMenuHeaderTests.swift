@@ -33,16 +33,24 @@ import Testing
                                                  at: moment("2026-11-30T14:00:00+01:00"), in: rome))
 }
 
-/// Whether `list` holds the lengths to snooze the break for. They're listed as the list opens.
-@MainActor private func listsSnoozeLengths(_ list: NSMenu, in header: TimerMenuHeader) -> Bool {
-    header.menuNeedsUpdate(list)
-    return list.items.contains { $0.action == #selector(MenuActions.snoozeForLength(_:)) }
+/// The items of `list` that snooze the break, filled in as AppKit has the list's delegate do as it opens.
+@MainActor private func snoozeLengths(in list: NSMenu) -> [NSMenuItem] {
+    list.delegate?.menuNeedsUpdate?(list)
+    return list.items.filter { $0.action == #selector(MenuActions.snoozeForLength(_:)) }
 }
 
-/// The 20-minute work interval that bradipo starts with.
-private var working: BreakTimer { BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0) }
+/// Runs the run loop until `done`, or for a second at most, for what the row does once AppKit is done with a list.
+@MainActor private func runRunLoop(until done: () -> Bool) {
+    let deadline = Date(timeIntervalSinceNow: 1)
+    while !done(), Date() < deadline {
+        RunLoop.current.run(mode: .default, before: Date(timeIntervalSinceNow: 0.01))
+    }
+}
 
-/// A break after that interval, which leaves several lengths to snooze it for.
+/// The 20-minute work interval that bradipo starts with, with a 5-minute snooze.
+private var working: BreakTimer { BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 5 * 60, now: 0) }
+
+/// A short break after that interval, which leaves several lengths to snooze it for.
 private var resting: BreakTimer {
     var timer = working
     timer.startBreak(at: 0, activity: .active)
@@ -52,9 +60,10 @@ private var resting: BreakTimer {
 @MainActor @Test func duringABreakTheRowsListHasTheLengthsToSnoozeFor() throws {
     let header = header()
     show(resting, in: header)
-    let list = try #require(header.submenu)
-    #expect(list !== header.pauseDurations)
-    #expect(listsSnoozeLengths(list, in: header))
+    let lengths = snoozeLengths(in: try #require(header.submenu))
+    // The presets that fit in the 20-minute work interval, in seconds, with the 5 minutes set checked.
+    #expect(lengths.map(\.tag) == [20, 60, 120, 300, 600])
+    #expect(lengths.filter { $0.state == .on }.map(\.tag) == [300])
     // VoiceOver's press on the row opens that list.
     #expect(header.isAccessibilitySelectorAllowed(#selector(NSMenuItem.accessibilityPerformPress)))
 }
@@ -109,11 +118,28 @@ private var resting: BreakTimer {
     show(resting, in: header)
     #expect(header.submenu === header.pauseDurations)
 
+    // Once AppKit is done closing the list, on a later pass of the run loop, the row swaps it for the break's,
+    // without waiting for the next update.
     header.menuDidClose(header.pauseDurations)
-    // The row swaps the list once AppKit is done closing the old one, on the next pass of the run loop. Without
-    // that, the old list stayed until the next update, which an indefinite pause never brings.
-    RunLoop.current.run(mode: .default, before: Date(timeIntervalSinceNow: 0.1))
-    let list = try #require(header.submenu)
-    #expect(list !== header.pauseDurations)
-    #expect(listsSnoozeLengths(list, in: header))
+    runRunLoop { header.submenu !== header.pauseDurations }
+    #expect(!snoozeLengths(in: try #require(header.submenu)).isEmpty)
+}
+
+@MainActor @Test func aSnoozeListLeftOpenAsALinkPausesRemindersGivesWayToThePauseListOnceItCloses() throws {
+    let header = header()
+    show(resting, in: header)
+    let snoozeList = try #require(header.submenu)
+    header.menuWillOpen(snoozeList)
+
+    // A link that pauses during the break snoozes it, then pauses reminders. The list stays while it's open.
+    var timer = resting
+    timer.pause(until: nil, at: 1)
+    show(timer, in: header)
+    #expect(header.submenu === snoozeList)
+
+    // A pause with no end brings no tick, and so no update, so the snooze list would otherwise stay for as long as
+    // the menu is open, with lengths that only beep.
+    header.menuDidClose(snoozeList)
+    runRunLoop { header.submenu !== snoozeList }
+    #expect(header.submenu === header.pauseDurations)
 }
