@@ -1559,18 +1559,14 @@ private struct WeekTable: View {
             }
             ForEach(week.rows, id: \.name) { row in
                 GridRow {
-                    TwoLineWidth {
-                        Text(row.name)
-                            .rowTextStyle(.primary)
-                            // Wraps rather than ends in an ellipsis where the row is only one line tall.
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityHidden(true)
+                    TwoLineWidth(text: row.name)
+                        .rowTextStyle(.primary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityHidden(true)
                     ForEach(row.counts.indices, id: \.self) { column in
                         Text(row.numbers[column])
                             .monospacedDigit()
-                            .rowTextStyle(row.counts[column] == 0 ? .tertiary : .primary)
+                            .rowTextStyle(row.counts[column] == 0 ? .secondary : .primary)
                             .fixedSize()
                             .accessibilityHidden(true)
                     }
@@ -1580,30 +1576,60 @@ private struct WeekTable: View {
     }
 }
 
-/// Text whose ideal width is the narrowest, to within a point, at which it takes no more than two lines.
-/// `ViewThatFits` measures a view at its ideal size, at which text takes one line, so the table would only fit where
-/// the names of its rows fit on one line beside the days. Given a width, the text takes it as it would by itself.
-private struct TwoLineWidth: Layout {
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        guard let text = subviews.first else { return .zero }
-        guard proposal.width == nil else { return text.sizeThatFits(proposal) }
-        let line = text.sizeThatFits(.unspecified)
-        var tooNarrow = 0.0
-        var wide = line.width.rounded(.up)
-        while wide - tooNarrow > 1 {
-            let width = ((tooNarrow + wide) / 2).rounded()
-            // A third line makes the text at least half as tall again as two lines.
-            if text.sizeThatFits(ProposedViewSize(width: width, height: nil)).height > line.height * 2.5 {
-                tooNarrow = width
-            } else {
-                wide = width
-            }
+/// Text whose ideal width is the narrowest, to within a point, at which it takes no more than two lines without
+/// breaking a word in the middle, as "Stop" and "ped". `ViewThatFits` measures a view at its ideal size, at which text
+/// takes one line, so the table would only fit where the names of its rows fit on one line beside the days. Given a
+/// width, the text takes it as it would by itself.
+struct TwoLineWidth: View {
+    let text: String
+
+    var body: some View {
+        Narrowest {
+            // Wraps rather than ends in an ellipsis where the row is only one line tall.
+            Text(text).fixedSize(horizontal: false, vertical: true)
+            Text(words).hidden()
         }
-        return text.sizeThatFits(ProposedViewSize(width: wide, height: nil))
     }
 
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        subviews.first?.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
+    /// The text's words, each on a line of its own, so that together they're as wide as the widest of them. A word
+    /// keeps the punctuation after it, as in "Sluttede,", since a line can't start with that. A language that doesn't
+    /// put spaces between its words, such as Thai or Japanese, has them found by its dictionary.
+    private var words: String {
+        var words: [Substring] = []
+        text.enumerateSubstrings(in: text.startIndex..<text.endIndex,
+                                 options: [.byWords, .substringNotRequired]) { _, word, enclosing, _ in
+            words.append(text[word.lowerBound..<enclosing.upperBound].prefix { !$0.isWhitespace })
+        }
+        return words.joined(separator: "\n")
+    }
+
+    /// Lays out the text, its first subview, at the narrowest width at which it takes no more than two lines, but no
+    /// narrower than its widest word, which its second subview is as wide as. The height of the text alone doesn't
+    /// tell whether a word was broken in the middle.
+    private struct Narrowest: Layout {
+        func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+            guard let text = subviews.first, let words = subviews.last else { return .zero }
+            guard proposal.width == nil else { return text.sizeThatFits(proposal) }
+            let line = text.sizeThatFits(.unspecified)
+            var tooNarrow = words.sizeThatFits(.unspecified).width.rounded(.up) - 1
+            var wide = line.width.rounded(.up)
+            while wide - tooNarrow > 1 {
+                let width = ((tooNarrow + wide) / 2).rounded()
+                // A third line makes the text at least half as tall again as two lines.
+                if text.sizeThatFits(ProposedViewSize(width: width, height: nil)).height > line.height * 2.5 {
+                    tooNarrow = width
+                } else {
+                    wide = width
+                }
+            }
+            return text.sizeThatFits(ProposedViewSize(width: wide, height: nil))
+        }
+
+        func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+            for subview in subviews {
+                subview.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
+            }
+        }
     }
 }
 

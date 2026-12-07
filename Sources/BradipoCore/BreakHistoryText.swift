@@ -34,8 +34,10 @@ public struct BreakHistoryText: Sendable {
         // here, as Italian writes "Lunedì".
         default: calendar.weekdayNames(in: locale, context: .listItem)[weekday]
         }
+        // Capitalized like Today beside it, where a language writes a short name in lowercase by itself, as Finnish
+        // writes "ma" for Monday.
         shortName = daysAgo == 0 ? String(bradipo: "Today", locale: locale)
-            : calendar.weekdayNames(in: locale, context: .standalone, short: true)[weekday]
+            : calendar.weekdayNames(in: locale, context: .beginningOfSentence, short: true)[weekday]
         let said = Outcome.allCases.compactMap { outcome in
             let count = outcome.count(on: day)
             return count > 0 ? outcome.phrase(count, locale: locale) : nil
@@ -53,8 +55,11 @@ public struct BreakHistoryText: Sendable {
             /// How many breaks did it on each day, in the order of the columns. A day with none keeps its zero, so
             /// that each count stays in its place.
             public let counts: [Int]
-            /// The counts as numbers of the language, such as "4", or "۴" in Persian.
-            public let numbers: [String]
+
+            /// The counts as bradipo writes numbers, as in "4", in every language, as the list of the days says them.
+            public var numbers: [String] {
+                counts.map(\.written.description)
+            }
         }
 
         /// The days of the columns, oldest first and today last, as a week runs in Screen Time.
@@ -66,15 +71,14 @@ public struct BreakHistoryText: Sendable {
         /// - Parameters:
         ///   - days: The days, newest first, as `BreakHistory.recentDays` lists them.
         ///   - calendar: The calendar of the days, in whose time zone a day's weekday is the one it starts on.
-        ///   - locale: The language of the words, of the weekdays' names, and of the numbers.
+        ///   - locale: The language of the words and of the weekdays' names.
         public init(_ days: [BreakHistory.Day], in calendar: Calendar, locale: Locale = .interface) {
             let columns = Array(days.indices.reversed())
             self.days = columns.map { BreakHistoryText(for: days[$0], daysAgo: $0, in: calendar, locale: locale) }
             rows = Outcome.allCases.compactMap { outcome in
                 let counts = columns.map { outcome.count(on: days[$0]) }
                 guard counts.contains(where: { $0 > 0 }) else { return nil }
-                return Row(name: outcome.name(locale: locale), counts: counts,
-                           numbers: counts.map { $0.formatted(.number.locale(locale)) })
+                return Row(name: outcome.name(locale: locale), counts: counts)
             }
         }
     }

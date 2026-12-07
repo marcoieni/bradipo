@@ -33,12 +33,21 @@ extension String {
     }
 }
 
+extension Int {
+    /// The number as bradipo writes it, in Western digits without grouping, as in "1000", in every language, the way
+    /// bradipo has always written numbers. Formatted for a locale, it would take the locale's digits and grouping,
+    /// such as "١٬٠٠٠" or "1.000". An `NSDecimalNumber` is written as it is, both as its `description` and in text,
+    /// where a stringsdict can still pick the form for its count, as one whose `NSStringFormatValueTypeKey` is "@".
+    public var written: NSDecimalNumber {
+        NSDecimalNumber(value: self)
+    }
+}
+
 extension String.LocalizationValue.StringInterpolation {
-    /// A whole number in bradipo's text, such as a count of short breaks, written in Western digits without grouping,
-    /// as in "1000", the way bradipo has always written it. An `Int` would be written in the digits and grouping of
-    /// the locale that the text is looked up in, such as "١٬٠٠٠" or "1,000". An `NSDecimalNumber` is written as it is,
-    /// and a stringsdict can still pick the form for its count, as one whose `NSStringFormatValueTypeKey` is "@".
+    /// A whole number in bradipo's text, such as a count of short breaks, written as bradipo writes numbers. An `Int`
+    /// put in as it is would be written in the digits and grouping of the locale that the text is looked up in, such
+    /// as "١٬٠٠٠" or "1,000".
     public mutating func appendInterpolation(number: Int) {
-        appendInterpolation(NSDecimalNumber(value: number))
+        appendInterpolation(number.written)
     }
 }
