@@ -82,7 +82,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         setSymbol("plus", title: String(bradipo: "Add a minute"), shortcut: addMinuteShortcut, on: addMinute)
 
         chevron.image = NSImage(systemSymbolName: "chevron.down", accessibilityDescription: nil)
-        chevron.setAccessibilityRole(.menuButton)
+        chevron.cell?.setAccessibilityRole(.menuButton)
         // The tooltip repeats the label, so, as for the status item, it mustn't be the help too. The other buttons'
         // tooltips add a shortcut, which makes them a useful hint.
         chevron.setAccessibilityHelp("")
@@ -273,7 +273,9 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         shortcut.title = title
         button.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
         button.toolTip = toolTip
-        button.setAccessibilityLabel(title)
+        // As for a label, a button's accessibility element is its cell, which otherwise goes by the symbol's own
+        // description, such as "Utility Alarms (Snooze)".
+        button.cell?.setAccessibilityLabel(title)
     }
 
     /// Makes the list for the timer the one the chevron and the item's submenu open: the pause lengths, or during a
@@ -295,7 +297,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         title = name
         setAccessibilityHelp(name)
         chevron.toolTip = name
-        chevron.setAccessibilityLabel(name)
+        chevron.cell?.setAccessibilityLabel(name)
         chevron.isHidden = list == nil
         // The hairline between the two buttons goes with the chevron.
         split.needsDisplay = true

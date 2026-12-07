@@ -73,6 +73,20 @@ private var resting: BreakTimer {
     #expect(!header.isAccessibilitySelectorAllowed(#selector(NSMenuItem.accessibilityPerformPress)))
 }
 
+@MainActor @Test func voiceOverAndVoiceControlKnowTheRowsButtonsByWhatTheyDo() throws {
+    let header = header()
+    show(resting, in: header)
+    // The row lists its buttons' cells, which VoiceOver reads and Voice Control clicks by name. A cell goes by its
+    // symbol's own description unless it's named, such as "Utility Alarms (Snooze)" for the snooze button.
+    let buttons = (header.accessibilityChildren() ?? []).compactMap { $0 as? NSButtonCell }
+    #expect(buttons.map { $0.accessibilityLabel() } == [
+        "Remove a minute", "Add a minute", "Snooze Short Break", "Snooze for another length", "Restart Timer",
+    ])
+    // The chevron opens a list.
+    let chevron = try #require(buttons.first { $0.accessibilityLabel() == "Snooze for another length" })
+    #expect(chevron.accessibilityRole() == .menuButton)
+}
+
 @MainActor @Test func commandPPausesBetweenBreaksAndSnoozesDuringOne() throws {
     let header = header()
     let menu = NSMenu()
