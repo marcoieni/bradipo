@@ -55,6 +55,19 @@ final class SettingsWindow: NSWindow {
         searchField?.selectText(sender)
     }
 
+    /// Command-Q quits from Settings, as from any app's window. The shortcut goes to the window rather than the app
+    /// because bradipo stays the app in front after Settings closes, with no window and with the menu bar still
+    /// showing the menus of the app that was in front before it. A Command-Q then is meant for that app.
+    ///
+    /// A field still being edited saves what it shows first, as when Settings closes. Taking the keyboard from it only
+    /// asks SwiftUI to save, which it does in a later update, so quitting at once would still drop a custom length
+    /// being typed. Quitting waits one turn of the main queue for that. A field that won't give up the keyboard keeps
+    /// bradipo running, with the edit still on screen, rather than quitting without it.
+    @objc func quit(_ sender: Any?) {
+        guard makeFirstResponder(nil) else { return }
+        DispatchQueue.main.async { NSApp.terminate(sender) }
+    }
+
     /// A field still being edited saves what it shows, as when the keyboard leaves it. Otherwise the edit
     /// would stay open in the hidden window and be saved only when Settings opens again. The Colors panel closes
     /// too, which would otherwise stay on screen by itself and pass for a window in use.
