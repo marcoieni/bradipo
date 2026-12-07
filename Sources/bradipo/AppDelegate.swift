@@ -258,6 +258,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func askToLaunchAtLogin() {
         DefaultsKey.stopAskingToLaunchAtLogin(in: defaults)
         let alert = NSAlert()
+        // The sloth as the menu bar shows it, so the person knows which icon there to click. The title already says
+        // the question is bradipo's. As a template image, it takes the alert's colors, and it's drawn again at the
+        // alert's size. Without it, as in a build run outside its app, the alert shows the app icon.
+        alert.icon = slothIcon?.plain
         alert.messageText = String(bradipo: "bradipo is in the menu bar")
         alert.informativeText = String(bradipo: """
             Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep \
