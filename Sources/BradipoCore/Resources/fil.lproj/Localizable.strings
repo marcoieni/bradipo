@@ -145,6 +145,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Isang mensahe bawat linya. Sa bawat maikling pahinga, random na pipili ng isang mensaheng ipapakita sa banner.";
 "Long break phrases" = "Mga mensahe sa mahabang pahinga";
 "One per line. Each long break shows one of them at random in the banner." = "Isang mensahe bawat linya. Sa bawat mahabang pahinga, random na pipili ng isang mensaheng ipapakita sa banner.";
+"Turn on %@ in %@ to edit them." = "I-on ang “%@” sa “%@” para ma-edit ang mga ito.";
 "Accent color" = "Kulay ng accent";
 "Colors the border glow and the banner." = "Ito ang kulay ng banner at ng liwanag sa gilid ng screen.";
 "Border glow intensity" = "Tindi ng liwanag sa gilid";

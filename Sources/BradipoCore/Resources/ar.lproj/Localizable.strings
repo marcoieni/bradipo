@@ -145,6 +145,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "اكتب عبارة في كل سطر. تعرض اللافتة عبارة عشوائية منها في كل استراحة قصيرة.";
 "Long break phrases" = "عبارات الاستراحة الطويلة";
 "One per line. Each long break shows one of them at random in the banner." = "اكتب عبارة في كل سطر. تعرض اللافتة عبارة عشوائية منها في كل استراحة طويلة.";
+"Turn on %@ in %@ to edit them." = "شغّل «%@» في قسم «%@» لتتمكن من تعديلها.";
 "Accent color" = "لون التمييز";
 "Colors the border glow and the banner." = "يحدد لون توهج الحواف واللافتة.";
 "Border glow intensity" = "شدة توهج الحواف";

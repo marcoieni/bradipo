@@ -145,6 +145,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "По одній у рядку. Під час кожної короткої перерви на банері з’являється випадкова фраза зі списку.";
 "Long break phrases" = "Фрази для довгих перерв";
 "One per line. Each long break shows one of them at random in the banner." = "По одній у рядку. Під час кожної довгої перерви на банері з’являється випадкова фраза зі списку.";
+"Turn on %@ in %@ to edit them." = "Увімкніть «%@» у розділі «%@», щоб їх редагувати.";
 "Accent color" = "Колір акценту";
 "Colors the border glow and the banner." = "Задає колір підсвічування країв і банера.";
 "Border glow intensity" = "Яскравість підсвічування країв";

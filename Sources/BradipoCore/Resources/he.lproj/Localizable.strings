@@ -145,6 +145,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "משפט אחד בכל שורה. בכל הפסקה קצרה יופיע בכרזה משפט שייבחר באקראי.";
 "Long break phrases" = "משפטים להפסקות ארוכות";
 "One per line. Each long break shows one of them at random in the banner." = "משפט אחד בכל שורה. בכל הפסקה ארוכה יופיע בכרזה משפט שייבחר באקראי.";
+"Turn on %@ in %@ to edit them." = "כדי לערוך אותם, יש להפעיל את ״%@״ בחלק ״%@״.";
 "Accent color" = "צבע הדגשה";
 "Colors the border glow and the banner." = "קובע את צבע הכרזה והזוהר בשולי המסך.";
 "Border glow intensity" = "עוצמת הזוהר בשולי המסך";

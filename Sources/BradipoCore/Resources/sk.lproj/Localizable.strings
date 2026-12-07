@@ -145,6 +145,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Jeden na riadok. Pri každej krátkej prestávke sa v banneri zobrazí náhodne vybraný text.";
 "Long break phrases" = "Texty dlhých prestávok";
 "One per line. Each long break shows one of them at random in the banner." = "Jeden na riadok. Pri každej dlhej prestávke sa v banneri zobrazí náhodne vybraný text.";
+"Turn on %@ in %@ to edit them." = "Ak ich chcete upraviť, zapnite „%@“ v sekcii „%@“.";
 "Accent color" = "Farba zvýraznenia";
 "Colors the border glow and the banner." = "Určuje farbu svietiaceho okraja a bannera.";
 "Border glow intensity" = "Intenzita žiary okraja";

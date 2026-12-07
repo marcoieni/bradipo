@@ -145,6 +145,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "हर पंक्ति में एक संदेश लिखें। हर छोटे ब्रेक में इनमें से कोई एक संदेश बैनर पर दिखता है।";
 "Long break phrases" = "लंबे ब्रेक के संदेश";
 "One per line. Each long break shows one of them at random in the banner." = "हर पंक्ति में एक संदेश लिखें। हर लंबे ब्रेक में इनमें से कोई एक संदेश बैनर पर दिखता है।";
+"Turn on %@ in %@ to edit them." = "इन्हें संपादित करने के लिए “%2$@” में “%1$@” चालू करें।";
 "Accent color" = "ऐक्सेंट रंग";
 "Colors the border glow and the banner." = "किनारों की चमक और बैनर का रंग तय करता है।";
 "Border glow intensity" = "किनारों की चमक";

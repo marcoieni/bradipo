@@ -59,6 +59,31 @@ private typealias Place = SettingsSearch.Place
     #expect(navigation.selection == Place(section: .rhythm))
 }
 
+@Test func aLinkToASettingEndsTheSearchAndChoosesTheSetting() {
+    var navigation = SettingsNavigation()
+    // A search finds the long break phrases, whose row links to the long breaks' switch while it's off.
+    navigation.query = "long break phrases"
+    #expect(navigation.selection == Place(section: .breakScreen, setting: .longBreakPhrases))
+    navigation.show(Place(section: .rhythm, setting: .longBreaks))
+    #expect(navigation.selection == Place(section: .rhythm, setting: .longBreaks))
+    // The results didn't list the switch. The sidebar lists every section again, with the switch's selected.
+    #expect(navigation.query.isEmpty)
+    #expect(navigation.places == SettingsSection.allCases.map { Place(section: $0) })
+    #expect(navigation.selectedRow == Place(section: .rhythm))
+    // The switch's section was chosen, so a later search that's given up comes back to it.
+    navigation.query = "glow"
+    navigation.query = ""
+    #expect(navigation.selection == Place(section: .rhythm))
+}
+
+@Test func arrowKeysMoveOnFromTheSectionOfASettingThatALinkShowed() {
+    var navigation = SettingsNavigation()
+    navigation.show(Place(section: .rhythm, setting: .longBreaks))
+    // The sidebar selects Rhythm, as it doesn't list the setting, so the next row down is the next section.
+    navigation.move(by: 1)
+    #expect(navigation.selection == Place(section: .workingHours))
+}
+
 @Test func arrowKeysChooseAndStopAtTheFirstAndLastResult() {
     var navigation = SettingsNavigation()
     // The sidebar lists the Sounds section, then the two sound settings.

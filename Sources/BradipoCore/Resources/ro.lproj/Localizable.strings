@@ -145,6 +145,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Câte unul pe rând. La fiecare pauză scurtă, bannerul afișează un mesaj ales aleatoriu.";
 "Long break phrases" = "Mesaje pentru pauze lungi";
 "One per line. Each long break shows one of them at random in the banner." = "Câte unul pe rând. La fiecare pauză lungă, bannerul afișează un mesaj ales aleatoriu.";
+"Turn on %@ in %@ to edit them." = "Activează „%@” în secțiunea „%@” pentru a le edita.";
 "Accent color" = "Culoare de accent";
 "Colors the border glow and the banner." = "Colorează marginea luminoasă și bannerul.";
 "Border glow intensity" = "Intensitatea luminii de pe margine";

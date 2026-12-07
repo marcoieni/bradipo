@@ -145,6 +145,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "ಸಾಲಿಗೆ ಒಂದು ಸಂದೇಶ ಬರೆಯಿರಿ. ಪ್ರತಿ ಸಣ್ಣ ವಿರಾಮದಲ್ಲಿ ಅವುಗಳಲ್ಲಿ ಯಾವುದಾದರೂ ಒಂದು ಬ್ಯಾನರ್‌ನಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.";
 "Long break phrases" = "ದೀರ್ಘ ವಿರಾಮದ ಸಂದೇಶಗಳು";
 "One per line. Each long break shows one of them at random in the banner." = "ಸಾಲಿಗೆ ಒಂದು ಸಂದೇಶ ಬರೆಯಿರಿ. ಪ್ರತಿ ದೀರ್ಘ ವಿರಾಮದಲ್ಲಿ ಅವುಗಳಲ್ಲಿ ಯಾವುದಾದರೂ ಒಂದು ಬ್ಯಾನರ್‌ನಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.";
+"Turn on %@ in %@ to edit them." = "ಇವುಗಳನ್ನು ಸಂಪಾದಿಸಲು “%2$@” ವಿಭಾಗದಲ್ಲಿ “%1$@” ಆನ್ ಮಾಡಿ.";
 "Accent color" = "ಎದ್ದು ಕಾಣುವ ಬಣ್ಣ";
 "Colors the border glow and the banner." = "ಅಂಚಿನ ಹೊಳಪು ಮತ್ತು ಬ್ಯಾನರ್‌ನ ಬಣ್ಣವನ್ನು ಹೊಂದಿಸುತ್ತದೆ.";
 "Border glow intensity" = "ಅಂಚಿನ ಹೊಳಪಿನ ತೀವ್ರತೆ";

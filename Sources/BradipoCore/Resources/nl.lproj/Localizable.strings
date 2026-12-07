@@ -145,6 +145,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Eén per regel. Bij elke korte pauze toont de banner een willekeurige tekst.";
 "Long break phrases" = "Teksten voor lange pauzes";
 "One per line. Each long break shows one of them at random in the banner." = "Eén per regel. Bij elke lange pauze toont de banner een willekeurige tekst.";
+"Turn on %@ in %@ to edit them." = "Schakel ‘%@’ in bij ‘%@’ om ze te bewerken.";
 "Accent color" = "Accentkleur";
 "Colors the border glow and the banner." = "Bepaalt de kleur van de schermrand en de banner.";
 "Border glow intensity" = "Intensiteit van de oplichtende rand";

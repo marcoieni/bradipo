@@ -145,6 +145,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Mỗi dòng một thông điệp. Mỗi lần nghỉ ngắn, biểu ngữ hiển thị ngẫu nhiên một thông điệp trong danh sách.";
 "Long break phrases" = "Thông điệp khi nghỉ dài";
 "One per line. Each long break shows one of them at random in the banner." = "Mỗi dòng một thông điệp. Mỗi lần nghỉ dài, biểu ngữ hiển thị ngẫu nhiên một thông điệp trong danh sách.";
+"Turn on %@ in %@ to edit them." = "Bật “%@” trong mục “%@” để chỉnh sửa các thông điệp này.";
 "Accent color" = "Màu nhấn";
 "Colors the border glow and the banner." = "Đặt màu cho viền sáng và biểu ngữ.";
 "Border glow intensity" = "Độ sáng của viền";

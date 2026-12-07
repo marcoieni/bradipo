@@ -36,7 +36,7 @@ struct SettingsView: View {
                 .padding(.horizontal, 10)
                 ScrollViewReader { list in
                     // A list's selection is optional, but a section is always showing.
-                    List(selection: Binding { navigation.selection } set: { if let place = $0 { navigation.choose(place) } }) {
+                    List(selection: Binding { navigation.selectedRow } set: { if let place = $0 { navigation.choose(place) } }) {
                         ForEach(navigation.sections, id: \.place, content: result)
                         if !navigation.settings.isEmpty {
                             Section(String(bradipo: "Settings")) {
@@ -63,8 +63,12 @@ struct SettingsView: View {
                             .environment(\.locale, .interface)
                         }
                     }
-                    // The arrow keys move the selection from the search field, which doesn't scroll the list.
-                    .onChange(of: navigation.selection) { list.scrollTo(navigation.selection) }
+                    // The arrow keys move the selection from the search field, which doesn't scroll the list. It
+                    // follows the row selected, which after a link to a setting is the setting's section, so a search
+                    // that lists that setting afterwards moves the row while the selection stays the same.
+                    .onChange(of: navigation.selectedRow) {
+                        if let row = navigation.selectedRow { list.scrollTo(row) }
+                    }
                     // Tab into the list chooses the result that typing selected, and leaves the keyboard there.
                     .focused($listHasKeyboard)
                     // Return in the list uses the selected result, as it does in the search field.
@@ -116,6 +120,7 @@ struct SettingsView: View {
                     }
                 }
                 .formStyle(.grouped)
+                .environment(\.showSetting, show)
                 .scrollPosition($formScroll)
                 // A long section can have the row scrolled out of sight. A grouped form scrolls to its boxes,
                 // which the groups identify. A day of the working hours identifies its row itself, as a long week can
@@ -161,6 +166,14 @@ struct SettingsView: View {
                 mark()
                 focusSelection()
             })
+    }
+
+    /// Shows a setting that a row links to, such as the switch in another section that a greyed-out row waits for, as a
+    /// click on a search result does.
+    private func show(_ place: SettingsSearch.Place) {
+        navigation.show(place)
+        mark()
+        focusSelection()
     }
 
     /// Chooses the selected result. Return also puts the keyboard on it, while someone who's still looking through the

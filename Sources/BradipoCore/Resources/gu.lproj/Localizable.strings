@@ -145,6 +145,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "દરેક લીટીમાં એક વાક્ય લખો. દરેક ટૂંકા વિરામમાં બૅનર પર તેમાંથી કોઈ એક વાક્ય દેખાશે.";
 "Long break phrases" = "લાંબા વિરામનાં વાક્યો";
 "One per line. Each long break shows one of them at random in the banner." = "દરેક લીટીમાં એક વાક્ય લખો. દરેક લાંબા વિરામમાં બૅનર પર તેમાંથી કોઈ એક વાક્ય દેખાશે.";
+"Turn on %@ in %@ to edit them." = "તેમાં ફેરફાર કરવા માટે “%2$@” વિભાગમાં “%1$@” ચાલુ કરો.";
 "Accent color" = "મુખ્ય રંગ";
 "Colors the border glow and the banner." = "કિનારીના પ્રકાશ અને બૅનરનો રંગ નક્કી કરે છે.";
 "Border glow intensity" = "કિનારીના પ્રકાશની તીવ્રતા";

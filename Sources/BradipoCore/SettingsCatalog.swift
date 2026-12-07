@@ -97,6 +97,12 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         return String(bradipo: title, locale: locale)
     }
 
+    /// The section whose form shows the setting.
+    public var section: SettingsSection {
+        // `everySettingHasOnePlaceInTheWindow` checks that there's one.
+        SettingsSection.allCases.first { $0.groups.joined().contains(self) }!
+    }
+
     /// Words besides the title that find the setting in a search: what its control says, what the menu called it
     /// before the settings moved to a window, and related terms such as Desk View. They're in the language of
     /// `locale`, which is the one the window shows and someone searches in.
@@ -231,6 +237,15 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         guard glowIntensity == 0 else { return nil }
         return String(bradipo: "The border glow is at 0%, so without the banner a break shows nothing.",
                       locale: locale)
+    }
+
+    /// What the row of the long breaks' phrases says in place of its detail, in the language of `locale`, while long
+    /// breaks are off, which greys the list out: where to turn them on. Every other row that greys out sits under the
+    /// switch it waits for, but the long breaks' is in another section, out of sight.
+    public static func longBreakPhrasesOffDetail(in locale: Locale = .interface) -> String {
+        let setting = Setting.longBreaks.title(in: locale)
+        let section = Setting.longBreaks.section.title(in: locale)
+        return String(bradipo: "Turn on \(setting) in \(section) to edit them.", locale: locale)
     }
 
     /// What Restore Defaults says it does, in the language of `locale`: whether it clears the settings saved, turns

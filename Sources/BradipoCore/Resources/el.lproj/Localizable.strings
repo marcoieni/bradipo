@@ -145,6 +145,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Μία ανά γραμμή. Σε κάθε σύντομο διάλειμμα εμφανίζεται τυχαία μία από αυτές στο πλαίσιο.";
 "Long break phrases" = "Φράσεις μεγάλων διαλειμμάτων";
 "One per line. Each long break shows one of them at random in the banner." = "Μία ανά γραμμή. Σε κάθε μεγάλο διάλειμμα εμφανίζεται τυχαία μία από αυτές στο πλαίσιο.";
+"Turn on %@ in %@ to edit them." = "Ενεργοποιήστε τη ρύθμιση «%@» στην ενότητα «%@» για να τις επεξεργαστείτε.";
 "Accent color" = "Χρώμα έμφασης";
 "Colors the border glow and the banner." = "Καθορίζει το χρώμα του φωτεινού περιγράμματος και του πλαισίου.";
 "Border glow intensity" = "Ένταση φωτισμού περιγράμματος";

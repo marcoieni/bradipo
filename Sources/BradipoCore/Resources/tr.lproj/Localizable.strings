@@ -145,6 +145,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Her satıra bir ileti yazın. Her kısa molada başlıkta bunlardan biri rastgele gösterilir.";
 "Long break phrases" = "Uzun mola iletileri";
 "One per line. Each long break shows one of them at random in the banner." = "Her satıra bir ileti yazın. Her uzun molada başlıkta bunlardan biri rastgele gösterilir.";
+"Turn on %@ in %@ to edit them." = "Bunları düzenlemek için “%2$@” bölümünde “%1$@” ayarını açın.";
 "Accent color" = "Vurgu rengi";
 "Colors the border glow and the banner." = "Kenar parıltısının ve başlığın rengini belirler.";
 "Border glow intensity" = "Kenar parıltısının yoğunluğu";

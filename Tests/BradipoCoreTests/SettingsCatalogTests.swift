@@ -142,6 +142,23 @@ private let english = Locale(identifier: "en")
     #expect(Setting.showBannerDetail(glowIntensity: 0.26, in: english) == nil)
 }
 
+@Test func theLongBreaksSwitchIsInAnotherSectionThanTheirPhrases() {
+    // Which is why the greyed-out phrases say where the switch is, while every other row that greys out sits under its
+    // switch.
+    #expect(Setting.longBreaks.section == .rhythm)
+    #expect(Setting.longBreakPhrases.section == .breakScreen)
+}
+
+@Test func theLongBreakPhrasesNameTheirSwitchAndItsSectionAsTheWindowDoes() {
+    #expect(Setting.longBreakPhrasesOffDetail(in: english) == "Turn on Long breaks in Rhythm to edit them.")
+}
+
+@Test func theLongBreakPhrasesNameTheSectionFirstWhereTheLanguageDoes() {
+    // Japanese says where before what, so its table puts the section's name, the second argument, first.
+    #expect(Setting.longBreakPhrasesOffDetail(in: Locale(identifier: "ja"))
+        == "編集するには、「休憩の間隔」で「長い休憩」をオンにしてください。")
+}
+
 @Test func restoringDefaultsSaysItTurnsOffLaunchAtLoginWhenThatsAllItChanges() {
     // Launch at login alone enables the button, and there are no settings saved to clear.
     #expect(Setting.restoreDefaultsMessage(turnsOffLaunchAtLogin: true, in: english)

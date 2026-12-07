@@ -145,6 +145,7 @@
 "One per line. Each short break shows one of them at random in the banner." = "Viens teksts katrā rindā. Katrā īsajā pārtraukumā joslā parādās nejauši izvēlēts teksts.";
 "Long break phrases" = "Garo pārtraukumu teksti";
 "One per line. Each long break shows one of them at random in the banner." = "Viens teksts katrā rindā. Katrā garajā pārtraukumā joslā parādās nejauši izvēlēts teksts.";
+"Turn on %@ in %@ to edit them." = "Lai tos rediģētu, ieslēdziet “%@” sadaļā “%@”.";
 "Accent color" = "Akcenta krāsa";
 "Colors the border glow and the banner." = "Nosaka joslas un malu mirdzuma krāsu.";
 "Border glow intensity" = "Malu mirdzuma stiprums";
