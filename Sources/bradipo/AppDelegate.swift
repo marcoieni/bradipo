@@ -474,7 +474,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         show(StatusItemLook(face: .init(countdown: countdown, symbol: symbol), toolTip: text.toolTip,
                             accessibilityLabel: text.accessibilityLabel))
         if isOpeningOrTrackingMenu {
-            timerHeader.update(timer: clock, text: text)
+            timerHeader.update(timer: clock, text: text, dimmed: symbol != nil)
         }
         takeBreak.title = text.breakActionTitle
         takeBreak.subtitle = text.breakActionSubtitle
