@@ -39,6 +39,14 @@ jobs:
             exit 1
           fi
       - run: swift test --skip-build
+      # Compiling the app icon needs Xcode, so a branch that changes the icon
+      # can take Assets.car from this run's artifacts.
+      - run: ./scripts/compile-icon.sh "$RUNNER_TEMP/Assets.car"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Assets.car
+          path: ${{ runner.temp }}/Assets.car
+          if-no-files-found: error
       # Stamp a version like release.yml does, so that path runs before a tag.
       - run: ./scripts/build-app.sh 0.0.0
       - run: ./scripts/package-dmg.sh

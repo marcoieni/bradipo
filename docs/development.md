@@ -33,9 +33,9 @@ The menu bar uses a monochrome sloth in `Resources/MenuBarSloth.svg`. macOS tint
 
 The app icon is that illustration on a blue square. `Resources/bradipo.icon` is an Icon Composer icon with a layer for each shape of the sloth: its fur, face and eyes. That lets macOS darken, tint, or make clear each layer on its own, for the icon styles in **System Settings > Appearance**. `Resources/bradipo.icns` is a flat copy of the icon, as a fallback.
 
-- **Changing the illustration.** Run `./scripts/make-icon.swift`. It draws `bradipo.icns` and writes the layers of `bradipo.icon` from `Sloth.svg`. Commit the files it changes.
-- **Changing the layers' colors, depth or glass.** Open `bradipo.icon` in Icon Composer, which comes with Xcode: choose **Xcode > Open Developer Tool > Icon Composer**.
-- **Building.** macOS reads the layered icon from an `Assets.car` file in the app. `build-app.sh` compiles it from `bradipo.icon` with `actool`, which comes only with Xcode. Without Xcode, the app shows the flat `bradipo.icns`. CI and releases build with Xcode, so they always have the layered icon.
+- **Changing the illustration.** Run `./scripts/make-icon.swift`. It draws `bradipo.icns` and writes the layers of `bradipo.icon` from `Sloth.svg`. Then compile the icon.
+- **Changing the layers' colors, depth or glass.** Open `bradipo.icon` in Icon Composer, which comes with Xcode: choose **Xcode > Open Developer Tool > Icon Composer**. Then compile the icon.
+- **Compiling the icon.** macOS reads the layered icon from `Resources/Assets.car`, which `build-app.sh` copies into the app as it is, so building doesn't need Xcode. Run `./scripts/compile-icon.sh` to make it again, which needs Xcode. Without Xcode, push your branch: CI compiles the icon and uploads it as the `Assets.car` artifact of its run, to put in `Resources`. Commit `Assets.car` with the files you changed.
 
 ## Release
 
@@ -54,7 +54,7 @@ The release workflow runs the tests, builds bradipo with the tag's version, and 
 - **Signing.** Releases are signed ad hoc and not notarized, which is why users of the disk image need the Gatekeeper step in [Install from the disk image](../README.md#install-from-the-disk-image). Notarizing requires a paid Apple Developer ID.
 - **Release notes.** They link to the README's `#install` and `#install-from-the-disk-image` headings, so keep those two headings as they are.
 
-To package and check a local build the same way (the layered-icon check runs only on Actions), run:
+To package and check a local build the same way, run:
 
 ```sh
 ./scripts/build-app.sh 0.2.0
