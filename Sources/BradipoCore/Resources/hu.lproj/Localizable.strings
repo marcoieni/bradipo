@@ -258,6 +258,10 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "Szünetek időköze";
+"Break frequency" = "Szünetek gyakorisága";
+"Time between breaks" = "Szünetek közötti idő";
+"How often" = "Milyen gyakran";
 "Long break after" = "Hosszú szünet ennyi után";
 "Long break frequency" = "Hosszú szünetek gyakorisága";
 "Postpone" = "Halasztás";

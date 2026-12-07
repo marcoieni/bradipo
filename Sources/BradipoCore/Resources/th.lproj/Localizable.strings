@@ -258,6 +258,10 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "ระยะห่างระหว่างการพัก";
+"Break frequency" = "ความถี่ของการพัก";
+"Time between breaks" = "เวลาระหว่างการพัก";
+"How often" = "บ่อยแค่ไหน";
 "Long break after" = "พักยาวหลังจาก";
 "Long break frequency" = "ความถี่ของการพักยาว";
 "Postpone" = "เลื่อน";

@@ -258,6 +258,10 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "ब्रेक का अंतराल";
+"Break frequency" = "ब्रेक की आवृत्ति";
+"Time between breaks" = "दो ब्रेक के बीच का समय";
+"How often" = "कितनी बार";
 "Long break after" = "इतने ब्रेक के बाद लंबा ब्रेक";
 "Long break frequency" = "लंबे ब्रेक की आवृत्ति";
 "Postpone" = "टालें";

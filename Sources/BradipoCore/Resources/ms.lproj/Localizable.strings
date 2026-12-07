@@ -258,6 +258,10 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "Selang antara rehat";
+"Break frequency" = "Kekerapan rehat";
+"Time between breaks" = "Masa antara rehat";
+"How often" = "Berapa kerap";
 "Long break after" = "Rehat panjang selepas";
 "Long break frequency" = "Kekerapan rehat panjang";
 "Postpone" = "Tangguh";

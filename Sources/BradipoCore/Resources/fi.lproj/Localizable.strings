@@ -258,6 +258,10 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "Taukoväli";
+"Break frequency" = "Taukojen tiheys";
+"Time between breaks" = "Aika taukojen välillä";
+"How often" = "Kuinka usein";
 "Long break after" = "Pitkä tauko tämän jälkeen";
 "Long break frequency" = "Pitkien taukojen tiheys";
 "Postpone" = "Siirrä";

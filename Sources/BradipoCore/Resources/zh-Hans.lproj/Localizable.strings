@@ -258,6 +258,10 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "休息间隔";
+"Break frequency" = "休息频率";
+"Time between breaks" = "两次休息之间的时间";
+"How often" = "多久一次";
 "Long break after" = "多久后长休息";
 "Long break frequency" = "长休息频率";
 "Postpone" = "推迟";

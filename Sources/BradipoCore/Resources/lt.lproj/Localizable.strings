@@ -258,6 +258,10 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "Intervalas tarp pertraukų";
+"Break frequency" = "Pertraukų dažnis";
+"Time between breaks" = "Laikas tarp pertraukų";
+"How often" = "Kaip dažnai";
 "Long break after" = "Ilga pertrauka po";
 "Long break frequency" = "Ilgų pertraukų dažnis";
 "Postpone" = "Atidėti";

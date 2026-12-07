@@ -258,6 +258,10 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "Kipindi kati ya mapumziko";
+"Break frequency" = "Marudio ya mapumziko";
+"Time between breaks" = "Muda kati ya mapumziko";
+"How often" = "Mara ngapi";
 "Long break after" = "Mapumziko marefu baada ya";
 "Long break frequency" = "Marudio ya mapumziko marefu";
 "Postpone" = "Ahirisha";

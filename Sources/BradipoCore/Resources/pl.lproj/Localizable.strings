@@ -258,6 +258,10 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "Odstęp między przerwami";
+"Break frequency" = "Częstotliwość przerw";
+"Time between breaks" = "Czas między przerwami";
+"How often" = "Jak często";
 "Long break after" = "Długa przerwa po";
 "Long break frequency" = "Częstotliwość długich przerw";
 "Postpone" = "Odłóż";

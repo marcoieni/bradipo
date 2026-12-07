@@ -348,6 +348,12 @@
 
 /* Other words that find a setting in a search of Settings */
 
+/* Words that someone who wants breaks more or less often might search for, to find the work interval: the time
+   from one break to the next. */
+"Break interval" = "Break interval";
+"Break frequency" = "Break frequency";
+"Time between breaks" = "Time between breaks";
+"How often" = "How often";
 "Long break after" = "Long break after";
 "Long break frequency" = "Long break frequency";
 "Postpone" = "Postpone";

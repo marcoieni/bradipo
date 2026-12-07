@@ -102,7 +102,12 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     /// `locale`, which is the one the window shows and someone searches in.
     public func keywords(in locale: Locale = .interface) -> [String] {
         let keywords: [String.LocalizationValue] = switch self {
-        case .workInterval, .shortBreakLength, .longBreakLength: ["Custom"]
+        // Custom as for the other lengths, and what someone who wants breaks more or less often calls the time from one
+        // break to the next. A keyword matches anywhere in it, so none says "long" or "length", which would list the
+        // work interval for "long break frequency" or "break length". "Break frequency" is a whole keyword here and
+        // only part of one of the long breaks' frequency, so a search for it opens the work interval first.
+        case .workInterval: ["Custom", "Break interval", "Break frequency", "Time between breaks", "How often"]
+        case .shortBreakLength, .longBreakLength: ["Custom"]
         case .longBreakFrequency: ["Long break after", "Long break frequency"]
         case .snoozeLength: ["Postpone", "Delay", "Later", "Custom"]
         case .workingHoursOnly: ["Schedule"]

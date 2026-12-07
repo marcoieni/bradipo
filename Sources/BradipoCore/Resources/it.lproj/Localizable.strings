@@ -342,6 +342,12 @@
 
 /* Other words that find a setting in a search of Settings */
 
+/* Words that someone who wants breaks more or less often might search for, to find the work interval: the time
+   from one break to the next. */
+"Break interval" = "Intervallo tra le pause";
+"Break frequency" = "Frequenza delle pause";
+"Time between breaks" = "Tempo tra una pausa e l’altra";
+"How often" = "Ogni quanto";
 "Long break after" = "Pausa lunga dopo";
 "Long break frequency" = "Frequenza della pausa lunga";
 "Postpone" = "Posticipa";

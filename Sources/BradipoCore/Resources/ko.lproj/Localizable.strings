@@ -258,6 +258,10 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "휴식 간격";
+"Break frequency" = "휴식 빈도";
+"Time between breaks" = "휴식 사이의 시간";
+"How often" = "얼마나 자주";
 "Long break after" = "긴 휴식까지 남은 횟수";
 "Long break frequency" = "긴 휴식 빈도";
 "Postpone" = "미루기";
