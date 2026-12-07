@@ -182,8 +182,10 @@
 "The last 7 days" = "7 ngày qua";
 "Clear all history" = "Xóa toàn bộ lịch sử";
 "Launch at login" = "Mở khi đăng nhập";
-"Show the countdown in the menu bar" = "Hiện đếm ngược trên thanh menu";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Khi ẩn đếm ngược, biểu tượng con lười sẽ xuất hiện thay thế. Sắp đến giờ nghỉ là một phút trước khi nghỉ.";
+"Menu bar while working" = "Thanh menu khi đang làm việc";
+"Menu bar in the minute before a break" = "Thanh menu trong phút trước giờ nghỉ";
+"Menu bar during a break" = "Thanh menu trong giờ nghỉ";
+"Selecting the countdown in one row also selects it in the rows below." = "Khi chọn đếm ngược ở một hàng, đếm ngược cũng được chọn ở các hàng bên dưới.";
 "Version" = "Phiên bản";
 "Updates" = "Bản cập nhật";
 "bradipo never checks on its own." = "bradipo không tự kiểm tra bản cập nhật.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Đang dùng micrô";
 "No apps are using the microphone" = "Không có ứng dụng nào đang dùng micrô";
 "Approve in System Settings…" = "Cho phép trong Cài đặt hệ thống…";
-"Always" = "Luôn luôn";
-"Near and during breaks" = "Ngay trước và trong giờ nghỉ";
-"During breaks" = "Trong giờ nghỉ";
-"Never" = "Không bao giờ";
+"Sloth" = "Con lười";
+"Countdown" = "Đếm ngược";
 "Check for Updates…" = "Kiểm tra bản cập nhật…";
 "Commit" = "Commit";
 
@@ -324,7 +324,6 @@
 "Games" = "Trò chơi";
 "In front" = "Ở phía trước";
 "Icon" = "Biểu tượng";
-"Sloth" = "Con lười";
 "Hide" = "Ẩn";
 "About bradipo" = "Giới thiệu về bradipo";
 "GitHub" = "GitHub";

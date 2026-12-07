@@ -182,8 +182,10 @@
 "The last 7 days" = "Zadnjih 7 dni";
 "Clear all history" = "Počisti vso zgodovino";
 "Launch at login" = "Odpri ob prijavi";
-"Show the countdown in the menu bar" = "Prikaži odštevanje v menijski vrstici";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Sicer se prikaže lenivec. Tik pred odmorom pomeni minuto pred njegovim začetkom.";
+"Menu bar while working" = "Menijska vrstica med delom";
+"Menu bar in the minute before a break" = "Menijska vrstica v minuti pred odmorom";
+"Menu bar during a break" = "Menijska vrstica med odmorom";
+"Selecting the countdown in one row also selects it in the rows below." = "Če v eni vrstici izberete odštevanje, se izbere tudi v vrsticah pod njo.";
 "Version" = "Različica";
 "Updates" = "Posodobitve";
 "bradipo never checks on its own." = "bradipo nikoli ne preverja posodobitev samodejno.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Uporablja mikrofon";
 "No apps are using the microphone" = "Nobena aplikacija ne uporablja mikrofona";
 "Approve in System Settings…" = "Dovoli v Nastavitvah sistema …";
-"Always" = "Vedno";
-"Near and during breaks" = "Tik pred odmorom in med njim";
-"During breaks" = "Med odmori";
-"Never" = "Nikoli";
+"Sloth" = "Lenivec";
+"Countdown" = "Odštevanje";
 "Check for Updates…" = "Preveri posodobitve …";
 "Commit" = "Uveljavitev";
 
@@ -324,7 +324,6 @@
 "Games" = "Igre";
 "In front" = "V ospredju";
 "Icon" = "Ikona";
-"Sloth" = "Lenivec";
 "Hide" = "Skrij";
 "About bradipo" = "O aplikaciji bradipo";
 "GitHub" = "GitHub";

@@ -182,8 +182,10 @@
 "The last 7 days" = "7 hari terakhir";
 "Clear all history" = "Kosongkan semua sejarah";
 "Launch at login" = "Buka semasa log masuk";
-"Show the countdown in the menu bar" = "Tunjukkan kira detik dalam bar menu";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Jika disembunyikan, ikon sloth akan muncul. Hampir waktu rehat bermaksud seminit sebelum rehat bermula.";
+"Menu bar while working" = "Bar menu semasa bekerja";
+"Menu bar in the minute before a break" = "Bar menu dalam seminit sebelum rehat";
+"Menu bar during a break" = "Bar menu semasa rehat";
+"Selecting the countdown in one row also selects it in the rows below." = "Jika anda memilih kira detik dalam satu baris, kira detik turut dipilih dalam semua baris di bawahnya.";
 "Version" = "Versi";
 "Updates" = "Kemas kini";
 "bradipo never checks on its own." = "bradipo tidak pernah menyemak kemas kini secara automatik.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Sedang menggunakan mikrofon";
 "No apps are using the microphone" = "Tiada app yang menggunakan mikrofon";
 "Approve in System Settings…" = "Luluskan dalam Seting Sistem…";
-"Always" = "Sentiasa";
-"Near and during breaks" = "Hampir dan semasa waktu rehat";
-"During breaks" = "Semasa waktu rehat";
-"Never" = "Jangan sekali-kali";
+"Sloth" = "Sloth";
+"Countdown" = "Kira detik";
 "Check for Updates…" = "Semak kemas kini…";
 "Commit" = "Komit";
 
@@ -324,7 +324,6 @@
 "Games" = "Permainan";
 "In front" = "Di hadapan";
 "Icon" = "Ikon";
-"Sloth" = "Sloth";
 "Hide" = "Sembunyikan";
 "About bradipo" = "Perihal bradipo";
 "GitHub" = "GitHub";

@@ -59,7 +59,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private static let dimmedOpacity: CGFloat = 0.3
     /// The sloth as the icon that takes the countdown's place in the menu bar, and dimmed as the countdown is behind
     /// the state symbol. Nil without the image, as in a build run outside its app.
-    private let slothIcon = NSImage(named: "MenuBarSloth.svg").map {
+    private let slothIcon = NSImage.menuBarSloth.map {
         (plain: $0.menuBarIcon(opacity: 1), dimmed: $0.menuBarIcon(opacity: AppDelegate.dimmedOpacity))
     }
     /// What the status item last showed. Nil until the first render, so that it replaces all that the launch and the
@@ -149,7 +149,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NSApp.mainMenu = .keyEquivalents
         buildMenu()
         if let button = statusItem.button {
-            button.font = .monospacedSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
+            button.font = .menuBarCountdown
             button.target = self
             button.action = #selector(statusItemClicked(_:))
             button.sendAction(on: [.leftMouseDown, .rightMouseDown])
@@ -1015,18 +1015,6 @@ extension NSAttributedString {
 }
 
 private extension NSImage {
-    /// The image at the height of a menu-bar icon, drawn at `opacity`.
-    func menuBarIcon(opacity: CGFloat) -> NSImage {
-        let height: CGFloat = 18
-        let size = NSSize(width: (height * self.size.width / self.size.height).rounded(), height: height)
-        let icon = NSImage(size: size, flipped: false) { [self] bounds in
-            draw(in: bounds, from: .zero, operation: .sourceOver, fraction: opacity)
-            return true
-        }
-        icon.isTemplate = true
-        return icon
-    }
-
     /// `text` drawn in a template image of `size`, from the top of `rect`, as a button draws its title in its title
     /// rect. The image is flipped, as a button is, so `rect` can be a rect on the button.
     static func template(of text: NSAttributedString, in rect: NSRect, size: NSSize) -> NSImage {

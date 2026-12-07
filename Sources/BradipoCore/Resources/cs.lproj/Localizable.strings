@@ -182,8 +182,10 @@
 "The last 7 days" = "Posledních 7 dní";
 "Clear all history" = "Vymazat celou historii";
 "Launch at login" = "Spustit při přihlášení";
-"Show the countdown in the menu bar" = "Zobrazovat odpočet v řádku nabídek";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Jinak se zobrazí lenochod. Těsně před přestávkou znamená minutu před jejím začátkem.";
+"Menu bar while working" = "Řádek nabídek během práce";
+"Menu bar in the minute before a break" = "Řádek nabídek v minutě před přestávkou";
+"Menu bar during a break" = "Řádek nabídek během přestávky";
+"Selecting the countdown in one row also selects it in the rows below." = "Když v jednom řádku vyberete odpočet, vybere se i v řádcích pod ním.";
 "Version" = "Verze";
 "Updates" = "Aktualizace";
 "bradipo never checks on its own." = "bradipo nikdy nehledá aktualizace automaticky.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Používá mikrofon";
 "No apps are using the microphone" = "Mikrofon nepoužívá žádná aplikace";
 "Approve in System Settings…" = "Povolit v Nastavení systému…";
-"Always" = "Vždy";
-"Near and during breaks" = "Těsně před přestávkou a během ní";
-"During breaks" = "Během přestávek";
-"Never" = "Nikdy";
+"Sloth" = "Lenochod";
+"Countdown" = "Odpočet";
 "Check for Updates…" = "Vyhledat aktualizace…";
 "Commit" = "Commit";
 
@@ -324,7 +324,6 @@
 "Games" = "Hry";
 "In front" = "V popředí";
 "Icon" = "Ikona";
-"Sloth" = "Lenochod";
 "Hide" = "Skrýt";
 "About bradipo" = "O aplikaci bradipo";
 "GitHub" = "GitHub";

@@ -182,8 +182,10 @@
 "The last 7 days" = "Последние 7 дней";
 "Clear all history" = "Очистить всю историю";
 "Launch at login" = "Открывать при входе";
-"Show the countdown in the menu bar" = "Показывать обратный отсчёт в строке меню";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Когда отсчёт скрыт, на его месте появляется ленивец. Перед перерывом — это за минуту до его начала.";
+"Menu bar while working" = "Строка меню во время работы";
+"Menu bar in the minute before a break" = "Строка меню за минуту до перерыва";
+"Menu bar during a break" = "Строка меню во время перерыва";
+"Selecting the countdown in one row also selects it in the rows below." = "Если выбрать обратный отсчёт в одной строке, он выбирается и в строках под ней.";
 "Version" = "Версия";
 "Updates" = "Обновления";
 "bradipo never checks on its own." = "bradipo не проверяет обновления автоматически.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Использует микрофон";
 "No apps are using the microphone" = "Ни одно приложение не использует микрофон";
 "Approve in System Settings…" = "Разрешить в Системных настройках…";
-"Always" = "Всегда";
-"Near and during breaks" = "Перед перерывами и во время них";
-"During breaks" = "Во время перерывов";
-"Never" = "Никогда";
+"Sloth" = "Ленивец";
+"Countdown" = "Обратный отсчёт";
 "Check for Updates…" = "Проверить обновления…";
 "Commit" = "Коммит";
 
@@ -324,7 +324,6 @@
 "Games" = "Игры";
 "In front" = "На переднем плане";
 "Icon" = "Значок";
-"Sloth" = "Ленивец";
 "Hide" = "Скрыть";
 "About bradipo" = "О bradipo";
 "GitHub" = "GitHub";

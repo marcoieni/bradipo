@@ -595,13 +595,19 @@ private func highlights(of query: String, in title: String) -> [String]? {
     }
 }
 
-@Test func searchFindsTheMenuBarCountdownByTheIconThatReplacesIt() {
-    // Someone after an icon in place of the countdown looks for the icon, which the title doesn't mention.
-    #expect(SettingsSearch.results(for: "icon").settings.map(\.place.setting) == [.menuBarCountdown])
-    #expect(SettingsSearch.results(for: "sloth").settings.map(\.place.setting) == [.menuBarCountdown])
-    #expect(SettingsSearch.results(for: "hide").settings.map(\.place.setting) == [.menuBarCountdown])
-    // The pop-up's choices find it too.
-    #expect(SettingsSearch.results(for: "never").settings.map(\.place.setting) == [.menuBarCountdown])
+@Test func searchFindsTheMenuBarsMomentsByWhatTheyChooseBetween() {
+    // The rows' titles name the menu bar and the moment, while their controls are pictures of the sloth and of the
+    // countdown, with no words to find.
+    let moments: [Setting] = [.menuBarWhileWorking, .menuBarNearBreak, .menuBarDuringBreak]
+    #expect(SettingsSearch.results(for: "sloth").settings.map(\.place.setting) == moments)
+    #expect(SettingsSearch.results(for: "countdown").settings.map(\.place.setting) == moments)
+}
+
+@Test func searchFindsTheMenuBarsMomentsByTheIconThatReplacesTheCountdown() {
+    // Someone after an icon in place of the countdown looks for the icon, or for hiding the countdown.
+    let moments: [Setting] = [.menuBarWhileWorking, .menuBarNearBreak, .menuBarDuringBreak]
+    #expect(SettingsSearch.results(for: "icon").settings.map(\.place.setting) == moments)
+    #expect(SettingsSearch.results(for: "hide").settings.map(\.place.setting) == moments)
 }
 
 @Test func searchFindsTheBannerPhrasesAsItsText() {

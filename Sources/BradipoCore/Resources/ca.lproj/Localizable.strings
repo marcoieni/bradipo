@@ -182,8 +182,10 @@
 "The last 7 days" = "Els últims 7 dies";
 "Clear all history" = "Esborra tot l’historial";
 "Launch at login" = "Obre en iniciar la sessió";
-"Show the countdown in the menu bar" = "Mostra el compte enrere a la barra de menús";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Si no es mostra, hi veuràs el peresós. Just abans d’una pausa vol dir el minut previ.";
+"Menu bar while working" = "Barra de menús mentre treballes";
+"Menu bar in the minute before a break" = "Barra de menús el minut abans d’una pausa";
+"Menu bar during a break" = "Barra de menús durant una pausa";
+"Selecting the countdown in one row also selects it in the rows below." = "Si tries el compte enrere en una fila, també queda triat a les files de sota.";
 "Version" = "Versió";
 "Updates" = "Actualitzacions";
 "bradipo never checks on its own." = "El bradipo no cerca mai actualitzacions automàticament.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Fa servir el micròfon";
 "No apps are using the microphone" = "Cap app fa servir el micròfon";
 "Approve in System Settings…" = "Autoritza a la Configuració del Sistema…";
-"Always" = "Sempre";
-"Near and during breaks" = "Just abans i durant les pauses";
-"During breaks" = "Durant les pauses";
-"Never" = "Mai";
+"Sloth" = "Peresós";
+"Countdown" = "Compte enrere";
 "Check for Updates…" = "Cerca actualitzacions…";
 "Commit" = "Commit";
 
@@ -324,7 +324,6 @@
 "Games" = "Jocs";
 "In front" = "En primer pla";
 "Icon" = "Icona";
-"Sloth" = "Peresós";
 "Hide" = "Oculta";
 "About bradipo" = "Quant al bradipo";
 "GitHub" = "GitHub";

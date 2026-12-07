@@ -99,8 +99,12 @@ struct SettingRow: View {
             ClearHistory(history: host.history)
         case .launchAtLogin:
             LoginToggle(login: host.login)
-        case .menuBarCountdown:
-            MenuBarCountdownPicker(apply: host.apply)
+        case .menuBarWhileWorking:
+            MenuBarMoment(setting: setting, moment: .working, apply: host.apply)
+        case .menuBarNearBreak:
+            MenuBarMoment(setting: setting, moment: .nearBreak, apply: host.apply)
+        case .menuBarDuringBreak:
+            MenuBarMoment(setting: setting, moment: .duringBreak, apply: host.apply)
         case .version:
             LabeledContent { Text(About.version) } label: { RowLabel(setting) }
         case .updates:
@@ -1545,22 +1549,73 @@ private struct LoginToggle: View {
     }
 }
 
-private struct MenuBarCountdownPicker: View {
+/// What the menu bar shows at one of its moments: the sloth or the countdown. The rows of the three moments share the
+/// choice saved, which shows the countdown from one of them on (see `MenuBarCountdown.showing(_:at:)`), so choosing
+/// in one row can change what the others show.
+private struct MenuBarMoment: View {
+    let setting: Setting
+    let moment: MenuBarCountdown.Moment
     let apply: () -> Void
     @AppStorage(DefaultsKey.menuBarCountdown) private var saved = MenuBarCountdown.default
 
+    /// The detail under the first of the rows, which says why choosing in one row can change the others. Each row's
+    /// control has it as its help, as VoiceOver reads a control with its row's title alone.
+    private static var help: String? { Setting.menuBarWhileWorking.detail() }
+
     var body: some View {
         LabeledContent {
-            Picker(Setting.menuBarCountdown.title(), selection: $saved) {
-                ForEach(MenuBarCountdown.allCases, id: \.self) { Text($0.title()).tag($0) }
-            }
-            .labelsHidden()
+            MenuBarMomentPicker(title: setting.title(), help: Self.help, moment: moment, showsCountdown: Binding {
+                saved.isShown(at: moment)
+            } set: { shown in
+                let choice = saved.showing(shown, at: moment)
+                guard choice != saved else { return }
+                saved = choice
+                // Here rather than on a change of the choice saved, which each of the three rows would see.
+                apply()
+            })
             .fixedSize()
             .takesSearchFocus()
         } label: {
-            RowLabel(.menuBarCountdown)
+            RowLabel(setting)
         }
-        .onChange(of: saved) { apply() }
+    }
+}
+
+/// The control of a moment's row, which is AppKit's so that VoiceOver can read its pictures (see
+/// `MenuBarMomentControl`).
+private struct MenuBarMomentPicker: NSViewRepresentable {
+    let title: String
+    let help: String?
+    let moment: MenuBarCountdown.Moment
+    @Binding var showsCountdown: Bool
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(self)
+    }
+
+    func makeNSView(context: Context) -> MenuBarMomentControl {
+        let control = MenuBarMomentControl(moment: moment, title: title, help: help)
+        control.target = context.coordinator
+        control.action = #selector(Coordinator.choose(_:))
+        return control
+    }
+
+    func updateNSView(_ control: MenuBarMomentControl, context: Context) {
+        context.coordinator.parent = self
+        control.showsCountdown = showsCountdown
+    }
+
+    @MainActor
+    final class Coordinator: NSObject {
+        var parent: MenuBarMomentPicker
+
+        init(_ parent: MenuBarMomentPicker) {
+            self.parent = parent
+        }
+
+        @objc func choose(_ control: MenuBarMomentControl) {
+            parent.showsCountdown = control.showsCountdown
+        }
     }
 }
 

@@ -182,8 +182,10 @@
 "The last 7 days" = "最近 7 天";
 "Clear all history" = "清除全部历史记录";
 "Launch at login" = "登录时打开";
-"Show the countdown in the menu bar" = "在菜单栏显示倒计时";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "不显示倒计时时，会在该位置显示树懒。“休息前”指休息开始前的一分钟。";
+"Menu bar while working" = "工作时的菜单栏";
+"Menu bar in the minute before a break" = "休息前一分钟的菜单栏";
+"Menu bar during a break" = "休息时的菜单栏";
+"Selecting the countdown in one row also selects it in the rows below." = "在某一行选取倒计时后，下方各行也会自动选取倒计时。";
 "Version" = "版本";
 "Updates" = "更新";
 "bradipo never checks on its own." = "bradipo 不会自动检查更新。";
@@ -247,10 +249,8 @@
 "Using the microphone" = "正在使用麦克风";
 "No apps are using the microphone" = "没有 App 在使用麦克风";
 "Approve in System Settings…" = "在系统设置中允许…";
-"Always" = "始终";
-"Near and during breaks" = "休息前和休息时";
-"During breaks" = "休息时";
-"Never" = "从不";
+"Sloth" = "树懒";
+"Countdown" = "倒计时";
 "Check for Updates…" = "检查更新…";
 "Commit" = "提交";
 
@@ -324,7 +324,6 @@
 "Games" = "游戏";
 "In front" = "前台";
 "Icon" = "图标";
-"Sloth" = "树懒";
 "Hide" = "隐藏";
 "About bradipo" = "关于 bradipo";
 "GitHub" = "GitHub";

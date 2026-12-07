@@ -182,8 +182,10 @@
 "The last 7 days" = "Останні 7 днів";
 "Clear all history" = "Очистити всю історію";
 "Launch at login" = "Запускати при вході";
-"Show the countdown in the menu bar" = "Показувати зворотний відлік у смузі меню";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Інакше замість відліку з’являється лінивець. Перед перервою — це остання хвилина до її початку.";
+"Menu bar while working" = "Смуга меню під час роботи";
+"Menu bar in the minute before a break" = "Смуга меню за хвилину до перерви";
+"Menu bar during a break" = "Смуга меню під час перерви";
+"Selecting the countdown in one row also selects it in the rows below." = "Якщо вибрати зворотний відлік в одному рядку, його буде вибрано й у рядках під ним.";
 "Version" = "Версія";
 "Updates" = "Оновлення";
 "bradipo never checks on its own." = "bradipo не перевіряє наявність оновлень самостійно.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Використовує мікрофон";
 "No apps are using the microphone" = "Жодна програма не використовує мікрофон";
 "Approve in System Settings…" = "Дозволити в Системних параметрах…";
-"Always" = "Завжди";
-"Near and during breaks" = "Перед перервами та під час них";
-"During breaks" = "Під час перерв";
-"Never" = "Ніколи";
+"Sloth" = "Лінивець";
+"Countdown" = "Зворотний відлік";
 "Check for Updates…" = "Перевірити наявність оновлень…";
 "Commit" = "Коміт";
 
@@ -324,7 +324,6 @@
 "Games" = "Ігри";
 "In front" = "На передньому плані";
 "Icon" = "Іконка";
-"Sloth" = "Лінивець";
 "Hide" = "Сховати";
 "About bradipo" = "Про bradipo";
 "GitHub" = "GitHub";

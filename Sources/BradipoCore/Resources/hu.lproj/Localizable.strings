@@ -182,8 +182,10 @@
 "The last 7 days" = "Az elmúlt 7 nap";
 "Clear all history" = "Összes előzmény törlése";
 "Launch at login" = "Megnyitás bejelentkezéskor";
-"Show the countdown in the menu bar" = "Visszaszámlálás megjelenítése a menüsoron";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Egyébként a lajhár jelenik meg. A szünet előtti időszak a kezdés előtti egy perc.";
+"Menu bar while working" = "Menüsor munka közben";
+"Menu bar in the minute before a break" = "Menüsor a szünet előtti percben";
+"Menu bar during a break" = "Menüsor szünet alatt";
+"Selecting the countdown in one row also selects it in the rows below." = "Ha egy sorban kiválasztja a visszaszámlálást, az alatta lévő sorokban is ki lesz választva.";
 "Version" = "Verzió";
 "Updates" = "Frissítések";
 "bradipo never checks on its own." = "A bradipo soha nem keres automatikusan frissítéseket.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Használja a mikrofont";
 "No apps are using the microphone" = "Egyik app sem használja a mikrofont";
 "Approve in System Settings…" = "Engedélyezés a Rendszerbeállításokban…";
-"Always" = "Mindig";
-"Near and during breaks" = "Közvetlenül a szünet előtt és alatt";
-"During breaks" = "Szünetek alatt";
-"Never" = "Soha";
+"Sloth" = "Lajhár";
+"Countdown" = "Visszaszámlálás";
 "Check for Updates…" = "Frissítések keresése…";
 "Commit" = "Véglegesítés";
 
@@ -324,7 +324,6 @@
 "Games" = "Játékok";
 "In front" = "Előtérben";
 "Icon" = "Ikon";
-"Sloth" = "Lajhár";
 "Hide" = "Elrejtés";
 "About bradipo" = "A bradipo névjegye";
 "GitHub" = "GitHub";

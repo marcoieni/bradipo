@@ -182,8 +182,10 @@
 "The last 7 days" = "De siste 7 dagene";
 "Clear all history" = "Tøm all historikk";
 "Launch at login" = "Åpne ved pålogging";
-"Show the countdown in the menu bar" = "Vis nedtellingen i menylinjen";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Ellers vises dovendyret. Rett før en pause betyr minuttet før den starter.";
+"Menu bar while working" = "Menylinjen mens du jobber";
+"Menu bar in the minute before a break" = "Menylinjen i minuttet før en pause";
+"Menu bar during a break" = "Menylinjen i en pause";
+"Selecting the countdown in one row also selects it in the rows below." = "Hvis du velger nedtelling i én rad, velges den også i radene under.";
 "Version" = "Versjon";
 "Updates" = "Oppdateringer";
 "bradipo never checks on its own." = "bradipo ser aldri etter oppdateringer automatisk.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Bruker mikrofonen";
 "No apps are using the microphone" = "Ingen apper bruker mikrofonen";
 "Approve in System Settings…" = "Godkjenn i Systeminnstillinger…";
-"Always" = "Alltid";
-"Near and during breaks" = "Rett før og under pauser";
-"During breaks" = "Under pauser";
-"Never" = "Aldri";
+"Sloth" = "Dovendyr";
+"Countdown" = "Nedtelling";
 "Check for Updates…" = "Se etter oppdateringer…";
 "Commit" = "Commit";
 
@@ -324,7 +324,6 @@
 "Games" = "Spill";
 "In front" = "I forgrunnen";
 "Icon" = "Symbol";
-"Sloth" = "Dovendyr";
 "Hide" = "Skjul";
 "About bradipo" = "Om bradipo";
 "GitHub" = "GitHub";

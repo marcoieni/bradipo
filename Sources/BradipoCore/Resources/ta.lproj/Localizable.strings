@@ -182,8 +182,10 @@
 "The last 7 days" = "கடந்த 7 நாட்கள்";
 "Clear all history" = "எல்லா வரலாற்றையும் அழி";
 "Launch at login" = "உள்நுழையும்போது திற";
-"Show the countdown in the menu bar" = "மெனு பட்டையில் மீதமுள்ள நேரத்தைக் காட்டு";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "இது அணைந்திருந்தால் அந்த இடத்தில் ஸ்லாத் தோன்றும். “இடைவேளைக்கு முன்” என்பது முந்தைய ஒரு நிமிடத்தைக் குறிக்கும்.";
+"Menu bar while working" = "வேலை செய்யும்போது மெனு பட்டை";
+"Menu bar in the minute before a break" = "இடைவேளைக்கு முந்தைய நிமிடத்தில் மெனு பட்டை";
+"Menu bar during a break" = "இடைவேளையின்போது மெனு பட்டை";
+"Selecting the countdown in one row also selects it in the rows below." = "ஒரு வரிசையில் மீதமுள்ள நேரத்தைத் தேர்ந்தெடுத்தால், அதற்குக் கீழே உள்ள வரிசைகளிலும் அது தேர்ந்தெடுக்கப்படும்.";
 "Version" = "பதிப்பு";
 "Updates" = "புதுப்பிப்புகள்";
 "bradipo never checks on its own." = "bradipo தானாகப் புதுப்பிப்புகளைத் தேடாது.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "மைக்ரோஃபோனைப் பயன்படுத்துகின்றன";
 "No apps are using the microphone" = "எந்தச் செயலியும் மைக்ரோஃபோனைப் பயன்படுத்தவில்லை";
 "Approve in System Settings…" = "கணினி அமைப்புகளில் அனுமதி…";
-"Always" = "எப்போதும்";
-"Near and during breaks" = "இடைவேளைக்கு முன்பும் இடைவேளையின்போதும்";
-"During breaks" = "இடைவேளையின்போது";
-"Never" = "ஒருபோதும் வேண்டாம்";
+"Sloth" = "ஸ்லாத்";
+"Countdown" = "மீதமுள்ள நேரம்";
 "Check for Updates…" = "புதுப்பிப்புகளைத் தேடு…";
 "Commit" = "கமிட்";
 
@@ -324,7 +324,6 @@
 "Games" = "விளையாட்டுகள்";
 "In front" = "முன்புலத்தில்";
 "Icon" = "சின்னம்";
-"Sloth" = "ஸ்லாத்";
 "Hide" = "மறை";
 "About bradipo" = "bradipo பற்றி";
 "GitHub" = "GitHub";

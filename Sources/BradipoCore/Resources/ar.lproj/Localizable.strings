@@ -182,8 +182,10 @@
 "The last 7 days" = "آخر 7 أيام";
 "Clear all history" = "مسح السجل بالكامل";
 "Launch at login" = "التشغيل عند تسجيل الدخول";
-"Show the countdown in the menu bar" = "عرض العد التنازلي في شريط القائمة";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "عند إخفائه تظهر أيقونة الكسلان مكانه. ويعني اقتراب الاستراحة الدقيقة التي تسبقها.";
+"Menu bar while working" = "شريط القائمة أثناء العمل";
+"Menu bar in the minute before a break" = "شريط القائمة في الدقيقة التي تسبق الاستراحة";
+"Menu bar during a break" = "شريط القائمة أثناء الاستراحة";
+"Selecting the countdown in one row also selects it in the rows below." = "عند اختيار العد التنازلي في أحد الصفوف، يُختار أيضًا في الصفوف التي تحته.";
 "Version" = "الإصدار";
 "Updates" = "التحديثات";
 "bradipo never checks on its own." = "لا يبحث bradipo عن التحديثات تلقائيًا.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "يستخدم الميكروفون";
 "No apps are using the microphone" = "لا توجد تطبيقات تستخدم الميكروفون";
 "Approve in System Settings…" = "السماح في إعدادات النظام…";
-"Always" = "دائمًا";
-"Near and during breaks" = "قرب موعد الاستراحة وأثناءها";
-"During breaks" = "أثناء الاستراحات";
-"Never" = "أبدًا";
+"Sloth" = "كسلان";
+"Countdown" = "العد التنازلي";
 "Check for Updates…" = "التحقق من وجود تحديثات…";
 "Commit" = "إيداع Git";
 
@@ -324,7 +324,6 @@
 "Games" = "ألعاب";
 "In front" = "في الواجهة";
 "Icon" = "أيقونة";
-"Sloth" = "كسلان";
 "Hide" = "إخفاء";
 "About bradipo" = "حول bradipo";
 "GitHub" = "GitHub";

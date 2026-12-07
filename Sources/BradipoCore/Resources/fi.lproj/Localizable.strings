@@ -182,8 +182,10 @@
 "The last 7 days" = "Viimeiset 7 päivää";
 "Clear all history" = "Tyhjennä koko historia";
 "Launch at login" = "Avaa sisäänkirjauduttaessa";
-"Show the countdown in the menu bar" = "Näytä jäljellä oleva aika valikkorivillä";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Muulloin näkyy laiskiainen. Juuri ennen taukoa tarkoittaa taukoa edeltävää minuuttia.";
+"Menu bar while working" = "Valikkorivi työskennellessä";
+"Menu bar in the minute before a break" = "Valikkorivi taukoa edeltävällä minuutilla";
+"Menu bar during a break" = "Valikkorivi tauon aikana";
+"Selecting the countdown in one row also selects it in the rows below." = "Kun valitset jäljellä olevan ajan yhdellä rivillä, se valitaan myös alla olevilla riveillä.";
 "Version" = "Versio";
 "Updates" = "Päivitykset";
 "bradipo never checks on its own." = "bradipo ei etsi päivityksiä automaattisesti.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Käyttää mikrofonia";
 "No apps are using the microphone" = "Mikään appi ei käytä mikrofonia";
 "Approve in System Settings…" = "Hyväksy Järjestelmäasetuksissa…";
-"Always" = "Aina";
-"Near and during breaks" = "Juuri ennen taukoa ja sen aikana";
-"During breaks" = "Taukojen aikana";
-"Never" = "Ei koskaan";
+"Sloth" = "Laiskiainen";
+"Countdown" = "Jäljellä oleva aika";
 "Check for Updates…" = "Etsi päivityksiä…";
 "Commit" = "Commit";
 
@@ -324,7 +324,6 @@
 "Games" = "Pelit";
 "In front" = "Etualalla";
 "Icon" = "Kuvake";
-"Sloth" = "Laiskiainen";
 "Hide" = "Kätke";
 "About bradipo" = "Tietoja bradiposta";
 "GitHub" = "GitHub";

@@ -182,8 +182,10 @@
 "The last 7 days" = "గత 7 రోజులు";
 "Clear all history" = "మొత్తం చరిత్రను క్లియర్ చేయి";
 "Launch at login" = "లాగిన్ అయినప్పుడు తెరువు";
-"Show the countdown in the menu bar" = "మెనూ బార్‌లో మిగిలిన సమయం చూపు";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "మిగతా సమయాల్లో దాని స్థానంలో స్లాత్ చిహ్నం కనిపిస్తుంది. విరామం సమీపంలో అంటే విరామానికి ముందు ఒక నిమిషం.";
+"Menu bar while working" = "పని చేస్తున్నప్పుడు మెనూ బార్";
+"Menu bar in the minute before a break" = "విరామానికి ముందు నిమిషంలో మెనూ బార్";
+"Menu bar during a break" = "విరామ సమయంలో మెనూ బార్";
+"Selecting the countdown in one row also selects it in the rows below." = "ఒక వరుసలో మిగిలిన సమయాన్ని ఎంచుకుంటే, దాని కింది వరుసల్లోనూ అది ఎంచుకోబడుతుంది.";
 "Version" = "వెర్షన్";
 "Updates" = "అప్‌డేట్‌లు";
 "bradipo never checks on its own." = "bradipo దానంతట అదే అప్‌డేట్‌ల కోసం చూడదు.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "మైక్రోఫోన్‌ను ఉపయోగిస్తోంది";
 "No apps are using the microphone" = "ఏ యాప్ కూడా మైక్రోఫోన్‌ను ఉపయోగించడం లేదు";
 "Approve in System Settings…" = "సిస్టమ్ సెట్టింగ్‌లలో అనుమతించండి…";
-"Always" = "ఎల్లప్పుడూ";
-"Near and during breaks" = "విరామాలకు కొద్దిగా ముందు, విరామ సమయంలో";
-"During breaks" = "విరామ సమయంలో";
-"Never" = "ఎప్పుడూ వద్దు";
+"Sloth" = "స్లాత్";
+"Countdown" = "మిగిలిన సమయం";
 "Check for Updates…" = "అప్‌డేట్‌ల కోసం చూడు…";
 "Commit" = "కమిట్";
 
@@ -324,7 +324,6 @@
 "Games" = "గేమ్‌లు";
 "In front" = "ముందుభాగంలో";
 "Icon" = "చిహ్నం";
-"Sloth" = "స్లాత్";
 "Hide" = "దాచు";
 "About bradipo" = "bradipo గురించి";
 "GitHub" = "GitHub";
