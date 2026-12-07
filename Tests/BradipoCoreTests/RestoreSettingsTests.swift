@@ -89,25 +89,44 @@ private extension DefaultsKey {
     #expect(DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
 }
 
-@MainActor @Test func theGracePeriodIsOffUntilALengthIsChosen() throws {
+@MainActor @Test func theGracePeriodAfterAMeetingIsOffUntilALengthIsChosen() throws {
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
     DefaultsKey.registerSettings(in: defaults, domain: suite)
-    #expect(defaults.integer(forKey: DefaultsKey.gracePeriodSeconds) == 0)
+    #expect(defaults.integer(forKey: DefaultsKey.meetingGracePeriodSeconds) == 0)
 
     // Choosing a length is a change that restoring settings undoes.
-    defaults.set(10, forKey: DefaultsKey.gracePeriodSeconds)
+    defaults.set(10, forKey: DefaultsKey.meetingGracePeriodSeconds)
     #expect(DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
     DefaultsKey.restoreSettings(in: defaults)
-    #expect(defaults.integer(forKey: DefaultsKey.gracePeriodSeconds) == 0)
+    #expect(defaults.integer(forKey: DefaultsKey.meetingGracePeriodSeconds) == 0)
     #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
     // Choosing Off again saves 0, which leaves nothing to restore.
-    defaults.set(0, forKey: DefaultsKey.gracePeriodSeconds)
+    defaults.set(0, forKey: DefaultsKey.meetingGracePeriodSeconds)
     #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
     // A negative length, which only an edit by hand saves, shows as Off too. Held to 0:01, as the other lengths are,
     // it would count as a change that Settings doesn't show.
-    defaults.set(-5, forKey: DefaultsKey.gracePeriodSeconds)
+    defaults.set(-5, forKey: DefaultsKey.meetingGracePeriodSeconds)
+    #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
+}
+
+@MainActor @Test func theGracePeriodAfterAnAppIsOffUntilALengthIsChosen() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
+    #expect(defaults.integer(forKey: DefaultsKey.appGracePeriodSeconds) == 0)
+
+    // Choosing a length is a change that restoring settings undoes.
+    defaults.set(10, forKey: DefaultsKey.appGracePeriodSeconds)
+    #expect(DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
+    DefaultsKey.restoreSettings(in: defaults)
+    #expect(defaults.integer(forKey: DefaultsKey.appGracePeriodSeconds) == 0)
+    #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
+    // A negative length, which only an edit by hand saves, shows as Off, which leaves nothing to restore. Held to 0:01,
+    // as the other lengths are, it would count as a change that Settings doesn't show.
+    defaults.set(-5, forKey: DefaultsKey.appGracePeriodSeconds)
     #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
 }
 

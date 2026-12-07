@@ -68,6 +68,10 @@ struct SettingRow: View {
             DependentRow(on: DefaultsKey.deferBreaksDuringMeetings) {
                 SavedToggle(setting: setting, key: DefaultsKey.cameraHoldsBreaks, apply: host.apply)
             }
+        case .meetingGracePeriod:
+            DependentRow(on: DefaultsKey.deferBreaksDuringMeetings) {
+                GracePeriod(setting: setting, key: DefaultsKey.meetingGracePeriodSeconds, apply: host.apply)
+            }
         case .ignoredApps:
             // The apps using the microphone now, then the ignored ones. While nothing can be ignored, the greyed-out
             // list doesn't read the microphone.
@@ -78,8 +82,8 @@ struct SettingRow: View {
                         addedBundle: NamedApp.outermostAppBundlePath(of:),
                         readCandidates: MicrophoneMonitor.recordingApps)
             }
-        case .gracePeriod:
-            GracePeriod(apply: host.apply)
+        case .appGracePeriod:
+            GracePeriod(setting: setting, key: DefaultsKey.appGracePeriodSeconds, apply: host.apply)
         case .appsHoldingBreaks:
             // The apps that hold breaks, then the other open apps. An app inside another, such as Simulator inside
             // Xcode, is in front as itself, so choosing it on disk adds it.
@@ -901,16 +905,24 @@ private struct SnoozeLength: View {
     }
 }
 
-/// The grace period's pop-up, which also says the longest the grace period lasts while the work interval is shorter
-/// than the length set, as `SnoozeLength` does for a snooze.
+/// The pop-up of a grace period, saved under `key`, which also says the longest the grace period lasts while the work
+/// interval is shorter than the length set, as `SnoozeLength` does for a snooze.
 private struct GracePeriod: View {
+    let setting: Setting
+    let key: String
     let apply: () -> Void
-    @AppStorage(DefaultsKey.gracePeriodSeconds) private var grace = 0
+    @AppStorage private var grace: Int
     @AppStorage(DefaultsKey.workSeconds) private var work = 0
 
+    init(setting: Setting, key: String, apply: @escaping () -> Void) {
+        self.setting = setting
+        self.key = key
+        self.apply = apply
+        _grace = AppStorage(wrappedValue: 0, key)
+    }
+
     var body: some View {
-        DurationPicker(setting: .gracePeriod, key: DefaultsKey.gracePeriodSeconds, presets: [5, 10, 20, 30, 60],
-                       canBeOff: true,
+        DurationPicker(setting: setting, key: key, presets: [5, 10, 20, 30, 60], canBeOff: true,
                        note: Setting.gracePeriodNote(
                            gracePeriod: TimeInterval(ScheduleLimits.seconds(grace, canBeOff: true)),
                            workDuration: TimeInterval(ScheduleLimits.seconds(work))),

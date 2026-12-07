@@ -216,14 +216,14 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func aGracePeriodWaitsOnceACallStopsHoldingTheBreak() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 10, appGracePeriod: 15, now: 0)
     // The work interval runs out during a call, which holds the break at zero.
     timer.tick(at: 20, activity: .meeting)
     #expect(timer.pauseReason == .meeting)
     #expect(timer.remainingSeconds == 0)
 
-    // The call ends an hour later. Rather than start then, the break waits out the grace period, which the countdown
-    // runs down as it runs down the end of a work interval.
+    // The call ends an hour later. Rather than start then, the break waits out the grace period after a meeting, not
+    // the one after an app, and the countdown runs it down as it runs down the end of a work interval.
     #expect(timer.tick(at: 3620, activity: .active) == nil)
     #expect(timer.phase == .working)
     #expect(timer.pauseReason == nil)
@@ -237,21 +237,23 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func aGracePeriodWaitsOnceAnAppInFrontStopsHoldingTheBreak() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 15, appGracePeriod: 10, now: 0)
     timer.tick(at: 20, activity: .appInFront("Factorio"))
     #expect(timer.pauseReason == .appInFront("Factorio"))
-    // Another app comes to the front, and the break waits out the grace period from then.
+    // Another app comes to the front, and the break waits out the grace period after an app from then, not the one
+    // after a meeting.
     #expect(timer.tick(at: 60, activity: .active) == nil)
     #expect(timer.remainingSeconds == 10)
     #expect(timer.tick(at: 70, activity: .active) == .started)
 }
 
 @Test func anAppInFrontLeftJustAfterTheDeadlineHeldTheBreakUntilThen() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 15, appGracePeriod: 10, now: 0)
     timer.tick(at: 5, activity: .appInFront("Factorio"))
     // The tick for the deadline can fire up to 0.1 s late, and leaving the app ticks at once, so the tick for leaving
     // it just after the deadline comes first. The app was in front at the deadline, so it held the break, which waits
-    // out the grace period from this tick, as it would if a tick at the deadline had found the app in front.
+    // out the grace period after an app from this tick, as it would if a tick at the deadline had found the app in
+    // front.
     #expect(timer.tick(at: 20.05, activity: .active) == nil)
     #expect(timer.phase == .working)
     #expect(timer.remainingSeconds == 10)
@@ -259,13 +261,16 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func aPauseByHandJustAfterTheDeadlineKeepsTheHoldOfAnAppInFront() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    // A break that nothing is known to have held waits out the longer grace period, here the one after a meeting, so
+    // waiting out the shorter one after an app shows that the pause kept the app's hold.
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 15, appGracePeriod: 10, now: 0)
     timer.tick(at: 5, activity: .appInFront("Factorio"))
     // Paused just after the deadline, before its late tick, the countdown stops at zero with the app still in front.
     timer.setManuallyPaused(true, at: 20.05)
     // The app leaves the front while reminders are paused.
     timer.tick(at: 22, activity: .active)
-    // Resumed, the break waits out the grace period, as it would if the tick for the deadline had found the app.
+    // Resumed, the break waits out the grace period after an app, as it would if the tick for the deadline had found
+    // the app.
     timer.setManuallyPaused(false, at: 23)
     #expect(timer.tick(at: 23, activity: .active) == nil)
     #expect(timer.remainingSeconds == 10)
@@ -274,7 +279,7 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func anAppStillInFrontWhenTheTickForTheDeadlineComesLateHoldsTheBreak() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, appGracePeriod: 10, now: 0)
     timer.tick(at: 5, activity: .appInFront("Factorio"))
     // The app hasn't left the front, so it holds the break at zero, and no grace period starts until it leaves.
     #expect(timer.tick(at: 20.05, activity: .appInFront("Factorio")) == nil)
@@ -283,7 +288,7 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func anAppInFrontLeftRightAtTheDeadlineDoesntHoldTheBreak() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, appGracePeriod: 10, now: 0)
     timer.tick(at: 5, activity: .appInFront("Factorio"))
     // A tick right at the deadline decides by its own sample, and the app has left the front by then, so the break
     // starts with no grace period.
@@ -291,7 +296,7 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func anAppInFrontLeftJustBeforeTheDeadlineDoesntHoldTheBreak() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, appGracePeriod: 10, now: 0)
     timer.tick(at: 5, activity: .appInFront("Factorio"))
     // Left just before the deadline, the app never held the break, so the break starts as it comes due, with no grace
     // period.
@@ -300,7 +305,10 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func aCallFoundBeforeTheDeadlineDoesntHoldABreakWhoseTickComesLate() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    // Both grace periods are on, so the break starting shows that the late tick took no hold from the call. With the
+    // grace period after an app off, a late tick that wrongly took the call for an app's hold would start it all the
+    // same.
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 10, appGracePeriod: 10, now: 0)
     // A break asked for by hand reads the camera and microphone, and the call they find turns it down.
     timer.startBreak(at: 5, activity: .meeting)
     #expect(timer.phase == .working)
@@ -311,7 +319,7 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func aCallDuringTheGracePeriodHoldsTheBreakAgainAndTheGracePeriodStartsOverAfterIt() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 10, now: 0)
     timer.tick(at: 20, activity: .meeting)
     timer.tick(at: 30, activity: .active)
     #expect(timer.remainingSeconds == 10)
@@ -330,7 +338,7 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func anotherAppThatHoldsBreaksComingToTheFrontDuringTheGracePeriodHoldsTheBreakAgain() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, appGracePeriod: 10, now: 0)
     timer.tick(at: 20, activity: .appInFront("Factorio"))
     timer.tick(at: 30, activity: .active)
     // 3 seconds into the grace period, another game comes to the front, and the menu names that one.
@@ -343,9 +351,125 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
     #expect(timer.tick(at: 55, activity: .active) == .started)
 }
 
+@Test func anAppThatHoldsTheBreakDuringTheGracePeriodAfterAMeetingIsFollowedByItsOwn() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 10, appGracePeriod: 15, now: 0)
+    timer.tick(at: 20, activity: .meeting)
+    timer.tick(at: 30, activity: .active)
+    #expect(timer.remainingSeconds == 10)
+    // 4 seconds into the grace period after the call, a game comes to the front, which holds the break again at once.
+    #expect(timer.tick(at: 34, activity: .appInFront("Factorio")) == nil)
+    #expect(timer.pauseReason == .appInFront("Factorio"))
+    // The game held the break last, so once it leaves the front, the grace period after an app starts.
+    #expect(timer.tick(at: 40, activity: .active) == nil)
+    #expect(timer.remainingSeconds == 15)
+    #expect(timer.tick(at: 54, activity: .active) == nil)
+    #expect(timer.tick(at: 55, activity: .active) == .started)
+}
+
+@Test func aCallThatGoesOnOnceAnAppLeavesTheFrontIsFollowedByTheGracePeriodAfterAMeeting() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 10, appGracePeriod: 15, now: 0)
+    // A game is in front during a call as the break comes due. A sample that finds both reports the app, so it's the
+    // game that holds the break.
+    timer.tick(at: 20, activity: .appInFront("Factorio"))
+    #expect(timer.pauseReason == .appInFront("Factorio"))
+    // The game leaves the front while the call goes on, which holds the break in turn, so no grace period starts yet.
+    #expect(timer.tick(at: 30, activity: .meeting) == nil)
+    #expect(timer.pauseReason == .meeting)
+    #expect(timer.remainingSeconds == 0)
+    // The call held the break last, so once it ends, the break waits out the grace period after a meeting.
+    #expect(timer.tick(at: 40, activity: .active) == nil)
+    #expect(timer.remainingSeconds == 10)
+    #expect(timer.tick(at: 50, activity: .active) == .started)
+}
+
+@Test func aBreakThatACallHeldStartsAtOnceWhileOnlyAppsHaveAGracePeriod() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, appGracePeriod: 10, now: 0)
+    // The grace period after a meeting is off, so the break that a call held starts as the call ends.
+    timer.tick(at: 20, activity: .meeting)
+    #expect(timer.tick(at: 30, activity: .active) == .started)
+    #expect(timer.tick(at: 35, activity: .active) == .finished)
+    // The next break comes due while a game is in front, and once the game leaves the front, it waits out the grace
+    // period after an app.
+    timer.tick(at: 55, activity: .appInFront("Factorio"))
+    #expect(timer.pauseReason == .appInFront("Factorio"))
+    #expect(timer.tick(at: 60, activity: .active) == nil)
+    #expect(timer.remainingSeconds == 10)
+    #expect(timer.tick(at: 70, activity: .active) == .started)
+}
+
+@Test func aPauseByHandPastTheDeadlineIsFollowedByTheLongerGracePeriod() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 15, appGracePeriod: 10, now: 0)
+    // A game in front held the last break, which waited out the grace period after an app.
+    timer.tick(at: 20, activity: .appInFront("Factorio"))
+    timer.tick(at: 25, activity: .active)
+    #expect(timer.tick(at: 35, activity: .active) == .started)
+    #expect(timer.tick(at: 40, activity: .active) == .finished)
+    // Paused just after the next deadline, before the tick for it, the countdown stops at zero with nothing holding
+    // the break.
+    timer.setManuallyPaused(true, at: 60.05)
+    #expect(timer.remainingSeconds == 0)
+    // Resumed, the break waits out a grace period, as one held at zero does. Nothing is known to have held it, so it's
+    // the longer one, the grace period after a meeting, rather than the one after the game that held the last break.
+    timer.setManuallyPaused(false, at: 63)
+    #expect(timer.tick(at: 63, activity: .active) == nil)
+    #expect(timer.remainingSeconds == 15)
+}
+
+@Test func aPauseByHandPastTheDeadlineIsFollowedByTheGracePeriodAfterAnAppWhenThatsTheLonger() {
+    // The grace period after a meeting is off, so the longer one is the one after an app.
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 0, appGracePeriod: 10, now: 0)
+    // Paused just after the deadline, before the tick for it, the countdown stops at zero with nothing holding the
+    // break.
+    timer.setManuallyPaused(true, at: 20.05)
+    #expect(timer.remainingSeconds == 0)
+    // Resumed, the break waits out the grace period after an app, rather than starting at once as it would after a
+    // meeting.
+    timer.setManuallyPaused(false, at: 23)
+    #expect(timer.tick(at: 23, activity: .active) == nil)
+    #expect(timer.remainingSeconds == 10)
+}
+
+@Test func aPauseByHandJustAfterTheGracePeriodRunsOutKeepsTheHoldOfAnAppInFront() {
+    // A break that nothing is known to have held waits out the longer grace period, here the one after a meeting, so
+    // waiting out the shorter one after an app shows that the pause kept the app's hold.
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 15, appGracePeriod: 10, now: 0)
+    timer.tick(at: 20, activity: .appInFront("Factorio"))
+    timer.tick(at: 30, activity: .active)
+    #expect(timer.remainingSeconds == 10)
+    // Paused just after the grace period runs out, before the tick for its end, the countdown stops at zero.
+    timer.setManuallyPaused(true, at: 40.05)
+    #expect(timer.remainingSeconds == 0)
+    // Resumed, the break waits out the grace period after an app again, as the app held it last.
+    timer.setManuallyPaused(false, at: 45)
+    #expect(timer.tick(at: 45, activity: .active) == nil)
+    #expect(timer.remainingSeconds == 10)
+    #expect(timer.tick(at: 54, activity: .active) == nil)
+    #expect(timer.tick(at: 55, activity: .active) == .started)
+}
+
+@Test func aPauseByHandJustAfterTheGracePeriodThatALateTickStartedKeepsTheHoldOfAnAppInFront() {
+    // A break that nothing is known to have held waits out the longer grace period, here the one after a meeting, so
+    // waiting out the shorter one after an app shows that the late tick's hold survived the pause.
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 15, appGracePeriod: 10, now: 0)
+    timer.tick(at: 5, activity: .appInFront("Factorio"))
+    // The tick for leaving the app comes just after the deadline, so no tick found the app holding the break, but it
+    // held it until then, and the grace period after an app starts.
+    timer.tick(at: 20.05, activity: .active)
+    #expect(timer.remainingSeconds == 10)
+    // Paused just after that grace period runs out, before the tick for its end, the countdown stops at zero.
+    timer.setManuallyPaused(true, at: 30.1)
+    #expect(timer.remainingSeconds == 0)
+    // Resumed, the break waits out the grace period after an app again, as the app held it last.
+    timer.setManuallyPaused(false, at: 35)
+    #expect(timer.tick(at: 35, activity: .active) == nil)
+    #expect(timer.remainingSeconds == 10)
+    #expect(timer.tick(at: 44, activity: .active) == nil)
+    #expect(timer.tick(at: 45, activity: .active) == .started)
+}
+
 @Test func aBreakTakenByHandDoesntWaitOutTheGracePeriod() {
     // Asked for 3 seconds into the grace period, the break starts at once.
-    var waiting = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    var waiting = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 10, now: 0)
     waiting.tick(at: 20, activity: .meeting)
     waiting.tick(at: 30, activity: .active)
     waiting.startBreak(at: 33, activity: .active)
@@ -354,7 +478,7 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 
     // Asked for while the call holds the break, the request's own sample finds the call over. On a tick, that would
     // start the grace period, but someone asked for the break, so it starts at once too, of the kind asked for.
-    var held = BreakTimer(workDuration: 20, breakDuration: 5, longBreakDuration: 60, gracePeriod: 10, now: 0)
+    var held = BreakTimer(workDuration: 20, breakDuration: 5, longBreakDuration: 60, meetingGracePeriod: 10, now: 0)
     held.tick(at: 20, activity: .meeting)
     held.startBreak(.long, at: 30, activity: .active)
     #expect(held.phase == .resting)
@@ -362,7 +486,7 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func timeAwayDuringTheGracePeriodStartsAFreshWorkInterval() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 10, now: 0)
     timer.tick(at: 20, activity: .meeting)
     timer.tick(at: 30, activity: .active)
     // The screen locks 4 seconds into the grace period, which drops the break that was due, as it drops one that a
@@ -381,7 +505,7 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func theEndOfWorkingHoursDuringTheGracePeriodDropsTheBreak() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, appGracePeriod: 10, now: 0)
     timer.tick(at: 20, activity: .appInFront("Factorio"))
     timer.tick(at: 30, activity: .active)
     // The hours end 4 seconds into the grace period, and the countdown waits at its full length, as it does when they
@@ -402,7 +526,7 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func aPauseByHandDuringTheGracePeriodHoldsWhatsLeftOfIt() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 10, now: 0)
     timer.tick(at: 20, activity: .meeting)
     timer.tick(at: 30, activity: .active)
     // Paused 4 seconds in, the countdown stops at the 6 seconds left, as it does during a work interval.
@@ -423,11 +547,11 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func aGracePeriodThatsRunningKeepsItsLengthWhenItsTurnedOff() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 10, now: 0)
     timer.tick(at: 20, activity: .meeting)
     timer.tick(at: 30, activity: .active)
     // Like a snooze, a grace period that's running keeps its length, so the break still starts as it runs out.
-    timer.configure(workDuration: 20, breakDuration: 5, gracePeriod: 0, at: 32)
+    timer.configure(workDuration: 20, breakDuration: 5, meetingGracePeriod: 0, at: 32)
     #expect(timer.tick(at: 35, activity: .active) == nil)
     #expect(timer.remainingSeconds == 5)
     #expect(timer.tick(at: 40, activity: .active) == .started)
@@ -443,7 +567,7 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 20, activity: .meeting)
     // Settings turns the grace period on, at 7 seconds, while the call holds the break.
-    timer.configure(workDuration: 20, breakDuration: 5, gracePeriod: 7, at: 25)
+    timer.configure(workDuration: 20, breakDuration: 5, meetingGracePeriod: 7, at: 25)
     #expect(timer.tick(at: 30, activity: .active) == nil)
     // The call ended at 30, so the break still waits a second before 37, and starts then.
     #expect(timer.tick(at: 36, activity: .active) == nil)
@@ -452,7 +576,7 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func aGracePeriodLastsNoLongerThanTheWorkInterval() {
-    var timer = BreakTimer(workDuration: 5 * 60, breakDuration: 20, gracePeriod: 15 * 60, now: 0)
+    var timer = BreakTimer(workDuration: 5 * 60, breakDuration: 20, meetingGracePeriod: 15 * 60, now: 0)
     timer.tick(at: 5 * 60, activity: .meeting)
     // As with a snooze, the countdown in the menu bar keeps the width of the work interval's. Running down 15
     // minutes, it would read 15:00, a digit wider than the 5:00 it reads as each work interval starts.
@@ -462,12 +586,12 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func lengtheningTheWorkIntervalBringsBackTheGracePeriodSet() {
-    var timer = BreakTimer(workDuration: 30, breakDuration: 20, gracePeriod: 60, now: 0)
+    var timer = BreakTimer(workDuration: 30, breakDuration: 20, meetingGracePeriod: 60, now: 0)
     timer.tick(at: 30, activity: .meeting)
     timer.tick(at: 31, activity: .active)
     // A 30-second work interval holds the grace period to 30 seconds, but the minute set stays set.
     #expect(timer.remainingSeconds == 30)
-    #expect(timer.gracePeriod == 60)
+    #expect(timer.meetingGracePeriod == 60)
     // So a long enough work interval lets the grace period last it all again, without setting it anew.
     timer.configure(workDuration: 20 * 60, breakDuration: 20, at: 32)
     timer.tick(at: 32 + 20 * 60, activity: .meeting)
@@ -476,7 +600,7 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func aMinuteAddedToTheGracePeriodMakesItAnOrdinaryCountdown() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 10, now: 0)
     timer.tick(at: 20, activity: .meeting)
     timer.tick(at: 30, activity: .active)
     // With 8 seconds left, a minute is added, as it can be to a countdown that a call holds at zero.
@@ -492,7 +616,7 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func aMinuteAddedWhileACallHoldsTheBreakRunsInFull() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 10, now: 0)
     timer.tick(at: 20, activity: .meeting)
     timer.moveCountdown(by: 60, at: 25)
     // The break is no longer due, so the call that's still on doesn't hold the countdown, which runs the minute down
@@ -509,7 +633,7 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func restartingTheTimerDuringTheGracePeriodStartsAFreshWorkInterval() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 10, now: 0)
     timer.tick(at: 20, activity: .meeting)
     timer.tick(at: 30, activity: .active)
     timer.restart(at: 33)
@@ -523,7 +647,7 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
 }
 
 @Test func aSnoozeOfABreakThatWaitedOutTheGracePeriodRunsLikeAnyOther() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, snoozeDuration: 10, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, snoozeDuration: 10, meetingGracePeriod: 10, now: 0)
     timer.tick(at: 20, activity: .meeting)
     timer.tick(at: 30, activity: .active)
     #expect(timer.tick(at: 40, activity: .active) == .started)
@@ -1603,7 +1727,7 @@ func restartingABreakThatHasRunOutLeavesItToFinish(restartTime: TimeInterval) {
 }
 
 @Test func aBreakStaysDueWhileACallHoldsItAndThroughoutItsGracePeriod() {
-    var timer = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 10, now: 0)
     timer.tick(at: 20, activity: .meeting)
     // The tick that finds the call over starts the grace period rather than the break, but its sample decides that
     // just the same.
@@ -1715,7 +1839,7 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
 // paused read the camera and microphone only while the menu is open, so whether they found the call can't decide
 // whether the break waits out the grace period once they're resumed.
 @Test func aMeetingFoundWhileRemindersArePausedChangesNothingAboutTheGracePeriod() {
-    var paused = BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0)
+    var paused = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 10, appGracePeriod: 15, now: 0)
     paused.tick(at: 20, activity: .meeting)
     paused.setManuallyPaused(true, at: 25)
     #expect(!paused.isBreakDue(at: 30))
@@ -1725,7 +1849,7 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     afterMeeting.setManuallyPaused(false, at: 30.5)
     afterActive.setManuallyPaused(false, at: 30.5)
     // Both resume where the pause found the break: held by the call, which a tick then finds over, so both wait out
-    // the grace period.
+    // the grace period after a meeting.
     let resumedAfterMeeting = afterMeeting.tick(at: 31, activity: .active)
     let resumedAfterActive = afterActive.tick(at: 31, activity: .active)
     #expect(resumedAfterMeeting == nil)
