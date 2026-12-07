@@ -57,8 +57,8 @@
             <string>%@ ran their full length</string>
         </dict>
     </dict>
-    <!-- How many of the day's breaks someone ended before their full length, with Stop or by pausing reminders
-         during them. Not "completed": it has to read apart from the breaks that ran their full length. -->
+    <!-- How many of the day's breaks someone ended before their full length with Stop. Not "completed": it has to
+         read apart from the breaks that ran their full length. -->
     <key>%@ stopped</key>
     <dict>
         <key>NSStringLocalizedFormatKey</key>

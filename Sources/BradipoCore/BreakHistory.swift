@@ -15,9 +15,10 @@ public enum BreakStart: String, Sendable {
 /// anyone rested. Its raw value is what the history saves, so it can't change.
 public enum BreakEnd: String, Sendable {
     case ranFullLength = "full"
-    /// Someone stopped it, also by pausing reminders during it.
+    /// Someone stopped it.
     case stopped = "stop"
-    /// Someone snoozed it, also outside working hours, where no snooze follows.
+    /// Someone snoozed it, also by pausing reminders during it, and also outside working hours, where no snooze
+    /// follows.
     case snoozed = "snooze"
     /// Time away ended it, such as the screen locking, also once the break's length had gone by without a tick to
     /// end it first.
