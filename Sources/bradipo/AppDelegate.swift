@@ -259,7 +259,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// A link has VoiceOver say what it did to a break (see `announceBreakByHand(since:)`).
     private func performMenuAction(_ command: RemoteCommand, fromLink: Bool = false) {
         switch command.action(for: clock) {
-        case .pause(let end): pause(until: end)
+        case .pause(let end): pause(until: end, announcing: fromLink)
         case .resume: resumeReminders()
         case .takeBreak: startBreak(long: false, announcing: fromLink)
         case .takeLongBreak: startBreak(long: true, announcing: fromLink)
@@ -764,18 +764,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         pause(until: BreakTimer.endOfPause(lasting: sender.tag, from: Date(), in: calendar))
     }
 
-    /// Pauses until `end` on the wall clock, or until resumed if it's nil.
-    private func pause(until end: Date?) {
+    /// Pauses until `end` on the wall clock, or until resumed if it's nil. During a break, it stops the break first, as
+    /// Stop does, so the history counts the break as stopped and the end script and shortcut run.
+    private func pause(until end: Date?, announcing: Bool = false) {
         // The moment can go by while the chooser is open, or while a link waits for its tick. Pausing until then
         // would end at once, and take a pause that's already running with it.
         if let end, !(Date() < end) {
             NSSound.beep()
             return
         }
-        // A break can start while the submenu or the chooser is open, and the timer ignores a pause during one.
-        // Ending the break first honours the choice. The timer turns the stop down for a break that has run out, so
-        // the tick finishes that one as usual, and the pause starts after it.
+        // The timer ignores a pause during a break, which can also start while the submenu or the chooser is open, so
+        // ending the break first honours the choice. The timer turns the stop down for a break that has run out, so
+        // the tick finishes that one as usual, and the pause starts after it. A break that stops gets no tick before
+        // the pause: with a work interval of a second, that tick could start the next break.
+        let old = clock
         clock.endBreak(at: now)
+        // Before any tick, as for a stop.
+        if announcing { announceBreakByHand(since: old) }
         if clock.phase == .resting { tick() }
         clock.setManuallyPaused(true, until: end, at: now)
         tick()

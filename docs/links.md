@@ -22,7 +22,9 @@ With the menu open, press **⌘P** to pause or resume reminders, **⌘R** to res
 | `bradipo://add-time?minutes=5` | The plus button, for 1 to 99 minutes at once |
 | `bradipo://settings` | **Settings…** |
 
-An action that the menu doesn't offer at the moment does nothing, such as pausing during a break, or taking a break while reminders are paused.
+An action that the menu doesn't offer at the moment does nothing, such as taking a break while reminders are paused, or resuming them when they aren't.
+
+During a break, pausing, in the menu or with `pause` or `toggle-pause`, stops the break as `stop-break` does, which resets the work countdown, then pauses reminders.
 
 A hotkey leaves VoiceOver no menu item to read, so with VoiceOver on, a link that starts, stops or snoozes a break has it say so, such as **Short break over**.
 
@@ -75,7 +77,7 @@ For the other way around, to have bradipo run a shortcut when a break starts or 
 
 bradipo can't tell when a Focus is on, but an automation in the Shortcuts app can pause reminders while one is. Make an automation for when the Focus you choose turns on, with the **Open URLs** action and `bradipo://pause`. Make a second one for when that Focus turns off, with `bradipo://resume`. Set both to run without asking you first, with **Run Immediately** or by turning off **Confirm Before Run**.
 
-- If the Focus turns on during a break, the link does nothing, as the menu can't pause during a break either. So breaks keep coming during that Focus until you pause reminders in the menu.
+- If the Focus turns on during a break, the link stops the break and pauses reminders. So if your [start shortcut](automation.md#when-they-run) turns on that Focus, each break stops as soon as it starts. Have the shortcut turn on a different Focus instead.
 - A pause with no end isn't kept when bradipo relaunches, such as after an update or a restart of the Mac, so reminders come back even if the Focus is still on. Pause them in the menu then.
 - bradipo has only one pause. So turning the Focus on drops the end you chose for a pause, and turning it off resumes reminders even if you paused them yourself.
 - When reminders resume, the countdown goes on from where it stopped, unless time away or the end of working hours started it over.
@@ -84,4 +86,4 @@ bradipo can't tell when a Focus is on, but an automation in the Shortcuts app ca
 
 Links can only run the actions above. They can't change settings or quit bradipo, and they don't send anything back. So a link can't choose or change the [scripts and shortcuts](automation.md) that run when a break starts or ends.
 
-A link that starts, stops or snoozes a break does run the script and the shortcut you've chosen for that, as the menu does. Web pages can open links too, and so make your own script or shortcut run, but browsers usually ask you first, unless you've let the site open such links without asking.
+A link that starts, stops or snoozes a break, or pauses reminders during one, does run the script and the shortcut you've chosen for that, as the menu does. Web pages can open links too, and so make your own script or shortcut run, but browsers usually ask you first, unless you've let the site open such links without asking.

@@ -6,7 +6,8 @@ import Foundation
 /// that a web page opens can do no more than the menu can. Like a click, it can start or end a break, which runs the
 /// script and the shortcut that Settings chooses for that, but no link chooses them.
 public enum RemoteCommand: Equatable, Sendable {
-    /// Pauses reminders until `end`, or until they're resumed if it's nil.
+    /// Pauses reminders until `end`, or until they're resumed if it's nil. During a break, it stops the break first, as
+    /// `stopBreak` does.
     case pause(until: Date?)
     case resume
     /// Resumes reminders that are paused by hand, or else pauses them as `pause` does.
@@ -115,7 +116,7 @@ public enum RemoteCommand: Equatable, Sendable {
         let working = timer.phase == .working
         switch self {
         // While reminders are paused, this changes when the pause ends, as choosing again in the menu does.
-        case .pause(let end): return working ? .pause(until: end) : nil
+        case .pause(let end): return .pause(until: end)
         case .resume: return timer.isManuallyPaused ? .resume : nil
         case .togglePause(let end):
             return (timer.isManuallyPaused ? Self.resume : .pause(until: end)).action(for: timer)

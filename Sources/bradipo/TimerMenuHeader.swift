@@ -146,7 +146,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     }
 
     override func accessibilityPerformShowMenu() -> Bool {
-        guard Thread.isMainThread, isEnabled else { return false }
+        guard Thread.isMainThread else { return false }
         MainActor.assumeIsolated { [split] in split.presentingChoices = true }
         // AppKit selects the first choice in the same tracking session. It returns false for this
         // custom-view item even when it opens the submenu.
@@ -156,13 +156,6 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
 
     override func accessibilityPerformPress() -> Bool {
         accessibilityPerformShowMenu()
-    }
-
-    override func isAccessibilitySelectorAllowed(_ selector: Selector) -> Bool {
-        if selector == #selector(accessibilityPerformShowMenu) || selector == #selector(accessibilityPerformPress) {
-            return isEnabled
-        }
-        return super.isAccessibilitySelectorAllowed(selector)
     }
 
     // For an item with a submenu, AppKit lists only the submenu, so VoiceOver and Voice Control can't find the buttons
@@ -208,14 +201,6 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         if toggleShortcut.title != action {
             setSymbol(paused ? "play.fill" : "pause.fill", title: action, shortcut: toggleShortcut, on: toggle)
         }
-        let canPause = timer.phase == .working
-        if isEnabled != canPause {
-            isEnabled = canPause
-            split.showsMenuFocus = false
-        }
-        toggle.isEnabled = canPause
-        durations.isEnabled = canPause
-        toggleShortcut.isEnabled = canPause
         removeMinute.isEnabled = timer.canMoveCountdown(by: -BreakTimer.countdownStep)
         addMinute.isEnabled = timer.canMoveCountdown(by: BreakTimer.countdownStep)
         removeMinuteShortcut.isEnabled = removeMinute.isEnabled
