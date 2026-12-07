@@ -339,7 +339,7 @@
 /* Launch at login */
 
 "bradipo is in the menu bar" = "Το bradipo βρίσκεται στη γραμμή μενού";
-"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac." = "Κάντε κλικ στον βραδύποδα για να θέσετε σε παύση τις υπομνήσεις, να κάνετε διάλειμμα ή να ανοίξετε τις Ρυθμίσεις. Ανοίξτε το bradipo κατά την είσοδο, ώστε οι υπομνήσεις να συνεχίζουν και μετά την επανεκκίνηση του Mac.";
+"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac. You can change this in Settings." = "Κάντε κλικ στον βραδύποδα για να θέσετε σε παύση τις υπομνήσεις, να κάνετε διάλειμμα ή να ανοίξετε τις Ρυθμίσεις. Ανοίξτε το bradipo κατά την είσοδο, ώστε οι υπομνήσεις να συνεχίζουν και μετά την επανεκκίνηση του Mac. Μπορείτε να το αλλάξετε στις Ρυθμίσεις.";
 "Open at Login" = "Άνοιγμα κατά την είσοδο";
 "Not Now" = "Όχι τώρα";
 "Couldn’t change Launch at Login" = "Δεν ήταν δυνατή η αλλαγή της ρύθμισης ανοίγματος κατά την είσοδο";

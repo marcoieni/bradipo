@@ -261,7 +261,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         alert.messageText = String(bradipo: "bradipo is in the menu bar")
         alert.informativeText = String(bradipo: """
             Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep \
-            reminders coming after you restart your Mac.
+            reminders coming after you restart your Mac. You can change this in Settings.
             """)
         alert.addButton(withTitle: String(bradipo: "Open at Login"))
         // Escape answers only a button named Cancel by itself.

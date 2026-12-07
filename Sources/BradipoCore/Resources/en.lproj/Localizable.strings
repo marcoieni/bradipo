@@ -439,9 +439,9 @@
 /* Launch at login */
 
 /* The alert on bradipo's first launch on a Mac, where it shows only the sloth in the menu bar. Its first button does
-   what turning on Launch at login in Settings does. */
+   what turning on Launch at login in Settings does, and its message ends by saying that's where to change it. */
 "bradipo is in the menu bar" = "bradipo is in the menu bar";
-"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac." = "Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac.";
+"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac. You can change this in Settings." = "Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac. You can change this in Settings.";
 "Open at Login" = "Open at Login";
 "Not Now" = "Not Now";
 "Couldn’t change Launch at Login" = "Couldn’t change Launch at Login";

@@ -339,7 +339,7 @@
 /* Launch at login */
 
 "bradipo is in the menu bar" = "bradipo on valikkorivillä";
-"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac." = "Osoita laiskiaista, niin voit keskeyttää muistutukset, pitää tauon tai avata asetukset. Avaa bradipo sisäänkirjauduttaessa, niin muistutukset jatkuvat myös Macin uudelleenkäynnistyksen jälkeen.";
+"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac. You can change this in Settings." = "Osoita laiskiaista, niin voit keskeyttää muistutukset, pitää tauon tai avata asetukset. Avaa bradipo sisäänkirjauduttaessa, niin muistutukset jatkuvat myös Macin uudelleenkäynnistyksen jälkeen. Voit muuttaa tätä asetuksissa.";
 "Open at Login" = "Avaa sisäänkirjauduttaessa";
 "Not Now" = "Ei nyt";
 "Couldn’t change Launch at Login" = "Avaamista sisäänkirjauduttaessa ei voitu muuttaa";

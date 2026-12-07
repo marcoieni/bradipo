@@ -339,7 +339,7 @@
 /* Launch at login */
 
 "bradipo is in the menu bar" = "bradipo 在選單列中";
-"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac." = "按一下樹懶即可暫停提醒、開始休息或打開設定。登入時開啟 bradipo，重新啟動 Mac 後也能繼續收到提醒。";
+"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac. You can change this in Settings." = "按一下樹懶即可暫停提醒、開始休息或打開設定。登入時開啟 bradipo，重新啟動 Mac 後也能繼續收到提醒。你可以在設定中更改此項目。";
 "Open at Login" = "登入時開啟";
 "Not Now" = "現在不要";
 "Couldn’t change Launch at Login" = "無法更改「登入時開啟」設定";

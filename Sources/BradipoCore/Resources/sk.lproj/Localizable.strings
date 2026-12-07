@@ -339,7 +339,7 @@
 /* Launch at login */
 
 "bradipo is in the menu bar" = "bradipo je v lište";
-"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac." = "Kliknutím na leňocha pozastavíte pripomienky, začnete prestávku alebo otvoríte nastavenia. Spúšťajte bradipo pri prihlásení, aby pripomienky pokračovali aj po reštarte Macu.";
+"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac. You can change this in Settings." = "Kliknutím na leňocha pozastavíte pripomienky, začnete prestávku alebo otvoríte nastavenia. Spúšťajte bradipo pri prihlásení, aby pripomienky pokračovali aj po reštarte Macu. Môžete to zmeniť v nastaveniach.";
 "Open at Login" = "Spustiť pri prihlásení";
 "Not Now" = "Teraz nie";
 "Couldn’t change Launch at Login" = "Spúšťanie pri prihlásení sa nepodarilo zmeniť";
