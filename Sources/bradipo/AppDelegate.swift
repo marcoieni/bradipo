@@ -690,7 +690,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard clock.phase == phase, clock.pauseReason == nil else { return }
         // As for − and + beside it, the button, its shortcut or a link says nothing of what it did, so VoiceOver reads
         // the new time.
-        announce(clock.spokenRemainingTime())
+        NSApp.announce(clock.spokenRemainingTime())
     }
 
     /// VoiceOver can press the restart button of a banner that's gone, which mustn't restart work or end a pause.
