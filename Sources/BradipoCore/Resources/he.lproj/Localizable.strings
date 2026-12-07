@@ -260,6 +260,11 @@
 "Today" = "היום";
 "Yesterday" = "אתמול";
 "No breaks" = "אין הפסקות";
+"Ran their full length" = "נמשכו עד תומן";
+"Stopped" = "הסתיימו ידנית";
+"Snoozed" = "נדחו";
+"Ended by time away" = "הסתיימו עקב היעדרות";
+"Long breaks counted from time away" = "הפסקות ארוכות שנספרו מהיעדרות";
 "Clear History" = "ניקוי ההיסטוריה";
 "Turn off the history and clear it?" = "לכבות את ההיסטוריה ולנקות אותה?";
 "Clear all history?" = "לנקות את כל ההיסטוריה?";

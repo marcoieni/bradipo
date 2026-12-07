@@ -260,6 +260,11 @@
 "Today" = "今天";
 "Yesterday" = "昨天";
 "No breaks" = "無記錄";
+"Ran their full length" = "自然結束";
+"Stopped" = "手動結束";
+"Snoozed" = "延後";
+"Ended by time away" = "因離開電腦而結束";
+"Long breaks counted from time away" = "離開時間算作長休息";
 "Clear History" = "清除歷史記錄";
 "Turn off the history and clear it?" = "要關閉並清除歷史記錄嗎？";
 "Clear all history?" = "要清除所有歷史記錄嗎？";

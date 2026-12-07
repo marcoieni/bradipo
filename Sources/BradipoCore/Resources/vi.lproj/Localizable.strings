@@ -260,6 +260,11 @@
 "Today" = "Hôm nay";
 "Yesterday" = "Hôm qua";
 "No breaks" = "Không có lần nghỉ nào";
+"Ran their full length" = "Kéo dài hết thời lượng";
+"Stopped" = "Do bạn kết thúc sớm";
+"Snoozed" = "Hoãn";
+"Ended by time away" = "Kết thúc do rời máy";
+"Long breaks counted from time away" = "Nghỉ dài được tính từ thời gian rời máy";
 "Clear History" = "Xóa lịch sử";
 "Turn off the history and clear it?" = "Tắt và xóa lịch sử?";
 "Clear all history?" = "Xóa toàn bộ lịch sử?";

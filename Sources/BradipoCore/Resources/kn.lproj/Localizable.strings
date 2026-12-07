@@ -260,6 +260,11 @@
 "Today" = "ಇಂದು";
 "Yesterday" = "ನಿನ್ನೆ";
 "No breaks" = "ವಿರಾಮಗಳಿಲ್ಲ";
+"Ran their full length" = "ಪೂರ್ಣ ಅವಧಿಯವರೆಗೆ ನಡೆದವು";
+"Stopped" = "ಸಮಯಕ್ಕೆ ಮುನ್ನ ಮುಗಿಸಲಾಯಿತು";
+"Snoozed" = "ಮುಂದೂಡಲಾಯಿತು";
+"Ended by time away" = "Macನಿಂದ ದೂರ ಇದ್ದುದರಿಂದ ಮುಗಿದವು";
+"Long breaks counted from time away" = "ದೂರ ಇದ್ದ ಸಮಯದಿಂದ ಎಣಿಸಿದ ದೀರ್ಘ ವಿರಾಮಗಳು";
 "Clear History" = "ಇತಿಹಾಸ ತೆರವುಗೊಳಿಸಿ";
 "Turn off the history and clear it?" = "ಇತಿಹಾಸವನ್ನು ಆಫ್ ಮಾಡಿ ತೆರವುಗೊಳಿಸಬೇಕೇ?";
 "Clear all history?" = "ಸಂಪೂರ್ಣ ಇತಿಹಾಸವನ್ನು ತೆರವುಗೊಳಿಸಬೇಕೇ?";

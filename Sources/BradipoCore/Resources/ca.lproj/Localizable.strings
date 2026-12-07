@@ -260,6 +260,11 @@
 "Today" = "Avui";
 "Yesterday" = "Ahir";
 "No breaks" = "Cap pausa";
+"Ran their full length" = "De durada completa";
+"Stopped" = "Acabades abans d’hora";
+"Snoozed" = "Ajornades";
+"Ended by time away" = "Acabades per absència";
+"Long breaks counted from time away" = "Absències comptades com a pausa llarga";
 "Clear History" = "Esborra l’historial";
 "Turn off the history and clear it?" = "Vols desactivar i esborrar l’historial?";
 "Clear all history?" = "Vols esborrar tot l’historial?";

@@ -260,6 +260,11 @@
 "Today" = "Bugün";
 "Yesterday" = "Dün";
 "No breaks" = "Mola yok";
+"Ran their full length" = "Sonuna kadar sürdü";
+"Stopped" = "Erken bitirildi";
+"Snoozed" = "Ertelendi";
+"Ended by time away" = "Siz uzaktayken bitti";
+"Long breaks counted from time away" = "Uzak kalmanız uzun mola sayıldı";
 "Clear History" = "Geçmişi temizle";
 "Turn off the history and clear it?" = "Geçmiş kapatılıp temizlensin mi?";
 "Clear all history?" = "Tüm geçmiş temizlensin mi?";

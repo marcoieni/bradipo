@@ -260,6 +260,11 @@
 "Today" = "இன்று";
 "Yesterday" = "நேற்று";
 "No breaks" = "இடைவேளைகள் இல்லை";
+"Ran their full length" = "முழு நேரமும் நீடித்தன";
+"Stopped" = "முன்கூட்டியே முடிக்கப்பட்டன";
+"Snoozed" = "ஒத்திவைக்கப்பட்டன";
+"Ended by time away" = "நீங்கள் விலகியிருந்ததால் முடிந்தன";
+"Long breaks counted from time away" = "நீங்கள் விலகியிருந்த நேரத்திலிருந்து கணக்கிடப்பட்ட நீண்ட இடைவேளைகள்";
 "Clear History" = "வரலாற்றை அழி";
 "Turn off the history and clear it?" = "வரலாற்றை அணைத்து, அதை அழிக்கவா?";
 "Clear all history?" = "எல்லா வரலாற்றையும் அழிக்கவா?";

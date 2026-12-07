@@ -260,6 +260,11 @@
 "Today" = "Ngayong araw";
 "Yesterday" = "Kahapon";
 "No breaks" = "Walang naitalang pahinga";
+"Ran their full length" = "Tumagal nang buong oras";
+"Stopped" = "Tinapos mo nang maaga";
+"Snoozed" = "Ipinagpaliban";
+"Ended by time away" = "Natapos dahil lumayo ka sa Mac";
+"Long breaks counted from time away" = "Mahabang pahinga na ibinilang mula sa paglayo mo sa Mac";
 "Clear History" = "Burahin ang kasaysayan";
 "Turn off the history and clear it?" = "I-off at burahin ang kasaysayan?";
 "Clear all history?" = "Burahin ang buong kasaysayan?";

@@ -260,6 +260,11 @@
 "Today" = "Dzisiaj";
 "Yesterday" = "Wczoraj";
 "No breaks" = "Brak przerw";
+"Ran their full length" = "Trwały cały ustawiony czas";
+"Stopped" = "Zakończone przed czasem";
+"Snoozed" = "Odłożone";
+"Ended by time away" = "Skończyły się podczas nieobecności";
+"Long breaks counted from time away" = "Długie przerwy liczone z nieobecności";
 "Clear History" = "Wyczyść historię";
 "Turn off the history and clear it?" = "Wyłączyć i wyczyścić historię?";
 "Clear all history?" = "Wyczyścić całą historię?";

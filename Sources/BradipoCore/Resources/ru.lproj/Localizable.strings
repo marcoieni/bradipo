@@ -260,6 +260,11 @@
 "Today" = "Сегодня";
 "Yesterday" = "Вчера";
 "No breaks" = "Нет перерывов";
+"Ran their full length" = "Продлились до конца";
+"Stopped" = "Закончены досрочно";
+"Snoozed" = "Отложены";
+"Ended by time away" = "Закончились, пока вас не было";
+"Long breaks counted from time away" = "Длинные перерывы, засчитанные за время отсутствия";
 "Clear History" = "Очистить историю";
 "Turn off the history and clear it?" = "Выключить историю и очистить её?";
 "Clear all history?" = "Очистить всю историю?";

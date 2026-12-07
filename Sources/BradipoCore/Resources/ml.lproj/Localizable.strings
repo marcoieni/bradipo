@@ -260,6 +260,11 @@
 "Today" = "ഇന്ന്";
 "Yesterday" = "ഇന്നലെ";
 "No breaks" = "ഇടവേളകളില്ല";
+"Ran their full length" = "മുഴുവൻ ദൈർഘ്യവും നീണ്ടുനിന്നു";
+"Stopped" = "നേരത്തേ അവസാനിപ്പിച്ചു";
+"Snoozed" = "മാറ്റിവച്ചു";
+"Ended by time away" = "Mac-ൽ നിന്ന് അകന്നതുകൊണ്ട് അവസാനിച്ചു";
+"Long breaks counted from time away" = "അകന്നിരുന്ന സമയത്തിൽ നിന്ന് കണക്കാക്കിയ നീണ്ട ഇടവേളകൾ";
 "Clear History" = "ചരിത്രം മായ്ക്കുക";
 "Turn off the history and clear it?" = "ചരിത്രം ഓഫാക്കി മായ്ക്കണോ?";
 "Clear all history?" = "മുഴുവൻ ചരിത്രവും മായ്ക്കണോ?";

@@ -260,6 +260,11 @@
 "Today" = "آج";
 "Yesterday" = "کل";
 "No breaks" = "کوئی وقفہ نہیں";
+"Ran their full length" = "پوری مدت تک چلے";
+"Stopped" = "وقت سے پہلے ختم کیے گئے";
+"Snoozed" = "ملتوی کیے گئے";
+"Ended by time away" = "دور رہنے کی وجہ سے ختم ہوئے";
+"Long breaks counted from time away" = "دور رہنے سے شمار ہونے والے طویل وقفے";
 "Clear History" = "ہسٹری صاف کریں";
 "Turn off the history and clear it?" = "کیا ہسٹری بند کر کے صاف کرنی ہے؟";
 "Clear all history?" = "کیا ساری ہسٹری صاف کرنی ہے؟";

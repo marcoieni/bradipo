@@ -260,6 +260,11 @@
 "Today" = "ఈరోజు";
 "Yesterday" = "నిన్న";
 "No breaks" = "విరామాలు లేవు";
+"Ran their full length" = "పూర్తి వ్యవధి సాగాయి";
+"Stopped" = "మీరు ముందుగానే ముగించారు";
+"Snoozed" = "వాయిదా పడ్డాయి";
+"Ended by time away" = "Macకి దూరంగా ఉన్నందున ముగిశాయి";
+"Long breaks counted from time away" = "దూరంగా ఉన్న సమయం నుండి లెక్కించిన సుదీర్ఘ విరామాలు";
 "Clear History" = "చరిత్రను క్లియర్ చేయి";
 "Turn off the history and clear it?" = "చరిత్రను ఆఫ్ చేసి, క్లియర్ చేయాలా?";
 "Clear all history?" = "మొత్తం చరిత్రను క్లియర్ చేయాలా?";

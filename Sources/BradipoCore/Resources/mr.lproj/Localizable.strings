@@ -260,6 +260,11 @@
 "Today" = "आज";
 "Yesterday" = "काल";
 "No breaks" = "विश्रांती नाहीत";
+"Ran their full length" = "पूर्ण कालावधी चाललेल्या";
+"Stopped" = "तुम्ही लवकर संपवलेल्या";
+"Snoozed" = "पुढे ढकललेल्या";
+"Ended by time away" = "दूर असल्यामुळे संपलेल्या";
+"Long breaks counted from time away" = "दूर असल्यामुळे धरलेल्या मोठ्या विश्रांती";
 "Clear History" = "इतिहास साफ करा";
 "Turn off the history and clear it?" = "इतिहास बंद करून साफ करायचा आहे का?";
 "Clear all history?" = "संपूर्ण इतिहास साफ करायचा आहे का?";
