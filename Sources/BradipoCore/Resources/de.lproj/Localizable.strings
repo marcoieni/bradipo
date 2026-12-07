@@ -38,10 +38,6 @@
 "Long break next" = "Als Nächstes folgt eine lange Pause";
 "Snooze Short Break" = "Kurze Pause verschieben";
 "Snooze Long Break" = "Lange Pause verschieben";
-"Back in %@" = "Weiter in %@";
-"Waits for working hours" = "Wartet auf die Arbeitszeit";
-"Snooze Short Break For" = "Kurze Pause verschieben um";
-"Snooze Long Break For" = "Lange Pause verschieben um";
 "Restart Timer" = "Timer neu starten";
 "Add a minute" = "Eine Minute hinzufügen";
 "Remove a minute" = "Eine Minute abziehen";

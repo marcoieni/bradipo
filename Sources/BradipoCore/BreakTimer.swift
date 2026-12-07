@@ -112,9 +112,8 @@ public struct BreakTimer: Sendable {
         guard let snoozeLength else { return [] }
         return Set(Self.snoozePresets.filter { $0 <= workDuration } + [snoozeLength]).sorted()
     }
-    /// Whether there's a choice of snooze lengths: one besides `snoozeLength`, for the arrow on the banner's snooze
-    /// button and the item below the menu's snooze action to offer. A work interval shorter than every other preset
-    /// leaves none.
+    /// Whether there's a choice of snooze lengths: one besides `snoozeLength`, for the arrows beside the snooze buttons
+    /// on the banner and in the menu to offer. A work interval shorter than every other preset leaves none.
     public var hasSnoozeChoice: Bool { snoozeChoices.count > 1 }
     /// Whether the work countdown is running down to a break of the kind that was snoozed, which is next. A countdown
     /// that starts over, as after time away, ends the snooze, and so does a break that starts.

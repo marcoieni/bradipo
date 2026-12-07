@@ -53,14 +53,9 @@
 "Stop Long Break" = "Stop Long Break";
 /* Under the break action, during the last short break of a cycle. */
 "Long break next" = "Long break next";
+/* VoiceOver's name for the menu's snooze button, which takes the pause button's place during a break. */
 "Snooze Short Break" = "Snooze Short Break";
 "Snooze Long Break" = "Snooze Long Break";
-/* Under the snooze action: when the break comes back, such as "2 min". */
-"Back in %@" = "Back in %@";
-"Waits for working hours" = "Waits for working hours";
-/* An item whose submenu lists lengths, such as "2 min", to snooze the break for. */
-"Snooze Short Break For" = "Snooze Short Break For";
-"Snooze Long Break For" = "Snooze Long Break For";
 "Restart Timer" = "Restart Timer";
 /* The − and + buttons, in the menu and on the banner, that add a minute to the countdown or take one from it. */
 "Add a minute" = "Add a minute";
@@ -89,11 +84,12 @@
 
 "Break reminder" = "Break reminder";
 "Drag an edge or corner to resize. Drag the center to move." = "Drag an edge or corner to resize. Drag the center to move.";
-/* The button that snoozes the break for a length, such as "2 min". */
+/* The banner's button that snoozes the break for a length, such as "2 min", and the tooltip of the menu's. */
 "Snooze %@" = "Snooze %@";
 /* The button that snoozes the break outside working hours, until they begin. */
 "Snooze" = "Snooze";
 "Stop" = "Stop";
+/* The arrow beside the snooze button, on the banner and in the menu, that lists other lengths. */
 "Snooze for another length" = "Snooze for another length";
 /* Above the lengths in the menu of the snooze button's arrow. */
 "Snooze for" = "Snooze for";
@@ -103,6 +99,7 @@
 /* VoiceOver's name for the banner's Snooze button, and for its actions that snooze for other lengths, with a length
    such as "2 minutes". */
 "Snooze for %@" = "Snooze for %@";
+/* The same name outside working hours, which is also the tooltip of the menu's snooze button then. */
 "Snooze until working hours" = "Snooze until working hours";
 
 

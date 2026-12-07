@@ -38,10 +38,6 @@
 "Long break next" = "Следующий перерыв будет длинным";
 "Snooze Short Break" = "Отложить короткий перерыв";
 "Snooze Long Break" = "Отложить длинный перерыв";
-"Back in %@" = "Через %@";
-"Waits for working hours" = "Ожидание начала рабочего времени";
-"Snooze Short Break For" = "Отложить короткий перерыв на";
-"Snooze Long Break For" = "Отложить длинный перерыв на";
 "Restart Timer" = "Перезапустить таймер";
 "Add a minute" = "Добавить минуту";
 "Remove a minute" = "Убавить минуту";

@@ -1,7 +1,7 @@
 import Foundation
 
 /// The words that go with the countdown in the menu bar, for the state of its timer: the countdown's tooltip and what
-/// VoiceOver reads for it, and, in its menu, the break actions, the snooze actions and the timer's status.
+/// VoiceOver reads for it, and, in its menu, the break actions, the snooze button and the timer's status.
 public struct StatusText: Sendable {
     /// What the timer is counting down to, or what holds it. The menu shows this during a break, snooze or hold.
     public let statusLine: String
@@ -19,9 +19,8 @@ public struct StatusText: Sendable {
     /// menu is bradipo's.
     ///
     /// It keeps the timer's status also while the line under the countdown shows it. That line is a section header,
-    /// which the keyboard skips as it moves through the menu. During a hold or a snooze the keyboard stops at the
-    /// countdown, the one place it can learn why, and during a break, when the countdown is greyed out and skipped
-    /// too, whatever does read the countdown still hears which break is running.
+    /// which the keyboard skips as it moves through the menu. During a hold, a snooze or a break the keyboard stops at
+    /// the countdown, the one place it can learn why the countdown is held or which break is running.
     public let menuAccessibilityLabel: String
     /// "Take a Short Break" or "Take a Long Break", whichever is next, or "Stop Short Break" or "Stop Long Break"
     /// during one.
@@ -41,15 +40,12 @@ public struct StatusText: Sendable {
     /// front that keeps it from starting one, as for `breakActionSubtitle`, or nil. The break action above it already
     /// counts the short breaks until the long one.
     public let longBreakActionSubtitle: String?
-    /// "Snooze Short Break" or "Snooze Long Break", for the item that snoozes the break that's running. The menu shows
-    /// it only during a break.
+    /// "Snooze Short Break" or "Snooze Long Break", the name that VoiceOver and Voice Control know the button beside
+    /// the countdown by during a break, when it snoozes the break that's running.
     public let snoozeActionTitle: String
-    /// When a break of the kind that's snoozed comes, such as "Back in 2 min". Outside working hours it waits for
-    /// them, which the subtitle says instead.
-    public let snoozeActionSubtitle: String
-    /// "Snooze Short Break For" or "Snooze Long Break For", for the item whose submenu lists the lengths to snooze the
-    /// break that's running for. The menu shows it only during a break, and only while there's a choice of lengths.
-    public let snoozeChoicesTitle: String
+    /// What that button's tooltip says it does, in the words of the banner's snooze button: "Snooze 2 min", or,
+    /// outside working hours, when a snoozed break waits for them, "Snooze until working hours".
+    public let snoozeActionHelp: String
 
     /// - Parameters:
     ///   - meetingCause: What made the last sample a meeting, which the text names while a meeting holds a due break or
@@ -103,10 +99,9 @@ public struct StatusText: Sendable {
         breakActionSubtitle = actionHold ?? Self.breakActionSubtitle(for: timer, locale: locale)
         longBreakActionSubtitle = actionHold
         snoozeActionTitle = forKind("Snooze Short Break", "Snooze Long Break")
-        snoozeActionSubtitle = timer.snoozeLength.map {
-            String(bradipo: "Back in \(DurationDraft.title(Int($0), in: locale))", locale: locale)
-        } ?? String(bradipo: "Waits for working hours", locale: locale)
-        snoozeChoicesTitle = forKind("Snooze Short Break For", "Snooze Long Break For")
+        snoozeActionHelp = timer.snoozeLength.map {
+            String(bradipo: "Snooze \(DurationDraft.title(Int($0), in: locale))", locale: locale)
+        } ?? String(bradipo: "Snooze until working hours", locale: locale)
     }
 
     /// What a meeting or an app in front that holds breaks is doing, such as "Discord is using the mic", "Mic in use",

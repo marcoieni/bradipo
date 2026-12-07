@@ -52,14 +52,9 @@
 "Stop Long Break" = "Interrompi pausa lunga";
 /* Under the break action, during the last short break of a cycle. */
 "Long break next" = "Poi la pausa lunga";
+/* VoiceOver's name for the menu's snooze button, which takes the pause button's place during a break. */
 "Snooze Short Break" = "Posticipa pausa breve";
 "Snooze Long Break" = "Posticipa pausa lunga";
-/* Under the snooze action: when the break comes back, such as "2 min". */
-"Back in %@" = "Torna tra %@";
-"Waits for working hours" = "Attende l’orario di lavoro";
-/* An item whose submenu lists lengths, such as "2 min", to snooze the break for. */
-"Snooze Short Break For" = "Posticipa pausa breve di";
-"Snooze Long Break For" = "Posticipa pausa lunga di";
 "Restart Timer" = "Riavvia timer";
 /* The − and + buttons, in the menu and on the banner, that add a minute to the countdown or take one from it. */
 "Add a minute" = "Aggiungi un minuto";
@@ -88,11 +83,12 @@
 
 "Break reminder" = "Promemoria della pausa";
 "Drag an edge or corner to resize. Drag the center to move." = "Trascina un bordo o un angolo per ridimensionare. Trascina il centro per spostare.";
-/* The button that snoozes the break for a length, such as "2 min". */
+/* The banner's button that snoozes the break for a length, such as "2 min", and the tooltip of the menu's. */
 "Snooze %@" = "Posticipa di %@";
 /* The button that snoozes the break outside working hours, until they begin. */
 "Snooze" = "Posticipa";
 "Stop" = "Interrompi";
+/* The arrow beside the snooze button, on the banner and in the menu, that lists other lengths. */
 "Snooze for another length" = "Scegli di quanto posticipare";
 /* Above the lengths in the menu of the snooze button's arrow. */
 "Snooze for" = "Posticipa di";
@@ -102,6 +98,7 @@
 /* VoiceOver's name for the banner's Snooze button, and for its actions that snooze for other lengths, with a length
    such as "2 minutes". */
 "Snooze for %@" = "Posticipa di %@";
+/* The same name outside working hours, which is also the tooltip of the menu's snooze button then. */
 "Snooze until working hours" = "Posticipa fino all’orario di lavoro";
 
 

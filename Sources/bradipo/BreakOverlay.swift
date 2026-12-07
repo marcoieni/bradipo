@@ -201,7 +201,6 @@ final class BreakOverlay: NSObject {
               let button = card.snoozeButtonOnScreen, let placement = card.placement
         else { return }
         let menu = NSMenu()
-        menu.addItem(.sectionHeader(title: String(bradipo: "Snooze for")))
         menu.addSnoozeLengths(of: timer, action: #selector(snooze(for:)), target: self)
         let top = placement.menuTop(by: button, menuHeight: menu.size.height)
         snoozeMenu = menu

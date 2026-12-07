@@ -38,10 +38,6 @@
 "Long break next" = "ครั้งถัดไปเป็นการพักยาว";
 "Snooze Short Break" = "เลื่อนการพักสั้น";
 "Snooze Long Break" = "เลื่อนการพักยาว";
-"Back in %@" = "กลับมาในอีก %@";
-"Waits for working hours" = "รอจนถึงเวลาทำงาน";
-"Snooze Short Break For" = "เลื่อนการพักสั้นเป็นเวลา";
-"Snooze Long Break For" = "เลื่อนการพักยาวเป็นเวลา";
 "Restart Timer" = "เริ่มตัวจับเวลาใหม่";
 "Add a minute" = "เพิ่มหนึ่งนาที";
 "Remove a minute" = "ลดหนึ่งนาที";

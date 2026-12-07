@@ -2,7 +2,7 @@
 
 Other apps can run the actions in bradipo's menu by opening a `bradipo://` link. That way you can give them keyboard shortcuts in Raycast or Shortcuts, or run them from a script. If bradipo isn't running, the link opens it first.
 
-With the menu open, press **⌘P** to pause or resume reminders, **⌘R** to restart the timer, and **⌘-** or **⌘+** to take a minute from the countdown or add one. Click the down chevron beside the pause or play button to choose or change when a pause ends. With the keyboard, highlight the countdown row and open its submenu with the Right Arrow (Left Arrow in a right-to-left interface).
+With the menu open, press **⌘P** to pause or resume reminders, **⌘R** to restart the timer, and **⌘-** or **⌘+** to take a minute from the countdown or add one. Click the down chevron beside the pause or play button to choose or change when a pause ends. During a break, a snooze button takes the pause button's place, so **⌘P** snoozes the break, and the chevron lists other lengths to snooze it for. With the keyboard, highlight the countdown row and open its submenu with the Right Arrow (Left Arrow in a right-to-left interface).
 
 | Link | Menu action |
 | --- | --- |
@@ -14,7 +14,7 @@ With the menu open, press **⌘P** to pause or resume reminders, **⌘R** to res
 | `bradipo://take-break` | **Take a Short Break** or **Take a Long Break**, whichever is next |
 | `bradipo://take-long-break` | **Take a Long Break** |
 | `bradipo://stop-break` | **Stop Short Break** or **Stop Long Break** |
-| `bradipo://snooze-break` | **Snooze Short Break** or **Snooze Long Break** |
+| `bradipo://snooze-break` | The snooze button, which takes the pause button's place during a break |
 | `bradipo://restart-timer` | The restart button |
 | `bradipo://remove-time` | The minus button |
 | `bradipo://remove-time?minutes=5` | The minus button, for 1 to 99 minutes at once |

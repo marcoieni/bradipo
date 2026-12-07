@@ -601,39 +601,28 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
     #expect(text(timer).snoozeActionTitle == "Snooze Long Break")
 }
 
-@Test func duringAShortBreakTheSnoozeLengthsAreForIt() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
-    timer.startBreak(at: 0, activity: .active)
-    #expect(text(timer).snoozeChoicesTitle == "Snooze Short Break For")
-}
-
-@Test func duringALongBreakTheSnoozeLengthsAreForIt() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
-    timer.startBreak(.long, at: 0, activity: .active)
-    #expect(text(timer).snoozeChoicesTitle == "Snooze Long Break For")
-}
-
-@Test func theSnoozeActionSaysWhenTheBreakComes() {
+@Test func theSnoozeButtonSaysHowLongItSnoozesTheBreakFor() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60,
                            now: 0)
     timer.startBreak(at: 0, activity: .active)
-    #expect(text(timer).snoozeActionSubtitle == "Back in 2 min")
+    // As the banner's snooze button says.
+    #expect(text(timer).snoozeActionHelp == "Snooze 2 min")
 }
 
-@Test func theSnoozeActionSaysTheBreakComesNoLaterThanTheWorkInterval() {
+@Test func theSnoozeButtonSaysASnoozeLastsNoLongerThanTheWorkInterval() {
     // A snooze lasts no longer than the work interval, so a 10-minute snooze of a 5-minute interval lasts 5 minutes.
     var timer = BreakTimer(workDuration: 5 * 60, breakDuration: 20, snoozeDuration: 10 * 60,
                            now: 0)
     timer.startBreak(at: 0, activity: .active)
-    #expect(text(timer).snoozeActionSubtitle == "Back in 5 min")
+    #expect(text(timer).snoozeActionHelp == "Snooze 5 min")
 }
 
-@Test func outsideWorkingHoursTheSnoozeActionSaysTheBreakWaitsForThem() {
+@Test func outsideWorkingHoursTheSnoozeButtonSaysTheBreakWaitsForThem() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.startBreak(at: 0, activity: .active)
     // Working hours end during the break, so a snoozed break would come only a full work interval after they begin.
     timer.tick(at: 5, activity: .active, withinWorkingHours: false)
-    #expect(text(timer).snoozeActionSubtitle == "Waits for working hours")
+    #expect(text(timer).snoozeActionHelp == "Snooze until working hours")
 }
 
 private let italian = Locale(identifier: "it_IT")
@@ -697,7 +686,7 @@ private func italianText(_ timer: BreakTimer, meeting: MeetingCause? = nil,
     timer.startBreak(at: 0, activity: .active)
     #expect(italianText(timer).breakActionTitle == "Interrompi pausa breve")
     #expect(italianText(timer).snoozeActionTitle == "Posticipa pausa breve")
-    #expect(italianText(timer).snoozeActionSubtitle == "Torna tra 2 min")
+    #expect(italianText(timer).snoozeActionHelp == "Posticipa di 2 min")
     timer.endBreak(at: 5)
     #expect(italianText(timer).breakActionSubtitle == "1 pausa breve prima della pausa lunga")
 }

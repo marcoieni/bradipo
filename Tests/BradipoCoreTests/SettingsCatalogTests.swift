@@ -60,7 +60,7 @@ private let english = Locale(identifier: "en")
 
 @Test func theSnoozeRowSaysTheLongestASnoozeLastsWhileTheWorkIntervalIsShorter() {
     // The pop-up shows the 10 minutes set, but no snooze lasts longer than the 5 of the work interval: the banner's
-    // button and the menu's "Back in 5 min" say so during a break. The shorter lengths they offer last as they say.
+    // button and the tooltip of the menu's say so during a break. The shorter lengths they offer last as they say.
     #expect(Setting.snoozeLengthNote(snoozeDuration: 600, workDuration: 300, in: english)
         == "The work interval is shorter, so a snooze lasts at most 5 min.")
 }
