@@ -105,7 +105,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         // Custom as for the other lengths, and what someone who wants breaks more or less often calls the time from one
         // break to the next. A keyword matches anywhere in it, so none says "long" or "length", which would list the
         // work interval for "long break frequency" or "break length". "Break frequency" is a whole keyword here and
-        // only part of one of the long breaks' frequency, so a search for it opens the work interval first.
+        // only part of one of the long breaks' frequency, so a search for it opens the work interval first. Where the
+        // singular for a break isn't inside the plural, as Italian "pausa" isn't in "pause", one of them has the
+        // singular, so that a search with it doesn't find only the long breaks' frequency.
         case .workInterval: ["Custom", "Break interval", "Break frequency", "Time between breaks", "How often"]
         // Custom, and what someone who wants longer or shorter breaks calls how long one lasts. "Time between breaks"
         // has both its words, but the lengths have it as a whole keyword, so "break time" opens them first.

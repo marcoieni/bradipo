@@ -260,7 +260,7 @@
 
 "Break interval" = "Интервал между почивките";
 "Break frequency" = "Честота на почивките";
-"Time between breaks" = "Време между почивките";
+"Time between breaks" = "Време от една почивка до друга";
 "How often" = "Колко често";
 "Break time" = "Време за почивка";
 "Long break after" = "Дълга почивка след";

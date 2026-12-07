@@ -812,6 +812,14 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(settings("frequenza della pausa lunga") == [.longBreakFrequency])
 }
 
+@Test func aRomanianSearchWithTheSingularForABreakFindsTheWorkIntervalFirst() {
+    // The singular "pauză" isn't inside the plural "pauze", and the long breaks' frequency has it in "Pauză lungă
+    // după". The work interval has it in "Timp între o pauză și alta", so it's listed too, and first, as in the
+    // sidebar.
+    let found = SettingsSearch.results(for: "frecvență pauză", in: Locale(identifier: "ro"))
+    #expect(found.settings.map(\.place.setting) == [.workInterval, .longBreakFrequency])
+}
+
 @Test func aTurkishSearchMatchesTheUppercaseOfDotlessI() throws {
     let turkish = Locale(identifier: "tr_TR")
     // The uppercase of the dotless ı in “Çalışma” is I. Folding case in English would miss this section.
