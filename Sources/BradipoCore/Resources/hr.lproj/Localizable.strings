@@ -338,5 +338,9 @@
 
 /* Launch at login */
 
+"bradipo is in the menu bar" = "bradipo je u traci s izbornicima";
+"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac." = "Kliknite ljenjivca da biste pauzirali podsjetnike, uzeli stanku ili otvorili postavke. Otvarajte bradipo pri prijavi kako bi podsjetnici stizali i nakon ponovnog pokretanja Maca.";
+"Open at Login" = "Otvori pri prijavi";
+"Not Now" = "Ne sada";
 "Couldn’t change Launch at Login" = "Nije moguće promijeniti otvaranje pri prijavi";
 "Open Login Items…" = "Otvori stavke prijave…";

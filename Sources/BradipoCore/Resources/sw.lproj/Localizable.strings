@@ -338,5 +338,9 @@
 
 /* Launch at login */
 
+"bradipo is in the menu bar" = "bradipo iko kwenye upau wa menyu";
+"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac." = "Bofya ikoni ya sloth ili usitishe vikumbusho, upumzike au ufungue Mipangilio. Fungua bradipo unapoingia ili vikumbusho viendelee kuja hata baada ya kuwasha upya Mac yako.";
+"Open at Login" = "Fungua unapoingia";
+"Not Now" = "Si sasa";
 "Couldn’t change Launch at Login" = "Imeshindikana kubadili mpangilio wa kufungua unapoingia";
 "Open Login Items…" = "Fungua vipengee vya kuingia…";

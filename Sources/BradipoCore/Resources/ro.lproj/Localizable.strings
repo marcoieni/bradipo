@@ -338,5 +338,9 @@
 
 /* Launch at login */
 
+"bradipo is in the menu bar" = "bradipo se află în bara de meniu";
+"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac." = "Fă clic pe leneș pentru a suspenda mementourile, a lua o pauză sau a deschide configurările. Deschide bradipo la inițierea sesiunii, ca mementourile să continue și după ce repornești Mac-ul.";
+"Open at Login" = "Deschide la inițierea sesiunii";
+"Not Now" = "Nu acum";
 "Couldn’t change Launch at Login" = "Nu s-a putut modifica deschiderea la inițierea sesiunii";
 "Open Login Items…" = "Deschide articolele de login…";

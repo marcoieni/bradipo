@@ -338,5 +338,9 @@
 
 /* Launch at login */
 
+"bradipo is in the menu bar" = "اکنون bradipo در نوار منو است";
+"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac." = "برای توقف یادآورها، شروع استراحت یا باز کردن تنظیمات، روی نماد تنبل کلیک کنید. bradipo را هنگام ورود اجرا کنید تا یادآورها پس از راه‌اندازی دوبارهٔ مک هم ادامه پیدا کنند.";
+"Open at Login" = "اجرا هنگام ورود";
+"Not Now" = "اکنون نه";
 "Couldn’t change Launch at Login" = "تغییر تنظیم اجرا هنگام ورود ممکن نشد";
 "Open Login Items…" = "باز کردن موارد ورود…";

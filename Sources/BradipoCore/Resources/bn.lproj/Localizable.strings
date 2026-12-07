@@ -338,5 +338,9 @@
 
 /* Launch at login */
 
+"bradipo is in the menu bar" = "bradipo মেনু বারে আছে";
+"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac." = "অনুস্মারক স্থগিত করতে, বিরতি নিতে বা সেটিংস খুলতে স্লথে ক্লিক করুন। Mac রিস্টার্ট করার পরেও অনুস্মারক পেতে লগইনের সময় bradipo চালু করুন।";
+"Open at Login" = "লগইনের সময় চালু করুন";
+"Not Now" = "এখন নয়";
 "Couldn’t change Launch at Login" = "লগইনের সময় চালু করার সেটিং বদলানো যায়নি";
 "Open Login Items…" = "লগইন আইটেম খুলুন…";

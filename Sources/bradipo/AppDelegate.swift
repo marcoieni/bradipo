@@ -66,6 +66,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var shownLook: StatusItemLook?
 
     private let defaults = UserDefaults.standard
+    /// The keys of what was saved for bradipo before this launch, which say whether it's the first (see
+    /// `FirstLaunch.asksToLaunchAtLogin`).
+    private let keysSavedBeforeLaunch: [String]
     private var deferBreaksDuringMeetings: Bool { defaults.bool(forKey: DefaultsKey.deferBreaksDuringMeetings) }
     private var cameraHoldsBreaks: Bool { defaults.bool(forKey: DefaultsKey.cameraHoldsBreaks) }
     /// Every sample goes through here, so that each one follows both meeting settings.
@@ -126,6 +129,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var continuousTime: TimeInterval { Double(clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)) / 1_000_000_000 }
 
     override init() {
+        keysSavedBeforeLaunch = defaults.persistentDomain(forName: kCFPreferencesCurrentApplication as String)
+            .map { Array($0.keys) } ?? []
         DefaultsKey.registerSettings(in: defaults)
         history = BreakHistoryStore(defaults: defaults)
         clock = BreakTimer(savedIn: defaults, now: BreakTimer.now)
@@ -232,6 +237,33 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         links.forEach(run)
         // A link during the peek brings bradipo to the front, as one does later. One that launches bradipo doesn't.
         if !links.isEmpty { returnKeyboard() }
+        // A link that came during the peek has an action that the question would get in the way of too.
+        if FirstLaunch.asksToLaunchAtLogin(savedKeys: keysSavedBeforeLaunch, launchedByLink: !links.isEmpty,
+                                           launchesAtLogin: login.isRegistered) {
+            // From the run loop, once the launch is done. A menu opened by the click that ended the peek closes first.
+            perform(#selector(askToLaunchAtLogin), with: nil, afterDelay: 0, inModes: [.default])
+        }
+    }
+
+    /// Says where bradipo is, which on a first launch is nowhere but a sloth in the menu bar, and offers to open it at
+    /// login as the switch in Settings does. A failure shows the same alert as the switch, and the switch shows what
+    /// was chosen.
+    @objc private func askToLaunchAtLogin() {
+        defaults.set(true, forKey: DefaultsKey.askedToLaunchAtLogin)
+        let alert = NSAlert()
+        alert.messageText = String(bradipo: "bradipo is in the menu bar")
+        alert.informativeText = String(bradipo: """
+            Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep \
+            reminders coming after you restart your Mac.
+            """)
+        alert.addButton(withTitle: String(bradipo: "Open at Login"))
+        // Escape answers only a button named Cancel by itself.
+        alert.addButton(withTitle: String(bradipo: "Not Now")).keyEquivalent = "\u{1b}"
+        NSApp.activate()
+        if alert.runModal() == .alertFirstButtonReturn { login.setEnabled(true) }
+        // The app that was in use gets the keyboard back, as after a link, unless System Settings opened to approve
+        // the login item and has it.
+        returnKeyboard()
     }
 
     /// Runs the commands of `bradipo://` links, which other apps open, such as a hotkey in Raycast or a shortcut.
