@@ -52,8 +52,9 @@ struct SettingsView: View {
                         }
                     }
                     // The arrow keys move the selection from the search field, which doesn't scroll the list. It
-                    // scrolls to the row selected, which after a link to a setting is the setting's section.
-                    .onChange(of: navigation.selection) {
+                    // follows the row selected, which after a link to a setting is the setting's section, so a search
+                    // that lists that setting afterwards moves the row while the selection stays the same.
+                    .onChange(of: navigation.selectedRow) {
                         if let row = navigation.selectedRow { list.scrollTo(row) }
                     }
                     // Tab into the list chooses the result that typing selected, and leaves the keyboard there.

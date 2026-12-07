@@ -76,7 +76,7 @@ public struct SettingsNavigation: Sendable {
         return true
     }
 
-    /// For Return, and for a click on the row that typing already selected: chooses the selection and says so,
+    /// For Return, and for the sidebar taking the keyboard: chooses the selection and says so,
     /// unless the sidebar doesn't list it, as after a search that found nothing, or after a link to a setting, which
     /// leaves the setting's section selected. Choosing that section instead would end the setting's mark in the form
     /// early.
