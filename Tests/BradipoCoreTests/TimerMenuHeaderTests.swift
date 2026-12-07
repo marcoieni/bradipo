@@ -56,6 +56,38 @@ import Testing
     }
 }
 
+/// The parts of `capsule` that show, in its own coordinates, from left to right: its outline, split at the hairline
+/// between two segments. They're read off its own drawing along its middle, at 1x, in the light appearance, without
+/// the buttons on it.
+@MainActor private func visibleSegments(of capsule: NSView) throws -> [Range<CGFloat>] {
+    let width = Int(capsule.bounds.width), height = Int(capsule.bounds.height)
+    let bitmap = try #require(NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: width, pixelsHigh: height,
+                                               bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                               colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0))
+    // Whatever the appearance the tests run in. A vibrant one would draw the outline opaque, with no hairline to find.
+    let aqua = try #require(NSAppearance(named: .aqua))
+    NSGraphicsContext.saveGraphicsState()
+    NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: bitmap)
+    aqua.performAsCurrentDrawingAppearance { capsule.draw(capsule.bounds) }
+    NSGraphicsContext.restoreGraphicsState()
+    let alphas = (0..<width).map { bitmap.colorAt(x: $0, y: height / 2)?.alphaComponent ?? 0 }
+    // A quarter of the way along is away from the ends and the hairline. In the light appearance, both the outline and
+    // the hairline are translucent, so the hairline, drawn over the outline, is more opaque than that.
+    let outline = alphas[width / 4]
+    var segments: [Range<CGFloat>] = []
+    var start: Int?
+    for (x, alpha) in (alphas + [0]).enumerated() {
+        // An antialiased column at an end counts if it's mostly covered.
+        let shows = alpha > outline / 2 && alpha <= outline
+        if shows, start == nil { start = x }
+        if !shows, let first = start {
+            segments.append(CGFloat(first)..<CGFloat(x))
+            start = nil
+        }
+    }
+    return segments
+}
+
 /// The 20-minute work interval that bradipo starts with, with a 5-minute snooze.
 private var working: BreakTimer { BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 5 * 60, now: 0) }
 
@@ -186,4 +218,30 @@ private var resting: BreakTimer {
     // would otherwise stay for as long as the menu is open, with lengths that only beep.
     runMenuTracking { header.submenu !== snoozeList }
     #expect(header.submenu === header.pauseDurations)
+}
+
+@MainActor @Test func eachButtonInTheRowSpansWhatShowsOfItsSegment() throws {
+    let header = header()
+    show(working, in: header)
+    try #require(header.view).layoutSubtreeIfNeeded()
+    let minus = try #require(button(named: "Remove a minute", in: header))
+    let plus = try #require(button(named: "Add a minute", in: header))
+    let minutes = try visibleSegments(of: #require(minus.superview))
+    // The outline is drawn a point inside the capsule's ends. A button that went on to the end would center its symbol
+    // half a point toward it, which pushes − and + apart. The segments go from left to right, and − is on the right
+    // in a right-to-left layout, so the buttons are put in that order too.
+    let buttons = [minus, plus].map { $0.frame.minX..<$0.frame.maxX }.sorted { $0.lowerBound < $1.lowerBound }
+    #expect(minutes == buttons)
+    // The same goes for the pause button and its chevron, whose capsule draws its own focus ring on that outline.
+    let pause = try #require(button(named: "Pause Reminders", in: header))
+    let chevron = try #require(button(named: "Pause duration", in: header))
+    let split = try visibleSegments(of: #require(pause.superview))
+    let halves = [pause, chevron].map { $0.frame.minX..<$0.frame.maxX }.sorted { $0.lowerBound < $1.lowerBound }
+    #expect(split == halves)
+    // A capsule with a single button is a circle around it.
+    let restart = try #require(button(named: "Restart Timer", in: header))
+    let capsule = try #require(restart.superview)
+    #expect(capsule.bounds.width == capsule.bounds.height)
+    let circle = try visibleSegments(of: capsule)
+    #expect(circle == [restart.frame.minX..<restart.frame.maxX])
 }
