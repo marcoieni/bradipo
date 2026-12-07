@@ -39,6 +39,12 @@ import Testing
     return list.items.filter { $0.action == #selector(MenuActions.snoozeForLength(_:)) }
 }
 
+/// The row's button that VoiceOver and Voice Control know by `name`, found through its cell, which the row lists.
+@MainActor private func button(named name: String, in header: TimerMenuHeader) -> NSButton? {
+    let cells = (header.accessibilityChildren() ?? []).compactMap { $0 as? NSButtonCell }
+    return cells.first { $0.accessibilityLabel() == name }?.controlView as? NSButton
+}
+
 /// Runs the run loop as AppKit runs it while the status menu is open, until `done` or for a second at most, for what
 /// the row does once AppKit is done with a list.
 @MainActor private func runMenuTracking(until done: () -> Bool) {
@@ -103,6 +109,21 @@ private var resting: BreakTimer {
     #expect(chevron.accessibilityRole() == .menuButton)
     // A cell's help is otherwise its button's tooltip, which for the chevron only repeats its name.
     #expect(chevron.accessibilityHelp() == "")
+}
+
+@MainActor @Test func theButtonBesideTheCountdownPausesBetweenBreaksAndSnoozesDuringOne() throws {
+    let header = header()
+    show(working, in: header)
+    let pause = try #require(button(named: "Pause Reminders", in: header))
+    #expect(pause.action == #selector(MenuActions.togglePause))
+    #expect(pause.target === actions)
+
+    // During a break, the button snoozes it instead. A pause would snooze it too, but would then keep reminders paused
+    // with no end.
+    show(resting, in: header)
+    let snooze = try #require(button(named: "Snooze Short Break", in: header))
+    #expect(snooze.action == #selector(MenuActions.snooze))
+    #expect(snooze.target === actions)
 }
 
 @MainActor @Test func commandPPausesBetweenBreaksAndSnoozesDuringOne() throws {
