@@ -2920,13 +2920,17 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 120, now: 0)
     timer.startBreak(at: 0, activity: .active)
     #expect(timer.snoozeChoices == [20, 60, 120, 300, 600])
+    // The banner's own snooze button snoozes for the 2 minutes set, so the list beside it has the other presets.
+    #expect(timer.otherSnoozeLengths == [20, 60, 300, 600])
 }
 
-@Test func aSnoozeLengthThatIsNoPresetIsOfferedAmongThem() {
+@Test func aSnoozeLengthThatIsNoPresetIsOfferedBesideThem() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 90, now: 0)
     timer.startBreak(at: 0, activity: .active)
-    // The banner's own snooze button uses the length set, so the menu lists it too, in its place by length.
+    // The banner's own snooze button uses the length set, so a break can be snoozed for it as for a preset.
     #expect(timer.snoozeChoices == [20, 60, 90, 120, 300, 600])
+    // The button already offers it, so the list beside the button has only the presets, all of which fit.
+    #expect(timer.otherSnoozeLengths == [20, 60, 120, 300, 600])
 }
 
 @Test func presetsLongerThanTheWorkIntervalAreNotOffered() {
@@ -2940,9 +2944,11 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
 @Test func aSnoozeLengthSetLongerThanTheWorkIntervalIsOfferedAsLongAsItLasts() {
     var timer = BreakTimer(workDuration: 7 * 60, breakDuration: 20, snoozeDuration: 10 * 60, now: 0)
     timer.startBreak(at: 0, activity: .active)
-    // The snooze button says 7 min then, so that's the length the menu checks.
+    // The snooze button says 7 min then, so that's the length a break can be snoozed for besides the presets that fit.
     #expect(timer.snoozeLength == 420)
     #expect(timer.snoozeChoices == [20, 60, 120, 300, 420])
+    // The list beside the button leaves out those 7 minutes, which the button snoozes for, rather than the 10 set.
+    #expect(timer.otherSnoozeLengths == [20, 60, 120, 300])
 }
 
 @Test func aSnoozeLengthThatLastsAsLongAsAPresetIsOfferedOnce() {
@@ -2950,6 +2956,8 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     timer.startBreak(at: 0, activity: .active)
     // The 10 minutes set last the 5 of the work interval, which is a preset too.
     #expect(timer.snoozeChoices == [20, 60, 120, 300])
+    // The snooze button offers those 5 minutes, so the list beside it leaves out the preset of 5 minutes.
+    #expect(timer.otherSnoozeLengths == [20, 60, 120])
 }
 
 @Test func outsideWorkingHoursNoSnoozeLengthIsOffered() {

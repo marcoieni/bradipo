@@ -234,8 +234,8 @@ final class BreakOverlay: NSObject {
         }
     }
 
-    /// Opens the menu of lengths to snooze this break for, along the snooze button of the banner whose arrow was
-    /// clicked. The snooze length set is checked: the snooze button uses that one, and Settings changes it.
+    /// Opens the menu of other lengths to snooze this break for, along the snooze button of the banner whose arrow was
+    /// clicked. The snooze length set isn't among them: the snooze button uses that one, and Settings changes it.
     @objc private func chooseSnoozeLength(on banner: NSView) {
         // The break can have ended since the click, or the banner can have gone, as when a display is unplugged.
         guard let timer = countdown?.timer, timer.canSnooze, snoozeMenu == nil,
@@ -804,7 +804,7 @@ private struct BreakCard: View {
                 Button(spokenSnooze) { onSnoozeBreak(nil) }
                     .accessibilityInputLabels([timedSnooze, snooze, spokenSnooze].compactMap { $0 }.map(Text.init(verbatim:)))
                     .accessibilityActions {
-                        ForEach(timer.snoozeChoices.filter { $0 != timer.snoozeLength }, id: \.self) { length in
+                        ForEach(timer.otherSnoozeLengths, id: \.self) { length in
                             Button(snoozeDescription(length)) {
                                 onSnoozeBreak(length)
                             }

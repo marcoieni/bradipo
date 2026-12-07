@@ -965,16 +965,15 @@ private extension NSMenu {
 }
 
 extension NSMenu {
-    /// Adds an item for each length that `timer` offers to snooze its break for, under a heading, as the arrows beside
-    /// the snooze buttons in the menu and on the banner list them. Each item holds its length in seconds as its tag,
-    /// and the snooze length set is checked.
+    /// Adds an item under a heading for each length that the arrows beside the snooze buttons, in the menu and on the
+    /// banner, offer to snooze the break of `timer` for, which leaves out the snooze buttons' own. Each item holds its
+    /// length in seconds as its tag.
     func addSnoozeLengths(of timer: BreakTimer, action: Selector, target: AnyObject) {
         addItem(.sectionHeader(title: String(bradipo: "Snooze for")))
-        for length in timer.snoozeChoices {
+        for length in timer.otherSnoozeLengths {
             let item = addItem(withTitle: DurationDraft.title(Int(length)), action: action, keyEquivalent: "")
             item.target = target
             item.tag = Int(length)
-            item.state = length == timer.snoozeLength ? .on : .off
         }
     }
 }

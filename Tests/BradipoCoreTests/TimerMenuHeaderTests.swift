@@ -66,13 +66,16 @@ private var resting: BreakTimer {
     return timer
 }
 
-@MainActor @Test func duringABreakTheRowsListHasTheLengthsToSnoozeFor() throws {
+@MainActor @Test func duringABreakTheRowsListHasTheOtherLengthsToSnoozeFor() throws {
     let header = header()
     show(resting, in: header)
     let lengths = snoozeLengths(in: try #require(header.submenu))
-    // The presets that fit in the 20-minute work interval, in seconds, with the 5 minutes set checked.
-    #expect(lengths.map(\.tag) == [20, 60, 120, 300, 600])
-    #expect(lengths.filter { $0.state == .on }.map(\.tag) == [300])
+    // The presets that fit in the 20-minute work interval, in seconds, without the 5 minutes set, which the snooze
+    // button beside the chevron snoozes for.
+    #expect(lengths.map(\.tag) == [20, 60, 120, 600])
+    // A length chosen from the list is for this snooze alone and leaves the one set as it is, so a check, which in a
+    // menu marks a choice that moves to the item picked next, would mislead.
+    #expect(lengths.map(\.state) == [.off, .off, .off, .off])
     // VoiceOver's press on the row opens that list.
     #expect(header.isAccessibilitySelectorAllowed(#selector(NSMenuItem.accessibilityPerformPress)))
 }
