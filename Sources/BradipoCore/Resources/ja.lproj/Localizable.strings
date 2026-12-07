@@ -182,8 +182,10 @@
 "The last 7 days" = "過去7日間";
 "Clear all history" = "すべての履歴を消去";
 "Launch at login" = "ログイン時に開く";
-"Show the countdown in the menu bar" = "メニューバーに残り時間を表示";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "非表示のときはナマケモノが表示されます。「休憩の直前」は休憩開始の1分前からです。";
+"Menu bar while working" = "作業中のメニューバー";
+"Menu bar in the minute before a break" = "休憩前の1分間のメニューバー";
+"Menu bar during a break" = "休憩中のメニューバー";
+"Selecting the countdown in one row also selects it in the rows below." = "ある行で残り時間を選択すると、その下の行でも残り時間が選択されます。";
 "Version" = "バージョン";
 "Updates" = "アップデート";
 "bradipo never checks on its own." = "bradipoが自動でアップデートを確認することはありません。";
@@ -247,10 +249,8 @@
 "Using the microphone" = "マイクを使用中";
 "No apps are using the microphone" = "マイクを使用しているアプリはありません";
 "Approve in System Settings…" = "システム設定で許可…";
-"Always" = "常に表示";
-"Near and during breaks" = "休憩の直前と休憩中";
-"During breaks" = "休憩中";
-"Never" = "表示しない";
+"Sloth" = "ナマケモノ";
+"Countdown" = "残り時間";
 "Check for Updates…" = "アップデートを確認…";
 "Commit" = "コミット";
 
@@ -324,7 +324,6 @@
 "Games" = "ゲーム";
 "In front" = "最前面";
 "Icon" = "アイコン";
-"Sloth" = "ナマケモノ";
 "Hide" = "非表示";
 "About bradipo" = "bradipoについて";
 "GitHub" = "GitHub";

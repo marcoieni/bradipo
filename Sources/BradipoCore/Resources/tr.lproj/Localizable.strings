@@ -182,8 +182,10 @@
 "The last 7 days" = "Son 7 gün";
 "Clear all history" = "Tüm geçmişi temizle";
 "Launch at login" = "Oturum açıldığında başlat";
-"Show the countdown in the menu bar" = "Geri sayımı menü çubuğunda göster";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Gösterilmediğinde yerini tembel hayvan alır. Mola öncesi, moladan önceki son bir dakikadır.";
+"Menu bar while working" = "Çalışırken menü çubuğu";
+"Menu bar in the minute before a break" = "Moladan önceki dakikada menü çubuğu";
+"Menu bar during a break" = "Mola sırasında menü çubuğu";
+"Selecting the countdown in one row also selects it in the rows below." = "Bir satırda geri sayımı seçtiğinizde, altındaki satırlarda da seçilir.";
 "Version" = "Sürüm";
 "Updates" = "Güncellemeler";
 "bradipo never checks on its own." = "bradipo kendiliğinden güncelleme denetlemez.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Mikrofonu kullanıyor";
 "No apps are using the microphone" = "Mikrofonu kullanan uygulama yok";
 "Approve in System Settings…" = "Sistem Ayarları’nda izin ver…";
-"Always" = "Her zaman";
-"Near and during breaks" = "Moladan hemen önce ve mola sırasında";
-"During breaks" = "Mola sırasında";
-"Never" = "Asla";
+"Sloth" = "Tembel hayvan";
+"Countdown" = "Geri sayım";
 "Check for Updates…" = "Güncellemeleri denetle…";
 "Commit" = "Commit";
 
@@ -324,7 +324,6 @@
 "Games" = "Oyunlar";
 "In front" = "Ön planda";
 "Icon" = "Simge";
-"Sloth" = "Tembel hayvan";
 "Hide" = "Gizle";
 "About bradipo" = "bradipo hakkında";
 "GitHub" = "GitHub";

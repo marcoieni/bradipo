@@ -182,8 +182,10 @@
 "The last 7 days" = "7 วันที่ผ่านมา";
 "Clear all history" = "ล้างประวัติทั้งหมด";
 "Launch at login" = "เปิดเมื่อเข้าสู่ระบบ";
-"Show the countdown in the menu bar" = "แสดงเวลานับถอยหลังในแถบเมนู";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "หากซ่อนเวลา จะแสดงไอคอนสลอธแทน ช่วงก่อนพักหมายถึงหนึ่งนาทีก่อนเริ่มพัก";
+"Menu bar while working" = "แถบเมนูขณะทำงาน";
+"Menu bar in the minute before a break" = "แถบเมนูในหนึ่งนาทีก่อนพัก";
+"Menu bar during a break" = "แถบเมนูขณะพัก";
+"Selecting the countdown in one row also selects it in the rows below." = "เมื่อเลือกเวลานับถอยหลังในแถวหนึ่ง เวลานับถอยหลังจะถูกเลือกในแถวที่อยู่ด้านล่างด้วย";
 "Version" = "เวอร์ชัน";
 "Updates" = "รายการอัปเดต";
 "bradipo never checks on its own." = "bradipo จะไม่ตรวจหารายการอัปเดตเอง";
@@ -247,10 +249,8 @@
 "Using the microphone" = "กำลังใช้ไมโครโฟน";
 "No apps are using the microphone" = "ไม่มีแอปกำลังใช้ไมโครโฟน";
 "Approve in System Settings…" = "อนุญาตในการตั้งค่าระบบ…";
-"Always" = "เสมอ";
-"Near and during breaks" = "ก่อนและระหว่างพัก";
-"During breaks" = "ระหว่างพัก";
-"Never" = "ไม่เลย";
+"Sloth" = "สลอธ";
+"Countdown" = "เวลานับถอยหลัง";
 "Check for Updates…" = "ตรวจหารายการอัปเดต…";
 "Commit" = "คอมมิต";
 
@@ -324,7 +324,6 @@
 "Games" = "เกม";
 "In front" = "เบื้องหน้า";
 "Icon" = "ไอคอน";
-"Sloth" = "สลอธ";
 "Hide" = "ซ่อน";
 "About bradipo" = "เกี่ยวกับ bradipo";
 "GitHub" = "GitHub";

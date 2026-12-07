@@ -182,8 +182,10 @@
 "The last 7 days" = "Siku 7 zilizopita";
 "Clear all history" = "Futa historia yote";
 "Launch at login" = "Fungua unapoingia";
-"Show the countdown in the menu bar" = "Onyesha muda uliobaki kwenye upau wa menyu";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Wakati mwingine utaona ikoni ya mnyama sloth badala yake. Karibu na mapumziko ni dakika moja kabla yake.";
+"Menu bar while working" = "Upau wa menyu wakati wa kazi";
+"Menu bar in the minute before a break" = "Upau wa menyu katika dakika moja kabla ya mapumziko";
+"Menu bar during a break" = "Upau wa menyu wakati wa mapumziko";
+"Selecting the countdown in one row also selects it in the rows below." = "Ukichagua muda uliobaki katika safu moja, unachaguliwa pia katika safu zilizo chini yake.";
 "Version" = "Toleo";
 "Updates" = "Masasisho";
 "bradipo never checks on its own." = "bradipo haitafuti masasisho yenyewe.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Inatumia maikrofoni";
 "No apps are using the microphone" = "Hakuna programu inayotumia maikrofoni";
 "Approve in System Settings…" = "Idhinisha katika Mipangilio ya Mfumo…";
-"Always" = "Daima";
-"Near and during breaks" = "Karibu na mapumziko na wakati wake";
-"During breaks" = "Wakati wa mapumziko";
-"Never" = "Kamwe";
+"Sloth" = "Sloth";
+"Countdown" = "Muda uliobaki";
 "Check for Updates…" = "Tafuta masasisho…";
 "Commit" = "Commit";
 
@@ -324,7 +324,6 @@
 "Games" = "Michezo";
 "In front" = "Mbele";
 "Icon" = "Ikoni";
-"Sloth" = "Sloth";
 "Hide" = "Ficha";
 "About bradipo" = "Kuhusu bradipo";
 "GitHub" = "GitHub";

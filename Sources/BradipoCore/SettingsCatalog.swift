@@ -37,7 +37,10 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
         // The list shows every open app, so the grace period comes first, where a long list can't push it out of view.
         case .apps: [[.appGracePeriod], [.appsHoldingBreaks]]
         case .history: [[.keepHistory], [.recentDays], [.clearHistory]]
-        case .general: [[.launchAtLogin], [.menuBarCountdown], [.version, .updates, .sourceCode], [.restoreDefaults]]
+        // The menu bar's moments share a box, as choosing what one shows can change the others.
+        case .general:
+            [[.launchAtLogin], [.menuBarWhileWorking, .menuBarNearBreak, .menuBarDuringBreak],
+             [.version, .updates, .sourceCode], [.restoreDefaults]]
         }
     }
 }
@@ -53,7 +56,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     case deferDuringMeetings, cameraHoldsBreaks, meetingGracePeriod, ignoredApps
     case appGracePeriod, appsHoldingBreaks
     case keepHistory, recentDays, clearHistory
-    case launchAtLogin, menuBarCountdown, version, updates, sourceCode, restoreDefaults
+    case launchAtLogin, menuBarWhileWorking, menuBarNearBreak, menuBarDuringBreak, version, updates, sourceCode
+    case restoreDefaults
 
     /// The setting's name in the language of `locale`, beside its control and in the sidebar's search results.
     public func title(in locale: Locale = .interface) -> String {
@@ -91,7 +95,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .recentDays: "The last 7 days"
         case .clearHistory: "Clear all history"
         case .launchAtLogin: "Launch at login"
-        case .menuBarCountdown: "Show the countdown in the menu bar"
+        case .menuBarWhileWorking: "Menu bar while working"
+        case .menuBarNearBreak: "Menu bar in the minute before a break"
+        case .menuBarDuringBreak: "Menu bar during a break"
         case .version: "Version"
         case .updates: "Updates"
         case .sourceCode: "Source code"
@@ -162,20 +168,17 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         // What else someone might call a list of their breaks by day.
         case .recentDays: ["Statistics", "Stats", "Log"]
         case .clearHistory: ["Clear History"]
-        case .menuBarCountdown: ["Icon", "Sloth", "Hide"]
+        // What the rows' pictures show without naming it, and what someone after the sloth in place of the countdown
+        // might look for.
+        case .menuBarWhileWorking, .menuBarNearBreak, .menuBarDuringBreak: ["Sloth", "Countdown", "Icon", "Hide"]
         case .version: ["About bradipo"]
         case .updates: ["Check for Updates…"]
         case .sourceCode: ["About bradipo", "GitHub", "Commit"]
         case .restoreDefaults: ["Restore Defaults"]
         default: []
         }
-        // The days that the rows of hours are named after, and the choices in the pop-up, which have their own words
-        // in the language of `locale`.
-        let names: [String] = switch self {
-        case .workingHours: Calendar.current.weekdayNames(in: locale)
-        case .menuBarCountdown: MenuBarCountdown.allCases.map { $0.title(in: locale) }
-        default: []
-        }
+        // The days that the rows of hours are named after, which have their own words in the language of `locale`.
+        let names = self == .workingHours ? Calendar.current.weekdayNames(in: locale) : []
         // Keep a button in the results as someone types its ellipsis one period at a time.
         return keywords.flatMap { key in
             let label = String(bradipo: key, locale: locale)
@@ -215,7 +218,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .appGracePeriod: "Once an app in front stops holding a break, the break waits before it starts."
         case .appsHoldingBreaks: "A break that comes due waits while one of them is in front."
         case .keepHistory: "Kept only on this Mac."
-        case .menuBarCountdown: "Without it, the sloth takes its place. Near a break means the minute before it."
+        // Under the first of the menu bar's moments, as it speaks of the rows below, to say why choosing what one of
+        // them shows can change the others.
+        case .menuBarWhileWorking: "Selecting the countdown in one row also selects it in the rows below."
         case .updates: "bradipo never checks on its own."
         default: nil
         }

@@ -182,8 +182,10 @@
 "The last 7 days" = "De afgelopen 7 dagen";
 "Clear all history" = "Volledige geschiedenis wissen";
 "Launch at login" = "Open bij inloggen";
-"Show the countdown in the menu bar" = "Toon de resterende tijd in de menubalk";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Anders zie je de luiaard. Vlak voor een pauze betekent in de laatste minuut ervoor.";
+"Menu bar while working" = "Menubalk tijdens het werk";
+"Menu bar in the minute before a break" = "Menubalk in de minuut voor een pauze";
+"Menu bar during a break" = "Menubalk tijdens een pauze";
+"Selecting the countdown in one row also selects it in the rows below." = "Als je in één rij resterende tijd kiest, wordt die ook gekozen in de rijen eronder.";
 "Version" = "Versie";
 "Updates" = "Updates";
 "bradipo never checks on its own." = "bradipo zoekt nooit zelf naar updates.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Gebruikt de microfoon";
 "No apps are using the microphone" = "Geen apps gebruiken de microfoon";
 "Approve in System Settings…" = "Geef toestemming in Systeeminstellingen…";
-"Always" = "Altijd";
-"Near and during breaks" = "Vlak voor en tijdens pauzes";
-"During breaks" = "Tijdens pauzes";
-"Never" = "Nooit";
+"Sloth" = "Luiaard";
+"Countdown" = "Resterende tijd";
 "Check for Updates…" = "Zoek naar updates…";
 "Commit" = "Commit";
 
@@ -324,7 +324,6 @@
 "Games" = "Games";
 "In front" = "Op de voorgrond";
 "Icon" = "Symbool";
-"Sloth" = "Luiaard";
 "Hide" = "Verberg";
 "About bradipo" = "Over bradipo";
 "GitHub" = "GitHub";

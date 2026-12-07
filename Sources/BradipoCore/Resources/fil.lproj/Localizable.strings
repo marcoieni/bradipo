@@ -182,8 +182,10 @@
 "The last 7 days" = "Nakalipas na 7 araw";
 "Clear all history" = "Burahin ang buong kasaysayan";
 "Launch at login" = "Buksan sa pag-log in";
-"Show the countdown in the menu bar" = "Ipakita ang natitirang oras sa menu bar";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Kapag naka-off, ang sloth ang makikita. Ang “bago magpahinga” ay ang huling minuto bago ang pahinga.";
+"Menu bar while working" = "Menu bar habang nagtatrabaho";
+"Menu bar in the minute before a break" = "Menu bar sa huling minuto bago magpahinga";
+"Menu bar during a break" = "Menu bar habang nagpapahinga";
+"Selecting the countdown in one row also selects it in the rows below." = "Kapag pinili mo ang natitirang oras sa isang hilera, pipiliin din ito sa mga hilera sa ibaba nito.";
 "Version" = "Bersyon";
 "Updates" = "Mga update";
 "bradipo never checks on its own." = "Hindi kusang naghahanap ng update ang bradipo.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Gumagamit ng mikropono";
 "No apps are using the microphone" = "Walang app na gumagamit ng mikropono";
 "Approve in System Settings…" = "Payagan sa System Settings…";
-"Always" = "Palagi";
-"Near and during breaks" = "Bago at habang nagpapahinga";
-"During breaks" = "Habang nagpapahinga";
-"Never" = "Hindi kailanman";
+"Sloth" = "Sloth";
+"Countdown" = "Natitirang oras";
 "Check for Updates…" = "Maghanap ng update…";
 "Commit" = "Commit";
 
@@ -324,7 +324,6 @@
 "Games" = "Mga laro";
 "In front" = "Nasa harapan";
 "Icon" = "Icon";
-"Sloth" = "Sloth";
 "Hide" = "Itago";
 "About bradipo" = "Tungkol sa bradipo";
 "GitHub" = "GitHub";

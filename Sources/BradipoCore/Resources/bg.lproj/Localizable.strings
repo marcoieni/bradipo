@@ -182,8 +182,10 @@
 "The last 7 days" = "Последните 7 дни";
 "Clear all history" = "Изчистване на цялата история";
 "Launch at login" = "Стартирай при влизане";
-"Show the countdown in the menu bar" = "Показвай таймера в лентата с менюта";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Иначе на негово място се вижда ленивецът. „Преди почивка“ означава последната минута преди нея.";
+"Menu bar while working" = "Лента с менюта по време на работа";
+"Menu bar in the minute before a break" = "Лента с менюта в минутата преди почивка";
+"Menu bar during a break" = "Лента с менюта по време на почивка";
+"Selecting the countdown in one row also selects it in the rows below." = "Когато изберете таймера на един ред, той се избира и на редовете под него.";
 "Version" = "Версия";
 "Updates" = "Обновявания";
 "bradipo never checks on its own." = "bradipo проверява за обновявания само по ваша заявка.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Използват микрофона";
 "No apps are using the microphone" = "Няма приложения, които използват микрофона";
 "Approve in System Settings…" = "Разреши в системните настройки…";
-"Always" = "Винаги";
-"Near and during breaks" = "Преди и по време на почивка";
-"During breaks" = "По време на почивка";
-"Never" = "Никога";
+"Sloth" = "Ленивец";
+"Countdown" = "Таймер";
 "Check for Updates…" = "Провери за обновявания…";
 "Commit" = "Комит";
 
@@ -324,7 +324,6 @@
 "Games" = "Игри";
 "In front" = "На преден план";
 "Icon" = "Икона";
-"Sloth" = "Ленивец";
 "Hide" = "Скрий";
 "About bradipo" = "Относно bradipo";
 "GitHub" = "GitHub";

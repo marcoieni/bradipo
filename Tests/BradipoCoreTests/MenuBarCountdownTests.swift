@@ -1,4 +1,4 @@
-import BradipoCore
+@testable import BradipoCore
 import Foundation
 import Testing
 
@@ -152,4 +152,71 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
     #expect(!MenuBarCountdown.never.isShown(for: timer))
     timer.startBreak(at: 20 * 60 - 1, activity: .active)
     #expect(!MenuBarCountdown.never.isShown(for: timer))
+}
+
+@Test func eachChoiceShowsTheCountdownFromAMomentOn() {
+    // The moments in the order they come: while working, in the minute before a break, and during the break.
+    #expect(MenuBarCountdown.Moment.allCases.map(MenuBarCountdown.always.isShown(at:)) == [true, true, true])
+    #expect(MenuBarCountdown.Moment.allCases.map(MenuBarCountdown.nearBreaks.isShown(at:)) == [false, true, true])
+    #expect(MenuBarCountdown.Moment.allCases.map(MenuBarCountdown.duringBreaks.isShown(at:)) == [false, false, true])
+    #expect(MenuBarCountdown.Moment.allCases.map(MenuBarCountdown.never.isShown(at:)) == [false, false, false])
+}
+
+@Test func eachMomentsSampleIsATimeWhenTheMenuBarDoesWhatItsRowShows() {
+    // Settings draws each moment's countdown from its sample. A sample in the wrong part of the work interval would
+    // show a time that the menu bar never shows for the moment's row, such as a minute before a break that `nearBreaks`
+    // hasn't reached yet.
+    #expect(!MenuBarCountdown.nearBreaks.isShown(for: MenuBarCountdown.Moment.working.sample))
+    #expect(MenuBarCountdown.nearBreaks.isShown(for: MenuBarCountdown.Moment.nearBreak.sample))
+    #expect(!MenuBarCountdown.duringBreaks.isShown(for: MenuBarCountdown.Moment.nearBreak.sample))
+    #expect(MenuBarCountdown.duringBreaks.isShown(for: MenuBarCountdown.Moment.duringBreak.sample))
+}
+
+@Test func settingsShowsEachMomentsCountdownAsItReadsThen() {
+    // Some seconds into the default work interval, then a second into its last minute, then some seconds into the
+    // default short break.
+    #expect(MenuBarCountdown.Moment.working.sampleTime == "19:42")
+    #expect(MenuBarCountdown.Moment.nearBreak.sampleTime == "00:59")
+    #expect(MenuBarCountdown.Moment.duringBreak.sampleTime == "1:45")
+}
+
+@Test func theCountdownWhileWorkingShowsItAlways() {
+    // No choice shows the countdown while working and not at the later moments, so the one that shows it while
+    // working is `always`.
+    #expect(MenuBarCountdown.never.showing(true, at: .working) == .always)
+    #expect(MenuBarCountdown.duringBreaks.showing(true, at: .working) == .always)
+}
+
+@Test func theSlothDuringABreakShowsItAtEveryMoment() {
+    // No choice shows the countdown before a break and not during it, so the one that shows the sloth during a break
+    // is `never`.
+    #expect(MenuBarCountdown.always.showing(false, at: .duringBreak) == .never)
+    #expect(MenuBarCountdown.nearBreaks.showing(false, at: .duringBreak) == .never)
+}
+
+@Test func theCountdownInTheMinuteBeforeABreakShowsItDuringTheBreakToo() {
+    #expect(MenuBarCountdown.never.showing(true, at: .nearBreak) == .nearBreaks)
+    #expect(MenuBarCountdown.duringBreaks.showing(true, at: .nearBreak) == .nearBreaks)
+}
+
+@Test func theSlothInTheMinuteBeforeABreakShowsItWhileWorkingToo() {
+    #expect(MenuBarCountdown.always.showing(false, at: .nearBreak) == .duringBreaks)
+    #expect(MenuBarCountdown.nearBreaks.showing(false, at: .nearBreak) == .duringBreaks)
+}
+
+@Test func theCountdownDuringABreakLeavesTheMomentsBefore() {
+    // Before the break, the sloth stays where it was.
+    #expect(MenuBarCountdown.never.showing(true, at: .duringBreak) == .duringBreaks)
+}
+
+@Test func theSlothWhileWorkingLeavesTheMomentsAfter() {
+    // Near and during the break, the countdown stays where it was.
+    #expect(MenuBarCountdown.always.showing(false, at: .working) == .nearBreaks)
+}
+
+@Test func choosingWhatAMomentAlreadyShowsChangesNothing() {
+    // The countdown during a break, which `nearBreaks` already shows, doesn't take it from the minute before.
+    #expect(MenuBarCountdown.nearBreaks.showing(true, at: .duringBreak) == .nearBreaks)
+    // The sloth while working, which `nearBreaks` already shows, doesn't take the countdown from the minute before.
+    #expect(MenuBarCountdown.nearBreaks.showing(false, at: .working) == .nearBreaks)
 }

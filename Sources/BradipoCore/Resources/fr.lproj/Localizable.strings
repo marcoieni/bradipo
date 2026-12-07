@@ -182,8 +182,10 @@
 "The last 7 days" = "Les 7 derniers jours";
 "Clear all history" = "Effacer tout l’historique";
 "Launch at login" = "Ouvrir à l’ouverture de session";
-"Show the countdown in the menu bar" = "Afficher le compte à rebours dans la barre des menus";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Sinon, le paresseux prend sa place. La minute qui précède une pause compte comme « juste avant ».";
+"Menu bar while working" = "Barre des menus pendant le travail";
+"Menu bar in the minute before a break" = "Barre des menus dans la minute qui précède une pause";
+"Menu bar during a break" = "Barre des menus pendant une pause";
+"Selecting the countdown in one row also selects it in the rows below." = "Si vous choisissez le compte à rebours sur une ligne, il est aussi choisi sur les lignes en dessous.";
 "Version" = "Version";
 "Updates" = "Mises à jour";
 "bradipo never checks on its own." = "bradipo ne recherche jamais de mises à jour automatiquement.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Utilise le micro";
 "No apps are using the microphone" = "Aucune app n’utilise le micro";
 "Approve in System Settings…" = "Autoriser dans Réglages Système…";
-"Always" = "Toujours";
-"Near and during breaks" = "Juste avant et pendant les pauses";
-"During breaks" = "Pendant les pauses";
-"Never" = "Jamais";
+"Sloth" = "Paresseux";
+"Countdown" = "Compte à rebours";
 "Check for Updates…" = "Rechercher des mises à jour…";
 "Commit" = "Commit";
 
@@ -324,7 +324,6 @@
 "Games" = "Jeux";
 "In front" = "Au premier plan";
 "Icon" = "Icône";
-"Sloth" = "Paresseux";
 "Hide" = "Masquer";
 "About bradipo" = "À propos de bradipo";
 "GitHub" = "GitHub";

@@ -182,8 +182,10 @@
 "The last 7 days" = "Ultimele 7 zile";
 "Clear all history" = "Șterge tot istoricul";
 "Launch at login" = "Deschide la inițierea sesiunii";
-"Show the countdown in the menu bar" = "Afișează numărătoarea inversă în bara de meniu";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "În lipsa ei apare leneșul. Imediat înaintea pauzei înseamnă în minutul dinaintea ei.";
+"Menu bar while working" = "Bara de meniu în timpul lucrului";
+"Menu bar in the minute before a break" = "Bara de meniu în minutul dinaintea unei pauze";
+"Menu bar during a break" = "Bara de meniu în timpul unei pauze";
+"Selecting the countdown in one row also selects it in the rows below." = "Dacă alegi numărătoarea inversă pe un rând, este aleasă și pe rândurile de sub el.";
 "Version" = "Versiune";
 "Updates" = "Actualizări";
 "bradipo never checks on its own." = "bradipo nu caută niciodată actualizări automat.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Utilizează microfonul";
 "No apps are using the microphone" = "Nicio aplicație nu utilizează microfonul";
 "Approve in System Settings…" = "Aprobă în Configurări sistem…";
-"Always" = "Întotdeauna";
-"Near and during breaks" = "Imediat înainte de pauze și în timpul lor";
-"During breaks" = "În timpul pauzelor";
-"Never" = "Niciodată";
+"Sloth" = "Leneș";
+"Countdown" = "Numărătoare inversă";
 "Check for Updates…" = "Caută actualizări…";
 "Commit" = "Commit";
 
@@ -324,7 +324,6 @@
 "Games" = "Jocuri";
 "In front" = "În prim-plan";
 "Icon" = "Pictogramă";
-"Sloth" = "Leneș";
 "Hide" = "Ascunde";
 "About bradipo" = "Despre bradipo";
 "GitHub" = "GitHub";

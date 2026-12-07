@@ -182,8 +182,10 @@
 "The last 7 days" = "Pēdējās 7 dienas";
 "Clear all history" = "Notīrīt visu vēsturi";
 "Launch at login" = "Palaist, piesakoties sistēmā";
-"Show the countdown in the menu bar" = "Rādīt atlikušo laiku izvēļņu joslā";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Citādi tā vietā redzams sliņķis. “Pirms pārtraukuma” nozīmē pēdējo minūti pirms tā.";
+"Menu bar while working" = "Izvēļņu josla strādājot";
+"Menu bar in the minute before a break" = "Izvēļņu josla minūtē pirms pārtraukuma";
+"Menu bar during a break" = "Izvēļņu josla pārtraukuma laikā";
+"Selecting the countdown in one row also selects it in the rows below." = "Ja vienā rindā izvēlaties atlikušo laiku, tas tiek izvēlēts arī rindās zem tās.";
 "Version" = "Versija";
 "Updates" = "Atjauninājumi";
 "bradipo never checks on its own." = "bradipo pats nemeklē atjauninājumus.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Izmanto mikrofonu";
 "No apps are using the microphone" = "Neviena lietotne neizmanto mikrofonu";
 "Approve in System Settings…" = "Atļaut sistēmas iestatījumos…";
-"Always" = "Vienmēr";
-"Near and during breaks" = "Pirms pārtraukuma un tā laikā";
-"During breaks" = "Pārtraukumu laikā";
-"Never" = "Nekad";
+"Sloth" = "Sliņķis";
+"Countdown" = "Atlikušais laiks";
 "Check for Updates…" = "Meklēt atjauninājumus…";
 "Commit" = "Git komits";
 
@@ -324,7 +324,6 @@
 "Games" = "Spēles";
 "In front" = "Priekšplānā";
 "Icon" = "Ikona";
-"Sloth" = "Sliņķis";
 "Hide" = "Paslēpt";
 "About bradipo" = "Par bradipo";
 "GitHub" = "GitHub";

@@ -230,8 +230,13 @@
 /* Beside the button that clears the history. */
 "Clear all history" = "Cancella tutta la cronologia";
 "Launch at login" = "Apri al login";
-"Show the countdown in the menu bar" = "Mostra il conto alla rovescia nella barra dei menu";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Altrimenti al suo posto c’è il bradipo. “Prima” indica il minuto che precede la pausa.";
+/* What the menu bar shows at three moments, a setting each: the sloth, or the countdown in its place. */
+"Menu bar while working" = "Barra dei menu durante il lavoro";
+"Menu bar in the minute before a break" = "Barra dei menu nel minuto prima di una pausa";
+"Menu bar during a break" = "Barra dei menu durante una pausa";
+/* Under the first of the three, to say why choosing in one row can change the others. VoiceOver reads it as the
+   help of each row's control. */
+"Selecting the countdown in one row also selects it in the rows below." = "Se scegli il conto alla rovescia in una riga, viene scelto anche nelle righe sotto.";
 "Version" = "Versione";
 "Updates" = "Aggiornamenti";
 "bradipo never checks on its own." = "bradipo non verifica mai da solo.";
@@ -324,10 +329,9 @@
 "Using the microphone" = "Sta usando il microfono";
 "No apps are using the microphone" = "Nessuna app sta usando il microfono";
 "Approve in System Settings…" = "Approva in Impostazioni di Sistema…";
-"Always" = "Sempre";
-"Near and during breaks" = "Prima e durante le pause";
-"During breaks" = "Durante le pause";
-"Never" = "Mai";
+/* For VoiceOver: the pictures that the settings of the menu bar choose between, and words that find them. */
+"Sloth" = "Bradipo";
+"Countdown" = "Conto alla rovescia";
 "Check for Updates…" = "Verifica aggiornamenti…";
 /* Before the commit that bradipo was built from. */
 "Commit" = "Commit";
@@ -423,7 +427,6 @@
 "Games" = "Giochi";
 "In front" = "In primo piano";
 "Icon" = "Icona";
-"Sloth" = "Bradipo";
 "Hide" = "Nascondi";
 "About bradipo" = "Informazioni su bradipo";
 "GitHub" = "GitHub";

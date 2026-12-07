@@ -182,8 +182,10 @@
 "The last 7 days" = "Viimased 7 päeva";
 "Clear all history" = "Kustuta kogu ajalugu";
 "Launch at login" = "Käivita sisselogimisel";
-"Show the countdown in the menu bar" = "Näita menüüribal järelejäänud aega";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Muidu kuvatakse seal laisklooma. „Enne pausi“ tähendab viimast minutit enne pausi.";
+"Menu bar while working" = "Menüüriba töötamise ajal";
+"Menu bar in the minute before a break" = "Menüüriba pausile eelneval minutil";
+"Menu bar during a break" = "Menüüriba pausi ajal";
+"Selecting the countdown in one row also selects it in the rows below." = "Kui valid ühes reas järelejäänud aja, valitakse see ka allolevates ridades.";
 "Version" = "Versioon";
 "Updates" = "Värskendused";
 "bradipo never checks on its own." = "bradipo ei otsi ise värskendusi.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Kasutavad mikrofoni";
 "No apps are using the microphone" = "Ükski rakendus ei kasuta mikrofoni";
 "Approve in System Settings…" = "Luba süsteemiseadetes…";
-"Always" = "Alati";
-"Near and during breaks" = "Enne pausi ja pausi ajal";
-"During breaks" = "Pausi ajal";
-"Never" = "Mitte kunagi";
+"Sloth" = "Laiskloom";
+"Countdown" = "Järelejäänud aeg";
 "Check for Updates…" = "Otsi värskendusi…";
 "Commit" = "Koodimuudatus";
 
@@ -324,7 +324,6 @@
 "Games" = "Mängud";
 "In front" = "Esiplaanil";
 "Icon" = "Ikoon";
-"Sloth" = "Laiskloom";
 "Hide" = "Peida";
 "About bradipo" = "Teave bradipo kohta";
 "GitHub" = "GitHub";

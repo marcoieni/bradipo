@@ -182,8 +182,10 @@
 "The last 7 days" = "Paskutinės 7 dienos";
 "Clear all history" = "Išvalyti visą istoriją";
 "Launch at login" = "Paleisti prisijungus";
-"Show the countdown in the menu bar" = "Meniu juostoje rodyti likusį laiką";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Išjungus vietoje laiko rodomas tinginys. „Prieš pertrauką“ reiškia paskutinę minutę iki jos.";
+"Menu bar while working" = "Meniu juosta dirbant";
+"Menu bar in the minute before a break" = "Meniu juosta paskutinę minutę prieš pertrauką";
+"Menu bar during a break" = "Meniu juosta per pertrauką";
+"Selecting the countdown in one row also selects it in the rows below." = "Pasirinkus likusį laiką vienoje eilutėje, jis pasirenkamas ir žemiau esančiose eilutėse.";
 "Version" = "Versija";
 "Updates" = "Naujiniai";
 "bradipo never checks on its own." = "„bradipo“ savarankiškai neieško naujinių.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Naudoja mikrofoną";
 "No apps are using the microphone" = "Jokia programa nenaudoja mikrofono";
 "Approve in System Settings…" = "Leisti sistemos nuostatose…";
-"Always" = "Visada";
-"Near and during breaks" = "Prieš pertrauką ir per ją";
-"During breaks" = "Per pertraukas";
-"Never" = "Niekada";
+"Sloth" = "Tinginys";
+"Countdown" = "Likęs laikas";
 "Check for Updates…" = "Ieškoti naujinių…";
 "Commit" = "Kodo pakeitimas";
 
@@ -324,7 +324,6 @@
 "Games" = "Žaidimai";
 "In front" = "Pirmame plane";
 "Icon" = "Piktograma";
-"Sloth" = "Tinginys";
 "Hide" = "Slėpti";
 "About bradipo" = "Apie „bradipo“";
 "GitHub" = "GitHub";

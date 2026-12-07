@@ -182,8 +182,10 @@
 "The last 7 days" = "7 روز گذشته";
 "Clear all history" = "پاک کردن کل تاریخچه";
 "Launch at login" = "اجرا هنگام ورود";
-"Show the countdown in the menu bar" = "نمایش شمارش معکوس در نوار منو";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "در زمان‌های دیگر، نماد تنبل نمایش داده می‌شود. نزدیک استراحت یعنی یک دقیقه پیش از آن.";
+"Menu bar while working" = "نوار منو هنگام کار";
+"Menu bar in the minute before a break" = "نوار منو در دقیقهٔ پیش از استراحت";
+"Menu bar during a break" = "نوار منو هنگام استراحت";
+"Selecting the countdown in one row also selects it in the rows below." = "اگر شمارش معکوس را در یک ردیف انتخاب کنید، در ردیف‌های زیر آن هم انتخاب می‌شود.";
 "Version" = "نسخه";
 "Updates" = "به‌روزرسانی‌ها";
 "bradipo never checks on its own." = "bradipo هرگز خودکار به‌روزرسانی‌ها را بررسی نمی‌کند.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "در حال استفاده از میکروفون";
 "No apps are using the microphone" = "هیچ برنامه‌ای از میکروفون استفاده نمی‌کند";
 "Approve in System Settings…" = "تأیید در تنظیمات سیستم…";
-"Always" = "همیشه";
-"Near and during breaks" = "نزدیک و هنگام استراحت";
-"During breaks" = "هنگام استراحت";
-"Never" = "هرگز";
+"Sloth" = "تنبل";
+"Countdown" = "شمارش معکوس";
 "Check for Updates…" = "بررسی به‌روزرسانی‌ها…";
 "Commit" = "کامیت";
 
@@ -324,7 +324,6 @@
 "Games" = "بازی‌ها";
 "In front" = "در پیش‌زمینه";
 "Icon" = "نماد";
-"Sloth" = "تنبل";
 "Hide" = "پنهان کردن";
 "About bradipo" = "دربارهٔ bradipo";
 "GitHub" = "GitHub";

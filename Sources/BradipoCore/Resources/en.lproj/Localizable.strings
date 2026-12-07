@@ -233,8 +233,13 @@
 /* Beside the button that clears the history. */
 "Clear all history" = "Clear all history";
 "Launch at login" = "Launch at login";
-"Show the countdown in the menu bar" = "Show the countdown in the menu bar";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Without it, the sloth takes its place. Near a break means the minute before it.";
+/* What the menu bar shows at three moments, a setting each: the sloth, or the countdown in its place. */
+"Menu bar while working" = "Menu bar while working";
+"Menu bar in the minute before a break" = "Menu bar in the minute before a break";
+"Menu bar during a break" = "Menu bar during a break";
+/* Under the first of the three, to say why choosing in one row can change the others. VoiceOver reads it as the
+   help of each row's control. */
+"Selecting the countdown in one row also selects it in the rows below." = "Selecting the countdown in one row also selects it in the rows below.";
 "Version" = "Version";
 "Updates" = "Updates";
 "bradipo never checks on its own." = "bradipo never checks on its own.";
@@ -334,10 +339,9 @@
 "Using the microphone" = "Using the microphone";
 "No apps are using the microphone" = "No apps are using the microphone";
 "Approve in System Settings…" = "Approve in System Settings…";
-"Always" = "Always";
-"Near and during breaks" = "Near and during breaks";
-"During breaks" = "During breaks";
-"Never" = "Never";
+/* For VoiceOver: the pictures that the settings of the menu bar choose between, and words that find them. */
+"Sloth" = "Sloth";
+"Countdown" = "Countdown";
 "Check for Updates…" = "Check for Updates…";
 /* Before the commit that bradipo was built from. */
 "Commit" = "Commit";
@@ -434,7 +438,6 @@
 "Games" = "Games";
 "In front" = "In front";
 "Icon" = "Icon";
-"Sloth" = "Sloth";
 "Hide" = "Hide";
 "About bradipo" = "About bradipo";
 "GitHub" = "GitHub";

@@ -182,8 +182,10 @@
 "The last 7 days" = "Οι τελευταίες 7 ημέρες";
 "Clear all history" = "Εκκαθάριση όλου του ιστορικού";
 "Launch at login" = "Άνοιγμα κατά την είσοδο";
-"Show the countdown in the menu bar" = "Εμφάνιση αντίστροφης μέτρησης στη γραμμή μενού";
-"Without it, the sloth takes its place. Near a break means the minute before it." = "Διαφορετικά εμφανίζεται ο βραδύποδας. «Λίγο πριν» σημαίνει ένα λεπτό πριν από το διάλειμμα.";
+"Menu bar while working" = "Γραμμή μενού κατά την εργασία";
+"Menu bar in the minute before a break" = "Γραμμή μενού στο λεπτό πριν από ένα διάλειμμα";
+"Menu bar during a break" = "Γραμμή μενού κατά τη διάρκεια ενός διαλείμματος";
+"Selecting the countdown in one row also selects it in the rows below." = "Αν επιλέξετε την αντίστροφη μέτρηση σε μια σειρά, επιλέγεται και στις σειρές κάτω από αυτήν.";
 "Version" = "Έκδοση";
 "Updates" = "Ενημερώσεις";
 "bradipo never checks on its own." = "Το bradipo δεν ελέγχει ποτέ αυτόματα για ενημερώσεις.";
@@ -247,10 +249,8 @@
 "Using the microphone" = "Χρησιμοποιεί το μικρόφωνο";
 "No apps are using the microphone" = "Καμία εφαρμογή δεν χρησιμοποιεί το μικρόφωνο";
 "Approve in System Settings…" = "Έγκριση στις Ρυθμίσεις συστήματος…";
-"Always" = "Πάντα";
-"Near and during breaks" = "Λίγο πριν και κατά τα διαλείμματα";
-"During breaks" = "Κατά τη διάρκεια των διαλειμμάτων";
-"Never" = "Ποτέ";
+"Sloth" = "Βραδύποδας";
+"Countdown" = "Αντίστροφη μέτρηση";
 "Check for Updates…" = "Έλεγχος για ενημερώσεις…";
 "Commit" = "Commit";
 
@@ -324,7 +324,6 @@
 "Games" = "Παιχνίδια";
 "In front" = "Στο προσκήνιο";
 "Icon" = "Εικονίδιο";
-"Sloth" = "Βραδύποδας";
 "Hide" = "Απόκρυψη";
 "About bradipo" = "Πληροφορίες για το bradipo";
 "GitHub" = "GitHub";
