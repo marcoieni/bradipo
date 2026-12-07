@@ -54,7 +54,7 @@ The release workflow runs the tests, builds bradipo with the tag's version, and 
 - **Signing.** Releases are signed ad hoc and not notarized, which is why users of the disk image need the Gatekeeper step in [Install from the disk image](../README.md#install-from-the-disk-image). Notarizing requires a paid Apple Developer ID.
 - **Release notes.** They link to the README's `#install` and `#install-from-the-disk-image` headings, so keep those two headings as they are.
 
-To package and check a local build the same way, run:
+To package and check a local build the same way (the layered-icon check runs only on Actions), run:
 
 ```sh
 ./scripts/build-app.sh 0.2.0
