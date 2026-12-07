@@ -260,7 +260,7 @@
 
 "Break interval" = "休憩間隔";
 "Break frequency" = "休憩の頻度";
-"Time between breaks" = "次の休憩までの時間";
+"Time between breaks" = "休憩と休憩の間の時間";
 "How often" = "どのくらいの頻度";
 "Break time" = "休憩時間";
 "Long break after" = "長い休憩までの回数";
