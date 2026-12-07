@@ -346,6 +346,17 @@
 
 /* Other words that find a setting in a search of Settings */
 
+/* Words that someone who wants breaks more or less often might search for, to find the work interval: the time
+   from one break to the next. A search finds any part of them, so leave out the words for long, length and
+   duration, which would find the work interval for the long breaks or a break's length, and where the singular for
+   a break isn't inside the plural, as Italian "pausa" isn't in "pause", put the singular in one of them. */
+"Break interval" = "Intervallo tra le pause";
+"Break frequency" = "Frequenza delle pause";
+"Time between breaks" = "Tempo tra una pausa e l’altra";
+"How often" = "Ogni quanto";
+/* What someone who wants longer or shorter breaks might search for, to find the lengths of the short and the long
+   break: the words people type for how long a break lasts, as one phrase. */
+"Break time" = "Tempo di pausa";
 "Long break after" = "Pausa lunga dopo";
 "Long break frequency" = "Frequenza della pausa lunga";
 "Postpone" = "Posticipa";

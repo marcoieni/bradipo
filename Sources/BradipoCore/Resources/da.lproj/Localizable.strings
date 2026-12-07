@@ -261,6 +261,11 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "Pauseinterval";
+"Break frequency" = "Hyppighed af pauser";
+"Time between breaks" = "Tid mellem pauser";
+"How often" = "Hvor ofte";
+"Break time" = "Pausetid";
 "Long break after" = "Lang pause efter";
 "Long break frequency" = "Hyppighed af lange pauser";
 "Postpone" = "Udsæt";

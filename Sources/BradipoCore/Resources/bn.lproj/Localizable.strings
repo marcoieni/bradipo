@@ -261,6 +261,11 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "বিরতির মধ্যে ব্যবধান";
+"Break frequency" = "বিরতি কত ঘন ঘন";
+"Time between breaks" = "দুই বিরতির মাঝের সময়";
+"How often" = "কত ঘন ঘন";
+"Break time" = "বিরতির সময়";
 "Long break after" = "যতক্ষণ পরে দীর্ঘ বিরতি";
 "Long break frequency" = "দীর্ঘ বিরতি কত ঘন ঘন হবে";
 "Postpone" = "পিছিয়ে দিন";

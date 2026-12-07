@@ -261,6 +261,11 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "מרווח בין הפסקות";
+"Break frequency" = "תדירות הפסקות";
+"Time between breaks" = "זמן בין הפסקה להפסקה";
+"How often" = "כל כמה זמן";
+"Break time" = "זמן הפסקה";
 "Long break after" = "הפסקה ארוכה אחרי";
 "Long break frequency" = "תדירות הפסקות ארוכות";
 "Postpone" = "דחייה";

@@ -261,6 +261,11 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "Intervalo entre pausas";
+"Break frequency" = "Frequência das pausas";
+"Time between breaks" = "Tempo entre pausas";
+"How often" = "Com que frequência";
+"Break time" = "Tempo de pausa";
 "Long break after" = "Pausa longa após";
 "Long break frequency" = "Frequência das pausas longas";
 "Postpone" = "Adiar";

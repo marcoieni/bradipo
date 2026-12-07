@@ -261,6 +261,11 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "વિરામો વચ્ચેનો ગાળો";
+"Break frequency" = "વિરામનું આવર્તન";
+"Time between breaks" = "બે વિરામ વચ્ચેનો સમય";
+"How often" = "કેટલા સમયે";
+"Break time" = "વિરામનો સમય";
 "Long break after" = "આટલા વિરામ પછી લાંબો વિરામ";
 "Long break frequency" = "લાંબા વિરામની આવર્તન સંખ્યા";
 "Postpone" = "મુલતવી રાખો";

@@ -261,6 +261,11 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "فاصلهٔ استراحت‌ها";
+"Break frequency" = "بسامد استراحت";
+"Time between breaks" = "زمان بین استراحت‌ها";
+"How often" = "هر چند وقت یک بار";
+"Break time" = "زمان استراحت";
 "Long break after" = "استراحت طولانی پس از";
 "Long break frequency" = "بسامد استراحت طولانی";
 "Postpone" = "به تعویق انداختن";

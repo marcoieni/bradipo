@@ -261,6 +261,11 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "Razmak između stanki";
+"Break frequency" = "Učestalost stanki";
+"Time between breaks" = "Vrijeme između stanki";
+"How often" = "Koliko se često uzima stanka";
+"Break time" = "Duljina stanke";
 "Long break after" = "Duga stanka nakon";
 "Long break frequency" = "Učestalost dugih stanki";
 "Postpone" = "Odgodi";

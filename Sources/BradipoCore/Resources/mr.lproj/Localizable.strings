@@ -261,6 +261,11 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "विश्रांतींमधील अंतर";
+"Break frequency" = "विश्रांतीची वारंवारता";
+"Time between breaks" = "दोन विश्रांतींमधील वेळ";
+"How often" = "किती वेळा";
+"Break time" = "विश्रांतीची वेळ";
 "Long break after" = "इतक्या विश्रांतींनंतर मोठी विश्रांती";
 "Long break frequency" = "मोठ्या विश्रांतीची वारंवारता";
 "Postpone" = "पुढे ढकला";

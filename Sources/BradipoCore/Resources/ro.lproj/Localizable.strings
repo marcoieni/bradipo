@@ -261,6 +261,11 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "Interval între pauze";
+"Break frequency" = "Frecvența pauzelor";
+"Time between breaks" = "Timp între o pauză și alta";
+"How often" = "Cât de des";
+"Break time" = "Timp de pauză";
 "Long break after" = "Pauză lungă după";
 "Long break frequency" = "Frecvența pauzelor lungi";
 "Postpone" = "Amână";

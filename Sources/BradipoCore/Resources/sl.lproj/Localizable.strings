@@ -261,6 +261,11 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "Interval med odmori";
+"Break frequency" = "Pogostost odmorov";
+"Time between breaks" = "Čas med odmori";
+"How often" = "Kako pogosto";
+"Break time" = "Čas odmora";
 "Long break after" = "Dolg odmor po";
 "Long break frequency" = "Pogostost dolgih odmorov";
 "Postpone" = "Preloži";

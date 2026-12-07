@@ -261,6 +261,11 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "Интервал между почивките";
+"Break frequency" = "Честота на почивките";
+"Time between breaks" = "Време от една почивка до друга";
+"How often" = "Колко често";
+"Break time" = "Време за почивка";
 "Long break after" = "Дълга почивка след";
 "Long break frequency" = "Честота на дългите почивки";
 "Postpone" = "Отложи";

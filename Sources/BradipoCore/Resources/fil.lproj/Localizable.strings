@@ -261,6 +261,11 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "Agwat ng pahinga";
+"Break frequency" = "Dalas ng pahinga";
+"Time between breaks" = "Tagal sa pagitan ng mga pahinga";
+"How often" = "Gaano kadalas";
+"Break time" = "Oras ng pahinga";
 "Long break after" = "Mahabang pahinga pagkatapos ng";
 "Long break frequency" = "Dalas ng mahabang pahinga";
 "Postpone" = "Ipagpaliban";

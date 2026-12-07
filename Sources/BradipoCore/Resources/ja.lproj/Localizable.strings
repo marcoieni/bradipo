@@ -261,6 +261,11 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "休憩間隔";
+"Break frequency" = "休憩の頻度";
+"Time between breaks" = "休憩と休憩の間の時間";
+"How often" = "どのくらいの頻度";
+"Break time" = "休憩時間";
 "Long break after" = "長い休憩までの回数";
 "Long break frequency" = "長い休憩の頻度";
 "Postpone" = "先送り";

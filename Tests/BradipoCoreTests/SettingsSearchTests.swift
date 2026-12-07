@@ -706,6 +706,38 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(results("ریکارڈنگ", in: "ur").settings.map(\.place.setting) == [.screenSharing])
 }
 
+@Test func searchFindsTheWorkIntervalByHowOftenBreaksCome() {
+    // Someone who wants a break every 30 minutes rather than every 20 looks for how often breaks come, which no title
+    // says.
+    #expect(SettingsSearch.results(for: "break interval").settings.map(\.place.setting) == [.workInterval])
+    #expect(SettingsSearch.results(for: "time between breaks").settings.map(\.place.setting) == [.workInterval])
+    #expect(SettingsSearch.results(for: "how often").settings.map(\.place.setting) == [.workInterval])
+}
+
+@Test func breakFrequencyOpensTheWorkIntervalAheadOfTheLongBreaks() {
+    // The work interval has the query as a keyword in full, while the long breaks' frequency only has it inside "Long
+    // break frequency". So the work interval comes first, and it's what opens as someone types.
+    let found = SettingsSearch.results(for: "break frequency")
+    #expect(found.settings.map(\.place.setting) == [.workInterval, .longBreakFrequency])
+    #expect(found.preview == .init(section: .rhythm, setting: .workInterval))
+}
+
+@Test func theWorkIntervalsKeywordsDoNotFindItForTheLongBreaksOrTheLengths() {
+    // None of its keywords says "long" or "length", which find the other settings of the rhythm.
+    #expect(SettingsSearch.results(for: "long break frequency").settings.map(\.place.setting) == [.longBreakFrequency])
+    #expect(SettingsSearch.results(for: "break length").settings.map(\.place.setting)
+        == [.shortBreakLength, .longBreakLength])
+}
+
+@Test func breakTimeOpensTheLengthsAheadOfTheWorkInterval() {
+    // Someone who types "break time" more likely means how long a break lasts. The work interval's "Time between
+    // breaks" has both words, but only the lengths have the query as a whole keyword, so they come first and the
+    // short break's opens.
+    let found = SettingsSearch.results(for: "break time")
+    #expect(found.settings.map(\.place.setting) == [.shortBreakLength, .longBreakLength, .workInterval])
+    #expect(found.preview == .init(section: .rhythm, setting: .shortBreakLength))
+}
+
 @Test func searchFindsTheSnoozeSettingByOtherWordsForPuttingABreakOff() {
     // Someone looking for a way to put a break off might not think of the word "snooze".
     #expect(SettingsSearch.results(for: "postpone").settings.map(\.place.setting) == [.snoozeLength])
@@ -765,6 +797,27 @@ private func highlights(of query: String, in title: String) -> [String]? {
     // The menu and the banner say "Posticipa", where the setting is "Durata del posticipo".
     #expect(SettingsSearch.results(for: "posticipa", in: Locale(identifier: "it_IT")).settings.map(\.place.setting)
         == [.snoozeLength])
+}
+
+@Test func anItalianSearchFindsTheWorkIntervalByHowOftenBreaksCome() {
+    func settings(_ query: String) -> [Setting?] {
+        SettingsSearch.results(for: query, in: Locale(identifier: "it_IT")).settings.map(\.place.setting)
+    }
+    #expect(settings("frequenza delle pause") == [.workInterval])
+    #expect(settings("ogni quanto") == [.workInterval])
+    // Someone may type the singular, which isn't inside the plural "pause". The work interval's keyword "Tempo tra una
+    // pausa e l’altra" has it, so the work interval is listed with the long breaks' frequency, and first, as in the
+    // sidebar.
+    #expect(settings("frequenza pausa") == [.workInterval, .longBreakFrequency])
+    #expect(settings("frequenza della pausa lunga") == [.longBreakFrequency])
+}
+
+@Test func aRomanianSearchWithTheSingularForABreakFindsTheWorkIntervalFirst() {
+    // The singular "pauză" isn't inside the plural "pauze", and the long breaks' frequency has it in "Pauză lungă
+    // după". The work interval has it in "Timp între o pauză și alta", so it's listed too, and first, as in the
+    // sidebar.
+    let found = SettingsSearch.results(for: "frecvență pauză", in: Locale(identifier: "ro"))
+    #expect(found.settings.map(\.place.setting) == [.workInterval, .longBreakFrequency])
 }
 
 @Test func aTurkishSearchMatchesTheUppercaseOfDotlessI() throws {

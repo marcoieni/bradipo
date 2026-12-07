@@ -261,6 +261,11 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "இடைவேளை இடைவெளி";
+"Break frequency" = "இடைவேளை அதிர்வெண்";
+"Time between breaks" = "இடைவேளைகளுக்கு இடையிலான நேரம்";
+"How often" = "எவ்வளவு அடிக்கடி";
+"Break time" = "இடைவேளை நேரம்";
 "Long break after" = "நீண்ட இடைவேளை வருவதற்கு முன்";
 "Long break frequency" = "நீண்ட இடைவேளைகளின் இடைவெளி";
 "Postpone" = "ஒத்திவை";

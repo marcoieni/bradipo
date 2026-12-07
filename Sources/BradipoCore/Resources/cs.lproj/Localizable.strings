@@ -261,6 +261,11 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "Interval mezi přestávkami";
+"Break frequency" = "Četnost přestávek";
+"Time between breaks" = "Čas mezi přestávkami";
+"How often" = "Jak často";
+"Break time" = "Doba přestávky";
 "Long break after" = "Dlouhá přestávka po";
 "Long break frequency" = "Četnost dlouhých přestávek";
 "Postpone" = "Odložit";

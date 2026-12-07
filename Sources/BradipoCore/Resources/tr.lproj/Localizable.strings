@@ -261,6 +261,11 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "Mola aralığı";
+"Break frequency" = "Mola sıklığı";
+"Time between breaks" = "Molalar arasındaki süre";
+"How often" = "Ne sıklıkla";
+"Break time" = "Mola zamanı";
 "Long break after" = "Uzun mola öncesi";
 "Long break frequency" = "Uzun mola sıklığı";
 "Postpone" = "Ertele";

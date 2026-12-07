@@ -261,6 +261,11 @@
 
 /* Other words that find a setting in a search of Settings */
 
+"Break interval" = "Διάστημα μεταξύ διαλειμμάτων";
+"Break frequency" = "Συχνότητα διαλειμμάτων";
+"Time between breaks" = "Χρόνος μεταξύ διαλειμμάτων";
+"How often" = "Πόσο συχνά";
+"Break time" = "Χρόνος διαλείμματος";
 "Long break after" = "Μεγάλο διάλειμμα μετά από";
 "Long break frequency" = "Συχνότητα μεγάλων διαλειμμάτων";
 "Postpone" = "Αναβολή";
