@@ -95,11 +95,16 @@ enum DefaultsKey {
         for kind in [BreakKind.short, .long] { forgetDefaultPhrases(for: kind, in: defaults, domain: domain) }
     }
 
-    /// Whether the keys saved before a launch show that bradipo ran on this Mac before, which takes one of its own.
+    /// Whether the keys saved before a launch show that bradipo ran on this Mac before, which takes one of its own: a
+    /// setting, a pause, the break history, where a banner was dragged on a display, or the Settings window's frame.
     /// macOS can save others for an app that has never run, such as a language chosen for it alone in System Settings,
     /// or a keyboard shortcut for one of its menu items (`NSUserKeyEquivalents`).
     @MainActor static func showEarlierUse(savedKeys: some Sequence<String>) -> Bool {
-        savedKeys.contains { settings[$0] != nil || $0 == pauseEnd || $0 == breakHistory }
+        savedKeys.contains { key in
+            settings[key] != nil || [pauseEnd, breakHistory, "NSWindow Frame \(SettingsWindow.frameName)"].contains(key)
+                // v0.1.0 to v0.1.2 saved a banner's placement under an older name.
+                || [BreakCardPlacement.keyPrefix, "breakCardPosition."].contains { key.hasPrefix($0) }
+        }
     }
 
     /// Saves that bradipo no longer asks to open at login, as the question shows: it asks once.

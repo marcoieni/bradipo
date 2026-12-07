@@ -59,6 +59,19 @@ import Testing
     #expect(DefaultsKey.showEarlierUse(savedKeys: ["NSUserKeyEquivalents", DefaultsKey.workSeconds]))
 }
 
+@MainActor @Test func aDraggedBannerShowsThatBradipoRanBefore() {
+    // Where a banner was dragged on a display, which can be all that an earlier version saved. v0.1.3 and v0.1.4 save
+    // it under the display's identifier after this name.
+    #expect(DefaultsKey.showEarlierUse(savedKeys: ["breakCardPlacement.37D8832A-2D66-02CA-B9F7-8F30A301B230"]))
+    // v0.1.0 to v0.1.2 saved it under an older one.
+    #expect(DefaultsKey.showEarlierUse(savedKeys: ["breakCardPosition.37D8832A-2D66-02CA-B9F7-8F30A301B230"]))
+}
+
+@MainActor @Test func aMovedSettingsWindowShowsThatBradipoRanBefore() {
+    // AppKit saves the window's frame under its autosave name once it's moved or resized.
+    #expect(DefaultsKey.showEarlierUse(savedKeys: ["NSWindow Frame Settings"]))
+}
+
 @MainActor @Test func aCopyOnADiskImageLeavesTheQuestionToTheCopyInApplications() {
     let fromDiskImage = FirstLaunch.loginQuestion(saved: nil, usedBefore: false, launchedByLink: false,
                                                   launchesAtLogin: false, runsFromReadOnlyVolume: true)
