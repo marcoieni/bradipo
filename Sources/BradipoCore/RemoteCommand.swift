@@ -110,7 +110,8 @@ public enum RemoteCommand: Equatable, Sendable {
     ]
 
     /// What the menu would do for the command while the timer is in `timer`'s state, or nil if the menu doesn't
-    /// offer it then, as it greys out or hides the item.
+    /// offer it then, as it greys out or hides the item. A pause during a break, which has no pause button then, is
+    /// what the menu takes for it: the snooze, then the pause.
     ///
     /// It goes by what the timer knows for certain. Whether a meeting, an app in front or time away holds a break
     /// needs a fresh look at the Mac, which starting the break takes.

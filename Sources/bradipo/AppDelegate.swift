@@ -227,8 +227,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     /// Does what the menu item for the link's command does, and only if the menu offers it at the moment: one that
-    /// the menu greys out or hides does nothing. Unlike a click, a link doesn't tell the activity monitor that someone
-    /// is at the Mac, as a script can open one while nobody is.
+    /// the menu greys out or hides does nothing. A pause during a break, which has no pause button then, does what
+    /// the menu takes for it: the snooze, then the pause. Unlike a click, a link doesn't tell the activity monitor
+    /// that someone is at the Mac, as a script can open one while nobody is.
     private func run(_ url: URL) {
         let date = Date()
         let command: RemoteCommand
