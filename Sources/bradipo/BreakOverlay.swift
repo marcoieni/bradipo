@@ -1048,7 +1048,8 @@ private struct BreakCard: View {
                         .accessibilityInputLabels([Text(verbatim: stop), Text(verbatim: end)])
                 }
             // After Stop, as the parts of one capsule like Snooze and its arrow: − and +, then restart, which sets the
-            // countdown too, back to the break's full length, as in the menu.
+            // countdown too, back to the break's full length. As in the menu, the capsule is beside the time it sets,
+            // so any room the buttons don't need, such as in a long phrase's place, goes between Stop and it.
             capsule(scale: scale) {
                 minuteButton(.removeMinute, scale: scale)
                 capsuleDivider(scale: scale)
@@ -1066,6 +1067,10 @@ private struct BreakCard: View {
                     spokenCapsuleButton(restart, symbol: restartArrow, scale: scale, action: onRestart)
                 }
             }
+            // Laid out after Snooze and Stop, the frame takes only the room they leave, so their text doesn't shrink to
+            // share it, and it doesn't widen the banner. A spacer would, as the stack puts its spacing on both sides.
+            .frame(maxWidth: .infinity, alignment: .trailing)
+            .layoutPriority(-1)
         }
         .font(.system(size: 13 * scale, weight: .semibold, design: .rounded))
         .lineLimit(1)
