@@ -14,8 +14,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                                                     restart: #selector(restartTimer), addMinute: #selector(addMinute),
                                                     removeMinute: #selector(removeMinute))
     private let takeBreak = NSMenuItem()
-    private let takeLongBreak = NSMenuItem(title: String(bradipo: "Take a Long Break"),
-                                           action: #selector(startBreak(_:)), keyEquivalent: "")
+    private let takeLongBreak = NSMenuItem(title: "", action: #selector(startBreak(_:)), keyEquivalent: "")
     private lazy var settings = SettingsWindow(host: SettingsHost(
         overlay: overlay, login: login, updater: Updater(),
         ignoredApps: Binding { @MainActor [weak self] in self?.ignoredApps ?? [:] } set: { @MainActor [weak self] in
@@ -476,13 +475,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if isOpeningOrTrackingMenu {
             timerHeader.update(timer: clock, text: text)
         }
-        takeBreak.title = text.breakActionTitle
-        takeBreak.subtitle = text.breakActionSubtitle
+        takeBreak.setTitle(text.breakActionTitle, subtitle: text.breakActionSubtitle)
         takeBreak.action = resting ? #selector(endBreak) : #selector(startBreak(_:))
         takeBreak.isEnabled = resting || clock.canStartBreak
         // While a long break is next, the break action already offers it.
         takeLongBreak.isHidden = resting || !clock.longBreaksEnabled || clock.breakKind == .long
-        takeLongBreak.subtitle = text.longBreakActionSubtitle
+        takeLongBreak.setTitle(String(bradipo: "Take a Long Break"), subtitle: text.longBreakActionSubtitle)
         takeLongBreak.isEnabled = clock.canStartBreak
         if resting {
             overlay.show(timer: clock)
@@ -986,6 +984,34 @@ private struct StatusItemLook {
 
 private final class ClickThroughImageView: NSImageView {
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
+}
+
+private extension NSMenuItem {
+    /// Sets the title, and the subtitle below it unless that's nil.
+    ///
+    /// AppKit draws a title and its subtitle as one text aligned by the Mac's language, which `RightToLeftApplication`
+    /// doesn't change, so in a right-to-left language on a left-to-right Mac both lines would sit on the left of the
+    /// menu. There the item gets both lines as one right-aligned attributed title, the second in AppKit's subtitle font
+    /// and color. Its subtitle stays nil: AppKit wouldn't draw it beside an attributed title, but would still make room
+    /// for it.
+    func setTitle(_ title: String, subtitle: String?) {
+        guard let subtitle, NSApp.userInterfaceLayoutDirection == .rightToLeft,
+              NSParagraphStyle.defaultWritingDirection(forLanguage: nil) == .leftToRight else {
+            attributedTitle = nil
+            self.title = title
+            self.subtitle = subtitle
+            return
+        }
+        let style = NSMutableParagraphStyle()
+        style.alignment = .right
+        let text = NSMutableAttributedString(string: title + "\n", attributes: [.paragraphStyle: style])
+        text.append(NSAttributedString(string: subtitle, attributes: [
+            .paragraphStyle: style, .font: NSFont.preferredFont(forTextStyle: .subheadline),
+            .foregroundColor: NSColor.secondaryLabelColor,
+        ]))
+        attributedTitle = text
+        self.subtitle = nil
+    }
 }
 
 private extension NSMenu {
