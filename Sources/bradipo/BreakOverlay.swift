@@ -690,16 +690,20 @@ private struct BreakCard: View {
                     let scale = min(widthScale, heightScale)
                     // In a banner stretched wider than its height scales it, a phrase that needs more room takes
                     // it, with the label growing up to the banner's width, so the banner shows more of a long
-                    // phrase, on fewer lines. Any other banner keeps the phrase within its limit, scaled: the
-                    // natural width is rounded up to a whole point, which leaves the row a little wider than
-                    // that: enough to let a word move up a line.
-                    let phraseWidth = widthScale > heightScale ? .infinity : Self.phraseLimit * scale
+                    // phrase, on fewer lines. Any other banner keeps the phrase within its limit, scaled, so that
+                    // its lines break where they do at the natural size. The row is a little wider than that, as
+                    // the natural width is rounded up to a whole point, and scaled up, that's room enough to move
+                    // a word up a line.
+                    let stretched = widthScale > heightScale
+                    let phraseWidth = stretched ? .infinity : Self.phraseLimit * scale
                     // The label is at least its natural width scaled, so the sloth, the divider and the time stay
-                    // where scaling puts them, also where the label would like to be narrower. Font widths needn't
-                    // change in proportion to their point size. And with the natural width rounded up, even at
-                    // the natural size the label would like a fraction of a point less: with a short phrase, the
-                    // sloth and the time would sit a quarter of a point in from their places.
-                    PreferredWidth(minimum: naturalSize.width * scale) {
+                    // where scaling puts them, also where the label would like to be narrower, as it can: font
+                    // widths needn't change in proportion to their point size, and the natural width is rounded
+                    // up, so even at the natural size it would like a fraction of a point less. With a short
+                    // phrase, the sloth and the time would then sit a quarter of a point in from their places.
+                    // Unstretched, that's the banner's width, given as such: the natural width scaled can come
+                    // out a rounding error short of it, which would have the label measured at every tick.
+                    PreferredWidth(minimum: stretched ? naturalSize.width * scale : area.size.width) {
                         label(scale: scale, phraseWidth: phraseWidth)
                     }
                     .frame(width: area.size.width, height: area.size.height)
