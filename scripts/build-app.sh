@@ -59,13 +59,14 @@ if xcrun --find actool >/dev/null 2>&1; then
     rm -rf "$icon"
     mkdir "$icon"
     minimum=$(plutil -extract LSMinimumSystemVersion raw -o - Resources/Info.plist)
+    icon_name=$(plutil -extract CFBundleIconName raw -o - Resources/Info.plist)
     xcrun actool Resources/bradipo.icon --compile "$icon" \
         --platform macosx --target-device mac --minimum-deployment-target "$minimum" \
-        --app-icon bradipo --output-partial-info-plist "$icon/Info.plist" \
+        --app-icon "$icon_name" --output-partial-info-plist "$icon/Info.plist" \
         --output-format human-readable-text --errors --warnings
     cp "$icon/Assets.car" "$contents/Resources/"
 else
-    echo "Compiling bradipo.icon needs actool, which comes with Xcode, so the app gets the flat bradipo.icns" >&2
+    echo "Compiling bradipo.icon needs actool, which comes with Xcode, so the app gets the flat bradipo.icns. With Xcode installed but the Command Line Tools selected, select Xcode with xcode-select -s or DEVELOPER_DIR" >&2
 fi
 # bradipo's text is in BradipoCore's resources, which swift build puts in a bundle of their own. The code that it
 # generates to find them looks in the app's Resources, and stops bradipo if they aren't there. They're a folder like the

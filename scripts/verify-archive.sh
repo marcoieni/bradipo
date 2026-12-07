@@ -46,10 +46,14 @@ check_app() {
     check_strings
     # build-app.sh compiles the layered icon only with Xcode, and without it
     # the app shows the flat bradipo.icns. Actions builds with Xcode, so a
-    # release must have the layered icon.
-    if [ -n "${GITHUB_ACTIONS-}" ] && [ ! -f "$app/Contents/Resources/Assets.car" ]; then
-        echo "The app in $payload doesn't have Assets.car, the layered icon" >&2
-        exit 1
+    # release must have the icon that CFBundleIconName names in Assets.car.
+    if [ -n "${GITHUB_ACTIONS-}" ]; then
+        icon_name=$(plutil -extract CFBundleIconName raw -o - "$app/Contents/Info.plist" 2>/dev/null) || icon_name=
+        if [ -z "$icon_name" ] || ! assetutil --info "$app/Contents/Resources/Assets.car" 2>/dev/null |
+            grep -Eq "\"Name\"[[:space:]]*:[[:space:]]*\"$icon_name\""; then
+            echo "The app in $payload doesn't have its layered icon, ${icon_name:-(none)}, in Assets.car" >&2
+            exit 1
+        fi
     fi
 }
 
