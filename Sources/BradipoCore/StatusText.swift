@@ -44,8 +44,9 @@ public struct StatusText: Sendable {
     /// "Snooze Short Break" or "Snooze Long Break", the name that VoiceOver and Voice Control know the button beside
     /// the countdown by during a break, when it snoozes the break that's running.
     public let snoozeActionTitle: String
-    /// What that button's tooltip says it does, in the words of the banner's snooze button: "Snooze 2 min", or,
-    /// outside working hours, when a snoozed break waits for them, "Snooze until working hours".
+    /// What that button's tooltip says it does: the title of the banner's snooze button, such as "Snooze 2 min", or,
+    /// outside working hours, when a snoozed break waits for them, that button's VoiceOver name, "Snooze until working
+    /// hours", as its title is just "Snooze" then.
     public let snoozeActionHelp: String
 
     /// - Parameters:
