@@ -2976,9 +2976,15 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     timer.startBreak(at: 0, activity: .active)
     #expect(timer.hasSnoozeChoice)
 
+    // A work interval of a minute holds the 2 minutes set to a minute, which the snooze button snoozes for. The preset
+    // of 20 seconds is the one other length then, which is enough for the arrow to show.
+    timer.configure(workDuration: 60, breakDuration: 20, at: 1)
+    #expect(timer.otherSnoozeLengths == [20])
+    #expect(timer.hasSnoozeChoice)
+
     // A work interval of 20 seconds holds the 2 minutes set to 20 seconds, and fits no longer preset. The banner's
     // snooze button already snoozes for those 20 seconds, so its arrow would have nothing else to offer.
-    timer.configure(workDuration: 20, breakDuration: 20, at: 1)
+    timer.configure(workDuration: 20, breakDuration: 20, at: 2)
     #expect(timer.snoozeChoices == [20])
     #expect(timer.otherSnoozeLengths == [])
     #expect(!timer.hasSnoozeChoice)

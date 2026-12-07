@@ -76,7 +76,7 @@ private var resting: BreakTimer {
     #expect(lengths.map(\.tag) == [20, 60, 120, 600])
     // A length chosen from the list is for this snooze alone and leaves the one set as it is, so a check, which in a
     // menu marks a choice that moves to the item picked next, would mislead.
-    #expect(lengths.map(\.state) == [.off, .off, .off, .off])
+    #expect(lengths.allSatisfy { $0.state == .off })
     // Under its heading, the list holds those lengths alone. `snoozeLengths(in:)` keeps only the items that snooze,
     // so it would miss another, such as an item for the 5 minutes set that snoozes nothing and is there to be checked.
     #expect(list.items.first?.isSectionHeader == true)
