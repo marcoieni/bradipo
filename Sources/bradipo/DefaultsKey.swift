@@ -57,14 +57,14 @@ enum DefaultsKey {
     /// The break history, as `BreakHistory.savedData`. It isn't a setting, so restoring settings keeps it, and it
     /// doesn't count as a change that there is to restore.
     static let breakHistory = "breakHistory"
-    /// Saved as bradipo asks, on its first launch, to open at login, so that something is saved and it never asks
-    /// again (see `FirstLaunch.asksToLaunchAtLogin`). It isn't a setting either, so Restore Defaults keeps it: the
-    /// person who restores is in Settings, by the Launch at login switch that the reset turns off.
-    static let askedToLaunchAtLogin = "askedToLaunchAtLogin"
+    /// Whether bradipo still asks to open at login, which the first launch of a version that asks decides and saves
+    /// (see `FirstLaunch.loginQuestion`). It isn't a setting either, so Restore Defaults keeps it: the person who
+    /// restores is in Settings, by the Launch at login switch that the reset turns off.
+    static let asksToLaunchAtLogin = "asksToLaunchAtLogin"
 
     /// The preferences shown in Settings and their values on a fresh install.
-    /// The pause deadline is timer state and survives restoring settings, and so do the break history and the note
-    /// that bradipo asked to open at login. So does the frame AppKit saves for the Settings window, with the autosave
+    /// The pause deadline is timer state and survives restoring settings, and so do the break history and whether
+    /// bradipo still asks to open at login. So does the frame AppKit saves for the Settings window, with the autosave
     /// name `SettingsWindow.frameName`: it isn't a setting, and resetting it would move the window that Restore
     /// Defaults is clicked in.
     @MainActor private static let settings: [String: Any] = [
@@ -93,6 +93,13 @@ enum DefaultsKey {
         defaults.register(defaults: settings)
         // Earlier versions saved the phrases typed back to the original ones, which kept them in that language.
         for kind in [BreakKind.short, .long] { forgetDefaultPhrases(for: kind, in: defaults, domain: domain) }
+    }
+
+    /// Whether the keys saved before a launch show that bradipo ran on this Mac before, which takes one of its own.
+    /// macOS can save others for an app that has never run, such as a language chosen for it alone in System Settings,
+    /// or a keyboard shortcut for one of its menu items (`NSUserKeyEquivalents`).
+    @MainActor static func showEarlierUse(savedKeys: some Sequence<String>) -> Bool {
+        savedKeys.contains { settings[$0] != nil || $0 == pauseEnd || $0 == breakHistory }
     }
 
     /// The keys of the settings that restoring changes, and of the banner placements saved. Any of them enables

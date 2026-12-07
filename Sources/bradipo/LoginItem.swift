@@ -20,24 +20,26 @@ final class LoginItem {
         status = service.status
     }
 
-    func setEnabled(_ enabled: Bool) {
+    /// Returns whether it opened Login Items in System Settings, which then takes the keyboard: to approve the login
+    /// item, or because the person chose to after a failure.
+    @discardableResult func setEnabled(_ enabled: Bool) -> Bool {
         // The switch can show a status older than a change made in System Settings.
         // Then the login item may already be as asked, and flipping it would do the opposite.
         refresh()
         defer { refresh() }
         do {
             guard enabled else {
-                guard isRegistered else { return }
+                guard isRegistered else { return false }
                 try service.unregister()
-                return
+                return false
             }
-            guard status != .enabled else { return }
+            guard status != .enabled else { return false }
             if status != .requiresApproval {
                 try service.register()
             }
-            if service.status == .requiresApproval {
-                SMAppService.openSystemSettingsLoginItems()
-            }
+            guard service.status == .requiresApproval else { return false }
+            SMAppService.openSystemSettingsLoginItems()
+            return true
         } catch {
             let alert = NSAlert()
             alert.messageText = String(bradipo: "Couldn’t change Launch at Login")
@@ -45,9 +47,9 @@ final class LoginItem {
             alert.addButton(withTitle: String(bradipo: "OK"))
             alert.addButton(withTitle: String(bradipo: "Open Login Items…"))
             NSApp.activate()
-            if alert.runModal() == .alertSecondButtonReturn {
-                SMAppService.openSystemSettingsLoginItems()
-            }
+            guard alert.runModal() == .alertSecondButtonReturn else { return false }
+            SMAppService.openSystemSettingsLoginItems()
+            return true
         }
     }
 }
