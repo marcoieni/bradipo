@@ -732,7 +732,7 @@ private struct BreakCard: View {
     private func buttons(scale: CGFloat) -> some View {
         let timer = countdown.timer
         let snooze = String(bradipo: "Snooze")
-        let timedSnooze = timer.snoozeLength.map { String(bradipo: "Snooze \(DurationDraft.title(Int($0)))") }
+        let timedSnooze = timer.snoozeLength.map { StatusText.snoozeTitle(lasting: $0) }
         let spokenSnooze = timer.snoozeLength.map(snoozeDescription) ?? String(bradipo: "Snooze until working hours")
         let stop = String(bradipo: "Stop")
         let end = timer.breakKind == .short ? String(bradipo: "End short break") : String(bradipo: "End long break")

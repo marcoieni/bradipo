@@ -100,9 +100,14 @@ public struct StatusText: Sendable {
         breakActionSubtitle = actionHold ?? Self.breakActionSubtitle(for: timer, locale: locale)
         longBreakActionSubtitle = actionHold
         snoozeActionTitle = forKind("Snooze Short Break", "Snooze Long Break")
-        snoozeActionHelp = timer.snoozeLength.map {
-            String(bradipo: "Snooze \(DurationDraft.title(Int($0), in: locale))", locale: locale)
-        } ?? String(bradipo: "Snooze until working hours", locale: locale)
+        snoozeActionHelp = timer.snoozeLength.map { Self.snoozeTitle(lasting: $0, locale: locale) }
+            ?? String(bradipo: "Snooze until working hours", locale: locale)
+    }
+
+    /// What snoozing a break for `length` is called, such as "Snooze 2 min": the banner's snooze button, and the
+    /// tooltip of the menu's.
+    public static func snoozeTitle(lasting length: TimeInterval, locale: Locale = .interface) -> String {
+        String(bradipo: "Snooze \(DurationDraft.title(Int(length), in: locale))", locale: locale)
     }
 
     /// What a meeting or an app in front that holds breaks is doing, such as "Discord is using the mic", "Mic in use",
