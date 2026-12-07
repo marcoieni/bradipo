@@ -44,6 +44,13 @@ check_app() {
     # must never change.
     check_key CFBundleIdentifier identifier com.marcoieni.bradipo
     check_strings
+    # build-app.sh compiles the layered icon only with Xcode, and without it
+    # the app shows the flat bradipo.icns. Actions builds with Xcode, so a
+    # release must have the layered icon.
+    if [ -n "${GITHUB_ACTIONS-}" ] && [ ! -f "$app/Contents/Resources/Assets.car" ]; then
+        echo "The app in $payload doesn't have Assets.car, the layered icon" >&2
+        exit 1
+    fi
 }
 
 # Fails unless the app has the strings table of each language in
