@@ -61,10 +61,11 @@ private let english = Locale(identifier: "en")
 @Test func theCommandThatAScriptRowAsksForIsCodeInEveryLanguage() throws {
     // The row reads its problem as inline Markdown, as the info button reads an info, so the command shows in a
     // monospaced font. A translation that changed it or lost a backtick would show it as words, or with a stray
-    // backtick.
-    let notExecutable = "The file isn't executable. Run `chmod +x` on it in Terminal."
+    // backtick. The words are the ones the row shows, taken from the problem rather than copied here, so the test
+    // follows them if they're reworded.
     for language in try languages() {
-        #expect(try code(in: try strings(in: language)[notExecutable]) == ["chmod +x"], "\(language)")
+        let words = BreakScript.Problem.notExecutable.words(in: Locale(identifier: language))
+        #expect(try code(in: words) == ["chmod +x"], "\(language)")
     }
 }
 

@@ -192,15 +192,15 @@ private struct SearchFocusTarget: ViewModifier {
 }
 
 /// A row's title, with a line of detail under it where there's something to add, and a button after the title that
-/// shows more about a setting that has more to say. A problem that keeps the setting from working takes the detail's
-/// place.
+/// shows more about a setting that has more to say. A problem with the setting takes the detail's place.
 private struct RowLabel: View {
-    /// What keeps a setting from working, such as a script's file that's missing. The row marks it as a warning, so
-    /// that it doesn't pass for a hint.
+    /// What keeps a setting from working, such as a script's file that's missing, or a typed length that can't be
+    /// saved. The row marks it as a warning, so that it doesn't pass for a hint.
     struct Problem {
         /// Inline Markdown, whose code shows in a monospaced font, as in an info.
         let words: String
-        /// For a problem that a click leads to the fix of, such as a place in System Settings that the words name.
+        /// What a click on the problem does to fix it, such as opening the place in System Settings that the words
+        /// name.
         let fix: (() -> Void)?
 
         init(_ words: String, fix: (() -> Void)? = nil) {
@@ -246,35 +246,50 @@ private struct RowLabel: View {
     }
 }
 
-/// A row's problem, after the triangle that System Settings marks a warning with. The words keep the color of a hint,
-/// or of a link, which stay legible in either appearance and with Increase Contrast, as the triangle's yellow wouldn't
-/// be on a light background.
+/// A row's problem, after a triangle like the one that System Settings marks a warning with. Only the triangle is
+/// colored: colored words wouldn't be legible on a light background, while a hint's grey and a link's blue are, in
+/// either appearance and with Increase Contrast.
 private struct ProblemLine: View {
     let problem: RowLabel.Problem
+    @Environment(\.colorScheme) private var colorScheme
+
+    /// The triangle's color in the light appearance. On a light row, System Settings' yellow stands out by only about
+    /// 1.4:1, and its white exclamation mark by 1.5:1 from the yellow, which is less than the 3:1 that WCAG asks of an
+    /// icon that has to be seen. This darker yellow has about 3.6:1 to the row, and the mark has 3.8:1 to it.
+    private static let lightYellow = Color(.sRGB, red: 0.72, green: 0.45, blue: 0)
 
     var body: some View {
         if let fix = problem.fix {
-            // A link, as the words name where a click leads. The button's label is the triangle and the words, so
-            // VoiceOver reads both.
+            // A link, as the words name where a click leads.
             Button(action: fix) { line }
                 .buttonStyle(.link)
         } else {
             line
-                // VoiceOver reads the triangle by the name macOS gives its symbol, "warning" in English, before the
-                // words, as one line.
-                .accessibilityElement(children: .combine)
         }
     }
 
     private var line: some View {
         // On the words' first baseline, where the triangle stays beside the first line of a problem that wraps.
         HStack(alignment: .firstTextBaseline, spacing: 4) {
-            Image(systemName: "exclamationmark.triangle.fill")
-                .symbolRenderingMode(.multicolor)
+            triangle
+                // VoiceOver reads the words alone, as the text "The file is missing." or the link "Approve in System
+                // Settings…", which say by themselves that something's wrong.
+                .accessibilityHidden(true)
             words
                 .fixedSize(horizontal: false, vertical: true)
         }
         .font(.subheadline)
+    }
+
+    @ViewBuilder private var triangle: some View {
+        let triangle = Image(systemName: "exclamationmark.triangle.fill")
+        if colorScheme == .dark {
+            // System Settings' yellow, which stands out from a dark row.
+            triangle.symbolRenderingMode(.multicolor)
+        } else {
+            // The same white exclamation mark, on the darker yellow.
+            triangle.symbolRenderingMode(.palette).foregroundStyle(.white, Self.lightYellow)
+        }
     }
 
     @ViewBuilder private var words: some View {
@@ -508,7 +523,7 @@ private struct ScriptRow: View {
                 }
             }
         } label: {
-            RowLabel(setting, problem: problem?.errorDescription.map { RowLabel.Problem($0) })
+            RowLabel(setting, problem: problem.map { RowLabel.Problem($0.words()) })
         }
         .onAppear(perform: check)
         // The file can change while the window is in the background, such as with `chmod +x` in Terminal.
@@ -699,7 +714,8 @@ private struct DurationPicker: View {
     private var lengths: [Int] {
         seconds == 0 || presets.contains(seconds) ? presets : (presets + [seconds]).sorted()
     }
-    /// What to enter, while the fields show text that Return turned away. The row says it in place of its detail.
+    /// What to enter, while the fields show text that Return turned away. The row shows it as a problem, in place of
+    /// its detail.
     private var problem: String? { isEditing && rejected == draft ? draft.problem : nil }
     /// The note, unless the row says what to enter in its place. The pop-up's hint goes with what the row shows.
     private var shownNote: String? { problem == nil ? note : nil }
@@ -754,9 +770,9 @@ private struct DurationPicker: View {
                 if isEditing { ClickOutside(perform: commit).accessibilityHidden(true) }
             }
         } label: {
-            RowLabel(setting, detail: problem ?? shownNote.map {
-                [setting.detail(), $0].compactMap(\.self).joined(separator: "\n")
-            })
+            RowLabel(setting,
+                     detail: shownNote.map { [setting.detail(), $0].compactMap(\.self).joined(separator: "\n") },
+                     problem: problem.map { RowLabel.Problem($0) })
         }
         // Moving between the two fields keeps editing the same length, so only leaving both saves it.
         .onChange(of: focus) {

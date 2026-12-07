@@ -8,10 +8,14 @@ public enum BreakScript {
         case missing
         case notExecutable
 
-        public var errorDescription: String? {
+        public var errorDescription: String? { words() }
+
+        /// The words in the language of `locale`.
+        public func words(in locale: Locale = .interface) -> String {
             switch self {
-            case .missing: String(bradipo: "The file is missing.")
-            case .notExecutable: String(bradipo: "The file isn't executable. Run `chmod +x` on it in Terminal.")
+            case .missing: String(bradipo: "The file is missing.", locale: locale)
+            case .notExecutable:
+                String(bradipo: "The file isn't executable. Run `chmod +x` on it in Terminal.", locale: locale)
             }
         }
     }
