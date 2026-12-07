@@ -48,10 +48,11 @@ struct SettingsView: View {
                         // `ContentUnavailableView.search` has SwiftUI's words, which are English in the languages of
                         // bradipo that macOS lacks, such as Swahili. This is the same view with bradipo's words. A
                         // `String` shows the query as typed, not as Markdown. Invisible direction isolates around it
-                        // keep it in the order it was typed where it runs the other way from the text, as a Latin
-                        // query does in Urdu. Foundation adds them by itself only in some cases, and not for a Latin
-                        // query at the start of the string, where Urdu has it. The locale is bradipo's, as SwiftUI's
-                        // view had, so that accessibility reads the words in their own language, not the person's.
+                        // keep it, and the line around it, in place where it runs the other way from the text, as a
+                        // Latin query does in Urdu. Foundation adds them by itself only in some cases, and not for a
+                        // Latin query at the start of the string, where Urdu has it. The locale is bradipo's, as
+                        // SwiftUI's view had, so that accessibility reads the words in their own language, not the
+                        // person's.
                         if navigation.places.isEmpty {
                             ContentUnavailableView {
                                 Label(String(bradipo: "No Results for “\("\u{2068}\(navigation.query)\u{2069}")”"),
