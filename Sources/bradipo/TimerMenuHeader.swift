@@ -141,9 +141,14 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
 
     func willHighlight(_ highlighted: Bool) {
         highlightedByKeyboard = highlighted && NSApp.currentEvent?.type == .keyDown
-        // Return doesn't reach an item with a view, so without a list there's nothing for the keyboard to do here.
-        split.showsMenuFocus = highlightedByKeyboard && super.submenu != nil
+        updateFocusRing()
         if !highlighted { split.presentingChoices = false }
+    }
+
+    /// The focus ring shows while the keyboard has the row highlighted and there's a list to open. Return doesn't
+    /// reach an item with a view, so without a list there's nothing for the keyboard to do here.
+    private func updateFocusRing() {
+        split.showsMenuFocus = highlightedByKeyboard && super.submenu != nil
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
@@ -160,16 +165,13 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
 
     func menuDidClose(_ menu: NSMenu) {
         openedList = nil
-        // A break that started or ended while the list was open changes the list. It changes once AppKit is done
-        // closing this one, while the menu is still open too.
-        perform(#selector(showList), with: nil, afterDelay: 0, inModes: [.eventTracking, .default])
         // A submenu opened by mouse can return keyboard focus to the header when the user presses Left.
         split.presentingChoices = false
         let event = NSApp.currentEvent?.type
-        if self.menu?.highlightedItem === self, event == .keyDown || event == .keyUp {
-            highlightedByKeyboard = true
-            split.showsMenuFocus = true
-        }
+        if self.menu?.highlightedItem === self, event == .keyDown || event == .keyUp { highlightedByKeyboard = true }
+        // A break that started or ended while the list was open changes the list, and the focus ring with it. It
+        // changes once AppKit is done closing this one, while the menu is still open too.
+        perform(#selector(showList), with: nil, afterDelay: 0, inModes: [.eventTracking, .default])
     }
 
     @objc private func openList(_ sender: Any?) {
@@ -283,6 +285,8 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     /// The item's title names the list, as its help for VoiceOver, which reads the countdown as the item's title
     /// instead (see `StatusText.menuAccessibilityLabel`).
     @objc private func showList() {
+        // Also when the list stays, as the keyboard can have come back to the row from it.
+        defer { updateFocusRing() }
         let list = timer?.phase != .resting ? pauseDurations : timer?.hasSnoozeChoice == true ? snoozeLengths : nil
         guard openedList == nil, super.submenu !== list else { return }
         submenu = list
@@ -293,8 +297,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         chevron.toolTip = name
         chevron.setAccessibilityLabel(name)
         chevron.isHidden = list == nil
-        // The hairline between the two buttons goes with the chevron, and the focus ring with the list.
-        split.showsMenuFocus = highlightedByKeyboard && list != nil
+        // The hairline between the two buttons goes with the chevron.
         split.needsDisplay = true
     }
 }
@@ -346,7 +349,7 @@ private final class SplitButtonGroup: ButtonCapsule {
     }
 
     var showsMenuFocus = false {
-        didSet { needsDisplay = true }
+        didSet { if showsMenuFocus != oldValue { needsDisplay = true } }
     }
 
     override func draw(_ dirtyRect: NSRect) {
