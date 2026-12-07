@@ -247,7 +247,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         toggleShortcut.action = toggle.action
         // The snooze button's chevron lists other lengths, as the banner's arrow does, so it needs one to offer, which
         // there isn't outside working hours. The list that's open stays until it closes: a pause chosen from it
-        // during a break stops the break first, and a snooze length chosen once the break is over beeps.
+        // during a break snoozes the break first, and a snooze length chosen once the break is over beeps.
         let list = resting ? (timer.hasSnoozeChoice ? snoozeLengths : nil) : pauseDurations
         if openedList == nil, super.submenu !== list { show(list) }
         removeMinute.isEnabled = timer.canMoveCountdown(by: -BreakTimer.countdownStep)

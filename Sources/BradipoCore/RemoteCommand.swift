@@ -2,11 +2,13 @@ import Foundation
 
 /// An action that another app asks for with a `bradipo://` link, such as a hotkey in Raycast or a shortcut.
 ///
-/// Each one is an action of the status menu. None changes a setting, quits bradipo or answers with anything, so a link
-/// that a web page opens can do no more than the menu can. Like a click, it can start or end a break, which runs the
-/// script and the shortcut that Settings chooses for that, but no link chooses them.
+/// Each one is an action of the status menu, or two of them: a pause during a break snoozes the break first. None
+/// changes a setting, quits bradipo or answers with anything, so a link that a web page opens can do no more than the
+/// menu can. Like a click, it can start or end a break, which runs the script and the shortcut that Settings chooses
+/// for that, but no link chooses them.
 public enum RemoteCommand: Equatable, Sendable {
-    /// Pauses reminders until `end`, or until they're resumed if it's nil.
+    /// Pauses reminders until `end`, or until they're resumed if it's nil. During a break, it snoozes the break first:
+    /// the menu's snooze button takes the pause button's place then, and pausing takes a click on each.
     case pause(until: Date?)
     case resume
     /// Resumes reminders that are paused by hand, or else pauses them as `pause` does.
@@ -52,6 +54,7 @@ public enum RemoteCommand: Equatable, Sendable {
 
     /// What a command does in the menu at a given moment. A toggle is either of the two actions it toggles between.
     public enum Action: Equatable, Sendable {
+        /// Pauses reminders as `BreakTimer.pause(until:at:)` does, which snoozes a break that's running first.
         case pause(until: Date?)
         case resume
         case takeBreak
@@ -114,8 +117,9 @@ public enum RemoteCommand: Equatable, Sendable {
     public func action(for timer: BreakTimer) -> Action? {
         let working = timer.phase == .working
         switch self {
-        // While reminders are paused, this changes when the pause ends, as choosing again in the menu does.
-        case .pause(let end): return working ? .pause(until: end) : nil
+        // While reminders are paused, this changes when the pause ends, as choosing again in the menu does. During a
+        // break, the timer snoozes it before it pauses, so the break isn't lost: it comes back once reminders resume.
+        case .pause(let end): return .pause(until: end)
         case .resume: return timer.isManuallyPaused ? .resume : nil
         case .togglePause(let end):
             return (timer.isManuallyPaused ? Self.resume : .pause(until: end)).action(for: timer)
@@ -123,7 +127,7 @@ public enum RemoteCommand: Equatable, Sendable {
         case .takeBreak: return working && !timer.isManuallyPaused ? .takeBreak : nil
         case .takeLongBreak: return working && !timer.isManuallyPaused && timer.longBreaksEnabled ? .takeLongBreak : nil
         case .stopBreak: return working ? nil : .stopBreak
-        // The menu shows it only during a break.
+        // The menu offers it only during a break.
         case .snoozeBreak: return timer.canSnooze ? .snoozeBreak : nil
         case .restartTimer: return .restartTimer
         // The menu and the banner grey out a button that can't move the countdown, such as − with 1:00 or less to go.

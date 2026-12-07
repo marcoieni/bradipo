@@ -255,7 +255,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// A link has VoiceOver say what it did to a break (see `announceBreakByHand(since:)`).
     private func performMenuAction(_ command: RemoteCommand, fromLink: Bool = false) {
         switch command.action(for: clock) {
-        case .pause(let end): pause(until: end)
+        case .pause(let end): pause(until: end, announcing: fromLink)
         case .resume: resumeReminders()
         case .takeBreak: startBreak(long: false, announcing: fromLink)
         case .takeLongBreak: startBreak(long: true, announcing: fromLink)
@@ -552,9 +552,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     /// A link can come from a hotkey in Raycast or Shortcuts, with no menu item for VoiceOver to read, and the banner
     /// doesn't take VoiceOver's focus, so VoiceOver says what the link did to a break, as for a tick: that a break it
-    /// started began, or that one it stopped or snoozed is over or snoozed. `old` is the timer right before the link's
-    /// call. A link turned down says nothing, and the tick announces what it did on the way itself, such as a break
-    /// that came due as a link resumed reminders.
+    /// started began, or that one it stopped or snoozed is over or snoozed. A pause during a break snoozes the break,
+    /// so it says the break is snoozed, and, as for a pause at any other time, nothing of the pause, which the menu
+    /// and the countdown's tooltip show. `old` is the timer right before the link's call. A link turned down says
+    /// nothing, and the tick announces what it did on the way itself, such as a break that came due as a link resumed
+    /// reminders.
     private func announceBreakByHand(since old: BreakTimer) {
         switch BreakByHand(from: old, to: clock) {
         case .started(let kind)?: announce(.started, of: kind)
@@ -737,20 +739,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         pause(until: BreakTimer.endOfPause(lasting: sender.tag, from: Date(), in: calendar))
     }
 
-    /// Pauses until `end` on the wall clock, or until resumed if it's nil.
-    private func pause(until end: Date?) {
+    /// Pauses until `end` on the wall clock, or until resumed if it's nil. During a break, which a link can pause in,
+    /// or which can start while the list of pause lengths or the chooser is open, the timer snoozes the break first,
+    /// so the break comes back once reminders resume, and the end script and shortcut run as for any snooze.
+    private func pause(until end: Date?, announcing: Bool = false) {
         // The moment can go by while the chooser is open, or while a link waits for its tick. Pausing until then
         // would end at once, and take a pause that's already running with it.
         if let end, !(Date() < end) {
             NSSound.beep()
             return
         }
-        // A break can start while the submenu or the chooser is open, and the timer ignores a pause during one.
-        // Ending the break first honours the choice. The timer turns the stop down for a break that has run out, so
-        // the tick finishes that one as usual, and the pause starts after it.
-        clock.endBreak(at: now)
-        if clock.phase == .resting { tick() }
-        clock.setManuallyPaused(true, until: end, at: now)
+        let old = clock
+        clock.pause(until: end, at: now)
+        // Before any tick, as for a snooze.
+        if announcing { announceBreakByHand(since: old) }
+        // The timer turns down a snooze, and so the pause, during a break that has run out. The tick finishes that
+        // break as usual, and the pause starts after it.
+        if clock.phase == .resting {
+            tick()
+            clock.pause(until: end, at: now)
+        }
         tick()
     }
 

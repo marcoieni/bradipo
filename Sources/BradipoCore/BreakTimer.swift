@@ -539,6 +539,19 @@ public struct BreakTimer: Sendable {
         lastTick = now
     }
 
+    /// Pauses reminders by hand, as the menu's pause choices and the `pause` link ask: until `end`, or until they're
+    /// resumed if it's nil. During a break, which the timer holds no pause for, it snoozes the break first for the
+    /// snooze length set, and then pauses, as the menu's snooze and pause buttons would one after the other. So the
+    /// break isn't counted, and once reminders resume, a break of its kind comes when what's left of the snooze has
+    /// gone by. Outside working hours the snooze has no length, so the work countdown waits at its full length.
+    ///
+    /// A break that has run out by `now` is left for the next tick to finish, as for a snooze, and then nothing is
+    /// paused.
+    public mutating func pause(until end: Date?, at now: TimeInterval) {
+        snoozeBreak(at: now)
+        setManuallyPaused(true, until: end, at: now)
+    }
+
     /// The end of a pause that lasts `minutes` from `date`, rounded up to the whole minute, so that reminders resume
     /// as the clock shows the time the menu names: an hour from 14:00:45 ends at 15:01.
     public static func endOfPause(lasting minutes: Int, from date: Date, in calendar: Calendar) -> Date {
