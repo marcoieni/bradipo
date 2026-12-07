@@ -213,12 +213,14 @@
 "A break that comes due waits while another app uses the microphone." = "Una pausa in arrivo attende mentre un’altra app usa il microfono.";
 "Camera holds breaks" = "Anche la fotocamera rimanda le pause";
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Disattiva se una fotocamera virtuale o Panoramica Scrivania tiene la fotocamera accesa tutto il giorno.";
+"Grace period after a meeting" = "Periodo di tolleranza dopo una riunione";
+"Once a meeting stops holding a break, the break waits before it starts." = "Quando una riunione smette di rimandare una pausa, la pausa attende prima di iniziare.";
+/* Under a grace period while the work interval is shorter: the longest it lasts then, such as "30 sec". */
+"The work interval is shorter, so the grace period lasts at most %@." = "L’intervallo di lavoro è più breve, quindi il periodo di tolleranza dura al massimo %@.";
 "Ignored apps" = "App ignorate";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Un’app ignorata può usare il microfono senza rimandare le pause. Ignorarla non vale per la fotocamera.";
-"Grace period after a hold" = "Periodo di tolleranza dopo un rinvio";
-"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "Quando una riunione o un’app in primo piano smette di rimandare una pausa, la pausa attende prima di iniziare.";
-/* Under the grace period while the work interval is shorter: the longest it lasts then, such as "30 sec". */
-"The work interval is shorter, so the grace period lasts at most %@." = "L’intervallo di lavoro è più breve, quindi il periodo di tolleranza dura al massimo %@.";
+"Grace period after an app" = "Periodo di tolleranza dopo un’app";
+"Once an app in front stops holding a break, the break waits before it starts." = "Quando un’app in primo piano smette di rimandare una pausa, la pausa attende prima di iniziare.";
 "Apps that hold breaks" = "App che rimandano le pause";
 "A break that comes due waits while one of them is in front." = "Una pausa in arrivo attende mentre una di queste è in primo piano.";
 "Keep a history of breaks" = "Conserva la cronologia delle pause";
@@ -252,10 +254,12 @@
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Il file deve essere eseguibile e uno script deve iniziare con una riga che ne indica l’interprete, come `#!/bin/sh`. Riceve due variabili d’ambiente: `BRADIPO_EVENT` vale `break-start` o `break-end` e `BRADIPO_BREAK` vale `short` o `long`.";
 /* The shortcut that runs when a break starts, and the one that runs when it ends. */
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Il comando rapido riceve in ingresso un dizionario: `event` vale `break-start` o `break-end` e `break` vale `short` o `long`.";
+/* Grace period after a meeting. */
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Se una riunione rimanda di nuovo la pausa durante il periodo di tolleranza, il periodo di tolleranza riparte quando la riunione finisce. Se l’ultima a rimandare la pausa è un’app in primo piano, vale invece il periodo di tolleranza dopo un’app.";
 /* Ignored apps. */
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Alcune app registrano tramite un servizio condiviso di macOS, come fa Safari con `com.apple.WebKit.GPU`. Per ignorarne una, attiva qui quel servizio mentre l’app usa il microfono. Così vengono ignorate tutte le app che registrano tramite il servizio.";
-/* Grace period after a hold. */
-"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "Se una riunione o un’app in primo piano rimanda di nuovo la pausa durante il periodo di tolleranza, il periodo di tolleranza riparte quando il rinvio finisce.";
+/* Grace period after an app. */
+"If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Se un’app in primo piano rimanda di nuovo la pausa durante il periodo di tolleranza, il periodo di tolleranza riparte quando l’app non è più in primo piano. Se l’ultima a rimandare la pausa è una riunione, come una chiamata ancora in corso a quel punto, vale invece il periodo di tolleranza dopo una riunione.";
 /* Apps that hold breaks. */
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Solo un’app con un’icona nel Dock può essere in primo piano. Un’app che non ce l’ha, come un’app della barra dei menu o il launcher Raycast, non rimanda mai le pause, anche se la aggiungi qui.";
 /* The last 7 days. */
@@ -268,7 +272,7 @@
    it. */
 "%@, more information" = "%@, ulteriori informazioni";
 "Custom" = "Personalizzato";
-/* The item of the pop-up of the grace period's lengths that turns it off. */
+/* The item of the pop-up of a grace period's lengths that turns it off. */
 "Off" = "Non attivo";
 /* The name of a setting, such as "Work interval", for VoiceOver to read with one of its fields. */
 "%@, minutes" = "%@, minuti";

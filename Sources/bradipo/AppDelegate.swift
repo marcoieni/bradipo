@@ -895,7 +895,11 @@ extension BreakTimer {
                   shortBreaksBeforeLongBreak: defaults.shortBreaks,
                   longBreaksEnabled: defaults.bool(forKey: DefaultsKey.longBreaksEnabled),
                   snoozeDuration: defaults.duration(forKey: DefaultsKey.snoozeSeconds),
-                  gracePeriod: defaults.duration(forKey: DefaultsKey.gracePeriodSeconds, canBeOff: true), at: now)
+                  // Settings greys out the grace period after a meeting while breaks aren't deferred during meetings,
+                  // so it applies to no break then, not even one that a call held as deferring was turned off.
+                  meetingGracePeriod: defaults.bool(forKey: DefaultsKey.deferBreaksDuringMeetings)
+                      ? defaults.duration(forKey: DefaultsKey.meetingGracePeriodSeconds, canBeOff: true) : 0,
+                  appGracePeriod: defaults.duration(forKey: DefaultsKey.appGracePeriodSeconds, canBeOff: true), at: now)
     }
 }
 

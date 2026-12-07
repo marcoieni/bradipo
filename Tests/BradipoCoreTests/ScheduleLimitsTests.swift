@@ -11,7 +11,7 @@ import Testing
 }
 
 @Test func aSavedLengthThatCanBeOffIsHeldBetweenOffAnd99Minutes59Seconds() {
-    // The grace period after a hold saves 0 for Off, which a work interval, a break or a snooze can't be.
+    // A grace period after a hold saves 0 for Off, which a work interval, a break or a snooze can't be.
     #expect(ScheduleLimits.seconds(0, canBeOff: true) == 0)
     // A negative length, which only an edit by hand saves, is Off too.
     #expect(ScheduleLimits.seconds(-20, canBeOff: true) == 0)

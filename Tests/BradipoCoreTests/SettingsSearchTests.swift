@@ -759,25 +759,22 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(SettingsSearch.results(for: "postpone").settings.map(\.place.setting) == [.snoozeLength])
 }
 
-@Test func searchFindsTheGracePeriodByWhatTheBreakDoesMeanwhile() {
+@Test func searchFindsTheGracePeriodsByWhatTheBreakDoesMeanwhile() {
     // Someone who doesn't want a break the moment a call ends might look for a wait or a delay, not a grace period.
-    #expect(SettingsSearch.results(for: "wait").settings.map(\.place.setting) == [.gracePeriod])
+    #expect(SettingsSearch.results(for: "wait").settings.map(\.place.setting) == [.meetingGracePeriod, .appGracePeriod])
     // A snooze delays a break too.
-    #expect(SettingsSearch.results(for: "delay").settings.map(\.place.setting) == [.snoozeLength, .gracePeriod])
+    #expect(SettingsSearch.results(for: "delay").settings.map(\.place.setting)
+        == [.snoozeLength, .meetingGracePeriod, .appGracePeriod])
 }
 
-@Test func searchFindsTheGracePeriodFromTheMeetingsAndAppsThatHoldBreaks() {
-    // Someone might look for a delay after a call as "meeting delay", or for whatever follows a meeting as "meeting".
-    // The search looks in the title of the Meetings section, which the grace period is in, only when nothing else
-    // matches, and Defer breaks during meetings has "meeting" in its title. So the keywords take the section's name,
-    // for the grace period to be listed with it.
+@Test func searchFindsTheGracePeriodAfterWhatHeldTheBreak() {
+    // Someone might look for a delay after a call as "meeting delay", and for one after a game as "app delay". Each
+    // grace period's title says what held the break, so each query finds only its own.
+    #expect(SettingsSearch.results(for: "meeting delay").settings.map(\.place.setting) == [.meetingGracePeriod])
+    #expect(SettingsSearch.results(for: "app delay").settings.map(\.place.setting) == [.appGracePeriod])
+    // Whatever follows a meeting might be looked for as "meeting", which lists the grace period with the switch.
     #expect(SettingsSearch.results(for: "meeting").settings.map(\.place.setting)
-        == [.deferDuringMeetings, .gracePeriod])
-    #expect(SettingsSearch.results(for: "meeting delay").settings.map(\.place.setting) == [.gracePeriod])
-    // The grace period also follows an app in front that held the break, so someone might look for a delay after a
-    // game as "app delay". Those apps are chosen in the Apps section, whose title never stands for the grace period, so
-    // the keywords take its name too.
-    #expect(SettingsSearch.results(for: "app delay").settings.map(\.place.setting) == [.gracePeriod])
+        == [.deferDuringMeetings, .meetingGracePeriod])
 }
 
 @Test func anItalianSearchFindsAndHighlightsTheItalianTitles() throws {

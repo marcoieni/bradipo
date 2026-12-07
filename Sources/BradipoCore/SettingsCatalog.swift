@@ -33,10 +33,9 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
              [.accentColor, .glowIntensity], [.screenSharing]]
         case .sounds: [[.startSound, .endSound]]
         case .automation: [[.startScript, .endScript], [.startShortcut, .endShortcut]]
-        // The grace period follows the apps in front that hold breaks too, so it doesn't depend on the meetings'
-        // switch.
-        case .meetings: [[.deferDuringMeetings, .cameraHoldsBreaks], [.ignoredApps], [.gracePeriod]]
-        case .apps: [[.appsHoldingBreaks]]
+        case .meetings: [[.deferDuringMeetings, .cameraHoldsBreaks, .meetingGracePeriod], [.ignoredApps]]
+        // The list shows every open app, so the grace period comes first, where a long list can't push it out of view.
+        case .apps: [[.appGracePeriod], [.appsHoldingBreaks]]
         case .history: [[.keepHistory], [.recentDays], [.clearHistory]]
         case .general: [[.launchAtLogin], [.menuBarCountdown], [.version, .updates, .sourceCode], [.restoreDefaults]]
         }
@@ -51,8 +50,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     case screenSharing
     case startSound, endSound
     case startScript, endScript, startShortcut, endShortcut
-    case deferDuringMeetings, cameraHoldsBreaks, ignoredApps, gracePeriod
-    case appsHoldingBreaks
+    case deferDuringMeetings, cameraHoldsBreaks, meetingGracePeriod, ignoredApps
+    case appGracePeriod, appsHoldingBreaks
     case keepHistory, recentDays, clearHistory
     case launchAtLogin, menuBarCountdown, version, updates, sourceCode, restoreDefaults
 
@@ -83,8 +82,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .endShortcut: "Run a shortcut when a break ends"
         case .deferDuringMeetings: "Defer breaks during meetings"
         case .cameraHoldsBreaks: "Camera holds breaks"
+        case .meetingGracePeriod: "Grace period after a meeting"
         case .ignoredApps: "Ignored apps"
-        case .gracePeriod: "Grace period after a hold"
+        case .appGracePeriod: "Grace period after an app"
         case .appsHoldingBreaks: "Apps that hold breaks"
         case .keepHistory: "Keep a history of breaks"
         // As many days as `BreakHistory.dayCount`.
@@ -154,11 +154,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .cameraHoldsBreaks: ["Desk View", "Virtual camera", "Webcam", "Microphone only"]
         // What ignoring covers, and what the button says.
         case .ignoredApps: ["Microphone", "Add App…"]
-        // What the break does once the hold ends, Custom as for the other lengths, and the sections of the meetings and
-        // the apps in front that it follows. A search looks in the title of a setting's own section only when nothing
-        // else matches, so "meeting" alone still needs the keyword to list the grace period, and the title of Apps,
-        // where the apps in front are chosen, never stands for it, as it's in Meetings.
-        case .gracePeriod: ["Delay", "Wait", "Custom", "Meetings", "Apps"]
+        // What the break does once the hold ends, and Custom as for the other lengths. Each title says what held the
+        // break, so "meeting delay" and "app delay" each find their own.
+        case .meetingGracePeriod, .appGracePeriod: ["Delay", "Wait", "Custom"]
         // What such an app is likely to be, where it holds breaks, and what the button says.
         case .appsHoldingBreaks: ["Games", "In front", "Add App…"]
         // What else someone might call a list of their breaks by day.
@@ -212,8 +210,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .endScript, .endShortcut: "Also when you stop or snooze the break, or time away ends it."
         case .deferDuringMeetings: "A break that comes due waits while another app uses the microphone."
         case .cameraHoldsBreaks: "Turn off if a virtual camera or Desk View keeps the camera on all day."
+        case .meetingGracePeriod: "Once a meeting stops holding a break, the break waits before it starts."
         case .ignoredApps: "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera."
-        case .gracePeriod: "Once a meeting or an app in front stops holding a break, the break waits before it starts."
+        case .appGracePeriod: "Once an app in front stops holding a break, the break waits before it starts."
         case .appsHoldingBreaks: "A break that comes due waits while one of them is in front."
         case .keepHistory: "Kept only on this Mac."
         case .menuBarCountdown: "Without it, the sloth takes its place. Near a break means the minute before it."
@@ -235,7 +234,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         return String(bradipo: "The work interval is shorter, so a snooze lasts at most \(longest).", locale: locale)
     }
 
-    /// What the grace period's row adds to its detail, in the language of `locale`, while the work interval saved is
+    /// What a grace period's row adds to its detail, in the language of `locale`, while the work interval saved is
     /// shorter than the grace period saved: the longest the grace period lasts then, as `BreakTimer.cappedGracePeriod`
     /// has it. The row's pop-up still shows the length set. Nil while the grace period can last as long as it's set,
     /// as it does while it's off.
@@ -310,10 +309,20 @@ public enum Setting: CaseIterable, Hashable, Sendable {
             ignore one, turn on that service here while the app uses the microphone. That ignores every app that \
             records through the service.
             """
-        case .gracePeriod:
+        // The grace period that follows a hold is the one after whatever held the break last.
+        case .meetingGracePeriod:
             """
-            If a meeting or an app in front holds the break again during the grace period, the grace period starts \
-            over when the hold ends.
+            If a meeting holds the break again during the grace period, the grace period starts over when the \
+            meeting ends. If an app in front is the last to hold the break, the grace period after an app applies \
+            instead.
+            """
+        // A sample that finds both a call and an app in front reports the app, so a call that's still on once the app
+        // leaves the front holds the break next.
+        case .appGracePeriod:
+            """
+            If an app in front holds the break again during the grace period, the grace period starts over once the \
+            app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by \
+            then, the grace period after a meeting applies instead.
             """
         case .appsHoldingBreaks:
             """

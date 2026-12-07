@@ -93,8 +93,8 @@ private struct Recorded {
 }
 
 @Test func aSnoozedBreakThatWaitedOutAGracePeriodIsRecordedAsBackAfterTheSnoozeFromWhenItStarted() {
-    var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, snoozeDuration: 10, gracePeriod: 10,
-                                              now: 0))
+    var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, snoozeDuration: 10,
+                                              meetingGracePeriod: 10, now: 0))
     recorded.entry(at: wallClock(20)) { $0.tick(at: 20, activity: .active) }
     recorded.entry(at: wallClock(22)) { $0.snoozeBreak(at: 22) }
     // The snooze runs out during a call, which holds the break until the call ends at 40. The grace period that starts
@@ -111,7 +111,7 @@ private struct Recorded {
 }
 
 @Test func aBreakThatWaitedOutAGracePeriodIsRecordedAsDueFromWhenItStarted() {
-    var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0))
+    var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 10, now: 0))
     recorded.entry(at: wallClock(20)) { $0.tick(at: 20, activity: .meeting) }
     // The call ends at 40, and the grace period that starts then adds nothing.
     #expect(recorded.entry(at: wallClock(40)) { $0.tick(at: 40, activity: .active) } == nil)
@@ -122,7 +122,7 @@ private struct Recorded {
 }
 
 @Test func aBreakTakenByHandDuringAGracePeriodIsRecordedAsStartedByHand() {
-    var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, gracePeriod: 10, now: 0))
+    var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 10, now: 0))
     recorded.entry(at: wallClock(20)) { $0.tick(at: 20, activity: .meeting) }
     recorded.entry(at: wallClock(40)) { $0.tick(at: 40, activity: .active) }
     // Someone takes the break 3 seconds into the grace period, before it would start on its own.

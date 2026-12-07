@@ -168,11 +168,13 @@
 "A break that comes due waits while another app uses the microphone." = "ほかのアプリがマイクを使用している間は、休憩時間になっても待機します。";
 "Camera holds breaks" = "カメラ使用中も休憩を保留";
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "仮想カメラやデスクビューでカメラが一日中オンのままになる場合は、オフにしてください。";
+"Grace period after a meeting" = "会議後の猶予時間";
+"Once a meeting stops holding a break, the break waits before it starts." = "会議が休憩を保留しなくなっても、休憩はすぐには始まらず待機します。";
+"The work interval is shorter, so the grace period lasts at most %@." = "作業時間が猶予時間より短いため、猶予時間は最長%@です。";
 "Ignored apps" = "対象外のアプリ";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "対象外のアプリがマイクを使用しても休憩は保留されません。カメラの使用は対象外にできません。";
-"Grace period after a hold" = "保留後の猶予時間";
-"Once a meeting or an app in front stops holding a break, the break waits before it starts." = "会議や最前面のアプリが休憩を保留しなくなっても、休憩はすぐには始まらず待機します。";
-"The work interval is shorter, so the grace period lasts at most %@." = "作業時間が猶予時間より短いため、猶予時間は最長%@です。";
+"Grace period after an app" = "アプリ後の猶予時間";
+"Once an app in front stops holding a break, the break waits before it starts." = "最前面のアプリが休憩を保留しなくなっても、休憩はすぐには始まらず待機します。";
 "Apps that hold breaks" = "休憩を保留するアプリ";
 "A break that comes due waits while one of them is in front." = "これらのアプリが最前面にある間は、休憩時間になっても待機します。";
 "Keep a history of breaks" = "休憩の履歴を記録";
@@ -198,8 +200,9 @@
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "次が長い休憩のときに、この長さ以上 Mac から離れていると、その離席が長い休憩として扱われ、新しいサイクルが始まります。画面がロックされている間、スクリーンセーバが動作している間、Mac またはディスプレイがスリープしている間、ほかのユーザに切り替わっている間は、離席中と見なされます。";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "ファイルには実行権限が必要です。スクリプトの場合は、`#!/bin/sh` のようにインタプリタを指定する行で始めてください。スクリプトには 2 つの環境変数が渡されます。`BRADIPO_EVENT` は `break-start` または `break-end`、`BRADIPO_BREAK` は `short` または `long` です。";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "ショートカットには入力として辞書が渡されます。`event` は `break-start` または `break-end`、`break` は `short` または `long` です。";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "猶予時間中に会議が再び休憩を保留した場合は、会議が終わったときに猶予時間が最初からやり直しになります。最後に休憩を保留したのが最前面のアプリの場合は、代わりにアプリ後の猶予時間が適用されます。";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "macOS の共有サービスを通じて録音するアプリがあります。たとえば Safari は `com.apple.WebKit.GPU` を使います。こうしたアプリを対象外にするには、アプリがマイクを使用している間に、ここでそのサービスをオンにしてください。そのサービスを通じて録音するすべてのアプリが対象外になります。";
-"If a meeting or an app in front holds the break again during the grace period, the grace period starts over when the hold ends." = "猶予時間中に会議や最前面のアプリが再び休憩を保留した場合は、保留が終わったときに猶予時間が最初からやり直しになります。";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "猶予時間中に最前面のアプリが再び休憩を保留した場合は、そのアプリが最前面でなくなったときに猶予時間が最初からやり直しになります。その時点でまだ続いている通話など、最後に休憩を保留したのが会議の場合は、代わりに会議後の猶予時間が適用されます。";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "最前面になれるのは、Dock にアイコンがあるアプリだけです。メニューバーのアプリやランチャーの Raycast など、Dock にアイコンがないアプリは、ここに追加しても休憩を保留しません。";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipoには実際に休めたかどうかがわからないため、履歴には各休憩がどう終わったかだけを残します。設定した時間が経過したか、手動で終了または延期したか、画面のロックなどの離席によって終了したかです。延期した休憩は、あとで別の休憩として戻ってきます。次が長い休憩のときは、離席が長い休憩として扱われることがあります。";
 

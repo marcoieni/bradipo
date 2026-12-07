@@ -38,9 +38,11 @@ enum DefaultsKey {
     static let deferBreaksDuringMeetings = "pauseDuringMeetings"
     static let cameraHoldsBreaks = "cameraHoldsBreaks"
     static let ignoredMeetingApps = "ignoredMeetingApps"
-    /// How many seconds a break that a meeting or an app in front held waits once neither holds it. At 0, which
-    /// Settings shows as Off, it starts then.
-    static let gracePeriodSeconds = "gracePeriodSeconds"
+    /// How many seconds a break that a meeting held waits once nothing holds it. At 0, which Settings shows as Off, it
+    /// starts then.
+    static let meetingGracePeriodSeconds = "meetingGracePeriodSeconds"
+    /// As `meetingGracePeriodSeconds`, for a break that an app in front held.
+    static let appGracePeriodSeconds = "appGracePeriodSeconds"
     /// The apps that hold a due break while they're in front, as names by identifier.
     static let appsHoldingBreaks = "appsHoldingBreaks"
     static let workingHoursOnly = "workingHoursOnly"
@@ -78,7 +80,7 @@ enum DefaultsKey {
         breakStartScript: "", breakEndScript: "", breakStartShortcut: "", breakEndShortcut: "",
         breakStartShortcutName: "", breakEndShortcutName: "",
         deferBreaksDuringMeetings: true, cameraHoldsBreaks: true, ignoredMeetingApps: [:], appsHoldingBreaks: [:],
-        gracePeriodSeconds: 0,
+        meetingGracePeriodSeconds: 0, appGracePeriodSeconds: 0,
         menuBarCountdown: MenuBarCountdown.default.rawValue,
         keepBreakHistory: true,
     ]
@@ -117,7 +119,8 @@ enum DefaultsKey {
             case breakStartShortcutName, breakEndShortcutName: ""
             case workSeconds, breakSeconds, longBreakSeconds, snoozeSeconds:
                 ScheduleLimits.seconds(defaults.integer(forKey: key))
-            case gracePeriodSeconds: ScheduleLimits.seconds(defaults.integer(forKey: key), canBeOff: true)
+            case meetingGracePeriodSeconds, appGracePeriodSeconds:
+                ScheduleLimits.seconds(defaults.integer(forKey: key), canBeOff: true)
             case shortBreaksBeforeLongBreak: ScheduleLimits.shortBreaks(defaults.integer(forKey: key))
             default:
                 if initial is Bool { defaults.bool(forKey: key) } else { defaults.string(forKey: key) ?? "" }

@@ -153,7 +153,7 @@ private func workInterval(left seconds: TimeInterval) -> BreakTimer {
 }
 
 @Test func theGracePeriodAfterACallRechecksEverySecondWhateverTheMenuBarShows() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, meetingGracePeriod: 10, now: 0)
     timer.tick(at: 20 * 60, activity: .meeting)
     #expect(timeUntilNextTick(of: timer, countdown: .never) == 1)
     // A quarter of a second into a second, the poll finds the call over, which starts the grace period.

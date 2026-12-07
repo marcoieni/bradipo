@@ -255,7 +255,7 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
 }
 
 @Test func duringAGracePeriodTheCountdownNamesTheBreakItRunsDownTo() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, gracePeriod: 10, now: 0)
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, meetingGracePeriod: 10, now: 0)
     timer.tick(at: 20 * 60, activity: .meeting)
     #expect(text(timer, meeting: .camera).statusLine == "Short break due · Camera in use")
     // The call ends, and the break is 10 seconds away, as at the end of a work interval.
