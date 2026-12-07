@@ -47,29 +47,6 @@ jobs:
           name: Assets.car
           path: ${{ runner.temp }}/Assets.car
           if-no-files-found: error
-      # TEMPORARY: can actool make Assets.car smaller?
-      - name: Icon experiment
-        run: |
-          xcrun actool --help 2>&1 | grep -i -E -A1 "optimi|compress|fallback|standalone|icon|thin" || true
-          variant() {
-            name=$1; shift
-            mkdir -p "$RUNNER_TEMP/$name"
-            xcrun actool Resources/bradipo.icon --compile "$RUNNER_TEMP/$name" \
-              --platform macosx --target-device mac --minimum-deployment-target 26.0 \
-              --app-icon bradipo --output-partial-info-plist "$RUNNER_TEMP/$name/Info.plist" \
-              --output-format human-readable-text --errors --warnings "$@" > /dev/null || echo "$name failed"
-            echo "$name: $(wc -c < "$RUNNER_TEMP/$name/Assets.car") bytes, gzipped $(gzip -9 -c "$RUNNER_TEMP/$name/Assets.car" | wc -c)"
-          }
-          variant default
-          variant space --optimization space
-          variant compress --compress-pngs
-          variant both --optimization space --compress-pngs
-          variant standalone-none --standalone-icon-behavior none
-          xcrun assetutil --info "$RUNNER_TEMP/default/Assets.car" | grep -E '"(AssetType|Encoding|Compression|PixelWidth|Scale|SizeOnDisk)"' | paste - - - - - - | sort | uniq -c | head -20
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: icon-variants
-          path: ${{ runner.temp }}/*/Assets.car
       # Stamp a version like release.yml does, so that path runs before a tag.
       - run: ./scripts/build-app.sh 0.0.0
       - run: ./scripts/package-dmg.sh
