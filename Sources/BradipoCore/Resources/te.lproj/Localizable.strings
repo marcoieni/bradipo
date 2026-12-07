@@ -110,6 +110,8 @@
 
 "Settings" = "సెట్టింగ్‌లు";
 "Search" = "వెతకండి";
+"No Results for “%@”" = "“%@” కోసం ఫలితాలు ఏవీ లేవు";
+"Check the spelling or try a new search." = "స్పెల్లింగ్‌ను తనిఖీ చేయండి లేదా కొత్తగా వెతకండి.";
 "Rhythm" = "పని, విరామాలు";
 "Working Hours" = "పని వేళలు";
 "Break Screen" = "విరామ తెర";

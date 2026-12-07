@@ -110,6 +110,8 @@
 
 "Settings" = "设置";
 "Search" = "搜索";
+"No Results for “%@”" = "未找到“%@”的相关结果";
+"Check the spelling or try a new search." = "请检查拼写或尝试新的搜索词。";
 "Rhythm" = "休息节奏";
 "Working Hours" = "工作时间";
 "Break Screen" = "休息画面";

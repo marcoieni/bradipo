@@ -110,6 +110,8 @@
 
 "Settings" = "Configurări";
 "Search" = "Caută";
+"No Results for “%@”" = "Niciun rezultat pentru „%@”";
+"Check the spelling or try a new search." = "Verifică ortografia sau încearcă altă căutare.";
 "Rhythm" = "Ritm";
 "Working Hours" = "Program de lucru";
 "Break Screen" = "Ecran de pauză";

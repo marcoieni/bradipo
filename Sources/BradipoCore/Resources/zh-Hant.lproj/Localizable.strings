@@ -110,6 +110,8 @@
 
 "Settings" = "設定";
 "Search" = "搜尋";
+"No Results for “%@”" = "沒有「%@」的結果";
+"Check the spelling or try a new search." = "請檢查拼字或嘗試新的搜尋項目。";
 "Rhythm" = "休息節奏";
 "Working Hours" = "工作時間";
 "Break Screen" = "休息畫面";

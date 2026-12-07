@@ -110,6 +110,8 @@
 
 "Settings" = "Nuostatos";
 "Search" = "Paieška";
+"No Results for “%@”" = "Pagal „%@“ nieko nerasta";
+"Check the spelling or try a new search." = "Patikrinkite rašybą arba pabandykite ieškoti kitų žodžių.";
 "Rhythm" = "Ritmas";
 "Working Hours" = "Darbo valandos";
 "Break Screen" = "Pertraukos ekranas";

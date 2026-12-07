@@ -110,6 +110,8 @@
 
 "Settings" = "ಸೆಟ್ಟಿಂಗ್‌ಗಳು";
 "Search" = "ಹುಡುಕಿ";
+"No Results for “%@”" = "“%@” ಗಾಗಿ ಯಾವುದೇ ಫಲಿತಾಂಶಗಳಿಲ್ಲ";
+"Check the spelling or try a new search." = "ಕಾಗುಣಿತವನ್ನು ಪರಿಶೀಲಿಸಿ ಅಥವಾ ಹೊಸದಾಗಿ ಹುಡುಕಿ.";
 "Rhythm" = "ಕೆಲಸ ಮತ್ತು ವಿರಾಮ";
 "Working Hours" = "ಕೆಲಸದ ಸಮಯ";
 "Break Screen" = "ವಿರಾಮದ ಪರದೆ";

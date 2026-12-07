@@ -110,6 +110,8 @@
 
 "Settings" = "Настройки";
 "Search" = "Поиск";
+"No Results for “%@”" = "Нет результатов по запросу «%@»";
+"Check the spelling or try a new search." = "Проверьте написание или попробуйте изменить запрос.";
 "Rhythm" = "Ритм";
 "Working Hours" = "Рабочее время";
 "Break Screen" = "Экран перерыва";

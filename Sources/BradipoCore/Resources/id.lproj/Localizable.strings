@@ -110,6 +110,8 @@
 
 "Settings" = "Pengaturan";
 "Search" = "Cari";
+"No Results for “%@”" = "Tidak Ada Hasil untuk “%@”";
+"Check the spelling or try a new search." = "Periksa ejaan atau coba pencarian baru.";
 "Rhythm" = "Ritme";
 "Working Hours" = "Jam kerja";
 "Break Screen" = "Layar istirahat";

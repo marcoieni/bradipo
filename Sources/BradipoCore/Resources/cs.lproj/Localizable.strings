@@ -110,6 +110,8 @@
 
 "Settings" = "Nastavení";
 "Search" = "Hledat";
+"No Results for “%@”" = "Pro „%@“ nebyly nalezeny žádné výsledky";
+"Check the spelling or try a new search." = "Zkontrolujte pravopis nebo zadejte jiný dotaz.";
 "Rhythm" = "Rytmus";
 "Working Hours" = "Pracovní doba";
 "Break Screen" = "Obrazovka přestávky";

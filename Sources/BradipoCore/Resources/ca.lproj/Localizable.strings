@@ -110,6 +110,8 @@
 
 "Settings" = "Configuració";
 "Search" = "Cerca";
+"No Results for “%@”" = "Cap resultat per a «%@»";
+"Check the spelling or try a new search." = "Revisa l’ortografia o fes una altra cerca.";
 "Rhythm" = "Ritme";
 "Working Hours" = "Horari laboral";
 "Break Screen" = "Pantalla de pausa";

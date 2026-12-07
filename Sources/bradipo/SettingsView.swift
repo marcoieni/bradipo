@@ -45,10 +45,17 @@ struct SettingsView: View {
                         }
                     }
                     .overlay {
-                        // SwiftUI's own words for no results are in the language of the view's locale, which is the
-                        // person's own here, so they get bradipo's language, as the rest of the window.
+                        // `ContentUnavailableView.search` has SwiftUI's words, which are English in the languages of
+                        // bradipo that macOS lacks, such as Swahili. This is the same view with bradipo's words. A
+                        // `String` shows the query as typed, not as Markdown, and Foundation keeps it in order where it
+                        // runs the other way from the text, as a Latin query does in Arabic.
                         if navigation.places.isEmpty {
-                            ContentUnavailableView.search(text: navigation.query).environment(\.locale, .interface)
+                            ContentUnavailableView {
+                                Label(String(bradipo: "No Results for “\(navigation.query)”"),
+                                      systemImage: "magnifyingglass")
+                            } description: {
+                                Text(String(bradipo: "Check the spelling or try a new search."))
+                            }
                         }
                     }
                     // The arrow keys move the selection from the search field, which doesn't scroll the list.

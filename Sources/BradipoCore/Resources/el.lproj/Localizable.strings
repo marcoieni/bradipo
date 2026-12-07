@@ -110,6 +110,8 @@
 
 "Settings" = "Ρυθμίσεις";
 "Search" = "Αναζήτηση";
+"No Results for “%@”" = "Κανένα αποτέλεσμα για «%@»";
+"Check the spelling or try a new search." = "Ελέγξτε την ορθογραφία ή κάντε μια νέα αναζήτηση.";
 "Rhythm" = "Ρυθμός";
 "Working Hours" = "Ωράριο εργασίας";
 "Break Screen" = "Οθόνη διαλείμματος";

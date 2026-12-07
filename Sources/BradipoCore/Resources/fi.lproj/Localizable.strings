@@ -110,6 +110,8 @@
 
 "Settings" = "Asetukset";
 "Search" = "Haku";
+"No Results for “%@”" = "Ei tuloksia haulle ”%@”";
+"Check the spelling or try a new search." = "Tarkista oikeinkirjoitus tai kokeile uutta hakua.";
 "Rhythm" = "Rytmi";
 "Working Hours" = "Työaika";
 "Break Screen" = "Taukonäkymä";

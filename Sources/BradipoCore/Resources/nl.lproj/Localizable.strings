@@ -110,6 +110,8 @@
 
 "Settings" = "Instellingen";
 "Search" = "Zoeken";
+"No Results for “%@”" = "Geen resultaten voor ‘%@’";
+"Check the spelling or try a new search." = "Controleer de spelling of probeer een nieuwe zoekopdracht.";
 "Rhythm" = "Ritme";
 "Working Hours" = "Werktijden";
 "Break Screen" = "Pauzescherm";

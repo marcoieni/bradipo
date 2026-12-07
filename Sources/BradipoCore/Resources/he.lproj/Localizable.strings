@@ -110,6 +110,8 @@
 
 "Settings" = "הגדרות";
 "Search" = "חיפוש";
+"No Results for “%@”" = "אין תוצאות עבור ״%@״";
+"Check the spelling or try a new search." = "יש לבדוק את האיות או לנסות חיפוש חדש.";
 "Rhythm" = "קצב";
 "Working Hours" = "שעות עבודה";
 "Break Screen" = "מסך ההפסקה";

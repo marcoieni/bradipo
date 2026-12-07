@@ -110,6 +110,8 @@
 
 "Settings" = "Ayarlar";
 "Search" = "Ara";
+"No Results for “%@”" = "“%@” için sonuç yok";
+"Check the spelling or try a new search." = "Yazımı denetleyin veya yeni bir arama deneyin.";
 "Rhythm" = "Ritim";
 "Working Hours" = "Çalışma saatleri";
 "Break Screen" = "Mola ekranı";

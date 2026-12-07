@@ -110,6 +110,8 @@
 
 "Settings" = "การตั้งค่า";
 "Search" = "ค้นหา";
+"No Results for “%@”" = "ไม่มีผลการค้นหาสำหรับ “%@”";
+"Check the spelling or try a new search." = "ตรวจสอบการสะกดหรือลองค้นหาใหม่";
 "Rhythm" = "จังหวะการพัก";
 "Working Hours" = "เวลาทำงาน";
 "Break Screen" = "หน้าจอพัก";

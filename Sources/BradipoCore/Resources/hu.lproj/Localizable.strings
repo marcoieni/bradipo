@@ -110,6 +110,8 @@
 
 "Settings" = "Beállítások";
 "Search" = "Keresés";
+"No Results for “%@”" = "Nincs találat a következőre: „%@”";
+"Check the spelling or try a new search." = "Ellenőrizze a helyesírást, vagy próbálkozzon új kereséssel.";
 "Rhythm" = "Ütemezés";
 "Working Hours" = "Munkaidő";
 "Break Screen" = "Szünetképernyő";
