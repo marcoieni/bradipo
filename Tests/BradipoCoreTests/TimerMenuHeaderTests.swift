@@ -57,10 +57,9 @@ import Testing
     }
 }
 
-/// The parts of `capsule` that show, in its own coordinates, from left to right: its outline, split at the hairline
-/// between two segments. They're read off its own drawing along its middle, at 1x, in the light appearance, without
-/// the buttons on it.
-@MainActor private func visibleSegments(of capsule: NSView) throws -> [Range<CGFloat>] {
+/// How opaque `capsule`'s own drawing is along its middle, from left to right, a column for each point: at 1x, in the
+/// light appearance, without the buttons on it.
+@MainActor private func opacities(of capsule: NSView) throws -> [CGFloat] {
     let width = Int(capsule.bounds.width), height = Int(capsule.bounds.height)
     let bitmap = try #require(NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: width, pixelsHigh: height,
                                                bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
@@ -71,9 +70,17 @@ import Testing
     NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: bitmap)
     aqua.performAsCurrentDrawingAppearance { capsule.draw(capsule.bounds) }
     NSGraphicsContext.restoreGraphicsState()
-    let alphas = (0..<width).map { bitmap.colorAt(x: $0, y: height / 2)?.alphaComponent ?? 0 }
-    // A quarter of the way along is away from the ends and the hairline. In the light appearance, both the outline and
-    // the hairline are translucent, so the hairline, drawn over the outline, is more opaque than that.
+    return (0..<width).map { bitmap.colorAt(x: $0, y: height / 2)?.alphaComponent ?? 0 }
+}
+
+/// The parts of `capsule` that show, in its own coordinates, from left to right: its outline, split at the hairlines
+/// between its segments. They're read off its own drawing, as `opacities(of:)` reads it.
+@MainActor private func visibleSegments(of capsule: NSView) throws -> [Range<CGFloat>] {
+    let alphas = try opacities(of: capsule)
+    let width = alphas.count
+    // A quarter of the way along is away from the ends and the hairlines, also with three segments. In the light
+    // appearance, both the outline and a hairline are translucent, so a hairline, drawn over the outline, is more
+    // opaque than that.
     let outline = alphas[width / 4]
     var segments: [Range<CGFloat>] = []
     var start: Int?
@@ -132,7 +139,7 @@ private var resting: BreakTimer {
     #expect(!header.isAccessibilitySelectorAllowed(#selector(NSMenuItem.accessibilityPerformPress)))
     let buttons = (header.accessibilityChildren() ?? []).compactMap { $0 as? NSButtonCell }
     #expect(buttons.map { $0.accessibilityLabel() } == [
-        "Remove a minute", "Add a minute", "Snooze Short Break", "Restart Timer",
+        "Remove a minute", "Add a minute", "Restart Timer", "Snooze Short Break",
     ])
 }
 
@@ -140,10 +147,11 @@ private var resting: BreakTimer {
     let header = header()
     show(resting, in: header)
     // The row lists its buttons' cells, which VoiceOver reads and Voice Control clicks by name. A cell goes by its
-    // symbol's own description unless it's named, such as "Utility Alarms (Snooze)" for the snooze button.
+    // symbol's own description unless it's named, such as "Utility Alarms (Snooze)" for the snooze button. They're in
+    // the row's order, with restart after − and +, as all three set the countdown.
     let buttons = (header.accessibilityChildren() ?? []).compactMap { $0 as? NSButtonCell }
     #expect(buttons.map { $0.accessibilityLabel() } == [
-        "Remove a minute", "Add a minute", "Snooze Short Break", "Snooze for another length", "Restart Timer",
+        "Remove a minute", "Add a minute", "Restart Timer", "Snooze Short Break", "Snooze for another length",
     ])
     // The chevron opens a list.
     let chevron = try #require(buttons.first { $0.accessibilityLabel() == "Snooze for another length" })
@@ -227,24 +235,41 @@ private var resting: BreakTimer {
     try #require(header.view).layoutSubtreeIfNeeded()
     let minus = try #require(button(named: "Remove a minute", in: header))
     let plus = try #require(button(named: "Add a minute", in: header))
+    let restart = try #require(button(named: "Restart Timer", in: header))
+    // Restart shares the capsule of − and +, so the capsule shows three segments, with a hairline between each two.
     let minutes = try visibleSegments(of: #require(minus.superview))
     // The outline is drawn a point inside the capsule's ends. A button that went on to the end would center its symbol
-    // half a point toward it, which pushes − and + apart. The segments go from left to right, and − is on the right
-    // in a right-to-left layout, so the buttons are put in that order too.
-    let buttons = [minus, plus].map { $0.frame.minX..<$0.frame.maxX }.sorted { $0.lowerBound < $1.lowerBound }
-    #expect(minutes == buttons)
+    // half a point toward it, which pushes − and restart away from +. The segments go from left to right, and − is on
+    // the right in a right-to-left layout, so the buttons are put in that order too.
+    let thirds = [minus, plus, restart].map { $0.frame.minX..<$0.frame.maxX }.sorted { $0.lowerBound < $1.lowerBound }
+    #expect(minutes == thirds)
     // The same goes for the pause button and its chevron, whose capsule draws its own focus ring on that outline.
     let pause = try #require(button(named: "Pause Reminders", in: header))
     let chevron = try #require(button(named: "Pause duration", in: header))
     let split = try visibleSegments(of: #require(pause.superview))
     let halves = [pause, chevron].map { $0.frame.minX..<$0.frame.maxX }.sorted { $0.lowerBound < $1.lowerBound }
     #expect(split == halves)
-    // A capsule with a single button is a circle around it.
-    let restart = try #require(button(named: "Restart Timer", in: header))
-    let capsule = try #require(restart.superview)
+}
+
+@MainActor @Test func aCapsuleWithASingleButtonIsACircleAroundIt() throws {
+    var timer = resting
+    // Without another length to snooze the break for, the chevron is hidden, which leaves the snooze button alone on
+    // its capsule.
+    timer.tick(at: 5, activity: .active, withinWorkingHours: false)
+    let header = header()
+    show(timer, in: header)
+    try #require(header.view).layoutSubtreeIfNeeded()
+    let snooze = try #require(button(named: "Snooze Short Break", in: header))
+    let capsule = try #require(snooze.superview)
     #expect(capsule.bounds.width == capsule.bounds.height)
+    // With no hairline, the capsule shows in one piece, which the button spans.
     let circle = try visibleSegments(of: capsule)
-    #expect(circle == [restart.frame.minX..<restart.frame.maxX])
+    #expect(circle == [snooze.frame.minX..<snooze.frame.maxX])
+    // The outline is drawn a point inside the capsule's ends, so nothing shows at either end. AppKit leaves the hidden
+    // chevron at the left end, where a hairline drawn for it would show.
+    let middle = try opacities(of: capsule)
+    #expect(middle.first == 0)
+    #expect(middle.last == 0)
 }
 
 @MainActor @Test func aDimmedCountdownGoesBackToTheMenusTextColor() throws {
