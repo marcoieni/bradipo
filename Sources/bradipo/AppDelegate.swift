@@ -48,10 +48,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// outside working hours. It's a subview because AppKit places an `.imageOverlaps` button image without the status
     /// item's padding, so it lands left of the digits, and a wide image shifts the digits instead.
     private let stateSymbol = ClickThroughImageView()
+    /// The countdown's digits behind the state symbol, dimmed, drawn where the button draws its title, which is left
+    /// invisible to keep the button's width and the digits' place. They're a template image, as the sloth is, because
+    /// macOS tints that to match the menu bar. A title in a dimmed color doesn't follow the menu bar:
+    /// `tertiaryLabelColor` comes out dark grey on a dark one, and `labelColor` with less alpha stays bright on a
+    /// display that isn't active, brighter than the running countdown there.
+    private let dimmedCountdown = ClickThroughImageView()
+    /// How much of the countdown or the sloth shows behind the state symbol.
+    private static let dimmedOpacity: CGFloat = 0.3
     /// The sloth as the icon that takes the countdown's place in the menu bar, and dimmed as the countdown is behind
     /// the state symbol. Nil without the image, as in a build run outside its app.
     private let slothIcon = NSImage(named: "MenuBarSloth.svg").map {
-        (plain: $0.menuBarIcon(opacity: 1), dimmed: $0.menuBarIcon(opacity: 0.3))
+        (plain: $0.menuBarIcon(opacity: 1), dimmed: $0.menuBarIcon(opacity: AppDelegate.dimmedOpacity))
     }
     /// What the status item last showed. Nil until the first render, so that it replaces all that the launch and the
     /// startup peek put on the button. After it, only `show` sets what it holds.
@@ -143,12 +151,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             // The tooltip says what the accessibility label already says. Without help of its own, the button would
             // give accessibility the tooltip as its help, which VoiceOver reads after the label.
             button.setAccessibilityHelp("")
-            // Between changes to what's drawn, the mask keeps the symbol's frame on the button as the button resizes.
-            // Where on the button it goes changes only with the countdown's text or the sloth, which sets it again.
-            stateSymbol.autoresizingMask = [.width, .height]
-            stateSymbol.setAccessibilityElement(false)
-            stateSymbol.isHidden = true
-            button.addSubview(stateSymbol)
+            // Between changes to what's drawn, the mask keeps the frames of the symbol and the dimmed digits on the
+            // button as the button resizes. Where on the button they go changes only with the countdown's text or the
+            // sloth, which sets them again. The symbol is added last, to be drawn over the digits.
+            for view in [dimmedCountdown, stateSymbol] {
+                view.autoresizingMask = [.width, .height]
+                view.setAccessibilityElement(false)
+                view.isHidden = true
+                button.addSubview(view)
+            }
+            // Where the button draws its title depends on where it sits in the status item's window, not only on its
+            // bounds. The window takes its height on the menu bar only as it first shows, after a launch straight
+            // into a pause has already drawn the dimmed digits.
+            NotificationCenter.default.addObserver(forName: NSWindow.didResizeNotification, object: button.window,
+                                                   queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    if self?.dimmedCountdown.isHidden == false { self?.drawDimmedCountdown() }
+                }
+            }
             // A link that launches bradipo skips the peek, so that what it asks for shows at once. The peek ends by
             // making way for the countdown, which is sure to be there only if it always shows: what could put the
             // sloth there instead, such as a saved pause or working hours, isn't known until the countdown starts.
@@ -504,16 +524,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         shownLook = look
         let face = look.face
         if face != shown?.face {
+            // The window resizes as the title or the image changes, and would have the digits drawn again from a title
+            // on its way out. Where they show, they're drawn once the title is in place.
+            dimmedCountdown.isHidden = true
             if let time = face.countdown {
                 button.image = nil
                 button.imagePosition = .noImage
                 button.title = time
                 if face.symbol != nil {
-                    // The colon would show through the symbol, such as between the pause symbol's bars. The dimmed
-                    // digits follow the menu bar's appearance as it changes, without being set again.
-                    let title = button.attributedTitle.withForegroundColor(.tertiaryLabelColor)
-                    title.addAttribute(.foregroundColor, value: NSColor.clear, range: (time as NSString).range(of: ":"))
-                    button.attributedTitle = title
+                    button.attributedTitle = button.attributedTitle.withForegroundColor(.clear)
+                    dimmedCountdown.frame = button.bounds
+                    drawDimmedCountdown()
                 }
                 // The title is monospaced, so in m:ss the colon sits half a character left of center.
                 let halfCharacter = button.attributedTitle.size().width / CGFloat(time.count) / 2
@@ -529,11 +550,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 NSImage(systemSymbolName: $0.name, accessibilityDescription: nil)
             }
             stateSymbol.isHidden = face.symbol == nil
+            dimmedCountdown.isHidden = face.countdown == nil || face.symbol == nil
         }
         if look.toolTip != shown?.toolTip { button.toolTip = look.toolTip }
         if look.accessibilityLabel != shown?.accessibilityLabel {
             button.setAccessibilityLabel(look.accessibilityLabel)
         }
+    }
+
+    /// Draws the button's title, which is invisible, into the dimmed digits, in the rect where the button draws it.
+    /// The digits' view covers the button, so it sits on whole points, as the button does, and the digits are drawn
+    /// the way the title is, even where its rect is half a point off. A view placed at that rect would be left for a
+    /// 1× display to resample.
+    private func drawDimmedCountdown() {
+        guard let button = statusItem.button else { return }
+        // The digits are black because only the alpha of a template image counts. The colon would show through the
+        // symbol, such as between the pause symbol's bars. The digits follow the menu bar's appearance as it changes,
+        // without being drawn again.
+        let digits = button.attributedTitle.withForegroundColor(.black.withAlphaComponent(Self.dimmedOpacity))
+        digits.addAttribute(.foregroundColor, value: NSColor.clear, range: (button.title as NSString).range(of: ":"))
+        let titleRect = button.cell?.titleRect(forBounds: button.bounds) ?? button.bounds
+        dimmedCountdown.image = .template(of: digits, in: titleRect, size: button.bounds.size)
     }
 
     /// The banner never takes VoiceOver's focus and the sounds are off by default, so this is how VoiceOver tells
@@ -910,6 +947,17 @@ private extension NSImage {
         }
         icon.isTemplate = true
         return icon
+    }
+
+    /// `text` drawn in a template image of `size`, from the top of `rect`, as a button draws its title in its title
+    /// rect. The image is flipped, as a button is, so `rect` can be a rect on the button.
+    static func template(of text: NSAttributedString, in rect: NSRect, size: NSSize) -> NSImage {
+        let image = NSImage(size: size, flipped: true) { _ in
+            text.draw(in: rect)
+            return true
+        }
+        image.isTemplate = true
+        return image
     }
 }
 
