@@ -227,7 +227,7 @@
 "Remove the file" = "Elimină fișierul";
 "Choose" = "Alege";
 "The file is missing." = "Fișierul lipsește.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Fișierul nu este executabil. Acordă-i permisiunea de executare cu chmod +x în Terminal.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Fișierul nu este executabil. Acordă-i permisiunea de executare cu `chmod +x` în Terminal.";
 "%@, shortcut" = "%@, scurtătură";
 "None" = "Niciuna";
 "The shortcut is missing." = "Scurtătura lipsește.";

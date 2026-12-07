@@ -227,7 +227,7 @@
 "Remove the file" = "ファイルを取り除く";
 "Choose" = "選択";
 "The file is missing." = "ファイルが見つかりません。";
-"The file isn't executable. Run chmod +x on it in Terminal." = "このファイルには実行権限がありません。ターミナルで chmod +x を使って実行権限を追加してください。";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "このファイルには実行権限がありません。ターミナルで `chmod +x` を使って実行権限を追加してください。";
 "%@, shortcut" = "%@、ショートカット";
 "None" = "なし";
 "The shortcut is missing." = "ショートカットが見つかりません。";

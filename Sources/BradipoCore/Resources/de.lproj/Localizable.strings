@@ -227,7 +227,7 @@
 "Remove the file" = "Datei entfernen";
 "Choose" = "Auswählen";
 "The file is missing." = "Die Datei fehlt.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Die Datei ist nicht ausführbar. Im Terminal mit chmod +x ausführbar machen.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Die Datei ist nicht ausführbar. Im Terminal mit `chmod +x` ausführbar machen.";
 "%@, shortcut" = "%@, Kurzbefehl";
 "None" = "Keiner";
 "The shortcut is missing." = "Der Kurzbefehl fehlt.";

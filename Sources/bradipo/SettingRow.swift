@@ -192,21 +192,38 @@ private struct SearchFocusTarget: ViewModifier {
 }
 
 /// A row's title, with a line of detail under it where there's something to add, and a button after the title that
-/// shows more about a setting that has more to say.
+/// shows more about a setting that has more to say. A problem with the setting takes the detail's place.
 private struct RowLabel: View {
+    /// What keeps a setting from working, such as a script's file that's missing. The row marks it as a warning, so
+    /// that it doesn't pass for a hint.
+    struct Problem {
+        /// Inline Markdown, whose code shows in a monospaced font, as in an info.
+        let words: String
+        /// What a click on the problem does to fix it, such as opening the place in System Settings that the words
+        /// name.
+        let fix: (() -> Void)?
+
+        init(_ words: String, fix: (() -> Void)? = nil) {
+            self.words = words
+            self.fix = fix
+        }
+    }
+
     let title: String
     let detail: String?
     let info: String?
+    let problem: Problem?
 
-    init(title: String, detail: String?, info: String? = nil) {
+    init(title: String, detail: String?, info: String? = nil, problem: Problem? = nil) {
         self.title = title
         self.detail = detail
         self.info = info
+        self.problem = problem
     }
 
     /// Labels a setting with the catalog's words. A detail given here replaces the catalog's.
-    init(_ setting: Setting, detail: String? = nil) {
-        self.init(title: setting.title(), detail: detail ?? setting.detail(), info: setting.info())
+    init(_ setting: Setting, detail: String? = nil, problem: Problem? = nil) {
+        self.init(title: setting.title(), detail: detail ?? setting.detail(), info: setting.info(), problem: problem)
     }
 
     var body: some View {
@@ -217,13 +234,68 @@ private struct RowLabel: View {
                     .rowTextStyle(.primary)
                 if let info { InfoButton(title: title, info: info) }
             }
-            if let detail {
+            if let problem {
+                ProblemLine(problem: problem)
+            } else if let detail {
                 Text(detail)
                     .font(.subheadline)
                     .rowTextStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
+    }
+}
+
+/// A row's problem, after a triangle like the one that System Settings marks a warning with. Only the triangle is
+/// colored: words in its yellow wouldn't be legible on a light background, as even the darker one is short of the 4.5:1
+/// that WCAG asks of text, while a hint's grey and a link's blue are, in either appearance and with Increase Contrast.
+private struct ProblemLine: View {
+    let problem: RowLabel.Problem
+    @Environment(\.colorScheme) private var colorScheme
+
+    /// The triangle's color in the light appearance. What has to be seen is the triangle against the row: on a dark
+    /// row, System Settings' yellow stands out by about 11:1, but on a light one by only about 1.4:1, less than the 3:1
+    /// that WCAG asks of an icon. This darker yellow has about 3.6:1 to a light row.
+    private static let lightYellow = Color(.sRGB, red: 0.72, green: 0.45, blue: 0)
+
+    var body: some View {
+        if let fix = problem.fix {
+            // A link, as the words name where a click leads.
+            Button(action: fix) { line }
+                .buttonStyle(.link)
+        } else {
+            line
+        }
+    }
+
+    private var line: some View {
+        // On the words' first baseline, where the triangle stays beside the first line of a problem that wraps.
+        HStack(alignment: .firstTextBaseline, spacing: 4) {
+            triangle
+                // VoiceOver reads the words alone, as the text "The file is missing." or the link "Approve in System
+                // Settings…", which say by themselves that something's wrong.
+                .accessibilityHidden(true)
+            words
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .font(.subheadline)
+    }
+
+    @ViewBuilder private var triangle: some View {
+        let triangle = Image(systemName: "exclamationmark.triangle.fill")
+        if colorScheme == .dark {
+            // System Settings' yellow, which stands out from a dark row.
+            triangle.symbolRenderingMode(.multicolor)
+        } else {
+            // The same white exclamation mark, on the darker yellow.
+            triangle.symbolRenderingMode(.palette).foregroundStyle(.white, Self.lightYellow)
+        }
+    }
+
+    @ViewBuilder private var words: some View {
+        let words = Text(AttributedString(inlineMarkdown: problem.words))
+        // A link's words keep the link's color.
+        if problem.fix == nil { words.rowTextStyle(.secondary) } else { words }
     }
 }
 
@@ -254,11 +326,15 @@ private struct InfoButton: View {
             .environment(\.isEnabled, true)
     }
 
-    /// The info with its code marked as code, which shows in a monospaced font. Info that isn't Markdown shows as it
-    /// is.
-    private var words: AttributedString {
+    private var words: AttributedString { AttributedString(inlineMarkdown: info) }
+}
+
+private extension AttributedString {
+    /// Inline Markdown with its code marked as code, which shows in a monospaced font. Text that isn't Markdown shows
+    /// as it is.
+    init(inlineMarkdown text: String) {
         let inline = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
-        return (try? AttributedString(markdown: info, options: inline)) ?? AttributedString(info)
+        self = (try? AttributedString(markdown: text, options: inline)) ?? AttributedString(text)
     }
 }
 
@@ -447,7 +523,7 @@ private struct ScriptRow: View {
                 }
             }
         } label: {
-            RowLabel(setting, detail: problem?.errorDescription)
+            RowLabel(setting, problem: problem.map { RowLabel.Problem($0.words()) })
         }
         .onAppear(perform: check)
         // The file can change while the window is in the background, such as with `chmod +x` in Terminal.
@@ -534,7 +610,7 @@ private struct ShortcutRow: View {
             .fixedSize()
             .takesSearchFocus()
         } label: {
-            RowLabel(setting, detail: isMissing ? String(bradipo: "The shortcut is missing.") : nil)
+            RowLabel(setting, problem: isMissing ? RowLabel.Problem(String(bradipo: "The shortcut is missing.")) : nil)
         }
         .onAppear(perform: shortcutLibrary.refresh)
         // A shortcut can be made, renamed or deleted in the Shortcuts app while the window is in the background.
@@ -638,7 +714,10 @@ private struct DurationPicker: View {
     private var lengths: [Int] {
         seconds == 0 || presets.contains(seconds) ? presets : (presets + [seconds]).sorted()
     }
-    /// What to enter, while the fields show text that Return turned away. The row says it in place of its detail.
+    /// What to enter, while the fields show text that Return turned away. The row says it in place of its detail, as
+    /// a hint rather than as a `RowLabel.Problem`. It comes right after Return, beside the fields, and VoiceOver
+    /// announces it, so it's hard to miss. A problem's triangle would widen the line, and where that moved the fields
+    /// under the title, the field being typed in would jump as Return is pressed.
     private var problem: String? { isEditing && rejected == draft ? draft.problem : nil }
     /// The note, unless the row says what to enter in its place. The pop-up's hint goes with what the row shows.
     private var shownNote: String? { problem == nil ? note : nil }
@@ -1358,10 +1437,13 @@ private struct LoginToggle: View {
     let login: LoginItem
 
     var body: some View {
-        // When macOS wants the login item approved, turning the switch on opens System Settings.
+        // When macOS wants the login item approved, turning the switch on opens System Settings. So does a click on
+        // the problem, whose words would otherwise read as a button that does nothing.
         Toggle(isOn: Binding { login.status == .enabled } set: { login.setEnabled($0) }) {
-            RowLabel(.launchAtLogin,
-                     detail: login.status == .requiresApproval ? String(bradipo: "Approve in System Settings…") : nil)
+            RowLabel(.launchAtLogin, problem: login.status == .requiresApproval
+                ? RowLabel.Problem(String(bradipo: "Approve in System Settings…"),
+                                   fix: SMAppService.openSystemSettingsLoginItems)
+                : nil)
         }
         .takesSearchFocus()
         .onAppear(perform: login.refresh)

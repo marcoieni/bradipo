@@ -227,7 +227,7 @@
 "Remove the file" = "ಫೈಲ್ ತೆಗೆದುಹಾಕಿ";
 "Choose" = "ಆರಿಸಿ";
 "The file is missing." = "ಫೈಲ್ ಸಿಗುತ್ತಿಲ್ಲ.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "ಫೈಲ್ ಚಲಾಯಿಸಲು ಅನುಮತಿ ಇಲ್ಲ. Terminalನಲ್ಲಿ ಆ ಫೈಲ್‌ಗೆ chmod +x ಆಜ್ಞೆ ನೀಡಿ.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "ಫೈಲ್ ಚಲಾಯಿಸಲು ಅನುಮತಿ ಇಲ್ಲ. Terminalನಲ್ಲಿ ಆ ಫೈಲ್‌ಗೆ `chmod +x` ಆಜ್ಞೆ ನೀಡಿ.";
 "%@, shortcut" = "%@, ಶಾರ್ಟ್‌ಕಟ್";
 "None" = "ಯಾವುದೂ ಇಲ್ಲ";
 "The shortcut is missing." = "ಶಾರ್ಟ್‌ಕಟ್ ಸಿಗುತ್ತಿಲ್ಲ.";

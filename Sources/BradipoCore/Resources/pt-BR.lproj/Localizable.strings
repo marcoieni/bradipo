@@ -227,7 +227,7 @@
 "Remove the file" = "Remover o arquivo";
 "Choose" = "Escolher";
 "The file is missing." = "O arquivo não foi encontrado.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "O arquivo não é executável. Use chmod +x no Terminal para dar permissão de execução.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "O arquivo não é executável. Use `chmod +x` no Terminal para dar permissão de execução.";
 "%@, shortcut" = "%@, atalho";
 "None" = "Nenhum";
 "The shortcut is missing." = "O atalho não foi encontrado.";

@@ -227,7 +227,7 @@
 "Remove the file" = "Elimina l’arxiu";
 "Choose" = "Tria";
 "The file is missing." = "No s’ha trobat l’arxiu.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "L’arxiu no és executable. Dona-li permís d’execució amb chmod +x al Terminal.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "L’arxiu no és executable. Dona-li permís d’execució amb `chmod +x` al Terminal.";
 "%@, shortcut" = "%@, drecera";
 "None" = "Cap";
 "The shortcut is missing." = "No s’ha trobat la drecera.";

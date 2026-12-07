@@ -9,9 +9,9 @@ import Testing
     #expect(Set(placed) == Set(Setting.allCases))
 }
 
-/// The code in an info, in the order it comes, read the way the info button reads it: the text that Foundation's
-/// Markdown parser marks as code. Splitting at the backticks instead would still count the code after a backtick that
-/// a translation lost, which shows as words.
+/// The code in an info or a row's problem, in the order it comes, read the way the row reads it: the text that
+/// Foundation's Markdown parser marks as code. Splitting at the backticks instead would still count the code after a
+/// backtick that a translation lost, which shows as words.
 private func code(in info: String?) throws -> [String] {
     guard let info else { return [] }
     let inline = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
@@ -55,6 +55,17 @@ private let english = Locale(identifier: "en")
             let translated = try code(in: setting.info(in: locale)).sorted()
             #expect(translated == (try code(in: setting.info(in: english)).sorted()), "\(language): \(setting)")
         }
+    }
+}
+
+@Test func theCommandThatAScriptRowAsksForIsCodeInEveryLanguage() throws {
+    // The row reads its problem as inline Markdown, as the info button reads an info, so the command shows in a
+    // monospaced font. A translation that changed it or lost a backtick would show it as words, or with a stray
+    // backtick. The words are the ones the row shows, taken from the problem rather than copied here, so the test
+    // follows them if they're reworded.
+    for language in try languages() {
+        let words = BreakScript.Problem.notExecutable.words(in: Locale(identifier: language))
+        #expect(try code(in: words) == ["chmod +x"], "\(language)")
     }
 }
 

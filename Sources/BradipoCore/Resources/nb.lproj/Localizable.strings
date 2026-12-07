@@ -227,7 +227,7 @@
 "Remove the file" = "Fjern filen";
 "Choose" = "Velg";
 "The file is missing." = "Filen mangler.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Filen er ikke kjørbar. Kjør chmod +x på den i Terminal.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Filen er ikke kjørbar. Kjør `chmod +x` på den i Terminal.";
 "%@, shortcut" = "%@, snarvei";
 "None" = "Ingen";
 "The shortcut is missing." = "Snarveien mangler.";

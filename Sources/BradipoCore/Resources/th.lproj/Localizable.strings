@@ -227,7 +227,7 @@
 "Remove the file" = "เอาไฟล์ออก";
 "Choose" = "เลือก";
 "The file is missing." = "ไม่พบไฟล์";
-"The file isn't executable. Run chmod +x on it in Terminal." = "ไฟล์นี้ไม่มีสิทธิ์เรียกใช้ ให้ใช้คำสั่ง chmod +x กับไฟล์ในเทอร์มินัล";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "ไฟล์นี้ไม่มีสิทธิ์เรียกใช้ ให้ใช้คำสั่ง `chmod +x` กับไฟล์ในเทอร์มินัล";
 "%@, shortcut" = "%@ คำสั่งลัด";
 "None" = "ไม่มี";
 "The shortcut is missing." = "ไม่พบคำสั่งลัด";

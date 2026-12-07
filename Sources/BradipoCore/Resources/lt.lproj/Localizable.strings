@@ -227,7 +227,7 @@
 "Remove the file" = "Pašalinti failą";
 "Choose" = "Pasirinkti";
 "The file is missing." = "Failas nerastas.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Failas nėra vykdomasis. Terminale suteikite jam vykdymo teisę komanda chmod +x.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Failas nėra vykdomasis. Terminale suteikite jam vykdymo teisę komanda `chmod +x`.";
 "%@, shortcut" = "%@, sparčioji komanda";
 "None" = "Nėra";
 "The shortcut is missing." = "Sparčioji komanda nerasta.";

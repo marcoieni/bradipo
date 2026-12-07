@@ -297,7 +297,7 @@
 /* The button of the window that chooses a script. */
 "Choose" = "Scegli";
 "The file is missing." = "Impossibile trovare il file.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Il file non è eseguibile. Esegui chmod +x sul file in Terminale.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Il file non è eseguibile. Esegui `chmod +x` sul file in Terminale.";
 /* The name of a setting, such as "Run a shortcut when a break starts", for VoiceOver to read with its pop-up. */
 "%@, shortcut" = "%@, comando rapido";
 /* The item of the pop-up of shortcuts that runs none. */

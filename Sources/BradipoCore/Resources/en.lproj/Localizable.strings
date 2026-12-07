@@ -303,7 +303,7 @@
 /* The button of the window that chooses a script. */
 "Choose" = "Choose";
 "The file is missing." = "The file is missing.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "The file isn't executable. Run chmod +x on it in Terminal.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "The file isn't executable. Run `chmod +x` on it in Terminal.";
 /* The name of a setting, such as "Run a shortcut when a break starts", for VoiceOver to read with its pop-up. */
 "%@, shortcut" = "%@, shortcut";
 /* The item of the pop-up of shortcuts that runs none. */

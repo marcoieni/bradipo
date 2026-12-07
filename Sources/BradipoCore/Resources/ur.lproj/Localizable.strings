@@ -227,7 +227,7 @@
 "Remove the file" = "فائل ہٹائیں";
 "Choose" = "منتخب کریں";
 "The file is missing." = "فائل نہیں ملی۔";
-"The file isn't executable. Run chmod +x on it in Terminal." = "فائل چلانے کے قابل نہیں۔ Terminal میں اس فائل پر chmod +x چلائیں۔";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "فائل چلانے کے قابل نہیں۔ Terminal میں اس فائل پر `chmod +x` چلائیں۔";
 "%@, shortcut" = "%@، شارٹ کٹ";
 "None" = "کوئی نہیں";
 "The shortcut is missing." = "شارٹ کٹ نہیں ملا۔";

@@ -227,7 +227,7 @@
 "Remove the file" = "Убрать файл";
 "Choose" = "Выбрать";
 "The file is missing." = "Файл не найден.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Файл не является исполняемым. Дайте ему право на выполнение с помощью chmod +x в Терминале.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Файл не является исполняемым. Дайте ему право на выполнение с помощью `chmod +x` в Терминале.";
 "%@, shortcut" = "%@, быстрая команда";
 "None" = "Нет";
 "The shortcut is missing." = "Быстрая команда не найдена.";

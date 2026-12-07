@@ -227,7 +227,7 @@
 "Remove the file" = "Вилучити файл із налаштування";
 "Choose" = "Вибрати";
 "The file is missing." = "Файл не знайдено.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Файл не має дозволу на виконання. Застосуйте до нього команду chmod +x у Терміналі.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Файл не має дозволу на виконання. Застосуйте до нього команду `chmod +x` у Терміналі.";
 "%@, shortcut" = "%@, швидка команда";
 "None" = "Немає";
 "The shortcut is missing." = "Швидку команду не знайдено.";

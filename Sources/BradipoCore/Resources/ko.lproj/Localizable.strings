@@ -227,7 +227,7 @@
 "Remove the file" = "파일 제거";
 "Choose" = "선택";
 "The file is missing." = "파일을 찾을 수 없습니다.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "파일을 실행할 수 없습니다. 터미널에서 chmod +x로 실행 권한을 부여하세요.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "파일을 실행할 수 없습니다. 터미널에서 `chmod +x`로 실행 권한을 부여하세요.";
 "%@, shortcut" = "%@, 단축어";
 "None" = "없음";
 "The shortcut is missing." = "단축어를 찾을 수 없습니다.";

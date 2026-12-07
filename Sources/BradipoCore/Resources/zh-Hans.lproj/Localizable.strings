@@ -227,7 +227,7 @@
 "Remove the file" = "移除文件";
 "Choose" = "选取";
 "The file is missing." = "找不到文件。";
-"The file isn't executable. Run chmod +x on it in Terminal." = "文件没有执行权限。请在终端中使用 chmod +x 为其添加执行权限。";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "文件没有执行权限。请在终端中使用 `chmod +x` 为其添加执行权限。";
 "%@, shortcut" = "%@，快捷指令";
 "None" = "无";
 "The shortcut is missing." = "找不到快捷指令。";

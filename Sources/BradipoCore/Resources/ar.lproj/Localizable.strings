@@ -227,7 +227,7 @@
 "Remove the file" = "إزالة الملف";
 "Choose" = "اختيار";
 "The file is missing." = "تعذر العثور على الملف.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "لا يملك الملف إذن التنفيذ. شغّل الأمر chmod +x على الملف في تطبيق الوحدة الطرفية.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "لا يملك الملف إذن التنفيذ. شغّل الأمر `chmod +x` على الملف في تطبيق الوحدة الطرفية.";
 "%@, shortcut" = "%@، الاختصار";
 "None" = "بلا";
 "The shortcut is missing." = "تعذر العثور على الاختصار.";

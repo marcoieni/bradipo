@@ -227,7 +227,7 @@
 "Remove the file" = "Eemalda fail";
 "Choose" = "Vali";
 "The file is missing." = "Fail puudub.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Fail pole käivitatav. Anna failile Terminalis käsuga chmod +x käivitusõigus.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Fail pole käivitatav. Anna failile Terminalis käsuga `chmod +x` käivitusõigus.";
 "%@, shortcut" = "%@, otsetee";
 "None" = "Puudub";
 "The shortcut is missing." = "Otsetee puudub.";

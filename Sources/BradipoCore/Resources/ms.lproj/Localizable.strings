@@ -227,7 +227,7 @@
 "Remove the file" = "Buang fail";
 "Choose" = "Pilih";
 "The file is missing." = "Fail tidak ditemui.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "Fail ini tidak boleh dilaksanakan. Berikan kebenaran pelaksanaan dengan chmod +x dalam Terminal.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Fail ini tidak boleh dilaksanakan. Berikan kebenaran pelaksanaan dengan `chmod +x` dalam Terminal.";
 "%@, shortcut" = "%@, pintasan";
 "None" = "Tiada";
 "The shortcut is missing." = "Pintasan tidak ditemui.";

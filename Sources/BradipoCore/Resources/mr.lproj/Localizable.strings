@@ -227,7 +227,7 @@
 "Remove the file" = "फाइल काढा";
 "Choose" = "निवडा";
 "The file is missing." = "फाइल सापडत नाही.";
-"The file isn't executable. Run chmod +x on it in Terminal." = "ही फाइल चालवता येत नाही. Terminal मध्ये त्या फाइलवर chmod +x चालवा.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "ही फाइल चालवता येत नाही. Terminal मध्ये त्या फाइलवर `chmod +x` चालवा.";
 "%@, shortcut" = "%@, शॉर्टकट";
 "None" = "काहीही नाही";
 "The shortcut is missing." = "शॉर्टकट सापडत नाही.";
