@@ -257,6 +257,11 @@
 "Today" = "Dnes";
 "Yesterday" = "Včera";
 "No breaks" = "Žiadne prestávky";
+"Ran their full length" = "Trvali až do konca";
+"Stopped" = "Predčasne ukončené";
+"Snoozed" = "Odložené";
+"Ended by time away" = "Skončili počas neprítomnosti";
+"Long breaks counted from time away" = "Dlhé prestávky započítané z neprítomnosti";
 "Clear History" = "Vymazať históriu";
 "Turn off the history and clear it?" = "Vypnúť a vymazať históriu?";
 "Clear all history?" = "Vymazať celú históriu?";

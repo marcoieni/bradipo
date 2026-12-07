@@ -257,6 +257,11 @@
 "Today" = "امروز";
 "Yesterday" = "دیروز";
 "No breaks" = "استراحتی ثبت نشده";
+"Ran their full length" = "به پایان زمانش رسید";
+"Stopped" = "پیش از موعد پایان داده شد";
+"Snoozed" = "به تعویق افتاد";
+"Ended by time away" = "با دوری از مک پایان یافت";
+"Long breaks counted from time away" = "استراحت‌های طولانی حساب‌شده با دوری از مک";
 "Clear History" = "پاک کردن تاریخچه";
 "Turn off the history and clear it?" = "تاریخچه خاموش و پاک شود؟";
 "Clear all history?" = "کل تاریخچه پاک شود؟";

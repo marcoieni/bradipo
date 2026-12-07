@@ -223,7 +223,7 @@
 "A break that comes due waits while one of them is in front." = "Una pausa in arrivo attende mentre una di queste è in primo piano.";
 "Keep a history of breaks" = "Conserva la cronologia delle pause";
 "Kept only on this Mac." = "Conservata solo su questo Mac.";
-/* Above the list of today and the six days before it, each with what its breaks did. */
+/* Above the table of today and the six days before it, with what their breaks did. */
 "The last 7 days" = "Ultimi 7 giorni";
 /* Beside the button that clears the history. */
 "Clear all history" = "Cancella tutta la cronologia";
@@ -331,11 +331,21 @@
 
 /* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
 
-/* The first two days in the list of the last 7 days. The others are named by their weekday. */
+/* The first two days of the last 7 days. The others are named by their weekday. Where the days are a table,
+   Today heads its last column, after the short names of the weekdays before it, such as "Sat", and VoiceOver
+   reads Yesterday for its column. */
 "Today" = "Oggi";
 "Yesterday" = "Ieri";
-/* A day in the list without any. */
+/* A day without any, and the last 7 days when none of them has any. */
 "No breaks" = "Nessuna pausa";
+/* The rows of the table of the last 7 days, which has a number under each day: what that many of the day's breaks
+   did. Each is how a count of more than one says it, without the number. */
+"Ran their full length" = "Durate per intero";
+"Stopped" = "Interrotte";
+"Snoozed" = "Posticipate";
+"Ended by time away" = "Concluse dall’assenza";
+/* Time away that counted as the long break, as when the screen was locked for long enough. No break ran then. */
+"Long breaks counted from time away" = "Assenze contate come pausa lunga";
 /* The button that clears the history, also in the question that it asks first. */
 "Clear History" = "Cancella cronologia";
 /* Asked before Keep a history of breaks turns off, which clears the history. */
@@ -413,7 +423,7 @@
 "Hide" = "Nascondi";
 "About bradipo" = "Informazioni su bradipo";
 "GitHub" = "GitHub";
-/* Other names for the list of the last 7 days. */
+/* Other names for the table of the last 7 days. */
 "Statistics" = "Statistiche";
 "Stats" = "Statistiche";
 "Log" = "Registro";

@@ -257,6 +257,11 @@
 "Today" = "Hari ini";
 "Yesterday" = "Semalam";
 "No breaks" = "Tiada rehat";
+"Ran their full length" = "Berlangsung sepenuhnya";
+"Stopped" = "Ditamatkan lebih awal";
+"Snoozed" = "Ditangguhkan";
+"Ended by time away" = "Tamat semasa anda tiada";
+"Long breaks counted from time away" = "Rehat panjang daripada masa anda tiada";
 "Clear History" = "Kosongkan sejarah";
 "Turn off the history and clear it?" = "Matikan dan kosongkan sejarah?";
 "Clear all history?" = "Kosongkan semua sejarah?";

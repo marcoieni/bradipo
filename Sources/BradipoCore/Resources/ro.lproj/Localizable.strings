@@ -257,6 +257,11 @@
 "Today" = "Astăzi";
 "Yesterday" = "Ieri";
 "No breaks" = "Nicio pauză";
+"Ran their full length" = "Au durat până la capăt";
+"Stopped" = "Încheiate prematur";
+"Snoozed" = "Amânate";
+"Ended by time away" = "Terminate în lipsa ta";
+"Long breaks counted from time away" = "Absențe considerate pauză lungă";
 "Clear History" = "Șterge istoricul";
 "Turn off the history and clear it?" = "Dezactivezi și ștergi istoricul?";
 "Clear all history?" = "Ștergi tot istoricul?";

@@ -257,6 +257,11 @@
 "Today" = "Heute";
 "Yesterday" = "Gestern";
 "No breaks" = "Keine Pausen";
+"Ran their full length" = "Vollständig abgelaufen";
+"Stopped" = "Vorzeitig beendet";
+"Snoozed" = "Verschoben";
+"Ended by time away" = "Durch Abwesenheit beendet";
+"Long breaks counted from time away" = "Abwesenheiten als lange Pausen gezählt";
 "Clear History" = "Verlauf löschen";
 "Turn off the history and clear it?" = "Verlauf ausschalten und löschen?";
 "Clear all history?" = "Gesamten Verlauf löschen?";

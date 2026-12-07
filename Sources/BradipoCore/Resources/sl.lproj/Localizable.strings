@@ -257,6 +257,11 @@
 "Today" = "Danes";
 "Yesterday" = "Včeraj";
 "No breaks" = "Brez odmorov";
+"Ran their full length" = "Trajali do konca";
+"Stopped" = "Predčasno končani";
+"Snoozed" = "Preloženi";
+"Ended by time away" = "Končani med odsotnostjo";
+"Long breaks counted from time away" = "Dolgi odmori, šteti iz odsotnosti";
 "Clear History" = "Počisti zgodovino";
 "Turn off the history and clear it?" = "Želite izklopiti in počistiti zgodovino?";
 "Clear all history?" = "Želite počistiti vso zgodovino?";

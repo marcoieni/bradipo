@@ -93,6 +93,68 @@ private func text(daysAgo: Int, of entries: [Entry] = [], locale: Locale = engli
     #expect(saturday.accessibilityLabel == "Saturday, No breaks")
 }
 
+// MARK: - The week as a table
+
+/// The table of the last week of a history of `entries`, read in Rome at 15:00 on Monday 30 November.
+private func week(of entries: [Entry] = [], locale: Locale = english) -> BreakHistoryText.Week {
+    BreakHistoryText.Week(days(entries), in: rome, locale: locale)
+}
+
+@Test func theWeekRunsFromItsOldestDayToToday() {
+    // The week back from Monday 30 November starts on the Tuesday before. Each column is headed by the short name of
+    // its weekday, and today's by Today.
+    let days = week().days
+    #expect(days.map(\.shortName) == ["Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Today"])
+    #expect(days.map(\.name) == ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Yesterday", "Today"])
+    let german = week(locale: Locale(identifier: "de")).days
+    #expect(german.map(\.shortName) == ["Di", "Mi", "Do", "Fr", "Sa", "So", "Heute"])
+}
+
+@Test func aShortWeekdayNameIsCapitalizedLikeTodayBesideIt() {
+    // Finnish writes "ti" for Tuesday by itself, but Today is "Tänään".
+    let finnish = week(locale: Locale(identifier: "fi")).days
+    #expect(finnish.map(\.shortName) == ["Ti", "Ke", "To", "Pe", "La", "Su", "Tänään"])
+}
+
+@Test func theWeekHasARowForEachWayThatSomeDaysBreaksEnded() {
+    let rows = week(of: [
+        shortBreak(at: "2026-11-30T09:20:00", ended: .ranFullLength),
+        shortBreak(at: "2026-11-30T09:40:00", ended: .snoozed),
+        shortBreak(at: "2026-11-30T10:00:00", ended: .ranFullLength),
+        shortBreak(at: "2026-11-28T09:20:00", ended: .snoozed),
+    ]).rows
+    // No break of the week was stopped or ended by time away, and no time away counted as the long break.
+    #expect(rows.map(\.name) == ["Ran their full length", "Snoozed"])
+    // A day without any keeps its zero, so each count stays under its day.
+    #expect(rows.map(\.counts) == [[0, 0, 0, 0, 0, 0, 2], [0, 0, 0, 0, 1, 0, 1]])
+}
+
+@Test func theWeekListsEveryWayInTheOrderThatADayDoes() {
+    let rows = week(of: [
+        timeAway(at: "2026-11-27T13:00:00"),
+        shortBreak(at: "2026-11-29T09:20:00", ended: .timeAway),
+        shortBreak(at: "2026-11-24T09:40:00", ended: .snoozed),
+        shortBreak(at: "2026-11-30T10:00:00", ended: .stopped),
+        shortBreak(at: "2026-11-25T10:20:00", ended: .ranFullLength),
+    ]).rows
+    #expect(rows.map(\.name) == [
+        "Ran their full length", "Stopped", "Snoozed", "Ended by time away", "Long breaks counted from time away",
+    ])
+    #expect(rows.map(\.counts) == [
+        [0, 1, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 1],
+        [1, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 1, 0],
+        [0, 0, 0, 1, 0, 0, 0],
+    ])
+}
+
+@Test func aWeekWithoutBreaksHasNoRows() {
+    // A break of the Monday before is no longer in the week. Settings says No breaks once for the whole week.
+    #expect(week(of: [shortBreak(at: "2026-11-23T09:20:00", ended: .ranFullLength)]).rows.isEmpty)
+    #expect(week().days.count == BreakHistory.dayCount)
+}
+
 @Test func theSettingsSayHowManyDaysTheHistoryKeeps() {
     // The number is written out in the strings tables of every language, so a change to it has to change them.
     #expect(Setting.recentDays.title(in: english) == "The last \(BreakHistory.dayCount) days")

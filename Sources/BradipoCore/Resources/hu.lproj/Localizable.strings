@@ -257,6 +257,11 @@
 "Today" = "Ma";
 "Yesterday" = "Tegnap";
 "No breaks" = "Nincs szünet";
+"Ran their full length" = "Végig tartottak";
+"Stopped" = "Idő előtt befejezve";
+"Snoozed" = "Elhalasztva";
+"Ended by time away" = "Távollétében értek véget";
+"Long breaks counted from time away" = "Hosszú szünetnek számított távollétek";
 "Clear History" = "Előzmények törlése";
 "Turn off the history and clear it?" = "Kikapcsolja és törli az előzményeket?";
 "Clear all history?" = "Törli az összes előzményt?";

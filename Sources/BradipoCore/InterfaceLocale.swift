@@ -99,11 +99,12 @@ extension Locale {
 }
 
 extension Calendar {
-    /// The full names of the days of the week, from Sunday, in the language of `locale` rather than this calendar's
-    /// own. `context` is where they go: a language can write a name that starts a row of a list with a capital, as
-    /// Italian has "Lunedì", but not one in the middle of a sentence, as in "Aggiungi orari per lunedì".
-    public func weekdayNames(in locale: Locale = .interface,
-                             context: Formatter.Context = .middleOfSentence) -> [String] {
+    /// The names of the days of the week, from Sunday, in the language of `locale` rather than this calendar's own:
+    /// in full, or the short ones, as in "Mon", with `short`. `context` is where they go: a language can write a name
+    /// that starts a row of a list with a capital, as Italian has "Lunedì", but not one in the middle of a sentence,
+    /// as in "Aggiungi orari per lunedì".
+    public func weekdayNames(in locale: Locale = .interface, context: Formatter.Context = .middleOfSentence,
+                             short: Bool = false) -> [String] {
         var calendar = self
         calendar.locale = locale
         let formatter = DateFormatter()
@@ -111,7 +112,7 @@ extension Calendar {
         formatter.locale = locale
         formatter.calendar = calendar
         formatter.formattingContext = context
-        return formatter.standaloneWeekdaySymbols
+        return short ? formatter.shortStandaloneWeekdaySymbols : formatter.standaloneWeekdaySymbols
     }
 
     /// The days of the week from 1 for Sunday, in the order weeks start in the person's region, as Settings lists

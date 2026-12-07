@@ -257,6 +257,11 @@
 "Today" = "Днес";
 "Yesterday" = "Вчера";
 "No breaks" = "Няма почивки";
+"Ran their full length" = "Продължиха до края";
+"Stopped" = "Прекратени";
+"Snoozed" = "Отложени";
+"Ended by time away" = "Приключиха, докато отсъствахте";
+"Long breaks counted from time away" = "Дълги почивки, зачетени от отсъствие";
 "Clear History" = "Изчисти историята";
 "Turn off the history and clear it?" = "Да се изключи ли историята и да се изчисти?";
 "Clear all history?" = "Да се изчисти ли цялата история?";

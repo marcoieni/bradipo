@@ -257,6 +257,11 @@
 "Today" = "오늘";
 "Yesterday" = "어제";
 "No breaks" = "휴식 없음";
+"Ran their full length" = "시간이 모두 지남";
+"Stopped" = "직접 종료";
+"Snoozed" = "미룸";
+"Ended by time away" = "자리를 비워 끝남";
+"Long breaks counted from time away" = "긴 휴식으로 인정된 자리 비움";
 "Clear History" = "기록 지우기";
 "Turn off the history and clear it?" = "기록을 끄고 지울까요?";
 "Clear all history?" = "모든 기록을 지울까요?";

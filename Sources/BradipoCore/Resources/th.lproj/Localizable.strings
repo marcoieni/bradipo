@@ -257,6 +257,11 @@
 "Today" = "วันนี้";
 "Yesterday" = "เมื่อวาน";
 "No breaks" = "ไม่มีการพัก";
+"Ran their full length" = "ครบเวลา";
+"Stopped" = "คุณจบก่อนเวลา";
+"Snoozed" = "เลื่อน";
+"Ended by time away" = "จบระหว่างที่คุณไม่อยู่";
+"Long breaks counted from time away" = "นับช่วงที่ไม่อยู่เป็นพักยาว";
 "Clear History" = "ล้างประวัติ";
 "Turn off the history and clear it?" = "ต้องการปิดและล้างประวัติหรือไม่";
 "Clear all history?" = "ต้องการล้างประวัติทั้งหมดหรือไม่";

@@ -257,6 +257,11 @@
 "Today" = "I dag";
 "Yesterday" = "I går";
 "No breaks" = "Inga pauser";
+"Ran their full length" = "Varade hela tiden ut";
+"Stopped" = "Avslutade i förtid";
+"Snoozed" = "Uppskjutna";
+"Ended by time away" = "Slutade medan du var borta";
+"Long breaks counted from time away" = "Långa pauser i form av frånvaro";
 "Clear History" = "Rensa historik";
 "Turn off the history and clear it?" = "Vill du stänga av historiken och rensa den?";
 "Clear all history?" = "Vill du rensa all historik?";

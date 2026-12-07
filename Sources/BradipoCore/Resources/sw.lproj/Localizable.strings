@@ -257,6 +257,11 @@
 "Today" = "Leo";
 "Yesterday" = "Jana";
 "No breaks" = "Hakuna mapumziko";
+"Ran their full length" = "Vilidumu kwa muda wake wote";
+"Stopped" = "Vilimalizwa mapema";
+"Snoozed" = "Viliahirishwa";
+"Ended by time away" = "Viliisha ukiwa mbali na Mac";
+"Long breaks counted from time away" = "Vipindi vya mapumziko marefu vilivyohesabiwa kutokana na muda wa kuwa mbali";
 "Clear History" = "Futa historia";
 "Turn off the history and clear it?" = "Ungependa kuzima historia na kuifuta?";
 "Clear all history?" = "Ungependa kufuta historia yote?";
