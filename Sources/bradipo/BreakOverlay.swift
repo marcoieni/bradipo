@@ -8,7 +8,13 @@ import SwiftUI
 final class BreakOverlay: NSObject {
     private var glows: [ReminderPanel] = []
     private var banners: [ReminderPanel] = []
-    private var isPreviewingGlow = false
+    /// A drag of the glow's slider in Settings holds its preview until the drag ends.
+    private var isHoldingGlowPreview = false
+    /// Hides the glow a second after `previewGlowBriefly()` was last called. After a change made with the mouse button
+    /// down, it then also waits while the button is down. Nil while none is pending.
+    private var glowPreviewEnd: Task<Void, Never>?
+    /// The glow shows without a break while a drag of its slider holds it or a brief preview is pending.
+    private var isPreviewingGlow: Bool { isHoldingGlowPreview || glowPreviewEnd != nil }
     private var showsBanner: Bool { UserDefaults.standard.bool(forKey: DefaultsKey.showBreakBanner) }
     /// Off until turned on, so people watching a screen share or recording don't see the glow or the banner.
     private var sharingType: NSWindow.SharingType {
@@ -72,9 +78,45 @@ final class BreakOverlay: NSObject {
         updatePanels()
     }
 
-    func setGlowPreview(_ visible: Bool) {
-        guard isPreviewingGlow != visible else { return }
-        isPreviewingGlow = visible
+    /// Holds the glow on every display while its slider in Settings is dragged, from the start of the drag to the end.
+    /// The drag takes over any brief preview still pending, so that the glow goes as the drag ends.
+    func setGlowPreview(_ held: Bool) {
+        guard isHoldingGlowPreview != held else { return }
+        isHoldingGlowPreview = held
+        glowPreviewEnd?.cancel()
+        glowPreviewEnd = nil
+        updatePanels()
+    }
+
+    /// Shows the glow on every display for a change that doesn't come from dragging its slider, such as a color or a
+    /// step of the intensity from the keyboard. It goes a second after the last change. A change made with the mouse
+    /// button down, as in a drag in the Colors panel, keeps it until the button comes up, so that a drag that rests on
+    /// a color keeps showing it. It does nothing while a drag of the slider holds the glow.
+    func previewGlowBriefly() {
+        guard !isHoldingGlowPreview else { return }
+        let starts = !isPreviewingGlow
+        // A press after Restore Mist Blue or a keyboard step, such as to move a window, doesn't keep the glow.
+        let changedWithMouseDown = NSEvent.pressedMouseButtons & 1 != 0
+        glowPreviewEnd?.cancel()
+        glowPreviewEnd = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(1))
+            while changedWithMouseDown, !Task.isCancelled, NSEvent.pressedMouseButtons & 1 != 0 {
+                try? await Task.sleep(for: .milliseconds(100))
+            }
+            guard !Task.isCancelled, let self else { return }
+            glowPreviewEnd = nil
+            updatePanels()
+        }
+        // The glow on screen follows the color and the intensity by itself.
+        if starts { updatePanels() }
+    }
+
+    /// Hides the preview however it was shown, as when its row leaves the window or Settings closes.
+    func endGlowPreview() {
+        guard isPreviewingGlow else { return }
+        isHoldingGlowPreview = false
+        glowPreviewEnd?.cancel()
+        glowPreviewEnd = nil
         updatePanels()
     }
 
