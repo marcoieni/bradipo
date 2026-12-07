@@ -35,13 +35,14 @@ The app icon is that illustration on a blue square. `Resources/bradipo.icon` is 
 
 - **Changing the illustration.** Run `./scripts/make-icon.swift`. It draws `bradipo.icns` and writes the layers of `bradipo.icon` from `Sloth.svg`. Then compile the icon.
 - **Changing the layers' colors, depth or glass.** Open `bradipo.icon` in Icon Composer, which comes with Xcode: choose **Xcode > Open Developer Tool > Icon Composer**. Then compile the icon.
-- **Compiling the icon.** macOS reads the layered icon from `Resources/Assets.car`, which `build-app.sh` copies into the app as it is, so building doesn't need Xcode. Run `./scripts/compile-icon.sh` to make it again, which needs Xcode, and commit `Assets.car` with the files you changed. CI compiles the icon too, and fails if it doesn't match `Assets.car`.
+- **Compiling the icon.** macOS reads the layered icon from `Resources/Assets.car`, which `build-app.sh` copies into the app as it is, so building doesn't need Xcode. Run `./scripts/compile-icon.sh` to make it again, which needs Xcode, and commit `Assets.car` with the files you changed. Each compile gives some of the icon's images new names and checksums, so the script keeps `Assets.car` as it is when nothing else changed. CI compiles the icon too, and fails if the committed `Assets.car` doesn't match. Releases compile the icon themselves.
 
-Without Xcode, open or update a pull request. CI fails its check of `Assets.car`, and uploads the icon it compiled as the `Assets.car` artifact of its run. Put it in `Resources` and commit it. `gh run download` doesn't replace a file, so remove the old one first. `<run-id>` is the number after `runs/` in the address of the run's page:
+Without Xcode, open or update a pull request. CI fails its check of `Assets.car`, and uploads the icon it compiled as the `Assets.car` artifact of its run. Put it in `Resources` and commit it. CI can also fail this way when its Xcode changes, and then the artifact is the new `Assets.car` to commit. `<run-id>` is the number after `runs/` in the address of the run's page:
 
 ```sh
-rm Resources/Assets.car
-gh run download <run-id> -n Assets.car -D Resources
+dir=$(mktemp -d)
+gh run download <run-id> -R marcoieni/bradipo -n Assets.car -D "$dir"
+mv "$dir/Assets.car" Resources/
 ```
 
 ## Release

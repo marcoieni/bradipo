@@ -27,6 +27,26 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # A build copies the committed Resources/Assets.car, which only Xcode can
+      # compile, so check that it's bradipo.icon compiled. compile-icon.sh keeps
+      # Assets.car when the icon compiles to the same one, so git status shows
+      # whether it's out of date or missing. This runs before the tests, so that
+      # a failed test doesn't hide the compiled one, which a pull request without
+      # Xcode takes from this run's artifacts.
+      - run: ./scripts/compile-icon.sh
+      - name: Check that Resources/Assets.car is bradipo.icon compiled
+        id: icon
+        run: |
+          if [ -n "$(git status --porcelain Resources/Assets.car)" ]; then
+            echo "::error::The committed Resources/Assets.car isn't bradipo.icon compiled. Run ./scripts/compile-icon.sh with Xcode, or put the Assets.car artifact of this run in Resources, and commit it. If the icon didn't change, the runner's Xcode probably did, and the artifact is the new Assets.car to commit. See docs/development.md"
+            exit 1
+          fi
+      - if: failure() && steps.icon.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Assets.car
+          path: Resources/Assets.car
+          if-no-files-found: error
       # -warnings-as-errors misses warnings Swift downgrades from errors, like nonisolated
       # uses of AppKit's main-actor API, so the build log is searched for warnings in
       # Swift files. Tests run in their own step, so their output isn't searched.
@@ -39,33 +59,6 @@ jobs:
             exit 1
           fi
       - run: swift test --skip-build
-      # A build copies the committed Resources/Assets.car, which only Xcode can
-      # compile, so check that it's bradipo.icon compiled. When it isn't, a pull
-      # request without Xcode can take the compiled one from this run's artifacts.
-      - run: ./scripts/compile-icon.sh "$RUNNER_TEMP/Assets.car"
-      # actool gives the flat images of the icon new names and digests on each
-      # compile, so compare everything else. Another Xcode, from an update of
-      # the xcode-27 image or of DEVELOPER_DIR, can change the rest too. Then
-      # the artifact is the new Assets.car to commit. shell: bash adds pipefail,
-      # so a failed assetutil fails the step instead of leaving two empty files
-      # that match.
-      - name: Check that Resources/Assets.car is bradipo.icon compiled
-        shell: bash
-        run: |
-          layers() { assetutil --info "$1" | jq -S '[.[0].PlatformVersion] + [.[1:][] | select(.AssetType != "Icon Image") | {AssetType, Name, Appearance, SHA1Digest}] | sort_by(.AssetType?, .Name?, .Appearance?)'; }
-          layers Resources/Assets.car > "$RUNNER_TEMP/committed.json"
-          layers "$RUNNER_TEMP/Assets.car" > "$RUNNER_TEMP/compiled.json"
-          if ! diff "$RUNNER_TEMP/committed.json" "$RUNNER_TEMP/compiled.json"; then
-            echo "::error::Resources/Assets.car isn't bradipo.icon compiled. Run ./scripts/compile-icon.sh, or put the Assets.car artifact of this run in Resources, and commit it. See docs/development.md"
-            exit 1
-          fi
-      - if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: Assets.car
-          path: ${{ runner.temp }}/Assets.car
-          # A failed test or compile leaves no file, and has its own error.
-          if-no-files-found: ignore
       # Stamp a version like release.yml does, so that path runs before a tag.
       - run: ./scripts/build-app.sh 0.0.0
       - run: ./scripts/package-dmg.sh
