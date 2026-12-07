@@ -127,9 +127,11 @@ private var resting: BreakTimer {
     show(resting, in: header)
     #expect(header.submenu === header.pauseDurations)
 
-    // Once AppKit is done closing the list, on a later pass of the run loop while the status menu is still open, the
-    // row swaps it for the break's, without waiting for the next update.
+    // AppKit tells the row the list closed while it's still closing it, so the list stays the row's for now.
     header.menuDidClose(header.pauseDurations)
+    #expect(header.submenu === header.pauseDurations)
+    // Once AppKit is done, on a later pass of the run loop while the status menu is still open, the row swaps the list
+    // for the break's, without waiting for the next update.
     runMenuTracking { header.submenu !== header.pauseDurations }
     #expect(!snoozeLengths(in: try #require(header.submenu)).isEmpty)
 }
@@ -148,9 +150,11 @@ private var resting: BreakTimer {
     show(timer, in: header)
     #expect(header.submenu === snoozeList)
 
-    // A pause with no end brings no tick, and so no update, so the snooze list would otherwise stay for as long as
-    // the menu is open, with lengths that only beep.
+    // AppKit tells the row the list closed while it's still closing it, so the list stays the row's for now.
     header.menuDidClose(snoozeList)
+    #expect(header.submenu === snoozeList)
+    // Then the row swaps it on its own: a pause with no end brings no tick, and so no update, so the snooze list
+    // would otherwise stay for as long as the menu is open, with lengths that only beep.
     runMenuTracking { header.submenu !== snoozeList }
     #expect(header.submenu === header.pauseDurations)
 }
