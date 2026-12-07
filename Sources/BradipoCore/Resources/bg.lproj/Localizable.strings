@@ -217,6 +217,8 @@
 "Ends the next day." = "Завършва на следващия ден.";
 "Until %@" = "До %@ ч.";
 "Reset on All Displays" = "Нулирай на всички екрани";
+"Restore Default Phrases" = "Възстанови посланията по подразбиране";
+"%@, restore the defaults" = "%@, възстанови по подразбиране";
 "Restore Mist Blue" = "Възстанови мъгливосиния цвят";
 "%@, sound" = "%@, звук";
 "Choose…" = "Избери…";

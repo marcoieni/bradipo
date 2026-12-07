@@ -217,6 +217,8 @@
 "Ends the next day." = "Beidzas nākamajā dienā.";
 "Until %@" = "Līdz plkst. %@";
 "Reset on All Displays" = "Atiestatīt visos ekrānos";
+"Restore Default Phrases" = "Atjaunot noklusējuma tekstus";
+"%@, restore the defaults" = "%@, atjaunot noklusējuma vērtības";
 "Restore Mist Blue" = "Atjaunot miglas zilo krāsu";
 "%@, sound" = "%@, skaņa";
 "Choose…" = "Izvēlēties…";

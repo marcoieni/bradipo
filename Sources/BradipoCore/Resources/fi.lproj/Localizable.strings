@@ -217,6 +217,8 @@
 "Ends the next day." = "Päättyy seuraavana päivänä.";
 "Until %@" = "Klo %@ asti";
 "Reset on All Displays" = "Nollaa kaikilla näytöillä";
+"Restore Default Phrases" = "Palauta oletustekstit";
+"%@, restore the defaults" = "%@, palauta oletukset";
 "Restore Mist Blue" = "Palauta usvansininen";
 "%@, sound" = "%@, ääni";
 "Choose…" = "Valitse…";

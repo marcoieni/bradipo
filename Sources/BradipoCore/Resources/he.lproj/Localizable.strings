@@ -217,6 +217,8 @@
 "Ends the next day." = "מסתיים למחרת.";
 "Until %@" = "עד השעה %@";
 "Reset on All Displays" = "איפוס בכל הצגים";
+"Restore Default Phrases" = "שחזור משפטי ברירת המחדל";
+"%@, restore the defaults" = "%@, שחזור ברירות המחדל";
 "Restore Mist Blue" = "שחזור הצבע כחול ערפילי";
 "%@, sound" = "%@, צליל";
 "Choose…" = "בחירה…";

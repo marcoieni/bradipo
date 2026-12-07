@@ -1077,6 +1077,8 @@ private struct PhrasesEditor: View {
     let setting: Setting
     let kind: BreakKind
     @AppStorage private var saved: String
+    @Environment(\.undoManager) private var undoManager
+    @Environment(\.searchFocus) private var searchFocus
 
     init(setting: Setting, kind: BreakKind) {
         self.setting = setting
@@ -1086,7 +1088,21 @@ private struct PhrasesEditor: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            RowLabel(setting)
+            // The button is at the end of the title's line, as on the other rows with one, and the form moves it under
+            // the title where a translation leaves no room beside it.
+            LabeledContent {
+                // Both lists have the button, so the label says which one it restores, as VoiceOver can read it
+                // without its row. Voice Control can also use what the button shows.
+                let restoreTitle = String(bradipo: "Restore Default Phrases")
+                let restoreList = String(bradipo: "\(setting.title()), restore the defaults")
+                Button(restoreTitle, action: restore)
+                    .accessibilityLabel(restoreList)
+                    .accessibilityInputLabels([Text(verbatim: restoreTitle), Text(verbatim: restoreList)])
+                    // The row updates with each change of the saved list, which is what this reads.
+                    .disabled(!DefaultsKey.hasCustomPhrases(for: kind))
+            } label: {
+                RowLabel(setting)
+            }
             TextEditor(text: $saved)
                 // Typing back the original phrases leaves nothing saved, so they go on following the app's language.
                 .onChange(of: saved) { DefaultsKey.forgetDefaultPhrases(for: kind) }
@@ -1130,6 +1146,16 @@ private struct PhrasesEditor: View {
                 .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
                 .overlay { RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(.separator) }
         }
+    }
+
+    /// Brings back the original phrases, which ⌘Z undoes. The keyboard goes to the list, where ⌘Z reaches the window's
+    /// undo manager at once, and someone can go on to edit the phrases. It may still be in the search field, where a
+    /// search typed to find the list leaves it until a result is chosen, and where ⌘Z would undo the search first, as
+    /// the field keeps its own steps. With keyboard navigation on, it can be on the button, which greys out under it as
+    /// the phrases come back.
+    private func restore() {
+        DefaultsKey.restorePhrases(for: kind, undoManager: undoManager)
+        searchFocus?.focus.wrappedValue = searchFocus?.place
     }
 
     /// Tall enough for every line typed, up to the most that show, so no phrase hides below the ones in view while

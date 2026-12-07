@@ -217,6 +217,8 @@
 "Ends the next day." = "Termina no dia seguinte.";
 "Until %@" = "Até %@";
 "Reset on All Displays" = "Repor em todos os monitores";
+"Restore Default Phrases" = "Repor frases predefinidas";
+"%@, restore the defaults" = "%@, repor predefinições";
 "Restore Mist Blue" = "Repor o azul névoa";
 "%@, sound" = "%@, som";
 "Choose…" = "Escolher…";

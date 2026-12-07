@@ -136,8 +136,13 @@ enum DefaultsKey {
                                        turnsOffLaunchAtLogin: launchesAtLogin, in: locale)
     }
 
-    @MainActor static func restoreSettings(in defaults: UserDefaults) {
+    /// Removes every setting, so each falls back to its default. Restore Defaults can't be undone, and so nothing
+    /// before it can be either: `undoManager` forgets all its steps. A step of Restore Default Phrases would bring a
+    /// list back after a reset the person confirmed, and a step of the editor's typing would apply to the text that
+    /// replaced what was typed, and garble it.
+    @MainActor static func restoreSettings(in defaults: UserDefaults, undoManager: UndoManager? = nil) {
         for key in settings.keys { defaults.removeObject(forKey: key) }
+        undoManager?.removeAllActions()
     }
 
     /// Removes the phrases saved for a kind of break if they're the kind's phrases on a fresh install, in the app's
@@ -151,6 +156,36 @@ enum DefaultsKey {
         // launch argument or a value saved for this Mac alone, can be the original ones while that list is custom.
         if defaults.persistentDomain(forName: domain)?[key] as? String == settings[key] as? String {
             defaults.removeObject(forKey: key)
+        }
+    }
+
+    /// Whether a kind of break's phrases are a list that this app saved, which Restore Default Phrases removes. It's a
+    /// list that Restore Defaults counts as changed too, so the two buttons agree. A list read instead of it, such as a
+    /// launch argument, is one that removing the saved list wouldn't change.
+    @MainActor static func hasCustomPhrases(for kind: BreakKind, in defaults: UserDefaults = .standard,
+                                            domain: String = kCFPreferencesCurrentApplication as String) -> Bool {
+        customSettings(in: defaults, domain: domain).contains(kind.phrasesKey)
+    }
+
+    /// Removes the phrases saved for a kind of break, as Restore Defaults does, so the list is the kind's phrases on a
+    /// fresh install again and follows the app's language as if it had never been edited. A long list typed by hand
+    /// is easy to lose to a stray click, so `undoManager` can put it back.
+    @MainActor static func restorePhrases(for kind: BreakKind, in defaults: UserDefaults = .standard,
+                                          domain: String = kCFPreferencesCurrentApplication as String,
+                                          undoManager: UndoManager?) {
+        savePhrases(nil, for: kind, in: defaults, domain: domain, undoManager: undoManager)
+    }
+
+    /// Saves `text` as a kind of break's phrases, or removes them if it's nil, and registers the opposite with
+    /// `undoManager`, which then registers this again for redo. The editor's own undo steps are for the text it showed
+    /// before, so this one, on top of them, puts that text back before any of them applies to it.
+    @MainActor private static func savePhrases(_ text: String?, for kind: BreakKind, in defaults: UserDefaults,
+                                               domain: String, undoManager: UndoManager?) {
+        let key = kind.phrasesKey
+        let saved = defaults.persistentDomain(forName: domain)?[key] as? String
+        if let text { defaults.set(text, forKey: key) } else { defaults.removeObject(forKey: key) }
+        undoManager?.registerUndo(withTarget: defaults) { [weak undoManager] defaults in
+            savePhrases(saved, for: kind, in: defaults, domain: domain, undoManager: undoManager)
         }
     }
 }

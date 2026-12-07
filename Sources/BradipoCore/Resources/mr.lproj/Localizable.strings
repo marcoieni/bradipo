@@ -217,6 +217,8 @@
 "Ends the next day." = "दुसऱ्या दिवशी संपते.";
 "Until %@" = "%@ वाजेपर्यंत";
 "Reset on All Displays" = "सर्व डिस्प्लेवर मूळ स्थिती आणा";
+"Restore Default Phrases" = "मूळ वाक्ये परत आणा";
+"%@, restore the defaults" = "%@, मूळ स्थिती परत आणा";
 "Restore Mist Blue" = "मूळ धूसर निळा रंग परत आणा";
 "%@, sound" = "%@, आवाज";
 "Choose…" = "निवडा…";

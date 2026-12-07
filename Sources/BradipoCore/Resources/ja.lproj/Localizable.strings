@@ -217,6 +217,8 @@
 "Ends the next day." = "終了は翌日です。";
 "Until %@" = "%@まで";
 "Reset on All Displays" = "すべてのディスプレイでリセット";
+"Restore Default Phrases" = "デフォルトのメッセージに戻す";
+"%@, restore the defaults" = "%@、デフォルトに戻す";
 "Restore Mist Blue" = "ミストブルーに戻す";
 "%@, sound" = "%@、サウンド";
 "Choose…" = "選択…";

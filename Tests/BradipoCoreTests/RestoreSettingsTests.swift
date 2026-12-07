@@ -174,6 +174,72 @@ private extension DefaultsKey {
     #expect(saved(.long) == original)
 }
 
+@MainActor @Test func restoringAListOfPhrasesForgetsItUntilAnUndoPutsItBack() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
+    func saved(_ kind: BreakKind = .short) -> String? {
+        defaults.persistentDomain(forName: suite)?[kind.phrasesKey] as? String
+    }
+    func hasCustomPhrases(_ kind: BreakKind = .short) -> Bool {
+        DefaultsKey.hasCustomPhrases(for: kind, in: defaults, domain: suite)
+    }
+    // The window's undo manager groups what each click does. Here each restore is a group of its own.
+    let undoManager = UndoManager()
+    undoManager.groupsByEvent = false
+    defaults.set("Stretch your arms", forKey: DefaultsKey.shortBreakPhrases)
+    // An emptied list is a choice of its own, which there's also something to restore from.
+    defaults.set("", forKey: DefaultsKey.longBreakPhrases)
+    #expect(hasCustomPhrases())
+    #expect(hasCustomPhrases(.long))
+
+    undoManager.beginUndoGrouping()
+    DefaultsKey.restorePhrases(for: .short, in: defaults, domain: suite, undoManager: undoManager)
+    undoManager.endUndoGrouping()
+    // Nothing is saved, as for a list that was never edited, so the next launch registers the phrases in its own
+    // language. Saving this language's phrases instead would keep them in it.
+    #expect(saved() == nil)
+    #expect(defaults.string(forKey: DefaultsKey.shortBreakPhrases) == BreakPhrases.initialText(for: .short))
+    #expect(!hasCustomPhrases())
+    // The other list keeps its own choice.
+    #expect(saved(.long) == "")
+    #expect(hasCustomPhrases(.long))
+
+    // Undo puts back the list as it was typed, and redo restores the original phrases again.
+    undoManager.undo()
+    #expect(saved() == "Stretch your arms")
+    #expect(hasCustomPhrases())
+    undoManager.redo()
+    #expect(saved() == nil)
+    #expect(!hasCustomPhrases())
+}
+
+@MainActor @Test func restoringDefaultsLeavesNothingToUndo() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
+    // The Settings window's undo manager, which lasts as long as the app. Here each step is a group of its own.
+    let undoManager = UndoManager()
+    undoManager.groupsByEvent = false
+    defaults.set("Stretch your arms", forKey: DefaultsKey.shortBreakPhrases)
+    undoManager.beginUndoGrouping()
+    DefaultsKey.restorePhrases(for: .short, in: defaults, domain: suite, undoManager: undoManager)
+    undoManager.endUndoGrouping()
+    // The editor's typing, whose steps aim at the text it showed rather than at the defaults.
+    let typed = NSMutableString(string: "Stretch your arms")
+    undoManager.beginUndoGrouping()
+    undoManager.registerUndo(withTarget: typed) { $0.setString("Stretch") }
+    undoManager.endUndoGrouping()
+    #expect(undoManager.canUndo)
+
+    DefaultsKey.restoreSettings(in: defaults, undoManager: undoManager)
+    // Restore Defaults can't be undone, and ⌘Z after it would otherwise save the list it removed again, after a reset
+    // the person confirmed, or apply the typing to the phrases that replaced what was typed.
+    #expect(!undoManager.canUndo)
+}
+
 @MainActor @Test func launchingForgetsTheOriginalPhrasesThatEarlierVersionsSaved() throws {
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))

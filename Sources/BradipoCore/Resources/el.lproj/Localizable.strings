@@ -217,6 +217,8 @@
 "Ends the next day." = "Τελειώνει την επόμενη ημέρα.";
 "Until %@" = "Έως %@";
 "Reset on All Displays" = "Επαναφορά σε όλες τις οθόνες";
+"Restore Default Phrases" = "Επαναφορά προεπιλεγμένων φράσεων";
+"%@, restore the defaults" = "%@, επαναφορά προεπιλογών";
 "Restore Mist Blue" = "Επαναφορά γαλάζιου της ομίχλης";
 "%@, sound" = "%@, ήχος";
 "Choose…" = "Επιλογή…";

@@ -217,6 +217,8 @@
 "Ends the next day." = "Lõpeb järgmisel päeval.";
 "Until %@" = "Kuni %@";
 "Reset on All Displays" = "Lähtesta kõigil ekraanidel";
+"Restore Default Phrases" = "Taasta vaikesõnumid";
+"%@, restore the defaults" = "%@, taasta vaikesõnumid";
 "Restore Mist Blue" = "Taasta udusinine";
 "%@, sound" = "%@, heli";
 "Choose…" = "Vali…";

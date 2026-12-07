@@ -217,6 +217,8 @@
 "Ends the next day." = "Kończy się następnego dnia.";
 "Until %@" = "Do %@";
 "Reset on All Displays" = "Wyzeruj na wszystkich monitorach";
+"Restore Default Phrases" = "Przywróć domyślne teksty";
+"%@, restore the defaults" = "%@, przywróć domyślne teksty";
 "Restore Mist Blue" = "Przywróć mglisty błękit";
 "%@, sound" = "%@, dźwięk";
 "Choose…" = "Wybierz…";

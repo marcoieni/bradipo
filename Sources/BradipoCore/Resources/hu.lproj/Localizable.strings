@@ -217,6 +217,8 @@
 "Ends the next day." = "Másnap ér véget.";
 "Until %@" = "%@-ig";
 "Reset on All Displays" = "Visszaállítás minden kijelzőn";
+"Restore Default Phrases" = "Alapértelmezett üzenetek visszaállítása";
+"%@, restore the defaults" = "%@, alapértékek visszaállítása";
 "Restore Mist Blue" = "Ködkék visszaállítása";
 "%@, sound" = "%@, hang";
 "Choose…" = "Kiválasztás…";

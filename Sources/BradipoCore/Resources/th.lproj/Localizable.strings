@@ -217,6 +217,8 @@
 "Ends the next day." = "สิ้นสุดในวันถัดไป";
 "Until %@" = "จนถึงเวลา %@";
 "Reset on All Displays" = "รีเซ็ตบนจอภาพทุกจอ";
+"Restore Default Phrases" = "คืนข้อความเริ่มต้น";
+"%@, restore the defaults" = "%@ คืนค่าเริ่มต้น";
 "Restore Mist Blue" = "คืนค่าสีฟ้าหมอก";
 "%@, sound" = "%@ เสียง";
 "Choose…" = "เลือก…";

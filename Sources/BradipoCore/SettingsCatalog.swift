@@ -110,7 +110,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         // unless the hours of the day before run into them.
         case .workingHours: ["Schedule", "Blocks", "Start", "End", "Time", "Weekdays", "Weekends", "Day off"]
         case .bannerPlacement: ["Reset on All Displays"]
-        case .shortBreakPhrases, .longBreakPhrases: ["Banner text", "Message", "Suggestions", "Ideas", "Exercises"]
+        // Other words for the phrases, and what the button says.
+        case .shortBreakPhrases, .longBreakPhrases:
+            ["Banner text", "Message", "Suggestions", "Ideas", "Exercises", "Restore Default Phrases"]
         case .accentColor: ["Restore Mist Blue", "Default color"]
         // What someone whose screenshots or recordings lack the breaks looks for. A keyword matches anywhere in it, but
         // in many languages the singular isn't inside the plural, as Italian "registrazione" isn't in "registrazioni",

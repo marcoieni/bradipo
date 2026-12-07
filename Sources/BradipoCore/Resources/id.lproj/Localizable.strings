@@ -217,6 +217,8 @@
 "Ends the next day." = "Berakhir keesokan harinya.";
 "Until %@" = "Hingga pukul %@";
 "Reset on All Displays" = "Atur ulang di semua layar";
+"Restore Default Phrases" = "Pulihkan Pesan Default";
+"%@, restore the defaults" = "%@, pulihkan ke default";
 "Restore Mist Blue" = "Pulihkan biru kabut";
 "%@, sound" = "%@, bunyi";
 "Choose…" = "Pilih…";

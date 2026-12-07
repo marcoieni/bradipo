@@ -217,6 +217,8 @@
 "Ends the next day." = "Slutter neste dag.";
 "Until %@" = "Til kl. %@";
 "Reset on All Displays" = "Nullstill på alle skjermer";
+"Restore Default Phrases" = "Gjenopprett standardtekster";
+"%@, restore the defaults" = "%@, gjenopprett standardtekster";
 "Restore Mist Blue" = "Gjenopprett tåkeblå";
 "%@, sound" = "%@, lyd";
 "Choose…" = "Velg…";

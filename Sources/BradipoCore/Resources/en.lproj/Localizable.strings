@@ -289,6 +289,9 @@
    run past midnight into it: a time such as "6:00", when they end. */
 "Until %@" = "Until %@";
 "Reset on All Displays" = "Reset on All Displays";
+"Restore Default Phrases" = "Restore Default Phrases";
+/* For VoiceOver: the name of a list of phrases, such as "Short break phrases". */
+"%@, restore the defaults" = "%@, restore the defaults";
 "Restore Mist Blue" = "Restore Mist Blue";
 /* The name of a setting, such as "Play a sound when a break starts", for VoiceOver to read with its pop-up. */
 "%@, sound" = "%@, sound";

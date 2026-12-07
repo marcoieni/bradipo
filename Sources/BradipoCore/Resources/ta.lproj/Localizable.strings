@@ -217,6 +217,8 @@
 "Ends the next day." = "அடுத்த நாள் முடியும்.";
 "Until %@" = "%@ வரை";
 "Reset on All Displays" = "எல்லாத் திரைகளிலும் மீட்டமை";
+"Restore Default Phrases" = "இயல்புநிலைச் செய்திகளை மீட்டெடு";
+"%@, restore the defaults" = "%@, இயல்புநிலைகளை மீட்டெடு";
 "Restore Mist Blue" = "பனிமூட்ட நீல நிறத்தை மீட்டமை";
 "%@, sound" = "%@, ஒலி";
 "Choose…" = "தேர்ந்தெடு…";

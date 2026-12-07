@@ -217,6 +217,8 @@
 "Ends the next day." = "اگلے دن ختم ہوتا ہے۔";
 "Until %@" = "%@ بجے تک";
 "Reset on All Displays" = "تمام ڈسپلے پر اصل حالت بحال کریں";
+"Restore Default Phrases" = "طے شدہ جملے بحال کریں";
+"%@, restore the defaults" = "%@، طے شدہ جملے بحال کریں";
 "Restore Mist Blue" = "دھندلا نیلا رنگ بحال کریں";
 "%@, sound" = "%@، آواز";
 "Choose…" = "منتخب کریں…";

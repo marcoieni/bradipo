@@ -217,6 +217,8 @@
 "Ends the next day." = "পরের দিন শেষ হয়।";
 "Until %@" = "%@ পর্যন্ত";
 "Reset on All Displays" = "সব পর্দায় আগের অবস্থায় ফেরান";
+"Restore Default Phrases" = "ডিফল্ট বার্তা ফেরান";
+"%@, restore the defaults" = "%@, ডিফল্টে ফেরান";
 "Restore Mist Blue" = "কুয়াশা নীল রং ফেরান";
 "%@, sound" = "%@, শব্দ";
 "Choose…" = "বেছে নিন…";

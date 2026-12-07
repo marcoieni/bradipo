@@ -217,6 +217,8 @@
 "Ends the next day." = "روز بعد پایان می‌یابد.";
 "Until %@" = "تا ساعت %@";
 "Reset on All Displays" = "بازنشانی در همهٔ نمایشگرها";
+"Restore Default Phrases" = "بازگرداندن عبارت‌های پیش‌فرض";
+"%@, restore the defaults" = "%@، بازگرداندن پیش‌فرض‌ها";
 "Restore Mist Blue" = "بازگرداندن آبی مه‌آلود";
 "%@, sound" = "%@، صدا";
 "Choose…" = "انتخاب…";
