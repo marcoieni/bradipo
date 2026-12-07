@@ -250,6 +250,11 @@
 "Today" = "Šiandien";
 "Yesterday" = "Vakar";
 "No breaks" = "Pertraukų nėra";
+"Ran their full length" = "Truko visą laiką";
+"Stopped" = "Baigtos anksčiau laiko";
+"Snoozed" = "Atidėtos";
+"Ended by time away" = "Baigėsi jums pasitraukus";
+"Long breaks counted from time away" = "Ilgos pertraukos, įskaitytos jums pasitraukus";
 "Clear History" = "Išvalyti istoriją";
 "Turn off the history and clear it?" = "Išjungti istoriją ir ją išvalyti?";
 "Clear all history?" = "Išvalyti visą istoriją?";

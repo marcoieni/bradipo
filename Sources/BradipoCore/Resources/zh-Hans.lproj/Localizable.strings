@@ -250,6 +250,11 @@
 "Today" = "今天";
 "Yesterday" = "昨天";
 "No breaks" = "无记录";
+"Ran their full length" = "自然结束";
+"Stopped" = "手动结束";
+"Snoozed" = "推迟";
+"Ended by time away" = "因离开电脑而结束";
+"Long breaks counted from time away" = "离开时间算作长休息";
 "Clear History" = "清除历史记录";
 "Turn off the history and clear it?" = "关闭并清除历史记录？";
 "Clear all history?" = "清除全部历史记录？";

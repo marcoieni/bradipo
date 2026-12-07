@@ -250,6 +250,11 @@
 "Today" = "Šodien";
 "Yesterday" = "Vakar";
 "No breaks" = "Nav pārtraukumu";
+"Ran their full length" = "Ilga visu paredzēto laiku";
+"Stopped" = "Priekšlaicīgi beigti";
+"Snoozed" = "Atlikti";
+"Ended by time away" = "Beidzās prombūtnes dēļ";
+"Long breaks counted from time away" = "Prombūtnes, ieskaitītas kā garais pārtraukums";
 "Clear History" = "Notīrīt vēsturi";
 "Turn off the history and clear it?" = "Vai izslēgt vēsturi un notīrīt to?";
 "Clear all history?" = "Vai notīrīt visu vēsturi?";

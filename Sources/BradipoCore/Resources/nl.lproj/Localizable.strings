@@ -250,6 +250,11 @@
 "Today" = "Vandaag";
 "Yesterday" = "Gisteren";
 "No breaks" = "Geen pauzes";
+"Ran their full length" = "Duurden de volledige tijd";
+"Stopped" = "Voortijdig beëindigd";
+"Snoozed" = "Uitgesteld";
+"Ended by time away" = "Eindigden terwijl je weg was";
+"Long breaks counted from time away" = "Afwezigheden die als lange pauze telden";
 "Clear History" = "Wis geschiedenis";
 "Turn off the history and clear it?" = "Geschiedenis uitschakelen en wissen?";
 "Clear all history?" = "Volledige geschiedenis wissen?";

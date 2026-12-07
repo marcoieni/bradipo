@@ -250,6 +250,11 @@
 "Today" = "Сьогодні";
 "Yesterday" = "Учора";
 "No breaks" = "Немає перерв";
+"Ran their full length" = "Тривали весь відведений час";
+"Stopped" = "Завершено достроково";
+"Snoozed" = "Відкладено";
+"Ended by time away" = "Закінчилися за вашої відсутності";
+"Long breaks counted from time away" = "Довгі перерви, зараховані за вашої відсутності";
 "Clear History" = "Очистити історію";
 "Turn off the history and clear it?" = "Вимкнути історію та очистити її?";
 "Clear all history?" = "Очистити всю історію?";

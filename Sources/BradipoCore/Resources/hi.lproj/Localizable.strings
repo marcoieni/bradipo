@@ -250,6 +250,11 @@
 "Today" = "आज";
 "Yesterday" = "कल";
 "No breaks" = "कोई ब्रेक नहीं";
+"Ran their full length" = "पूरी अवधि तक चले";
+"Stopped" = "समय से पहले समाप्त किए गए";
+"Snoozed" = "टाले गए";
+"Ended by time away" = "दूर रहने के कारण खत्म हुए";
+"Long breaks counted from time away" = "दूर रहने से गिने गए लंबे ब्रेक";
 "Clear History" = "इतिहास मिटाएँ";
 "Turn off the history and clear it?" = "इतिहास बंद करके मिटाएँ?";
 "Clear all history?" = "पूरा इतिहास मिटाएँ?";

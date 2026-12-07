@@ -250,6 +250,11 @@
 "Today" = "આજે";
 "Yesterday" = "ગઈકાલે";
 "No breaks" = "કોઈ વિરામ નથી";
+"Ran their full length" = "પૂરા સમયગાળા સુધી ચાલ્યા";
+"Stopped" = "તમે સમય પહેલાં પૂરા કર્યા";
+"Snoozed" = "મુલતવી રાખ્યા";
+"Ended by time away" = "Macથી દૂર હોવાથી પૂરા થયા";
+"Long breaks counted from time away" = "દૂર હોવાથી ગણાયેલા લાંબા વિરામ";
 "Clear History" = "ઇતિહાસ સાફ કરો";
 "Turn off the history and clear it?" = "ઇતિહાસ બંધ કરીને સાફ કરવો છે?";
 "Clear all history?" = "આખો ઇતિહાસ સાફ કરવો છે?";

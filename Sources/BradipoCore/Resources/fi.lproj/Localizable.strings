@@ -250,6 +250,11 @@
 "Today" = "Tänään";
 "Yesterday" = "Eilen";
 "No breaks" = "Ei taukoja";
+"Ran their full length" = "Kestivät loppuun asti";
+"Stopped" = "Lopetettu kesken";
+"Snoozed" = "Siirretty";
+"Ended by time away" = "Päättyivät poissaolosi aikana";
+"Long breaks counted from time away" = "Pitkäksi tauoksi lasketut poissaolot";
 "Clear History" = "Tyhjennä historia";
 "Turn off the history and clear it?" = "Poistetaanko historia käytöstä ja tyhjennetäänkö se?";
 "Clear all history?" = "Tyhjennetäänkö koko historia?";

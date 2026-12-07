@@ -250,6 +250,11 @@
 "Today" = "今日";
 "Yesterday" = "昨日";
 "No breaks" = "休憩なし";
+"Ran their full length" = "設定した時間が経過";
+"Stopped" = "手動で終了";
+"Snoozed" = "延期";
+"Ended by time away" = "離席で終了";
+"Long breaks counted from time away" = "長い休憩として扱った離席";
 "Clear History" = "履歴を消去";
 "Turn off the history and clear it?" = "履歴をオフにして消去しますか？";
 "Clear all history?" = "すべての履歴を消去しますか？";

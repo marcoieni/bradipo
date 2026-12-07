@@ -250,6 +250,11 @@
 "Today" = "اليوم";
 "Yesterday" = "أمس";
 "No breaks" = "لا استراحات";
+"Ran their full length" = "استمرت حتى نهاية مدتها";
+"Stopped" = "أنهيتها مبكرًا";
+"Snoozed" = "مؤجلة";
+"Ended by time away" = "أنهاها ابتعادك عن الجهاز";
+"Long breaks counted from time away" = "استراحات طويلة احتُسبت من ابتعادك";
 "Clear History" = "مسح السجل";
 "Turn off the history and clear it?" = "هل تريد إيقاف السجل ومسحه؟";
 "Clear all history?" = "هل تريد مسح السجل بالكامل؟";

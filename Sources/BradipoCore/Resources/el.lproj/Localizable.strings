@@ -250,6 +250,11 @@
 "Today" = "Σήμερα";
 "Yesterday" = "Χθες";
 "No breaks" = "Κανένα διάλειμμα";
+"Ran their full length" = "Διήρκεσαν μέχρι το τέλος";
+"Stopped" = "Τερματίστηκαν πρόωρα";
+"Snoozed" = "Αναβλήθηκαν";
+"Ended by time away" = "Τελείωσαν όσο λείπατε";
+"Long breaks counted from time away" = "Απουσίες που μετρήθηκαν ως μεγάλο διάλειμμα";
 "Clear History" = "Εκκαθάριση ιστορικού";
 "Turn off the history and clear it?" = "Να απενεργοποιηθεί το ιστορικό και να εκκαθαριστεί;";
 "Clear all history?" = "Να εκκαθαριστεί όλο το ιστορικό;";

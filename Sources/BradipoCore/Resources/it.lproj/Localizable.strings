@@ -328,6 +328,11 @@
 "Yesterday" = "Ieri";
 /* A day in the list without any. */
 "No breaks" = "Nessuna pausa";
+"Ran their full length" = "Durate per intero";
+"Stopped" = "Interrotte";
+"Snoozed" = "Posticipate";
+"Ended by time away" = "Concluse dall’assenza";
+"Long breaks counted from time away" = "Assenze contate come pausa lunga";
 /* The button that clears the history, also in the question that it asks first. */
 "Clear History" = "Cancella cronologia";
 /* Asked before Keep a history of breaks turns off, which clears the history. */

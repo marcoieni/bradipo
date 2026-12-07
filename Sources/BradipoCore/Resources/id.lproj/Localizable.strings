@@ -250,6 +250,11 @@
 "Today" = "Hari ini";
 "Yesterday" = "Kemarin";
 "No breaks" = "Tidak ada istirahat";
+"Ran their full length" = "Berlangsung penuh";
+"Stopped" = "Diakhiri lebih awal";
+"Snoozed" = "Ditunda";
+"Ended by time away" = "Berakhir saat Anda pergi";
+"Long breaks counted from time away" = "Istirahat panjang dari waktu Anda pergi";
 "Clear History" = "Hapus riwayat";
 "Turn off the history and clear it?" = "Matikan dan hapus riwayat?";
 "Clear all history?" = "Hapus semua riwayat?";

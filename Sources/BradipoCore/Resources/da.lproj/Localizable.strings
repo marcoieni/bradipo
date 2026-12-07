@@ -250,6 +250,11 @@
 "Today" = "I dag";
 "Yesterday" = "I går";
 "No breaks" = "Ingen pauser";
+"Ran their full length" = "Varede den fulde tid";
+"Stopped" = "Afsluttede før tid";
+"Snoozed" = "Udsatte";
+"Ended by time away" = "Sluttede, mens du var væk";
+"Long breaks counted from time away" = "Lange pauser i form af fravær";
 "Clear History" = "Ryd historik";
 "Turn off the history and clear it?" = "Vil du slå historikken fra og rydde den?";
 "Clear all history?" = "Vil du rydde al historik?";

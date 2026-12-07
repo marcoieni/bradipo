@@ -250,6 +250,11 @@
 "Today" = "Täna";
 "Yesterday" = "Eile";
 "No breaks" = "Pause pole";
+"Ran their full length" = "Kestsid lõpuni";
+"Stopped" = "Lõpetatud enne aega";
+"Snoozed" = "Edasi lükatud";
+"Ended by time away" = "Lõppesid eemaloleku tõttu";
+"Long breaks counted from time away" = "Pikaks pausiks loetud eemalolekud";
 "Clear History" = "Kustuta ajalugu";
 "Turn off the history and clear it?" = "Kas lülitada ajalugu välja ja kustutada?";
 "Clear all history?" = "Kas kustutada kogu ajalugu?";

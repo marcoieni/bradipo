@@ -1506,33 +1506,133 @@ private struct HistoryToggle: View {
     }
 }
 
-/// Today and the days before it, newest first, each with what its breaks did. The store's days follow a break that
-/// ends, the history being cleared, and midnight, while Settings is open.
+/// Today and the days before it, with what their breaks did, as a table where it fits, or else as a list. The store's
+/// days follow a break that ends, the history being cleared, and midnight, while Settings is open.
 private struct RecentDays: View {
     let history: BreakHistoryStore
 
     var body: some View {
-        RowLabel(.recentDays)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        let days = history.recentDays(BreakHistory.dayCount)
-        ForEach(Array(days.enumerated()), id: \.element.start) { daysAgo, day in
-            let text = BreakHistoryText(for: day, daysAgo: daysAgo, in: .autoupdatingCurrent)
+        let week = BreakHistoryText.Week(history.recentDays(BreakHistory.dayCount), in: .autoupdatingCurrent)
+        if week.rows.isEmpty {
+            // A table of zeros, or seven days of No breaks, would only take longer to say the same.
             LabeledContent {
-                // Each on a line of its own, which a long translation can wrap, at the trailing edge like the values
-                // of the other rows.
-                VStack(alignment: .trailing, spacing: 2) {
-                    ForEach(text.counts, id: \.self) { Text($0) }
-                }
-                .multilineTextAlignment(.trailing)
-                .rowTextStyle(.secondary)
+                Text(String(bradipo: "No breaks")).rowTextStyle(.secondary)
             } label: {
-                Text(text.name).rowTextStyle(.primary)
+                RowLabel(.recentDays)
             }
-            // VoiceOver reads the day and its counts as one, rather than as a name and lines without one. The element
-            // that stands for them would have no role, so it's text, as they are.
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(text.accessibilityLabel)
-            .accessibilityAddTraits(.isStaticText)
+        } else {
+            RowLabel(.recentDays)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            // The table fits while each row's name takes at most two lines beside the days, which long weekday names
+            // or a long translation can prevent.
+            ViewThatFits(in: .horizontal) {
+                WeekTable(week: week)
+                DayList(days: week.days.reversed())
+            }
+        }
+    }
+}
+
+/// The week as a table, with a column for each day, oldest first, and a row for each way that some day's breaks ended.
+/// Each count keeps its place, so the days can be compared at a glance, and a zero is dim, so the days with breaks
+/// stand out.
+private struct WeekTable: View {
+    let week: BreakHistoryText.Week
+
+    var body: some View {
+        Grid(horizontalSpacing: 12, verticalSpacing: 6) {
+            GridRow {
+                Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
+                ForEach(week.days.indices, id: \.self) { column in
+                    let day = week.days[column]
+                    let isToday = column == week.days.count - 1
+                    Text(day.shortName)
+                        .font(.subheadline)
+                        .fontWeight(isToday ? .semibold : nil)
+                        .rowTextStyle(isToday ? .primary : .secondary)
+                        .fixedSize()
+                        // VoiceOver reads each day with its counts, as in the list, from the day's name at the head
+                        // of its column. The names of the rows and the numbers are left out, as they'd be read one
+                        // by one without what they belong to.
+                        .accessibilityLabel(day.accessibilityLabel)
+                }
+            }
+            ForEach(week.rows, id: \.name) { row in
+                GridRow {
+                    TwoLineWidth {
+                        Text(row.name)
+                            .rowTextStyle(.primary)
+                            // Wraps rather than ends in an ellipsis where the row is only one line tall.
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityHidden(true)
+                    ForEach(row.counts.indices, id: \.self) { column in
+                        Text(row.numbers[column])
+                            .monospacedDigit()
+                            .rowTextStyle(row.counts[column] == 0 ? .tertiary : .primary)
+                            .fixedSize()
+                            .accessibilityHidden(true)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// Text whose ideal width is the narrowest, to within a point, at which it takes no more than two lines.
+/// `ViewThatFits` measures a view at its ideal size, at which text takes one line, so the table would only fit where
+/// the names of its rows fit on one line beside the days. Given a width, the text takes it as it would by itself.
+private struct TwoLineWidth: Layout {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let text = subviews.first else { return .zero }
+        guard proposal.width == nil else { return text.sizeThatFits(proposal) }
+        let line = text.sizeThatFits(.unspecified)
+        var tooNarrow = 0.0
+        var wide = line.width.rounded(.up)
+        while wide - tooNarrow > 1 {
+            let width = ((tooNarrow + wide) / 2).rounded()
+            // A third line makes the text at least half as tall again as two lines.
+            if text.sizeThatFits(ProposedViewSize(width: width, height: nil)).height > line.height * 2.5 {
+                tooNarrow = width
+            } else {
+                wide = width
+            }
+        }
+        return text.sizeThatFits(ProposedViewSize(width: wide, height: nil))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
+    }
+}
+
+/// The days as a list where the week's table doesn't fit, each on a line of its own with what its breaks did.
+private struct DayList: View {
+    let days: [BreakHistoryText]
+
+    var body: some View {
+        VStack(spacing: 10) {
+            ForEach(days.indices, id: \.self) { index in
+                let day = days[index]
+                if index > 0 { Divider() }
+                LabeledContent {
+                    // Each on a line of its own, which a long translation can wrap, at the trailing edge like the
+                    // values of the other rows.
+                    VStack(alignment: .trailing, spacing: 2) {
+                        ForEach(day.counts, id: \.self) { Text($0) }
+                    }
+                    .multilineTextAlignment(.trailing)
+                    .rowTextStyle(.secondary)
+                } label: {
+                    Text(day.name).rowTextStyle(.primary)
+                }
+                // VoiceOver reads the day and its counts as one, rather than as a name and lines without one. The
+                // element that stands for them would have no role, so it's text, as they are.
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(day.accessibilityLabel)
+                .accessibilityAddTraits(.isStaticText)
+            }
         }
     }
 }
