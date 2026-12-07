@@ -228,6 +228,11 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
 
     func update(timer: BreakTimer, text: StatusText) {
         countdown.stringValue = timer.formattedRemainingTime
+        // While the countdown stands still, because reminders are paused, it's outside working hours, or a meeting or
+        // an app in front holds a break that's due, it takes the status line's secondary color. In full color it looks
+        // like it's running. A system color follows Dark Mode and Increase Contrast.
+        let countdownColor: NSColor = timer.pauseReason == nil ? .labelColor : .secondaryLabelColor
+        if countdown.textColor != countdownColor { countdown.textColor = countdownColor }
         // The first break action names the upcoming break. Keep the extra row for breaks, snoozes and holds.
         let hideStatus = timer.phase == .working && timer.pauseReason == nil && !timer.isSnoozed
         if !hideStatus, status.stringValue != text.statusLine {
