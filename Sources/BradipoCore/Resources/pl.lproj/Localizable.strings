@@ -189,6 +189,7 @@
 "Restore Defaults" = "Przywróć ustawienia domyślne";
 "Restore all settings to their defaults?" = "Przywrócić wartości domyślne wszystkich ustawień?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Twoje własne harmonogramy, teksty przerw i wybrane opcje automatyzacji zostaną usunięte.";
+"The history will be turned on again." = "Zapisywanie historii przerw zostanie ponownie włączone.";
 "Launch at login will be turned off." = "Otwieranie przy logowaniu zostanie wyłączone.";
 
 /* More about a setting, which the button after its title shows */

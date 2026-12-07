@@ -189,6 +189,7 @@
 "Restore Defaults" = "Atjaunot noklusējuma vērtības";
 "Restore all settings to their defaults?" = "Vai atjaunot visu iestatījumu noklusējuma vērtības?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Jūsu pielāgotie grafiki, pārtraukumu teksti un automatizācijas izvēles tiks dzēstas.";
+"The history will be turned on again." = "Pārtraukumu vēstures saglabāšana tiks atkal ieslēgta.";
 "Launch at login will be turned off." = "Palaišana, piesakoties sistēmā, tiks izslēgta.";
 
 /* More about a setting, which the button after its title shows */

@@ -227,16 +227,19 @@ public enum Setting: CaseIterable, Hashable, Sendable {
                       locale: locale)
     }
 
-    /// What Restore Defaults says it does, in the language of `locale`: it clears the settings saved, while there are
-    /// `savedChanges`, and turns off Launch at login, while it `launchesAtLogin`. Either one enables the button, so the
-    /// alert says only what restoring changes. Each sentence has a line of its own, so that no space comes between
-    /// them in a language that doesn't put one there, such as Japanese.
-    public static func restoreDefaultsMessage(savedChanges: Bool, launchesAtLogin: Bool,
+    /// What Restore Defaults says it does, in the language of `locale`: whether it clears the settings saved, turns
+    /// the history on again, and turns off Launch at login. Any of them enables the button, so the alert says only
+    /// what restoring changes. Each sentence has a line of its own, so that no space comes between them in a language
+    /// that doesn't put one there, such as Japanese.
+    public static func restoreDefaultsMessage(clearsSettings: Bool = false, turnsOnHistory: Bool = false,
+                                              turnsOffLaunchAtLogin: Bool = false,
                                               in locale: Locale = .interface) -> String {
         let settings = String(bradipo: "Your custom schedules, break phrases, and automation choices will be cleared.",
                               locale: locale)
+        let history = String(bradipo: "The history will be turned on again.", locale: locale)
         let login = String(bradipo: "Launch at login will be turned off.", locale: locale)
-        return [savedChanges ? settings : nil, launchesAtLogin ? login : nil].compactMap(\.self).joined(separator: "\n")
+        return [clearsSettings ? settings : nil, turnsOnHistory ? history : nil, turnsOffLaunchAtLogin ? login : nil]
+            .compactMap(\.self).joined(separator: "\n")
     }
 
     /// More than the detail has room for, in the language of `locale`, which the button after the title shows: what

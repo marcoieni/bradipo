@@ -189,6 +189,7 @@
 "Restore Defaults" = "Rétablir les réglages par défaut";
 "Restore all settings to their defaults?" = "Rétablir les valeurs par défaut de tous les réglages ?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Vos plannings personnalisés, vos messages de pause et vos choix d’automatisation seront effacés.";
+"The history will be turned on again." = "La conservation de l’historique des pauses sera réactivée.";
 "Launch at login will be turned off." = "bradipo ne s’ouvrira plus à l’ouverture de session.";
 
 /* More about a setting, which the button after its title shows */

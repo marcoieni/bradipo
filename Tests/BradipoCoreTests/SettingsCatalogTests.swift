@@ -133,16 +133,27 @@ private let english = Locale(identifier: "en")
 
 @Test func restoringDefaultsSaysItTurnsOffLaunchAtLoginWhenThatsAllItChanges() {
     // Launch at login alone enables the button, and there are no settings saved to clear.
-    #expect(Setting.restoreDefaultsMessage(savedChanges: false, launchesAtLogin: true, in: english)
+    #expect(Setting.restoreDefaultsMessage(turnsOffLaunchAtLogin: true, in: english)
         == "Launch at login will be turned off.")
 }
 
 @Test func restoringDefaultsSaysItClearsTheSettingsSavedWhileTheMacDoesntLaunchItAtLogin() {
-    #expect(Setting.restoreDefaultsMessage(savedChanges: true, launchesAtLogin: false, in: english)
+    #expect(Setting.restoreDefaultsMessage(clearsSettings: true, in: english)
         == "Your custom schedules, break phrases, and automation choices will be cleared.")
 }
 
+@Test func restoringDefaultsSaysOnlyThatItTurnsTheHistoryOnAgainWhenThatsAllItChanges() {
+    // Turning the history off is the only change, so there are no schedules, phrases, or automation choices to clear.
+    #expect(Setting.restoreDefaultsMessage(turnsOnHistory: true, in: english) == "The history will be turned on again.")
+}
+
+@Test func restoringDefaultsSaysItTurnsTheHistoryOnAgainInTheLanguageOfTheWindow() {
+    #expect(Setting.restoreDefaultsMessage(turnsOnHistory: true, in: Locale(identifier: "it"))
+        == "La conservazione della cronologia delle pause verrà riattivata.")
+}
+
 @Test func restoringDefaultsSaysAllItDoes() {
-    #expect(Setting.restoreDefaultsMessage(savedChanges: true, launchesAtLogin: true, in: english)
-        == "Your custom schedules, break phrases, and automation choices will be cleared.\nLaunch at login will be turned off.")
+    #expect(Setting.restoreDefaultsMessage(clearsSettings: true, turnsOnHistory: true, turnsOffLaunchAtLogin: true,
+                                           in: english)
+        == "Your custom schedules, break phrases, and automation choices will be cleared.\nThe history will be turned on again.\nLaunch at login will be turned off.")
 }

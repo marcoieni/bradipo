@@ -189,6 +189,7 @@
 "Restore Defaults" = "Pulihkan Pengaturan Default";
 "Restore all settings to their defaults?" = "Pulihkan semua pengaturan ke nilai default?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Jadwal khusus, pesan istirahat, dan pilihan automasi Anda akan dihapus.";
+"The history will be turned on again." = "Penyimpanan riwayat istirahat akan dinyalakan lagi.";
 "Launch at login will be turned off." = "Pembukaan saat masuk akan dimatikan.";
 
 /* More about a setting, which the button after its title shows */

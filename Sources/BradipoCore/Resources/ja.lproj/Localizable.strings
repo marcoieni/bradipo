@@ -189,6 +189,7 @@
 "Restore Defaults" = "デフォルトに戻す";
 "Restore all settings to their defaults?" = "すべての設定をデフォルトに戻しますか？";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "カスタムスケジュール、休憩のメッセージ、オートメーションの選択内容が消去されます。";
+"The history will be turned on again." = "休憩の履歴を記録する設定は再びオンになります。";
 "Launch at login will be turned off." = "ログイン時に開く設定はオフになります。";
 
 /* More about a setting, which the button after its title shows */

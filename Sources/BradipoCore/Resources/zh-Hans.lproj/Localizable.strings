@@ -189,6 +189,7 @@
 "Restore Defaults" = "恢复默认值";
 "Restore all settings to their defaults?" = "将所有设置恢复为默认值？";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "你的自定义日程、休息提示语和自动化选项将被清除。";
+"The history will be turned on again." = "将重新开始保留休息历史记录。";
 "Launch at login will be turned off." = "登录时将不再自动打开。";
 
 /* More about a setting, which the button after its title shows */

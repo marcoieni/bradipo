@@ -1453,19 +1453,19 @@ private struct ClearHistory: View {
 private struct RestoreDefaults: View {
     let host: SettingsHost
     @ViewState private var confirming = false
-    @ViewState private var hasSavedChanges = false
+    @ViewState private var changedKeys: Set<String> = []
 
     var body: some View {
         LabeledContent {
             Button(String(bradipo: "Restore Defaults")) { confirming = true }
                 .takesSearchFocus()
-                .disabled(!hasSavedChanges && !host.login.isRegistered)
+                .disabled(changedKeys.isEmpty && !host.login.isRegistered)
                 .alert(String(bradipo: "Restore all settings to their defaults?"), isPresented: $confirming) {
                     Button(String(bradipo: "Cancel"), role: .cancel) {}
                     Button(String(bradipo: "Restore Defaults"), role: .destructive, action: host.restoreDefaults)
                 } message: {
-                    Text(Setting.restoreDefaultsMessage(savedChanges: hasSavedChanges,
-                                                        launchesAtLogin: host.login.isRegistered))
+                    Text(DefaultsKey.restoreDefaultsMessage(changedKeys: changedKeys,
+                                                            launchesAtLogin: host.login.isRegistered))
                 }
         } label: {
             RowLabel(.restoreDefaults)
@@ -1476,6 +1476,6 @@ private struct RestoreDefaults: View {
     }
 
     private func refresh() {
-        hasSavedChanges = DefaultsKey.hasCustomSettings()
+        changedKeys = DefaultsKey.customSettings()
     }
 }

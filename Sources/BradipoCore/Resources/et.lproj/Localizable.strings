@@ -189,6 +189,7 @@
 "Restore Defaults" = "Taasta vaikeseaded";
 "Restore all settings to their defaults?" = "Kas taastada kõigi seadete vaikeväärtused?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Sinu kohandatud ajakavad, pauside sõnumid ja automaatika valikud kustutatakse.";
+"The history will be turned on again." = "Pauside ajaloo salvestamine lülitatakse uuesti sisse.";
 "Launch at login will be turned off." = "Käivitamine sisselogimisel lülitatakse välja.";
 
 /* More about a setting, which the button after its title shows */

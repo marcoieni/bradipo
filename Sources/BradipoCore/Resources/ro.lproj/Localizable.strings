@@ -189,6 +189,7 @@
 "Restore Defaults" = "Restabilește valorile implicite";
 "Restore all settings to their defaults?" = "Restabilești valorile implicite pentru toate configurările?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Orarele personalizate, mesajele pentru pauze și opțiunile de automatizare alese vor fi șterse.";
+"The history will be turned on again." = "Păstrarea unui istoric al pauzelor va fi reactivată.";
 "Launch at login will be turned off." = "Deschiderea la inițierea sesiunii va fi dezactivată.";
 
 /* More about a setting, which the button after its title shows */

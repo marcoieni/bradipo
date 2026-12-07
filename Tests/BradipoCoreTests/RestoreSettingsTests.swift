@@ -3,6 +3,13 @@ import Foundation
 import Testing
 @testable import bradipo
 
+private extension DefaultsKey {
+    /// Whether there are settings for Restore Defaults to restore.
+    @MainActor static func hasCustomSettings(in defaults: UserDefaults, domain: String) -> Bool {
+        !customSettings(in: defaults, domain: domain).isEmpty
+    }
+}
+
 @MainActor @Test func restoringSettingsKeepsThePauseAndFallsBackToTheLaunchDefaults() throws {
     let suite = "bradipo-tests-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
@@ -249,4 +256,33 @@ import Testing
     // The history is still there for the next launch.
     #expect(BreakHistoryStore(defaults: defaults, notifications: NotificationCenter(), now: { date })
         .history.entries.count == 1)
+}
+
+@MainActor @Test func restoringDefaultsDoesntSayItClearsSettingsWhileTheHistoryIsTheOnlySettingChanged() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
+    defaults.set(false, forKey: DefaultsKey.keepBreakHistory)
+
+    // With every other setting at its default, there are no schedules, phrases, or automation choices to clear.
+    // Launch at login, which macOS keeps rather than the settings, has a line of its own.
+    let changed = DefaultsKey.customSettings(in: defaults, domain: suite)
+    let message = DefaultsKey.restoreDefaultsMessage(changedKeys: changed, launchesAtLogin: true,
+                                                     in: Locale(identifier: "en"))
+    #expect(message == "The history will be turned on again.\nLaunch at login will be turned off.")
+}
+
+@MainActor @Test func restoringDefaultsSaysItClearsTheOtherSettingsAsWellAsTurningTheHistoryOnAgain() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
+    defaults.set(false, forKey: DefaultsKey.keepBreakHistory)
+    defaults.set(25 * 60, forKey: DefaultsKey.workSeconds)
+
+    let changed = DefaultsKey.customSettings(in: defaults, domain: suite)
+    let message = DefaultsKey.restoreDefaultsMessage(changedKeys: changed, launchesAtLogin: false,
+                                                     in: Locale(identifier: "en"))
+    #expect(message == "Your custom schedules, break phrases, and automation choices will be cleared.\nThe history will be turned on again.")
 }

@@ -189,6 +189,7 @@
 "Restore Defaults" = "Восстановить по умолчанию";
 "Restore all settings to their defaults?" = "Восстановить значения по умолчанию для всех настроек?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "Ваши расписания, фразы для перерывов и выбранные параметры автоматизации будут удалены.";
+"The history will be turned on again." = "Ведение истории перерывов будет снова включено.";
 "Launch at login will be turned off." = "Открытие при входе будет выключено.";
 
 /* More about a setting, which the button after its title shows */

@@ -189,6 +189,7 @@
 "Restore Defaults" = "שחזור ברירות המחדל";
 "Restore all settings to their defaults?" = "לשחזר את כל ההגדרות לברירות המחדל שלהן?";
 "Your custom schedules, break phrases, and automation choices will be cleared." = "לוחות הזמנים המותאמים אישית, המשפטים להפסקות ובחירות האוטומציה שלך יימחקו.";
+"The history will be turned on again." = "שמירת היסטוריית הפסקות תופעל מחדש.";
 "Launch at login will be turned off." = "הפתיחה בעת התחברות תכובה.";
 
 /* More about a setting, which the button after its title shows */
