@@ -540,10 +540,9 @@ public struct BreakTimer: Sendable {
     }
 
     /// Pauses reminders by hand, as the menu's pause choices and the `pause` link ask: until `end`, or until they're
-    /// resumed if it's nil. During a break, which the timer holds no pause for, it snoozes the break first for the
-    /// snooze length set, and then pauses, as the menu's snooze and pause buttons would one after the other. So the
-    /// break isn't counted, and once reminders resume, a break of its kind comes when what's left of the snooze has
-    /// gone by. Outside working hours the snooze has no length, so the work countdown waits at its full length.
+    /// resumed if it's nil. During a break, which the timer holds no pause for, it snoozes the break first, as
+    /// `snoozeBreak(for:at:)` does, and then pauses, as the menu's snooze and pause buttons would one after the
+    /// other. So the break isn't counted, and it's still the next break once reminders resume.
     ///
     /// A break that has run out by `now` is left for the next tick to finish, as for a snooze, and then nothing is
     /// paused.

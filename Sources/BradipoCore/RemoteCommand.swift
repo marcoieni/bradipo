@@ -118,7 +118,7 @@ public enum RemoteCommand: Equatable, Sendable {
         let working = timer.phase == .working
         switch self {
         // While reminders are paused, this changes when the pause ends, as choosing again in the menu does. During a
-        // break, the timer snoozes it before it pauses, so the break isn't lost: it comes back once reminders resume.
+        // break, the timer snoozes it before it pauses, so the break is still to come once reminders resume.
         case .pause(let end): return .pause(until: end)
         case .resume: return timer.isManuallyPaused ? .resume : nil
         case .togglePause(let end):

@@ -19,8 +19,9 @@ public struct StatusText: Sendable {
     /// menu is bradipo's.
     ///
     /// It keeps the timer's status also while the line under the countdown shows it. That line is a section header,
-    /// which the keyboard skips as it moves through the menu. During a hold, a snooze or a break the keyboard stops at
-    /// the countdown, the one place it can learn why the countdown is held or which break is running.
+    /// which the keyboard skips as it moves through the menu. During a hold or a snooze the keyboard stops at the
+    /// countdown, the one place it can learn why. During a break it hears there which break is running, as the item
+    /// that stops the break also says.
     public let menuAccessibilityLabel: String
     /// "Take a Short Break" or "Take a Long Break", whichever is next, or "Stop Short Break" or "Stop Long Break"
     /// during one.
