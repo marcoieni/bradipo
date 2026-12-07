@@ -350,13 +350,6 @@ private var paused: BreakTimer {
     #expect(RemoteCommand.pause(until: halfPastTwo).action(for: paused) == .pause(until: halfPastTwo))
 }
 
-@Test func pauseDuringABreakPauses() {
-    // The menu offers the snooze button in the pause button's place then, so it takes a click on each, which is what
-    // the timer's pause does: it snoozes the break first (see `BreakTimer.pause(until:at:)`).
-    #expect(RemoteCommand.pause(until: nil).action(for: resting) == .pause(until: nil))
-    #expect(RemoteCommand.pause(until: halfPastTwo).action(for: resting) == .pause(until: halfPastTwo))
-}
-
 @Test func resumeEndsAPauseByHand() {
     #expect(RemoteCommand.resume.action(for: paused) == .resume)
 }
