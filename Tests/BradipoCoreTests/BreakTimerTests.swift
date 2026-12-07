@@ -2939,6 +2939,8 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     // A snooze of 10 minutes would last the 7 of the work interval. Listing it as 7 min would offer a length that's
     // neither a preset nor the one set.
     #expect(timer.snoozeChoices == [20, 60, 120, 300])
+    // The list beside the snooze button leaves out the 2 minutes set too, which the button snoozes for.
+    #expect(timer.otherSnoozeLengths == [20, 60, 300])
 }
 
 @Test func aSnoozeLengthSetLongerThanTheWorkIntervalIsOfferedAsLongAsItLasts() {
@@ -2969,7 +2971,7 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     #expect(!timer.hasSnoozeChoice)
 }
 
-@Test func thereIsAChoiceOfSnoozeLengthsOnlyWithMoreThanOne() {
+@Test func thereIsAChoiceOfSnoozeLengthsOnlyWithOneBesidesTheSnoozeButtonsOwn() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 120, now: 0)
     timer.startBreak(at: 0, activity: .active)
     #expect(timer.hasSnoozeChoice)
@@ -2978,6 +2980,7 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     // snooze button already snoozes for those 20 seconds, so its arrow would have nothing else to offer.
     timer.configure(workDuration: 20, breakDuration: 20, at: 1)
     #expect(timer.snoozeChoices == [20])
+    #expect(timer.otherSnoozeLengths == [])
     #expect(!timer.hasSnoozeChoice)
 }
 

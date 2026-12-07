@@ -688,9 +688,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     /// Snoozes the break for the length that the chosen item holds as its tag, in seconds. The list stays open as the
-    /// break ends or working hours do (see `TimerMenuHeader`). A length that's no longer offered then is turned down
-    /// with a beep, as a pause's end that has gone by is, rather than doing nothing or having the break wait for
-    /// working hours.
+    /// break ends or working hours do (see `TimerMenuHeader`). A length that the break can no longer be snoozed for
+    /// then is turned down with a beep, as a pause's end that has gone by is, rather than doing nothing or having the
+    /// break wait for working hours.
     @objc private func snoozeBreakForLength(_ sender: NSMenuItem) {
         let length = TimeInterval(sender.tag)
         // `snoozeChoices` lists lengths between breaks too.

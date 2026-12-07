@@ -113,8 +113,7 @@ public struct BreakTimer: Sendable {
         return Set(Self.snoozePresets.filter { $0 <= workDuration } + [snoozeLength]).sorted()
     }
     /// The lengths that the arrows beside the snooze buttons, on the banner and in the menu, list to snooze a break
-    /// for, shortest first: `snoozeChoices` without `snoozeLength`, which the snooze buttons already snooze for. A
-    /// length chosen from the list is for that snooze alone and leaves the one set as it is, so the list checks none.
+    /// for, shortest first: `snoozeChoices` without `snoozeLength`, which the snooze buttons already snooze for.
     public var otherSnoozeLengths: [TimeInterval] { snoozeChoices.filter { $0 != snoozeLength } }
     /// Whether there's a choice of snooze lengths: one besides `snoozeLength`, for the arrows beside the snooze buttons
     /// on the banner and in the menu to offer. A work interval shorter than every other preset leaves none.
