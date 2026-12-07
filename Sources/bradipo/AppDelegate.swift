@@ -682,7 +682,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         tick()
     }
 
-    /// The snooze button beside the countdown, or ⌘P, during a break.
+    /// Sent during a break by the snooze button beside the countdown and by its shortcut, ⌘P.
     @objc private func snoozeBreak(_ sender: Any?) {
         snoozeBreak(for: nil)
     }
