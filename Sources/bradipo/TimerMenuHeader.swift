@@ -226,8 +226,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         return control?.accessibilityHitTest(point) ?? super.accessibilityHitTest(point)
     }
 
-    /// With `dimmed`, the countdown is dimmed, as the menu bar's is behind the symbol of a pause by hand or outside
-    /// working hours.
+    /// With `dimmed`, the countdown is dimmed, as the menu bar's is behind its state symbol.
     func update(timer: BreakTimer, text: StatusText, dimmed: Bool) {
         countdown.stringValue = timer.formattedRemainingTime
         // The tertiary color is about as dim as the menu bar's digits, and follows the menu's appearance. Setting the

@@ -247,14 +247,11 @@ private var resting: BreakTimer {
     #expect(circle == [restart.frame.minX..<restart.frame.maxX])
 }
 
-@MainActor @Test func theCountdownIsDimmedOnlyWhileTheMenuBarsIs() throws {
+@MainActor @Test func aDimmedCountdownGoesBackToTheMenusTextColor() throws {
     let header = header()
     let countdown = try #require((header.view as? NSStackView)?.views(in: .leading).first as? NSTextField)
-    var paused = working
-    paused.pause(until: nil, at: 1)
-    show(paused, in: header, dimmed: true)
+    show(working, in: header, dimmed: true)
     #expect(countdown.textColor == .tertiaryLabelColor)
-    // Resuming brings the countdown back to the color of the menu's text.
-    show(working, in: header)
+    show(working, in: header, dimmed: false)
     #expect(countdown.textColor == .labelColor)
 }
