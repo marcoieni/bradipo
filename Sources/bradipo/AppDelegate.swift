@@ -1060,7 +1060,7 @@ private extension NSMenuItem {
     /// menu. There the item gets both lines as one right-aligned attributed title, the second in AppKit's subtitle font
     /// and color. Its subtitle stays nil: AppKit wouldn't draw it beside an attributed title, but would still make room
     /// for it.
-    func setTitle(_ title: String, subtitle: String?) {
+    @MainActor func setTitle(_ title: String, subtitle: String?) {
         guard let subtitle, NSApp.userInterfaceLayoutDirection == .rightToLeft,
               NSParagraphStyle.defaultWritingDirection(forLanguage: nil) == .leftToRight else {
             attributedTitle = nil
