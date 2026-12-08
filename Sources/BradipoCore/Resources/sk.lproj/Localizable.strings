@@ -229,9 +229,9 @@
 "Preview" = "Ukážka";
 "End Preview" = "Ukončiť ukážku";
 "Reset on All Displays" = "Obnoviť na všetkých displejoch";
-"Restore Default Phrases" = "Obnoviť predvolené texty";
+"Restore Default" = "Obnoviť predvolenú hodnotu";
 "%@, restore the defaults" = "%@, obnoviť predvolené hodnoty";
-"Restore Mist Blue" = "Obnoviť hmlistú modrú";
+"%@, restore the default" = "%@, obnoviť predvolenú hodnotu";
 "%@, sound" = "%@, zvuk";
 "Choose…" = "Vybrať…";
 "%@, choose a file" = "%@, vybrať súbor";

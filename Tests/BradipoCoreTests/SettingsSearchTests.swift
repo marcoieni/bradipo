@@ -101,19 +101,24 @@ private func highlights(of query: String, in title: String) -> [String]? {
     }
     // German "Spiele", games, is also inside "abspielen", to play, which ends the titles of the sounds.
     #expect(preview("Spiele", in: "de") == .init(section: .apps, setting: .appsHoldingBreaks))
-    // Swedish "Återställ förval" is what the button says, and the accent color's keywords "Återställ dimblå" and
-    // "Förvald färg", its default color, contain both words.
+    // Swedish "Återställ förval" is what the button says, and "Återställ förvalt värde", what the buttons of the
+    // phrases and the accent color say, contains both words.
     #expect(preview("Återställ förval", in: "sv") == .init(section: .general, setting: .restoreDefaults))
 }
 
-@Test func theWordsOfTheButtonThatRestoresThePhrasesFindBothLists() {
+@Test func aButtonThatRestoresOneSettingIsFoundWithItsTitleAndToldApartFromTheOneThatRestoresThemAll() {
     func settings(_ query: String) -> [Setting?] {
         SettingsSearch.results(for: query, in: Locale(identifier: "en")).settings.map(\.place.setting)
     }
-    // Neither list's title says "restore" or "default", which only the button says, and Restore Defaults is about
-    // every setting rather than the phrases.
+    // Neither list's title says "restore" or "default", which only its button says, and both say "phrases". The
+    // accent color's button, which says the same, is about the color, and Restore Defaults about every setting.
     #expect(settings("restore phrases") == [.shortBreakPhrases, .longBreakPhrases])
     #expect(settings("default phrases") == [.shortBreakPhrases, .longBreakPhrases])
+    // Both lists of phrases and the accent color have a button that says "Restore Default", which Reset all settings'
+    // "Restore Defaults" only contains.
+    #expect(settings("restore default") == [.shortBreakPhrases, .longBreakPhrases, .accentColor, .restoreDefaults])
+    // Only the button of Reset all settings says the plural.
+    #expect(settings("restore defaults") == [.restoreDefaults])
 }
 
 @Test func searchIgnoresCharacterWidth() {

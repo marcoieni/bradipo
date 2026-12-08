@@ -229,9 +229,9 @@
 "Preview" = "Pratonton";
 "End Preview" = "Tamatkan Pratonton";
 "Reset on All Displays" = "Set semula pada semua paparan";
-"Restore Default Phrases" = "Pulihkan Frasa Lalai";
+"Restore Default" = "Pulihkan Nilai Lalai";
 "%@, restore the defaults" = "%@, pulihkan nilai lalai";
-"Restore Mist Blue" = "Pulihkan biru kabus";
+"%@, restore the default" = "%@, pulihkan nilai lalai";
 "%@, sound" = "%@, bunyi";
 "Choose…" = "Pilih…";
 "%@, choose a file" = "%@, pilih fail";

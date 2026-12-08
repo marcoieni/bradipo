@@ -229,9 +229,9 @@
 "Preview" = "I-preview";
 "End Preview" = "Tapusin ang Preview";
 "Reset on All Displays" = "I-reset sa lahat ng screen";
-"Restore Default Phrases" = "Ibalik ang Mga Default na Mensahe";
+"Restore Default" = "Ibalik ang Default";
 "%@, restore the defaults" = "%@, ibalik sa default";
-"Restore Mist Blue" = "Ibalik ang asul na parang hamog";
+"%@, restore the default" = "%@, ibalik ang default";
 "%@, sound" = "%@, tunog";
 "Choose…" = "Pumili…";
 "%@, choose a file" = "%@, pumili ng file";

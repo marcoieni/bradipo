@@ -229,9 +229,9 @@
 "Preview" = "Eelvaade";
 "End Preview" = "Lõpeta eelvaade";
 "Reset on All Displays" = "Lähtesta kõigil ekraanidel";
-"Restore Default Phrases" = "Taasta vaikesõnumid";
+"Restore Default" = "Taasta vaikeväärtus";
 "%@, restore the defaults" = "%@, taasta vaikesõnumid";
-"Restore Mist Blue" = "Taasta udusinine";
+"%@, restore the default" = "%@, taasta vaikeväärtus";
 "%@, sound" = "%@, heli";
 "Choose…" = "Vali…";
 "%@, choose a file" = "%@, vali fail";

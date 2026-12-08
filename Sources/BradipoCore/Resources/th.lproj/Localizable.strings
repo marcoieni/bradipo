@@ -229,9 +229,9 @@
 "Preview" = "ดูตัวอย่าง";
 "End Preview" = "จบการดูตัวอย่าง";
 "Reset on All Displays" = "รีเซ็ตบนจอภาพทุกจอ";
-"Restore Default Phrases" = "คืนข้อความเริ่มต้น";
+"Restore Default" = "คืนเป็นค่าเริ่มต้น";
 "%@, restore the defaults" = "%@ คืนค่าเริ่มต้น";
-"Restore Mist Blue" = "คืนค่าสีฟ้าหมอก";
+"%@, restore the default" = "%@ คืนเป็นค่าเริ่มต้น";
 "%@, sound" = "%@ เสียง";
 "Choose…" = "เลือก…";
 "%@, choose a file" = "%@ เลือกไฟล์";

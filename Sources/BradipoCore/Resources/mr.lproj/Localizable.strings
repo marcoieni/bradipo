@@ -229,9 +229,9 @@
 "Preview" = "पूर्वावलोकन";
 "End Preview" = "पूर्वावलोकन संपवा";
 "Reset on All Displays" = "सर्व डिस्प्लेवर मूळ स्थिती आणा";
-"Restore Default Phrases" = "मूळ वाक्ये परत आणा";
+"Restore Default" = "मूळ स्थिती परत आणा";
 "%@, restore the defaults" = "%@, मूळ स्थिती परत आणा";
-"Restore Mist Blue" = "मूळ धूसर निळा रंग परत आणा";
+"%@, restore the default" = "%@, मूळ स्थिती परत आणा";
 "%@, sound" = "%@, आवाज";
 "Choose…" = "निवडा…";
 "%@, choose a file" = "%@, फाइल निवडा";

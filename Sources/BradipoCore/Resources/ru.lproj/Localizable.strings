@@ -229,9 +229,9 @@
 "Preview" = "Предпросмотр";
 "End Preview" = "Закончить предпросмотр";
 "Reset on All Displays" = "Сбросить на всех дисплеях";
-"Restore Default Phrases" = "Восстановить фразы по умолчанию";
+"Restore Default" = "Восстановить значение по умолчанию";
 "%@, restore the defaults" = "%@, восстановить по умолчанию";
-"Restore Mist Blue" = "Вернуть туманно-голубой цвет";
+"%@, restore the default" = "%@, восстановить значение по умолчанию";
 "%@, sound" = "%@, звук";
 "Choose…" = "Выбрать…";
 "%@, choose a file" = "%@, выбрать файл";

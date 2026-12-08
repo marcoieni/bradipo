@@ -229,9 +229,9 @@
 "Preview" = "Priekšskatīt";
 "End Preview" = "Beigt priekšskatījumu";
 "Reset on All Displays" = "Atiestatīt visos ekrānos";
-"Restore Default Phrases" = "Atjaunot noklusējuma tekstus";
+"Restore Default" = "Atjaunot noklusējuma vērtību";
 "%@, restore the defaults" = "%@, atjaunot noklusējuma vērtības";
-"Restore Mist Blue" = "Atjaunot miglas zilo krāsu";
+"%@, restore the default" = "%@, atjaunot noklusējuma vērtību";
 "%@, sound" = "%@, skaņa";
 "Choose…" = "Izvēlēties…";
 "%@, choose a file" = "%@, izvēlēties failu";

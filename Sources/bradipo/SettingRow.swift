@@ -1272,7 +1272,7 @@ private struct PhrasesEditor: View {
             LabeledContent {
                 // Both lists have the button, so the label says which one it restores, as VoiceOver can read it
                 // without its row. Voice Control can also use what the button shows.
-                let restoreTitle = String(bradipo: "Restore Default Phrases")
+                let restoreTitle = String(bradipo: "Restore Default")
                 let restoreList = String(bradipo: "\(setting.title()), restore the defaults")
                 Button(restoreTitle, action: restore)
                     .accessibilityLabel(restoreList)
@@ -1352,7 +1352,13 @@ private struct AccentPicker: View {
 
     var body: some View {
         LabeledContent {
-            Button(String(bradipo: "Restore Mist Blue")) { setAccent(.mistBlue) }
+            // The lists of phrases above have a button that says the same, so the label names the color, as VoiceOver
+            // can read it without its row. Voice Control can also use what the button shows.
+            let restoreTitle = String(bradipo: "Restore Default")
+            let restoreColor = String(bradipo: "\(Setting.accentColor.title()), restore the default")
+            Button(restoreTitle) { setAccent(.mistBlue) }
+                .accessibilityLabel(restoreColor)
+                .accessibilityInputLabels([Text(verbatim: restoreTitle), Text(verbatim: restoreColor)])
                 .disabled(accent == .mistBlue)
             ColorPicker(Setting.accentColor.title(), selection: Binding { accent.glow } set: { color in
                 if let color = BreakAccent(color: NSColor(color)) { setAccent(color) }

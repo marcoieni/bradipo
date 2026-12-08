@@ -229,9 +229,9 @@
 "Preview" = "预览";
 "End Preview" = "结束预览";
 "Reset on All Displays" = "在所有显示器上还原";
-"Restore Default Phrases" = "恢复默认提示语";
+"Restore Default" = "恢复默认";
 "%@, restore the defaults" = "%@，恢复默认值";
-"Restore Mist Blue" = "恢复雾蓝色";
+"%@, restore the default" = "%@，恢复默认";
 "%@, sound" = "%@，声音";
 "Choose…" = "选取…";
 "%@, choose a file" = "%@，选取文件";

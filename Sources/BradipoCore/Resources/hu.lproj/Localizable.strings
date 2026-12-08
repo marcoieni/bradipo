@@ -229,9 +229,9 @@
 "Preview" = "Előnézet";
 "End Preview" = "Előnézet befejezése";
 "Reset on All Displays" = "Visszaállítás minden kijelzőn";
-"Restore Default Phrases" = "Alapértelmezett üzenetek visszaállítása";
+"Restore Default" = "Alapérték visszaállítása";
 "%@, restore the defaults" = "%@, alapértékek visszaállítása";
-"Restore Mist Blue" = "Ködkék visszaállítása";
+"%@, restore the default" = "%@, alapérték visszaállítása";
 "%@, sound" = "%@, hang";
 "Choose…" = "Kiválasztás…";
 "%@, choose a file" = "%@, fájl kiválasztása";

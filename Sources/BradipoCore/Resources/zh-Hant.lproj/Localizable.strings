@@ -229,9 +229,9 @@
 "Preview" = "預覽";
 "End Preview" = "結束預覽";
 "Reset on All Displays" = "在所有顯示器上重置";
-"Restore Default Phrases" = "還原預設提示語";
+"Restore Default" = "還原預設";
 "%@, restore the defaults" = "%@，還原預設值";
-"Restore Mist Blue" = "還原霧藍色";
+"%@, restore the default" = "%@，還原預設";
 "%@, sound" = "%@，聲音";
 "Choose…" = "選擇…";
 "%@, choose a file" = "%@，選擇檔案";

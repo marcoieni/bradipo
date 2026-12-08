@@ -229,9 +229,9 @@
 "Preview" = "Xem trước";
 "End Preview" = "Kết thúc xem trước";
 "Reset on All Displays" = "Đặt lại trên mọi màn hình";
-"Restore Default Phrases" = "Khôi phục thông điệp mặc định";
+"Restore Default" = "Khôi phục giá trị mặc định";
 "%@, restore the defaults" = "%@, khôi phục mặc định";
-"Restore Mist Blue" = "Khôi phục màu xanh sương";
+"%@, restore the default" = "%@, khôi phục giá trị mặc định";
 "%@, sound" = "%@, âm thanh";
 "Choose…" = "Chọn…";
 "%@, choose a file" = "%@, chọn tệp";

@@ -229,9 +229,9 @@
 "Preview" = "Podgląd";
 "End Preview" = "Zakończ podgląd";
 "Reset on All Displays" = "Wyzeruj na wszystkich monitorach";
-"Restore Default Phrases" = "Przywróć domyślne teksty";
+"Restore Default" = "Przywróć wartość domyślną";
 "%@, restore the defaults" = "%@, przywróć domyślne teksty";
-"Restore Mist Blue" = "Przywróć mglisty błękit";
+"%@, restore the default" = "%@, przywróć wartość domyślną";
 "%@, sound" = "%@, dźwięk";
 "Choose…" = "Wybierz…";
 "%@, choose a file" = "%@, wybierz plik";

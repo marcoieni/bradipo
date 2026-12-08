@@ -211,7 +211,8 @@ final class BreakOverlay: NSObject {
     func previewGlowBriefly() {
         guard !isHoldingGlowPreview else { return }
         let starts = !isPreviewingGlow
-        // A press after Restore Mist Blue or a keyboard step, such as to move a window, doesn't keep the glow.
+        // A press after the accent color's Restore Default or a keyboard step, such as to move a window, doesn't keep
+        // the glow.
         let changedWithMouseDown = NSEvent.pressedMouseButtons & 1 != 0
         glowPreviewEnd?.cancel()
         glowPreviewEnd = Task { [weak self] in
