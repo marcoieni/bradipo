@@ -229,9 +229,9 @@
 "Preview" = "Esikatsele";
 "End Preview" = "Lopeta esikatselu";
 "Reset on All Displays" = "Nollaa kaikilla näytöillä";
-"Restore Default Phrases" = "Palauta oletustekstit";
+"Restore Default" = "Palauta oletus";
 "%@, restore the defaults" = "%@, palauta oletukset";
-"Restore Mist Blue" = "Palauta usvansininen";
+"%@, restore the default" = "%@, palauta oletus";
 "%@, sound" = "%@, ääni";
 "Choose…" = "Valitse…";
 "%@, choose a file" = "%@, valitse tiedosto";

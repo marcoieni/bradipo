@@ -229,9 +229,9 @@
 "Preview" = "Önizle";
 "End Preview" = "Önizlemeyi Bitir";
 "Reset on All Displays" = "Tüm ekranlarda sıfırla";
-"Restore Default Phrases" = "Saptanmış İletileri Geri Yükle";
+"Restore Default" = "Saptanmış Değeri Geri Yükle";
 "%@, restore the defaults" = "%@, saptanmışları geri yükle";
-"Restore Mist Blue" = "Sis mavisine dön";
+"%@, restore the default" = "%@, saptanmış değeri geri yükle";
 "%@, sound" = "%@, ses";
 "Choose…" = "Seç…";
 "%@, choose a file" = "%@, dosya seç";

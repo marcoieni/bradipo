@@ -229,9 +229,9 @@
 "Preview" = "প্রিভিউ";
 "End Preview" = "প্রিভিউ শেষ করুন";
 "Reset on All Displays" = "সব পর্দায় আগের অবস্থায় ফেরান";
-"Restore Default Phrases" = "ডিফল্ট বার্তা ফেরান";
+"Restore Default" = "ডিফল্ট মান ফেরান";
 "%@, restore the defaults" = "%@, ডিফল্টে ফেরান";
-"Restore Mist Blue" = "কুয়াশা নীল রং ফেরান";
+"%@, restore the default" = "%@, ডিফল্ট মান ফেরান";
 "%@, sound" = "%@, শব্দ";
 "Choose…" = "বেছে নিন…";
 "%@, choose a file" = "%@, ফাইল বেছে নিন";

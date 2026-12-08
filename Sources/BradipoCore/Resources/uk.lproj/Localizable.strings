@@ -229,9 +229,9 @@
 "Preview" = "Попередній перегляд";
 "End Preview" = "Завершити попередній перегляд";
 "Reset on All Displays" = "Скинути на всіх дисплеях";
-"Restore Default Phrases" = "Відновити типові фрази";
+"Restore Default" = "Відновити типове значення";
 "%@, restore the defaults" = "%@, відновити типові значення";
-"Restore Mist Blue" = "Відновити туманно-блакитний";
+"%@, restore the default" = "%@, відновити типове значення";
 "%@, sound" = "%@, звук";
 "Choose…" = "Вибрати…";
 "%@, choose a file" = "%@, вибрати файл";

@@ -229,9 +229,9 @@
 "Preview" = "미리 보기";
 "End Preview" = "미리 보기 종료";
 "Reset on All Displays" = "모든 디스플레이에서 재설정";
-"Restore Default Phrases" = "기본 문구 복원";
+"Restore Default" = "기본값으로 복원";
 "%@, restore the defaults" = "%@, 기본값 복원";
-"Restore Mist Blue" = "안개빛 파란색으로 복원";
+"%@, restore the default" = "%@, 기본값으로 복원";
 "%@, sound" = "%@, 사운드";
 "Choose…" = "선택…";
 "%@, choose a file" = "%@, 파일 선택";

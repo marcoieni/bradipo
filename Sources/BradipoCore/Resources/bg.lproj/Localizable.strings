@@ -229,9 +229,9 @@
 "Preview" = "Преглед";
 "End Preview" = "Приключи прегледа";
 "Reset on All Displays" = "Нулирай на всички екрани";
-"Restore Default Phrases" = "Възстанови посланията по подразбиране";
+"Restore Default" = "Възстанови стойността по подразбиране";
 "%@, restore the defaults" = "%@, възстанови по подразбиране";
-"Restore Mist Blue" = "Възстанови мъгливосиния цвят";
+"%@, restore the default" = "%@, възстанови стойността по подразбиране";
 "%@, sound" = "%@, звук";
 "Choose…" = "Избери…";
 "%@, choose a file" = "%@, избери файл";

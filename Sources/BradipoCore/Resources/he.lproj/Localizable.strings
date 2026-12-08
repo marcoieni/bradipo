@@ -229,9 +229,9 @@
 "Preview" = "תצוגה מקדימה";
 "End Preview" = "סיום התצוגה המקדימה";
 "Reset on All Displays" = "איפוס בכל הצגים";
-"Restore Default Phrases" = "שחזור משפטי ברירת המחדל";
+"Restore Default" = "שחזור ברירת המחדל";
 "%@, restore the defaults" = "%@, שחזור ברירות המחדל";
-"Restore Mist Blue" = "שחזור הצבע כחול ערפילי";
+"%@, restore the default" = "%@, שחזור ברירת המחדל";
 "%@, sound" = "%@, צליל";
 "Choose…" = "בחירה…";
 "%@, choose a file" = "%@, בחירת קובץ";

@@ -229,9 +229,9 @@
 "Preview" = "Förhandsvisa";
 "End Preview" = "Avsluta förhandsvisning";
 "Reset on All Displays" = "Återställ på alla skärmar";
-"Restore Default Phrases" = "Återställ förvalda texter";
+"Restore Default" = "Återställ förvalt värde";
 "%@, restore the defaults" = "%@, återställ förval";
-"Restore Mist Blue" = "Återställ dimblå";
+"%@, restore the default" = "%@, återställ förvalt värde";
 "%@, sound" = "%@, ljud";
 "Choose…" = "Välj…";
 "%@, choose a file" = "%@, välj en fil";

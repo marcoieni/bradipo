@@ -229,9 +229,9 @@
 "Preview" = "Náhled";
 "End Preview" = "Ukončit náhled";
 "Reset on All Displays" = "Obnovit na všech monitorech";
-"Restore Default Phrases" = "Obnovit výchozí texty";
+"Restore Default" = "Obnovit výchozí hodnotu";
 "%@, restore the defaults" = "%@, obnovit výchozí hodnoty";
-"Restore Mist Blue" = "Obnovit mlžnou modř";
+"%@, restore the default" = "%@, obnovit výchozí hodnotu";
 "%@, sound" = "%@, zvuk";
 "Choose…" = "Vybrat…";
 "%@, choose a file" = "%@, vybrat soubor";

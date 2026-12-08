@@ -229,9 +229,9 @@
 "Preview" = "プレビュー";
 "End Preview" = "プレビューを終了";
 "Reset on All Displays" = "すべてのディスプレイでリセット";
-"Restore Default Phrases" = "デフォルトのメッセージに戻す";
+"Restore Default" = "デフォルト値に戻す";
 "%@, restore the defaults" = "%@、デフォルトに戻す";
-"Restore Mist Blue" = "ミストブルーに戻す";
+"%@, restore the default" = "%@、デフォルト値に戻す";
 "%@, sound" = "%@、サウンド";
 "Choose…" = "選択…";
 "%@, choose a file" = "%@、ファイルを選択";

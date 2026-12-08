@@ -229,9 +229,9 @@
 "Preview" = "Previzualizează";
 "End Preview" = "Oprește previzualizarea";
 "Reset on All Displays" = "Resetează pe toate ecranele";
-"Restore Default Phrases" = "Restabilește mesajele implicite";
+"Restore Default" = "Restabilește valoarea implicită";
 "%@, restore the defaults" = "%@, restabilește valorile implicite";
-"Restore Mist Blue" = "Restabilește albastrul cețos";
+"%@, restore the default" = "%@, restabilește valoarea implicită";
 "%@, sound" = "%@, sunet";
 "Choose…" = "Alege…";
 "%@, choose a file" = "%@, alege un fișier";

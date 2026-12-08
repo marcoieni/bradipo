@@ -229,9 +229,9 @@
 "Preview" = "پیش‌نمایش";
 "End Preview" = "پایان پیش‌نمایش";
 "Reset on All Displays" = "بازنشانی در همهٔ نمایشگرها";
-"Restore Default Phrases" = "بازگرداندن عبارت‌های پیش‌فرض";
+"Restore Default" = "بازگرداندن پیش‌فرض";
 "%@, restore the defaults" = "%@، بازگرداندن پیش‌فرض‌ها";
-"Restore Mist Blue" = "بازگرداندن آبی مه‌آلود";
+"%@, restore the default" = "%@، بازگرداندن پیش‌فرض";
 "%@, sound" = "%@، صدا";
 "Choose…" = "انتخاب…";
 "%@, choose a file" = "%@، انتخاب فایل";

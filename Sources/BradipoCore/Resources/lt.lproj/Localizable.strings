@@ -229,9 +229,9 @@
 "Preview" = "Peržiūrėti";
 "End Preview" = "Baigti peržiūrą";
 "Reset on All Displays" = "Atkurti visuose ekranuose";
-"Restore Default Phrases" = "Atkurti numatytąsias žinutes";
+"Restore Default" = "Atkurti numatytąją reikšmę";
 "%@, restore the defaults" = "%@, atkurti numatytąsias reikšmes";
-"Restore Mist Blue" = "Grąžinti miglos melsvumo spalvą";
+"%@, restore the default" = "%@, atkurti numatytąją reikšmę";
 "%@, sound" = "%@, garsas";
 "Choose…" = "Pasirinkti…";
 "%@, choose a file" = "%@, pasirinkti failą";

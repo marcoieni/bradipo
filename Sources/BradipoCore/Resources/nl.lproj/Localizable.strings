@@ -229,9 +229,9 @@
 "Preview" = "Voorvertoning";
 "End Preview" = "Stop voorvertoning";
 "Reset on All Displays" = "Herstel op alle beeldschermen";
-"Restore Default Phrases" = "Herstel standaardteksten";
+"Restore Default" = "Herstel standaardwaarde";
 "%@, restore the defaults" = "%@, herstel standaardwaarden";
-"Restore Mist Blue" = "Herstel mistblauw";
+"%@, restore the default" = "%@, herstel standaardwaarde";
 "%@, sound" = "%@, geluid";
 "Choose…" = "Kies…";
 "%@, choose a file" = "%@, kies een bestand";

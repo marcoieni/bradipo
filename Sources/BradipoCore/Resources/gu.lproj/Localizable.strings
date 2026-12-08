@@ -229,9 +229,9 @@
 "Preview" = "પૂર્વાવલોકન";
 "End Preview" = "પૂર્વાવલોકન પૂરું કરો";
 "Reset on All Displays" = "બધા ડિસ્પ્લે પર મૂળ સ્થિતિ લાવો";
-"Restore Default Phrases" = "મૂળભૂત વાક્યો પાછાં લાવો";
+"Restore Default" = "મૂળભૂત સ્થિતિ પાછી લાવો";
 "%@, restore the defaults" = "%@, મૂળભૂત સ્થિતિ પાછી લાવો";
-"Restore Mist Blue" = "મૂળ ધૂંધળો વાદળી રંગ લાવો";
+"%@, restore the default" = "%@, મૂળભૂત સ્થિતિ પાછી લાવો";
 "%@, sound" = "%@, અવાજ";
 "Choose…" = "પસંદ કરો…";
 "%@, choose a file" = "%@, ફાઇલ પસંદ કરો";

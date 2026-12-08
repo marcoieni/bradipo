@@ -162,7 +162,7 @@ enum DefaultsKey {
     }
 
     /// Removes every setting, so each falls back to its default. Restore Defaults can't be undone, and so nothing
-    /// before it can be either: `undoManager` forgets all its steps. A step of Restore Default Phrases would bring a
+    /// before it can be either: `undoManager` forgets all its steps. A step of a list's Restore Default would bring the
     /// list back after a reset the person confirmed, and a step of the editor's typing would apply to the text that
     /// replaced what was typed, and garble it.
     @MainActor static func restoreSettings(in defaults: UserDefaults, undoManager: UndoManager? = nil) {
@@ -184,9 +184,9 @@ enum DefaultsKey {
         }
     }
 
-    /// Whether a kind of break's phrases are a list that this app saved, which Restore Default Phrases removes. It's a
-    /// list that Restore Defaults counts as changed too, so the two buttons agree. A list read instead of it, such as a
-    /// launch argument, is one that removing the saved list wouldn't change.
+    /// Whether a kind of break's phrases are a list that this app saved, which the list's Restore Default removes. It's
+    /// a list that Restore Defaults counts as changed too, so the two buttons agree. A list read instead of it, such as
+    /// a launch argument, is one that removing the saved list wouldn't change.
     @MainActor static func hasCustomPhrases(for kind: BreakKind, in defaults: UserDefaults = .standard,
                                             domain: String = kCFPreferencesCurrentApplication as String) -> Bool {
         customSettings(in: defaults, domain: domain).contains(kind.phrasesKey)

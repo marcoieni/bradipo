@@ -229,9 +229,9 @@
 "Preview" = "Visualizar";
 "End Preview" = "Encerrar Visualização";
 "Reset on All Displays" = "Redefinir em todas as telas";
-"Restore Default Phrases" = "Restaurar Frases Padrão";
+"Restore Default" = "Restaurar Padrão";
 "%@, restore the defaults" = "%@, restaurar padrões";
-"Restore Mist Blue" = "Restaurar azul-névoa";
+"%@, restore the default" = "%@, restaurar padrão";
 "%@, sound" = "%@, som";
 "Choose…" = "Escolher…";
 "%@, choose a file" = "%@, escolher um arquivo";

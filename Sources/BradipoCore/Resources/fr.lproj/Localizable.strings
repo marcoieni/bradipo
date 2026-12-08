@@ -229,9 +229,9 @@
 "Preview" = "Aperçu";
 "End Preview" = "Terminer l’aperçu";
 "Reset on All Displays" = "Réinitialiser sur tous les écrans";
-"Restore Default Phrases" = "Rétablir les messages par défaut";
+"Restore Default" = "Rétablir la valeur par défaut";
 "%@, restore the defaults" = "%@, rétablir les valeurs par défaut";
-"Restore Mist Blue" = "Rétablir le bleu brume";
+"%@, restore the default" = "%@, rétablir la valeur par défaut";
 "%@, sound" = "%@, son";
 "Choose…" = "Choisir…";
 "%@, choose a file" = "%@, choisir un fichier";

@@ -229,9 +229,9 @@
 "Preview" = "Forhåndsvis";
 "End Preview" = "Afslut forhåndsvisning";
 "Reset on All Displays" = "Nulstil på alle skærme";
-"Restore Default Phrases" = "Gendan standardtekster";
+"Restore Default" = "Gendan standard";
 "%@, restore the defaults" = "%@, gendan standardtekster";
-"Restore Mist Blue" = "Gendan tågeblå";
+"%@, restore the default" = "%@, gendan standard";
 "%@, sound" = "%@, lyd";
 "Choose…" = "Vælg…";
 "%@, choose a file" = "%@, vælg et arkiv";

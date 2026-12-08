@@ -229,9 +229,9 @@
 "Preview" = "معاينة";
 "End Preview" = "إنهاء المعاينة";
 "Reset on All Displays" = "إعادة التعيين على جميع الشاشات";
-"Restore Default Phrases" = "استعادة العبارات الافتراضية";
+"Restore Default" = "استعادة القيمة الافتراضية";
 "%@, restore the defaults" = "%@، استعادة القيم الافتراضية";
-"Restore Mist Blue" = "استعادة الأزرق الضبابي";
+"%@, restore the default" = "%@، استعادة القيمة الافتراضية";
 "%@, sound" = "%@، الصوت";
 "Choose…" = "اختيار…";
 "%@, choose a file" = "%@، اختيار ملف";

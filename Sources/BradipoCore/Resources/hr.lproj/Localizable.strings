@@ -229,9 +229,9 @@
 "Preview" = "Pretpregled";
 "End Preview" = "Završi pretpregled";
 "Reset on All Displays" = "Vrati na početno na svim zaslonima";
-"Restore Default Phrases" = "Vrati zadane poruke";
+"Restore Default" = "Vrati zadanu vrijednost";
 "%@, restore the defaults" = "%@, vrati zadane vrijednosti";
-"Restore Mist Blue" = "Vrati magličasto plavu";
+"%@, restore the default" = "%@, vrati zadanu vrijednost";
 "%@, sound" = "%@, zvuk";
 "Choose…" = "Odaberi…";
 "%@, choose a file" = "%@, odaberi datoteku";

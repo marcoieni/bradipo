@@ -300,10 +300,13 @@
 "Preview" = "Anteprima";
 "End Preview" = "Termina anteprima";
 "Reset on All Displays" = "Ripristina su tutti gli schermi";
-"Restore Default Phrases" = "Ripristina le frasi predefinite";
+/* The button of a list of phrases, and the one of the accent color, which brings back that setting's default.
+   Restore Defaults brings back every setting's. */
+"Restore Default" = "Ripristina valore predefinito";
 /* For VoiceOver: the name of a list of phrases, such as "Short break phrases". */
 "%@, restore the defaults" = "%@, ripristina i valori predefiniti";
-"Restore Mist Blue" = "Ripristina il blu nebbia";
+/* For VoiceOver: the name of a setting, such as "Accent color". */
+"%@, restore the default" = "%@, ripristina il valore predefinito";
 /* The name of a setting, such as "Play a sound when a break starts", for VoiceOver to read with its pop-up. */
 "%@, sound" = "%@, suono";
 "Choose…" = "Scegli…";

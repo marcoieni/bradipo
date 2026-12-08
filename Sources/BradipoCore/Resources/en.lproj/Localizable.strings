@@ -309,10 +309,13 @@
 /* The same button while the preview is on screen, which ends it. It also finds the preview in a search. */
 "End Preview" = "End Preview";
 "Reset on All Displays" = "Reset on All Displays";
-"Restore Default Phrases" = "Restore Default Phrases";
+/* The button of a list of phrases, and the one of the accent color, which brings back that setting's default.
+   Restore Defaults brings back every setting's. */
+"Restore Default" = "Restore Default";
 /* For VoiceOver: the name of a list of phrases, such as "Short break phrases". */
 "%@, restore the defaults" = "%@, restore the defaults";
-"Restore Mist Blue" = "Restore Mist Blue";
+/* For VoiceOver: the name of a setting, such as "Accent color". */
+"%@, restore the default" = "%@, restore the default";
 /* The name of a setting, such as "Play a sound when a break starts", for VoiceOver to read with its pop-up. */
 "%@, sound" = "%@, sound";
 "Choose…" = "Choose…";

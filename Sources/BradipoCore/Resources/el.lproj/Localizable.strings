@@ -229,9 +229,9 @@
 "Preview" = "Προεπισκόπηση";
 "End Preview" = "Τέλος προεπισκόπησης";
 "Reset on All Displays" = "Επαναφορά σε όλες τις οθόνες";
-"Restore Default Phrases" = "Επαναφορά προεπιλεγμένων φράσεων";
+"Restore Default" = "Επαναφορά προεπιλογής";
 "%@, restore the defaults" = "%@, επαναφορά προεπιλογών";
-"Restore Mist Blue" = "Επαναφορά γαλάζιου της ομίχλης";
+"%@, restore the default" = "%@, επαναφορά προεπιλογής";
 "%@, sound" = "%@, ήχος";
 "Choose…" = "Επιλογή…";
 "%@, choose a file" = "%@, επιλογή αρχείου";

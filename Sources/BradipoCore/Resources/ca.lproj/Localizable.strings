@@ -229,9 +229,9 @@
 "Preview" = "Previsualitza";
 "End Preview" = "Acaba la previsualització";
 "Reset on All Displays" = "Restableix en totes les pantalles";
-"Restore Default Phrases" = "Recupera les frases per omissió";
+"Restore Default" = "Recupera el valor per omissió";
 "%@, restore the defaults" = "%@, recupera els valors per omissió";
-"Restore Mist Blue" = "Recupera el blau boira";
+"%@, restore the default" = "%@, recupera el valor per omissió";
 "%@, sound" = "%@, so";
 "Choose…" = "Tria…";
 "%@, choose a file" = "%@, tria un arxiu";
