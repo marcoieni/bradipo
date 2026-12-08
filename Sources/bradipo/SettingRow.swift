@@ -91,10 +91,13 @@ struct SettingRow: View {
             // Xcode, is in front as itself, so choosing it on disk adds it.
             AppList(setting: setting, chosen: host.appsHoldingBreaks, readCandidates: ActivityMonitor.openApps)
         case .keepHistory:
-            HistoryToggle(history: host.history)
+            // Turning the history off only stops adding breaks to it: what it holds stays for Clear History. Applying
+            // sets the timer, and the store reads the switch as the timer is set, so it forgets the break that's
+            // running and doesn't add it if the switch is back on by the time it ends.
+            SavedToggle(setting: setting, key: DefaultsKey.keepBreakHistory, apply: host.apply)
         case .recentDays:
-            // Without the history, the week would only say No breaks.
-            DependentRow(on: DefaultsKey.keepBreakHistory) { RecentDays(history: host.history) }
+            // Not greyed out while the history is off, as the week still shows the breaks that it kept.
+            RecentDays(history: host.history)
         case .clearHistory:
             ClearHistory(history: host.history)
         case .launchAtLogin:
@@ -1619,42 +1622,6 @@ private struct MenuBarMomentPicker: NSViewRepresentable {
     }
 }
 
-/// The switch that keeps the history. Turning it off always clears the history, and asks first, unless there are no
-/// entries to lose.
-private struct HistoryToggle: View {
-    let history: BreakHistoryStore
-    @AppStorage(DefaultsKey.keepBreakHistory) private var isOn = true
-    @ViewState private var confirming = false
-
-    var body: some View {
-        // The switch stays on while the question waits for an answer, and after Cancel.
-        Toggle(isOn: Binding { isOn } set: { keep in
-            if keep {
-                isOn = true
-            } else if history.history.entries.isEmpty {
-                // Clearing still forgets the break that's running, which would be recorded as it ends if the history
-                // were back on by then, and removes saved data that couldn't be read, which reads as no entries.
-                isOn = false
-                history.clear()
-            } else {
-                confirming = true
-            }
-        }) {
-            RowLabel(.keepHistory)
-        }
-        .takesSearchFocus()
-        .alert(String(bradipo: "Turn off the history and clear it?"), isPresented: $confirming) {
-            Button(String(bradipo: "Cancel"), role: .cancel) {}
-            Button(String(bradipo: "Turn Off"), role: .destructive) {
-                isOn = false
-                history.clear()
-            }
-        } message: {
-            Text(String(bradipo: "Every break in it will be deleted from this Mac."))
-        }
-    }
-}
-
 /// Today and the days before it, with what their breaks did, as a table where it fits, or else as a list. The store's
 /// days follow a break that ends, the history being cleared, and midnight, while Settings is open.
 private struct RecentDays: View {
@@ -1814,8 +1781,8 @@ private struct DayList: View {
     }
 }
 
-/// Clears the history, after asking, as Restore Defaults does for the settings. There's nothing to clear while it's
-/// empty.
+/// Clears the history, after asking, as Restore Defaults does for the settings. It's on while anything is saved, as
+/// `BreakHistoryStore.hasSavedData` explains.
 private struct ClearHistory: View {
     let history: BreakHistoryStore
     @ViewState private var confirming = false
@@ -1824,7 +1791,7 @@ private struct ClearHistory: View {
         LabeledContent {
             Button(String(bradipo: "Clear History")) { confirming = true }
                 .takesSearchFocus()
-                .disabled(history.history.entries.isEmpty)
+                .disabled(!history.hasSavedData)
                 .alert(String(bradipo: "Clear all history?"), isPresented: $confirming) {
                     Button(String(bradipo: "Cancel"), role: .cancel) {}
                     Button(String(bradipo: "Clear History"), role: .destructive, action: history.clear)

@@ -266,10 +266,8 @@
 "Ended by time away" = "因离开电脑而结束";
 "Long breaks counted from time away" = "离开时间算作长休息";
 "Clear History" = "清除历史记录";
-"Turn off the history and clear it?" = "关闭并清除历史记录？";
 "Clear all history?" = "清除全部历史记录？";
 "Every break in it will be deleted from this Mac." = "其中的所有休息记录都将从这台 Mac 上删除。";
-"Turn Off" = "关闭";
 
 /* Other words that find a setting in a search of Settings */
 

@@ -266,10 +266,8 @@
 "Ended by time away" = "Baigėsi jums pasitraukus";
 "Long breaks counted from time away" = "Ilgos pertraukos, įskaitytos jums pasitraukus";
 "Clear History" = "Išvalyti istoriją";
-"Turn off the history and clear it?" = "Išjungti istoriją ir ją išvalyti?";
 "Clear all history?" = "Išvalyti visą istoriją?";
 "Every break in it will be deleted from this Mac." = "Visos joje esančios pertraukos bus ištrintos iš šio „Mac“.";
-"Turn Off" = "Išjungti";
 
 /* Other words that find a setting in a search of Settings */
 

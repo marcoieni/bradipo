@@ -266,10 +266,8 @@
 "Ended by time away" = "Natapos dahil lumayo ka sa Mac";
 "Long breaks counted from time away" = "Mahabang pahinga na ibinilang mula sa paglayo mo sa Mac";
 "Clear History" = "Burahin ang kasaysayan";
-"Turn off the history and clear it?" = "I-off at burahin ang kasaysayan?";
 "Clear all history?" = "Burahin ang buong kasaysayan?";
 "Every break in it will be deleted from this Mac." = "Mabubura sa Mac na ito ang bawat pahingang nakatala rito.";
-"Turn Off" = "I-off";
 
 /* Other words that find a setting in a search of Settings */
 

@@ -266,10 +266,8 @@
 "Ended by time away" = "Τελείωσαν όσο λείπατε";
 "Long breaks counted from time away" = "Απουσίες που μετρήθηκαν ως μεγάλο διάλειμμα";
 "Clear History" = "Εκκαθάριση ιστορικού";
-"Turn off the history and clear it?" = "Να απενεργοποιηθεί το ιστορικό και να εκκαθαριστεί;";
 "Clear all history?" = "Να εκκαθαριστεί όλο το ιστορικό;";
 "Every break in it will be deleted from this Mac." = "Όλα τα διαλείμματά του θα διαγραφούν από αυτό το Mac.";
-"Turn Off" = "Απενεργοποίηση";
 
 /* Other words that find a setting in a search of Settings */
 

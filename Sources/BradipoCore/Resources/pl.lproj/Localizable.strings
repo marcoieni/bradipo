@@ -266,10 +266,8 @@
 "Ended by time away" = "Skończyły się podczas nieobecności";
 "Long breaks counted from time away" = "Długie przerwy liczone z nieobecności";
 "Clear History" = "Wyczyść historię";
-"Turn off the history and clear it?" = "Wyłączyć i wyczyścić historię?";
 "Clear all history?" = "Wyczyścić całą historię?";
 "Every break in it will be deleted from this Mac." = "Wszystkie zapisane w niej przerwy zostaną usunięte z tego Maca.";
-"Turn Off" = "Wyłącz";
 
 /* Other words that find a setting in a search of Settings */
 

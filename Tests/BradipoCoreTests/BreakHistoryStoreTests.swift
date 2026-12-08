@@ -38,11 +38,13 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     DefaultsKey.registerSettings(in: defaults, domain: suite)
     let store = launch(with: defaults)
     #expect(store.history.entries.isEmpty)
+    #expect(!store.hasSavedData)
 
     store.recordBreak(at: nine)
     let entry = BreakHistory.Entry(start: nine, end: nine.addingTimeInterval(1),
                                    outcome: .break(.short, started: .due, ended: .ranFullLength))
     #expect(store.history.entries == [entry])
+    #expect(store.hasSavedData)
     #expect(launch(with: defaults).history.entries == [entry])
 }
 
@@ -105,6 +107,24 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     store.record(&timer, at: nine.addingTimeInterval(25)) { $0.tick(at: 45, activity: .active) }
     store.record(&timer, at: nine.addingTimeInterval(30)) { $0.tick(at: 50, activity: .active) }
     #expect(store.history.entries.count == 1)
+}
+
+@MainActor @Test func aBreakThatWasRunningAsTheHistoryTurnedOffIsNotRecordedOnceItsBackOn() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
+    let store = launch(with: defaults)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    store.record(&timer, at: nine) { $0.tick(at: 20, activity: .active) }
+
+    // Settings applies the switch turning off by setting the timer, here to what it was, and the switch is back on
+    // before the break ends.
+    defaults.set(false, forKey: DefaultsKey.keepBreakHistory)
+    store.record(&timer, at: nine.addingTimeInterval(1)) { $0.configure(workDuration: 20, breakDuration: 5, at: 21) }
+    defaults.set(true, forKey: DefaultsKey.keepBreakHistory)
+    store.record(&timer, at: nine.addingTimeInterval(5)) { $0.tick(at: 25, activity: .active) }
+    #expect(store.history.entries.isEmpty)
 }
 
 @MainActor @Test func timeAwayThatBeganWhileTheHistoryWasOffIsNotRecordedOnceItsBackOn() throws {
@@ -252,6 +272,7 @@ private func fullBreak(at start: Date) -> BreakHistory.Entry {
     today = moment("2026-12-07T00:00:00+01:00")
     notifications.post(name: .NSCalendarDayChanged, object: nil)
     #expect(store.history.entries.isEmpty)
+    #expect(!store.hasSavedData)
     #expect(defaults.object(forKey: DefaultsKey.breakHistory) == nil)
 }
 
@@ -282,8 +303,7 @@ private func fullBreak(at start: Date) -> BreakHistory.Entry {
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
     DefaultsKey.registerSettings(in: defaults, domain: suite)
-    // Turning the history off in Settings clears it, but turning it off with `defaults write` keeps what's saved.
-    // Being off, the history adds no break that would leave it out.
+    // Turning the history off keeps what's saved. Being off, the history adds no break that would leave it out.
     defaults.set(false, forKey: DefaultsKey.keepBreakHistory)
     defaults.set(BreakHistory(entries: [fullBreak(at: moment("2026-11-21T09:00:00+01:00"))]).savedData,
                  forKey: DefaultsKey.breakHistory)
@@ -330,6 +350,26 @@ private func fullBreak(at start: Date) -> BreakHistory.Entry {
     // A value of another type under the key, as `defaults write` can leave there, reads as no data.
     defaults.set("damaged", forKey: DefaultsKey.breakHistory)
     #expect(launch(with: defaults).history.entries.isEmpty)
+}
+
+@MainActor @Test func savedDataThatReadsAsNoEntriesCanStillBeCleared() throws {
+    let suite = "bradipo-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    DefaultsKey.registerSettings(in: defaults, domain: suite)
+    // A later version saved its history in a form this one can't read, as after going back to this one. With the
+    // history off, no break replaces it.
+    defaults.set(false, forKey: DefaultsKey.keepBreakHistory)
+    defaults.set(Data(#"{"version":2,"entries":[[1796025600,1796025720,"short","due","full"]]}"#.utf8),
+                 forKey: DefaultsKey.breakHistory)
+    let store = launch(with: defaults)
+    store.recordBreak(at: nine)
+    #expect(store.history.entries.isEmpty)
+    #expect(store.hasSavedData)
+
+    store.clear()
+    #expect(defaults.object(forKey: DefaultsKey.breakHistory) == nil)
+    #expect(!store.hasSavedData)
 }
 
 @MainActor @Test func theStoreCountsTheDaysOfItsHistory() throws {

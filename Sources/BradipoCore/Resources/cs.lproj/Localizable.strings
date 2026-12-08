@@ -266,10 +266,8 @@
 "Ended by time away" = "Skončily během nepřítomnosti";
 "Long breaks counted from time away" = "Dlouhé přestávky započtené z nepřítomnosti";
 "Clear History" = "Vymazat historii";
-"Turn off the history and clear it?" = "Vypnout a vymazat historii?";
 "Clear all history?" = "Vymazat celou historii?";
 "Every break in it will be deleted from this Mac." = "Všechny přestávky v ní se z tohoto Macu vymažou.";
-"Turn Off" = "Vypnout";
 
 /* Other words that find a setting in a search of Settings */
 

@@ -53,8 +53,8 @@ enum DefaultsKey {
     static let pauseEnd = "pauseEnd"
     /// The raw value of `MenuBarCountdown`.
     static let menuBarCountdown = "menuBarCountdown"
-    /// Whether breaks are added to the history. Turning it off in Settings clears the history too: what's saved, and
-    /// the start of the break that's running.
+    /// Whether breaks are added to the history. Turning it off keeps the breaks already there, until they're older
+    /// than the days that Settings lists or Clear History removes them.
     static let keepBreakHistory = "keepBreakHistory"
     /// The break history, as `BreakHistory.savedData`. It isn't a setting, so restoring settings keeps it, and it
     /// doesn't count as a change that there is to restore.
