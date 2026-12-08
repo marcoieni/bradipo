@@ -2,18 +2,15 @@ import BradipoCore
 import Foundation
 import Testing
 
-/// 30 November 2026 is a Monday.
-private let mondayAfternoon = moment("2026-11-30T14:00:00+01:00")
-
 private func command(_ link: String, at now: Date = mondayAfternoon, in calendar: Calendar = rome) throws
     -> RemoteCommand {
     try RemoteCommand(URL(string: link)!, now: now, calendar: calendar)
 }
 
 /// Why the link is turned away, or nil if it isn't.
-private func rejection(_ link: String, at now: Date = mondayAfternoon) -> RemoteCommand.ParseError? {
+private func rejection(_ link: String) -> RemoteCommand.ParseError? {
     do {
-        _ = try RemoteCommand(URL(string: link)!, now: now, calendar: rome)
+        _ = try RemoteCommand(URL(string: link)!, now: mondayAfternoon, calendar: rome)
         return nil
     } catch {
         return error

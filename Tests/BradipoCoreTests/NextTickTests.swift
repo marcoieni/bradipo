@@ -19,7 +19,7 @@ func timeUntilNextTick(of timer: BreakTimer, countdown: MenuBarCountdown, menuIs
 }
 
 /// The 20-minute work interval that bradipo starts with, when `seconds` of it are left.
-private func workInterval(left seconds: TimeInterval) -> BreakTimer {
+func workInterval(left seconds: TimeInterval) -> BreakTimer {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.tick(at: 20 * 60 - seconds, activity: .active)
     return timer

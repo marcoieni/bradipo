@@ -31,18 +31,21 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     BreakHistoryStore(defaults: defaults, notifications: notifications, calendar: rome, now: now)
 }
 
+/// A short break that came due at `start` and ran its full length, a second, as `recordBreak` records it.
+private func fullBreak(at start: Date) -> BreakHistory.Entry {
+    BreakHistory.Entry(start: start, end: start.addingTimeInterval(1),
+                       outcome: .break(.short, started: .due, ended: .ranFullLength))
+}
+
 @MainActor @Test func aBreakThatEndsIsSavedForTheNextLaunch() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     let store = launch(with: defaults)
     #expect(store.history.entries.isEmpty)
     #expect(!store.hasSavedData)
 
     store.recordBreak(at: nine)
-    let entry = BreakHistory.Entry(start: nine, end: nine.addingTimeInterval(1),
-                                   outcome: .break(.short, started: .due, ended: .ranFullLength))
+    let entry = fullBreak(at: nine)
     #expect(store.history.entries == [entry])
     #expect(store.hasSavedData)
     #expect(launch(with: defaults).history.entries == [entry])
@@ -54,10 +57,8 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
 }
 
 @MainActor @Test func aBreakThatStartsWritesNothingToThePreferences() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     let store = launch(with: defaults)
     // With an entry in the history already, so there's something that a write could save again.
     store.recordBreak(at: nine)
@@ -78,10 +79,8 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
 }
 
 @MainActor @Test func nothingIsRecordedWhileTheHistoryIsOff() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     defaults.set(false, forKey: DefaultsKey.keepBreakHistory)
     let store = launch(with: defaults)
 
@@ -91,10 +90,8 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
 }
 
 @MainActor @Test func aBreakThatStartedWhileTheHistoryWasOffIsNotRecordedOnceItsBackOn() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     defaults.set(false, forKey: DefaultsKey.keepBreakHistory)
     let store = launch(with: defaults)
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
@@ -110,10 +107,8 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
 }
 
 @MainActor @Test func aBreakThatWasRunningAsTheHistoryTurnedOffIsNotRecordedOnceItsBackOn() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     let store = launch(with: defaults)
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     store.record(&timer, at: nine) { $0.tick(at: 20, activity: .active) }
@@ -128,10 +123,8 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
 }
 
 @MainActor @Test func timeAwayThatBeganWhileTheHistoryWasOffIsNotRecordedOnceItsBackOn() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     defaults.set(false, forKey: DefaultsKey.keepBreakHistory)
     let store = launch(with: defaults)
     // One short break before each long one, and that short break stopped, so the long break is next.
@@ -151,10 +144,8 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
 }
 
 @MainActor @Test func clearingRemovesEveryEntryAndTheBreakThatsRunning() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     let store = launch(with: defaults)
     store.recordBreak(at: nine)
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
@@ -170,10 +161,8 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
 }
 
 @MainActor @Test func aBreakThatOneStoreSavesIsKeptByAnotherOnTheSamePreferences() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     // As an update opens the new version before the old one quits, so both read the history, here an empty one.
     let old = launch(with: defaults)
     let new = launch(with: defaults)
@@ -181,22 +170,15 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     old.recordBreak(at: nine)
     // The new one's next break is added to what's saved, so the old one's break stays.
     new.recordBreak(at: nine.addingTimeInterval(60))
-    let entries = [
-        BreakHistory.Entry(start: nine, end: nine.addingTimeInterval(1),
-                           outcome: .break(.short, started: .due, ended: .ranFullLength)),
-        BreakHistory.Entry(start: nine.addingTimeInterval(60), end: nine.addingTimeInterval(61),
-                           outcome: .break(.short, started: .due, ended: .ranFullLength)),
-    ]
+    let entries = [fullBreak(at: nine), fullBreak(at: nine.addingTimeInterval(60))]
     #expect(launch(with: defaults).history.entries == entries)
     // And the new one shows what it saved.
     #expect(new.history.entries == entries)
 }
 
 @MainActor @Test func entriesThatOneStoreClearsAreNotSavedAgainByAnotherOnTheSamePreferences() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     let old = launch(with: defaults)
     old.recordBreak(at: nine)
     // The new one reads the break as it opens, and then the old one's history is cleared.
@@ -205,23 +187,12 @@ private let nine = moment("2026-11-30T09:00:00+01:00")
     old.clear()
 
     new.recordBreak(at: nine.addingTimeInterval(60))
-    #expect(launch(with: defaults).history.entries == [
-        BreakHistory.Entry(start: nine.addingTimeInterval(60), end: nine.addingTimeInterval(61),
-                           outcome: .break(.short, started: .due, ended: .ranFullLength)),
-    ])
-}
-
-/// A short break that came due at `start` and ran its full length, a second, as `recordBreak` records it.
-private func fullBreak(at start: Date) -> BreakHistory.Entry {
-    BreakHistory.Entry(start: start, end: start.addingTimeInterval(1),
-                       outcome: .break(.short, started: .due, ended: .ranFullLength))
+    #expect(launch(with: defaults).history.entries == [fullBreak(at: nine.addingTimeInterval(60))])
 }
 
 @MainActor @Test func entriesOlderThanTheDaysListedAreLeftOutAtLaunch() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     // A break 9 days before the launch on Monday 30 November, which lists the days back to Tuesday 24 November. It was
     // kept since, as no break ended to leave it out, such as while reminders were paused or bradipo wasn't running.
     let old = fullBreak(at: moment("2026-11-21T09:00:00+01:00"))
@@ -235,10 +206,8 @@ private func fullBreak(at start: Date) -> BreakHistory.Entry {
 }
 
 @MainActor @Test func aLaunchWithNothingToLeaveOutWritesNothingToThePreferences() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     defaults.set(BreakHistory(entries: [fullBreak(at: nine)]).savedData, forKey: DefaultsKey.breakHistory)
 
     // Each write saves the whole history, which is the same as before when nothing is left out.
@@ -253,10 +222,8 @@ private func fullBreak(at start: Date) -> BreakHistory.Entry {
 }
 
 @MainActor @Test func entriesOlderThanTheDaysListedAreLeftOutAsTheDayChanges() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     let notifications = NotificationCenter()
     var today = nine
     let store = launch(with: defaults, notifications: notifications, now: { today })
@@ -277,10 +244,8 @@ private func fullBreak(at start: Date) -> BreakHistory.Entry {
 }
 
 @MainActor @Test func entriesOlderThanTheDaysListedAreLeftOutAsSoonAsTheClockIsSetAhead() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     let notifications = NotificationCenter()
     var today = nine
     let store = launch(with: defaults, notifications: notifications, now: { today })
@@ -299,10 +264,8 @@ private func fullBreak(at start: Date) -> BreakHistory.Entry {
 }
 
 @MainActor @Test func entriesOlderThanTheDaysListedAreLeftOutAlsoWhileTheHistoryIsOff() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     // Turning the history off keeps what's saved. Being off, the history adds no break that would leave it out.
     defaults.set(false, forKey: DefaultsKey.keepBreakHistory)
     defaults.set(BreakHistory(entries: [fullBreak(at: moment("2026-11-21T09:00:00+01:00"))]).savedData,
@@ -313,10 +276,8 @@ private func fullBreak(at start: Date) -> BreakHistory.Entry {
 }
 
 @MainActor @Test func leavingOutOldEntriesKeepsABreakThatAnotherStoreSavedSince() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     // A break on Tuesday 24 November, the oldest day that Monday 30 November lists.
     defaults.set(BreakHistory(entries: [fullBreak(at: moment("2026-11-24T12:00:00+01:00"))]).savedData,
                  forKey: DefaultsKey.breakHistory)
@@ -336,10 +297,8 @@ private func fullBreak(at start: Date) -> BreakHistory.Entry {
 }
 
 @MainActor @Test func damagedSavedDataIsAnEmptyHistoryThatTheNextBreakReplaces() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     defaults.set(Data("damaged".utf8), forKey: DefaultsKey.breakHistory)
     let store = launch(with: defaults)
     #expect(store.history.entries.isEmpty)
@@ -353,10 +312,8 @@ private func fullBreak(at start: Date) -> BreakHistory.Entry {
 }
 
 @MainActor @Test func savedDataThatReadsAsNoEntriesCanStillBeCleared() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     // A later version saved its history in a form this one can't read, as after going back to this one. With the
     // history off, no break replaces it.
     defaults.set(false, forKey: DefaultsKey.keepBreakHistory)
@@ -373,10 +330,8 @@ private func fullBreak(at start: Date) -> BreakHistory.Entry {
 }
 
 @MainActor @Test func theStoreCountsTheDaysOfItsHistory() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     // Settings lists the days later on Monday.
     let store = launch(with: defaults, now: { moment("2026-11-30T15:00:00+01:00") })
     store.recordBreak(at: nine)
@@ -395,10 +350,8 @@ private func fullBreak(at start: Date) -> BreakHistory.Entry {
 }
 
 @MainActor @Test func whatShowsTheDaysRefreshesAsTheHistoryOrTheDayChanges() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     let notifications = NotificationCenter()
     let store = launch(with: defaults, notifications: notifications)
 
