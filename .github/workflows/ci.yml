@@ -27,7 +27,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: swift test
+      # -warnings-as-errors misses warnings Swift downgrades from errors, like nonisolated
+      # uses of AppKit's main-actor API, so the build log is searched for warnings in
+      # Swift files. Tests run in their own step, so their output isn't searched.
+      - name: Build, failing on Swift warnings
+        run: |
+          set -o pipefail
+          swift build --build-tests 2>&1 | tee "$RUNNER_TEMP/build.log"
+          if grep -E '\.swift:[0-9]+:[0-9]+: .*warning: ' "$RUNNER_TEMP/build.log"; then
+            echo "::error::The Swift compiler emitted a warning"
+            exit 1
+          fi
+      - run: swift test --skip-build
       # Stamp a version like release.yml does, so that path runs before a tag.
       - run: ./scripts/build-app.sh 0.0.0
       - run: ./scripts/package-dmg.sh
