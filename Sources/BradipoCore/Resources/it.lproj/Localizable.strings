@@ -48,6 +48,7 @@
 "Until…" = "Fino a…";
 "Take a Short Break" = "Fai una pausa breve";
 "Take a Long Break" = "Fai una pausa lunga";
+"Take a Long Break Early" = "Anticipa la pausa lunga";
 "Stop Short Break" = "Interrompi pausa breve";
 "Stop Long Break" = "Interrompi pausa lunga";
 /* Under the break action, during the last short break of a cycle. */

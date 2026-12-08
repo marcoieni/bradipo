@@ -265,7 +265,7 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
     #expect(waiting.toolTip == "bradipo · Until short break")
     #expect(waiting.accessibilityLabel == "bradipo, Until short break, 10 seconds remaining")
     // Nothing keeps the break from starting by hand any more, so the break action says where the cycle is again.
-    #expect(waiting.breakActionSubtitle == "2 short breaks until the long break")
+    #expect(waiting.breakActionSubtitle == "2 before the long break")
 }
 
 @Test func whileTheMacIsAwayTheTooltipAndVoiceOverSaySo() {
@@ -334,19 +334,21 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
 
 @Test func theBreakActionCountsTheShortBreaksBeforeTheLongOne() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 3, now: 0)
-    #expect(text(timer).breakActionSubtitle == "3 short breaks until the long break")
+    #expect(text(timer).breakActionSubtitle == "3 before the long break")
     // The break that's running no longer counts as one to come.
     timer.startBreak(at: 0, activity: .active)
-    #expect(text(timer).breakActionSubtitle == "2 short breaks until the long break")
+    #expect(text(timer).breakActionSubtitle == "2 before the long break")
     timer.endBreak(at: 5)
-    #expect(text(timer).breakActionSubtitle == "2 short breaks until the long break")
+    #expect(text(timer).breakActionSubtitle == "2 before the long break")
 }
 
-@Test func theLastShortBreakBeforeTheLongOneIsCountedInTheSingular() {
+@Test func theLastShortBreakBeforeTheLongOneIsCountedAsOne() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 2, now: 0)
     timer.startBreak(at: 0, activity: .active)
     timer.endBreak(at: 5)
-    #expect(text(timer).breakActionSubtitle == "1 short break until the long break")
+    // English reads the same for one, as the count doesn't name the short breaks, but a language that names them has
+    // a form for one, as Arabic does.
+    #expect(text(timer).breakActionSubtitle == "1 before the long break")
 }
 
 @Test func duringTheLastShortBreakOfACycleTheBreakActionSaysTheLongBreakIsNext() {
@@ -410,7 +412,7 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
     // The snooze put back the count the long break ended its cycle with, 3, so a cycle of 4 has one short break left.
     timer.configure(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 4, at: 2)
     #expect(text(timer).breakActionTitle == "Take a Short Break")
-    #expect(text(timer).breakActionSubtitle == "1 short break until the long break")
+    #expect(text(timer).breakActionSubtitle == "1 before the long break")
     // That one short break is the first of this cycle to be taken, so it mustn't claim all 4 are.
     timer.startBreak(at: 3, activity: .active)
     #expect(text(timer).breakActionSubtitle == "Long break next")
@@ -441,7 +443,7 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
 
 @Test func whileNothingKeepsABreakFromStartingByHandTheBreakActionSaysWhereTheCycleIs() {
     let status = text(workInterval(during: .active))
-    #expect(status.breakActionSubtitle == "2 short breaks until the long break")
+    #expect(status.breakActionSubtitle == "2 before the long break")
 }
 
 @Test func anAppOnTheMicrophoneThatKeepsABreakFromStartingByHandIsNamedUnderTheBreakAction() {
@@ -507,13 +509,13 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
     timer.tick(at: 61, activity: .meeting)
     // Ending the call wouldn't make a break start, so the break action doesn't name it.
     let status = text(timer, meeting: .camera)
-    #expect(status.breakActionSubtitle == "2 short breaks until the long break")
+    #expect(status.breakActionSubtitle == "2 before the long break")
 }
 
 @Test func timeAwayLeavesTheBreakActionSayingWhereTheCycleIs() {
     // The timer's status already says the Mac is away.
     let status = text(workInterval(during: .unavailable))
-    #expect(status.breakActionSubtitle == "2 short breaks until the long break")
+    #expect(status.breakActionSubtitle == "2 before the long break")
 }
 
 @Test func duringABreakTheBreakActionSaysWhereTheCycleIsWhateverTheActivity() {
@@ -522,9 +524,9 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
     // A call that starts during a break doesn't keep the break action from stopping it.
     timer.tick(at: 5, activity: .meeting)
     #expect(text(timer, meeting: .camera).breakActionTitle == "Stop Short Break")
-    #expect(text(timer, meeting: .camera).breakActionSubtitle == "1 short break until the long break")
+    #expect(text(timer, meeting: .camera).breakActionSubtitle == "1 before the long break")
     timer.tick(at: 6, activity: .appInFront("Factorio"))
-    #expect(text(timer).breakActionSubtitle == "1 short break until the long break")
+    #expect(text(timer).breakActionSubtitle == "1 before the long break")
 }
 
 @Test func duringASnoozeTheTooltipAndVoiceOverSayTheShortBreakIsSnoozed() {
@@ -670,13 +672,21 @@ private func italianText(_ timer: BreakTimer, meeting: MeetingCause? = nil,
 @Test func italianBreakActionsCountTheShortBreaksInTheirForm() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 2, now: 0)
     #expect(italianText(timer).breakActionTitle == "Fai una pausa breve")
-    #expect(italianText(timer).breakActionSubtitle == "2 pause brevi prima della pausa lunga")
+    // The title names the short breaks, so the count under it doesn't, and reads the same for one.
+    #expect(italianText(timer).breakActionSubtitle == "Ancora 2 prima della pausa lunga")
     timer.startBreak(at: 0, activity: .active)
     #expect(italianText(timer).breakActionTitle == "Interrompi pausa breve")
     #expect(italianText(timer).snoozeActionTitle == "Posticipa pausa breve")
     #expect(italianText(timer).snoozeActionHelp == "Posticipa di 2 min")
     timer.endBreak(at: 5)
-    #expect(italianText(timer).breakActionSubtitle == "1 pausa breve prima della pausa lunga")
+    #expect(italianText(timer).breakActionSubtitle == "Ancora 1 prima della pausa lunga")
+    // During the long break, the count of the next cycle names its short breaks, in the form for the count.
+    timer.startBreak(.long, at: 10, activity: .active)
+    #expect(italianText(timer).breakActionTitle == "Interrompi pausa lunga")
+    #expect(italianText(timer).breakActionSubtitle == "Prossimo ciclo · 2 pause brevi")
+    var cycleOfOne = BreakTimer(workDuration: 20 * 60, breakDuration: 20, shortBreaksBeforeLongBreak: 1, now: 0)
+    cycleOfOne.startBreak(.long, at: 0, activity: .active)
+    #expect(italianText(cycleOfOne).breakActionSubtitle == "Prossimo ciclo · 1 pausa breve")
 }
 
 @Test func theItalianCountdownReadsInItalian() {

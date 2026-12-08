@@ -2,10 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>%@ short breaks until the long break</key>
+	<key>%@ before the long break</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
-		<string>長い休憩までの短い休憩はあと%#@breaks@</string>
+		<string>長い休憩まであと%#@breaks@</string>
 		<key>breaks</key>
 		<dict>
 			<key>NSStringFormatSpecTypeKey</key>

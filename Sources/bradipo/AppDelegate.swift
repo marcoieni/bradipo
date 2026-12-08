@@ -399,7 +399,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // A meeting or an app in front that keeps a break from starting by hand greys out this item as well as the
         // break action right above it, which already says what that is, so this one has nothing under its title: the
         // menu says it once.
-        takeLongBreak.title = String(bradipo: "Take a Long Break")
+        takeLongBreak.title = String(bradipo: "Take a Long Break Early")
         takeLongBreak.target = self
         menu.addItem(takeLongBreak)
         menu.addItem(.separator())
@@ -552,7 +552,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         takeBreak.setTitle(text.breakActionTitle, subtitle: text.breakActionSubtitle)
         takeBreak.action = resting ? #selector(endBreak) : #selector(startBreak(_:))
         takeBreak.isEnabled = resting || clock.canStartBreak
-        // While a long break is next, the break action already offers it.
+        // It's there while a short break is next, to take the long break ahead of the cycle's schedule. While the long
+        // break is next, the break action already offers it.
         takeLongBreak.isHidden = resting || !clock.longBreaksEnabled || clock.breakKind == .long
         takeLongBreak.isEnabled = clock.canStartBreak
         if resting {

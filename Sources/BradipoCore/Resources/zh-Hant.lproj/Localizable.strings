@@ -33,6 +33,7 @@
 "Until…" = "指定結束時間…";
 "Take a Short Break" = "開始短休息";
 "Take a Long Break" = "開始長休息";
+"Take a Long Break Early" = "提前開始長休息";
 "Stop Short Break" = "結束短休息";
 "Stop Long Break" = "結束長休息";
 "Long break next" = "下次為長休息";

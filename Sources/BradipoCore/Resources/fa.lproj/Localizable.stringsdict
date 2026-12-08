@@ -2,7 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>%@ short breaks until the long break</key>
+	<!-- Keeps the full wording: a bare number right before «تا» would read as the counter word, "2 of". -->
+	<key>%@ before the long break</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@breaks@ تا استراحت طولانی</string>
