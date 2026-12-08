@@ -2,15 +2,15 @@ import BradipoCore
 import Foundation
 import Testing
 
-private func command(_ link: String, at now: Date = mondayAfternoon, in calendar: Calendar = rome) throws
-    -> RemoteCommand {
+private func command(_ link: String, at now: Date = mondayAfternoon, in calendar: Calendar = rome)
+    throws(RemoteCommand.ParseError) -> RemoteCommand {
     try RemoteCommand(URL(string: link)!, now: now, calendar: calendar)
 }
 
 /// Why the link is turned away, or nil if it isn't.
 private func rejection(_ link: String) -> RemoteCommand.ParseError? {
     do {
-        _ = try RemoteCommand(URL(string: link)!, now: mondayAfternoon, calendar: rome)
+        _ = try command(link)
         return nil
     } catch {
         return error
