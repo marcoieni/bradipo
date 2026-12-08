@@ -210,12 +210,8 @@ public enum BreakShortcut {
 
     /// What went wrong with the command that has exited, from what it `said`, or nil if it succeeded.
     private static func failure(of process: Process, said: Data) -> Failure? {
-        guard process.terminationReason != .exit || process.terminationStatus != 0 else { return nil }
+        guard let exitFailure = process.exitFailure(naming: "shortcuts") else { return nil }
         let said = String(decoding: said, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
-        guard said.isEmpty else { return Failure(errorDescription: said) }
-        // For a command that a signal stopped, such as one that crashed, the status is the signal's number.
-        let status = process.terminationStatus
-        return Failure(errorDescription: process.terminationReason == .uncaughtSignal
-            ? "shortcuts was stopped by signal \(status)." : "shortcuts exited with status \(status).")
+        return Failure(errorDescription: said.isEmpty ? exitFailure : said)
     }
 }

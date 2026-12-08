@@ -873,10 +873,7 @@ private struct DurationPicker: View {
             return
         }
         rejected = draft
-        NSAccessibility.post(element: NSApplication.shared, notification: .announcementRequested, userInfo: [
-            .announcement: problem,
-            .priority: NSAccessibilityPriorityLevel.high.rawValue,
-        ])
+        NSApp.announce(problem)
     }
 
     /// Saves what the fields ask for and puts them away. Leaving them with text that isn't a length keeps the saved
