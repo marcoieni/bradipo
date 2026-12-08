@@ -25,7 +25,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         },
         history: history,
         apply: { [weak self] in self?.applySettings() },
-        restoreDefaults: { [weak self] in self?.restoreDefaults() }
+        restoreDefaults: { [weak self] in self?.restoreDefaults() },
+        didClose: { [weak self] in
+            guard let self, !isQuitting else { return }
+            returnKeyboard()
+        }
     ))
     private lazy var login = LoginItem()
     private lazy var overlay = BreakOverlay(onEndBreak: { [weak self] in self?.endBreak() },
@@ -42,6 +46,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// restores the saved pause. They're read once it has started, so that a length counts from then and a moment is
     /// checked against the clock then. Nil from then on.
     private var linksBeforeCountdown: [URL]? = []
+    /// Set as bradipo quits. AppKit closes every window after `applicationWillTerminate`, Settings included even when
+    /// it's already hidden, and bradipo leaves the keyboard to macOS, which picks the next app as bradipo goes away.
+    private var isQuitting = false
     /// Starts the scripts off the main thread, one after the other, so they start in the order of their events.
     private let scriptQueue = DispatchQueue(label: "com.marcoieni.bradipo.scripts")
     /// Drawn over the countdown's colon, or over the sloth in the countdown's place, while reminders are paused, it's
@@ -343,9 +350,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
-    /// Unless it's run with `-g`, `open` brings bradipo to the front before it hands over a link. With nothing to type
-    /// into, bradipo would only take the keyboard from the app in use, so the app that was active before gets it
-    /// back. A window that takes the keyboard, such as Settings that the link opened or that's in use, keeps it.
+    /// Unless it's run with `-g`, `open` brings bradipo to the front before it hands over a link, and opening Settings
+    /// brings it to the front too. With nothing to type into, after a link or once Settings closes, bradipo would only
+    /// take the keyboard from the app in use, so the app that was active before gets it back. A window that takes the
+    /// keyboard, such as Settings that the link opened or that's in use, keeps it.
     /// `NSApp.hide` isn't an option: it would hide a break on screen too.
     private func returnKeyboard() {
         guard NSApp.isActive, !showsKeyWindow, let app = activity.appInFront, !app.isTerminated else { return }
@@ -362,6 +370,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if flag, showsKeyWindow { return true }
         if let button = statusItem.button { openMenu(button) }
         return false
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        isQuitting = true
     }
 
     private func buildMenu() {

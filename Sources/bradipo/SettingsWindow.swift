@@ -16,6 +16,8 @@ struct SettingsHost {
     /// Call after saving a change, so the timer and a break on screen pick it up.
     let apply: () -> Void
     let restoreDefaults: () -> Void
+    /// Call once Settings has closed, so the app that was in front before bradipo gets the keyboard back.
+    let didClose: () -> Void
 }
 
 @MainActor
@@ -24,9 +26,11 @@ final class SettingsWindow: NSWindow {
     static let frameName: NSWindow.FrameAutosaveName = "Settings"
     /// Where a preview of a break shows, which closing the window ends.
     private let overlay: BreakOverlay
+    private let didClose: () -> Void
 
     init(host: SettingsHost) {
         overlay = host.overlay
+        didClose = host.didClose
         super.init(contentRect: .zero, styleMask: [.titled, .closable, .resizable, .fullSizeContentView],
                    backing: .buffered, defer: true)
         isReleasedWhenClosed = false
@@ -59,8 +63,9 @@ final class SettingsWindow: NSWindow {
     }
 
     /// Command-Q quits from Settings, as from any app's window. The shortcut goes to the window rather than the app
-    /// because bradipo stays the app in front after Settings closes, with no window and with the menu bar still
-    /// showing the menus of the app that was in front before it. A Command-Q then is meant for that app.
+    /// because bradipo can stay the app in front after Settings closes, with no window and with the menu bar showing
+    /// another app's menus: when the app that was in front before bradipo has quit since, or there wasn't one.
+    /// A Command-Q then is meant for the app whose menus show.
     ///
     /// A field still being edited saves what it shows first, as when Settings closes. Taking the keyboard from it only
     /// asks SwiftUI to save, which it does in a later update, so quitting at once would still drop a custom length
@@ -79,12 +84,16 @@ final class SettingsWindow: NSWindow {
     /// The undo steps go as well. The window lasts as long as the app, and so would they: a ⌘Z in the search field
     /// days later would put back phrases that were replaced by the original ones before, or apply old typing to
     /// phrases changed since.
+    ///
+    /// The keyboard goes back to the app that was in front before bradipo only once the window has closed: while
+    /// Settings is on screen, it counts as a window that keeps the keyboard.
     override func close() {
         makeFirstResponder(nil)
         undoManager?.removeAllActions()
         NSColorPanel.closeIfCreated()
         overlay.endBreakPreview()
         super.close()
+        didClose()
     }
 }
 
