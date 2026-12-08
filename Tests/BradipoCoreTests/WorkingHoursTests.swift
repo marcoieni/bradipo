@@ -18,7 +18,7 @@ func moment(_ text: String) -> Date {
 
 private typealias Block = WorkingHours.Block
 
-/// 30 November 2026 is a Monday.
+/// 9:00 to 17:00 on weekdays, such as Monday 30 November 2026.
 private let nineToFive = WorkingHours(start: 9 * 60, end: 17 * 60, days: .mondayToFriday)
 
 @Test func hoursIncludeTheirStartButNotTheirEnd() {
