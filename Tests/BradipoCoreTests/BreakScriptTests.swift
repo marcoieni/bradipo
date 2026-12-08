@@ -19,10 +19,15 @@ final class BreakScriptTests {
         folder.file(name, text, executable: executable).path
     }
 
+    /// The path of a new shell script in the folder that runs `commands`, by default none.
+    private func script(_ commands: String = "") -> String {
+        folder.script("script", running: commands).path
+    }
+
     /// What a shell script that runs for `event` prints with `command`, read once the script has finished.
     private func output(of command: String, for event: BreakEvent) throws -> String {
         let output = folder.url.appending(path: "output").path
-        let script = folder.script("script", running: "\(command) > '\(output)'").path
+        let script = script("\(command) > '\(output)'")
         try BreakScript.run(atPath: script, for: event).waitUntilExit()
         return try String(contentsOfFile: output, encoding: .utf8)
     }
@@ -33,7 +38,7 @@ final class BreakScriptTests {
     /// - Throws: If the script hasn't finished after 20 seconds, which fails the test.
     private func failure(of commands: String) throws -> BreakScript.Failure? {
         let ending = Handover<BreakScript.Failure?>()
-        try BreakScript.run(atPath: folder.script("script", running: commands).path, for: .started(.short)) {
+        try BreakScript.run(atPath: script(commands), for: .started(.short)) {
             ending.finish($0)
         }
         return try #require(ending.wait(seconds: 20))
@@ -75,8 +80,7 @@ final class BreakScriptTests {
 
     @Test func runningAScriptDoesNotWaitForIt() throws {
         // The script would take a minute, so it can only still be running if the call came back without waiting.
-        let process = try BreakScript.run(atPath: folder.script("script", running: "exec sleep 60").path,
-                                          for: .started(.short))
+        let process = try BreakScript.run(atPath: script("exec sleep 60"), for: .started(.short))
         #expect(process.isRunning)
         process.terminate()
     }
@@ -84,7 +88,7 @@ final class BreakScriptTests {
     @Test func aScriptStartedOnADispatchQueueIsLetGoOnceItHasFinished() throws {
         // The app starts scripts on a dispatch queue and keeps nothing of them. Here the queue's thread waits until the
         // test has looked, as one that ended would let the scripts go even without a termination handler.
-        let script = file("script", "#!/bin/sh\n")
+        let script = script()
         // Written on the queue before `launched` signals, and read only after it has.
         nonisolated(unsafe) var started: [Weak<Process>] = []
         let launched = DispatchSemaphore(value: 0)
@@ -120,7 +124,7 @@ final class BreakScriptTests {
     @Test func aFileThatIsMissingOrNotExecutableIsAProblem() {
         #expect(BreakScript.problem(atPath: folder.url.appending(path: "missing").path) == .missing)
         #expect(BreakScript.problem(atPath: file("plain", "#!/bin/sh\n", executable: false)) == .notExecutable)
-        #expect(BreakScript.problem(atPath: file("script", "#!/bin/sh\n")) == nil)
+        #expect(BreakScript.problem(atPath: script()) == nil)
     }
 
     @Test func aFileThatCanNotRunThrowsItsProblem() {
