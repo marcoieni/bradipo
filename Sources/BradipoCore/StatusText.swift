@@ -35,12 +35,10 @@ public struct StatusText: Sendable {
     ///
     /// While a meeting or an app in front keeps a break from starting by hand, it says what does instead, such as
     /// "Discord is using the mic", "Camera in use" or "Factorio is in front". The item is greyed out then, also before
-    /// a break is due or outside working hours, when the timer's status doesn't say why.
+    /// a break is due or outside working hours, when the timer's status doesn't say why. So is the item below it that
+    /// takes a long break while a short one is next. That item has nothing under its title, as the same thing holds
+    /// both and this line, right above it, already says what, so the menu says it once.
     public let breakActionSubtitle: String?
-    /// What the item that takes a long break while a short one is next says under its title: the meeting or the app in
-    /// front that keeps it from starting one, as for `breakActionSubtitle`, or nil. The break action above it already
-    /// counts the short breaks until the long one.
-    public let longBreakActionSubtitle: String?
     /// "Snooze Short Break" or "Snooze Long Break", the name that VoiceOver and Voice Control know the button beside
     /// the countdown by during a break, when it snoozes the break that's running.
     public let snoozeActionTitle: String
@@ -99,7 +97,6 @@ public struct StatusText: Sendable {
         // action stops it.
         let actionHold = timer.phase == .working && !timer.isManuallyPaused ? activityStatus : nil
         breakActionSubtitle = actionHold ?? Self.breakActionSubtitle(for: timer, locale: locale)
-        longBreakActionSubtitle = actionHold
         snoozeActionTitle = forKind("Snooze Short Break", "Snooze Long Break")
         snoozeActionHelp = timer.snoozeLength.map { Self.snoozeTitle(lasting: $0, locale: locale) }
             ?? String(bradipo: "Snooze until working hours", locale: locale)
@@ -113,7 +110,7 @@ public struct StatusText: Sendable {
 
     /// What a meeting or an app in front that holds breaks is doing, such as "Discord is using the mic", "Mic in use",
     /// "Camera in use" or "Factorio is in front", which the timer's status says of a break it holds and the break
-    /// actions say while it keeps them from starting one. Nil for any other activity.
+    /// action says while it keeps the break actions from starting one. Nil for any other activity.
     private static func activityDescription(_ activity: ActivityState, meetingCause: MeetingCause?,
                                             locale: Locale) -> String? {
         switch activity {
