@@ -3,6 +3,20 @@ import Foundation
 import Testing
 @testable import bradipo
 
+func calendar(in timeZone: String) -> Calendar {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(identifier: timeZone)!
+    return calendar
+}
+
+/// In 2026, Rome's clocks go forward an hour on Sunday 29 March at 2:00, and back on Sunday 25 October at 3:00.
+let rome = calendar(in: "Europe/Rome")
+
+/// A moment written with its offset from UTC, which tells apart the two 2:30s on the night the clocks go back.
+func moment(_ text: String) -> Date {
+    try! Date(text, strategy: .iso8601)
+}
+
 /// 14:00 on Monday 30 November 2026 in Rome, which tests in several files take as now. They rely on both the hour and
 /// the weekday, such as for a pause until 14:00, which has gone by, or for the next Monday, which goes by its date.
 let mondayAfternoon = moment("2026-11-30T14:00:00+01:00")

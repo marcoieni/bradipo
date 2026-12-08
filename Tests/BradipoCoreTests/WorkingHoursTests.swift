@@ -2,20 +2,6 @@ import BradipoCore
 import Foundation
 import Testing
 
-func calendar(in timeZone: String) -> Calendar {
-    var calendar = Calendar(identifier: .gregorian)
-    calendar.timeZone = TimeZone(identifier: timeZone)!
-    return calendar
-}
-
-/// In 2026, Rome's clocks go forward an hour on Sunday 29 March at 2:00, and back on Sunday 25 October at 3:00.
-let rome = calendar(in: "Europe/Rome")
-
-/// A moment written with its offset from UTC, which tells apart the two 2:30s on the night the clocks go back.
-func moment(_ text: String) -> Date {
-    try! Date(text, strategy: .iso8601)
-}
-
 private typealias Block = WorkingHours.Block
 
 /// 9:00 to 17:00 on weekdays, such as Monday 30 November 2026.
