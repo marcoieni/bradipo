@@ -2,7 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>%@ short breaks until the long break</key>
+	<!-- Keeps the noun, which the spelled-out forms for one and two need. -->
+	<key>%@ before the long break</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@breaks@ قبل الاستراحة الطويلة</string>

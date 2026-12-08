@@ -5,11 +5,13 @@
      written without the locale's digits and grouping, and the form for it is picked by its value all the same. -->
 <plist version="1.0">
 <dict>
-    <!-- Under the break action: how many short breaks come before the long break. -->
-    <key>%@ short breaks until the long break</key>
+    <!-- Under the break action, as in "2 before the long break": how many short breaks come before the long
+         break. The title above it, "Take a Short Break" or "Stop Short Break", says what they are, so English
+         leaves out the noun. A language in which a bare number would read as something else keeps it. -->
+    <key>%@ before the long break</key>
     <dict>
         <key>NSStringLocalizedFormatKey</key>
-        <string>%#@breaks@ until the long break</string>
+        <string>%#@breaks@ before the long break</string>
         <key>breaks</key>
         <dict>
             <key>NSStringFormatSpecTypeKey</key>
@@ -17,9 +19,9 @@
             <key>NSStringFormatValueTypeKey</key>
             <string>@</string>
             <key>one</key>
-            <string>%@ short break</string>
+            <string>%@</string>
             <key>other</key>
-            <string>%@ short breaks</string>
+            <string>%@</string>
         </dict>
     </dict>
     <!-- Under the action that stops a long break: how many short breaks the next cycle has. -->

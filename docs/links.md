@@ -12,7 +12,7 @@ With the menu open, press **⌘P** to pause or resume reminders, **⌘R** to res
 | `bradipo://resume` | The play button |
 | `bradipo://toggle-pause` | The pause or play button, or during a break the snooze button and then the pause button. The link can also set a pause end with `minutes` or `until`. |
 | `bradipo://take-break` | **Take a Short Break** or **Take a Long Break**, whichever is next |
-| `bradipo://take-long-break` | **Take a Long Break** |
+| `bradipo://take-long-break` | **Take a Long Break Early**, or **Take a Long Break** when the long break is next |
 | `bradipo://stop-break` | **Stop Short Break** or **Stop Long Break** |
 | `bradipo://snooze-break` | The snooze button, which takes the pause button's place during a break |
 | `bradipo://restart-timer` | The restart button |

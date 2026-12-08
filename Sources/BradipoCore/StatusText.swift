@@ -26,8 +26,11 @@ public struct StatusText: Sendable {
     /// "Take a Short Break" or "Take a Long Break", whichever is next, or "Stop Short Break" or "Stop Long Break"
     /// during one.
     public let breakActionTitle: String
-    /// Where the break action stands in the cycle of short breaks before a long one, such as "2 short breaks until the
-    /// long break", "Long break next" during the last of them, or "Next cycle · 3 short breaks" during the long break.
+    /// Where the break action stands in the cycle of short breaks before a long one, such as "2 before the long break",
+    /// "Long break next" during the last of them, or "Next cycle · 3 short breaks" during the long break. In English,
+    /// the count of the short breaks to come doesn't name them, as the title right above it, "Take a Short Break" or
+    /// "Stop Short Break", already does, and the line is shorter without them. Some languages, such as Arabic and
+    /// Persian, keep the noun.
     /// Between breaks, while the long break is next, the title already names it, and taking it is what starts a new
     /// cycle. While long breaks are off, there's no cycle to count. Either way it's nil unless a meeting or an app in
     /// front holds the break action. The item then gains this line as a call starts or an app that holds breaks comes
@@ -36,8 +39,8 @@ public struct StatusText: Sendable {
     /// While a meeting or an app in front keeps a break from starting by hand, it says what does instead, such as
     /// "Discord is using the mic", "Camera in use" or "Factorio is in front". The item is greyed out then, also before
     /// a break is due or outside working hours, when the timer's status doesn't say why. So is the item below it that
-    /// takes a long break while a short one is next. That item has nothing under its title, as the same thing holds
-    /// both and this line, right above it, already says what, so the menu says it once.
+    /// takes the long break early. That item has nothing under its title, as the same thing holds both and this line,
+    /// right above it, already says what, so the menu says it once.
     public let breakActionSubtitle: String?
     /// "Snooze Short Break" or "Snooze Long Break", the name that VoiceOver and Voice Control know the button beside
     /// the countdown by during a break, when it snoozes the break that's running.
@@ -171,7 +174,8 @@ public struct StatusText: Sendable {
         // The title says the long break is next, and taking it is what starts a new cycle.
         case (.working, .long, _): nil
         case (_, .short, 0): String(bradipo: "Long break next", locale: locale)
-        case (_, .short, _): String(bradipo: "\(number: remaining) short breaks until the long break", locale: locale)
+        // The title names the short breaks that it counts.
+        case (_, .short, _): String(bradipo: "\(number: remaining) before the long break", locale: locale)
         }
     }
 }

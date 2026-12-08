@@ -2,10 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>%@ short breaks until the long break</key>
+	<key>%@ before the long break</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@breaks@ do dolgega odmora</string>
+		<string>Še %#@breaks@ do dolgega odmora</string>
 		<key>breaks</key>
 		<dict>
 			<key>NSStringFormatSpecTypeKey</key>
@@ -13,13 +13,13 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>@</string>
 			<key>one</key>
-			<string>%@ kratek odmor</string>
+			<string>%@</string>
 			<key>two</key>
-			<string>%@ kratka odmora</string>
+			<string>%@</string>
 			<key>few</key>
-			<string>%@ kratki odmori</string>
+			<string>%@</string>
 			<key>other</key>
-			<string>%@ kratkih odmorov</string>
+			<string>%@</string>
 		</dict>
 	</dict>
 	<key>Next cycle · %@ short breaks</key>

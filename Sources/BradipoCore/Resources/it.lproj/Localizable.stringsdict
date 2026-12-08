@@ -3,11 +3,12 @@
 <!-- bradipo's text that counts breaks, in Italian. -->
 <plist version="1.0">
 <dict>
-    <!-- Under the break action: how many short breaks come before the long break. -->
-    <key>%@ short breaks until the long break</key>
+    <!-- Under the break action: how many short breaks come before the long break. The title above it says what
+         they are, so the count doesn't name them, and reads the same for any count. -->
+    <key>%@ before the long break</key>
     <dict>
         <key>NSStringLocalizedFormatKey</key>
-        <string>%#@breaks@ prima della pausa lunga</string>
+        <string>Ancora %#@breaks@ prima della pausa lunga</string>
         <key>breaks</key>
         <dict>
             <key>NSStringFormatSpecTypeKey</key>
@@ -15,9 +16,9 @@
             <key>NSStringFormatValueTypeKey</key>
             <string>@</string>
             <key>one</key>
-            <string>%@ pausa breve</string>
+            <string>%@</string>
             <key>other</key>
-            <string>%@ pause brevi</string>
+            <string>%@</string>
         </dict>
     </dict>
     <!-- Under the action that stops a long break: how many short breaks the next cycle has. -->

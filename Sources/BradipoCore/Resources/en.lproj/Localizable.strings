@@ -49,6 +49,9 @@
 "Until…" = "Until…";
 "Take a Short Break" = "Take a Short Break";
 "Take a Long Break" = "Take a Long Break";
+/* The item under the break action while a short break is next. It takes the long break ahead of the cycle's
+   schedule, which starts a new cycle. The break action is "Take a Long Break" when the long break is next. */
+"Take a Long Break Early" = "Take a Long Break Early";
 "Stop Short Break" = "Stop Short Break";
 "Stop Long Break" = "Stop Long Break";
 /* Under the break action, during the last short break of a cycle. */

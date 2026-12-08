@@ -60,12 +60,12 @@ func pluralStrings(in language: String) throws -> [String: [String: Any]] {
 
 @Test func numbersAreWrittenInWesternDigitsWithoutGrouping() {
     // As bradipo has always written them. Interpolated as an Int, a length would read "٢٠ sec" where numbers are
-    // Arabic, and a count "1,000 short breaks" in British English.
+    // Arabic, and a count "1,000 before the long break" in British English.
     let arabic = Locale(identifier: "en_US@numbers=arab")
     #expect(DurationDraft.title(20, in: arabic) == "20 sec")
     #expect(DurationDraft.title(450, in: arabic) == "7 min 30 sec")
-    #expect(String(bradipo: "\(number: 1000) short breaks until the long break", locale: Locale(identifier: "en_GB"))
-        == "1000 short breaks until the long break")
+    #expect(String(bradipo: "\(number: 1000) before the long break", locale: Locale(identifier: "en_GB"))
+        == "1000 before the long break")
     // A count still takes its form for one.
     #expect(String(bradipo: "Next cycle · \(number: 1) short breaks", locale: arabic) == "Next cycle · 1 short break")
 }
@@ -223,12 +223,13 @@ private func isBlank(_ text: String) -> Bool {
 @Test func theCountsOfShortBreaksTakeTheirFormInItalian() {
     // Italian has a form for one, and for any other count, as English does.
     let italian = Locale(identifier: "it_IT")
-    #expect(String(bradipo: "\(number: 1) short breaks until the long break", locale: italian)
-        == "1 pausa breve prima della pausa lunga")
-    #expect(String(bradipo: "\(number: 3) short breaks until the long break", locale: italian)
-        == "3 pause brevi prima della pausa lunga")
     #expect(String(bradipo: "Next cycle · \(number: 1) short breaks", locale: italian)
         == "Prossimo ciclo · 1 pausa breve")
+    #expect(String(bradipo: "Next cycle · \(number: 3) short breaks", locale: italian)
+        == "Prossimo ciclo · 3 pause brevi")
+    // The count before the long break doesn't name the short breaks, so it reads the same for one.
+    #expect(String(bradipo: "\(number: 1) before the long break", locale: italian)
+        == "Ancora 1 prima della pausa lunga")
 }
 
 @Test func anItalianReaderElsewhereGetsItalianText() {
@@ -236,8 +237,7 @@ private func isBlank(_ text: String) -> Bool {
     // the language alone, whatever the region and the clock.
     let locale = Locale.interface(current: Locale(identifier: "it_US"), own: "en_US", localization: "it")
     #expect(String(bradipo: "Restart Timer", locale: locale) == "Riavvia timer")
-    #expect(String(bradipo: "\(number: 3) short breaks until the long break", locale: locale)
-        == "3 pause brevi prima della pausa lunga")
+    #expect(String(bradipo: "\(number: 3) before the long break", locale: locale) == "Ancora 3 prima della pausa lunga")
     #expect(DurationDraft.title(450, in: locale) == "7 min 30 s")
 }
 
