@@ -280,3 +280,89 @@ private var resting: BreakTimer {
     show(working, in: header, dimmed: false)
     #expect(countdown.textColor == .labelColor)
 }
+
+@MainActor @Test func aPressedButtonFillsItsSegmentInPlaceOfTheHairlinesBesideIt() throws {
+    let header = header()
+    show(working, in: header)
+    try #require(header.view).layoutSubtreeIfNeeded()
+    let minus = try #require(button(named: "Remove a minute", in: header))
+    let plus = try #require(button(named: "Add a minute", in: header))
+    let restart = try #require(button(named: "Restart Timer", in: header))
+    let capsule = try #require(plus.superview)
+    // As AppKit does as a click presses the button.
+    plus.highlight(true)
+    let alphas = try opacities(of: capsule)
+    let outline = alphas[Int(minus.frame.midX)]
+    // + is filled, and − and restart beside it aren't.
+    #expect(alphas[Int(plus.frame.midX)] > outline)
+    #expect(alphas[Int(restart.frame.midX)] == outline)
+    // The fill goes out to the edges of the segment, and the gaps beside it show the outline alone, with no hairline,
+    // as in a segmented control.
+    #expect(alphas[Int(plus.frame.minX)] == alphas[Int(plus.frame.midX)])
+    #expect(alphas[Int(plus.frame.maxX) - 1] == alphas[Int(plus.frame.midX)])
+    #expect(alphas[Int(plus.frame.minX) - 1] == outline)
+    #expect(alphas[Int(plus.frame.maxX)] == outline)
+    // AppKit turns the highlight off as the pointer leaves the button during the press, which then doesn't click it.
+    // The fill goes with it, and the hairlines come back.
+    plus.highlight(false)
+    let unpressed = try opacities(of: capsule)
+    #expect(try visibleSegments(of: capsule).count == 3)
+
+    // A tick disables − during a press as the countdown crosses a minute, and its cell stays highlighted until the
+    // release. A disabled button isn't filled.
+    minus.highlight(true)
+    minus.isEnabled = false
+    try #require(minus.isHighlighted)
+    #expect(try opacities(of: capsule) == unpressed)
+}
+
+@MainActor @Test func onlyTheChevronIsFilledWhileItsListIsOpen() throws {
+    let header = header()
+    show(working, in: header)
+    try #require(header.view).layoutSubtreeIfNeeded()
+    let pause = try #require(button(named: "Pause Reminders", in: header))
+    let chevron = try #require(button(named: "Pause duration", in: header))
+    let plus = try #require(button(named: "Add a minute", in: header))
+    let capsule = try #require(pause.superview)
+    let countdownControls = try #require(plus.superview)
+    // The hairline is in the gap before whichever button is on the right.
+    let hairline = Int(max(pause.frame.minX, chevron.frame.minX)) - 1
+    let closed = try opacities(of: capsule)
+    let countdownControlsClosed = try opacities(of: countdownControls)
+    #expect(closed[hairline] != closed[Int(pause.frame.midX)])
+
+    // An app that reads the menu through accessibility opens the list without showing it, and highlights nothing in
+    // it, so the chevron isn't filled.
+    header.menuWillOpen(header.pauseDurations)
+    #expect(try opacities(of: capsule) == closed)
+    header.menu(header.pauseDurations, willHighlight: nil)
+    #expect(try opacities(of: capsule) == closed)
+    header.menuDidClose(header.pauseDurations)
+    // Nor is it filled for an app that kept the row's element and asks to show the list while the row isn't in a
+    // window, as once the menu has closed, or the chevron would still be filled as the menu next opens.
+    #expect(!header.accessibilityPerformShowMenu())
+    #expect(try opacities(of: capsule) == closed)
+
+    // → opens the list with its first length highlighted. The app lists the lengths. There's no pointer on the row
+    // here, as there isn't once the pointer is in the list, which is another window, so the fill is for the open list
+    // alone.
+    let length = header.pauseDurations.addItem(withTitle: "For 30 Minutes", action: nil, keyEquivalent: "")
+    header.menu(header.pauseDurations, willHighlight: length)
+    let open = try opacities(of: capsule)
+    #expect(open[Int(chevron.frame.midX)] > closed[Int(chevron.frame.midX)])
+    #expect(open[Int(pause.frame.midX)] == closed[Int(pause.frame.midX)])
+    // The hairline beside the chevron gives way to the outline, as beside a pressed button.
+    #expect(open[hairline] == open[Int(pause.frame.midX)])
+    // Pressing the chevron adds a second layer of the fill, as on any button.
+    chevron.highlight(true)
+    #expect(try opacities(of: capsule)[Int(chevron.frame.midX)] > open[Int(chevron.frame.midX)])
+    chevron.highlight(false)
+    // The chevron is the row's only highlight, also beside a pressed +.
+    plus.highlight(true)
+    #expect(try opacities(of: countdownControls) == countdownControlsClosed)
+    plus.highlight(false)
+
+    // Once the list closes, the chevron is as before.
+    header.menuDidClose(header.pauseDurations)
+    #expect(try opacities(of: capsule) == closed)
+}

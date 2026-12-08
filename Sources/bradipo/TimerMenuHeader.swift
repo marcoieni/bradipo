@@ -14,6 +14,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     private let toggle = TimerMenuButton()
     private let chevron = TimerMenuButton()
     private let split = SplitButtonGroup()
+    private let countdownControls = ButtonCapsule()
     private let removeMinute = TimerMenuButton()
     private let addMinute = TimerMenuButton()
     private let row = NSStackView(frame: NSRect(x: 0, y: 0, width: 250, height: 46))
@@ -40,6 +41,19 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     /// The list of pause or snooze lengths while it's open. It stays the item's submenu until it closes, also if a
     /// break starts or ends meanwhile.
     private var openedList: NSMenu?
+    /// Whether the list is open from the chevron, VoiceOver or the keyboard. The chevron stays highlighted until the list
+    /// closes, as a menu item does while its submenu is open, also once the pointer is in the list. AppKit keeps the row
+    /// highlighted meanwhile, so it's this, not the menu's highlight, that keeps the other buttons from being
+    /// highlighted. The list's `menu(_:willHighlight:)` tells when the keyboard opens it.
+    fileprivate private(set) var presentingChoices = false {
+        didSet { if presentingChoices != oldValue { redrawCapsules() } }
+    }
+
+    /// Draws the highlight again in both capsules, which a change to the row, unlike the pointer, doesn't ask for.
+    fileprivate func redrawCapsules() {
+        countdownControls.needsDisplay = true
+        split.needsDisplay = true
+    }
 
     init(target: AnyObject, togglePause: Selector, snooze: Selector, snoozeForLength: Selector, restart: Selector,
          addMinute addMinuteAction: Selector, removeMinute removeMinuteAction: Selector) {
@@ -93,7 +107,6 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         // −, + and restart set the countdown: a minute less or more, or back to its full length. So they share a
         // capsule, apart from the pause button, which decides whether the countdown runs. Restart comes after +, so
         // that − and + stay right beside the countdown.
-        let countdownControls = ButtonCapsule()
         countdownControls.setButtons(removeMinute, addMinute, reset)
 
         // A custom menu view can inherit the Mac's direction when only bradipo uses a right-to-left language.
@@ -134,16 +147,40 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     // so the submenu also opens with Right (Left in RTL) after the pointer has highlighted the header.
     override var submenu: NSMenu? {
         get {
-            if Thread.isMainThread, MainActor.assumeIsolated({ [split] in split.suppressesSubmenu }) { return nil }
+            // On the main thread, the item is the main actor's, though AppKit doesn't mark a menu item as sendable.
+            nonisolated(unsafe) let header = self
+            if Thread.isMainThread, MainActor.assumeIsolated({ header.suppressesSubmenu }) { return nil }
             return super.submenu
         }
         set { super.submenu = newValue }
     }
 
+    private var suppressesSubmenu: Bool {
+        guard !presentingChoices, view?.window != nil else { return false }
+        // AppKit also asks as the pointer leaves a button, which the highlight tracks.
+        switch NSApp.currentEvent?.type {
+        case .mouseMoved, .mouseEntered, .mouseExited, .leftMouseDown, .leftMouseDragged, .rightMouseDown,
+             .rightMouseDragged:
+            return true
+        default: return false
+        }
+    }
+
+    /// The app calls this as the menu highlights any of its items, or none.
     func willHighlight(_ highlighted: Bool) {
         highlightedByKeyboard = highlighted && NSApp.currentEvent?.type == .keyDown
         updateFocusRing()
-        if !highlighted { split.presentingChoices = false }
+        if !highlighted { presentingChoices = false }
+        // The button under the pointer is highlighted only while the menu highlights the row or no item, so that the
+        // keyboard can take the highlight to another item without leaving the button's behind.
+        redrawCapsules()
+    }
+
+    // As the keyboard opens the list, AppKit highlights its first item. An app that reads the menu through
+    // accessibility opens the list too, but highlights nothing, so this, unlike `menuWillOpen(_:)`, tells that the list
+    // shows.
+    func menu(_ menu: NSMenu, willHighlight item: NSMenuItem?) {
+        if item != nil { presentingChoices = true }
     }
 
     /// The focus ring shows while the keyboard has the row highlighted and there's a list to open. Return doesn't
@@ -167,7 +204,7 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     func menuDidClose(_ menu: NSMenu) {
         openedList = nil
         // A submenu opened by mouse can return keyboard focus to the header when the user presses Left.
-        split.presentingChoices = false
+        presentingChoices = false
         let event = NSApp.currentEvent?.type
         if self.menu?.highlightedItem === self, event == .keyDown || event == .keyUp { highlightedByKeyboard = true }
         // A break that started or ended while the list was open changes the list, and the focus ring with it. It
@@ -176,13 +213,17 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     }
 
     @objc private func openList(_ sender: Any?) {
-        guard view?.window != nil else { return }
         _ = accessibilityPerformShowMenu()
     }
 
     override func accessibilityPerformShowMenu() -> Bool {
-        guard Thread.isMainThread, super.submenu != nil else { return false }
-        MainActor.assumeIsolated { [split] in split.presentingChoices = true }
+        nonisolated(unsafe) let header = self
+        // An app that kept the row's element can ask once the menu has closed, which would leave the chevron
+        // highlighted at the next opening.
+        guard Thread.isMainThread, super.submenu != nil, MainActor.assumeIsolated({ header.view?.window != nil }) else {
+            return false
+        }
+        MainActor.assumeIsolated { header.presentingChoices = true }
         // AppKit selects the first choice in the same tracking session. It returns false for this
         // custom-view item even when it opens the submenu.
         _ = super.accessibilityPerformPress()
@@ -308,7 +349,8 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     }
 }
 
-/// A control with one round button, or with segments separated by hairlines.
+/// A control with one round button, or with segments separated by hairlines. The button under the pointer is
+/// highlighted, as a menu item is: at once, and without the accent color, which in Control Center means a button is on.
 private class ButtonCapsule: NSStackView {
     func setButtons(_ buttons: TimerMenuButton...) {
         alignment = .centerY
@@ -329,6 +371,12 @@ private class ButtonCapsule: NSStackView {
             // a circle.
             button.widthAnchor.constraint(equalTo: heightAnchor, constant: -2).isActive = true
             button.heightAnchor.constraint(equalTo: heightAnchor).isActive = true
+            // The capsule draws the highlight, as a button can't round it at the capsule's ends. The areas track the
+            // pointer while another app is active, as one usually is while the menu is open, and during a drag from
+            // the status item.
+            button.addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .activeAlways,
+                                                                         .inVisibleRect, .enabledDuringMouseDrag],
+                                                  owner: self))
         }
     }
 
@@ -336,15 +384,51 @@ private class ButtonCapsule: NSStackView {
         NSBezierPath(roundedRect: bounds.insetBy(dx: 1, dy: 1), xRadius: bounds.height / 2, yRadius: bounds.height / 2)
     }
 
+    /// The button a click is pressing, or else the one under the pointer while the menu highlights the row or no item.
+    /// While the list is open, there's none, as the chevron is the row's only highlight. A disabled button isn't
+    /// highlighted, also if it's disabled during the press. The capsule redraws as the pointer enters or leaves a button,
+    /// and as the menu's highlight or the list changes.
+    var highlightedButton: TimerMenuButton? {
+        let header = enclosingMenuItem as? TimerMenuHeader
+        guard header?.presentingChoices != true else { return nil }
+        let buttons = arrangedSubviews.compactMap { $0 as? TimerMenuButton }.filter { !$0.isHidden && $0.isEnabled }
+        if let pressed = buttons.first(where: \.isHighlighted) { return pressed }
+        // A click stays with its button until the release, which clicks nothing elsewhere, so while the pointer is
+        // dragged off the button, no button in the row is highlighted. AppKit doesn't highlight the row while it has no
+        // list, as it has no action of its own, but its buttons still take a click. Another item highlighted means the
+        // keyboard has taken the highlight away.
+        guard !TimerMenuButton.tracksClick, let window, let header,
+              header.menu?.highlightedItem.map({ $0 === header }) ?? true else { return nil }
+        let pointer = convert(window.mouseLocationOutsideOfEventStream, from: nil)
+        return buttons.first { $0.frame.contains(pointer) }
+    }
+
+    override func mouseEntered(with event: NSEvent) { needsDisplay = true }
+    override func mouseExited(with event: NSEvent) { needsDisplay = true }
+
     override func draw(_ dirtyRect: NSRect) {
         NSColor.quaternaryLabelColor.setFill()
         outline.fill()
-        // A hairline fills the gap left of each segment that shows, except the leftmost. The segments go by where they
-        // are, as a right-to-left layout puts the first button on the right.
+        // The highlight is another layer of the capsule's gray, or two while the button is pressed. It fills the
+        // segment out to the hairlines and to the capsule's round ends.
+        let highlighted = highlightedButton
+        if let highlighted {
+            NSGraphicsContext.saveGraphicsState()
+            outline.addClip()
+            let segment = NSRect(x: highlighted.frame.minX, y: bounds.minY, width: highlighted.frame.width,
+                                 height: bounds.height)
+            for _ in 0 ..< (highlighted.isHighlighted ? 2 : 1) { segment.fill(using: .sourceOver) }
+            NSGraphicsContext.restoreGraphicsState()
+        }
+        // A hairline fills the gap left of each segment that shows, except the leftmost, and except beside the
+        // highlighted segment, as in a segmented control. The segments go by where they are, as a right-to-left layout
+        // puts the first button on the right.
         NSColor.separatorColor.setFill()
         let starts = arrangedSubviews.filter { !$0.isHidden }.map(\.frame.minX).sorted()
         for start in starts.dropFirst() {
-            NSRect(x: start - spacing, y: bounds.midY - 7, width: spacing, height: 14).fill()
+            let hairline = NSRect(x: start - spacing, y: bounds.midY - 7, width: spacing, height: 14)
+            if let highlighted, hairline.intersects(highlighted.frame.insetBy(dx: -spacing, dy: 0)) { continue }
+            hairline.fill()
         }
         super.draw(dirtyRect)
     }
@@ -352,14 +436,10 @@ private class ButtonCapsule: NSStackView {
 
 /// The pause or snooze button and its chevron.
 private final class SplitButtonGroup: ButtonCapsule {
-    var presentingChoices = false
-    var suppressesSubmenu: Bool {
-        guard !presentingChoices, window != nil else { return false }
-        switch NSApp.currentEvent?.type {
-        case .mouseMoved, .mouseEntered, .leftMouseDown, .leftMouseDragged, .rightMouseDown, .rightMouseDragged:
-            return true
-        default: return false
-        }
+    // While the list is open, the chevron is highlighted. It comes after the pause button.
+    override var highlightedButton: TimerMenuButton? {
+        (enclosingMenuItem as? TimerMenuHeader)?.presentingChoices == true ? arrangedSubviews.last as? TimerMenuButton
+            : super.highlightedButton
     }
 
     var showsMenuFocus = false {
@@ -376,10 +456,36 @@ private final class SplitButtonGroup: ButtonCapsule {
     }
 }
 
-/// A press begun on the status item reaches a button by dragging, without sending it a mouse-down.
+/// A segment of a capsule, whose highlight the capsule draws. A press begun on the status item reaches a button by
+/// dragging, without sending it a mouse-down.
 private final class TimerMenuButton: NSButton {
+    override class var cellClass: AnyClass? {
+        get { TimerMenuButtonCell.self }
+        set {}
+    }
+
+    // A button disabled under the pointer, such as + at its limit, loses its highlight.
+    override var isEnabled: Bool {
+        didSet { if isEnabled != oldValue { superview?.needsDisplay = true } }
+    }
+
     // Each segment is clickable to its edges, regardless of the symbol's alignment insets.
     override var alignmentRectInsets: NSEdgeInsets { NSEdgeInsetsZero }
+
+    /// Whether a click is tracking one of the row's buttons, from its mouse-down to its release, which NSButton waits
+    /// for inside `mouseDown(with:)`. With one pointer, there's one such button at most. The tracking areas' events wait
+    /// until the release too.
+    private(set) static var tracksClick = false
+
+    override func mouseDown(with event: NSEvent) {
+        Self.tracksClick = true
+        defer {
+            Self.tracksClick = false
+            // The button under the pointer is highlighted again, also in the other capsule.
+            (enclosingMenuItem as? TimerMenuHeader)?.redrawCapsules()
+        }
+        super.mouseDown(with: event)
+    }
 
     override func mouseUp(with event: NSEvent) {
         guard isEnabled, bounds.contains(convert(event.locationInWindow, from: nil)) else {
@@ -389,5 +495,14 @@ private final class TimerMenuButton: NSButton {
         // NSButton tracks an ordinary click inside mouseDown. On a drag from the status item, let AppKit
         // finish the release and clear the row highlight before the chevron opens its submenu.
         perform(#selector(performClick(_:)), with: nil, afterDelay: 0, inModes: [.eventTracking, .default])
+    }
+}
+
+/// The capsule shows a button's cell highlight, which AppKit turns on as a click presses the button, off as the pointer
+/// leaves it during the press, and on again as the pointer returns. AppKit doesn't go through `isHighlighted` for it.
+private final class TimerMenuButtonCell: NSButtonCell {
+    override func highlight(_ flag: Bool, withFrame cellFrame: NSRect, in controlView: NSView) {
+        super.highlight(flag, withFrame: cellFrame, in: controlView)
+        controlView.superview?.needsDisplay = true
     }
 }
