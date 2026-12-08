@@ -61,15 +61,19 @@ final class BreakShortcutCommandTests {
         return try #require(ending.wait(seconds: 20))
     }
 
-    /// Lists the shortcuts through a stand-in for `shortcuts` that runs `commands`, on another thread, and waits until
-    /// the list has finished. The command gets `timeout` seconds, by default more than the test waits, so that a list
-    /// that doesn't finish fails the test, rather than has its command stopped into a failure that the test could take
-    /// for the one it expects.
+    /// Lists the shortcuts through a stand-in for `shortcuts` that runs `commands`, as `listToTheEnd(tool:timeout:)`
+    /// does.
+    private func listToTheEnd(_ commands: String, timeout: TimeInterval = 60) throws -> Result<[Shortcut], any Error> {
+        try listToTheEnd(tool: tool(commands), timeout: timeout)
+    }
+
+    /// Lists the shortcuts through the command at `tool`, on another thread, and waits until the list has finished. The
+    /// command gets `timeout` seconds, by default more than the test waits, so that a list that doesn't finish fails
+    /// the test, rather than has its command stopped into a failure that the test could take for the one it expects.
     ///
     /// - Returns: The shortcuts, or what the list threw.
     /// - Throws: If the list hasn't finished after 20 seconds, which fails the test.
-    private func listToTheEnd(_ commands: String, timeout: TimeInterval = 60) throws -> Result<[Shortcut], any Error> {
-        let tool = tool(commands)
+    private func listToTheEnd(tool: URL, timeout: TimeInterval = 60) throws -> Result<[Shortcut], any Error> {
         let listing = Handover<Result<[Shortcut], any Error>>()
         // On a thread of its own rather than a dispatch queue's: with the tests running side by side on a machine with
         // few processors, the queue can have no thread to spare for longer than the test waits.
@@ -288,10 +292,7 @@ final class BreakShortcutCommandTests {
         // A list whose command never started could come back empty, or wait for the command to finish. Settings then
         // can't tell which shortcuts exist, so it mustn't take the failure for an empty list. There's no command at
         // the path, which `Process` reports.
-        let missing = folder.url.appending(path: "shortcuts")
-        let listing = Handover<Result<[Shortcut], any Error>>()
-        Thread { listing.finish(Result { try BreakShortcut.list(tool: missing) }) }.start()
-        let listed = try #require(listing.wait(seconds: 20))
+        let listed = try listToTheEnd(tool: folder.url.appending(path: "shortcuts"))
         let error = #expect(throws: CocoaError.self) { try listed.get() }
         #expect(error?.code == .fileNoSuchFile)
     }
