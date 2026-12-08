@@ -81,13 +81,11 @@ final class BreakShortcutCommandTests {
         // The stand-in writes down each of its arguments on a line of its own, so that one argument can't pass for
         // two, and then what it reads, which is the shortcut's input. The identifier starts with a hyphen, as an
         // option does, which is why `--` comes before it as an argument of its own: it tells the command that no
-        // options follow. Then it prints a warning and succeeds, as a command can. What a command says is only taken
-        // for what went wrong once its exit shows that something did, so the warning mustn't make this a failure.
+        // options follow.
         let record = folder.url.appending(path: "record").path
         let failure = try runToTheEnd("""
             printf '%s\\n' "$@" > '\(record)'
             cat >> '\(record)'
-            echo 'Warning: Something worth noting' >&2
             """, identifier: "-6A3F0C1E", for: .ended(.long))
         #expect(failure == nil)
         #expect(try String(contentsOfFile: record, encoding: .utf8)
@@ -100,6 +98,16 @@ final class BreakShortcutCommandTests {
                                             tool: tool("exec sleep 60")) { _ in }
         #expect(process.isRunning)
         process.terminate()
+    }
+
+    @Test func aShortcutThatSucceedsWhileItSaysSomethingIsNoFailure() throws {
+        // A command can print a warning and still succeed. What it says counts only once its exit shows that something
+        // went wrong, so the warning mustn't make this a failure.
+        let failure = try runToTheEnd("""
+            echo 'Warning: Something worth noting' >&2
+            exit 0
+            """)
+        #expect(failure == nil)
     }
 
     @Test func aShortcutThatFailsReportsWhatTheCommandSaid() throws {
