@@ -306,7 +306,7 @@ private struct SidebarLabel: View {
         switch place.section {
         case .rhythm: "timer"
         case .workingHours: "briefcase.fill"
-        case .breakScreen: "sparkles"
+        case .breakScreen: "inset.filled.bottomthird.rectangle"
         case .sounds: "speaker.wave.2.fill"
         case .automation: "bolt.fill"
         case .meetings: "video.fill"
