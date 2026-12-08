@@ -1,12 +1,11 @@
 #!/usr/bin/env swift
 // Usage: scripts/make-icon.swift
-// Draws the app icon, Resources/bradipo.icns, from the sloth in Resources/Sloth.svg, and writes the sloth's shapes
-// as the layers of Resources/bradipo.icon. Run it after changing the drawing, then scripts/compile-icon.sh, and commit
-// the files they change. scripts/build-app.sh copies bradipo.icns and the compiled Resources/Assets.car as they are, so
-// a build doesn't run these.
+// Draws the app icon, Resources/bradipo.icns, from the sloth in Resources/Sloth.svg. Run it after changing the
+// drawing, and commit the icon with it. scripts/build-app.sh copies the icon as it is, so a build doesn't run this.
 //
-// macOS shows bradipo.icon, whose layers it can darken, tint or make clear each on its own. bradipo.icns is the
-// fallback that Xcode also gives an app with such an icon.
+// macOS shows Resources/bradipo.icon, whose layers it can darken, tint or make clear each on its own. bradipo.icns is
+// the flat fallback that Xcode also gives an app with such an icon. The layers are the shapes of Sloth.svg, so update
+// them to match, as docs/development.md describes.
 //
 // The icon is the sloth on a blue square, which it fills to the edges. macOS 27 cuts such an icon to the shape of
 // its app icons and lights the edge. Given a background with rounded corners of its own, it lifts the drawing off
@@ -103,35 +102,3 @@ do {
     fail("Can't write \(icon.path): \(error.localizedDescription)")
 }
 print("Wrote \(icon.path)")
-
-// bradipo.icon has a layer for each shape of Sloth.svg, which draws them from the back: the fur, the face, and the
-// eyes. Each layer is the icon's whole square, which Icon Composer draws 1024 points wide, with its shape where the
-// sloth is in bradipo.icns. The view box says where that is from the top left, which is where SVG measures from.
-let layers = ["Fur", "Face", "Eyes"]
-let shapes: [Substring]
-do {
-    let drawing = try String(contentsOf: slothFile, encoding: .utf8)
-    shapes = try drawing.matches(of: Regex("<path[^>]*/>")).map { drawing[$0.range] }
-} catch {
-    fail("Can't read \(slothFile.path): \(error.localizedDescription)")
-}
-guard shapes.count == layers.count else {
-    fail("\(slothFile.path) has \(shapes.count) shapes, but bradipo.icon has \(layers.count) layers")
-}
-let viewBox = [-slothFrame.minX, slothFrame.maxY - side, side, side].map { String(Int($0)) }.joined(separator: " ")
-let layerFolder = resources.appendingPathComponent("bradipo.icon/Assets")
-for (name, shape) in zip(layers, shapes) {
-    let layer = layerFolder.appendingPathComponent("\(name).svg")
-    let svg = """
-        <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="\(viewBox)">
-        \(shape)
-        </svg>
-
-        """
-    do {
-        try Data(svg.utf8).write(to: layer, options: .atomic)
-    } catch {
-        fail("Can't write \(layer.path): \(error.localizedDescription)")
-    }
-    print("Wrote \(layer.path)")
-}

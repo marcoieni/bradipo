@@ -1,8 +1,8 @@
 #!/bin/sh
 # Usage: scripts/compile-icon.sh
 # Compiles the app icon, Resources/bradipo.icon, into Resources/Assets.car, the
-# file macOS reads it from. Run it after changing the icon, in Icon Composer or
-# with scripts/make-icon.swift, and commit Assets.car with it.
+# file macOS reads it from. Run it after changing the icon, and commit
+# Assets.car with it.
 # scripts/build-app.sh copies Assets.car as it is, so a build doesn't need Xcode.
 #
 # It needs actool, which comes with Xcode and not with the Command Line Tools.
