@@ -109,10 +109,8 @@ import Testing
 }
 
 @MainActor @Test func restoreDefaultsKeepsBradipoFromAskingAgain() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     defaults.set(false, forKey: DefaultsKey.asksToLaunchAtLogin)
 
     // Restore Defaults turns Launch at login off, and someone who chose it did so in Settings, by the switch.

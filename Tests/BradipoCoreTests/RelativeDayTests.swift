@@ -2,9 +2,6 @@ import BradipoCore
 import Foundation
 import Testing
 
-/// 30 November 2026 is a Monday.
-private let mondayAfternoon = moment("2026-11-30T14:00:00+01:00")
-
 @Test func aMomentLaterTheSameDayNeedsNoDay() {
     #expect(RelativeDay(of: moment("2026-11-30T15:30:00+01:00"), from: mondayAfternoon, in: rome) == .today)
     #expect(RelativeDay(of: moment("2026-11-30T23:59:59+01:00"), from: mondayAfternoon, in: rome) == .today)
@@ -77,9 +74,6 @@ private let mondayAfternoon = moment("2026-11-30T14:00:00+01:00")
     #expect(RelativeDay(of: moment("2027-03-27T09:00:00-02:00"), from: fridayNight, in: nuuk) == .tomorrow)
     #expect(RelativeDay(of: moment("2027-03-28T09:00:00-01:00"), from: fridayNight, in: nuuk) == .weekday)
 }
-
-/// English as written in Britain, which puts the day before the month and keeps a 24-hour clock.
-private let british = Locale(identifier: "en_GB")
 
 @Test func aMomentLaterTheSameDayGoesByItsTimeAlone() {
     let when = DayAndTime(of: moment("2026-11-30T15:30:00+01:00"), from: mondayAfternoon, in: rome, locale: british)

@@ -2,12 +2,6 @@ import BradipoCore
 import Foundation
 import Testing
 
-/// 30 November 2026 is a Monday.
-private let mondayAfternoon = moment("2026-11-30T14:00:00+01:00")
-
-/// English as written in Britain, which puts the day before the month and keeps a 24-hour clock.
-private let british = Locale(identifier: "en_GB")
-
 /// The text for `timer` in Rome at `date`, in British English. `boundary` is the next working-hours boundary, which the
 /// app works out from the hours chosen in Settings.
 private func text(_ timer: BreakTimer, meeting: MeetingCause? = nil,
@@ -170,15 +164,13 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
 }
 
 @Test func anAppInFrontHoldsNothingBeforeABreakIsDue() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
-    timer.tick(at: 60, activity: .appInFront("Factorio"))
+    let timer = workInterval(during: .appInFront("Factorio"))
     #expect(text(timer).statusLine == "Until short break")
     #expect(text(timer).toolTip == "bradipo · Until short break")
 }
 
 @Test func timeAwaySaysTheMacIsAway() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
-    timer.tick(at: 60, activity: .unavailable)
+    let timer = workInterval(during: .unavailable)
     #expect(text(timer).statusLine == "Paused · Mac is away")
 }
 
@@ -269,8 +261,7 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
 }
 
 @Test func whileTheMacIsAwayTheTooltipAndVoiceOverSaySo() {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
-    timer.tick(at: 60, activity: .unavailable)
+    let timer = workInterval(during: .unavailable)
     #expect(text(timer).toolTip == "bradipo · Paused · Mac is away")
     #expect(text(timer).accessibilityLabel == "bradipo, Paused · Mac is away")
 }
@@ -433,8 +424,8 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
     #expect(text(timer).breakActionSubtitle == "Next cycle · 1 short break")
 }
 
-/// The 20-minute work interval that bradipo starts with, a minute in, with 19:00 left and nothing due yet, as the last
-/// tick found the Mac doing `activity`.
+/// The 20-minute work interval that bradipo starts with, a minute in and with nothing due yet, as the last tick found
+/// the Mac doing `activity`. That leaves 19:00, except while the Mac is away, which starts the countdown over at 20:00.
 private func workInterval(during activity: ActivityState, longBreaksEnabled: Bool = true) -> BreakTimer {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, longBreaksEnabled: longBreaksEnabled, now: 0)
     timer.tick(at: 60, activity: activity)

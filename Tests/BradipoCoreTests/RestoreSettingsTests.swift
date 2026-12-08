@@ -11,10 +11,8 @@ private extension DefaultsKey {
 }
 
 @MainActor @Test func restoringSettingsKeepsThePauseAndFallsBackToTheLaunchDefaults() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     defaults.set(123, forKey: DefaultsKey.workSeconds)
     defaults.set("", forKey: DefaultsKey.shortBreakPhrases)
     defaults.set("custom", forKey: DefaultsKey.breakStartShortcut)
@@ -45,10 +43,8 @@ private extension DefaultsKey {
 }
 
 @MainActor @Test func choosingTheOriginalValuesAgainLeavesNothingToRestore() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
 
     // Choosing the original menu item, switching a toggle back off, and removing the last app all leave saved keys.
@@ -69,10 +65,8 @@ private extension DefaultsKey {
 }
 
 @MainActor @Test func settingsThatReadAsTheirDefaultsLeaveNothingToRestore() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
 
     defaults.set(" " + WorkingHours.default.rawValue, forKey: DefaultsKey.workingHours)
     defaults.set("", forKey: DefaultsKey.breakStartSoundName)
@@ -90,10 +84,8 @@ private extension DefaultsKey {
 }
 
 @MainActor @Test func theGracePeriodAfterAMeetingIsOffUntilALengthIsChosen() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     #expect(defaults.integer(forKey: DefaultsKey.meetingGracePeriodSeconds) == 0)
 
     // Choosing a length is a change that restoring settings undoes.
@@ -112,10 +104,8 @@ private extension DefaultsKey {
 }
 
 @MainActor @Test func theGracePeriodAfterAnAppIsOffUntilALengthIsChosen() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     #expect(defaults.integer(forKey: DefaultsKey.appGracePeriodSeconds) == 0)
 
     // Choosing a length is a change that restoring settings undoes.
@@ -154,10 +144,8 @@ private extension DefaultsKey {
 }
 
 @MainActor @Test func typingBackTheOriginalPhrasesLeavesNothingSaved() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     // What the domain holds itself, without the registered defaults that reading through `defaults` falls back to.
     func saved(_ kind: BreakKind = .short) -> String? {
         defaults.persistentDomain(forName: suite)?[kind.phrasesKey] as? String
@@ -194,10 +182,8 @@ private extension DefaultsKey {
 }
 
 @MainActor @Test func restoringAListOfPhrasesForgetsItUntilAnUndoPutsItBack() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     func saved(_ kind: BreakKind = .short) -> String? {
         defaults.persistentDomain(forName: suite)?[kind.phrasesKey] as? String
     }
@@ -235,10 +221,8 @@ private extension DefaultsKey {
 }
 
 @MainActor @Test func restoringDefaultsLeavesNothingToUndo() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     // The Settings window's undo manager, which lasts as long as the app. Here each step is a group of its own.
     let undoManager = UndoManager()
     undoManager.groupsByEvent = false
@@ -318,10 +302,8 @@ private extension DefaultsKey {
 }
 
 @MainActor @Test func theBreakHistoryIsntASettingButKeepingItIs() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     #expect(defaults.bool(forKey: DefaultsKey.keepBreakHistory))
     // The stores' wall clock says the moment of the break, so that the next launch doesn't leave it out as old,
     // whatever the date the tests run on.
@@ -344,10 +326,8 @@ private extension DefaultsKey {
 }
 
 @MainActor @Test func restoringDefaultsDoesntSayItClearsSettingsWhileTheHistoryIsTheOnlySettingChanged() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     defaults.set(false, forKey: DefaultsKey.keepBreakHistory)
 
     // With every other setting at its default, there are no schedules, phrases, or automation choices to clear.
@@ -359,10 +339,8 @@ private extension DefaultsKey {
 }
 
 @MainActor @Test func restoringDefaultsSaysItClearsTheOtherSettingsAsWellAsTurningTheHistoryOnAgain() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     defaults.set(false, forKey: DefaultsKey.keepBreakHistory)
     defaults.set(25 * 60, forKey: DefaultsKey.workSeconds)
 
