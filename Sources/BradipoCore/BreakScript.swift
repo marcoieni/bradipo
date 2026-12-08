@@ -80,10 +80,18 @@ public enum BreakScript {
     /// How the script that has exited failed, or nil if it succeeded. A script that started and then failed, such as
     /// one that exits with a status other than 0, has nothing else that tells of it, as what it prints is discarded.
     private static func failure(of process: Process) -> Failure? {
-        guard process.terminationReason != .exit || process.terminationStatus != 0 else { return nil }
-        // For a script that a signal stopped, such as one that crashed, the status is the signal's number.
-        let status = process.terminationStatus
-        return Failure(errorDescription: process.terminationReason == .uncaughtSignal
-            ? "The script was stopped by signal \(status)." : "The script exited with status \(status).")
+        process.exitFailure(naming: "The script").map(Failure.init)
+    }
+}
+
+extension Process {
+    /// How the program that has exited failed, in a sentence that calls it `name`, such as "The script exited with
+    /// status 1.", or nil if it succeeded.
+    func exitFailure(naming name: String) -> String? {
+        guard terminationReason != .exit || terminationStatus != 0 else { return nil }
+        // For a program that a signal stopped, such as one that crashed, the status is the signal's number.
+        let status = terminationStatus
+        return terminationReason == .uncaughtSignal
+            ? "\(name) was stopped by signal \(status)." : "\(name) exited with status \(status)."
     }
 }
