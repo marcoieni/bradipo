@@ -424,8 +424,8 @@ private var shortBreakHeldByAnAppInFront: BreakTimer {
     #expect(text(timer).breakActionSubtitle == "Next cycle · 1 short break")
 }
 
-/// The 20-minute work interval that bradipo starts with, a minute in, with 19:00 left and nothing due yet, as the last
-/// tick found the Mac doing `activity`.
+/// The 20-minute work interval that bradipo starts with, a minute in and with nothing due yet, as the last tick found
+/// the Mac doing `activity`. That leaves 19:00, except while the Mac is away, which starts the countdown over at 20:00.
 private func workInterval(during activity: ActivityState, longBreaksEnabled: Bool = true) -> BreakTimer {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, longBreaksEnabled: longBreaksEnabled, now: 0)
     timer.tick(at: 60, activity: activity)
