@@ -275,7 +275,6 @@ private let nightShift = WorkingHours(start: 22 * 60, end: 6 * 60, days: .monday
 }
 
 @Test func aDayWithoutBlocksSaysWhenTheHoursOfTheDayBeforeEnd() {
-    let british = Locale(identifier: "en_GB")
     // Saturday, after Friday's night.
     #expect(nightShift.dayWithoutBlocksText(on: 7, locale: british) == "Until 06:00")
     // Sunday, as no block starts on Saturday to go on into it.

@@ -2,27 +2,18 @@ import BradipoCore
 import Foundation
 import Testing
 
-/// The moment the wall clock reads for a tick, unless a test says otherwise: Monday 30 November 2026 at 14:00 in Rome.
-let tickDate = moment("2026-11-30T14:00:00+01:00")
-
 /// How long the app waits after the last tick of `timer` before it ticks again, as the menu bar shows the countdown by
 /// `countdown`. The menu is closed and VoiceOver is off unless they're given. The wall clock reads `date` for the tick,
-/// and `boundary` is the next working-hours boundary, which there's none of while reminders run at all hours.
+/// 14:00 on Monday unless a test says otherwise, and `boundary` is the next working-hours boundary, which there's none
+/// of while reminders run at all hours.
 ///
 /// A time it's compared with is written `as TimeInterval` when it's a product such as `15 * 60`: `#expect` would
 /// otherwise compute it as an `Int`, which never equals the optional `TimeInterval`.
 func timeUntilNextTick(of timer: BreakTimer, countdown: MenuBarCountdown, menuIsOpen: Bool = false,
-                       voiceOverIsRunning: Bool = false, showsBreakBanner: Bool = true, at date: Date = tickDate,
+                       voiceOverIsRunning: Bool = false, showsBreakBanner: Bool = true, at date: Date = mondayAfternoon,
                        boundary: Date? = nil) -> TimeInterval? {
     timer.timeUntilNextTick(menuBarCountdown: countdown, menuIsOpen: menuIsOpen, voiceOverIsRunning: voiceOverIsRunning,
                             showsBreakBanner: showsBreakBanner, at: date, nextWorkingHoursBoundary: boundary)
-}
-
-/// The 20-minute work interval that bradipo starts with, when `seconds` of it are left.
-func workInterval(left seconds: TimeInterval) -> BreakTimer {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
-    timer.tick(at: 20 * 60 - seconds, activity: .active)
-    return timer
 }
 
 @Test func alwaysTheCountdownTicksWithEachSecondItShows() {
@@ -306,11 +297,12 @@ func workInterval(left seconds: TimeInterval) -> BreakTimer {
     }
     let timer = workInterval(left: 15 * 60)
     #expect(timer.timeUntilNextTick(menuBarCountdown: .always, menuIsOpen: false, voiceOverIsRunning: false,
-                                    at: tickDate, nextWorkingHoursBoundary: boundary()) == 1)
+                                    at: mondayAfternoon, nextWorkingHoursBoundary: boundary()) == 1)
     #expect(lookups == 0)
     // The sloth in the countdown's place does need it, to wake as the hours end.
     #expect(timer.timeUntilNextTick(menuBarCountdown: .never, menuIsOpen: false, voiceOverIsRunning: false,
-                                    at: tickDate, nextWorkingHoursBoundary: boundary()) == 5 * 60 as TimeInterval)
+                                    at: mondayAfternoon, nextWorkingHoursBoundary: boundary())
+        == 5 * 60 as TimeInterval)
     #expect(lookups == 1)
 }
 

@@ -10,15 +10,6 @@ private extension DefaultsKey {
     }
 }
 
-/// A set of defaults of its own, as on a Mac that bradipo has never run on, with the settings' defaults registered as
-/// at launch, and the name of its domain, which the test removes once it's done.
-@MainActor func registeredDefaults() throws -> (defaults: UserDefaults, suite: String) {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
-    return (defaults, suite)
-}
-
 @MainActor @Test func restoringSettingsKeepsThePauseAndFallsBackToTheLaunchDefaults() throws {
     let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }

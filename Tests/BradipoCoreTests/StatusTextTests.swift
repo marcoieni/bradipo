@@ -2,12 +2,6 @@ import BradipoCore
 import Foundation
 import Testing
 
-/// 30 November 2026 is a Monday.
-let mondayAfternoon = moment("2026-11-30T14:00:00+01:00")
-
-/// English as written in Britain, which puts the day before the month and keeps a 24-hour clock.
-let british = Locale(identifier: "en_GB")
-
 /// The text for `timer` in Rome at `date`, in British English. `boundary` is the next working-hours boundary, which the
 /// app works out from the hours chosen in Settings.
 private func text(_ timer: BreakTimer, meeting: MeetingCause? = nil,
