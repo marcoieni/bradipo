@@ -25,3 +25,48 @@ func workInterval(left seconds: TimeInterval) -> BreakTimer {
     DefaultsKey.registerSettings(in: defaults, domain: suite)
     return (defaults, suite)
 }
+
+/// What another thread hands a test, which waits for it with a deadline. A time limit can't stop a thread that's stuck
+/// in a read or a wait, so a test that waited without one for a command that never finishes would hold up the run
+/// rather than fail.
+final class Handover<Value: Sendable>: @unchecked Sendable {
+    private let done = DispatchSemaphore(value: 0)
+    /// Set once, before `done` signals, and read only after it has.
+    private var value: Value?
+
+    func finish(_ value: Value) {
+        self.value = value
+        done.signal()
+    }
+
+    /// The value, or nil if it didn't come in time. A value that's optional itself, such as no failure, comes back
+    /// wrapped, so it isn't taken for one that didn't come.
+    func wait(seconds: Double) -> Value? {
+        done.wait(timeout: .now() + seconds) == .success ? value : nil
+    }
+}
+
+/// A folder of its own in the temporary directory, for the files that a test writes, which goes with them once
+/// nothing holds it.
+final class TemporaryFolder {
+    let url = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+
+    init() throws {
+        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+    }
+
+    deinit { try? FileManager.default.removeItem(at: url) }
+
+    /// A new file in the folder that holds `text`, which is executable unless it's told not to be.
+    func file(_ name: String, _ text: String, executable: Bool = true) -> URL {
+        let file = url.appending(path: name)
+        #expect(FileManager.default.createFile(atPath: file.path, contents: Data(text.utf8),
+                                               attributes: [.posixPermissions: executable ? 0o755 : 0o644]))
+        return file
+    }
+
+    /// A new shell script in the folder that runs `commands`.
+    func script(_ name: String, running commands: String) -> URL {
+        file(name, "#!/bin/sh\n\(commands)\n")
+    }
+}

@@ -31,25 +31,6 @@ private typealias Shortcut = BreakShortcut.Shortcut
     #expect(BreakShortcut.shortcuts(listedIn: "Pause Music\n").isEmpty)
 }
 
-/// What another thread hands a test, which waits for it with a deadline. A time limit can't stop a thread that's stuck
-/// in a read or a wait, so a test that waited without one for a command that never finishes would hold up the run
-/// rather than fail.
-private final class Handover<Value: Sendable>: @unchecked Sendable {
-    private let done = DispatchSemaphore(value: 0)
-    /// Set once, before `done` signals, and read only after it has.
-    private var value: Value?
-
-    func finish(_ value: Value) {
-        self.value = value
-        done.signal()
-    }
-
-    /// The value, or nil if it didn't come in time.
-    func wait(seconds: Double) -> Value? {
-        done.wait(timeout: .now() + seconds) == .success ? value : nil
-    }
-}
-
 /// How many files this process has open, which `/dev/fd` lists.
 private func openFiles() throws -> Int {
     try FileManager.default.contentsOfDirectory(atPath: "/dev/fd").count
@@ -58,21 +39,15 @@ private func openFiles() throws -> Int {
 /// Runs `BreakShortcut` against a stand-in for the `shortcuts` command: a shell script that each test writes.
 @Suite(.timeLimit(.minutes(1)))
 final class BreakShortcutCommandTests {
-    private let files = FileManager.default
-    private let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+    private let folder: TemporaryFolder
 
     init() throws {
-        try files.createDirectory(at: folder, withIntermediateDirectories: true)
+        folder = try TemporaryFolder()
     }
-
-    deinit { try? files.removeItem(at: folder) }
 
     /// A stand-in for `shortcuts` that runs `commands`.
     private func tool(_ commands: String) -> URL {
-        let tool = folder.appending(path: "shortcuts")
-        #expect(files.createFile(atPath: tool.path, contents: Data("#!/bin/sh\n\(commands)\n".utf8),
-                                 attributes: [.posixPermissions: 0o755]))
-        return tool
+        folder.script("shortcuts", running: commands)
     }
 
     /// Runs a shortcut through a stand-in for `shortcuts` that runs `commands`, and waits until it has finished.
@@ -107,7 +82,7 @@ final class BreakShortcutCommandTests {
         // two, and then what it reads, which is the shortcut's input. The identifier starts with a hyphen, as an
         // option does, which is why `--` comes before it as an argument of its own: it tells the command that no
         // options follow.
-        let record = folder.appending(path: "record").path
+        let record = folder.url.appending(path: "record").path
         let failure = try runToTheEnd("""
             printf '%s\\n' "$@" > '\(record)'
             cat >> '\(record)'
@@ -234,7 +209,7 @@ final class BreakShortcutCommandTests {
         // seconds. The stand-in starts such a program and then waits to be killed, as one that never answers would.
         // It's killed at the deadline, so its own wait never ends the list. Before it waits, it writes down its own
         // process identifier, which `exec` keeps, and then the program's, so that the test can look for each.
-        let record = folder.appending(path: "record").path
+        let record = folder.url.appending(path: "record").path
         let started = ContinuousClock.now
         let listed = try listToTheEnd("""
             sleep 5 &
@@ -268,7 +243,7 @@ final class BreakShortcutCommandTests {
         await #expect(processExitsWith: .success) {
             let fixture = try BreakShortcutCommandTests()
             _ = try BreakShortcut.list(tool: fixture.tool("exit 0"))
-            let record = fixture.folder.appending(path: "descendants")
+            let record = fixture.folder.url.appending(path: "descendants")
             let tool = fixture.tool("""
                 sleep 30 &
                 echo $! >> '\(record.path)'
@@ -303,7 +278,7 @@ final class BreakShortcutCommandTests {
         // A list whose command never started could come back empty, or wait for the command to finish. Settings then
         // can't tell which shortcuts exist, so it mustn't take the failure for an empty list. There's no command at
         // the path, which `Process` reports.
-        let missing = folder.appending(path: "shortcuts")
+        let missing = folder.url.appending(path: "shortcuts")
         let listing = Handover<Result<[Shortcut], any Error>>()
         Thread { listing.finish(Result { try BreakShortcut.list(tool: missing) }) }.start()
         let listed = try #require(listing.wait(seconds: 20))

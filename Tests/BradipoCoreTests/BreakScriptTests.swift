@@ -8,27 +8,21 @@ private struct Weak<Object: AnyObject> {
 }
 
 final class BreakScriptTests {
-    private let files = FileManager.default
-    private let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+    private let folder: TemporaryFolder
 
     init() throws {
-        try files.createDirectory(at: folder, withIntermediateDirectories: true)
+        folder = try TemporaryFolder()
     }
-
-    deinit { try? files.removeItem(at: folder) }
 
     /// The path of a new file in the folder, which is executable unless it's told not to be.
     private func file(_ name: String, _ text: String, executable: Bool = true) -> String {
-        let path = folder.appending(path: name).path
-        #expect(files.createFile(atPath: path, contents: Data(text.utf8),
-                                 attributes: [.posixPermissions: executable ? 0o755 : 0o644]))
-        return path
+        folder.file(name, text, executable: executable).path
     }
 
     /// What a shell script that runs for `event` prints with `command`, read once the script has finished.
     private func output(of command: String, for event: BreakEvent) throws -> String {
-        let output = folder.appending(path: "output").path
-        let script = file("script", "#!/bin/sh\n\(command) > '\(output)'\n")
+        let output = folder.url.appending(path: "output").path
+        let script = folder.script("script", running: "\(command) > '\(output)'").path
         try BreakScript.run(atPath: script, for: event).waitUntilExit()
         return try String(contentsOfFile: output, encoding: .utf8)
     }
@@ -38,15 +32,11 @@ final class BreakScriptTests {
     /// - Returns: The failure, or nil if the script succeeded.
     /// - Throws: If the script hasn't finished after 20 seconds, which fails the test.
     private func failure(of commands: String) throws -> BreakScript.Failure? {
-        let finished = DispatchSemaphore(value: 0)
-        // Written on another thread before `finished` signals, and read only after it has.
-        nonisolated(unsafe) var failure: BreakScript.Failure?
-        try BreakScript.run(atPath: file("script", "#!/bin/sh\n\(commands)\n"), for: .started(.short)) {
-            failure = $0
-            finished.signal()
+        let ending = Handover<BreakScript.Failure?>()
+        try BreakScript.run(atPath: folder.script("script", running: commands).path, for: .started(.short)) {
+            ending.finish($0)
         }
-        try #require(finished.wait(timeout: .now() + 20) == .success)
-        return failure
+        return try #require(ending.wait(seconds: 20))
     }
 
     @Test func aScriptThatSucceedsIsNoFailure() throws {
@@ -85,7 +75,8 @@ final class BreakScriptTests {
 
     @Test func runningAScriptDoesNotWaitForIt() throws {
         // The script would take a minute, so it can only still be running if the call came back without waiting.
-        let process = try BreakScript.run(atPath: file("script", "#!/bin/sh\nexec sleep 60\n"), for: .started(.short))
+        let process = try BreakScript.run(atPath: folder.script("script", running: "exec sleep 60").path,
+                                          for: .started(.short))
         #expect(process.isRunning)
         process.terminate()
     }
@@ -127,7 +118,7 @@ final class BreakScriptTests {
     }
 
     @Test func aFileThatIsMissingOrNotExecutableIsAProblem() {
-        #expect(BreakScript.problem(atPath: folder.appending(path: "missing").path) == .missing)
+        #expect(BreakScript.problem(atPath: folder.url.appending(path: "missing").path) == .missing)
         #expect(BreakScript.problem(atPath: file("plain", "#!/bin/sh\n", executable: false)) == .notExecutable)
         #expect(BreakScript.problem(atPath: file("script", "#!/bin/sh\n")) == nil)
     }
@@ -136,7 +127,7 @@ final class BreakScriptTests {
         // `Process` says of both files that they don't exist, which would send someone looking for a file that's
         // there.
         #expect(throws: BreakScript.Problem.missing) {
-            try BreakScript.run(atPath: folder.appending(path: "missing").path, for: .started(.short))
+            try BreakScript.run(atPath: folder.url.appending(path: "missing").path, for: .started(.short))
         }
         #expect(throws: BreakScript.Problem.notExecutable) {
             try BreakScript.run(atPath: file("plain", "#!/bin/sh\n", executable: false), for: .started(.short))
@@ -155,6 +146,6 @@ final class BreakScriptTests {
         // Settings doesn't let a folder or an app be chosen, so only a path that's saved by hand names one. Nothing
         // looks for one before it runs, as the file manager counts a folder that can be opened as executable. The
         // launch has to fail with an error, which the app logs.
-        #expect(throws: (any Error).self) { try BreakScript.run(atPath: folder.path, for: .started(.short)) }
+        #expect(throws: (any Error).self) { try BreakScript.run(atPath: folder.url.path, for: .started(.short)) }
     }
 }
