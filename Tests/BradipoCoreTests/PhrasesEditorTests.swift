@@ -107,8 +107,8 @@ private struct Fixture: View {
     try #require(eventually { keyboard(in: window) === next || atStop() },
                  "The keyboard went to \(String(describing: keyboard(in: window)))")
     guard atStop() else { return }
-    // A second Tab leaves the keyboard on the link in this window, which never becomes key, so the test takes the
-    // window's next step itself, the one Tab asks the window for.
+    // In the test window, a second Tab from the link leaves the keyboard there, so the test takes the window's next
+    // step itself, the one Tab asks the window for.
     if backward { window.selectPreviousKeyView(nil) } else { window.selectNextKeyView(nil) }
     try #require(eventually { keyboard(in: window) === next },
                  "The keyboard went on to \(String(describing: keyboard(in: window)))")
