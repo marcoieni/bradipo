@@ -46,17 +46,17 @@ jobs:
       - run: ./scripts/verify-archive.sh 0.0.0
       # The README's Terminal command only avoids the Gatekeeper block if curl's
       # downloads aren't quarantined, and must leave the installed app in place
-      # when the download is bad.
+      # when the download is bad or the app can't be replaced.
       - name: Install from the archive
         run: |
           # Mirrors the Terminal command in README.md.
           install_from() {
             curl -fL "$1" -o "$TMPDIR/bradipo.tar.gz" &&
-              rm -rf "$TMPDIR/bradipo.app" &&
+              rm -rf "$TMPDIR/bradipo.app" "$TMPDIR/bradipo-old.app" &&
               tar -xzf "$TMPDIR/bradipo.tar.gz" -C "$TMPDIR" &&
               codesign --verify --strict "$TMPDIR/bradipo.app" &&
               test -x "$TMPDIR/bradipo.app/Contents/MacOS/bradipo" &&
-              rm -rf /Applications/bradipo.app &&
+              { test ! -e /Applications/bradipo.app || mv /Applications/bradipo.app "$TMPDIR/bradipo-old.app"; } &&
               mv "$TMPDIR/bradipo.app" /Applications
           }
           install_from "file://$PWD/.build/bradipo.tar.gz"
@@ -64,6 +64,9 @@ jobs:
             echo "::error::The installed app is quarantined"
             exit 1
           fi
+          # An update moves the installed app aside before moving the new one in.
+          install_from "file://$PWD/.build/bradipo.tar.gz"
+          codesign --verify --strict /Applications/bradipo.app
 
           size=$(wc -c < .build/bradipo.tar.gz)
           head -c $((size / 2)) .build/bradipo.tar.gz > "$RUNNER_TEMP/truncated.tar.gz"
@@ -89,3 +92,17 @@ jobs:
             cmp "$RUNNER_TEMP/$archive.tar.gz" "$TMPDIR/bradipo.tar.gz"
             codesign --verify --strict /Applications/bradipo.app
           done
+
+          # Someone who owns the app but can't change /Applications, such as a former
+          # administrator, must keep the app when the command can't replace it.
+          mode=$(stat -f %Lp /Applications)
+          sudo chmod a-w /Applications
+          test ! -w /Applications
+          if install_from "file://$PWD/.build/bradipo.tar.gz"; then
+            echo "::error::The Terminal command replaced the app in a read-only /Applications"
+            exit 1
+          fi
+          sudo chmod "$mode" /Applications
+          # If the command stopped before it got to the installed app, the run would test nothing.
+          test -d "$TMPDIR/bradipo.app"
+          codesign --verify --strict /Applications/bradipo.app
