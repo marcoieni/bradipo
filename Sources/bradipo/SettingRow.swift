@@ -824,7 +824,7 @@ struct DurationPicker: View {
             // A row's title and the space around the rows don't take the keyboard, so a click there would
             // leave the fields editing. A click on the units, between the fields or on this pop-up keeps editing.
             .background {
-                if isEditing { ClickOutside(perform: commit).accessibilityHidden(true) }
+                if isEditing { ClickOutside { commit() }.accessibilityHidden(true) }
             }
         } label: {
             RowLabel(setting, detail: problem ?? shownNote.map {
@@ -837,11 +837,16 @@ struct DurationPicker: View {
         }
         // The click watcher saves before a click on another section swaps the form. This saves an edit that's
         // still open if the row goes away some other way.
-        .onDisappear(perform: commit)
-        // This saves it as bradipo quits, however it quits: from its menu, with Command-Q in Settings, to relaunch
-        // after an update, or as the Mac logs out. AppKit closes Settings as bradipo quits, but the keyboard leaving
-        // the fields then only asks SwiftUI to save in a later update, which never comes.
-        .onReceive(appQuits) { _ in commit() }
+        .onDisappear { commit() }
+        // This saves it as bradipo quits, however it quits: from its menu, with Command-Q in Settings, or with an
+        // AppleScript quit. AppKit closes Settings as bradipo quits, but the keyboard leaving the fields then only
+        // asks SwiftUI to save in a later update, which never comes. The edit ends first, so that digits an input
+        // method is still composing go into the field. The length isn't applied: applying it ticks the timer, which
+        // could start a break that's due, and run its script, just as bradipo goes.
+        .onReceive(appQuits) { _ in
+            NSApp.windows.first { $0 is SettingsWindow }?.makeFirstResponder(nil)
+            commit(applying: false)
+        }
     }
 
     /// A grouped form draws a text field without a border, which wouldn't look like it takes typing.
@@ -893,18 +898,18 @@ struct DurationPicker: View {
     /// Saves what the fields ask for and puts them away. Leaving them with text that isn't a length keeps the saved
     /// one, as Esc does, instead of holding the fields open as Return does: they can't stay once the row goes away or
     /// another section shows, and holding them after a click elsewhere would trap the keyboard.
-    private func commit() {
+    private func commit(applying: Bool = true) {
         guard isEditing else { return }
         isEditing = false
-        save(draft.duration ?? seconds)
+        save(draft.duration ?? seconds, applying: applying)
     }
 
-    private func save(_ value: Int) {
+    private func save(_ value: Int, applying: Bool = true) {
         // Leaving the fields without changing the length, or choosing the preset that's saved,
         // shouldn't touch the timer.
         guard value != seconds else { return }
         saved = value
-        apply()
+        if applying { apply() }
     }
 }
 
