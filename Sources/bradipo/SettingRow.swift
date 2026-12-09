@@ -422,6 +422,9 @@ private struct DimmedWhenDisabled: ViewModifier {
 /// Fires when the person comes back to a window, having perhaps changed what a row shows from outside it.
 @MainActor private let windowFocus = NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)
 
+/// Fires as bradipo quits, before AppKit closes its windows, while a row can still save what it shows.
+@MainActor private let appQuits = NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)
+
 private enum About {
     static let repository = URL(string: "https://github.com/marcoieni/bradipo")!
     static let commit = Bundle.main.object(forInfoDictionaryKey: "BradipoGitCommit") as? String
@@ -732,7 +735,7 @@ private final class ShortcutLibrary {
 
 /// A pop-up of preset lengths, with fields beside it to type any other length. A length that can be off has an Off
 /// item first, which saves 0.
-private struct DurationPicker: View {
+struct DurationPicker: View {
     /// Stands for the Custom item, since no length is negative.
     private static let custom = -1
     let setting: Setting
@@ -769,14 +772,21 @@ private struct DurationPicker: View {
 
     private enum Field { case minutes, seconds }
 
+    /// `editing` shows the fields from the start, with that text in them, as if Custom had been chosen. Only tests pass
+    /// it: they can't choose Custom, because the pop-up's menu stops the main run loop as it closes, which ends the
+    /// test run.
     init(setting: Setting, key: String, presets: [Int], canBeOff: Bool = false, note: String? = nil,
-         apply: @escaping () -> Void) {
+         editing: DurationDraft? = nil, apply: @escaping () -> Void) {
         self.setting = setting
         self.presets = presets
         self.canBeOff = canBeOff
         self.note = note
         self.apply = apply
         _saved = AppStorage(wrappedValue: 0, key)
+        if let editing {
+            _isEditing = ViewState(initialValue: true)
+            _draft = ViewState(initialValue: editing)
+        }
     }
 
     var body: some View {
@@ -828,6 +838,10 @@ private struct DurationPicker: View {
         // The click watcher saves before a click on another section swaps the form. This saves an edit that's
         // still open if the row goes away some other way.
         .onDisappear(perform: commit)
+        // This saves it as bradipo quits, however it quits: from its menu, with Command-Q in Settings, to relaunch
+        // after an update, or as the Mac logs out. AppKit closes Settings as bradipo quits, but the keyboard leaving
+        // the fields then only asks SwiftUI to save in a later update, which never comes.
+        .onReceive(appQuits) { _ in commit() }
     }
 
     /// A grouped form draws a text field without a border, which wouldn't look like it takes typing.

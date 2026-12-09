@@ -407,22 +407,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(withTitle: String(bradipo: "Settings…"), action: #selector(showSettings), keyEquivalent: ",")
             .target = self
         menu.addItem(.separator())
-        menu.addItem(withTitle: String(bradipo: "Quit bradipo"), action: #selector(quitFromMenu(_:)),
-                     keyEquivalent: "q").target = self
-    }
-
-    /// Quits as Command-Q in Settings does while Settings is on screen, so that a custom length still being typed there
-    /// is saved first. A closed Settings already saved its fields as it closed. The window is looked for among the
-    /// app's windows, rather than through `settings`, which would create it.
-    ///
-    /// The name differs from `SettingsWindow.quit(_:)` because Command-Q sends that up the responder chain, which ends
-    /// at the app delegate: with no window in front, the shortcut is meant for another app, as that method explains.
-    @objc private func quitFromMenu(_ sender: Any?) {
-        if let shown = NSApp.windows.lazy.compactMap({ $0 as? SettingsWindow }).first(where: \.isVisible) {
-            shown.quit(sender)
-        } else {
-            NSApp.terminate(sender)
-        }
+        let quit = menu.addItem(withTitle: String(bradipo: "Quit bradipo"),
+                                action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        quit.target = NSApp
     }
 
     func menu(_ menu: NSMenu, willHighlight item: NSMenuItem?) {
