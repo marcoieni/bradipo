@@ -55,7 +55,7 @@ curl -fL https://github.com/marcoieni/bradipo/releases/latest/download/bradipo.t
   mv "$TMPDIR/bradipo.app" /Applications
 ```
 
-The command needs permission to change `/Applications`, so if bradipo isn't there afterwards, ask an administrator or use the [disk image](#install-from-the-disk-image).
+Without permission to change `/Applications`, the command stops without a message and leaves any installed bradipo as it was. Ask an administrator to run it.
 
 To update, choose **Check for Updates…** in **Settings > General**, or quit bradipo and run the command again.
 
