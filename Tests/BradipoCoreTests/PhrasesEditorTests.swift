@@ -95,20 +95,23 @@ private struct Fixture: View {
 
 /// Presses Tab, or Shift-Tab, and fails unless that moves the keyboard to `next`. With keyboard navigation on in System
 /// Settings, Tab also stops at the buttons and links on the way, which take no typing, such as the row's link to the
-/// long breaks' switch. Only once the keyboard is at one of those is the key pressed again, so a press that leaves the
-/// keyboard where it was, or puts it anywhere else, fails.
+/// long breaks' switch. From one of those, the keyboard has to go on to `next`, so a press that leaves the keyboard
+/// where it was, or puts it anywhere else, fails.
 @MainActor private func pressTab(backward: Bool = false, to next: NSResponder, in window: NSWindow) throws {
     // The fixture's buttons are the row's. Its Restore Default button stays greyed out, which Tab passes over, as it
     // reads `UserDefaults.standard`, where the tests save no phrases.
-    var stops = subviews(of: window.contentView ?? NSView()).filter { ($0 as? NSButton)?.isEnabled == true }
-    while true {
-        // Shift-Tab arrives as a backtab.
-        try press(backward ? "\u{19}" : "\t", keyCode: 48, modifiers: backward ? .shift : [], in: window)
-        let reached = { keyboard(in: window) === next || stops.contains { $0 === keyboard(in: window) } }
-        try #require(eventually(reached), "The keyboard went to \(String(describing: keyboard(in: window)))")
-        guard let stop = stops.firstIndex(where: { $0 === keyboard(in: window) }) else { return }
-        stops.remove(at: stop)
-    }
+    let stops = subviews(of: window.contentView ?? NSView()).filter { ($0 as? NSButton)?.isEnabled == true }
+    let atStop = { stops.contains { $0 === keyboard(in: window) } }
+    // Shift-Tab arrives as a backtab.
+    try press(backward ? "\u{19}" : "\t", keyCode: 48, modifiers: backward ? .shift : [], in: window)
+    try #require(eventually { keyboard(in: window) === next || atStop() },
+                 "The keyboard went to \(String(describing: keyboard(in: window)))")
+    guard atStop() else { return }
+    // A second Tab leaves the keyboard on the link in this window, which never becomes key, so the test takes the
+    // window's next step itself, the one Tab asks the window for.
+    if backward { window.selectPreviousKeyView(nil) } else { window.selectNextKeyView(nil) }
+    try #require(eventually { keyboard(in: window) === next },
+                 "The keyboard went on to \(String(describing: keyboard(in: window)))")
 }
 
 @MainActor @Test func tabAndShiftTabGoIntoAPhraseListThatIsntGreyedOut() throws {
