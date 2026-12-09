@@ -151,12 +151,27 @@ enum DefaultsKey {
         }.keys)
     }
 
+    /// The settings that the alert's first sentence names: "Your custom schedules, break phrases, and automation
+    /// choices will be cleared." Any other change, such as the accent color or a banner dragged elsewhere, leaves the
+    /// sentence out, as it would warn about choices that were never made. The alert's title still says that every
+    /// setting is restored.
+    private static let settingsInRestoreMessage: Set<String> = [
+        // The schedules: the lengths and times that decide when breaks come and how long they last. Turning long
+        // breaks off changes the cycle as much as their count does, and a grace period is the length of the wait
+        // before a held break starts. Whether meetings or apps hold breaks at all is a condition rather than a time.
+        workSeconds, breakSeconds, longBreaksEnabled, longBreakSeconds, shortBreaksBeforeLongBreak, snoozeSeconds,
+        workingHoursOnly, workingHours, meetingGracePeriodSeconds, appGracePeriodSeconds,
+        shortBreakPhrases, longBreakPhrases,
+        // The automation choices: what Automation runs. A cached shortcut name never counts as a change of its own.
+        breakStartScript, breakEndScript, breakStartShortcut, breakEndShortcut,
+    ]
+
     /// What Restore Defaults says it does, given the `changedKeys` that `customSettings` lists and whether bradipo
-    /// `launchesAtLogin`. Turning the history on again clears none of the choices that the alert's first sentence
-    /// names, so the history's switch has a sentence of its own.
+    /// `launchesAtLogin`. Each sentence shows only while what it names changed, and the history's switch has a
+    /// sentence of its own.
     static func restoreDefaultsMessage(changedKeys: Set<String>, launchesAtLogin: Bool,
                                        in locale: Locale = .interface) -> String {
-        Setting.restoreDefaultsMessage(clearsSettings: changedKeys.contains { $0 != keepBreakHistory },
+        Setting.restoreDefaultsMessage(clearsSettings: !changedKeys.isDisjoint(with: settingsInRestoreMessage),
                                        turnsOnHistory: changedKeys.contains(keepBreakHistory),
                                        turnsOffLaunchAtLogin: launchesAtLogin, in: locale)
     }

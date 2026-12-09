@@ -349,3 +349,54 @@ private extension DefaultsKey {
                                                      in: Locale(identifier: "en"))
     #expect(message == "Your custom schedules, break phrases, and automation choices will be cleared.\nThe history will be turned on again.")
 }
+
+@MainActor @Test func restoringDefaultsAfterOnlyANewAccentColorWarnsAboutNothingElse() throws {
+    let (defaults, suite) = try registeredDefaults()
+    defer { defaults.removePersistentDomain(forName: suite) }
+    defaults.set(0xE0A050, forKey: DefaultsKey.accentColor)
+
+    // The color enables the button, but it's no schedule, phrase, or automation choice, so the title stands alone.
+    let changed = DefaultsKey.customSettings(in: defaults, domain: suite)
+    #expect(changed == [DefaultsKey.accentColor])
+    #expect(DefaultsKey.restoreDefaultsMessage(changedKeys: changed, launchesAtLogin: false,
+                                               in: Locale(identifier: "en")) == "")
+}
+
+@MainActor @Test func restoringDefaultsAfterOnlyMovingTheBannerSaysOnlyThatLaunchAtLoginTurnsOff() throws {
+    let (defaults, suite) = try registeredDefaults()
+    defer { defaults.removePersistentDomain(forName: suite) }
+    // What dragging the banner on a display saves.
+    defaults.set([0.2, 0.2, 1, 1], forKey: BreakCardPlacement.keyPrefix + "built-in")
+
+    // The placement enables the button and restoring resets it, but the alert doesn't call it a schedule, a phrase,
+    // or an automation choice. Launch at login keeps its own line.
+    let changed = DefaultsKey.customSettings(in: defaults, domain: suite)
+    #expect(changed == [BreakCardPlacement.keyPrefix + "built-in"])
+    #expect(DefaultsKey.restoreDefaultsMessage(changedKeys: changed, launchesAtLogin: true,
+                                               in: Locale(identifier: "en")) == "Launch at login will be turned off.")
+}
+
+@MainActor @Test func restoringDefaultsSaysItClearsBreakPhrasesTyped() throws {
+    let (defaults, suite) = try registeredDefaults()
+    defer { defaults.removePersistentDomain(forName: suite) }
+    defaults.set("Look out of the window", forKey: DefaultsKey.shortBreakPhrases)
+
+    let changed = DefaultsKey.customSettings(in: defaults, domain: suite)
+    #expect(DefaultsKey.restoreDefaultsMessage(changedKeys: changed, launchesAtLogin: false,
+                                               in: Locale(identifier: "en"))
+        == "Your custom schedules, break phrases, and automation choices will be cleared.")
+}
+
+@MainActor @Test func restoringDefaultsStillSaysItClearsAScriptChosenAlongsideOtherChanges() throws {
+    let (defaults, suite) = try registeredDefaults()
+    defer { defaults.removePersistentDomain(forName: suite) }
+    defaults.set(0xE0A050, forKey: DefaultsKey.accentColor)
+    defaults.set([0.2, 0.2, 1, 1], forKey: BreakCardPlacement.keyPrefix + "built-in")
+    defaults.set("/usr/local/bin/break-started", forKey: DefaultsKey.breakStartScript)
+
+    // Changes the sentence doesn't name don't hide it while one it does name is there too.
+    let changed = DefaultsKey.customSettings(in: defaults, domain: suite)
+    #expect(DefaultsKey.restoreDefaultsMessage(changedKeys: changed, launchesAtLogin: false,
+                                               in: Locale(identifier: "en"))
+        == "Your custom schedules, break phrases, and automation choices will be cleared.")
+}
