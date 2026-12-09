@@ -23,9 +23,6 @@ jobs:
         with:
           persist-credentials: false
       - run: swift test
-      # A tag can be on a commit that CI didn't check, so ship the icon compiled
-      # here, not the committed one.
-      - run: rm -f Resources/Assets.car && ./scripts/compile-icon.sh
       - run: ./scripts/build-app.sh "${GITHUB_REF_NAME#v}"
       # The app ships without symbols, so crash reports need this build's dSYM
       # to name functions. Keep it with the run rather than on the release,

@@ -44,14 +44,18 @@ check_app() {
     # must never change.
     check_key CFBundleIdentifier identifier com.marcoieni.bradipo
     check_strings
-    # macOS shows the layered icon that CFBundleIconName names from the icon
-    # stack of that name in Assets.car, and the flat bradipo.icns without it.
-    # Flat images of the icon have the name too, so look for the stack.
-    icon_name=$(plutil -extract CFBundleIconName raw -o - "$app/Contents/Info.plist" 2>/dev/null) || icon_name=
-    if [ -z "$icon_name" ] || ! assetutil --info "$app/Contents/Resources/Assets.car" |
-        jq -e --arg name "$icon_name" 'any(.[]; .Name == $name and .AssetType == "IconImageStack")' >/dev/null; then
-        echo "The app in $payload doesn't have the layered icon that CFBundleIconName names, ${icon_name:-(none)}, in Assets.car" >&2
-        exit 1
+    # build-app.sh compiles the layered icon only with Xcode, so a local build
+    # without it has no Assets.car and shows the flat bradipo.icns. Actions
+    # builds with Xcode, so there the app must have the layered icon that
+    # CFBundleIconName names: the icon stack of that name in Assets.car. Flat
+    # images of the icon have the name too.
+    if [ -n "${GITHUB_ACTIONS-}" ]; then
+        icon_name=$(plutil -extract CFBundleIconName raw -o - "$app/Contents/Info.plist" 2>/dev/null) || icon_name=
+        if [ -z "$icon_name" ] || ! assetutil --info "$app/Contents/Resources/Assets.car" |
+            jq -e --arg name "$icon_name" 'any(.[]; .Name == $name and .AssetType == "IconImageStack")' >/dev/null; then
+            echo "The app in $payload doesn't have the layered icon that CFBundleIconName names, ${icon_name:-(none)}, in Assets.car" >&2
+            exit 1
+        fi
     fi
 }
 
