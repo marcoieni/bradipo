@@ -13,7 +13,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                                                     snoozeForLength: #selector(snoozeBreakForLength(_:)),
                                                     restart: #selector(restartTimer), addMinute: #selector(addMinute),
                                                     removeMinute: #selector(removeMinute))
-    private let takeBreak = NSMenuItem()
+    private lazy var breakActions = BreakActionItems(target: self, take: #selector(startBreak(_:)),
+                                                     stop: #selector(endBreak))
     private let takeLongBreak = NSMenuItem(title: "", action: #selector(startBreak(_:)), keyEquivalent: "")
     private lazy var settings = SettingsWindow(host: SettingsHost(
         overlay: overlay, login: login, updater: Updater(),
@@ -395,8 +396,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         pauseDurations.addItem(withTitle: String(bradipo: "Until…"), action: #selector(choosePauseEnd),
                                keyEquivalent: "").target = self
         menu.addItem(.separator())
-        takeBreak.target = self
-        menu.addItem(takeBreak)
+        breakActions.add(to: menu)
         // A meeting or an app in front that keeps a break from starting by hand greys out this item as well as the
         // break action right above it, which already says what that is, so this one has nothing under its title: the
         // menu says it once.
@@ -550,9 +550,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if isOpeningOrTrackingMenu {
             timerHeader.update(timer: clock, text: text, dimmed: symbol != nil)
         }
-        takeBreak.setTitle(text.breakActionTitle, subtitle: text.breakActionSubtitle)
-        takeBreak.action = resting ? #selector(endBreak) : #selector(startBreak(_:))
-        takeBreak.isEnabled = resting || clock.canStartBreak
+        breakActions.update(timer: clock, text: text)
         // It's there while a short break is next, to take the long break ahead of the cycle's schedule. While the long
         // break is next, the break action already offers it.
         takeLongBreak.isHidden = resting || !clock.longBreaksEnabled || clock.breakKind == .long
@@ -1069,6 +1067,56 @@ private struct StatusItemLook {
 
 private final class ClickThroughImageView: NSImageView {
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
+}
+
+/// The menu's break action: the item that takes the next break, or during a break the one that stops it, in its place.
+///
+/// They're two items, each with its own action for good, rather than one that changes its action. AppKit sends a chosen
+/// item's action only once the menu has faded out, about half a second later, and it sends the action the item has by
+/// then. The open menu renders every second, so a break that started or ended in between would have one item send the
+/// opposite of what was chosen: Stop Short Break chosen as the break ran out would start the next break, and Take a
+/// Short Break chosen as one came due would stop it. Sent once its moment has gone by, each action does nothing: a
+/// break can't start during one, and between breaks there's none to stop.
+///
+/// Only one of them is in the menu at a time: as a break starts or ends, the other takes its place. Hidden instead, an
+/// item highlighted with the keyboard stays chosen in an open menu, so with Stop Short Break highlighted as its break
+/// ended, Return pressed just before the next break started would stop that break. Taken out of the menu, the item
+/// loses the keyboard's highlight, and Return closes the menu without sending anything.
+@MainActor
+struct BreakActionItems {
+    /// "Take a Short Break" or "Take a Long Break", whichever is next. It's in the menu between breaks.
+    let take: NSMenuItem
+    /// "Stop Short Break" or "Stop Long Break". It's in the menu during a break.
+    let stop: NSMenuItem
+
+    init(target: AnyObject, take takeAction: Selector, stop stopAction: Selector) {
+        take = NSMenuItem(title: "", action: takeAction, keyEquivalent: "")
+        stop = NSMenuItem(title: "", action: stopAction, keyEquivalent: "")
+        take.target = target
+        stop.target = target
+    }
+
+    /// Adds the item that takes a break. `update` puts the one that stops it in its place during a break.
+    func add(to menu: NSMenu) {
+        menu.addItem(take)
+    }
+
+    /// Puts the item for the phase of `timer` in the break action's place, with the break action's title and subtitle
+    /// in `text`. The other item keeps the text it last showed.
+    func update(timer: BreakTimer, text: StatusText) {
+        let resting = timer.phase == .resting
+        let shown = resting ? stop : take
+        let replaced = resting ? take : stop
+        // The text goes on before the item goes in. In an open menu, AppKit keeps an item's height when its subtitle
+        // comes or goes, which would clip the item or leave a gap under it.
+        shown.setTitle(text.breakActionTitle, subtitle: text.breakActionSubtitle)
+        take.isEnabled = timer.canStartBreak
+        if let menu = replaced.menu {
+            let index = menu.index(of: replaced)
+            menu.removeItem(at: index)
+            menu.insertItem(shown, at: index)
+        }
+    }
 }
 
 private extension NSMenuItem {
