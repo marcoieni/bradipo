@@ -151,14 +151,36 @@ enum DefaultsKey {
         }.keys)
     }
 
+    /// The settings that the alert's first sentence, "Your custom schedules, break phrases, and automation choices will
+    /// be cleared.", doesn't name. It names every length or time (Rhythm, Working Hours, and the grace periods after a
+    /// meeting and after an app), both lists of break phrases, and Automation's scripts and shortcuts. Whether meetings
+    /// or the camera hold breaks, and which apps do or are ignored, are conditions rather than times, so it doesn't
+    /// name them, nor how breaks look and sound or the menu bar's countdown. After changes to these alone, the alert
+    /// leaves the sentence out, as it would warn about choices that were never made, and its title still says that
+    /// every setting is restored. Any setting not listed here counts, so one added later warns until it's listed:
+    /// restoring can't be undone, and a warning too many does less harm than one missing.
+    private static let settingsLeftOutOfRestoreMessage: Set<String> = [
+        // How breaks look and sound, and the menu bar's countdown.
+        showBreakBanner, accentColor, borderGlowIntensity, showBreaksInScreenSharing,
+        breakStartSound, breakEndSound, breakStartSoundName, breakEndSoundName, menuBarCountdown,
+        // What holds breaks, or doesn't: conditions, not times.
+        deferBreaksDuringMeetings, cameraHoldsBreaks, appsHoldingBreaks, ignoredMeetingApps,
+        // The history's switch, which has a sentence of its own.
+        keepBreakHistory,
+    ]
+
     /// What Restore Defaults says it does, given the `changedKeys` that `customSettings` lists and whether bradipo
-    /// `launchesAtLogin`. Turning the history on again clears none of the choices that the alert's first sentence
-    /// names, so the history's switch has a sentence of its own.
+    /// `launchesAtLogin`. Each sentence shows only while what it names changed, and the history's switch has a
+    /// sentence of its own.
     static func restoreDefaultsMessage(changedKeys: Set<String>, launchesAtLogin: Bool,
                                        in locale: Locale = .interface) -> String {
-        Setting.restoreDefaultsMessage(clearsSettings: changedKeys.contains { $0 != keepBreakHistory },
-                                       turnsOnHistory: changedKeys.contains(keepBreakHistory),
-                                       turnsOffLaunchAtLogin: launchesAtLogin, in: locale)
+        // A banner dragged on a display saves a key of its own, which the sentence doesn't name either.
+        let clearsSettings = changedKeys.contains { key in
+            !settingsLeftOutOfRestoreMessage.contains(key) && !key.hasPrefix(BreakCardPlacement.keyPrefix)
+        }
+        return Setting.restoreDefaultsMessage(clearsSettings: clearsSettings,
+                                              turnsOnHistory: changedKeys.contains(keepBreakHistory),
+                                              turnsOffLaunchAtLogin: launchesAtLogin, in: locale)
     }
 
     /// Removes every setting, so each falls back to its default. Restore Defaults can't be undone, and so nothing

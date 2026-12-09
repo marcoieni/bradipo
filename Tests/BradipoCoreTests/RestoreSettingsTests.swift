@@ -349,3 +349,92 @@ private extension DefaultsKey {
                                                      in: Locale(identifier: "en"))
     #expect(message == "Your custom schedules, break phrases, and automation choices will be cleared.\nThe history will be turned on again.")
 }
+
+@MainActor @Test func restoringDefaultsAfterOnlyANewAccentColorWarnsAboutNothingElse() throws {
+    let (defaults, suite) = try registeredDefaults()
+    defer { defaults.removePersistentDomain(forName: suite) }
+    defaults.set(0xE0A050, forKey: DefaultsKey.accentColor)
+
+    // The color enables the button, but it's no schedule, phrase, or automation choice, so the title stands alone.
+    let changed = DefaultsKey.customSettings(in: defaults, domain: suite)
+    #expect(changed == [DefaultsKey.accentColor])
+    #expect(DefaultsKey.restoreDefaultsMessage(changedKeys: changed, launchesAtLogin: false,
+                                               in: Locale(identifier: "en")) == "")
+}
+
+@MainActor @Test func restoringDefaultsAfterOnlyMovingTheBannerSaysOnlyThatLaunchAtLoginTurnsOff() throws {
+    let (defaults, suite) = try registeredDefaults()
+    defer { defaults.removePersistentDomain(forName: suite) }
+    // What dragging the banner on a display saves.
+    defaults.set([0.2, 0.2, 1, 1], forKey: BreakCardPlacement.keyPrefix + "built-in")
+
+    // The placement enables the button and restoring resets it, but the alert doesn't call it a schedule, a phrase,
+    // or an automation choice. Launch at login keeps its own line.
+    let changed = DefaultsKey.customSettings(in: defaults, domain: suite)
+    #expect(changed == [BreakCardPlacement.keyPrefix + "built-in"])
+    #expect(DefaultsKey.restoreDefaultsMessage(changedKeys: changed, launchesAtLogin: true,
+                                               in: Locale(identifier: "en")) == "Launch at login will be turned off.")
+}
+
+@MainActor @Test func restoringDefaultsSaysItClearsBreakPhrasesTyped() throws {
+    let (defaults, suite) = try registeredDefaults()
+    defer { defaults.removePersistentDomain(forName: suite) }
+    defaults.set("Look out of the window", forKey: DefaultsKey.shortBreakPhrases)
+
+    let changed = DefaultsKey.customSettings(in: defaults, domain: suite)
+    #expect(DefaultsKey.restoreDefaultsMessage(changedKeys: changed, launchesAtLogin: false,
+                                               in: Locale(identifier: "en"))
+        == "Your custom schedules, break phrases, and automation choices will be cleared.")
+}
+
+@MainActor @Test func restoringDefaultsStillSaysItClearsAScriptChosenAlongsideOtherChanges() throws {
+    let (defaults, suite) = try registeredDefaults()
+    defer { defaults.removePersistentDomain(forName: suite) }
+    defaults.set(0xE0A050, forKey: DefaultsKey.accentColor)
+    defaults.set([0.2, 0.2, 1, 1], forKey: BreakCardPlacement.keyPrefix + "built-in")
+    defaults.set("/usr/local/bin/break-started", forKey: DefaultsKey.breakStartScript)
+
+    // Changes the sentence doesn't name don't hide it while one it does name is there too.
+    let changed = DefaultsKey.customSettings(in: defaults, domain: suite)
+    #expect(DefaultsKey.restoreDefaultsMessage(changedKeys: changed, launchesAtLogin: false,
+                                               in: Locale(identifier: "en"))
+        == "Your custom schedules, break phrases, and automation choices will be cleared.")
+}
+
+// The calls on the edge of the alert's first sentence, each saved alone as Settings saves it. The sentence names every
+// length or time, so the grace periods count although they're in Meetings and Apps. What holds breaks, or doesn't, is
+// a condition rather than a time, so the switches and the lists of apps don't.
+@MainActor @Test(arguments: [
+    (DefaultsKey.longBreaksEnabled, false, true),
+    (DefaultsKey.snoozeSeconds, 5 * 60, true),
+    (DefaultsKey.workingHoursOnly, true, true),
+    (DefaultsKey.workingHours, WorkingHours(start: 8 * 60, end: 16 * 60, days: .mondayToFriday).rawValue, true),
+    (DefaultsKey.meetingGracePeriodSeconds, 2 * 60, true),
+    (DefaultsKey.appGracePeriodSeconds, 2 * 60, true),
+    (DefaultsKey.longBreakPhrases, "Walk to the window", true),
+    (DefaultsKey.breakStartShortcut, "3D7B2E91-0C4F-4A6E-8B15-9F2A6C4E1D73", true),
+    (DefaultsKey.breakEndShortcut, "8A1F3C52-6D0E-4B7A-9C21-5E4D3B2A1F06", true),
+    (DefaultsKey.deferBreaksDuringMeetings, false, false),
+    (DefaultsKey.cameraHoldsBreaks, false, false),
+    (DefaultsKey.appsHoldingBreaks, ["com.example.game": "Example Game"], false),
+    (DefaultsKey.ignoredMeetingApps, ["com.example.call": "Example Call"], false),
+    (DefaultsKey.breakStartSound, true, false),
+    (DefaultsKey.showBreakBanner, false, false),
+    (DefaultsKey.menuBarCountdown, MenuBarCountdown.always.rawValue, false),
+    // A stale cached shortcut name with no identifier beside it. Choosing None in Settings clears both.
+    (DefaultsKey.breakStartShortcutName, "Dim the Lights", false),
+] as [(String, any Sendable, Bool)])
+func restoringDefaultsWarnsAboutLengthsAndAutomationButNotWhatHoldsBreaks(key: String, value: any Sendable,
+                                                                           warns: Bool) throws {
+    let (defaults, suite) = try registeredDefaults()
+    defer { defaults.removePersistentDomain(forName: suite) }
+    defaults.set(value, forKey: key)
+
+    // Every value differs from the default, so that a case without the sentence can't pass by changing nothing. A
+    // cached name only labels a chosen shortcut, so on its own it's no change at all.
+    let changed = DefaultsKey.customSettings(in: defaults, domain: suite)
+    #expect(changed == (key == DefaultsKey.breakStartShortcutName ? [] : [key]))
+    let message = DefaultsKey.restoreDefaultsMessage(changedKeys: changed, launchesAtLogin: false,
+                                                     in: Locale(identifier: "en"))
+    #expect(message == (warns ? "Your custom schedules, break phrases, and automation choices will be cleared." : ""))
+}
