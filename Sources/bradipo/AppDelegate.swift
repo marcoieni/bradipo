@@ -351,9 +351,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     /// Unless it's run with `-g`, `open` brings bradipo to the front before it hands over a link, and opening Settings
-    /// brings it to the front too. With nothing to type into, after a link or once Settings closes, bradipo would only
-    /// take the keyboard from the app in use, so the app that was active before gets it back. A window that takes the
-    /// keyboard, such as Settings that the link opened or that's in use, keeps it.
+    /// or the Until… chooser brings it to the front too. With nothing to type into, after a link or once Settings or
+    /// the chooser closes, bradipo would only take the keyboard from the app in use, so the app that was active
+    /// before gets it back. A window that takes the keyboard, such as Settings that the link opened or that's in use,
+    /// keeps it.
     /// `NSApp.hide` isn't an option: it would hide a break on screen too.
     private func returnKeyboard() {
         guard NSApp.isActive, !showsKeyWindow, let app = activity.appInFront, !app.isTerminated else { return }
@@ -885,6 +886,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc private func askForPauseEnd() {
+        // The chooser is hidden by the time `runModal()` returns, whichever button closed it.
+        defer { returnKeyboard() }
         let date = Date()
         let prompt = String(bradipo: "Pause reminders until")
         let picker = StepperlessDatePicker()
