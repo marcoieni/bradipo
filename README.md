@@ -46,11 +46,12 @@ brew install --cask marcoieni/tap/bradipo
 
 ```sh
 curl -fL https://github.com/marcoieni/bradipo/releases/latest/download/bradipo.tar.gz -o "$TMPDIR/bradipo.tar.gz" &&
-  rm -rf "$TMPDIR/bradipo.app" "$TMPDIR/bradipo-old.app" &&
+  rm -rf "$TMPDIR/bradipo.app" &&
   tar -xzf "$TMPDIR/bradipo.tar.gz" -C "$TMPDIR" &&
   codesign --verify --strict "$TMPDIR/bradipo.app" &&
   test -x "$TMPDIR/bradipo.app/Contents/MacOS/bradipo" &&
-  { test ! -e /Applications/bradipo.app || mv /Applications/bradipo.app "$TMPDIR/bradipo-old.app"; } &&
+  test -w /Applications &&
+  rm -rf /Applications/bradipo.app &&
   mv "$TMPDIR/bradipo.app" /Applications
 ```
 
