@@ -77,6 +77,12 @@ private struct Fixture: View {
     return editor.delegate as? NSTextField
 }
 
+/// The enabled list's text view, which takes typing.
+@MainActor private func editor(in window: NSWindow) -> NSTextView? {
+    subviews(of: window.contentView ?? NSView()).lazy.compactMap { $0 as? NSTextView }
+        .first { $0.isEditable && !$0.isFieldEditor }
+}
+
 /// Sends the key that types `characters` to whatever has the keyboard, as the window does with a key pressed.
 @MainActor private func press(_ characters: String, keyCode: UInt16 = 0, modifiers: NSEvent.ModifierFlags = [],
                               in window: NSWindow) throws {
@@ -87,19 +93,21 @@ private struct Fixture: View {
     window.sendEvent(key)
 }
 
-/// Presses Tab, or Shift-Tab, until the keyboard is in something else that takes typing. With keyboard navigation on in
-/// System Settings, Tab also stops at the buttons and links on the way, which take no typing, such as the row's link to
-/// the long breaks' switch. With it off, as it is by default, one press is enough.
-@MainActor private func pressTab(backward: Bool = false, in window: NSWindow) throws {
-    let start = keyboard(in: window)
-    let takesTyping = {
-        let next = keyboard(in: window)
-        return next !== start && (next is NSTextField || next is NSTextView)
-    }
-    for _ in 0..<4 {
+/// Presses Tab, or Shift-Tab, and fails unless that moves the keyboard to `next`. With keyboard navigation on in System
+/// Settings, Tab also stops at the buttons and links on the way, which take no typing, such as the row's link to the
+/// long breaks' switch. Only once the keyboard is at one of those is the key pressed again, so a press that leaves the
+/// keyboard where it was, or puts it anywhere else, fails.
+@MainActor private func pressTab(backward: Bool = false, to next: NSResponder, in window: NSWindow) throws {
+    // The fixture's buttons are the row's. Its Restore Default button stays greyed out, which Tab passes over, as it
+    // reads `UserDefaults.standard`, where the tests save no phrases.
+    var stops = subviews(of: window.contentView ?? NSView()).filter { ($0 as? NSButton)?.isEnabled == true }
+    while true {
         // Shift-Tab arrives as a backtab.
         try press(backward ? "\u{19}" : "\t", keyCode: 48, modifiers: backward ? .shift : [], in: window)
-        if eventually(takesTyping) { return }
+        let reached = { keyboard(in: window) === next || stops.contains { $0 === keyboard(in: window) } }
+        try #require(eventually(reached), "The keyboard went to \(String(describing: keyboard(in: window)))")
+        guard let stop = stops.firstIndex(where: { $0 === keyboard(in: window) }) else { return }
+        stops.remove(at: stop)
     }
 }
 
@@ -110,91 +118,52 @@ private struct Fixture: View {
     let typed = Typed()
     let window = try window(showing: .shortBreakPhrases, defaults: defaults, typed: typed)
     let before = try #require(field("Before", in: window)), after = try #require(field("After", in: window))
+    let list = try #require(editor(in: window))
 
     // With the banner on, the list is the stop after the field before it, and the one before the field after it, and
-    // what's typed there is saved. The tests below press the same keys with the list greyed out.
+    // what's typed there is saved. The test below presses the same keys with the list greyed out.
     #expect(window.makeFirstResponder(before))
-    try pressTab(in: window)
-    let list = try #require(keyboard(in: window) as? NSTextView)
-    #expect(list.isEditable)
+    try pressTab(to: list, in: window)
     try press("K", in: window)
     #expect(eventually { defaults.string(forKey: DefaultsKey.shortBreakPhrases) == "SeedK" })
 
     #expect(window.makeFirstResponder(after))
-    try pressTab(backward: true, in: window)
-    #expect(keyboard(in: window) === list)
+    try pressTab(backward: true, to: list, in: window)
     try press("L", in: window)
     #expect(eventually { defaults.string(forKey: DefaultsKey.shortBreakPhrases)?.contains("L") == true })
     #expect(typed.before.isEmpty && typed.after.isEmpty)
 }
 
-@MainActor @Test func tabAndShiftTabPassOverTheShortBreaksPhrasesWhileTheBannerIsOff() throws {
+/// A phrase list greyed out by each switch that can grey it out: the banner's, for either list, and the long breaks',
+/// for the long breaks' list, whose row then has a link to that switch.
+@MainActor @Test(arguments: [(Setting.shortBreakPhrases, DefaultsKey.showBreakBanner),
+                             (.longBreakPhrases, DefaultsKey.showBreakBanner),
+                             (.longBreakPhrases, DefaultsKey.longBreaksEnabled)])
+func tabAndShiftTabPassOverAGreyedOutPhraseList(setting: Setting, offSwitch: String) throws {
+    let phrases = setting == .shortBreakPhrases ? DefaultsKey.shortBreakPhrases : DefaultsKey.longBreakPhrases
     let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
-    defaults.set(false, forKey: DefaultsKey.showBreakBanner)
-    defaults.set("Seed", forKey: DefaultsKey.shortBreakPhrases)
+    defaults.set(false, forKey: offSwitch)
+    defaults.set("Seed", forKey: phrases)
     let typed = Typed()
-    let window = try window(showing: .shortBreakPhrases, defaults: defaults, typed: typed)
+    let window = try window(showing: setting, defaults: defaults, typed: typed)
     let before = try #require(field("Before", in: window)), after = try #require(field("After", in: window))
 
     // Tab from the field before the greyed-out list goes on to the field after it, and the key typed then lands there.
+    // While long breaks alone grey the list out, the row's link to their switch stays on, which Tab also stops at with
+    // keyboard navigation on.
     #expect(window.makeFirstResponder(before))
-    try pressTab(in: window)
-    #expect(keyboard(in: window) === after)
+    try pressTab(to: after, in: window)
     try press("K", in: window)
     #expect(eventually { typed.after == "K" })
 
     // Shift-Tab goes back past it the same way.
-    try pressTab(backward: true, in: window)
-    #expect(keyboard(in: window) === before)
+    try pressTab(backward: true, to: before, in: window)
     try press("L", in: window)
     #expect(eventually { typed.before == "L" })
-    #expect(defaults.string(forKey: DefaultsKey.shortBreakPhrases) == "Seed")
-}
 
-@MainActor @Test func tabAndShiftTabPassOverTheLongBreaksPhrasesWhileTheBannerIsOff() throws {
-    let (defaults, suite) = try registeredDefaults()
-    defer { defaults.removePersistentDomain(forName: suite) }
-    defaults.set(false, forKey: DefaultsKey.showBreakBanner)
-    defaults.set("Seed", forKey: DefaultsKey.longBreakPhrases)
-    let typed = Typed()
-    let window = try window(showing: .longBreakPhrases, defaults: defaults, typed: typed)
-    let before = try #require(field("Before", in: window)), after = try #require(field("After", in: window))
-
-    #expect(window.makeFirstResponder(before))
-    try pressTab(in: window)
-    #expect(keyboard(in: window) === after)
-    try press("K", in: window)
-    #expect(eventually { typed.after == "K" })
-
-    try pressTab(backward: true, in: window)
-    #expect(keyboard(in: window) === before)
-    try press("L", in: window)
-    #expect(eventually { typed.before == "L" })
-    #expect(defaults.string(forKey: DefaultsKey.longBreakPhrases) == "Seed")
-}
-
-@MainActor @Test func tabAndShiftTabPassOverTheLongBreaksPhrasesWhileLongBreaksAreOff() throws {
-    let (defaults, suite) = try registeredDefaults()
-    defer { defaults.removePersistentDomain(forName: suite) }
-    defaults.set(false, forKey: DefaultsKey.longBreaksEnabled)
-    defaults.set("Seed", forKey: DefaultsKey.longBreakPhrases)
-    let typed = Typed()
-    let window = try window(showing: .longBreakPhrases, defaults: defaults, typed: typed)
-    let before = try #require(field("Before", in: window)), after = try #require(field("After", in: window))
-
-    // The row's link to the long breaks' switch stays on, which `pressTab` passes over with keyboard navigation on.
-    #expect(window.makeFirstResponder(before))
-    try pressTab(in: window)
-    #expect(keyboard(in: window) === after)
-    try press("K", in: window)
-    #expect(eventually { typed.after == "K" })
-
-    try pressTab(backward: true, in: window)
-    #expect(keyboard(in: window) === before)
-    try press("L", in: window)
-    #expect(eventually { typed.before == "L" })
-    #expect(defaults.string(forKey: DefaultsKey.longBreakPhrases) == "Seed")
+    // Neither key reached the list.
+    #expect(defaults.string(forKey: phrases) == "Seed")
 }
 
 @MainActor @Test func aPhraseListThatGreysOutWithTheKeyboardInItGivesUpTheKeyboard() throws {
@@ -204,9 +173,9 @@ private struct Fixture: View {
     let typed = Typed()
     let window = try window(showing: .shortBreakPhrases, defaults: defaults, typed: typed)
     let before = try #require(field("Before", in: window))
+    let list = try #require(editor(in: window))
     #expect(window.makeFirstResponder(before))
-    try pressTab(in: window)
-    let list = try #require(keyboard(in: window) as? NSTextView)
+    try pressTab(to: list, in: window)
     try press("K", in: window)
     #expect(eventually { defaults.string(forKey: DefaultsKey.shortBreakPhrases) == "SeedK" })
 
