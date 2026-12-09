@@ -69,11 +69,13 @@ final class SettingsWindow: NSWindow {
     ///
     /// A field still being edited saves what it shows first, as when Settings closes. Taking the keyboard from it only
     /// asks SwiftUI to save, which it does in a later update, so quitting at once would still drop a custom length
-    /// being typed. Quitting waits one turn of the main queue for that. A field that won't give up the keyboard keeps
-    /// bradipo running, with the edit still on screen, rather than quitting without it.
+    /// being typed. Quitting waits for that update with a timer, which fires only after the run loop has let SwiftUI
+    /// update. A block on the main queue isn't enough: it can run first, as it did after Quit bradipo in bradipo's
+    /// menu, which comes here too while Settings is on screen. A field that won't give up the keyboard keeps bradipo
+    /// running, with the edit still on screen, rather than quitting without it.
     @objc func quit(_ sender: Any?) {
         guard makeFirstResponder(nil) else { return }
-        DispatchQueue.main.async { NSApp.terminate(sender) }
+        NSApp.perform(#selector(NSApplication.terminate(_:)), with: sender, afterDelay: 0)
     }
 
     /// A field still being edited saves what it shows, as when the keyboard leaves it. Otherwise the edit
