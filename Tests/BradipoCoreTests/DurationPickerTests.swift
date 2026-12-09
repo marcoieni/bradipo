@@ -71,7 +71,9 @@ private extension NSView {
     // Unnamed, so that AppKit saves no frame for it in the test run's own defaults.
     window.setFrameAutosaveName("")
     window.contentViewController = nil
-    let editor = try editFirstField(of: workIntervalBeingEdited {}, in: window, defaults: defaults)
+    // Ending the edit to confirm the digits mustn't apply them either.
+    let row = workIntervalBeingEdited { Issue.record("Applied a length while bradipo quits") }
+    let editor = try editFirstField(of: row, in: window, defaults: defaults)
     editor.selectAll(nil)
     // A Japanese input method shows "３７" as marked text until the person confirms it, and the field doesn't hold the
     // text before then.
