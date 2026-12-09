@@ -67,13 +67,9 @@ final class SettingsWindow: NSWindow {
     /// another app's menus: when the app that was in front before bradipo has quit since, or there wasn't one.
     /// A Command-Q then is meant for the app whose menus show.
     ///
-    /// A field still being edited saves what it shows first, as when Settings closes. Taking the keyboard from it only
-    /// asks SwiftUI to save, which it does in a later update, so quitting at once would still drop a custom length
-    /// being typed. Quitting waits one turn of the main queue for that. A field that won't give up the keyboard keeps
-    /// bradipo running, with the edit still on screen, rather than quitting without it.
+    /// A custom length still being typed is saved as bradipo quits, however it quits (see `DurationPicker`).
     @objc func quit(_ sender: Any?) {
-        guard makeFirstResponder(nil) else { return }
-        DispatchQueue.main.async { NSApp.terminate(sender) }
+        NSApp.terminate(sender)
     }
 
     /// A field still being edited saves what it shows, as when the keyboard leaves it. Otherwise the edit
