@@ -56,6 +56,20 @@ curl -fL https://github.com/marcoieni/bradipo/releases/latest/download/bradipo.t
 
 To update, choose **Check for Updates…** in **Settings > General**, or quit bradipo and run the command again.
 
+### Ask your agent
+
+Paste this into a coding agent, such as Claude Code or Codex, on the Mac where you want bradipo:
+
+```text
+Install bradipo, a macOS menu-bar app, on this Mac.
+1. Check that this Mac has Apple silicon and macOS 26 or later. Stop if it doesn't.
+2. Fetch https://raw.githubusercontent.com/marcoieni/bradipo/main/README.md with curl.
+3. If Homebrew is installed, run the command under "Install with Homebrew (recommended)".
+   Otherwise, run the command under "Install without Homebrew".
+   Run only that one command, exactly as written.
+4. Once it's installed, open bradipo.
+```
+
 ### Install from the disk image
 
 Download `bradipo-<version>.dmg` from the [latest release](https://github.com/marcoieni/bradipo/releases/latest), open it, and drag bradipo into Applications.
