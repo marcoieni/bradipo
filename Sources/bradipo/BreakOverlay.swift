@@ -25,7 +25,7 @@ final class BreakOverlay: NSObject {
     /// Whether a break or a preview of one is on screen, which the row in Settings that previews a break follows.
     let breakScreen = BreakScreen()
     /// The break on screen, or the preview of one. It's set only as one starts or ends: a tick changes its timer.
-    private var countdown: BreakCountdown? {
+    private(set) var countdown: BreakCountdown? {
         didSet { breakScreen.showing = countdown.map { $0.isPreview ? .preview : .break } }
     }
     /// The next tick of a preview, which runs on a timer of its own: the app ticks only its own timer, and with the
@@ -357,6 +357,30 @@ final class BreakOverlay: NSObject {
         }
     }
 
+    /// What a banner's button asks of the break or the preview it shows.
+    enum BannerAction {
+        case stop
+        /// For a length, or for the snooze length set if it's given none.
+        case snooze(for: TimeInterval?)
+        /// Adds seconds to the countdown, or takes them from it if they're negative.
+        case moveCountdown(by: TimeInterval)
+        case restart
+    }
+
+    /// Does what a banner's button asks of `countdown`, the break or the preview the banner shows, if that's still the
+    /// one on screen. Every button of a banner, clicked or pressed by VoiceOver, comes through here: VoiceOver can
+    /// still press a banner that's gone, such as a preview's after a break has taken its place, whose Stop would
+    /// otherwise stop the break.
+    func perform(_ action: BannerAction, from countdown: BreakCountdown) {
+        guard self.countdown === countdown else { return }
+        switch action {
+        case .stop: endBreak()
+        case .snooze(let length): snoozeBreak(for: length)
+        case .moveCountdown(let seconds): moveCountdown(by: seconds)
+        case .restart: restart(countdown)
+        }
+    }
+
     /// Stops the break on screen, as the banner's Stop asks, or ends the preview.
     private func endBreak() {
         if countdown?.isPreview == true { endBreakPreview() } else { onEndBreak() }
@@ -389,8 +413,6 @@ final class BreakOverlay: NSObject {
     }
 
     private func restart(_ countdown: BreakCountdown) {
-        // VoiceOver can still press a dismissed banner after a new break has taken its place.
-        guard self.countdown === countdown else { return }
         guard countdown.isPreview else {
             onRestart()
             return
@@ -403,12 +425,13 @@ final class BreakOverlay: NSObject {
     }
 
     private func clicked(_ button: BreakCardPointer.Button, on card: CardHostingView) {
+        let countdown = card.rootView.countdown
         switch button {
-        case .stop: endBreak()
-        case .snooze: snoozeBreak(for: nil)
+        case .stop: perform(.stop, from: countdown)
+        case .snooze: perform(.snooze(for: nil), from: countdown)
         case .removeMinute, .addMinute:
-            if let step = button.countdownStep { moveCountdown(by: step) }
-        case .restart: restart(card.rootView.countdown)
+            if let step = button.countdownStep { perform(.moveCountdown(by: step), from: countdown) }
+        case .restart: perform(.restart, from: countdown)
         // Return the click to macOS before entering menu tracking. While an alert or a file chooser waits for an
         // answer, the run loop runs only the modal panel mode. Queued in the default mode alone, the menu would open
         // by itself once the window is answered.
@@ -427,6 +450,8 @@ final class BreakOverlay: NSObject {
         else { return }
         let menu = NSMenu()
         menu.addSnoozeLengths(of: timer, action: #selector(snooze(for:)), target: self)
+        // A length is for the break of the banner the menu opens from, as the banner's buttons are.
+        for item in menu.items { item.representedObject = card.rootView.countdown }
         let top = placement.menuTop(by: button, menuHeight: menu.size.height)
         snoozeMenu = menu
         // Returns once the menu closes. Ticks go on meanwhile, so the break can end with the menu open.
@@ -439,7 +464,8 @@ final class BreakOverlay: NSObject {
     }
 
     @objc private func snooze(for item: NSMenuItem) {
-        snoozeBreak(for: TimeInterval(item.tag))
+        guard let countdown = item.representedObject as? BreakCountdown else { return }
+        perform(.snooze(for: TimeInterval(item.tag)), from: countdown)
     }
 
     /// While an alert or a file chooser waits for an answer, AppKit greys out a menu item unless its target works then,
@@ -450,10 +476,7 @@ final class BreakOverlay: NSObject {
         // What VoiceOver presses goes where a click does, to the break or to the preview.
         let card = CardHostingView(rootView: BreakCard(
             countdown: countdown, pointer: CardPointer(),
-            onEndBreak: { [weak self] in self?.endBreak() },
-            onSnoozeBreak: { [weak self] in self?.snoozeBreak(for: $0) },
-            onMoveCountdown: { [weak self] in self?.moveCountdown(by: $0) },
-            onRestart: { [weak self] in self?.restart(countdown) }
+            act: { [weak self] in self?.perform($0, from: countdown) }
         ))
         card.onClick = { [weak self, weak card] button in
             if let card { self?.clicked(button, on: card) }
@@ -826,7 +849,7 @@ private final class CardPointer {
 }
 
 @Observable @MainActor
-private final class BreakCountdown {
+final class BreakCountdown {
     var timer: BreakTimer
     /// What the banner says. A break keeps the phrase it starts with, which every display shows, also if the banner
     /// only shows once it's turned on during the break.
@@ -865,10 +888,8 @@ private final class GlowHostingView: NSHostingView<ScreenGlow> {
 private struct BreakCard: View {
     let countdown: BreakCountdown
     let pointer: CardPointer
-    let onEndBreak: () -> Void
-    let onSnoozeBreak: (TimeInterval?) -> Void
-    let onMoveCountdown: (TimeInterval) -> Void
-    let onRestart: () -> Void
+    /// What VoiceOver presses on the card. A click goes to the banner's view instead, which tracks the pointer.
+    let act: (BreakOverlay.BannerAction) -> Void
     var naturalSize: CGSize?
 
     private static let sloth = NSImage(named: "Sloth.svg")
@@ -1029,12 +1050,12 @@ private struct BreakCard: View {
             }
             // Expose the controls even with the pointer away, when the phrase is visible in their place.
             .accessibilityRepresentation {
-                Button(spokenSnooze) { onSnoozeBreak(nil) }
+                Button(spokenSnooze) { act(.snooze(for: nil)) }
                     .accessibilityInputLabels([timedSnooze, snooze, spokenSnooze].compactMap { $0 }.map(Text.init(verbatim:)))
                     .accessibilityActions {
                         ForEach(timer.otherSnoozeLengths, id: \.self) { length in
                             Button(snoozeDescription(length)) {
-                                onSnoozeBreak(length)
+                                act(.snooze(for: length))
                             }
                         }
                     }
@@ -1045,7 +1066,7 @@ private struct BreakCard: View {
                 .overlay { Capsule().strokeBorder(cream.opacity(increasesContrast ? 1 : 0.26), lineWidth: scale) }
                 .opacity(pointer.state.isOver ? 1 : 0)
                 .accessibilityRepresentation {
-                    Button(end, action: onEndBreak)
+                    Button(end) { act(.stop) }
                         .accessibilityInputLabels([Text(verbatim: stop), Text(verbatim: end)])
                 }
             // After Stop, as the parts of one capsule like Snooze and its arrow: − and +, then restart, which sets the
@@ -1065,7 +1086,7 @@ private struct BreakCard: View {
                 HStack(spacing: scale) {
                     spokenMinuteButton(.removeMinute, scale: scale)
                     spokenMinuteButton(.addMinute, scale: scale)
-                    spokenCapsuleButton(restart, symbol: restartArrow, scale: scale, action: onRestart)
+                    spokenCapsuleButton(restart, symbol: restartArrow, scale: scale) { act(.restart) }
                 }
             }
             // Laid out after Snooze and Stop, the frame takes only the room they leave, so their text doesn't shrink to
@@ -1113,7 +1134,7 @@ private struct BreakCard: View {
         if let step = button.countdownStep {
             spokenCapsuleButton(minuteTitle(step), symbol: minuteSymbol(step),
                                 isEnabled: countdown.timer.canMoveCountdown(by: step), scale: scale) {
-                onMoveCountdown(step)
+                act(.moveCountdown(by: step))
             }
         }
     }
