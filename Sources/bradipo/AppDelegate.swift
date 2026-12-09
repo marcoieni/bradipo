@@ -1074,11 +1074,16 @@ private final class ClickThroughImageView: NSImageView {
 /// opposite of what was chosen: Stop Short Break chosen as the break ran out would start the next break, and Take a
 /// Short Break chosen as one came due would stop it. Sent once its moment has gone by, each action does nothing: a
 /// break can't start during one, and between breaks there's none to stop.
+///
+/// Only one of them is in the menu at a time: as a break starts or ends, the other takes its place. Hidden instead, an
+/// item highlighted with the keyboard stays chosen in an open menu, so with Stop Short Break highlighted as its break
+/// ended, Return pressed just before the next break started would stop that break. Taken out of the menu, the item
+/// loses the keyboard's highlight, and Return closes the menu without sending anything.
 @MainActor
 struct BreakActionItems {
-    /// "Take a Short Break" or "Take a Long Break", whichever is next. It shows between breaks.
+    /// "Take a Short Break" or "Take a Long Break", whichever is next. It's in the menu between breaks.
     let take: NSMenuItem
-    /// "Stop Short Break" or "Stop Long Break". It shows during a break.
+    /// "Stop Short Break" or "Stop Long Break". It's in the menu during a break.
     let stop: NSMenuItem
 
     init(target: AnyObject, take takeAction: Selector, stop stopAction: Selector) {
@@ -1088,25 +1093,26 @@ struct BreakActionItems {
         stop.target = target
     }
 
-    /// Adds both items, Stop first. AppKit keeps an item that hides in an open menu highlighted, by the keyboard or
-    /// the pointer, and draws the highlight over what follows it. With Stop first, one that hides as its break ends
-    /// leaves the highlight on Take a Short Break in its place rather than on Take a Long Break Early below it. Return
-    /// then does nothing: the highlight stays with the hidden item, whose action does nothing by then.
+    /// Adds the item that takes a break. `update` puts the one that stops it in its place during a break.
     func add(to menu: NSMenu) {
-        menu.addItem(stop)
         menu.addItem(take)
     }
 
-    /// Shows the item for the phase of `timer`, with the break action's title and subtitle in `text`. The other item
-    /// keeps the text it last showed.
+    /// Puts the item for the phase of `timer` in the break action's place, with the break action's title and subtitle
+    /// in `text`. The other item keeps the text it last showed.
     func update(timer: BreakTimer, text: StatusText) {
         let resting = timer.phase == .resting
-        // The text goes on before the item shows. In an open menu, AppKit sizes an item as it shows and keeps that
-        // size when its subtitle comes or goes, which would clip the item or leave a gap under it.
-        (resting ? stop : take).setTitle(text.breakActionTitle, subtitle: text.breakActionSubtitle)
-        take.isHidden = resting
-        stop.isHidden = !resting
+        let shown = resting ? stop : take
+        let replaced = resting ? take : stop
+        // The text goes on before the item goes in. In an open menu, AppKit keeps an item's height when its subtitle
+        // comes or goes, which would clip the item or leave a gap under it.
+        shown.setTitle(text.breakActionTitle, subtitle: text.breakActionSubtitle)
         take.isEnabled = timer.canStartBreak
+        if let menu = replaced.menu {
+            let index = menu.index(of: replaced)
+            menu.removeItem(at: index)
+            menu.insertItem(shown, at: index)
+        }
     }
 }
 

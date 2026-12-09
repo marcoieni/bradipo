@@ -745,6 +745,19 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     #expect(timer.remainingSeconds == 108)
 }
 
+@Test func aStopThatComesOnceTheNextWorkIntervalHasStartedChangesNothing() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 20, activity: .active)
+    #expect(timer.tick(at: 25, activity: .active) == .finished)
+    timer.tick(at: 30, activity: .active)
+    // A stop between breaks, such as from Stop Short Break chosen in the menu just as the break ran out: AppKit sends
+    // the item's action only once the menu has faded out, by when the next work interval can have started.
+    timer.endBreak(at: 30)
+    // The work interval goes on rather than starting over.
+    #expect(timer.phase == .working)
+    #expect(timer.remainingSeconds == 15)
+}
+
 @Test func restartDuringAMeetingClearsThePendingBreak() {
     var timer = BreakTimer(workDuration: 120, breakDuration: 20, now: 0)
     timer.tick(at: 120, activity: .meeting)
