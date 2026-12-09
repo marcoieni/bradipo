@@ -50,9 +50,12 @@ curl -fL https://github.com/marcoieni/bradipo/releases/latest/download/bradipo.t
   tar -xzf "$TMPDIR/bradipo.tar.gz" -C "$TMPDIR" &&
   codesign --verify --strict "$TMPDIR/bradipo.app" &&
   test -x "$TMPDIR/bradipo.app/Contents/MacOS/bradipo" &&
+  test -w /Applications &&
   rm -rf /Applications/bradipo.app &&
   mv "$TMPDIR/bradipo.app" /Applications
 ```
+
+Without permission to change `/Applications`, the command stops without a message and leaves any installed bradipo as it was. Ask an administrator to run it.
 
 To update, choose **Check for Updates…** in **Settings > General**, or quit bradipo and run the command again.
 

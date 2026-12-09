@@ -46,7 +46,7 @@ jobs:
       - run: ./scripts/verify-archive.sh 0.0.0
       # The README's Terminal command only avoids the Gatekeeper block if curl's
       # downloads aren't quarantined, and must leave the installed app in place
-      # when the download is bad.
+      # when the download is bad or /Applications isn't writable.
       - name: Install from the archive
         run: |
           # Mirrors the Terminal command in README.md.
@@ -56,6 +56,7 @@ jobs:
               tar -xzf "$TMPDIR/bradipo.tar.gz" -C "$TMPDIR" &&
               codesign --verify --strict "$TMPDIR/bradipo.app" &&
               test -x "$TMPDIR/bradipo.app/Contents/MacOS/bradipo" &&
+              test -w /Applications &&
               rm -rf /Applications/bradipo.app &&
               mv "$TMPDIR/bradipo.app" /Applications
           }
@@ -89,3 +90,24 @@ jobs:
             cmp "$RUNNER_TEMP/$archive.tar.gz" "$TMPDIR/bradipo.tar.gz"
             codesign --verify --strict /Applications/bradipo.app
           done
+
+          # When /Applications isn't writable, as for someone who is no longer an
+          # administrator, the command must stop before it touches the installed app.
+          mode=$(stat -f %Mp%Lp /Applications)
+          # Restores the permissions even if a check below fails.
+          trap 'sudo chmod "$mode" /Applications' EXIT
+          sudo chmod a-w /Applications
+          test ! -w /Applications
+          # A new app staged by an earlier run mustn't count as this run's.
+          rm -rf "$TMPDIR/bradipo.app"
+          if install_from "file://$PWD/.build/bradipo.tar.gz"; then
+            echo "::error::The Terminal command replaced the app in a read-only /Applications"
+            exit 1
+          fi
+          # The new app was downloaded, extracted and checked, so none of that stopped the command.
+          codesign --verify --strict "$TMPDIR/bradipo.app"
+          codesign --verify --strict /Applications/bradipo.app
+          # With the permissions back, the same command updates the app, so only they stopped it.
+          sudo chmod "$mode" /Applications
+          install_from "file://$PWD/.build/bradipo.tar.gz"
+          codesign --verify --strict /Applications/bradipo.app
