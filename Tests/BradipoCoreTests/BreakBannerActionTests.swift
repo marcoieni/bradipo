@@ -53,11 +53,16 @@ private func aBreak() -> BreakTimer {
     isolated deinit { defaults.removePersistentDomain(forName: suite) }
 
     /// Each of the buttons of the banner of the break on screen, pressed by VoiceOver or clicked, goes to the app's
-    /// timer, which runs the break.
+    /// timer, which runs the break, also after the break's ticks have moved its countdown on.
     @Test func theBreaksOwnBannerAsksTheAppsTimer() throws {
-        overlay.show(timer: aBreak())
+        var timer = aBreak()
+        overlay.show(timer: timer)
         let banner = try #require(overlay.bannerActions)
         let click = try #require(overlay.bannerClick)
+        // The app shows its timer again at every tick. The banner stays the break's own: if a tick took the break for
+        // a new one, its buttons would do nothing a second after it came up.
+        timer.tick(at: 1, activity: .active)
+        overlay.show(timer: timer)
 
         banner(.moveCountdown(by: -60))
         banner(.moveCountdown(by: 60))

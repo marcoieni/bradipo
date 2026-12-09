@@ -24,7 +24,7 @@ final class BreakOverlay: NSObject {
     private var sharingType: NSWindow.SharingType {
         defaults.bool(forKey: DefaultsKey.showBreaksInScreenSharing) ? .readOnly : .none
     }
-    let intensity = BorderGlowIntensity()
+    let intensity: BorderGlowIntensity
     /// Whether a break or a preview of one is on screen, which the row in Settings that previews a break follows.
     let breakScreen = BreakScreen()
     /// The break on screen, or the preview of one. It's set only as one starts or ends: a tick changes its timer.
@@ -51,12 +51,12 @@ final class BreakOverlay: NSObject {
          onSnoozeBreak: @escaping (TimeInterval?) -> Void, onMoveCountdown: @escaping (TimeInterval) -> Void,
          onRestart: @escaping () -> Void) {
         self.defaults = defaults
+        intensity = BorderGlowIntensity(savedIn: defaults)
         self.onEndBreak = onEndBreak
         self.onSnoozeBreak = onSnoozeBreak
         self.onMoveCountdown = onMoveCountdown
         self.onRestart = onRestart
         super.init()
-        intensity.value = BorderGlowIntensity.savedValue(in: defaults)
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(displaysChanged),
