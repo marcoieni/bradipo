@@ -350,10 +350,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
-    /// Unless it's run with `-g`, `open` brings bradipo to the front before it hands over a link, and opening Settings
-    /// brings it to the front too. With nothing to type into, after a link or once Settings closes, bradipo would only
-    /// take the keyboard from the app in use, so the app that was active before gets it back. A window that takes the
-    /// keyboard, such as Settings that the link opened or that's in use, keeps it.
+    /// Unless it's run with `-g`, `open` brings bradipo to the front before it hands over a link, and bradipo brings
+    /// itself to the front for Settings or some of its own alerts, such as the Until… chooser or the login question.
+    /// With nothing to type into, after a link or once that window closes, bradipo would only take the keyboard from
+    /// the app in use, so the app that was active before gets it back. A window that takes the keyboard, such as
+    /// Settings that the link opened or that's in use, keeps it.
     /// `NSApp.hide` isn't an option: it would hide a break on screen too.
     private func returnKeyboard() {
         guard NSApp.isActive, !showsKeyWindow, let app = activity.appInFront, !app.isTerminated else { return }
@@ -914,6 +915,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             picker.frame.size.width = buttons.frame.width
             alert.layout()
         }
+        // The chooser is hidden by the time `runModal()` returns, whichever button closed it.
+        defer { returnKeyboard() }
         guard alert.runModal() == .alertFirstButtonReturn else { return }
         pause(until: BreakTimer.pauseEnd(chosen: picker.dateValue, suggested: start, in: calendar))
     }
