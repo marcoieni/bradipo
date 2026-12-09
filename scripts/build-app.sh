@@ -66,7 +66,8 @@ if xcrun --find actool >/dev/null 2>&1; then
         --output-format human-readable-text --errors --warnings
     cp "$icon/Assets.car" "$contents/Resources/"
 else
-    echo "Compiling bradipo.icon needs actool, which comes with Xcode, so the app gets the flat bradipo.icns. With Xcode installed but the Command Line Tools selected, select Xcode with xcode-select -s or DEVELOPER_DIR" >&2
+    echo "warning: actool comes only with Xcode, so the app gets the flat bradipo.icns." \
+        "If Xcode is installed, select it with xcode-select -s or DEVELOPER_DIR." >&2
 fi
 # bradipo's text is in BradipoCore's resources, which swift build puts in a bundle of their own. The code that it
 # generates to find them looks in the app's Resources, and stops bradipo if they aren't there. They're a folder like the

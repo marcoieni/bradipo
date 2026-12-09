@@ -3,9 +3,9 @@
 // Draws the app icon, Resources/bradipo.icns, from the sloth in Resources/Sloth.svg. Run it after changing the
 // drawing, and commit the icon with it. scripts/build-app.sh copies the icon as it is, so a build doesn't run this.
 //
-// macOS shows Resources/bradipo.icon, whose layers it can darken, tint or make clear each on its own. bradipo.icns is
-// the flat fallback that Xcode also gives an app with such an icon. The layers are the shapes of Sloth.svg, so update
-// them to match, as docs/development.md describes.
+// Builds made with Xcode show Resources/bradipo.icon, whose layers macOS can darken, tint or make clear each on its
+// own. Other builds show bradipo.icns, which is also the flat fallback that Xcode gives an app with such an icon. The
+// layers are the shapes of Sloth.svg, so update them to match, as docs/development.md describes.
 //
 // The icon is the sloth on a blue square, which it fills to the edges. macOS 27 cuts such an icon to the shape of
 // its app icons and lights the edge. Given a background with rounded corners of its own, it lifts the drawing off
