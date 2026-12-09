@@ -408,8 +408,11 @@ private extension DefaultsKey {
     (DefaultsKey.longBreaksEnabled, false, true),
     (DefaultsKey.snoozeSeconds, 5 * 60, true),
     (DefaultsKey.workingHoursOnly, true, true),
+    (DefaultsKey.workingHours, WorkingHours(start: 8 * 60, end: 16 * 60, days: .mondayToFriday).rawValue, true),
     (DefaultsKey.meetingGracePeriodSeconds, 2 * 60, true),
     (DefaultsKey.appGracePeriodSeconds, 2 * 60, true),
+    (DefaultsKey.longBreakPhrases, "Walk to the window", true),
+    (DefaultsKey.breakStartShortcut, "3D7B2E91-0C4F-4A6E-8B15-9F2A6C4E1D73", true),
     (DefaultsKey.breakEndShortcut, "8A1F3C52-6D0E-4B7A-9C21-5E4D3B2A1F06", true),
     (DefaultsKey.deferBreaksDuringMeetings, false, false),
     (DefaultsKey.cameraHoldsBreaks, false, false),
@@ -418,7 +421,7 @@ private extension DefaultsKey {
     (DefaultsKey.breakStartSound, true, false),
     (DefaultsKey.showBreakBanner, false, false),
     (DefaultsKey.menuBarCountdown, MenuBarCountdown.always.rawValue, false),
-    // A shortcut's name with no identifier, as a name cached for a shortcut chosen and then cleared.
+    // A stale cached shortcut name with no identifier beside it. Choosing None in Settings clears both.
     (DefaultsKey.breakStartShortcutName, "Dim the Lights", false),
 ] as [(String, any Sendable, Bool)])
 func restoringDefaultsWarnsAboutLengthsAndAutomationButNotWhatHoldsBreaks(key: String, value: any Sendable,
