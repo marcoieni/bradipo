@@ -5,7 +5,11 @@ import Observation
 final class BorderGlowIntensity {
     /// Draws the original glow (opacity 0.52, 22 pt line, 12 pt blur).
     static let defaultValue = 0.26
-    var value = savedValue()
+    var value: Double
+
+    init(savedIn defaults: UserDefaults = .standard) {
+        value = Self.savedValue(in: defaults)
+    }
 
     static func savedValue(in defaults: UserDefaults = .standard) -> Double {
         let saved = defaults.object(forKey: DefaultsKey.borderGlowIntensity) as? Double
