@@ -16,7 +16,8 @@ final class BreakOverlay: NSObject {
     /// The glow shows without a break, or a preview of one, while a drag of its slider holds it or a brief preview of
     /// it is pending.
     private var isPreviewingGlow: Bool { isHoldingGlowPreview || glowPreviewEnd != nil }
-    /// Where the settings that the overlay reads and saves are: the app's own, except in the tests.
+    /// Where the overlay reads and saves its settings and the banners' placements: the app's own, except in the tests.
+    /// The banner and the glow read the accent color from the app's own settings even then.
     private let defaults: UserDefaults
     private var showsBanner: Bool { defaults.bool(forKey: DefaultsKey.showBreakBanner) }
     /// Off until turned on, so people watching a screen share or recording don't see the glow or the banner.
@@ -274,7 +275,7 @@ final class BreakOverlay: NSObject {
     }
 
     func resetBanners() {
-        BreakCardPlacement.resetAll()
+        BreakCardPlacement.resetAll(in: defaults)
         NotificationCenter.default.post(name: .bannerPlacementChanged, object: nil)
         for panel in banners {
             if let card = panel.contentView as? CardHostingView, let placement = card.placement {
@@ -391,9 +392,18 @@ final class BreakOverlay: NSObject {
         { [weak self] in self?.act($0, for: countdown) }
     }
 
-    /// What the buttons of a banner of the break or the preview on screen do, for the tests, which press them without
-    /// putting the banner on screen. Nil while neither is on screen.
-    var bannerActions: ((BannerAction) -> Void)? { countdown.map(actions(for:)) }
+    /// What the buttons of a banner of the break or the preview on screen do, as its card has them, for the tests,
+    /// which press them as VoiceOver does without putting the banner on screen. Nil while neither is on screen.
+    var bannerActions: ((BannerAction) -> Void)? { countdown.map { makeCard(for: $0).rootView.act } }
+
+    /// What a click on each button of a banner of the break or the preview on screen does, as its card has it, for the
+    /// tests, which click them without putting the banner on screen. Nil while neither is on screen.
+    var bannerClick: ((BreakCardPointer.Button) -> Void)? {
+        countdown.map { countdown in
+            let card = makeCard(for: countdown)
+            return { card.onClick?($0) }
+        }
+    }
 
     /// Stops the break on screen, as the banner's Stop asks, or ends the preview.
     private func endBreak() {
@@ -458,11 +468,10 @@ final class BreakOverlay: NSObject {
     /// clicked. The snooze length set isn't among them: the snooze button uses that one, and Settings changes it.
     @objc private func chooseSnoozeLength(on banner: NSView) {
         // The break can have ended since the click, or the banner can have gone, as when a display is unplugged.
-        guard let timer = countdown?.timer, timer.canSnooze, snoozeMenu == nil,
-              let card = banner as? CardHostingView, card.window?.isVisible == true,
-              let button = card.snoozeButtonOnScreen, let placement = card.placement
+        guard snoozeMenu == nil, let card = banner as? CardHostingView, card.window?.isVisible == true,
+              let button = card.snoozeButtonOnScreen, let placement = card.placement,
+              let menu = makeSnoozeMenu(from: card)
         else { return }
-        let menu = snoozeLengths(of: timer, from: card)
         let top = placement.menuTop(by: button, menuHeight: menu.size.height)
         snoozeMenu = menu
         // Returns once the menu closes. Ticks go on meanwhile, so the break can end with the menu open.
@@ -475,17 +484,20 @@ final class BreakOverlay: NSObject {
     }
 
     /// The menu of the lengths other than the snooze length set, which `card`'s arrow opens. Each length goes to the
-    /// card, as its buttons do, so it snoozes only the break or the preview the card shows.
-    private func snoozeLengths(of timer: BreakTimer, from card: CardHostingView) -> NSMenu {
+    /// card, as its buttons do, so it snoozes only the break or the preview the card shows. Nil unless a break or a
+    /// preview that can be snoozed is on screen.
+    private func makeSnoozeMenu(from card: CardHostingView) -> NSMenu? {
+        guard let timer = countdown?.timer, timer.canSnooze else { return nil }
         let menu = NSMenu()
         menu.addSnoozeLengths(of: timer, action: #selector(snooze(for:)), target: self)
         for item in menu.items { item.representedObject = card }
         return menu
     }
 
-    /// The menu of snooze lengths that a banner of the break or the preview on screen opens, for the tests, which
-    /// choose from it without putting the banner or the menu on screen. Nil while neither is on screen.
-    var snoozeLengthsMenu: NSMenu? { countdown.map { snoozeLengths(of: $0.timer, from: makeCard(for: $0)) } }
+    /// The menu of snooze lengths that the arrow of a banner of the break or the preview on screen opens, for the
+    /// tests, which choose from it without putting the banner or the menu on screen. Nil unless a break or a preview
+    /// that can be snoozed is on screen.
+    var snoozeLengthsMenu: NSMenu? { countdown.flatMap { makeSnoozeMenu(from: makeCard(for: $0)) } }
 
     @objc private func snooze(for item: NSMenuItem) {
         (item.representedObject as? CardHostingView)?.rootView.act(.snooze(for: TimeInterval(item.tag)))
@@ -503,7 +515,7 @@ final class BreakOverlay: NSObject {
         card.toolTip = String(bradipo: "Drag an edge or corner to resize. Drag the center to move.")
         let size = card.fittingSize
         let placement = BreakCardPlacement(displayID: screen.bannerDisplayID, visibleFrame: screen.visibleFrame,
-                                           cardSize: size)
+                                           cardSize: size, defaults: defaults)
         card.placement = placement
         card.sizingOptions = []
         card.rootView.naturalSize = size
