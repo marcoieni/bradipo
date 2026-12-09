@@ -273,9 +273,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
 
     /// What Restore Defaults says it does, in the language of `locale`: whether it clears the schedules, break phrases
     /// or automation choices saved, turns the history on again, and turns off Launch at login. The alert says only
-    /// what restoring changes, so after other changes alone, such as the accent color, this is empty and the alert's
-    /// title stands alone. Each sentence has a line of its own, so that no space comes between them in a language
-    /// that doesn't put one there, such as Japanese.
+    /// what restoring changes, so with none of the three, this is empty and the alert's title stands alone. Each
+    /// sentence has a line of its own, so that no space comes between them in a language that doesn't put one there,
+    /// such as Japanese.
     public static func restoreDefaultsMessage(clearsSettings: Bool = false, turnsOnHistory: Bool = false,
                                               turnsOffLaunchAtLogin: Bool = false,
                                               in locale: Locale = .interface) -> String {

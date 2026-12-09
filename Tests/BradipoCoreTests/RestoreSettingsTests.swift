@@ -400,3 +400,38 @@ private extension DefaultsKey {
                                                in: Locale(identifier: "en"))
         == "Your custom schedules, break phrases, and automation choices will be cleared.")
 }
+
+// The calls on the edge of the alert's first sentence, each saved alone as Settings saves it. The sentence names every
+// length or time, so the grace periods count although they're in Meetings and Apps. What holds breaks, or doesn't, is
+// a condition rather than a time, so the switches and the lists of apps don't.
+@MainActor @Test(arguments: [
+    (DefaultsKey.longBreaksEnabled, false, true),
+    (DefaultsKey.snoozeSeconds, 5 * 60, true),
+    (DefaultsKey.workingHoursOnly, true, true),
+    (DefaultsKey.meetingGracePeriodSeconds, 2 * 60, true),
+    (DefaultsKey.appGracePeriodSeconds, 2 * 60, true),
+    (DefaultsKey.breakEndShortcut, "8A1F3C52-6D0E-4B7A-9C21-5E4D3B2A1F06", true),
+    (DefaultsKey.deferBreaksDuringMeetings, false, false),
+    (DefaultsKey.cameraHoldsBreaks, false, false),
+    (DefaultsKey.appsHoldingBreaks, ["com.example.game": "Example Game"], false),
+    (DefaultsKey.ignoredMeetingApps, ["com.example.call": "Example Call"], false),
+    (DefaultsKey.breakStartSound, true, false),
+    (DefaultsKey.showBreakBanner, false, false),
+    (DefaultsKey.menuBarCountdown, MenuBarCountdown.always.rawValue, false),
+    // A shortcut's name with no identifier, as a name cached for a shortcut chosen and then cleared.
+    (DefaultsKey.breakStartShortcutName, "Dim the Lights", false),
+] as [(String, any Sendable, Bool)])
+func restoringDefaultsWarnsAboutLengthsAndAutomationButNotWhatHoldsBreaks(key: String, value: any Sendable,
+                                                                           warns: Bool) throws {
+    let (defaults, suite) = try registeredDefaults()
+    defer { defaults.removePersistentDomain(forName: suite) }
+    defaults.set(value, forKey: key)
+
+    // Every value differs from the default, so that a case without the sentence can't pass by changing nothing. A
+    // cached name only labels a chosen shortcut, so on its own it's no change at all.
+    let changed = DefaultsKey.customSettings(in: defaults, domain: suite)
+    #expect(changed == (key == DefaultsKey.breakStartShortcutName ? [] : [key]))
+    let message = DefaultsKey.restoreDefaultsMessage(changedKeys: changed, launchesAtLogin: false,
+                                                     in: Locale(identifier: "en"))
+    #expect(message == (warns ? "Your custom schedules, break phrases, and automation choices will be cleared." : ""))
+}
