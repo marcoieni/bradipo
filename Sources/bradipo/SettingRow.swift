@@ -1280,68 +1280,22 @@ private struct PhrasesEditor: View {
             } label: {
                 RowLabel(setting, link: offSwitch)
             }
-            Group {
-                if isEnabled {
-                    TextEditor(text: $saved)
-                        // Typing back the original phrases leaves nothing saved, so they go on following the app's
-                        // language.
-                        .onChange(of: saved) { DefaultsKey.forgetDefaultPhrases(for: kind) }
-                        .font(.body)
-                        .takesSearchFocus(typing: true)
-                        .accessibilityLabel(setting.title())
-                        // A phrase takes one line, where a tab has no use, so Tab and Shift-Tab move to the next and
-                        // the previous control as in a text field, rather than only Control-Tab. Shift-Tab arrives as
-                        // a backtab.
-                        .onKeyPress(keys: [.tab, KeyEquivalent("\u{19}")]) { press in
-                            // The key comes here before an input method, which can use Tab while it's composing text,
-                            // as to pick a candidate. Option-Tab still types a tab, and Control-Tab moves on by itself.
-                            guard (NSApp.keyWindow?.firstResponder as? NSTextView)?.hasMarkedText() != true,
-                                  press.modifiers.isDisjoint(with: [.option, .control, .command]) else {
-                                return .ignored
-                            }
-                            if press.modifiers.contains(.shift) {
-                                NSApp.keyWindow?.selectPreviousKeyView(nil)
-                            } else {
-                                NSApp.keyWindow?.selectNextKeyView(nil)
-                            }
-                            return .handled
-                        }
-                } else {
-                    // A greyed-out list only shows its phrases. Greyed out, the editor would still be editable, and
-                    // Tab would still reach it, as `.disabled` leaves its text view in the window's key view loop:
-                    // what someone typed there would be saved. Should the list grey out with the keyboard in it, the
-                    // keyboard leaves with the editor.
-                    ScrollView {
-                        Text(verbatim: saved)
-                            .font(.body)
-                            // Where the editor starts its lines.
-                            .padding(.horizontal, 5)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    // A greyed-out scroll view doesn't scroll, and this one shows the phrases below the ones in view, as
-                    // the editor did. The dimming below is outside it, so it still looks greyed out.
-                    .environment(\.isEnabled, true)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(setting.title())
-                    .accessibilityValue(saved)
-                    .accessibilityHint(Text(offSwitch?.words ?? ""))
-                }
-            }
-                // An editor without a phrase shows what the banner says then, as a field's placeholder does. Blank
+            phrases
+                // A list without a phrase shows what the banner says then, as a field's placeholder does. Blank
                 // lines left over from deleting the phrases don't hide it, since they aren't phrases either.
                 .overlay(alignment: .topLeading) {
                     if !BreakPhrases.hasPhrase(saved) {
                         Text(kind.title())
                             .foregroundStyle(.tertiary)
-                            // The editor starts its lines this far in.
+                            // A text view starts its lines this far in.
                             .padding(.leading, 5)
                             .allowsHitTesting(false)
                             .accessibilityHidden(true)
                     }
                 }
-                // Unlike a text field, the editor doesn't dim what it shows while it's greyed out.
+                // Unlike a text field, a text view doesn't dim what it shows while it's greyed out.
                 .dimmedWhenDisabled()
-                // The editor draws a plain rectangle that starts its text at the top edge, so it gets the
+                // A text view draws a plain rectangle that starts its text at the top edge, so the list gets the
                 // rounded border of a text field.
                 .scrollContentBackground(.hidden)
                 .frame(height: height)
@@ -1350,6 +1304,43 @@ private struct PhrasesEditor: View {
                 .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
                 .overlay { RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(.separator) }
         }
+        // Typing back the original phrases leaves nothing saved, so they go on following the app's language. It's
+        // here rather than on the editor, as a greyed-out list's phrases can change too, as with Undo.
+        .onChange(of: saved) { DefaultsKey.forgetDefaultPhrases(for: kind) }
+    }
+
+    /// The editor, or while the list is greyed out, its phrases alone. Greyed out, the editor would still be editable,
+    /// and Tab would still reach it, as `.disabled` leaves its text view in the window's key view loop: what someone
+    /// typed there would be saved. Should the list grey out with the keyboard in it, the keyboard leaves with the
+    /// editor.
+    @ViewBuilder private var phrases: some View {
+        if isEnabled {
+            editor
+        } else {
+            GreyedOutPhrases(text: saved, label: setting.title(), hint: offSwitch?.words ?? "")
+        }
+    }
+
+    private var editor: some View {
+        TextEditor(text: $saved)
+            .font(.body)
+            .takesSearchFocus(typing: true)
+            .accessibilityLabel(setting.title())
+            .accessibilityHint(Text(offSwitch?.words ?? ""))
+            // A phrase takes one line, where a tab has no use, so Tab and Shift-Tab move to the next and the
+            // previous control as in a text field, rather than only Control-Tab. Shift-Tab arrives as a backtab.
+            .onKeyPress(keys: [.tab, KeyEquivalent("\u{19}")]) { press in
+                // The key comes here before an input method, which can use Tab while it's composing text, as to
+                // pick a candidate. Option-Tab still types a tab, and Control-Tab moves on by itself.
+                guard (NSApp.keyWindow?.firstResponder as? NSTextView)?.hasMarkedText() != true,
+                      press.modifiers.isDisjoint(with: [.option, .control, .command]) else { return .ignored }
+                if press.modifiers.contains(.shift) {
+                    NSApp.keyWindow?.selectPreviousKeyView(nil)
+                } else {
+                    NSApp.keyWindow?.selectNextKeyView(nil)
+                }
+                return .handled
+            }
     }
 
     /// Brings back the original phrases, which ⌘Z undoes. The keyboard goes to the list, where ⌘Z reaches the window's
@@ -1367,6 +1358,38 @@ private struct PhrasesEditor: View {
     private var height: CGFloat {
         let typed = saved.count(where: \.isNewline) + 1
         return CGFloat(min(max(typed, Self.lines.lowerBound), Self.lines.upperBound)) * Self.lineHeight
+    }
+}
+
+/// A greyed-out list's phrases, laid out as the editor lays them out, with each line on its own side, as Arabic on the
+/// right. The text view can't be edited or selected, which keeps it out of the window's key view loop, so Tab passes
+/// over it and nothing typed lands there.
+private struct GreyedOutPhrases: NSViewRepresentable {
+    let text: String
+    /// What VoiceOver reads the list with, as it does the editor's: the list's title, and the row's hint.
+    let label: String
+    let hint: String
+
+    func makeNSView(context: Context) -> NSScrollView {
+        let scrollView = NSTextView.scrollableTextView()
+        scrollView.drawsBackground = false
+        guard let textView = scrollView.documentView as? NSTextView else { return scrollView }
+        textView.isEditable = false
+        textView.isSelectable = false
+        textView.isRichText = false
+        textView.drawsBackground = false
+        // The editor's font and color, which the row's dimming then fades.
+        textView.font = .preferredFont(forTextStyle: .body)
+        textView.textColor = .textColor
+        return scrollView
+    }
+
+    func updateNSView(_ scrollView: NSScrollView, context: Context) {
+        guard let textView = scrollView.documentView as? NSTextView else { return }
+        if textView.string != text { textView.string = text }
+        // On the text view, as SwiftUI puts the editor's, rather than with SwiftUI on the scroll view around it.
+        textView.setAccessibilityLabel(label)
+        textView.setAccessibilityHelp(hint)
     }
 }
 
