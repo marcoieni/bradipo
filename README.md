@@ -1,12 +1,14 @@
 # bradipo
 
-<img src="Resources/Sloth.svg" alt="bradipo logo" width="240" align="right">
-
 bradipo is a macOS menu-bar app that reminds you to take breaks. Breaks never interrupt your work — a screen glow and a small banner appear while your clicks and typing still reach your apps.
 
 By default, you get a break every 20 minutes. There are two 2-minute breaks, then one 5-minute break, and the cycle repeats.
 
+https://github.com/user-attachments/assets/0c9a9d9a-5a5a-4b4a-ba2b-9d2f74ea320c
+
 ## Features
+
+<img src="Resources/Sloth.svg" alt="bradipo logo" width="240" align="right">
 
 - **Menu bar.** Click the sloth to see the time until the next break, add or remove a minute, pause reminders, take a break now, or restart the timer. A countdown can take the sloth's place.
 - **Breaks.** The banner shows a phrase from a list you can edit, such as **Look into the distance and blink slowly** for a short break or **Take an easy walk away from your desk** for a long one. Move the pointer onto it to stop or snooze the break, to make it a minute longer or shorter, or to start it over. Settings can preview a break, which doesn't count as one, to see how it looks or to drag the banner into place.
