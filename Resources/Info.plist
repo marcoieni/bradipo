@@ -68,6 +68,8 @@
     <string>bradipo</string>
     <key>CFBundleIconFile</key>
     <string>bradipo.icns</string>
+    <key>CFBundleIconName</key>
+    <string>bradipo</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleURLTypes</key>

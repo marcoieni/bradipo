@@ -3,6 +3,10 @@
 // Draws the app icon, Resources/bradipo.icns, from the sloth in Resources/Sloth.svg. Run it after changing the
 // drawing, and commit the icon with it. scripts/build-app.sh copies the icon as it is, so a build doesn't run this.
 //
+// Builds made with Xcode show Resources/bradipo.icon, whose layers macOS can darken, tint or make clear each on its
+// own. Other builds show bradipo.icns, which is also the flat fallback that Xcode gives an app with such an icon. The
+// layers are the shapes of Sloth.svg, so update them to match, as docs/development.md describes.
+//
 // The icon is the sloth on a blue square, which it fills to the edges. macOS 27 cuts such an icon to the shape of
 // its app icons and lights the edge. Given a background with rounded corners of its own, it lifts the drawing off
 // the background and gives it a shadow. And it sets these on a gray plate: a drawing without a background, a PNG
@@ -18,7 +22,7 @@ import zlib
 let side = 1254.0
 /// Where the square of Sloth.svg lies in the icon's, from the bottom left, which is where the sloth is in that logo.
 let slothFrame = CGRect(x: 101, y: 96, width: 1054, height: 1054)
-/// The blue of the square, which BreakOverlay.swift also draws behind the sloth.
+/// The blue of the square, which BreakOverlay.swift also draws behind the sloth, and bradipo.icon fills its own with.
 let sky = CGColor(srgbRed: 142 / 255, green: 210 / 255, blue: 253 / 255, alpha: 1)
 
 func fail(_ message: String) -> Never {

@@ -51,6 +51,24 @@ if [ -n "$version" ]; then
     plutil -replace CFBundleVersion -string "$version" "$contents/Info.plist"
 fi
 cp Resources/Sloth.svg Resources/MenuBarSloth.svg Resources/bradipo.icns "$contents/Resources/"
+# macOS shows the layers of the app icon, Resources/bradipo.icon, from the app's Assets.car, and the flat bradipo.icns
+# without it. actool compiles Assets.car, and comes only with Xcode. It also writes a bradipo.icns of its own and an
+# Info.plist with the CFBundleIconName that Resources/Info.plist already has, so only Assets.car goes in the app.
+if xcrun --find actool >/dev/null 2>&1; then
+    icon=.build/icon
+    rm -rf "$icon"
+    mkdir "$icon"
+    minimum=$(plutil -extract LSMinimumSystemVersion raw -o - Resources/Info.plist)
+    icon_name=$(plutil -extract CFBundleIconName raw -o - Resources/Info.plist)
+    xcrun actool Resources/bradipo.icon --compile "$icon" \
+        --platform macosx --target-device mac --minimum-deployment-target "$minimum" \
+        --app-icon "$icon_name" --output-partial-info-plist "$icon/Info.plist" \
+        --output-format human-readable-text --errors --warnings
+    cp "$icon/Assets.car" "$contents/Resources/"
+else
+    echo "warning: actool comes only with Xcode, so the app gets the flat bradipo.icns." \
+        "If Xcode is installed, select it with xcode-select -s or DEVELOPER_DIR." >&2
+fi
 # bradipo's text is in BradipoCore's resources, which swift build puts in a bundle of their own. The code that it
 # generates to find them looks in the app's Resources, and stops bradipo if they aren't there. They're a folder like the
 # app's other resources, so the app's signature seals their files.
