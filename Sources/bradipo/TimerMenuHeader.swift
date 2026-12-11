@@ -149,18 +149,21 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         get {
             // On the main thread, the item is the main actor's, though AppKit doesn't mark a menu item as sendable.
             nonisolated(unsafe) let header = self
-            if Thread.isMainThread, MainActor.assumeIsolated({ header.suppressesSubmenu }) { return nil }
+            if Thread.isMainThread, MainActor.assumeIsolated({ header.suppressesSubmenu(for: NSApp.currentEvent?.type) }) {
+                return nil
+            }
             return super.submenu
         }
         set { super.submenu = newValue }
     }
 
-    private var suppressesSubmenu: Bool {
+    func suppressesSubmenu(for eventType: NSEvent.EventType?) -> Bool {
         guard !presentingChoices, view?.window != nil else { return false }
-        // AppKit also asks as the pointer leaves a button, which the highlight tracks.
-        switch NSApp.currentEvent?.type {
-        case .mouseMoved, .mouseEntered, .mouseExited, .leftMouseDown, .leftMouseDragged, .rightMouseDown,
-             .rightMouseDragged:
+        // AppKit checks again on mouse-up, after a button has handled the click. Only the chevron's
+        // action should open the list on release.
+        switch eventType {
+        case .mouseMoved, .mouseEntered, .mouseExited, .leftMouseDown, .leftMouseDragged, .leftMouseUp,
+             .rightMouseDown, .rightMouseDragged, .rightMouseUp:
             return true
         default: return false
         }
