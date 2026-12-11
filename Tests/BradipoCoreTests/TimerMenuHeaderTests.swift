@@ -188,6 +188,24 @@ private var resting: BreakTimer {
     #expect(commandP.action == #selector(MenuActions.snooze))
 }
 
+@MainActor @Test func mouseUpExposesPauseDurationsOnlyWhenTheChevronOpensThem() throws {
+    let header = header()
+    show(working, in: header)
+    let row = try #require(header.view)
+    let chevron = try #require(button(named: "Pause duration", in: header))
+    let window = NSWindow(contentRect: row.frame, styleMask: [.borderless], backing: .buffered, defer: false)
+    window.contentView = row
+
+    // AppKit asks the item for its submenu again after the button has tracked the click through its release.
+    #expect(header.suppressesSubmenu(for: .leftMouseUp))
+    #expect(header.suppressesSubmenu(for: .rightMouseUp))
+    #expect(!header.suppressesSubmenu(for: .keyDown))
+
+    chevron.performClick(nil)
+    #expect(!header.suppressesSubmenu(for: .leftMouseUp))
+    #expect(header.submenu === header.pauseDurations)
+}
+
 @MainActor @Test func aPauseListLeftOpenAsABreakStartsGivesWayToTheSnoozeListOnceItCloses() throws {
     let header = header()
     show(working, in: header)
