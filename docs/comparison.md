@@ -1,6 +1,6 @@
 # Comparison with other break reminders
 
-This page compares bradipo with other break-reminder apps that run on macOS. The data was collected on 10 December 2026.
+This page compares bradipo with other break-reminder apps that run on macOS. The data is from 10 December 2026, except for ZenBreak's RAM and CPU figures, measured on 13 December.
 
 ## At a glance
 
@@ -14,7 +14,7 @@ This page compares bradipo with other break-reminder apps that run on macOS. The
 | [PawPal](https://github.com/zebangeth/PawPal) | 0.3.1 (2026-06-02) | ✅ 585 ★ | Free | 137 MB (DMG) | 105.1 MB <sup>1</sup> | 12.97 % <sup>1</sup> | 12 | 2 | macOS, Windows | ✅ |
 | [Health Reminder](https://github.com/kaima2022/Health-reminder) | 1.9.2 (2026-10-22) | ✅ 303 ★ | Free | 7.5 MB (DMG) | 70.8 MB | 1.74 % | 11 | 2 | macOS, Windows, Linux | ❌ |
 | [Blink Eye](https://blinkeye.app) | 2.9.3 (2026-11-19) | source available <sup>2</sup>, 265 ★ | Free | 15 MB (DMG) | 120.6 MB | 0.23 % | 11 | 38 | macOS, Windows, Linux | ✅ |
-| [ZenBreak](https://github.com/Giuliopime/ZenBreak) | 1.0.3 (2024-09-01) <sup>3</sup> | ✅ 139 ★ | Free | 2.7 MB (zip) | — <sup>3</sup> | — <sup>3</sup> | 13.2 | 1 | macOS, Windows, Linux | ❌ |
+| [ZenBreak](https://github.com/Giuliopime/ZenBreak) | 1.0.3 (2024-09-01) <sup>3</sup> | ✅ 139 ★ | Free | 2.7 MB (zip) | 29.3 MB | 0.01 % | 13.2 | 1 | macOS, Windows, Linux | ❌ |
 | [Sane Break](https://allanchain.github.io/sane-break/) | 0.10.7 (2026-11-03) | ✅ 110 ★ | Free | 11 MB (DMG) | 26.1 MB | 1.34 % | 13 <sup>4</sup> | 15 | macOS, Windows, Linux | ✅ |
 | [Repose](https://github.com/fikrikarim/repose) | 1.1.1 (2026-04-01) | ✅ 34 ★ | Free | 1.6 MB (DMG) | 18.4 MB | 1.92 % | 13 | 1 | macOS | ✅ |
 | [Kaskas](https://github.com/ramazanberkozbek/kaskas) | 0.4.0 (2026-12-01) | ✅ 23 ★ | Free | 13 MB (DMG) | 18.5 MB | 0.60 % | 15 | 4 | macOS | ✅ |
@@ -29,14 +29,14 @@ This page compares bradipo with other break-reminder apps that run on macOS. The
 
 1. PawPal's measurements include its always-visible pet window.
 2. Blink Eye requires permission for commercial use.
-3. ZenBreak's Mac build reports version 1.0.0. Its timer was off during measurement.
+3. The Mac app in ZenBreak's 1.0.3 release reports version 1.0.0.
 4. Sane Break's executable requires macOS 13 despite the App Store listing macOS 12.
 5. Time Out's settings window stayed open during measurement.
 6. LookAway's trial had expired, so it was unclear whether its timer was running.
 
 - **Version compared** shows the latest release available on the comparison date. GitHub star counts are from the same day.
 - **Download** gives the Apple silicon download size or the size listed on the App Store. See [Build and distribution](#build-and-distribution) for installed sizes.
-- **RAM and CPU** reflect five minutes with the screen locked. bradipo and Sane Break pause their timers on lock. See [How this was measured](#how-this-was-measured) for the runs omitted here.
+- **RAM and CPU** reflect five minutes with the screen locked. bradipo and Sane Break pause their timers on lock. See [How this was measured](#how-this-was-measured) for details.
 - **macOS** is the minimum version for Apple silicon.
 - **Languages** counts the app's language options, bundled translations or App Store languages, in that order of preference.
 - **Notarized** shows whether Gatekeeper recognizes Apple's notarization. **App Store** marks apps distributed by Apple.
@@ -178,7 +178,7 @@ Apps ran one at a time, with a two-minute warm-up and no privacy permissions. Th
 | PawPal | 4 | 105.1 MB | 38.92 s | 300 s | 12.97 % | ✅ |
 | Health Reminder | 4 | 70.8 MB | 5.23 s | 300 s | 1.74 % | ✅ |
 | Blink Eye | 4 | 120.6 MB | 0.68 s | 300 s | 0.23 % | ✅ |
-| ZenBreak, switched off | 1 | 27.2 MB | 0.03 s | 300 s | 0.01 % | |
+| ZenBreak | 1 | 29.3 MB | 0.03 s | 300 s | 0.01 % | ✅ |
 | Sane Break, past its welcome dialog | 1 | 26.1 MB | 4.03 s | 301 s | 1.34 % | ✅ |
 | Repose | 1 | 18.4 MB | 5.75 s | 300 s | 1.92 % | ✅ |
 | Kaskas | 1 | 18.5 MB | 1.80 s | 301 s | 0.60 % | ✅ |
@@ -189,6 +189,7 @@ Apps ran one at a time, with a two-minute warm-up and no privacy permissions. Th
 
 - The test Mac couldn't install the five App Store exclusives. DeskRest required online trial activation.
 - Health Reminder reset its timers after inactivity. Time Out kept running with its settings window open.
+- ZenBreak ran with its 20-minute timer enabled. The timer is off by default.
 - Apps ran with default settings where possible. Preferences were set to skip the welcome screens in Stretchly, BreakTimer and Sane Break. Blink Eye launched with `--minimized` and Health Reminder with `--silent`.
 
 ## Sources
