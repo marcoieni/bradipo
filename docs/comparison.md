@@ -1,16 +1,6 @@
 # Comparison with other break reminders
 
-This page compares bradipo with other break-reminder apps that run on macOS: what they cost, how big they are, how much memory and CPU they use while you're away from the Mac with its screen locked, and which features they have. The data was collected on 10 December 2026, for the version of each app named in the first table. Apps change, so check an app's own page before you choose it.
-
-## How the apps were chosen
-
-The apps come from three places, all checked on 10 December 2026:
-
-- **GitHub:** repository searches for "break reminder", "break timer", "eye strain", "take breaks", "screen break" and "rest reminder" in names, descriptions and topics, and the repositories with the topics `break-reminder`, `break-timer`, `eye-care`, `rsi`, `rsi-prevention`, `20-20-20` and `pomodoro-break`, sorted by stars. The tables have every app in the results that is mainly a break reminder, has at least 100 stars and a license, and has a macOS build in its latest release.
-- **Mac App Store:** the first six apps that the [iTunes Search API](https://itunes.apple.com/search?term=break%20reminder&entity=macSoftware&country=us) returns for "break reminder" in the US store.
-- **Comparison pages:** DeskRest, which both LookAway and Eye Monitor compare themselves with on their sites.
-
-Pause, Repose and Kaskas, three small apps built with SwiftUI and AppKit like bradipo, were added to compare apps made the same way. Results that aren't about breaks, such as color themes, libraries and other timers, were left out. [Not included](#not-included) lists apps you might expect here, and why they aren't.
+This page compares bradipo with other break-reminder apps that run on macOS. The data was collected on 10 December 2026.
 
 ## At a glance
 
@@ -45,9 +35,7 @@ Pause, Repose and Kaskas, three small apps built with SwiftUI and AppKit like br
 - **Languages** counts the languages you can choose in the app's language setting, for the apps that have one (Stretchly, Sane Break, Blink Eye, PawPal and Health Reminder), and otherwise the languages of the app's own text: the translations it ships, or the App Store's list for apps whose code isn't public.
 - **Notarized** says whether the downloaded app passes Gatekeeper as notarized by Apple. "App Store" marks apps that Apple distributes itself.
 
-1. bradipo is signed ad hoc and not notarized, so macOS blocks a downloaded copy the first time you open it until you allow it in **System Settings > Privacy & Security**. Its signature is valid: `codesign --verify --deep --strict` accepts it. bradipo's Homebrew cask and Terminal install, and its **Check for Updates…**, skip the Gatekeeper step.
 2. Some of Stretchly's preferences are in a Contributor Preferences window for people who contribute code, translations or money through GitHub Sponsors or Patreon. Each of them can also be set by editing the preferences file.
-3. Stretchly and Health Reminder have only the ad hoc signature that the linker adds to an executable, so `codesign --verify --deep --strict` rejects the app, and Stretchly's README calls it unsigned. macOS blocks them the first time you open them, as for bradipo. Homebrew's own `stretchly` cask was disabled on 1 September 2026 because it fails Homebrew's Gatekeeper check, and Stretchly's README now points to its own tap.
 4. PawPal's dog is always on screen, in a window of 220 × 340 points that stays above other windows, so these numbers are for its normal state. Most of its CPU time was in its GPU and renderer processes.
 5. Blink Eye's license is the GPL-3.0 with added terms: "You may freely use, copy, modify, and distribute the software for non-commercial purposes only", and commercial use needs the author's written permission. That makes it source available rather than open source as the Open Source Initiative defines it.
 6. Blink Eye is free, and its premium features work for 7 days from its first launch. Premium's regular price is $9.99 for a year or $28.99 for life on one device, $16.99 or $49.99 on two, and $39.99 or $109.99 on five. On 10 December 2026, a 60 % sale that ran until 23:59 UTC that day brought it down to $4.00 for a year or $11.60 for life on one device.
