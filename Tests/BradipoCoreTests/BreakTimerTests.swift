@@ -2338,105 +2338,52 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
     #expect(timer.shortBreaksRemaining == 2)
 }
 
-@Test func aSnoozedLongBreakGivesWayToAShortBreakIfTheTargetWasRaisedDuringTheBreak() {
+@Test(arguments: [false, true], [false, true])
+func aSnoozedLongBreakGivesWayToAShortBreakWhenTheTargetIsRaised(takenEarly: Bool, raisedDuringSnooze: Bool) {
     var timer = BreakTimer(workDuration: 10, breakDuration: 2, longBreakDuration: 8, shortBreaksBeforeLongBreak: 3,
                            snoozeDuration: 5, now: 0)
-    // The cycle's three short breaks start at 10 s, 22 s and 34 s, so the break at 46 s is long.
     #expect(timer.tick(at: 10, activity: .active) == .started)
     #expect(timer.tick(at: 12, activity: .active) == .finished)
-    #expect(timer.tick(at: 22, activity: .active) == .started)
-    #expect(timer.tick(at: 24, activity: .active) == .finished)
-    #expect(timer.tick(at: 34, activity: .active) == .started)
-    #expect(timer.tick(at: 36, activity: .active) == .finished)
-    #expect(timer.tick(at: 46, activity: .active) == .started)
+    let start: TimeInterval
+    if takenEarly {
+        // Only one of the three short breaks has run when the long break is taken by hand.
+        start = 13
+        timer.startBreak(.long, at: start, activity: .active)
+    } else {
+        #expect(timer.tick(at: 22, activity: .active) == .started)
+        #expect(timer.tick(at: 24, activity: .active) == .finished)
+        #expect(timer.tick(at: 34, activity: .active) == .started)
+        #expect(timer.tick(at: 36, activity: .active) == .finished)
+        start = 46
+        #expect(timer.tick(at: start, activity: .active) == .started)
+    }
     #expect(timer.breakKind == .long)
 
-    timer.configure(workDuration: 10, breakDuration: 2, shortBreaksBeforeLongBreak: 4, at: 47)
-    // The long break started a new cycle, so the menu counts all of that cycle's short breaks, at the new target.
-    #expect(timer.shortBreaksRemaining == 4)
-    timer.snoozeBreak(at: 48)
-    // The snooze puts back the three short breaks of the cycle the long break ended. Four now come before a long
-    // break, so one more is next, as when the target is raised during the snooze instead.
+    let snoozed: TimeInterval
+    if raisedDuringSnooze {
+        snoozed = start + 1
+        timer.snoozeBreak(at: snoozed)
+        #expect(timer.breakKind == .long)
+        timer.configure(workDuration: 10, breakDuration: 2, shortBreaksBeforeLongBreak: 4, at: start + 2)
+    } else {
+        timer.configure(workDuration: 10, breakDuration: 2, shortBreaksBeforeLongBreak: 4, at: start + 1)
+        // The long break started a new cycle, so the menu counts all of that cycle's short breaks at the new target.
+        #expect(timer.shortBreaksRemaining == 4)
+        snoozed = start + 2
+        timer.snoozeBreak(at: snoozed)
+    }
+
+    // Snoozing restores the three short breaks of the cycle the long break ended, even when taken early.
+    // With the target raised to four, one more short break comes before the long one.
     #expect(timer.breakKind == .short)
     #expect(timer.shortBreaksRemaining == 1)
-    #expect(timer.tick(at: 53, activity: .active) == .started)
+    let shortStart = snoozed + 5
+    #expect(timer.tick(at: shortStart, activity: .active) == .started)
     #expect(timer.breakKind == .short)
     #expect(timer.remainingSeconds == 2)
-    #expect(timer.tick(at: 55, activity: .active) == .finished)
-    #expect(timer.tick(at: 65, activity: .active) == .started)
-    #expect(timer.breakKind == .long)
-}
-
-@Test func aSnoozedLongBreakGivesWayToAShortBreakIfTheTargetIsRaisedDuringTheSnooze() {
-    var timer = BreakTimer(workDuration: 10, breakDuration: 2, longBreakDuration: 8, shortBreaksBeforeLongBreak: 3,
-                           snoozeDuration: 5, now: 0)
-    // The cycle's three short breaks start at 10 s, 22 s and 34 s, so the break at 46 s is long.
-    #expect(timer.tick(at: 10, activity: .active) == .started)
-    #expect(timer.tick(at: 12, activity: .active) == .finished)
-    #expect(timer.tick(at: 22, activity: .active) == .started)
-    #expect(timer.tick(at: 24, activity: .active) == .finished)
-    #expect(timer.tick(at: 34, activity: .active) == .started)
-    #expect(timer.tick(at: 36, activity: .active) == .finished)
-    #expect(timer.tick(at: 46, activity: .active) == .started)
-    #expect(timer.breakKind == .long)
-
-    timer.snoozeBreak(at: 47)
-    #expect(timer.breakKind == .long)
-    timer.configure(workDuration: 10, breakDuration: 2, shortBreaksBeforeLongBreak: 4, at: 48)
-    // The snooze put back the three short breaks of the cycle the long break ended. Four now come before a long
-    // break, so one more is next, as when the target is raised during the break instead.
-    #expect(timer.breakKind == .short)
-    #expect(timer.shortBreaksRemaining == 1)
-    #expect(timer.tick(at: 52, activity: .active) == .started)
-    #expect(timer.breakKind == .short)
-    #expect(timer.remainingSeconds == 2)
-    #expect(timer.tick(at: 54, activity: .active) == .finished)
-    #expect(timer.tick(at: 64, activity: .active) == .started)
-    #expect(timer.breakKind == .long)
-}
-
-@Test func aLongBreakTakenByHandAndSnoozedGivesWayToAShortBreakIfTheTargetWasRaisedDuringTheBreak() {
-    var timer = BreakTimer(workDuration: 10, breakDuration: 2, longBreakDuration: 8, shortBreaksBeforeLongBreak: 3,
-                           snoozeDuration: 5, now: 0)
-    // One of the cycle's three short breaks runs, and then the long break is taken while a short one is next.
-    #expect(timer.tick(at: 10, activity: .active) == .started)
-    #expect(timer.tick(at: 12, activity: .active) == .finished)
-    timer.startBreak(.long, at: 13, activity: .active)
-    #expect(timer.breakKind == .long)
-
-    timer.configure(workDuration: 10, breakDuration: 2, shortBreaksBeforeLongBreak: 4, at: 14)
-    timer.snoozeBreak(at: 15)
-    // Taken early, the long break still ended a cycle of three short breaks, so it's one more short break that the
-    // raised target puts before it, not the three still to come in a cycle with one taken. That's what raising the
-    // target during the snooze gives too.
-    #expect(timer.breakKind == .short)
-    #expect(timer.shortBreaksRemaining == 1)
-    #expect(timer.tick(at: 20, activity: .active) == .started)
-    #expect(timer.breakKind == .short)
-    #expect(timer.tick(at: 22, activity: .active) == .finished)
-    #expect(timer.tick(at: 32, activity: .active) == .started)
-    #expect(timer.breakKind == .long)
-}
-
-@Test func aLongBreakTakenByHandAndSnoozedGivesWayToAShortBreakIfTheTargetIsRaisedDuringTheSnooze() {
-    var timer = BreakTimer(workDuration: 10, breakDuration: 2, longBreakDuration: 8, shortBreaksBeforeLongBreak: 3,
-                           snoozeDuration: 5, now: 0)
-    // One of the cycle's three short breaks runs, and then the long break is taken while a short one is next.
-    #expect(timer.tick(at: 10, activity: .active) == .started)
-    #expect(timer.tick(at: 12, activity: .active) == .finished)
-    timer.startBreak(.long, at: 13, activity: .active)
-
-    timer.snoozeBreak(at: 14)
-    // A snoozed long break stays next even when it was taken early, so all three short breaks of its cycle count.
-    #expect(timer.breakKind == .long)
-    timer.configure(workDuration: 10, breakDuration: 2, shortBreaksBeforeLongBreak: 4, at: 15)
-    // So the raised target puts one more short break before it, as when it's raised during the break instead.
-    #expect(timer.breakKind == .short)
-    #expect(timer.shortBreaksRemaining == 1)
-    #expect(timer.tick(at: 19, activity: .active) == .started)
-    #expect(timer.breakKind == .short)
-    #expect(timer.tick(at: 21, activity: .active) == .finished)
-    #expect(timer.tick(at: 31, activity: .active) == .started)
+    let shortEnd = shortStart + 2
+    #expect(timer.tick(at: shortEnd, activity: .active) == .finished)
+    #expect(timer.tick(at: shortEnd + 10, activity: .active) == .started)
     #expect(timer.breakKind == .long)
 }
 
