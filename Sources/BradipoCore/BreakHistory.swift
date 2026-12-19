@@ -92,9 +92,8 @@ public struct BreakHistory: Equatable, Sendable {
         }
     }
 
-    /// Turns each change to the timer into the entry that it adds to the history, if any. Like `BreakEvent`, it
-    /// compares the timer before and after each call that changes it, so every way to start or end a break is
-    /// covered, from the menu, the banner, a link, a pause, a tick or time away.
+    /// Turns each change to the timer into the entry that it adds to the history, if any. It uses `BreakEvent` to
+    /// catch every start and end, from the menu, the banner, a link, a pause, a tick or time away.
     ///
     /// It records a break as the break ends, so it remembers when the running one started, in memory. A break that's
     /// running as bradipo quits, or as an update relaunches it, doesn't end, just as its end script doesn't run then,
@@ -116,22 +115,19 @@ public struct BreakHistory: Equatable, Sendable {
         /// as the long break began its own length before `date`, measured on the clock the timer measures it on,
         /// which counts the time the Mac sleeps.
         public mutating func entry(from old: BreakTimer, to new: BreakTimer, at date: Date) -> Entry? {
-            // Whether the recorder saw the time away that's on, or that this change ends, begin. It's noted before
-            // the phases below, as the change that begins time away can also end a break, and forgotten once the time
-            // away is over, whether or not the timer counts it as the long break.
+            // Note the start of time away before handling the break it may have ended. Forget it on return,
+            // whether or not the timer counts it as the long break.
             let sawItBegin = sawTimeAwayBegin || (!old.isAway && new.isAway)
             sawTimeAwayBegin = sawItBegin && new.isAway
-            switch (old.phase, new.phase) {
-            case (.working, .resting):
+            switch BreakEvent(from: old, to: new) {
+            case .started?:
                 startOfRunningBreak = date
-            case (.resting, .working):
+            case .ended(let kind)?:
                 let start = startOfRunningBreak
                 startOfRunningBreak = nil
                 guard let start, let started = old.runningBreakStart, let ended = new.lastBreakEnd else { return nil }
-                // Once a break ends, the timer's `breakKind` is the next break's.
-                return Entry(start: start, end: date, outcome: .break(old.breakKind, started: started, ended: ended))
-            case (.working, .working), (.resting, .resting):
-                break
+                return Entry(start: start, end: date, outcome: .break(kind, started: started, ended: ended))
+            case nil: break
             }
             // Time away ends a running break as it begins, and no break starts until it's over, so a change that
             // counts it as the long break doesn't end a break. It can start one, as a break started by hand on
