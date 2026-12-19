@@ -132,10 +132,10 @@ final class BreakOverlay: NSObject {
         // once, as wide as its buttons need. Both can change during a break: working hours begin or end, or Settings
         // changes the snooze length or the work interval. The banners are made again then, so that none is too narrow
         // for what it shows.
-        let changesSnoozeButton = countdown.timer.snoozeLength != timer.snoozeLength
-            || countdown.timer.hasSnoozeChoice != timer.hasSnoozeChoice
+        let before = countdown.buttons
         countdown.timer = timer
-        if changesSnoozeButton {
+        if before.snoozeLength != countdown.buttons.snoozeLength
+            || before.hasSnoozeChoice != countdown.buttons.hasSnoozeChoice {
             dismissBanners()
             updatePanels()
         }
@@ -887,9 +887,41 @@ private final class CardPointer {
     @ObservationIgnored var frames: [BreakCardPointer.Button: CGRect] = [:]
 }
 
+/// What the banner's buttons show, including the choices they offer VoiceOver. Observed separately from the time
+/// so that a tick only redraws the buttons when one changes, such as when a minute can no longer be taken away.
+struct BannerButtons: Equatable {
+    let breakKind: BreakKind
+    let snoozeLength: TimeInterval?
+    let otherSnoozeLengths: [TimeInterval]
+    var hasSnoozeChoice: Bool { !otherSnoozeLengths.isEmpty }
+    let canSnooze: Bool
+    private let canRemoveMinute: Bool
+    private let canAddMinute: Bool
+
+    init(_ timer: BreakTimer) {
+        breakKind = timer.breakKind
+        snoozeLength = timer.snoozeLength
+        otherSnoozeLengths = timer.otherSnoozeLengths
+        canSnooze = timer.canSnooze
+        canRemoveMinute = timer.canMoveCountdown(by: -BreakTimer.countdownStep)
+        canAddMinute = timer.canMoveCountdown(by: BreakTimer.countdownStep)
+    }
+
+    func minuteButtonEnabled(_ button: BreakCardPointer.Button) -> Bool {
+        switch button {
+        case .removeMinute: canRemoveMinute
+        case .addMinute: canAddMinute
+        default: false
+        }
+    }
+}
+
 @Observable @MainActor
-private final class BreakCountdown {
-    var timer: BreakTimer
+final class BreakCountdown {
+    var timer: BreakTimer {
+        didSet { buttons = BannerButtons(timer) }
+    }
+    private(set) var buttons: BannerButtons
     /// What the banner says. A break keeps the phrase it starts with, which every display shows, also if the banner
     /// only shows once it's turned on during the break.
     let phrase: String
@@ -898,6 +930,7 @@ private final class BreakCountdown {
 
     init(timer: BreakTimer, phrase: String, isPreview: Bool) {
         self.timer = timer
+        buttons = BannerButtons(timer)
         self.phrase = phrase
         self.isPreview = isPreview
     }
@@ -996,13 +1029,7 @@ private struct BreakCard: View {
         .contentShape(Rectangle())
         .coordinateSpace(.named(Self.space))
         .accessibilityElement(children: .contain)
-        .accessibilityLabel(countdown.timer.breakKind.title())
-    }
-
-    /// The group names the break, so it only needs to read a phrase that says something else.
-    private var spokenValue: String {
-        let remaining = countdown.timer.spokenRemainingTime()
-        return countdown.phrase == countdown.timer.breakKind.title() ? remaining : "\(countdown.phrase), \(remaining)"
+        .accessibilityLabel(countdown.buttons.breakKind.title())
     }
 
     /// Draws text and symbols at their displayed size so they stay sharp as the banner grows.
@@ -1042,16 +1069,7 @@ private struct BreakCard: View {
             // Adding minutes can take a break under 10:00 past it, which takes another digit. The banner is measured
             // once, so it keeps room for one from the start, beside the divider, and the buttons don't shrink or move
             // as the digit comes.
-            ZStack(alignment: .trailing) {
-                Text(verbatim: "00:00").hidden()
-                Text(verbatim: countdown.timer.formattedBreakTime)
-            }
-            .font(.system(size: 14 * scale, weight: .medium, design: .monospaced))
-            .foregroundStyle(accent.countdown)
-            .fixedSize()
-            .accessibilityRepresentation { Text(verbatim: spokenValue) }
-            // VoiceOver reads what the break is about, and how long it has left, before the buttons drawn ahead of it.
-            .accessibilitySortPriority(1)
+            BannerTime(countdown: countdown, scale: scale, color: accent.countdown)
         }
         .padding(.leading, (Self.sloth == nil ? 20 : 8) * scale)
         .padding(.trailing, 20 * scale)
@@ -1059,12 +1077,12 @@ private struct BreakCard: View {
     }
 
     private func buttons(scale: CGFloat) -> some View {
-        let timer = countdown.timer
+        let buttons = countdown.buttons
         let snooze = String(bradipo: "Snooze")
-        let timedSnooze = timer.snoozeLength.map { StatusText.snoozeTitle(lasting: $0) }
-        let spokenSnooze = timer.snoozeLength.map(snoozeDescription) ?? String(bradipo: "Snooze until working hours")
+        let timedSnooze = buttons.snoozeLength.map { StatusText.snoozeTitle(lasting: $0) }
+        let spokenSnooze = buttons.snoozeLength.map(snoozeDescription) ?? String(bradipo: "Snooze until working hours")
         let stop = String(bradipo: "Stop")
-        let end = timer.breakKind == .short ? String(bradipo: "End short break") : String(bradipo: "End long break")
+        let end = buttons.breakKind == .short ? String(bradipo: "End short break") : String(bradipo: "End long break")
         let restart = String(bradipo: "Restart Timer")
         let restartArrow = "arrow.counterclockwise"
         return HStack(spacing: 6 * scale) {
@@ -1078,7 +1096,7 @@ private struct BreakCard: View {
                     .padding(.horizontal, 13 * scale)
                 }
                 // The arrow's menu is for another length than the button's own, so it needs one to offer.
-                if countdown.timer.hasSnoozeChoice {
+                if buttons.hasSnoozeChoice {
                     capsuleDivider(scale: scale)
                     button(.snoozeFor, scale: scale) {
                         Image(systemName: "chevron.down").font(.system(size: 10 * scale, weight: .bold))
@@ -1093,14 +1111,14 @@ private struct BreakCard: View {
                 Button(spokenSnooze) { act(.snooze(for: nil)) }
                     .accessibilityInputLabels([timedSnooze, snooze, spokenSnooze].compactMap { $0 }.map(Text.init(verbatim:)))
                     .accessibilityActions {
-                        ForEach(timer.otherSnoozeLengths, id: \.self) { length in
+                        ForEach(buttons.otherSnoozeLengths, id: \.self) { length in
                             Button(snoozeDescription(length)) {
                                 act(.snooze(for: length))
                             }
                         }
                     }
             }
-            .accessibilityHidden(!timer.canSnooze)
+            .accessibilityHidden(!buttons.canSnooze)
             button(.stop, scale: scale) { Text(verbatim: stop).padding(.horizontal, 13 * scale) }
                 .clipShape(Capsule())
                 .overlay { Capsule().strokeBorder(cream.opacity(increasesContrast ? 1 : 0.26), lineWidth: scale) }
@@ -1161,7 +1179,7 @@ private struct BreakCard: View {
     @ViewBuilder
     private func minuteButton(_ button: BreakCardPointer.Button, scale: CGFloat) -> some View {
         if let step = button.countdownStep {
-            self.button(button, scale: scale, isEnabled: countdown.timer.canMoveCountdown(by: step)) {
+            self.button(button, scale: scale, isEnabled: countdown.buttons.minuteButtonEnabled(button)) {
                 capsuleSymbol(minuteSymbol(step), scale: scale)
             }
             .help(minuteTitle(step))
@@ -1173,7 +1191,7 @@ private struct BreakCard: View {
     private func spokenMinuteButton(_ button: BreakCardPointer.Button, scale: CGFloat) -> some View {
         if let step = button.countdownStep {
             spokenCapsuleButton(minuteTitle(step), symbol: minuteSymbol(step),
-                                isEnabled: countdown.timer.canMoveCountdown(by: step), scale: scale) {
+                                isEnabled: countdown.buttons.minuteButtonEnabled(button), scale: scale) {
                 act(.moveCountdown(by: step))
             }
         }
@@ -1240,6 +1258,32 @@ private struct BreakCard: View {
                 pointer.frames[button] = $0
             }
             .onDisappear { pointer.frames[button] = nil }
+    }
+}
+
+/// Only the digits and the tide need to follow every tick.
+private struct BannerTime: View {
+    let countdown: BreakCountdown
+    let scale: CGFloat
+    let color: Color
+
+    var body: some View {
+        ZStack(alignment: .trailing) {
+            Text(verbatim: "00:00").hidden()
+            Text(verbatim: countdown.timer.formattedBreakTime)
+        }
+        .font(.system(size: 14 * scale, weight: .medium, design: .monospaced))
+        .foregroundStyle(color)
+        .fixedSize()
+        .accessibilityRepresentation { Text(verbatim: spokenValue) }
+        // VoiceOver reads what the break is about, and how long it has left, before the buttons drawn ahead of it.
+        .accessibilitySortPriority(1)
+    }
+
+    /// The group names the break, so it only needs to read a phrase that says something else.
+    private var spokenValue: String {
+        let remaining = countdown.timer.spokenRemainingTime()
+        return countdown.phrase == countdown.timer.breakKind.title() ? remaining : "\(countdown.phrase), \(remaining)"
     }
 }
 
