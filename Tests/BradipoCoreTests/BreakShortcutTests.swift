@@ -104,6 +104,49 @@ final class BreakShortcutCommandTests {
         process.terminate()
     }
 
+    @Test static func failedShortcutLaunchesReleaseTheirPipes() async {
+        await #expect(processExitsWith: .success) {
+            let folder = try TemporaryFolder()
+            let missing = folder.url.appending(path: "shortcuts")
+            func failToLaunch() {
+                autoreleasepool {
+                    let error = #expect(throws: CocoaError.self) {
+                        try BreakShortcut.run(identifier: "6A3F0C1E", for: .started(.short), tool: missing) { _ in }
+                    }
+                    #expect(error?.code == .fileNoSuchFile)
+                }
+            }
+            failToLaunch() // Let Foundation open any files it needs on the first attempt.
+            let before = try openFiles()
+            for _ in 0..<10 { failToLaunch() }
+            let after = try openFiles()
+            #expect(after <= before)
+        }
+    }
+
+    @Test static func aShortcutNeedsRoomForItsExitPipe() async {
+        // Change only this child process's limit. Four free descriptors let the input and error pipes open,
+        // but even after closing the input's write end there's only one left for the exit pipe.
+        await #expect(processExitsWith: .success) {
+            let fixture = try BreakShortcutCommandTests()
+            let tool = fixture.tool("exit 0")
+            _ = Process() // Foundation can raise the limit when it first creates a Process.
+            var limit = rlimit()
+            try #require(getrlimit(RLIMIT_NOFILE, &limit) == 0)
+            let firstFree = open("/dev/null", O_RDONLY)
+            try #require(firstFree >= 0)
+            close(firstFree)
+            var reduced = limit
+            reduced.rlim_cur = min(limit.rlim_cur, rlim_t(firstFree + 4))
+            try #require(setrlimit(RLIMIT_NOFILE, &reduced) == 0)
+            let result = Result {
+                try BreakShortcut.run(identifier: "6A3F0C1E", for: .started(.short), tool: tool) { _ in }
+            }
+            try #require(setrlimit(RLIMIT_NOFILE, &limit) == 0)
+            #expect(throws: POSIXError(.EMFILE)) { try result.get() }
+        }
+    }
+
     @Test func aShortcutThatSucceedsWhileItSaysSomethingIsNoFailure() throws {
         // A command can print a warning and still succeed. What it says counts only once its exit shows that something
         // went wrong, so the warning mustn't make this a failure.
@@ -121,6 +164,26 @@ final class BreakShortcutCommandTests {
             exit 1
             """)
         #expect(failure?.errorDescription == "Error: The operation couldn’t be completed. Couldn’t find shortcut")
+    }
+
+    @Test func aShortcutReportsItsFailureEvenIfADescendantKeepsStandardErrorOpen() throws {
+        let ending = Handover<BreakShortcut.Failure?>()
+        try BreakShortcut.run(identifier: "6A3F0C1E", for: .started(.short), tool: tool("""
+            sleep 5 &
+            echo 'Error: Something went wrong' >&2
+            exit 1
+            """)) { ending.finish($0) }
+        let failure = try #require(ending.wait(seconds: 2.5))
+        #expect(failure?.errorDescription == "Error: Something went wrong")
+    }
+
+    @Test func closingStandardErrorDoesNotFinishAShortcut() throws {
+        let failure = try runToTheEnd("""
+            exec 2>&-
+            sleep 0.1
+            exit 7
+            """)
+        #expect(failure?.errorDescription == "shortcuts exited with status 7.")
     }
 
     @Test func aFailureThatTheCommandDoesNotExplainGivesItsStatus() throws {
