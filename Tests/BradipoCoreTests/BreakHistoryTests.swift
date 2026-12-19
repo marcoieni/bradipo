@@ -619,8 +619,11 @@ private func shortBreak(_ start: String, _ end: String, ended: BreakEnd) -> Entr
 }
 
 @Test func aSavedMomentIsRoundedDownToItsSecondSoItStaysOnItsDay() {
+    // The last moment Date can tell apart from midnight. In seconds since 1970 it already reads as midnight.
+    let midnight = moment("2026-12-01T00:00:00+01:00")
+    let justBefore = Date(timeIntervalSinceReferenceDate: midnight.timeIntervalSinceReferenceDate.nextDown)
     let history = BreakHistory(entries: [
-        Entry(start: moment("2026-11-30T23:59:59.750+01:00"), end: moment("2026-12-01T00:01:59.750+01:00"),
+        Entry(start: justBefore, end: moment("2026-12-01T00:01:59.750+01:00"),
               outcome: .break(.short, started: .due, ended: .ranFullLength)),
     ])
     let saved = BreakHistory(savedData: history.savedData)

@@ -260,8 +260,12 @@ extension BreakHistory {
         func encode(to encoder: any Encoder) throws {
             var values = encoder.unkeyedContainer()
             guard let entry else { return }
-            try values.encode(entry.start.timeIntervalSince1970.rounded(.down))
-            try values.encode(entry.end.timeIntervalSince1970.rounded(.down))
+            // Converting to seconds since 1970 first can round the last moment before midnight into the next day.
+            func wholeSecondsSince1970(_ date: Date) -> TimeInterval {
+                date.timeIntervalSinceReferenceDate.rounded(.down) + Date.timeIntervalBetween1970AndReferenceDate
+            }
+            try values.encode(wholeSecondsSince1970(entry.start))
+            try values.encode(wholeSecondsSince1970(entry.end))
             switch entry.outcome {
             case .break(let kind, let started, let ended):
                 try values.encode(kind == .short ? "short" : "long")
