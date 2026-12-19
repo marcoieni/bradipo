@@ -6,7 +6,7 @@ import SwiftUI
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-    private let menu = NSMenu()
+    private lazy var menu = makeMenu()
     private var isOpeningOrTrackingMenu = false
     private lazy var timerHeader = TimerMenuHeader(target: self, togglePause: #selector(togglePause),
                                                     snooze: #selector(snoozeBreak(_:)),
@@ -15,7 +15,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                                                     removeMinute: #selector(removeMinute))
     private lazy var breakActions = BreakActionItems(target: self, take: #selector(startBreak(_:)),
                                                      stop: #selector(endBreak))
-    private let takeLongBreak = NSMenuItem(title: "", action: #selector(startBreak(_:)), keyEquivalent: "")
+    private lazy var takeLongBreak = NSMenuItem(title: "", action: #selector(startBreak(_:)), keyEquivalent: "")
     private lazy var settings = SettingsWindow(host: SettingsHost(
         overlay: overlay, login: login, updater: Updater(),
         ignoredApps: Binding { @MainActor [weak self] in self?.ignoredApps ?? [:] } set: { @MainActor [weak self] in
@@ -155,7 +155,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         // bradipo shows no menu bar, but AppKit still looks up key equivalents in the main menu.
         NSApp.mainMenu = .keyEquivalents
-        buildMenu()
         if let button = statusItem.button {
             button.font = .menuBarCountdown
             button.target = self
@@ -378,7 +377,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         isQuitting = true
     }
 
-    private func buildMenu() {
+    private func makeMenu() -> NSMenu {
+        let menu = NSMenu()
         menu.delegate = self
         menu.autoenablesItems = false
         timerHeader.add(to: menu)
@@ -410,6 +410,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let quit = menu.addItem(withTitle: String(bradipo: "Quit bradipo"),
                                 action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         quit.target = NSApp
+        return menu
     }
 
     func menu(_ menu: NSMenu, willHighlight item: NSMenuItem?) {
@@ -547,14 +548,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let countdown = menuBarCountdown.isShown(for: clock) || slothIcon == nil ? clock.formattedRemainingTime : nil
         show(StatusItemLook(face: .init(countdown: countdown, symbol: symbol), toolTip: text.toolTip,
                             accessibilityLabel: text.accessibilityLabel))
+        // Opening the menu ticks before it shows, so a closed menu needs neither its views nor their updates.
         if isOpeningOrTrackingMenu {
             timerHeader.update(timer: clock, text: text, dimmed: symbol != nil)
+            breakActions.update(timer: clock, text: text)
+            // While the long break is next, the break action already offers it.
+            takeLongBreak.isHidden = resting || !clock.longBreaksEnabled || clock.breakKind == .long
+            takeLongBreak.isEnabled = clock.canStartBreak
         }
-        breakActions.update(timer: clock, text: text)
-        // It's there while a short break is next, to take the long break ahead of the cycle's schedule. While the long
-        // break is next, the break action already offers it.
-        takeLongBreak.isHidden = resting || !clock.longBreaksEnabled || clock.breakKind == .long
-        takeLongBreak.isEnabled = clock.canStartBreak
         if resting {
             overlay.show(timer: clock)
         } else {
