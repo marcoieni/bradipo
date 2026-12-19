@@ -1360,8 +1360,12 @@ private struct PhrasesEditor: View {
     /// Tall enough for every line typed, up to the most that show, so no phrase hides below the ones in view while
     /// the scroll bars are out of sight. A phrase that wraps takes more than one line, and can still make it scroll.
     private var height: CGFloat {
-        let typed = saved.count(where: \.isNewline) + 1
-        return CGFloat(min(max(typed, Self.lines.lowerBound), Self.lines.upperBound)) * Self.lineHeight
+        var typed = 1
+        for character in saved where character.isNewline {
+            typed += 1
+            if typed == Self.lines.upperBound { break }
+        }
+        return CGFloat(max(typed, Self.lines.lowerBound)) * Self.lineHeight
     }
 }
 

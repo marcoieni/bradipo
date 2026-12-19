@@ -27,6 +27,12 @@ import Testing
     #expect(BreakPhrases.hasPhrase("\n  Have a walk\n"))
 }
 
+@Test(arguments: ["\u{00a0}\u{200b}\r\n\u{2028}\u{3000}", " \u{301}", "\u{200d}", "🌿",
+                  String(repeating: " \r\n", count: 100) + "Stretch"])
+func theEditorsPlaceholderAgreesWithTheBannersFallback(text: String) {
+    #expect(BreakPhrases.hasPhrase(text) == (BreakPhrases.list(text, default: "Fallback") != ["Fallback"]))
+}
+
 @Test func blankLinesBetweenPhrasesAreLeftOut() {
     // Otherwise every blank line would be a break with nothing in the banner.
     #expect(BreakPhrases.list("\nHave a walk\n\n   \nStretch\n", default: "Short break") == ["Have a walk", "Stretch"])

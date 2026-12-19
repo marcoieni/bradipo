@@ -114,6 +114,24 @@ private struct Fixture: View {
                  "The keyboard went on to \(String(describing: keyboard(in: window)))")
 }
 
+@MainActor @Test func thePhraseEditorGrowsFromFourLinesToTen() throws {
+    let (defaults, suite) = try registeredDefaults()
+    defer { defaults.removePersistentDomain(forName: suite) }
+    // Blank lines count too, and a return and a line feed together start just one line.
+    func height(lines: Int) throws -> CGFloat {
+        defaults.set(String(repeating: "\r\n", count: lines - 1), forKey: DefaultsKey.shortBreakPhrases)
+        let window = try window(showing: .shortBreakPhrases, defaults: defaults, typed: Typed())
+        return try #require(editor(in: window)?.enclosingScrollView?.frame.height)
+    }
+
+    let four = try height(lines: 4)
+    let five = try height(lines: 5)
+    let ten = try height(lines: 10)
+    #expect(try height(lines: 1) == four)
+    #expect(four < five && five < ten)
+    #expect(try height(lines: 100) == ten)
+}
+
 @MainActor @Test func tabAndShiftTabGoIntoAPhraseListThatIsntGreyedOut() throws {
     let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
