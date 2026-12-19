@@ -76,6 +76,7 @@ final class UpdateInstallerTests {
     @Test(arguments: [
         (App(identifier: "com.example.other"), UpdateError.wrongApp),
         (App(version: "0.1.9"), .wrongApp),
+        (App(version: "0.+2.0"), .wrongApp),
         (App(minimumSystemVersion: "999.0"), .requiresMacOS("999.0")),
         (App(version: "0.1.9", versionAfterSigning: "0.2.0"), .invalidSignature),
         // The signature covers the executable's contents but not its execute permissions.

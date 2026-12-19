@@ -10,7 +10,7 @@ import Testing
     #expect(Version("28") == Version("28.0.0"))
 }
 
-@Test(arguments: ["", "1..2", "1.-2.3", "1.2.3-beta", "1.2.3.4"])
+@Test(arguments: ["", "1..2", "1.-2.3", "+1.2.3", "1.2.-0", "1.2.3-beta", "1.2.3.4"])
 func malformedVersionsAreRejected(_ string: String) {
     #expect(Version(string) == nil)
 }

@@ -8,7 +8,8 @@ public struct Version: Comparable, CustomStringConvertible, Sendable {
     public init?(_ string: some StringProtocol) {
         var components: [Int] = []
         for part in string.split(separator: ".", omittingEmptySubsequences: false) {
-            guard let number = Int(part), number >= 0 else { return nil }
+            // Int also accepts signs, so a bundle version such as "0.+2.0" could pass for "0.2.0".
+            guard part.allSatisfy(\.isNumber), let number = Int(part) else { return nil }
             components.append(number)
         }
         guard components.count <= 3 else { return nil }
