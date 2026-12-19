@@ -245,14 +245,10 @@ extension BreakHistory {
             var values = try decoder.unkeyedContainer()
             let start = try Date(timeIntervalSince1970: values.decode(Double.self))
             let end = try Date(timeIntervalSince1970: values.decode(Double.self))
-            let kind: BreakKind
-            switch try values.decode(String.self) {
-            case "away": return Entry(start: start, end: end, outcome: .timeAwayCountedAsLongBreak)
-            case "short": kind = .short
-            case "long": kind = .long
-            default: return nil
-            }
-            guard let started = try BreakStart(rawValue: values.decode(String.self)),
+            let rawKind = try values.decode(String.self)
+            if rawKind == "away" { return Entry(start: start, end: end, outcome: .timeAwayCountedAsLongBreak) }
+            guard let kind = BreakKind(rawValue: rawKind),
+                  let started = try BreakStart(rawValue: values.decode(String.self)),
                   let ended = try BreakEnd(rawValue: values.decode(String.self)) else { return nil }
             return Entry(start: start, end: end, outcome: .break(kind, started: started, ended: ended))
         }
@@ -268,7 +264,7 @@ extension BreakHistory {
             try values.encode(wholeSecondsSince1970(entry.end))
             switch entry.outcome {
             case .break(let kind, let started, let ended):
-                try values.encode(kind == .short ? "short" : "long")
+                try values.encode(kind.rawValue)
                 try values.encode(started.rawValue)
                 try values.encode(ended.rawValue)
             case .timeAwayCountedAsLongBreak:
