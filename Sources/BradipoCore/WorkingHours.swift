@@ -1,28 +1,5 @@
 import Foundation
 
-/// Days of the week, by the weekday numbers of `Calendar`: 1 for Sunday through 7 for Saturday.
-public struct DaysOfWeek: OptionSet, Sendable {
-    public let rawValue: Int
-
-    public init(rawValue: Int) {
-        self.rawValue = rawValue
-    }
-
-    /// The day with this `Calendar` weekday number.
-    public init(weekday: Int) {
-        rawValue = 1 << (weekday - 1)
-    }
-
-    public static let sunday = Self(weekday: 1)
-    public static let monday = Self(weekday: 2)
-    public static let tuesday = Self(weekday: 3)
-    public static let wednesday = Self(weekday: 4)
-    public static let thursday = Self(weekday: 5)
-    public static let friday = Self(weekday: 6)
-    public static let saturday = Self(weekday: 7)
-    public static let mondayToFriday: Self = [.monday, .tuesday, .wednesday, .thursday, .friday]
-}
-
 /// The hours of each day of the week during which breaks come due, in blocks from one time of day to another.
 /// A day without blocks is a day off, but for the hours of the day before that run past midnight into it.
 ///
@@ -58,7 +35,11 @@ public struct WorkingHours: Equatable, Sendable {
     }
 
     /// Monday to Friday, from 9:00 to 17:00.
-    public static let `default` = Self(start: 9 * 60, end: 17 * 60, days: .mondayToFriday)
+    public static let `default`: Self = {
+        var hours = Self()
+        for weekday in 2...6 { hours.addBlock(on: weekday) }
+        return hours
+    }()
 
     /// Each day's blocks, from Sunday to Saturday.
     private var week = [[Block]](repeating: [], count: 7)
@@ -67,13 +48,6 @@ public struct WorkingHours: Equatable, Sendable {
     public init(_ blocks: [Int: [Block]] = [:]) {
         for (weekday, blocks) in blocks {
             self[weekday: weekday] = blocks
-        }
-    }
-
-    /// The same block on each of the chosen days.
-    public init(start: Int, end: Int, days: DaysOfWeek) {
-        for weekday in 1...7 where days.contains(DaysOfWeek(weekday: weekday)) {
-            self[weekday: weekday] = [Block(start: start, end: end)]
         }
     }
 
