@@ -31,6 +31,24 @@ func workInterval(left seconds: TimeInterval) -> BreakTimer {
     return timer
 }
 
+extension WorkingHours {
+    /// The days used in the tests, by the weekday numbers of `Calendar`.
+    struct Days {
+        let weekdays: [Int]
+        static let sunday = Self(weekdays: [1])
+        static let monday = Self(weekdays: [2])
+        static let friday = Self(weekdays: [6])
+        static let saturday = Self(weekdays: [7])
+        static let mondayToFriday = Self(weekdays: Array(2...6))
+    }
+
+    /// The same block on each of the chosen days.
+    init(start: Int, end: Int, days: Days) {
+        self.init()
+        for weekday in days.weekdays { self[weekday: weekday] = [Block(start: start, end: end)] }
+    }
+}
+
 /// A set of defaults of its own, as on a Mac that bradipo has never run on, with the settings' defaults registered as
 /// at launch, and the name of its domain, which the test removes once it's done.
 @MainActor func registeredDefaults() throws -> (defaults: UserDefaults, suite: String) {
