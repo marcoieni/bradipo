@@ -12,6 +12,7 @@ import Testing
     picker.sizeToFit()
     picker.frame.origin = origin
     window.contentView?.addSubview(picker)
+    window.contentView?.layoutSubtreeIfNeeded()
     return picker
 }
 
@@ -26,6 +27,11 @@ import Testing
     picker.window?.convertToScreen(picker.convert(picker.bounds, to: nil)) ?? .zero
 }
 
+/// Depending on the AppKit version, the stepper is a view or just its cell.
+private func isStepper(_ element: Any?) -> Bool {
+    element is NSStepper || element is NSStepperCell
+}
+
 @MainActor @Test func aPickersStepperIsntAmongItsFieldsAccessibilityChildren() throws {
     let window = window()
     let plain = place(NSDatePicker(), in: window, at: NSPoint(x: 20, y: 20))
@@ -33,10 +39,10 @@ import Testing
 
     // AppKit's own picker lists its stepper, so the stepper exists by now.
     let plainChildren = try #require(plain.cell?.accessibilityChildren())
-    #expect(plainChildren.contains { $0 is NSStepperCell })
+    #expect(plainChildren.contains(where: isStepper))
     // bradipo's leaves it out, so VoiceOver has only the field to stop on.
     let children = try #require(picker.cell?.accessibilityChildren())
-    #expect(!children.contains { $0 is NSStepperCell })
+    #expect(!children.contains(where: isStepper))
 }
 
 @MainActor @Test func onlyTheStepperIsLeftOutOfAPickersChildren() throws {
@@ -61,13 +67,13 @@ import Testing
     plain.datePickerStyle = .textFieldAndStepper
     plain.sizeToFit()
     let plainField = try #require(plain.cell?.accessibilityChildren())
-    #expect(plainField.contains { $0 is NSStepperCell })
+    #expect(plainField.contains(where: isStepper))
     // bradipo's leaves that one out too, and has AppKit's other children, so none of the calendar's buttons stays.
     picker.datePickerStyle = .textFieldAndStepper
     picker.sizeToFit()
     let children = try #require(picker.cell?.accessibilityChildren())
-    #expect(!children.contains { $0 is NSStepperCell })
-    #expect(children.count == plainField.count { !($0 is NSStepperCell) })
+    #expect(!children.contains(where: isStepper))
+    #expect(children.count == plainField.count { !isStepper($0) })
 }
 
 @MainActor @Test func pointingAtAPickersStepperFindsItsField() throws {
@@ -75,17 +81,35 @@ import Testing
     let plain = place(NSDatePicker(), in: window, at: NSPoint(x: 20, y: 20))
     let picker = place(StepperlessDatePicker(), in: window, at: NSPoint(x: 20, y: 80))
 
-    // The middle of the stepper, from where AppKit says it is: at the field's trailing edge, which is on the left in a
-    // right-to-left layout.
-    let stepper = try #require(plain.cell?.accessibilityChildren()?.first { $0 is NSStepperCell } as? NSStepperCell)
-    let overPlainStepper = NSPoint(x: stepper.accessibilityFrame().midX, y: stepper.accessibilityFrame().midY)
-    #expect(window.accessibilityHitTest(overPlainStepper) is NSStepperCell)
-    // bradipo's picker is laid out like AppKit's, so its stepper is in the same place on it.
+    // Use AppKit's own stepper frame so both left-to-right and right-to-left layouts work.
+    let stepper = try #require(plain.cell?.accessibilityChildren()?.first(where: isStepper) as? NSAccessibilityProtocol)
+    let frame = stepper.accessibilityFrame()
     #expect(picker.frame.size == plain.frame.size)
     let dx = onScreen(picker).minX - onScreen(plain).minX
     let dy = onScreen(picker).minY - onScreen(plain).minY
-    let overStepper = NSPoint(x: overPlainStepper.x + dx, y: overPlainStepper.y + dy)
-    // There, the point finds the date field, which is the picker's cell. So VoiceOver's cursor or Hover Text following
-    // the pointer there reads the field's label and time.
-    #expect(window.accessibilityHitTest(overStepper) as AnyObject === picker.cell)
+    // Hit-test both arrows through the window. A stepper with its own view can receive the hit directly.
+    for y in [frame.midY - frame.height / 4, frame.midY + frame.height / 4] {
+        let overPlainStepper = NSPoint(x: frame.midX, y: y)
+        let hit = try #require(window.accessibilityHitTest(overPlainStepper) as? NSAccessibilityProtocol)
+        #expect(isStepper(hit) || isStepper(hit.accessibilityParent()))
+        let overStepper = NSPoint(x: frame.midX + dx, y: y + dy)
+        #expect(window.accessibilityHitTest(overStepper) as AnyObject === picker.cell)
+    }
+}
+
+@MainActor @Test func aStepperWithItsOwnViewStillStepsTheDate() throws {
+    let window = window()
+    let plain = place(NSDatePicker(), in: window, at: NSPoint(x: 20, y: 20))
+    // Where AppKit only has a cell, bradipo leaves it alone.
+    guard plain.subviews.contains(where: isStepper) else { return }
+    let picker = place(StepperlessDatePicker(), in: window, at: NSPoint(x: 20, y: 80))
+    let stepper = try #require(picker.subviews.first(where: isStepper) as? NSStepper)
+    let start = Date(timeIntervalSinceReferenceDate: 9 * 3600)
+    picker.dateValue = start
+    stepper.doubleValue += stepper.increment
+    #expect(stepper.sendAction(stepper.action, to: stepper.target))
+    #expect(picker.dateValue != start)
+    stepper.doubleValue -= stepper.increment
+    #expect(stepper.sendAction(stepper.action, to: stepper.target))
+    #expect(picker.dateValue == start)
 }

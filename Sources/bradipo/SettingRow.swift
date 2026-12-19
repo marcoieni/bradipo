@@ -1496,7 +1496,7 @@ private extension View {
 /// The chosen apps and the ones to choose from, each with a switch that chooses it, and a button that chooses apps on
 /// disk. A greyed-out list reads no apps to choose from, as none of them could be chosen, so it doesn't say there are
 /// none either.
-private struct AppList: View {
+struct AppList: View {
     let setting: Setting
     /// The chosen apps, as names by identifier.
     @Binding var chosen: [String: String]
@@ -1513,6 +1513,9 @@ private struct AppList: View {
     let readCandidates: @MainActor () -> [NamedApp]
     @Environment(\.isEnabled) private var isEnabled
     @ViewState private var apps = AppChoices(candidates: [], chosen: [])
+    /// The host saves the choice without notifying SwiftUI. Keep the switches observable so VoiceOver gets the
+    /// new value straight away, while the list above keeps its order.
+    @ViewState private var selected = Set<String>()
 
     var body: some View {
         LabeledContent {
@@ -1533,7 +1536,8 @@ private struct AppList: View {
         // Keep this snapshot while switches are used, so a second click reaches the same app even if it closed.
         // Reopening the list, returning to the window, or adding an app refreshes the groups.
         ForEach(candidatesFirst ? apps.candidates + apps.chosen : apps.chosen + apps.candidates, id: \.id) { app in
-            AppToggle(app: app, detail: apps.candidates.contains(app) ? candidateDetail : nil, chosen: $chosen)
+            AppToggle(app: app, detail: apps.candidates.contains(app) ? candidateDetail : nil,
+                      isChosen: selection(for: app))
         }
         if let emptyText, isEnabled && apps.candidates.isEmpty && apps.chosen.isEmpty {
             Text(emptyText)
@@ -1547,6 +1551,14 @@ private struct AppList: View {
     /// they're read then too.
     private func refresh() {
         apps = AppChoices(candidates: isEnabled ? readCandidates() : [], saved: chosen)
+        selected = Set(chosen.keys)
+    }
+
+    private func selection(for app: NamedApp) -> Binding<Bool> {
+        Binding { selected.contains(app.id) } set: { isChosen in
+            chosen[app.id] = isChosen ? app.name : nil
+            selected = Set(chosen.keys)
+        }
     }
 
     /// Chooses apps on disk, which needn't be open or using the microphone, such as a game to set up before playing
@@ -1575,13 +1587,10 @@ private struct AppList: View {
 private struct AppToggle: View {
     let app: NamedApp
     let detail: String?
-    /// The chosen apps, as names by identifier.
-    @Binding var chosen: [String: String]
+    @Binding var isChosen: Bool
 
     var body: some View {
-        Toggle(isOn: Binding { chosen[app.id] != nil } set: { isChosen in
-            chosen[app.id] = isChosen ? app.name : nil
-        }) {
+        Toggle(isOn: $isChosen) {
             Label {
                 RowLabel(title: app.name, detail: detail)
             } icon: {

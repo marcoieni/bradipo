@@ -68,8 +68,8 @@ public enum BreakShortcut {
             }
             let listed: (output: Data, errors: Data)
             do {
-                guard let data = try readList(output: output.fileHandleForReading, errors: errors.fileHandleForReading,
-                                              until: deadline),
+                guard let data = try readPipes(output: output.fileHandleForReading, errors: errors.fileHandleForReading,
+                                               until: deadline),
                       exited.wait(timeout: deadline) == .success else {
                     // A partial list would make Settings take the shortcuts left out for deleted.
                     throw timeoutFailure
@@ -90,10 +90,12 @@ public enum BreakShortcut {
         }
     }
 
-    /// Drains both pipes on the listing thread. A descendant can inherit either write end, so EOF has the same
-    /// deadline as the command. Closing our read ends on return releases them even if the descendant lives on.
-    private static func readList(output: FileHandle, errors: FileHandle,
-                                 until deadline: DispatchTime) throws -> (output: Data, errors: Data)? {
+    /// A list needs both pipes to reach EOF by its deadline. A run has no deadline and its output is discarded,
+    /// so its first pipe signals the command's exit instead. A descendant can keep standard error open after
+    /// that, so collect only the diagnostics already in the pipe, then let both read ends go.
+    /// A descendant that writes to standard error after we close it may get a broken pipe.
+    private static func readPipes(output: FileHandle, errors: FileHandle,
+                                  until deadline: DispatchTime?) throws -> (output: Data, errors: Data)? {
         defer {
             try? output.close()
             try? errors.close()
@@ -102,13 +104,22 @@ public enum BreakShortcut {
         var buffer = [UInt8](repeating: 0, count: 65536)
         var printed = Data()
         var said = Data()
-        let end = deadline.uptimeNanoseconds
         while pipes.contains(where: { $0.fd >= 0 }) {
-            let now = DispatchTime.now().uptimeNanoseconds
-            guard now < end else { return nil }
-            let remaining = end - now
-            let milliseconds = Int32(clamping: (remaining - 1) / 1_000_000 + 1)
-            if poll(&pipes, nfds_t(pipes.count), milliseconds) < 0 {
+            let milliseconds: Int32
+            if let end = deadline?.uptimeNanoseconds {
+                let now = DispatchTime.now().uptimeNanoseconds
+                guard now < end else { return nil }
+                let remaining = end - now
+                milliseconds = Int32(clamping: (remaining - 1) / 1_000_000 + 1)
+            } else if pipes[0].fd >= 0 {
+                milliseconds = -1 // Wait for diagnostics or the command's exit.
+            } else {
+                if said.count == errorLimit { break }
+                milliseconds = 0 // The command has exited. Don't wait for more diagnostics.
+            }
+            let ready = poll(&pipes, nfds_t(pipes.count), milliseconds)
+            if ready == 0 && milliseconds == 0 { break }
+            if ready < 0 {
                 let code = errno
                 if code == EINTR { continue }
                 throw NSError(domain: NSPOSIXErrorDomain, code: Int(code))
@@ -148,7 +159,7 @@ public enum BreakShortcut {
     ///
     /// - Returns: The running `shortcuts` command. Nothing needs to keep it. Don't set its termination handler, which
     ///   tells `run` when to call `finished`: `finished` says when the command ends.
-    /// - Throws: What `Process` reports for a launch that fails.
+    /// - Throws: A pipe error or what `Process` reports for a launch that fails.
     @discardableResult
     public static func run(identifier: String, for event: BreakEvent, tool: URL = tool,
                            finished: @escaping @Sendable (Failure?) -> Void) throws -> Process {
@@ -160,23 +171,41 @@ public enum BreakShortcut {
         // The input waits in the pipe for the command to read it. Written once the command has started, it could find
         // the command gone, such as for a shortcut that doesn't exist, and writing to a pipe that nobody reads would
         // end this process.
-        let input = Pipe()
+        let input = try makePipe()
         try input.fileHandleForWriting.write(contentsOf: Data(Self.input(for: event).utf8))
         try input.fileHandleForWriting.close()
-        let errors = Pipe()
+        let errors = try makePipe()
         process.standardInput = input
         process.standardOutput = FileHandle.nullDevice
         process.standardError = errors
-        let exited = exitSignal(of: process)
-        try process.run()
+        // Closing this pipe wakes the thread even when a descendant still holds the error pipe open.
+        let exited = try makePipe()
+        process.terminationHandler = { _ in try? exited.fileHandleForWriting.close() }
+        do {
+            try process.run()
+        } catch {
+            // Foundation keeps the handler, and with it both ends of the exit pipe, after a failed launch.
+            process.terminationHandler = nil
+            throw error
+        }
         // On a thread of its own rather than a dispatch queue's, as it waits for as long as the shortcut runs. The
         // dispatch queues share some dozens of threads, which shortcuts that never finish could otherwise use up.
         Thread {
-            let said = start(of: errors.fileHandleForReading)
-            exited.wait()
-            finished(failure(of: process, said: said))
+            let data = try? readPipes(output: exited.fileHandleForReading, errors: errors.fileHandleForReading,
+                                      until: nil)
+            // Normally the exit pipe already told us the command is gone. Even if a pipe failed, its
+            // termination status is only safe to read after it has exited.
+            process.waitUntilExit()
+            finished(failure(of: process, said: data?.errors ?? Data()))
         }.start()
         return process
+    }
+
+    /// Despite its nonoptional signature, Pipe() can return nil when the process runs out of descriptors.
+    /// Reading either handle's descriptor then gives zero, which would have the worker read standard input.
+    private static func makePipe() throws -> Pipe {
+        guard let pipe = Pipe() as Pipe? else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EMFILE) }
+        return pipe
     }
 
     /// Signals once `process`, which hasn't started yet, has exited, by when its status is final.
@@ -193,20 +222,6 @@ public enum BreakShortcut {
     }
 
     private static let errorLimit = 4096
-
-    /// The first few kilobytes that come through `handle`, which is read to its end, so that its writer never waits
-    /// for room. That's far more than the line or two that `shortcuts` says when something goes wrong, and a shortcut
-    /// that says much more doesn't fill the log.
-    private static func start(of handle: FileHandle) -> Data {
-        var kept = Data()
-        // Each chunk read is autoreleased, and a thread such as the one that `run` waits on empties its pool only as it
-        // ends. A pool for each read frees the chunk once it's been looked at, rather than holding all that a shortcut
-        // says until it finishes.
-        while let chunk = autoreleasepool(invoking: { try? handle.read(upToCount: 65536) }), !chunk.isEmpty {
-            kept.append(chunk.prefix(errorLimit - kept.count))
-        }
-        return kept
-    }
 
     /// What went wrong with the command that has exited, from what it `said`, or nil if it succeeded.
     private static func failure(of process: Process, said: Data) -> Failure? {
