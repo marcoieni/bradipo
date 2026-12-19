@@ -86,8 +86,7 @@ final class MicrophoneMonitor {
     }
 
     /// Registers the listeners that report an audio device starting or stopping, and brings them up to date when the
-    /// device list changes. Call it on every sample, so a device that arrives while nothing reads gets its listener
-    /// anyway.
+    /// device list changes. Call it before checking for a meeting.
     func observe() {
         if system == nil { observeSystem() }
         guard system != nil, needsDeviceRefresh, let devices = try? AudioHardwareSystem.shared.devices else { return }

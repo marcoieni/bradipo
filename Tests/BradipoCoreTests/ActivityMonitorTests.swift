@@ -45,6 +45,39 @@ private final class RegularApp: NSRunningApplication, @unchecked Sendable {
     #expect(ticks == 2)
 }
 
+@MainActor @Test func audioListenersOnlyStayForSamplesThatCheckForAMeeting() {
+    let workspace = NotificationCenter()
+    let monitor = ActivityMonitor(workspace: workspace)
+    // The Mac running the tests can be locked or its display asleep.
+    workspace.post(name: NSWorkspace.screensDidWakeNotification, object: nil)
+    monitor.notePersonPresent()
+    func sample(readDevices: Bool, detectMeetings: Bool = true) {
+        _ = monitor.sample(detectMeetings: detectMeetings, includingCamera: false, readDevices: readDevices)
+    }
+
+    sample(readDevices: false)
+    #expect(monitor.microphone == nil)
+    // The open menu, a held break or its grace period can check every second. Keep the same listeners then.
+    sample(readDevices: true)
+    weak let listening = monitor.microphone
+    #expect(listening != nil)
+    sample(readDevices: true)
+    #expect(monitor.microphone === listening)
+    sample(readDevices: false)
+    #expect(listening == nil)
+    #expect(monitor.microphone == nil)
+
+    monitor.ignoredMicrophoneApps = ["example.recorder"]
+    sample(readDevices: true)
+    #expect(monitor.microphone?.ignoredApps == ["example.recorder"])
+    sample(readDevices: true, detectMeetings: false)
+    #expect(monitor.microphone == nil)
+
+    workspace.post(name: NSWorkspace.willSleepNotification, object: nil)
+    sample(readDevices: true)
+    #expect(monitor.microphone == nil)
+}
+
 @MainActor @Test(arguments: [false, true])
 func choosingTheFirstAppAndClearingTheListUpdateTheQuitWatch(clearBeforeQuit: Bool) async {
     let workspace = NotificationCenter()
