@@ -314,8 +314,6 @@ public struct BreakTimer: Sendable {
                 shortBreaksBeforeLongBreak: Int = Self.defaultShortBreaksBeforeLongBreak,
                 longBreaksEnabled: Bool = true, snoozeDuration: TimeInterval = Self.defaultSnoozeDuration,
                 meetingGracePeriod: TimeInterval = 0, appGracePeriod: TimeInterval = 0, now: TimeInterval) {
-        precondition(workDuration >= 1 && breakDuration >= 1 && longBreakDuration >= 1 && shortBreaksBeforeLongBreak >= 1
-            && snoozeDuration >= 1 && meetingGracePeriod >= 0 && appGracePeriod >= 0)
         self.workDuration = workDuration
         self.breakDuration = breakDuration
         self.longBreakDuration = longBreakDuration
@@ -326,6 +324,12 @@ public struct BreakTimer: Sendable {
         self.appGracePeriod = appGracePeriod
         remaining = workDuration
         lastTick = now
+        checkSchedule()
+    }
+
+    private func checkSchedule() {
+        precondition(workDuration >= 1 && breakDuration >= 1 && longBreakDuration >= 1 && shortBreaksBeforeLongBreak >= 1
+            && snoozeDuration >= 1 && meetingGracePeriod >= 0 && appGracePeriod >= 0)
     }
 
     /// Supply monotonic timestamps and sample the environment before deciding a break is due.
@@ -690,32 +694,27 @@ public struct BreakTimer: Sendable {
         longBreaksEnabled: Bool? = nil, snoozeDuration: TimeInterval? = nil,
         meetingGracePeriod: TimeInterval? = nil, appGracePeriod: TimeInterval? = nil, at now: TimeInterval
     ) {
-        let longDuration = longBreakDuration ?? self.longBreakDuration
-        let shortCount = shortBreaksBeforeLongBreak ?? self.shortBreaksBeforeLongBreak
-        let snoozeDuration = snoozeDuration ?? self.snoozeDuration
-        let meetingGracePeriod = meetingGracePeriod ?? self.meetingGracePeriod
-        let appGracePeriod = appGracePeriod ?? self.appGracePeriod
-        precondition(workDuration >= 1 && breakDuration >= 1 && longDuration >= 1 && shortCount >= 1
-            && snoozeDuration >= 1 && meetingGracePeriod >= 0 && appGracePeriod >= 0)
         let restartsWork = phase == .working && self.workDuration != workDuration
         self.workDuration = workDuration
+        self.breakDuration = breakDuration
+        self.longBreakDuration = longBreakDuration ?? self.longBreakDuration
+        self.shortBreaksBeforeLongBreak = shortBreaksBeforeLongBreak ?? self.shortBreaksBeforeLongBreak
+        self.longBreaksEnabled = longBreaksEnabled ?? self.longBreaksEnabled
+        // A snooze that's running keeps its length, as a break does, and so does a grace period.
+        self.snoozeDuration = snoozeDuration ?? self.snoozeDuration
+        self.meetingGracePeriod = meetingGracePeriod ?? self.meetingGracePeriod
+        self.appGracePeriod = appGracePeriod ?? self.appGracePeriod
+        checkSchedule()
+
         if restartsWork {
             resetWorkCountdown()
             lastTick = now
         }
-        self.breakDuration = breakDuration
-        self.longBreakDuration = longDuration
-        self.shortBreaksBeforeLongBreak = shortCount
-        self.longBreaksEnabled = longBreaksEnabled ?? self.longBreaksEnabled
         if !self.longBreaksEnabled {
             shortBreaksTaken = 0
             // Turning them on again starts a new cycle, so snoozing a long break that's running mustn't bring back the
             // one it ended.
             activeBreak?.cycleEnd = nil
         }
-        // A snooze that's running keeps its length, as a break does, and so does a grace period.
-        self.snoozeDuration = snoozeDuration
-        self.meetingGracePeriod = meetingGracePeriod
-        self.appGracePeriod = appGracePeriod
     }
 }
