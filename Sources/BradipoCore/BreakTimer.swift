@@ -96,18 +96,11 @@ public struct BreakTimer: Sendable {
     public var snoozeLength: TimeInterval? { snoozeLength(for: snoozeDuration) }
     /// How long a break that's snoozed for `length` stays away, which is as `snoozeLength` is for the length set.
     private func snoozeLength(for length: TimeInterval) -> TimeInterval? {
-        outsideWorkingHours ? nil : Self.cappedSnoozeLength(length, workDuration: workDuration)
+        outsideWorkingHours ? nil : Self.cappedDelay(length, workDuration: workDuration)
     }
-    /// How long a snooze for `length` lasts with a work interval of `workDuration`, within working hours: no longer
-    /// than the work interval. Settings says so while the snooze length set is longer, since its pop-up still shows
-    /// that length, which stays saved for when the work interval is long enough again.
-    public static func cappedSnoozeLength(_ length: TimeInterval, workDuration: TimeInterval) -> TimeInterval {
-        min(length, workDuration)
-    }
-    /// How long a grace period of `length` lasts with a work interval of `workDuration`: no longer than the work
-    /// interval, as `meetingGracePeriod` says. Settings says so while the grace period set is longer, since its pop-up
-    /// still shows that length.
-    public static func cappedGracePeriod(_ length: TimeInterval, workDuration: TimeInterval) -> TimeInterval {
+    /// A snooze or grace period lasts at most one work interval, so its countdown fits in the same space in the
+    /// menu bar. Settings shows this limit alongside the saved length when that length is longer.
+    static func cappedDelay(_ length: TimeInterval, workDuration: TimeInterval) -> TimeInterval {
         min(length, workDuration)
     }
     /// The lengths that the snooze controls offer to snooze a break for, shortest first: `snoozeLength`, which the
@@ -415,7 +408,7 @@ public struct BreakTimer: Sendable {
                     case nil: max(meetingGracePeriod, appGracePeriod)
                     }
                     if wasHeld && gracePeriod > 0 {
-                        remaining = Self.cappedGracePeriod(gracePeriod, workDuration: workDuration)
+                        remaining = Self.cappedDelay(gracePeriod, workDuration: workDuration)
                         isInGracePeriod = true
                     }
                     if remaining == 0 { start(kind ?? breakKind, byHand: byHand, at: now) }
