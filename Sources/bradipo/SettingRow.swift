@@ -27,7 +27,7 @@ struct SettingRow: View {
         case .longBreakFrequency:
             DependentRow(on: DefaultsKey.longBreaksEnabled) { ShortBreakCount(apply: host.apply) }
         case .snoozeLength:
-            SnoozeLength(apply: host.apply)
+            BreakDelayPicker(setting: setting, key: DefaultsKey.snoozeSeconds, apply: host.apply)
         case .workingHoursOnly:
             SavedToggle(setting: setting, key: DefaultsKey.workingHoursOnly, apply: host.apply)
         case .workingHours:
@@ -72,7 +72,7 @@ struct SettingRow: View {
             }
         case .meetingGracePeriod:
             DependentRow(on: DefaultsKey.deferBreaksDuringMeetings) {
-                GracePeriod(setting: setting, key: DefaultsKey.meetingGracePeriodSeconds, apply: host.apply)
+                BreakDelayPicker(setting: setting, key: DefaultsKey.meetingGracePeriodSeconds, apply: host.apply)
             }
         case .ignoredApps:
             // The apps using the microphone now, then the ignored ones. While nothing can be ignored, the greyed-out
@@ -85,7 +85,7 @@ struct SettingRow: View {
                         readCandidates: MicrophoneMonitor.recordingApps)
             }
         case .appGracePeriod:
-            GracePeriod(setting: setting, key: DefaultsKey.appGracePeriodSeconds, apply: host.apply)
+            BreakDelayPicker(setting: setting, key: DefaultsKey.appGracePeriodSeconds, apply: host.apply)
         case .appsHoldingBreaks:
             // The apps that hold breaks, then the other open apps. An app inside another, such as Simulator inside
             // Xcode, is in front as itself, so choosing it on disk adds it.
@@ -913,44 +913,29 @@ struct DurationPicker: View {
     }
 }
 
-/// The snooze length's pop-up, which also says the longest a snooze lasts while the work interval is shorter than the
-/// length set. The pop-up keeps showing the length set, which stays saved for when the work interval is long enough
-/// again.
-private struct SnoozeLength: View {
-    let apply: () -> Void
-    @AppStorage(DefaultsKey.snoozeSeconds) private var snooze = 0
-    @AppStorage(DefaultsKey.workSeconds) private var work = 0
-
-    var body: some View {
-        DurationPicker(setting: .snoozeLength, key: DefaultsKey.snoozeSeconds,
-                       presets: BreakTimer.snoozePresets.map { Int($0) },
-                       note: Setting.snoozeLengthNote(snoozeDuration: TimeInterval(ScheduleLimits.seconds(snooze)),
-                                                      workDuration: TimeInterval(ScheduleLimits.seconds(work))),
-                       apply: apply)
-    }
-}
-
-/// The pop-up of a grace period, saved under `key`, which also says the longest the grace period lasts while the work
-/// interval is shorter than the length set, as `SnoozeLength` does for a snooze.
-private struct GracePeriod: View {
+/// Only snoozes and grace periods depend on the work interval, so only their pop-ups watch it for changes.
+private struct BreakDelayPicker: View {
     let setting: Setting
     let key: String
     let apply: () -> Void
-    @AppStorage private var grace: Int
+    @AppStorage private var saved: Int
     @AppStorage(DefaultsKey.workSeconds) private var work = 0
 
     init(setting: Setting, key: String, apply: @escaping () -> Void) {
         self.setting = setting
         self.key = key
         self.apply = apply
-        _grace = AppStorage(wrappedValue: 0, key)
+        _saved = AppStorage(wrappedValue: 0, key)
     }
 
     var body: some View {
-        DurationPicker(setting: setting, key: key, presets: [5, 10, 20, 30, 60], canBeOff: true,
-                       note: Setting.gracePeriodNote(
-                           gracePeriod: TimeInterval(ScheduleLimits.seconds(grace, canBeOff: true)),
-                           workDuration: TimeInterval(ScheduleLimits.seconds(work))),
+        let isSnooze = setting == .snoozeLength
+        let length = ScheduleLimits.seconds(saved, canBeOff: !isSnooze)
+        DurationPicker(setting: setting, key: key,
+                       presets: isSnooze ? BreakTimer.snoozePresets.map { Int($0) } : [5, 10, 20, 30, 60],
+                       canBeOff: !isSnooze,
+                       note: setting.delayNote(for: TimeInterval(length),
+                                               workDuration: TimeInterval(ScheduleLimits.seconds(work))),
                        apply: apply)
     }
 }

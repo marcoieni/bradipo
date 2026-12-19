@@ -72,60 +72,68 @@ private let english = Locale(identifier: "en")
 @Test func theSnoozeRowSaysTheLongestASnoozeLastsWhileTheWorkIntervalIsShorter() {
     // The pop-up shows the 10 minutes set, but no snooze lasts longer than the 5 of the work interval: the banner's
     // button and the tooltip of the menu's say so during a break. The shorter lengths they offer last as they say.
-    #expect(Setting.snoozeLengthNote(snoozeDuration: 600, workDuration: 300, in: english)
+    #expect(Setting.snoozeLength.delayNote(for: 600, workDuration: 300, in: english)
         == "The work interval is shorter, so a snooze lasts at most 5 min.")
 }
 
 @Test func theSnoozeRowAddsNothingWhileASnoozeLastsAsLongAsTheLengthSet() {
     // The default 2-minute snooze length within the default 20-minute work interval.
-    #expect(Setting.snoozeLengthNote(snoozeDuration: 120, workDuration: 1200, in: english) == nil)
+    #expect(Setting.snoozeLength.delayNote(for: 120, workDuration: 1200, in: english) == nil)
 }
 
 @Test func aSnoozeLengthAsLongAsTheWorkIntervalLastsInFull() {
     // Nothing is cut short, so the row has nothing to add.
-    #expect(Setting.snoozeLengthNote(snoozeDuration: 300, workDuration: 300, in: english) == nil)
+    #expect(Setting.snoozeLength.delayNote(for: 300, workDuration: 300, in: english) == nil)
 }
 
 @Test func theSnoozeRowWritesTheLongestSnoozeAsThePopUpWritesLengths() {
     // A custom work interval of 1:30 holds a 2-minute snooze to 1:30, written in the units of the pop-up's lengths.
-    #expect(Setting.snoozeLengthNote(snoozeDuration: 120, workDuration: 90, in: english)
+    #expect(Setting.snoozeLength.delayNote(for: 120, workDuration: 90, in: english)
         == "The work interval is shorter, so a snooze lasts at most 1 min 30 sec.")
 }
 
 @Test func theSnoozeRowSaysTheLongestSnoozeInTheLanguageOfTheWindow() {
     // The line and the length in it are both in Italian, as the rest of the row is.
-    #expect(Setting.snoozeLengthNote(snoozeDuration: 600, workDuration: 300, in: Locale(identifier: "it"))
+    #expect(Setting.snoozeLength.delayNote(for: 600, workDuration: 300, in: Locale(identifier: "it"))
         == "L’intervallo di lavoro è più breve, quindi un posticipo dura al massimo 5 min.")
 }
 
-@Test func theGracePeriodRowSaysTheLongestItLastsWhileTheWorkIntervalIsShorter() {
+private let gracePeriods: [Setting] = [.meetingGracePeriod, .appGracePeriod]
+
+@Test(arguments: gracePeriods)
+func theGracePeriodRowSaysTheLongestItLastsWhileTheWorkIntervalIsShorter(setting: Setting) {
     // The pop-up shows the minute set, but a grace period lasts no longer than the 30 seconds of the work interval.
-    #expect(Setting.gracePeriodNote(gracePeriod: 60, workDuration: 30, in: english)
+    #expect(setting.delayNote(for: 60, workDuration: 30, in: english)
         == "The work interval is shorter, so the grace period lasts at most 30 sec.")
 }
 
-@Test func theGracePeriodRowAddsNothingWhileItLastsAsLongAsItsSet() {
+@Test(arguments: gracePeriods)
+func theGracePeriodRowAddsNothingWhileItLastsAsLongAsItsSet(setting: Setting) {
     // A 20-second grace period within the default 20-minute work interval.
-    #expect(Setting.gracePeriodNote(gracePeriod: 20, workDuration: 1200, in: english) == nil)
+    #expect(setting.delayNote(for: 20, workDuration: 1200, in: english) == nil)
 }
 
-@Test func aGracePeriodAsLongAsTheWorkIntervalLastsInFull() {
-    #expect(Setting.gracePeriodNote(gracePeriod: 30, workDuration: 30, in: english) == nil)
+@Test(arguments: gracePeriods)
+func aGracePeriodAsLongAsTheWorkIntervalLastsInFull(setting: Setting) {
+    #expect(setting.delayNote(for: 30, workDuration: 30, in: english) == nil)
 }
 
-@Test func aGracePeriodThatsOffHasNothingToCutShort() {
+@Test(arguments: gracePeriods)
+func aGracePeriodThatsOffHasNothingToCutShort(setting: Setting) {
     // Off, as until Settings turns it on, even within the shortest work interval.
-    #expect(Setting.gracePeriodNote(gracePeriod: 0, workDuration: 1, in: english) == nil)
+    #expect(setting.delayNote(for: 0, workDuration: 1, in: english) == nil)
 }
 
-@Test func theGracePeriodRowWritesTheLongestAsThePopUpWritesLengths() {
+@Test(arguments: gracePeriods)
+func theGracePeriodRowWritesTheLongestAsThePopUpWritesLengths(setting: Setting) {
     // A custom work interval of 1:30 holds a custom 5-minute grace period to 1:30.
-    #expect(Setting.gracePeriodNote(gracePeriod: 300, workDuration: 90, in: english)
+    #expect(setting.delayNote(for: 300, workDuration: 90, in: english)
         == "The work interval is shorter, so the grace period lasts at most 1 min 30 sec.")
 }
 
-@Test func theGracePeriodRowSaysTheLongestInTheLanguageOfTheWindow() {
-    #expect(Setting.gracePeriodNote(gracePeriod: 60, workDuration: 30, in: Locale(identifier: "it"))
+@Test(arguments: gracePeriods)
+func theGracePeriodRowSaysTheLongestInTheLanguageOfTheWindow(setting: Setting) {
+    #expect(setting.delayNote(for: 60, workDuration: 30, in: Locale(identifier: "it"))
         == "L’intervallo di lavoro è più breve, quindi il periodo di tolleranza dura al massimo 30 s.")
 }
 

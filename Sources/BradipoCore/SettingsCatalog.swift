@@ -191,7 +191,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         let detail: String.LocalizationValue? = switch self {
         case .longBreaks: "Turn off to take only short breaks."
         // The break that comes back counts toward the long break as any other does. A snooze can last less than the
-        // length set, which `snoozeLengthNote` adds.
+        // length set, which `delayNote` adds.
         case .snoozeLength:
             "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long."
         case .workingHoursOnly: "Outside them, no break comes due, and the countdown waits at its full length."
@@ -227,29 +227,21 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         return detail.map { String(bradipo: $0, locale: locale) }
     }
 
-    /// What the snooze row adds to its detail, in the language of `locale`, while the work interval saved is shorter
-    /// than the snooze length saved: the longest a snooze lasts then, as `BreakTimer.cappedSnoozeLength` has it. The
-    /// row's pop-up still shows the length set, which the banner and the menu don't offer then. The shorter lengths
-    /// that they offer last as long as they say. Nil while a snooze can last as long as the length set.
-    public static func snoozeLengthNote(snoozeDuration: TimeInterval, workDuration: TimeInterval,
-                                        in locale: Locale = .interface) -> String? {
-        let length = BreakTimer.cappedSnoozeLength(snoozeDuration, workDuration: workDuration)
-        guard length < snoozeDuration else { return nil }
+    /// The longest a snooze or grace period lasts when the work interval cuts it short. The pop-up still shows
+    /// the saved length, which applies again once the work interval is long enough.
+    /// Returns nil for other settings or when the full length fits in the work interval.
+    public func delayNote(for duration: TimeInterval, workDuration: TimeInterval,
+                          in locale: Locale = .interface) -> String? {
+        let length = BreakTimer.cappedDelay(duration, workDuration: workDuration)
+        guard length < duration else { return nil }
         let longest = DurationDraft.title(Int(length), in: locale)
-        return String(bradipo: "The work interval is shorter, so a snooze lasts at most \(longest).", locale: locale)
-    }
-
-    /// What a grace period's row adds to its detail, in the language of `locale`, while the work interval saved is
-    /// shorter than the grace period saved: the longest the grace period lasts then, as `BreakTimer.cappedGracePeriod`
-    /// has it. The row's pop-up still shows the length set. Nil while the grace period can last as long as it's set,
-    /// as it does while it's off.
-    public static func gracePeriodNote(gracePeriod: TimeInterval, workDuration: TimeInterval,
-                                       in locale: Locale = .interface) -> String? {
-        let length = BreakTimer.cappedGracePeriod(gracePeriod, workDuration: workDuration)
-        guard length < gracePeriod else { return nil }
-        let longest = DurationDraft.title(Int(length), in: locale)
-        return String(bradipo: "The work interval is shorter, so the grace period lasts at most \(longest).",
-                      locale: locale)
+        return switch self {
+        case .snoozeLength:
+            String(bradipo: "The work interval is shorter, so a snooze lasts at most \(longest).", locale: locale)
+        case .meetingGracePeriod, .appGracePeriod:
+            String(bradipo: "The work interval is shorter, so the grace period lasts at most \(longest).", locale: locale)
+        default: nil
+        }
     }
 
     /// What the banner's row says in place of its detail, in the language of `locale`, while the border glow's
