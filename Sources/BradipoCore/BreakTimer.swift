@@ -19,8 +19,10 @@ public enum BreakPhase: Equatable, Sendable {
     case working, resting
 }
 
-public enum BreakKind: Sendable {
-    case short, long
+/// The history saves these raw values and scripts and shortcuts receive them, so they can't change.
+public enum BreakKind: String, Sendable {
+    case short = "short"
+    case long = "long"
 
     /// The name of this kind of break in the language of `locale`, as the menu, the banner and Settings show it.
     public func title(in locale: Locale = .interface) -> String {
