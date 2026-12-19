@@ -23,9 +23,22 @@ public struct StatusText: Sendable {
     /// countdown, the one place it can learn why. During a break it hears there which break is running, as the item
     /// that stops the break also says.
     public let menuAccessibilityLabel: String
+
+    // Only the open menu needs the action labels. Format them on demand from the same tick as the status item.
+    private let timer: BreakTimer
+    private let locale: Locale
+    private let activityStatus: String?
+
     /// "Take a Short Break" or "Take a Long Break", whichever is next, or "Stop Short Break" or "Stop Long Break"
     /// during one.
-    public let breakActionTitle: String
+    public var breakActionTitle: String {
+        let short = timer.breakKind == .short
+        if timer.phase == .resting {
+            return String(bradipo: short ? "Stop Short Break" : "Stop Long Break", locale: locale)
+        }
+        return String(bradipo: short ? "Take a Short Break" : "Take a Long Break", locale: locale)
+    }
+
     /// Where the break action stands in the cycle of short breaks before a long one, such as "2 before the long break",
     /// "Long break next" during the last of them, or "Next cycle · 3 short breaks" during the long break. In English,
     /// the count of the short breaks to come doesn't name them, as the title right above it, "Take a Short Break" or
@@ -41,14 +54,25 @@ public struct StatusText: Sendable {
     /// a break is due or outside working hours, when the timer's status doesn't say why. So is the item below it that
     /// takes the long break early. That item has nothing under its title, as the same thing holds both and this line,
     /// right above it, already says what, so the menu says it once.
-    public let breakActionSubtitle: String?
+    public var breakActionSubtitle: String? {
+        // A pause by hand keeps a break from starting whatever the activity, and during a break the action stops it.
+        if timer.phase == .working, !timer.isManuallyPaused, let activityStatus { return activityStatus }
+        return Self.breakActionSubtitle(for: timer, locale: locale)
+    }
+
     /// "Snooze Short Break" or "Snooze Long Break", the name that VoiceOver and Voice Control know the button beside
     /// the countdown by during a break, when it snoozes the break that's running.
-    public let snoozeActionTitle: String
+    public var snoozeActionTitle: String {
+        String(bradipo: timer.breakKind == .short ? "Snooze Short Break" : "Snooze Long Break", locale: locale)
+    }
+
     /// What that button's tooltip says it does: the title of the banner's snooze button, such as "Snooze 2 min", or,
     /// outside working hours, when a snoozed break waits for them, that button's VoiceOver name, "Snooze until working
     /// hours", as its title is just "Snooze" then.
-    public let snoozeActionHelp: String
+    public var snoozeActionHelp: String {
+        timer.snoozeLength.map { Self.snoozeTitle(lasting: $0, locale: locale) }
+            ?? String(bradipo: "Snooze until working hours", locale: locale)
+    }
 
     /// - Parameters:
     ///   - meetingCause: What made the last sample a meeting, which the text names while a meeting holds a due break or
@@ -63,6 +87,8 @@ public struct StatusText: Sendable {
                 nextWorkingHoursBoundary: @autoclosure () -> Date?, at date: Date, in calendar: Calendar,
                 locale suppliedLocale: Locale? = nil) {
         let locale = suppliedLocale ?? .interface
+        self.locale = locale
+        self.timer = timer
         let kind = timer.breakKind
         // Text that names the kind of break has a sentence for each kind, rather than the kind's name put into one,
         // so that a language can make the rest of the sentence agree with the name.
@@ -70,7 +96,7 @@ public struct StatusText: Sendable {
             String(bradipo: kind == .short ? short : long, locale: locale)
         }
         // The meeting or the app in front that holds breaks, if the last sample found one.
-        let activityStatus = Self.activityDescription(timer.activity, meetingCause: meetingCause, locale: locale)
+        activityStatus = Self.activityDescription(timer.activity, meetingCause: meetingCause, locale: locale)
         func dayAndTime(_ moment: Date) -> DayAndTime {
             DayAndTime(of: moment, from: date, in: calendar, locale: suppliedLocale ?? .interfaceDates)
         }
@@ -93,16 +119,6 @@ public struct StatusText: Sendable {
         menuAccessibilityLabel = pauseStatus == nil
             ? "\(statusLine), \(timer.spokenRemainingTime(locale: locale))" : statusLine
         accessibilityLabel = "bradipo, \(menuAccessibilityLabel)"
-        breakActionTitle = timer.phase == .resting ? forKind("Stop Short Break", "Stop Long Break")
-            : forKind("Take a Short Break", "Take a Long Break")
-        // A meeting or an app in front keeps a break from starting by hand, also outside working hours, where one can
-        // otherwise start. A pause by hand keeps it from starting whatever the activity, and during a break the break
-        // action stops it.
-        let actionHold = timer.phase == .working && !timer.isManuallyPaused ? activityStatus : nil
-        breakActionSubtitle = actionHold ?? Self.breakActionSubtitle(for: timer, locale: locale)
-        snoozeActionTitle = forKind("Snooze Short Break", "Snooze Long Break")
-        snoozeActionHelp = timer.snoozeLength.map { Self.snoozeTitle(lasting: $0, locale: locale) }
-            ?? String(bradipo: "Snooze until working hours", locale: locale)
     }
 
     /// What snoozing a break for `length` is called, such as "Snooze 2 min": the banner's snooze button, and the
