@@ -13,7 +13,10 @@ final class ActivityMonitor {
         didSet { microphone?.ignoredApps = ignoredMicrophoneApps }
     }
     /// Identifiers of the apps that hold a due break while they're in front.
-    var appsHoldingBreaks: Set<String> = []
+    var appsHoldingBreaks: Set<String> = [] {
+        // The first choice can be the app already in front. Watch for it quitting from then on.
+        didSet { if appsHoldingBreaks.isEmpty != oldValue.isEmpty { observeAppInFront() } }
+    }
     /// The app in front, which is the regular app that was activated last. Launchers such as Raycast, and menu-bar
     /// apps such as bradipo, are accessory apps: one that opens over an app leaves that app in front, and it's the
     /// app that gets the keyboard back after a link.
@@ -38,8 +41,7 @@ final class ActivityMonitor {
     /// A screen saver that is already running at launch isn't detected.
     private var screenSaverRunning = false
 
-    init() {
-        let workspace = NSWorkspace.shared.notificationCenter
+    init(workspace: NotificationCenter = NSWorkspace.shared.notificationCenter) {
         observe(NSWorkspace.willSleepNotification, in: workspace) { $0.systemAsleep = true }
         observe(NSWorkspace.didWakeNotification, in: workspace) { $0.systemAsleep = false; $0.returned() }
         observe(NSWorkspace.screensDidSleepNotification, in: workspace) { $0.screensAsleep = true }
@@ -55,8 +57,9 @@ final class ActivityMonitor {
             let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
             MainActor.assumeIsolated {
                 guard let self, let app, app.activationPolicy == .regular else { return }
+                // Remember where to return the keyboard even when no app can hold a break.
                 self.appInFront = app
-                self.onChange?()
+                if !self.appsHoldingBreaks.isEmpty { self.onChange?() }
             }
         }
         observers.append((workspace, activation))
@@ -65,8 +68,6 @@ final class ActivityMonitor {
         // frontmost then, and the app it opened over still owns the menu bar.
         appInFront = [NSWorkspace.shared.frontmostApplication, NSWorkspace.shared.menuBarOwningApplication]
             .compactMap(\.self).first { $0.activationPolicy == .regular }
-        // Setting it here doesn't run its `didSet`.
-        observeAppInFront()
         // The screen can lock or show the screen saver while the display stays on.
         let distributed = DistributedNotificationCenter.default()
         observe(.init("com.apple.screenIsLocked"), in: distributed) { $0.screenLocked = true }
@@ -106,7 +107,7 @@ final class ActivityMonitor {
         }
         // An app that quit isn't in front, even before another app is activated. Some quits go unreported, and the
         // app in front is observed for them (see `observeAppInFront`).
-        if let running = appInFront, !running.isTerminated, let app = NamedApp(running),
+        if !appsHoldingBreaks.isEmpty, let running = appInFront, !running.isTerminated, let app = NamedApp(running),
            appsHoldingBreaks.contains(app.id) {
             return .appInFront(app.name)
         }
@@ -157,7 +158,8 @@ final class ActivityMonitor {
     /// given up its Dock icon by the time it quits. The app's `isTerminated` still turns true, so the app in front is
     /// observed for that, and a quit can start a break that the app held.
     private func observeAppInFront() {
-        appInFrontObservation = appInFront?.observe(\.isTerminated) { [weak self] _, _ in
+        let app = appsHoldingBreaks.isEmpty ? nil : appInFront
+        appInFrontObservation = app?.observe(\.isTerminated) { [weak self] _, _ in
             // KVO reports a change on the thread that made it, which needn't be the main one.
             Task { @MainActor in self?.onChange?() }
         }
