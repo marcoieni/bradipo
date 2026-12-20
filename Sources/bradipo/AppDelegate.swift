@@ -487,7 +487,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// after a hold, which a call would hold again, or the menu is open, since a call turns its break actions off.
     /// Other ticks leave them unread: a meeting only holds a break that's due, and changes nothing during a break. An
     /// ignored app can keep the microphone running all day, and a read then scans every audio process, about 5 ms,
-    /// unless the camera holds breaks and is on, or the call it last found is still recording.
+    /// unless the camera holds breaks and is on, or a cached recorder is still recording. Only consecutive
+    /// device checks share that cache.
     @objc private func tick() {
         // Use one timestamp, so the tick that starts a break is the one whose sample read the camera and microphone.
         let time = now
