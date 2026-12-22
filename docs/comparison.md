@@ -1,9 +1,5 @@
 # Comparison with other break reminders
 
-This page compares bradipo with other break-reminder apps that run on macOS. The data is from 10 December 2026, except for ZenBreak's RAM and CPU figures, measured on 13 December.
-
-## At a glance
-
 💰 means the app requires payment up front or after a trial. **Free** includes apps with optional upgrades.
 
 | App | Version compared | Open source | Price | Download | RAM (screen locked) | CPU (screen locked) | macOS | Languages | Platforms | Notarized |
