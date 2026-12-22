@@ -2,23 +2,23 @@
 
 💰 means the app requires payment up front or after a trial. **Free** includes apps with optional upgrades.
 
-| App | Version compared | Open source | Price | Download | RAM (screen locked) | CPU (screen locked) | macOS | Languages | Platforms | Notarized |
+| App | Version compared | Open source | Price | Download | Screen unlocked<br>RAM / CPU | Screen locked<br>RAM / CPU | macOS | Languages | Platforms | Notarized |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| bradipo | 0.1.5 (2026-12-10) | ✅ 1 ★ | Free | 2.6 MB (DMG) | 16.0 MB | <0.01 % | 26 | 50 | macOS | ❌ |
-| [Stretchly](https://github.com/hovancik/stretchly) | 1.22.1 (2026-08-13) | ✅ 6,689 ★ | Free | 185 MB (DMG) | 102.4 MB | 0.44 % | 12 | 51 | macOS, Windows, Linux, FreeBSD | ❌ |
-| [BreakTimer](https://breaktimer.app) | 2.0.3 (2025-11-13) | ✅ 1,617 ★ | Free | 209 MB (DMG) | 107.2 MB | 0.40 % | 11 | 1 | macOS, Windows, Linux | ✅ |
-| [PawPal](https://github.com/zebangeth/PawPal) | 0.3.1 (2026-06-02) | ✅ 585 ★ | Free | 137 MB (DMG) | 105.1 MB <sup>1</sup> | 12.97 % <sup>1</sup> | 12 | 2 | macOS, Windows | ✅ |
-| [Health Reminder](https://github.com/kaima2022/Health-reminder) | 1.9.2 (2026-10-22) | ✅ 303 ★ | Free | 7.5 MB (DMG) | 70.8 MB | 1.74 % | 11 | 2 | macOS, Windows, Linux | ❌ |
-| [Blink Eye](https://blinkeye.app) | 2.9.3 (2026-11-19) | source available <sup>2</sup>, 265 ★ | Free | 15 MB (DMG) | 120.6 MB | 0.23 % | 11 | 38 | macOS, Windows, Linux | ✅ |
-| [ZenBreak](https://github.com/Giuliopime/ZenBreak) | 1.0.3 (2024-09-01) <sup>3</sup> | ✅ 139 ★ | Free | 2.7 MB (zip) | 29.3 MB | 0.01 % | 13.2 | 1 | macOS, Windows, Linux | ❌ |
-| [Sane Break](https://allanchain.github.io/sane-break/) | 0.10.7 (2026-11-03) | ✅ 110 ★ | Free | 11 MB (DMG) | 26.1 MB | 1.34 % | 13 <sup>4</sup> | 15 | macOS, Windows, Linux | ✅ |
-| [Repose](https://github.com/fikrikarim/repose) | 1.1.1 (2026-04-01) | ✅ 34 ★ | Free | 1.6 MB (DMG) | 18.4 MB | 1.92 % | 13 | 1 | macOS | ✅ |
-| [Kaskas](https://github.com/ramazanberkozbek/kaskas) | 0.4.0 (2026-12-01) | ✅ 23 ★ | Free | 13 MB (DMG) | 18.5 MB | 0.60 % | 15 | 4 | macOS | ✅ |
-| [Time Out](https://dejal.com/timeout/) | 4.1 (2026-11-20) | ❌ | Free | 12 MB (zip) | 44.4 MB <sup>5</sup> | 3.43 % <sup>5</sup> | 26 | 1 | macOS | ✅ |
-| [LookAway](https://lookaway.com) | 2.5.2 (2026-12-03) | ❌ | 💰 | 56 MB (DMG) | — <sup>6</sup> | — <sup>6</sup> | 13 | 8 | macOS | ✅ |
+| bradipo | 0.1.6 (2026-12-11) | ✅ 2 ★ | Free | 2.6 MB (DMG) | 16.8 MB / <0.01 % | 16.2 MB / <0.01 % | 26 | 50 | macOS | ❌ |
+| [Stretchly](https://github.com/hovancik/stretchly) | 1.22.1 (2026-08-13) | ✅ 6,704 ★ | Free | 185 MB (DMG) | 103.4 MB / 0.42 % | 102.4 MB / 0.44 % | 12 | 51 | macOS, Windows, Linux, FreeBSD | ❌ |
+| [BreakTimer](https://breaktimer.app) | 2.0.3 (2025-11-13) | ✅ 1,620 ★ | Free | 209 MB (DMG) | 107.8 MB / 0.37 % | 107.2 MB / 0.40 % | 11 | 1 | macOS, Windows, Linux | ✅ |
+| [PawPal](https://github.com/zebangeth/PawPal) | 0.3.1 (2026-06-02) | ✅ 585 ★ | Free | 137 MB (DMG) | 105.9 MB / 16.54 % <sup>1</sup> | 105.1 MB / 12.97 % <sup>1</sup> | 12 | 2 | macOS, Windows | ✅ |
+| [Health Reminder](https://github.com/kaima2022/Health-reminder) | 1.9.5 (2026-12-21) | ✅ 307 ★ | Free | 7.6 MB (DMG) | 78.2 MB / 2.01 % | 77.6 MB / 1.88 % | 11 | 2 | macOS, Windows, Linux | ❌ |
+| [Blink Eye](https://blinkeye.app) | 2.9.3 (2026-11-19) | source available <sup>2</sup>, 265 ★ | Free | 15 MB (DMG) | 189.2 MB / 0.17 % | 120.6 MB / 0.23 % | 11 | 38 | macOS, Windows, Linux | ✅ |
+| [ZenBreak](https://github.com/Giuliopime/ZenBreak) | 1.0.3 (2024-09-01) <sup>3</sup> | ✅ 139 ★ | Free | 2.7 MB (zip) | 29.4 MB / 0.01 % | 29.3 MB / 0.01 % | 13.2 | 1 | macOS, Windows, Linux | ❌ |
+| [Sane Break](https://allanchain.github.io/sane-break/) | 0.10.8 (2026-12-13) | ✅ 111 ★ | Free | 12 MB (DMG) | 37.8 MB / 1.60 % | 28.3 MB / 1.30 % | 13 <sup>4</sup> | 15 | macOS, Windows, Linux | ✅ |
+| [Repose](https://github.com/fikrikarim/repose) | 1.1.1 (2026-04-01) | ✅ 35 ★ | Free | 1.6 MB (DMG) | 20.9 MB / 2.19 % | 18.4 MB / 1.92 % | 13 | 1 | macOS | ✅ |
+| [Kaskas](https://github.com/ramazanberkozbek/kaskas) | 0.4.0 (2026-12-01) | ✅ 23 ★ | Free | 13 MB (DMG) | 20.0 MB / 0.65 % | 18.5 MB / 0.60 % | 15 | 4 | macOS | ✅ |
+| [Time Out](https://dejal.com/timeout/) | 4.1 (2026-11-20) | ❌ | Free | 12 MB (zip) | 52.2 MB / 3.21 % <sup>5</sup> | 44.4 MB / 3.43 % <sup>5</sup> | 26 | 1 | macOS | ✅ |
+| [LookAway](https://lookaway.com) | 2.5.3 (2026-12-18) | ❌ | 💰 | 56 MB (DMG) | — <sup>6</sup> | — <sup>6</sup> | 13 | 8 | macOS | ✅ |
 | [Take a break](https://apps.apple.com/us/app/take-a-break-timer-reminder/id1457158844) | 1.8 (2026-06-23) | ❌ | Free | 4.1 MB (App Store) | not measured | not measured | 12 | 3 | macOS | App Store |
 | [Morph Rest](https://apps.apple.com/us/app/morph-rest-break-reminder/id6474056217) | 2.1.2 (2026-09-08) | ❌ | Free | 14 MB (App Store) | not measured | not measured | 11 | 5 | macOS | App Store |
-| [Eye Monitor](https://eyemonitor.app) | 3.0.93 (2026-11-25) | ❌ | Free | 10 MB (App Store) | not measured | not measured | 12 | 4 | macOS | App Store |
+| [Eye Monitor](https://eyemonitor.app) | 3.0.94 (2026-12-11) | ❌ | Free | 10.3 MB (App Store) | not measured | not measured | 12 | 4 | macOS | App Store |
 | [Intermission](https://tryintermission.com) | 4.0 (2026-09-16) | ❌ | 💰 | 16 MB (App Store) | not measured | not measured | 13 | 12 | macOS | App Store |
 | [DeskRest](https://deskrest.com) | 1.22.0 (2026-11-14) | ❌ | 💰 | 10 MB (DMG) | not measured | not measured | 14.2 | 2 | macOS | ✅ |
 | [Pause](https://harshil.net/pause) | 2.3.2 (2025-06-07) | ❌ | Free | 3.0 MB (App Store) | not measured | not measured | 14.6 | 2 | macOS | App Store |
@@ -28,11 +28,11 @@
 3. The Mac app in ZenBreak's 1.0.3 release reports version 1.0.0.
 4. Sane Break's executable requires macOS 13 despite the App Store listing macOS 12.
 5. Time Out's settings window stayed open during measurement.
-6. LookAway's trial had expired, so it was unclear whether its timer was running.
+6. LookAway showed an expired trial. Its [measurements](#how-this-was-measured) are excluded here because the timer couldn't be verified.
 
-- **Version compared** shows the latest release available on the comparison date. GitHub star counts are from the same day.
+- **Version compared** shows the latest stable release on 22 December 2026. GitHub star counts are from the same day.
 - **Download** gives the Apple silicon download size or the size listed on the App Store. See [Build and distribution](#build-and-distribution) for installed sizes.
-- **RAM and CPU** reflect five minutes with the screen locked. bradipo and Sane Break pause their timers on lock. See [How this was measured](#how-this-was-measured) for details.
+- **RAM / CPU** shows memory at the end of five minutes and average CPU use as a percentage of one core. The unlocked Mac was idle. Some apps pause on inactivity or screen lock. See [How this was measured](#how-this-was-measured) for details.
 - **macOS** is the minimum version for Apple silicon.
 - **Languages** counts the app's language options, bundled translations or App Store languages, in that order of preference.
 - **Notarized** shows whether Gatekeeper recognizes Apple's notarization. **App Store** marks apps distributed by Apple.
@@ -96,7 +96,7 @@
 | Waits in full-screen apps or during a Focus <sup>22</sup> | ❌ | ✅ | ❌ | manual | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Working hours | ✅ | ❌ | ✅ | ❌ | ❌ | 💰 | ❌ | ❌ | ❌ | ✅ |
 | Break history or statistics <sup>23</sup> | ✅ | ❌ | ❌ | today only | today only | ✅ | ❌ | ✅ | ❌ | ✅ |
-| Runs a script or shortcut when a break starts or ends | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Runs a script or shortcut when a break starts or ends | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ [except on the App Store](https://github.com/AllanChain/sane-break/blob/v0.10.8/docs/hooks.md) | ❌ | ❌ |
 | Other apps can control it <sup>24</sup> | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
 | Countdown in the menu bar <sup>25</sup> | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | partial | ✅ | ✅ |
 | Eye, posture, water or movement reminders of their own <sup>26</sup> | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
@@ -159,51 +159,66 @@
 
 ## How this was measured
 
-Each result comes from one five-minute run on a MacBook Pro with an M1 Pro, 16 GB of RAM and macOS 27.2.1, plugged into power. **The screen was locked throughout.** Usage may differ while you work, and small differences may be noise.
+We tested one app at a time on a MacBook Pro with an M1 Pro and 16 GB of RAM, plugged into power. Each run included a two-minute warm-up and five minutes of measurement. We granted no privacy permissions.
 
-Apps ran one at a time, with a two-minute warm-up and no privacy permissions. The measurements include helper processes and each app's WebKit processes.
+- **Unlocked** runs used macOS 27.3.1 on 22 December 2026. The display stayed awake without keyboard or mouse input during measurement. Stretchly paused its timers for inactivity.
+- **Locked** runs for bradipo, Health Reminder, Sane Break and LookAway used macOS 27.3.1 on 22 December. The remaining locked runs used macOS 27.2.1 on 10 December, except for ZenBreak on 13 December.
+
+Each result comes from a single run. Small differences may be noise, and the change in macOS version may affect some comparisons.
 
 - **RAM** is the sum of `phys_footprint` from `footprint` at the end of the run. One MB is 1,000,000 bytes.
-- **Average CPU** is the change in user and system CPU time from `ps -o time=`, divided by elapsed time and expressed as a percentage of one core. The smallest increment was 0.01 seconds.
+- **Average CPU** is the change in user and system CPU time from `ps -o time=`, divided by elapsed time and expressed as a percentage of one core. The smallest increment was 0.01 seconds. We counted the app and any helpers and WebKit processes running at both samples. This misses short-lived commands that exit between samples.
 
-| Run | Processes | RAM at the end | CPU time | Elapsed | Average CPU | Used in the first table |
+| App | Screen | Processes | RAM at the end | CPU time | Elapsed | Average CPU |
 | --- | --- | --- | --- | --- | --- | --- |
-| bradipo | 1 | 16.0 MB | <0.01 s | 300 s | <0.01 % | ✅ |
-| Stretchly | 4 | 102.4 MB | 1.31 s | 300 s | 0.44 % | ✅ |
-| BreakTimer | 4 | 107.2 MB | 1.20 s | 300 s | 0.40 % | ✅ |
-| PawPal | 4 | 105.1 MB | 38.92 s | 300 s | 12.97 % | ✅ |
-| Health Reminder | 4 | 70.8 MB | 5.23 s | 300 s | 1.74 % | ✅ |
-| Blink Eye | 4 | 120.6 MB | 0.68 s | 300 s | 0.23 % | ✅ |
-| ZenBreak | 1 | 29.3 MB | 0.03 s | 300 s | 0.01 % | ✅ |
-| Sane Break, past its welcome dialog | 1 | 26.1 MB | 4.03 s | 301 s | 1.34 % | ✅ |
-| Repose | 1 | 18.4 MB | 5.75 s | 300 s | 1.92 % | ✅ |
-| Kaskas | 1 | 18.5 MB | 1.80 s | 301 s | 0.60 % | ✅ |
-| Time Out, with its settings window open | 1 | 44.4 MB | 10.30 s | 300 s | 3.43 % | ✅ |
-| LookAway, with its trial ended | 2 | 39.0 MB | 1.12 s | 300 s | 0.37 % | |
+| bradipo | unlocked | 1 | 16.8 MB | <0.01 s | 300 s | <0.01 % |
+| bradipo | locked | 1 | 16.2 MB | <0.01 s | 300 s | <0.01 % |
+| Stretchly | unlocked | 4 | 103.4 MB | 1.26 s | 300 s | 0.42 % |
+| Stretchly | locked | 4 | 102.4 MB | 1.31 s | 300 s | 0.44 % |
+| BreakTimer | unlocked | 4 | 107.8 MB | 1.10 s | 300 s | 0.37 % |
+| BreakTimer | locked | 4 | 107.2 MB | 1.20 s | 300 s | 0.40 % |
+| PawPal | unlocked | 4 | 105.9 MB | 49.62 s | 300 s | 16.54 % |
+| PawPal | locked | 4 | 105.1 MB | 38.92 s | 300 s | 12.97 % |
+| Health Reminder | unlocked | 4 | 78.2 MB | 6.04 s | 300 s | 2.01 % |
+| Health Reminder | locked | 4 | 77.6 MB | 5.65 s | 300 s | 1.88 % |
+| Blink Eye | unlocked | 4 | 189.2 MB | 0.50 s | 300 s | 0.17 % |
+| Blink Eye | locked | 4 | 120.6 MB | 0.68 s | 300 s | 0.23 % |
+| ZenBreak | unlocked | 1 | 29.4 MB | 0.03 s | 300 s | 0.01 % |
+| ZenBreak | locked | 1 | 29.3 MB | 0.03 s | 300 s | 0.01 % |
+| Sane Break | unlocked | 1 | 37.8 MB | 4.79 s | 300 s | 1.60 % |
+| Sane Break | locked | 1 | 28.3 MB | 3.91 s | 300 s | 1.30 % |
+| Repose | unlocked | 1 | 20.9 MB | 6.58 s | 300 s | 2.19 % |
+| Repose | locked | 1 | 18.4 MB | 5.75 s | 300 s | 1.92 % |
+| Kaskas | unlocked | 1 | 20.0 MB | 1.96 s | 300 s | 0.65 % |
+| Kaskas | locked | 1 | 18.5 MB | 1.80 s | 301 s | 0.60 % |
+| Time Out | unlocked | 1 | 52.2 MB | 9.62 s | 300 s | 3.21 % |
+| Time Out | locked | 1 | 44.4 MB | 10.30 s | 300 s | 3.43 % |
+| LookAway (expired trial) | unlocked | 3 | 79.1 MB | 1.01 s | 300 s | 0.34 % |
+| LookAway (expired trial) | locked | 2 | 37.2 MB | 0.73 s | 300 s | 0.24 % |
 
 ### Measurement limits
 
-- The test Mac couldn't install the five App Store exclusives. DeskRest required online trial activation.
-- Health Reminder reset its timers after inactivity. Time Out kept running with its settings window open.
+- The Mac was signed out of the App Store, so the five App Store exclusives couldn't be measured. DeskRest required online trial activation.
+- Health Reminder resets its timers after inactivity. It [calls `ioreg` to check for idle time](https://github.com/kaima2022/Health-reminder/blob/v1.9.5/src-tauri/src/lib.rs#L69-L80). Including the CPU time of exited child processes from `proc_pid_rusage` raised its averages to 6.72 % unlocked and 6.59 % locked. The tables use `ps` for every app.
 - ZenBreak ran with its 20-minute timer enabled. The timer is off by default.
-- Apps ran with default settings where possible. Preferences were set to skip the welcome screens in Stretchly, BreakTimer and Sane Break. Blink Eye launched with `--minimized` and Health Reminder with `--silent`.
+- Apps ran with default settings where possible. Preferences were set to skip the welcome screens in Stretchly, BreakTimer and Sane Break. bradipo skipped the launch-at-login prompt. Blink Eye launched with `--minimized` and Health Reminder with `--silent`.
 
 ## Sources
 
 The tables use release files, App Store listings and developer documentation. Where the source was available, features were checked against the code at the release tag.
 
-- **bradipo:** [repository](https://github.com/marcoieni/bradipo), [v0.1.5 release](https://github.com/marcoieni/bradipo/releases/tag/v0.1.5), [README](../README.md).
+- **bradipo:** [repository](https://github.com/marcoieni/bradipo), [v0.1.6 release](https://github.com/marcoieni/bradipo/releases/tag/v0.1.6), [README](../README.md).
 - **Stretchly:** [repository](https://github.com/hovancik/stretchly), [README at v1.22.1](https://github.com/hovancik/stretchly/blob/v1.22.1/README.md), [v1.22.1 release](https://github.com/hovancik/stretchly/releases/tag/v1.22.1), [site](https://hovancik.net/stretchly), [Homebrew cask](https://formulae.brew.sh/cask/stretchly).
 - **BreakTimer:** [repository](https://github.com/tom-james-watson/breaktimer-app), [v2.0.3 release](https://github.com/tom-james-watson/breaktimer-app/releases/tag/v2.0.3), [site](https://breaktimer.app), [Homebrew cask](https://formulae.brew.sh/cask/breaktimer).
 - **PawPal:** [repository](https://github.com/zebangeth/PawPal), [asset license at v0.3.1](https://github.com/zebangeth/PawPal/blob/v0.3.1/ASSET_LICENSE.md), [v0.3.1 release](https://github.com/zebangeth/PawPal/releases/tag/v0.3.1).
-- **Health Reminder:** [repository](https://github.com/kaima2022/Health-reminder), [README in English](https://github.com/kaima2022/Health-reminder/blob/v1.9.2/README.en.md), [v1.9.2 release](https://github.com/kaima2022/Health-reminder/releases/tag/v1.9.2).
+- **Health Reminder:** [repository](https://github.com/kaima2022/Health-reminder), [README in English](https://github.com/kaima2022/Health-reminder/blob/v1.9.5/README.en.md), [v1.9.5 release](https://github.com/kaima2022/Health-reminder/releases/tag/v1.9.5).
 - **Blink Eye:** [repository](https://github.com/nomandhoni-cs/blink-eye), [license](https://github.com/nomandhoni-cs/blink-eye/blob/v2.9.3/LICENSE), [v2.9.3 release](https://github.com/nomandhoni-cs/blink-eye/releases/tag/v2.9.3), [site](https://blinkeye.app), [pricing](https://blinkeye.app/en/pricing).
 - **ZenBreak:** [repository](https://github.com/Giuliopime/ZenBreak), [1.0.3 release](https://github.com/Giuliopime/ZenBreak/releases/tag/1.0.3), [site](https://zenbreak.app), [App Store](https://apps.apple.com/us/app/zenbreak-focus-timer/id6470151195).
-- **Sane Break:** [repository](https://github.com/AllanChain/sane-break), [README at v0.10.7](https://github.com/AllanChain/sane-break/blob/v0.10.7/README.md), [v0.10.7 release](https://github.com/AllanChain/sane-break/releases/tag/v0.10.7), [documentation](https://allanchain.github.io/sane-break/), [App Store](https://apps.apple.com/us/app/sane-break/id6740942634).
+- **Sane Break:** [repository](https://github.com/AllanChain/sane-break), [README at v0.10.8](https://github.com/AllanChain/sane-break/blob/v0.10.8/README.md), [v0.10.8 release](https://github.com/AllanChain/sane-break/releases/tag/v0.10.8), [documentation](https://allanchain.github.io/sane-break/), [App Store](https://apps.apple.com/us/app/sane-break/id6740942634).
 - **Repose:** [repository](https://github.com/fikrikarim/repose), [v1.1.1 release](https://github.com/fikrikarim/repose/releases/tag/v1.1.1).
 - **Kaskas:** [repository](https://github.com/ramazanberkozbek/kaskas), [v0.4.0 release](https://github.com/ramazanberkozbek/kaskas/releases/tag/v0.4.0).
 - **Time Out:** [site](https://dejal.com/timeout/), [features](https://dejal.com/timeout/features/), [help](https://dejal.com/help/timeout/en/general.html), [actions](https://dejal.com/help/timeout/en/actions.html), [stand-up reminder](https://dejal.com/blog/how-can-i-add-a-reminder-to-stand-up-and-sit-down-without-stopping-working/), [release notes](https://dejal.com/timeout/release/), [App Store](https://apps.apple.com/us/app/time-out-break-reminders/id402592703), [Homebrew cask](https://formulae.brew.sh/cask/time-out).
-- **LookAway:** [site](https://lookaway.com), [pricing](https://lookaway.com/pricing/), [documentation](https://lookaway.com/docs/introduction), [changelog](https://lookaway.com/changelog/), [releases](https://github.com/mysticalbits/lookaway-releases/releases/tag/2.5.2), [App Store](https://apps.apple.com/us/app/lookaway-break-reminder/id6747192301), [Homebrew cask](https://formulae.brew.sh/cask/lookaway).
+- **LookAway:** [site](https://lookaway.com), [pricing](https://lookaway.com/pricing/), [documentation](https://lookaway.com/docs/introduction), [changelog](https://lookaway.com/changelog/), [releases](https://github.com/mysticalbits/lookaway-releases/releases/tag/2.5.3), [App Store](https://apps.apple.com/us/app/lookaway-break-reminder/id6747192301), [Homebrew cask](https://formulae.brew.sh/cask/lookaway).
 - **Take a break:** [App Store](https://apps.apple.com/us/app/take-a-break-timer-reminder/id1457158844?platform=mac).
 - **Morph Rest:** [App Store](https://apps.apple.com/us/app/morph-rest-break-reminder/id6474056217?platform=mac).
 - **Eye Monitor:** [site](https://eyemonitor.app), [reminder styles](https://eyemonitor.app/docs/reminder-styles/), [App Store, Mac](https://apps.apple.com/us/app/eye-monitor-break-reminders/id1527031341?platform=mac).
