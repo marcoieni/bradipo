@@ -277,6 +277,7 @@
 "Time between breaks" = "Temps entre deux pauses";
 "How often" = "À quelle fréquence";
 "Break time" = "Temps de pause";
+"Break duration" = "Durée de la pause";
 "Long break after" = "Pause longue après";
 "Long break frequency" = "Fréquence des pauses longues";
 "Postpone" = "Reporter";

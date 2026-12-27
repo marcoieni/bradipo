@@ -277,6 +277,7 @@
 "Time between breaks" = "الوقت بين الاستراحات";
 "How often" = "كم مرة";
 "Break time" = "وقت الاستراحة";
+"Break duration" = "مدة الاستراحات";
 "Long break after" = "استراحة طويلة بعد";
 "Long break frequency" = "تكرار الاستراحات الطويلة";
 "Postpone" = "تأجيل";

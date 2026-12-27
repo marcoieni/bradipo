@@ -379,6 +379,11 @@
 /* What someone who wants longer or shorter breaks might search for, to find the lengths of the short and the long
    break: the words people type for how long a break lasts, as one phrase. */
 "Break time" = "Tempo di pausa";
+/* Another such phrase, with the word for duration. Where the titles of the lengths have that word already, use another
+   common one if there is one. Prefer a form of the word for a break that those titles don't have, such as the plural.
+   Leave out a word for length that has the one for long inside it, as Turkish "uzunluğu" has "uzun": a search for long
+   breaks would find the short break's length. */
+"Break duration" = "Durata delle pause";
 "Long break after" = "Pausa lunga dopo";
 "Long break frequency" = "Frequenza della pausa lunga";
 "Postpone" = "Posticipa";

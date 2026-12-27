@@ -277,6 +277,7 @@
 "Time between breaks" = "Laiks starp pārtraukumiem";
 "How often" = "Cik bieži notiek pārtraukums";
 "Break time" = "Pārtraukuma laiks";
+"Break duration" = "Pārtraukumu ilgums";
 "Long break after" = "Garais pārtraukums pēc";
 "Long break frequency" = "Garo pārtraukumu biežums";
 "Postpone" = "Atlikt";

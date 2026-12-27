@@ -277,6 +277,7 @@
 "Time between breaks" = "दो ब्रेक के बीच का समय";
 "How often" = "कितनी बार";
 "Break time" = "ब्रेक का समय";
+"Break duration" = "ब्रेक की समयावधि";
 "Long break after" = "इतने ब्रेक के बाद लंबा ब्रेक";
 "Long break frequency" = "लंबे ब्रेक की आवृत्ति";
 "Postpone" = "टालें";

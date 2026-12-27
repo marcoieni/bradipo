@@ -765,6 +765,57 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(found.preview == .init(section: .rhythm, setting: .shortBreakLength))
 }
 
+@Test func searchFindsTheLengthsByTheWordForDuration() {
+    // The titles say "length", but many people type "duration" for how long a break lasts.
+    func settings(_ query: String) -> [Setting?] {
+        SettingsSearch.results(for: query).settings.map(\.place.setting)
+    }
+    #expect(settings("duration") == [.shortBreakLength, .longBreakLength])
+    #expect(settings("break duration") == [.shortBreakLength, .longBreakLength])
+    // The title says which break it is, so the kind of break still tells the two apart.
+    #expect(settings("long break duration") == [.longBreakLength])
+}
+
+@Test func searchFindsTheLengthsByOtherWordsForDurationInOtherLanguages() {
+    func found(_ query: String, in language: String) -> [Setting?] {
+        SettingsSearch.results(for: query, in: Locale(identifier: language)).settings.map(\.place.setting)
+    }
+    let lengths: [Setting] = [.shortBreakLength, .longBreakLength]
+    // The Czech titles have the singular "přestávky", which doesn't have the plural "přestávek" inside it.
+    #expect(found("délka přestávek", in: "cs") == lengths)
+    // The Danish titles say "længde", length.
+    #expect(found("varighed", in: "da") == lengths)
+    // The Italian titles have the singular "pausa", which isn't inside the plural, and the French ones the plural "des
+    // pauses", which doesn't have the article of the singular.
+    #expect(found("durata delle pause", in: "it") == lengths)
+    #expect(found("durée de la pause", in: "fr") == lengths)
+    // The Hebrew titles say "הפסקה", a break, without the article of "ההפסקה", the break.
+    #expect(found("משך ההפסקה", in: "he") == lengths)
+}
+
+@Test func breakDurationOpensTheLengthsInEveryLanguage() throws {
+    // The work interval can have all the words too, as Filipino "Tagal sa pagitan ng mga pahinga", Time between
+    // breaks, has those of "Tagal ng mga pahinga", but only the lengths have the query as a whole keyword.
+    for language in try languages() {
+        let locale = Locale(identifier: language)
+        let query = String(bradipo: "Break duration", locale: locale)
+        let found = SettingsSearch.results(for: query, in: locale)
+        #expect(found.settings.prefix(2).map(\.place.setting) == [.shortBreakLength, .longBreakLength],
+                "\(language): \(query)")
+        #expect(found.preview == .init(section: .rhythm, setting: .shortBreakLength), "\(language): \(query)")
+    }
+}
+
+@Test func theWordForLongDoesNotFindTheShortBreaksLength() {
+    // In these languages, a word for length has the one for long inside it, as Turkish "uzunluğu" has "uzun", so the
+    // lengths' keywords leave it out.
+    for (query, language) in [("uzun mola", "tr"), ("nghỉ dài", "vi"), ("ยาว", "th"), ("pausa llarga", "ca")] {
+        let found = SettingsSearch.results(for: query, in: Locale(identifier: language)).settings.map(\.place.setting)
+        #expect(found.contains(.longBreakLength), "\(language): \(query)")
+        #expect(!found.contains(.shortBreakLength), "\(language): \(query)")
+    }
+}
+
 @Test func searchFindsTheSnoozeSettingByOtherWordsForPuttingABreakOff() {
     // Someone looking for a way to put a break off might not think of the word "snooze".
     #expect(SettingsSearch.results(for: "postpone").settings.map(\.place.setting) == [.snoozeLength])

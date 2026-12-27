@@ -127,8 +127,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         // Custom, and what someone who wants longer or shorter breaks calls how long one lasts. The work interval's
         // "Time between breaks" has both words of "Break time", but only the lengths have it as a whole keyword, so a
         // search for it opens them first.
-        case .shortBreakLength, .longBreakLength: ["Custom", "Break time"]
+        case .shortBreakLength, .longBreakLength: ["Custom", "Break time", "Break duration"]
         case .longBreakFrequency: ["Long break after", "Long break frequency"]
+        // No "Duration": as a whole keyword, it would open ahead of the breaks' lengths, which it more likely means.
         case .snoozeLength: ["Postpone", "Delay", "Later", "Custom"]
         case .workingHoursOnly: ["Schedule"]
         // The rows are named after the days, each with its blocks of hours, and the days without any say Day off,
