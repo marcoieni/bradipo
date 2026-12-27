@@ -4,8 +4,7 @@ import Testing
 @testable import bradipo
 
 @MainActor @Test func aFreshInstallAsksOnItsFirstLaunchAndNeverAgain() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try emptyDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
 
     let first = FirstLaunch.loginQuestion(saved: nil, usedBefore: false, launchedByLink: false, launchesAtLogin: false,

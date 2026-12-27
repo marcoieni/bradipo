@@ -11,8 +11,7 @@ private extension CGRect {
     }
 }
 
-/// Placements kept in memory. A suite of `UserDefaults` leaves an empty preferences file behind for every test,
-/// even once its domain is removed.
+/// Placements kept in memory.
 private final class MemoryStore: BreakCardPlacement.Store {
     private var values: [String: Any] = [:]
 
