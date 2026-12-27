@@ -277,6 +277,7 @@
 "Time between breaks" = "Tagal sa pagitan ng mga pahinga";
 "How often" = "Gaano kadalas";
 "Break time" = "Oras ng pahinga";
+"Break duration" = "Tagal ng mga pahinga";
 "Long break after" = "Mahabang pahinga pagkatapos ng";
 "Long break frequency" = "Dalas ng mahabang pahinga";
 "Postpone" = "Ipagpaliban";

@@ -277,6 +277,7 @@
 "Time between breaks" = "Szünetek közötti idő";
 "How often" = "Milyen gyakran";
 "Break time" = "Szünet időtartama";
+"Break duration" = "Szünetek hossza";
 "Long break after" = "Hosszú szünet ennyi után";
 "Long break frequency" = "Hosszú szünetek gyakorisága";
 "Postpone" = "Halasztás";

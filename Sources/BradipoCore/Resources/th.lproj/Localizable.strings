@@ -277,6 +277,7 @@
 "Time between breaks" = "เวลาระหว่างการพัก";
 "How often" = "บ่อยแค่ไหน";
 "Break time" = "เวลาพัก";
+"Break duration" = "ระยะเวลาการพัก";
 "Long break after" = "พักยาวหลังจาก";
 "Long break frequency" = "ความถี่ของการพักยาว";
 "Postpone" = "เลื่อน";

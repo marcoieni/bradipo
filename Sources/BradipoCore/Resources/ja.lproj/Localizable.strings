@@ -277,6 +277,7 @@
 "Time between breaks" = "休憩と休憩の間の時間";
 "How often" = "どのくらいの頻度";
 "Break time" = "休憩時間";
+"Break duration" = "休憩時間の長さ";
 "Long break after" = "長い休憩までの回数";
 "Long break frequency" = "長い休憩の頻度";
 "Postpone" = "先送り";

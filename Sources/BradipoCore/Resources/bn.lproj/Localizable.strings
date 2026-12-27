@@ -277,6 +277,7 @@
 "Time between breaks" = "দুই বিরতির মাঝের সময়";
 "How often" = "কত ঘন ঘন";
 "Break time" = "বিরতির সময়";
+"Break duration" = "বিরতির সময়কাল";
 "Long break after" = "যতক্ষণ পরে দীর্ঘ বিরতি";
 "Long break frequency" = "দীর্ঘ বিরতি কত ঘন ঘন হবে";
 "Postpone" = "পিছিয়ে দিন";
