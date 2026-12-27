@@ -217,9 +217,10 @@ public struct BreakTimer: Sendable {
                                   showsBreakBanner: Bool = true,
                                   at date: Date, nextWorkingHoursBoundary: @autoclosure () -> Date?) -> TimeInterval? {
         switch pauseReason {
-        // A call can end without a device notification, so a due break rechecks every second. An ignored app, such as
-        // dictation or Discord, can keep the microphone running after the meeting app stops recording, a headset's
-        // output can keep it running after its input stops, and nothing observes the camera.
+        // Nothing reports the end of a call, so a due break rechecks every second. Listening for the microphone to stop
+        // would miss some: an ignored app, such as dictation or Discord, can keep it running after the meeting app
+        // stops recording, a headset's output can keep it running after its input stops, and a call can use only the
+        // camera.
         case .meeting:
             return 1
         // Outside working hours a call can still disable the open menu's break actions.
@@ -232,10 +233,10 @@ public struct BreakTimer: Sendable {
         case .manual, .outsideWorkingHours, .unavailable, .appInFront:
             return [nextWorkingHoursBoundary(), pauseEnd].compactMap { $0?.timeIntervalSince(date) }.min()
         case nil:
-            // A call that comes back during the grace period holds the break again, and only a tick notices one on the
-            // camera alone. Sleeping until the grace period ends, the app would miss such a call that also ends again
-            // meanwhile, and the break would start less than the grace period after it. So the grace period rechecks
-            // every second too, at each second the countdown shows, which also wakes the app as it ends.
+            // A call that comes back during the grace period holds the break again, and only a tick notices one.
+            // Sleeping until the grace period ends, the app would miss a call that also ends again meanwhile, and the
+            // break would start less than the grace period after it. So the grace period rechecks every second too, at
+            // each second the countdown shows, which also wakes the app as it ends.
             if (phase == .resting && showsBreakBanner) || menuIsOpen || voiceOverIsRunning
                 || menuBarCountdown.isShown(for: self) || isInGracePeriod {
                 return timeUntilNextDisplayedSecond

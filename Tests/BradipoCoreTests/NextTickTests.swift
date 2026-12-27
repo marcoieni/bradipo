@@ -111,8 +111,7 @@ func timeUntilNextTick(of timer: BreakTimer, countdown: MenuBarCountdown, menuIs
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.tick(at: 20 * 60, activity: .meeting)
     #expect(timer.pauseReason == .meeting)
-    // Only this poll starts the break when a call ends without a device notification, so it goes on with the sloth
-    // in the countdown's place too.
+    // Nothing reports the end of a call, so the poll goes on with the sloth in the countdown's place too.
     #expect(timeUntilNextTick(of: timer, countdown: .never) == 1)
 }
 
@@ -139,7 +138,7 @@ func timeUntilNextTick(of timer: BreakTimer, countdown: MenuBarCountdown, menuIs
     #expect(timer.isBreakDue(at: 20 * 60 + 30))
     #expect(timer.tick(at: 20 * 60 + 30, activity: .meeting) == nil)
     #expect(timer.pauseReason == .meeting)
-    // The call can end unreported, so the app rechecks every second from then on.
+    // Nothing reports the end of the call, so the app rechecks every second from then on.
     #expect(timeUntilNextTick(of: timer, countdown: .never) == 1)
 }
 
@@ -150,17 +149,17 @@ func timeUntilNextTick(of timer: BreakTimer, countdown: MenuBarCountdown, menuIs
     // A quarter of a second into a second, the poll finds the call over, which starts the grace period.
     timer.tick(at: 20 * 60 + 30.25, activity: .active)
     #expect(timer.pauseReason == nil)
-    // A call that comes back during the grace period holds the break again, and nothing observes the camera, so the
-    // app goes on polling with the sloth in the countdown's place too. Sleeping the 10 seconds until the grace period
-    // ends, it would miss a call on the camera alone that comes back and ends again meanwhile, and the break would
-    // start less than the grace period after that call.
+    // A call that comes back during the grace period holds the break again, and only a tick notices one, so the app
+    // goes on polling with the sloth in the countdown's place too. Sleeping the 10 seconds until the grace period
+    // ends, it would miss a call that comes back and ends again meanwhile, and the break would start less than the
+    // grace period after that call.
     #expect(timeUntilNextTick(of: timer, countdown: .never) == 1)
     // A countdown in the menu bar shows it a second at a time, also near breaks, as it's less than a minute.
     #expect(MenuBarCountdown.nearBreaks.isShown(for: timer))
     #expect(timeUntilNextTick(of: timer, countdown: .nearBreaks) == 1)
     #expect(timeUntilNextTick(of: timer, countdown: .always) == 1)
-    // A tick off the second, such as for the microphone starting, has the next one come as the countdown shows a new
-    // second, whatever the menu bar shows.
+    // A tick off the second, such as for the menu opening, has the next one come as the countdown shows a new second,
+    // whatever the menu bar shows.
     timer.tick(at: 20 * 60 + 33.5, activity: .active)
     #expect(timeUntilNextTick(of: timer, countdown: .never) == 0.75)
     #expect(timeUntilNextTick(of: timer, countdown: .always) == 0.75)
@@ -210,8 +209,8 @@ func timeUntilNextTick(of timer: BreakTimer, countdown: MenuBarCountdown, menuIs
     timer.tick(at: 0, activity: .meeting, withinWorkingHours: false)
     #expect(timer.pauseReason == .outsideWorkingHours)
     #expect(!timer.canStartBreak)
-    // A break can be started by hand outside working hours, unless a call holds it. Nothing observes the camera, so
-    // without these ticks the break actions would stay greyed out after it turns off, whatever the menu bar shows.
+    // A break can be started by hand outside working hours, unless a call holds it. Nothing reports the end of the
+    // call, so without these ticks the break actions would stay greyed out after it, whatever the menu bar shows.
     let evening = moment("2026-11-30T17:00:00+01:00")
     let tuesdayMorning = moment("2026-12-01T09:00:00+01:00")
     #expect(timeUntilNextTick(of: timer, countdown: .always, menuIsOpen: true, at: evening, boundary: tuesdayMorning)

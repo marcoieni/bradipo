@@ -5,117 +5,33 @@ import Foundation
 
 @MainActor
 final class MicrophoneMonitor {
-    @MainActor
-    private final class Listener {
-        // The imported functions wrap their block argument in a new block on every call,
-        // so removal would never match. These C function types pass `block` itself.
-        private typealias Block = @convention(block) (UInt32, UnsafePointer<AudioObjectPropertyAddress>) -> Void
-        private typealias Register = @convention(c) (
-            AudioObjectID, UnsafePointer<AudioObjectPropertyAddress>, DispatchQueue?, @escaping Block
-        ) -> OSStatus
-        private static let add: Register = AudioObjectAddPropertyListenerBlock
-        private static let remove: Register = AudioObjectRemovePropertyListenerBlock
-
-        private let id: AudioObjectID
-        private let onChange: @MainActor ([AudioObjectPropertyAddress]) -> Void
-        private var registered: [AudioObjectPropertyAddress] = []
-        private lazy var block: Block = { [weak self] count, addresses in
-            let properties = Array(UnsafeBufferPointer(start: addresses, count: Int(count)))
-            MainActor.assumeIsolated { self?.onChange(properties) }
-        }
-
-        init?(_ id: AudioObjectID, properties: [AudioObjectPropertyAddress],
-              onChange: @escaping @MainActor ([AudioObjectPropertyAddress]) -> Void) {
-            self.id = id
-            self.onChange = onChange
-            for var property in properties {
-                guard Self.add(id, &property, .main, block) == noErr else { return nil }
-                registered.append(property)
-            }
-        }
-
-        isolated deinit {
-            for var property in registered {
-                _ = Self.remove(id, &property, .main, block)
-            }
-        }
-    }
-
-    /// A process recording from a running microphone.
-    struct Recorder {
-        let process: AudioHardwareProcess
-        /// Nil if the process has neither a readable path nor a bundle ID, for example because it ended.
-        let app: NamedApp?
-    }
-
-    /// Identifiers of apps whose recording doesn't count. A change applies from the next `recorder` read.
-    var ignoredApps: Set<String> {
-        didSet { cachedRecorder = nil }
-    }
-    private let onChange: @MainActor @Sendable () -> Void
-    private var system: Listener?
-    private let systemProperties = [
-        PropertyAddress(kAudioHardwarePropertyServiceRestarted),
-        PropertyAddress(kAudioHardwarePropertyDevices),
-    ]
-    private let running = [PropertyAddress(kAudioDevicePropertyDeviceIsRunningSomewhere)]
     private let inputStreams = PropertyAddress(kAudioDevicePropertyStreams, scope: kAudioObjectPropertyScopeInput)
     private static let inputDevices = PropertyAddress(kAudioProcessPropertyDevices, scope: kAudioObjectPropertyScopeInput)
-    private var observed: [AudioObjectID: Listener] = [:]
-    private var needsDeviceRefresh = true
-    private var cachedRecorder: Recorder?
+    /// The process whose recording was the last meeting found.
+    private var lastRecorder: AudioHardwareProcess?
 
-    init(ignoredApps: Set<String>, onChange: @escaping @MainActor @Sendable () -> Void) {
-        self.ignoredApps = ignoredApps
-        self.onChange = onChange
-    }
-
-    private func observeSystem() {
-        // Each service generation gets its own registrations, even when it reuses device IDs.
-        system = Listener(AudioObjectID(kAudioObjectSystemObject), properties: systemProperties) { [weak self] properties in
-            guard let self else { return }
-            if properties.contains(where: { $0.mSelector == kAudioHardwarePropertyServiceRestarted }) {
-                system = nil
-                observed.removeAll()
-                // A new service generation can reuse the recorder's object ID for another process.
-                cachedRecorder = nil
-            }
-            needsDeviceRefresh = true
-            onChange()
+    /// The meeting that a process recording from a running microphone makes, or nil if there's none. Recording by the
+    /// apps whose identifiers are in `ignoredApps` doesn't count.
+    func meetingCause(ignoring ignoredApps: Set<String>) -> MeetingCause? {
+        func cause(_ process: AudioHardwareProcess) -> MeetingCause? {
+            guard Self.usesRunningMicrophone(process) else { return nil }
+            let app = NamedApp(process)
+            if let app, ignoredApps.contains(app.id) { return nil }
+            lastRecorder = process
+            return .microphone(app)
         }
-    }
-
-    /// Registers the listeners that report an audio device starting or stopping, and brings them up to date when the
-    /// device list changes. Call it before checking for a meeting.
-    func observe() {
-        if system == nil { observeSystem() }
-        guard system != nil, needsDeviceRefresh, let devices = try? AudioHardwareSystem.shared.devices else { return }
-        let ids = Set(devices.map(\.id))
-        observed = observed.filter { ids.contains($0.key) }
-        for id in ids where observed[id] == nil {
-            observed[id] = Listener(id, properties: running) { [weak self] _ in self?.onChange() }
-        }
-        // Retry on the next sample if Core Audio couldn't register a listener.
-        needsDeviceRefresh = observed.count != ids.count
-    }
-
-    /// A process recording from a running microphone for an app that isn't ignored, or nil if there's none.
-    func recorder() -> Recorder? {
-        // During a call the same process keeps recording, so check it first.
-        if let cachedRecorder, Self.usesRunningMicrophone(cachedRecorder.process) { return cachedRecorder }
-        cachedRecorder = nil
+        // During a call the same process keeps recording, so check it first. It's checked and named like the others, as
+        // its object ID can belong to another process once the audio service restarts.
+        if let lastRecorder, let cause = cause(lastRecorder) { return cause }
+        lastRecorder = nil
         // Reading every audio client is costly, so skip it unless a device with input streams is running.
         // This assumes recorders use a listed device: Core Audio's device list leaves out hidden devices.
         if let devices = try? AudioHardwareSystem.shared.devices,
            !devices.contains(where: isRunningMicrophone) { return nil }
-        guard let processes = try? AudioHardwareSystem.shared.processes else { return nil }
-        for process in processes where Self.usesRunningMicrophone(process) {
-            let app = NamedApp(process)
-            if let app, ignoredApps.contains(app.id) { continue }
-            cachedRecorder = Recorder(process: process, app: app)
-            break
+        for process in (try? AudioHardwareSystem.shared.processes) ?? [] {
+            if let cause = cause(process) { return cause }
         }
-        return cachedRecorder
+        return nil
     }
 
     /// Every app recording from a running microphone, ignored or not, with an entry for each recording process.

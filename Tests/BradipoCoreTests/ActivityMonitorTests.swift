@@ -1,4 +1,5 @@
 import AppKit
+import BradipoCore
 import Testing
 @testable import bradipo
 
@@ -45,37 +46,26 @@ private final class RegularApp: NSRunningApplication, @unchecked Sendable {
     #expect(ticks == 2)
 }
 
-@MainActor @Test func audioListenersOnlyStayForSamplesThatCheckForAMeeting() {
+@MainActor @Test func samplesReadTheMicrophoneOnlyWhenACallCanMatter() {
     let workspace = NotificationCenter()
-    let monitor = ActivityMonitor(workspace: workspace)
+    var reads: [Set<String>] = []
+    let monitor = ActivityMonitor(workspace: workspace) { reads.append($0); return .microphone(nil) }
     // The Mac running the tests can be locked or its display asleep.
     workspace.post(name: NSWorkspace.screensDidWakeNotification, object: nil)
     monitor.notePersonPresent()
-    func sample(readDevices: Bool, detectMeetings: Bool = true) {
-        _ = monitor.sample(detectMeetings: detectMeetings, includingCamera: false, readDevices: readDevices)
+    func sample(detectMeetings: Bool = true, readDevices: Bool = true) -> ActivityState {
+        monitor.sample(detectMeetings: detectMeetings, includingCamera: false, readDevices: readDevices)
     }
 
-    sample(readDevices: false)
-    #expect(monitor.microphone == nil)
-    // The open menu, a held break or its grace period can check every second. Keep the same listeners then.
-    sample(readDevices: true)
-    weak let listening = monitor.microphone
-    #expect(listening != nil)
-    sample(readDevices: true)
-    #expect(monitor.microphone === listening)
-    sample(readDevices: false)
-    #expect(listening == nil)
-    #expect(monitor.microphone == nil)
-
+    #expect(sample(readDevices: false) == .active)
+    #expect(sample(detectMeetings: false) == .active)
+    #expect(reads.isEmpty)
     monitor.ignoredMicrophoneApps = ["example.recorder"]
-    sample(readDevices: true)
-    #expect(monitor.microphone?.ignoredApps == ["example.recorder"])
-    sample(readDevices: true, detectMeetings: false)
-    #expect(monitor.microphone == nil)
-
+    #expect(sample() == .meeting)
+    #expect(reads == [["example.recorder"]])
     workspace.post(name: NSWorkspace.willSleepNotification, object: nil)
-    sample(readDevices: true)
-    #expect(monitor.microphone == nil)
+    #expect(sample() == .unavailable)
+    #expect(reads.count == 1)
 }
 
 @MainActor @Test(arguments: [false, true])
