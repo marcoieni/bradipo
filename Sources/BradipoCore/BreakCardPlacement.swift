@@ -20,15 +20,6 @@ public struct BreakCardPlacement {
         }
     }
 
-    /// Where cards keep their placements. Tests keep theirs in memory, so they leave no preferences file behind.
-    /// A class, because placements made from the same store see each other's saves.
-    public protocol Store: AnyObject {
-        func array(forKey defaultName: String) -> [Any]?
-        func set(_ value: Any?, forKey defaultName: String)
-        func removeObject(forKey defaultName: String)
-        func dictionaryRepresentation() -> [String: Any]
-    }
-
     /// The position as fractions of the available space, and the size as multiples of the card's natural size.
     private struct SavedPlacement {
         let position: CGPoint
@@ -45,28 +36,27 @@ public struct BreakCardPlacement {
 
     /// What a display's placement is saved under, followed by the display's identifier.
     public static let keyPrefix = "breakCardPlacement."
-    private let defaults: any Store
+    private let defaults: UserDefaults
     private let key: String
     private let visibleFrame: CGRect
     private let defaultSize: CGSize
 
     /// - Parameter cardSize: The card's natural size with what it says during this break.
-    public init(displayID: String, visibleFrame: CGRect, cardSize: CGSize,
-                defaults: any Store = UserDefaults.standard) {
+    public init(displayID: String, visibleFrame: CGRect, cardSize: CGSize, defaults: UserDefaults = .standard) {
         self.defaults = defaults
         key = Self.keyPrefix + displayID
         self.visibleFrame = visibleFrame
         defaultSize = cardSize
     }
 
-    public static func resetAll(in defaults: any Store = UserDefaults.standard) {
+    public static func resetAll(in defaults: UserDefaults = .standard) {
         for key in defaults.dictionaryRepresentation().keys where key.hasPrefix(keyPrefix) {
             defaults.removeObject(forKey: key)
         }
     }
 
     /// A drag back to the default removes the placement. Any saved one can be reset, even on a disconnected display.
-    public static func canReset(in defaults: any Store = UserDefaults.standard) -> Bool {
+    public static func canReset(in defaults: UserDefaults = .standard) -> Bool {
         defaults.dictionaryRepresentation().contains(where: isSavedPlacement)
     }
 
@@ -175,5 +165,3 @@ public struct BreakCardPlacement {
         return frame
     }
 }
-
-extension UserDefaults: BreakCardPlacement.Store {}
