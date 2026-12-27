@@ -166,6 +166,9 @@
 
 /* The settings, and the line under some of them */
 
+/* Under the drawing of one cycle of work and breaks, at the top of Rhythm: how long the cycle takes, such as "69 min".
+   With long breaks off, it's one work interval and one short break. */
+"The cycle takes %@, then repeats." = "Il ciclo dura %@, poi si ripete.";
 "Work interval" = "Intervallo di lavoro";
 "Short break length" = "Durata della pausa breve";
 "Long breaks" = "Pause lunghe";

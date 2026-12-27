@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "Ο κύκλος διαρκεί %@ και μετά επαναλαμβάνεται.";
 "Work interval" = "Περίοδος εργασίας";
 "Short break length" = "Διάρκεια σύντομου διαλείμματος";
 "Long breaks" = "Μεγάλα διαλείμματα";

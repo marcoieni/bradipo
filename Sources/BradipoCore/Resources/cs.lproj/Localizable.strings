@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "Cyklus trvá %@ a pak se opakuje.";
 "Work interval" = "Pracovní interval";
 "Short break length" = "Délka krátké přestávky";
 "Long breaks" = "Dlouhé přestávky";

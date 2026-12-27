@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "한 주기는 %@ 동안 이어진 뒤 반복됩니다.";
 "Work interval" = "작업 시간";
 "Short break length" = "짧은 휴식 시간";
 "Long breaks" = "긴 휴식";

@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "இந்தச் சுற்று %@ நீடிக்கும், பின்னர் மீண்டும் தொடங்கும்.";
 "Work interval" = "வேலை நேரம்";
 "Short break length" = "சிறிய இடைவேளையின் நீளம்";
 "Long breaks" = "நீண்ட இடைவேளைகள்";

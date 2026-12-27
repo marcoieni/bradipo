@@ -90,6 +90,9 @@ struct SettingsView: View {
             let section = navigation.selection.section
             ScrollViewReader { form in
                 Form {
+                    // It comes first, as it shows what the settings below it do. It isn't a setting, so the catalog
+                    // doesn't have it.
+                    if section == .rhythm { Section { BreakCycleStrip() } }
                     ForEach(section.groups, id: \.self) { group in
                         Section {
                             ForEach(group, id: \.self) { setting in

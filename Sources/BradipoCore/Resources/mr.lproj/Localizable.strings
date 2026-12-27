@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "हे चक्र %@ चालते, मग पुन्हा सुरू होते.";
 "Work interval" = "कामाचा कालावधी";
 "Short break length" = "लहान विश्रांतीचा कालावधी";
 "Long breaks" = "मोठ्या विश्रांती";

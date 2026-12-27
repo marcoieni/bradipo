@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "ಈ ಚಕ್ರವು %@ ನಡೆಯುತ್ತದೆ, ನಂತರ ಮತ್ತೆ ಆರಂಭವಾಗುತ್ತದೆ.";
 "Work interval" = "ಕೆಲಸದ ಅವಧಿ";
 "Short break length" = "ಸಣ್ಣ ವಿರಾಮದ ಅವಧಿ";
 "Long breaks" = "ದೀರ್ಘ ವಿರಾಮಗಳು";

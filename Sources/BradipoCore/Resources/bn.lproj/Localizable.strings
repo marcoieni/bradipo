@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "চক্রটি %@ ধরে চলে, তারপর আবার শুরু হয়।";
 "Work interval" = "কাজের সময়";
 "Short break length" = "ছোট বিরতির দৈর্ঘ্য";
 "Long breaks" = "দীর্ঘ বিরতি";

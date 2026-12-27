@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "แต่ละรอบใช้เวลา %@ แล้วเริ่มรอบใหม่";
 "Work interval" = "ช่วงทำงาน";
 "Short break length" = "ระยะเวลาพักสั้น";
 "Long breaks" = "การพักยาว";

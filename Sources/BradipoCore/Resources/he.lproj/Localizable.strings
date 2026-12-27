@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "המחזור נמשך %@ ואז חוזר על עצמו.";
 "Work interval" = "פרק עבודה";
 "Short break length" = "משך הפסקה קצרה";
 "Long breaks" = "הפסקות ארוכות";

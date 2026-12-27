@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "Mzunguko huchukua %@, kisha hujirudia.";
 "Work interval" = "Muda wa kazi";
 "Short break length" = "Muda wa mapumziko mafupi";
 "Long breaks" = "Mapumziko marefu";

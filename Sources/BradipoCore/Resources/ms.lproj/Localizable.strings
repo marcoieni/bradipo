@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "Kitaran ini mengambil masa %@, kemudian berulang.";
 "Work interval" = "Sesi kerja";
 "Short break length" = "Tempoh rehat pendek";
 "Long breaks" = "Rehat panjang";

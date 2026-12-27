@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "El ciclo dura %@ y luego se repite.";
 "Work interval" = "Intervalo de trabajo";
 "Short break length" = "Duración de la pausa corta";
 "Long breaks" = "Pausas largas";
