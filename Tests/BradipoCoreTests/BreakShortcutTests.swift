@@ -36,6 +36,26 @@ private func openFiles() throws -> Int {
     try FileManager.default.contentsOfDirectory(atPath: "/dev/fd").count
 }
 
+/// What `work` returns or throws with only `count` descriptors free. The limit is the whole process's, so call it only
+/// in the child process of an exit test.
+private func result<Value>(withFreeDescriptors count: Int,
+                           of work: () throws -> Value) throws -> Result<Value, any Error> {
+    _ = Process() // Foundation can raise the limit when it first creates a Process.
+    var limit = rlimit()
+    try #require(getrlimit(RLIMIT_NOFILE, &limit) == 0)
+    // Each file takes the lowest free descriptor, and others that are in use can lie between them.
+    let free = (0..<count).map { _ in open("/dev/null", O_RDONLY) }
+    let last = try #require(free.max())
+    try #require(!free.contains(-1))
+    free.forEach { close($0) }
+    var reduced = limit
+    reduced.rlim_cur = rlim_t(last) + 1
+    try #require(setrlimit(RLIMIT_NOFILE, &reduced) == 0)
+    let result = Result { try work() }
+    try #require(setrlimit(RLIMIT_NOFILE, &limit) == 0)
+    return result
+}
+
 /// Runs `BreakShortcut` against a stand-in for the `shortcuts` command: a shell script that each test writes.
 @Suite(.timeLimit(.minutes(1)))
 final class BreakShortcutCommandTests {
@@ -125,25 +145,28 @@ final class BreakShortcutCommandTests {
     }
 
     @Test static func aShortcutNeedsRoomForItsExitPipe() async {
-        // Change only this child process's limit. Four free descriptors let the input and error pipes open,
-        // but even after closing the input's write end there's only one left for the exit pipe.
+        // Four free descriptors let the input and error pipes open, but even after closing the input's write end
+        // there's only one left for the exit pipe.
         await #expect(processExitsWith: .success) {
             let fixture = try BreakShortcutCommandTests()
             let tool = fixture.tool("exit 0")
-            _ = Process() // Foundation can raise the limit when it first creates a Process.
-            var limit = rlimit()
-            try #require(getrlimit(RLIMIT_NOFILE, &limit) == 0)
-            let firstFree = open("/dev/null", O_RDONLY)
-            try #require(firstFree >= 0)
-            close(firstFree)
-            var reduced = limit
-            reduced.rlim_cur = min(limit.rlim_cur, rlim_t(firstFree + 4))
-            try #require(setrlimit(RLIMIT_NOFILE, &reduced) == 0)
-            let result = Result {
+            let result = try result(withFreeDescriptors: 4) {
                 try BreakShortcut.run(identifier: "6A3F0C1E", for: .started(.short), tool: tool) { _ in }
             }
-            try #require(setrlimit(RLIMIT_NOFILE, &limit) == 0)
             #expect(throws: POSIXError(.EMFILE)) { try result.get() }
+        }
+    }
+
+    @Test static func aListNeedsRoomForItsPipes() async {
+        // Settings would take an empty list to mean that the chosen shortcut is missing. One free descriptor is too
+        // few for either pipe, and three let only the first one open.
+        await #expect(processExitsWith: .success) {
+            let fixture = try BreakShortcutCommandTests()
+            let tool = fixture.tool("echo 'Pause Music (3)'")
+            for count in [1, 3] {
+                let listed = try result(withFreeDescriptors: count) { try BreakShortcut.list(tool: tool, timeout: 5) }
+                #expect(throws: POSIXError(.EMFILE), "free descriptors: \(count)") { try listed.get() }
+            }
         }
     }
 
