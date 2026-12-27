@@ -146,10 +146,22 @@ final class BreakScriptTests {
         #expect(throws: (any Error).self) { try BreakScript.run(atPath: script, for: .started(.short)) }
     }
 
-    @Test func aFolderFailsToRun() {
-        // Settings doesn't let a folder or an app be chosen, so only a path that's saved by hand names one. Nothing
-        // looks for one before it runs, as the file manager counts a folder that can be opened as executable. The
-        // launch has to fail with an error, which the app logs.
-        #expect(throws: (any Error).self) { try BreakScript.run(atPath: folder.url.path, for: .started(.short)) }
+    @Test func aFolderIsAMissingFile() {
+        // Settings doesn't let a folder or an app be chosen, but one can take the place of the chosen file. The file
+        // manager counts a folder that can be opened as executable, and there's still no file to run.
+        #expect(BreakScript.problem(atPath: folder.url.path) == .missing)
+        #expect(throws: BreakScript.Problem.missing) {
+            try BreakScript.run(atPath: folder.url.path, for: .started(.short))
+        }
+    }
+
+    @Test func aLinkIsWhatItLeadsTo() throws {
+        func link(_ name: String, to destination: String) throws -> String {
+            let link = folder.url.appending(path: name).path
+            try FileManager.default.createSymbolicLink(atPath: link, withDestinationPath: destination)
+            return link
+        }
+        #expect(BreakScript.problem(atPath: try link("to-script", to: script())) == nil)
+        #expect(BreakScript.problem(atPath: try link("to-folder", to: folder.url.path)) == .missing)
     }
 }
