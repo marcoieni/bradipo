@@ -92,8 +92,8 @@ final class Updater {
         }
     }
 
-    /// Runs the action from the run loop, because an alert run by a task would block the main queue, which
-    /// delivers sleep and microphone changes. The default mode waits for an open menu or alert to close.
+    /// Runs the action from the run loop, because an alert run by a task would block the main queue, and with it the
+    /// app's other tasks. The default mode waits for an open menu or alert to close.
     /// Until then, AppKit can ignore a request to quit.
     private func whenIdle<T: Sendable>(_ action: @escaping @MainActor @Sendable () -> T) async -> T {
         await withCheckedContinuation { continuation in

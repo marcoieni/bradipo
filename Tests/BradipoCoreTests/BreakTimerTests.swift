@@ -313,8 +313,8 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
     timer.startBreak(at: 5, activity: .meeting)
     #expect(timer.phase == .working)
     // With the countdown hidden, the next tick is the one for the deadline, which comes a little late. Unlike leaving
-    // an app in front, the end of a call on the camera alone doesn't tick, so the call may have ended long before the
-    // deadline, and the break starts with no grace period.
+    // an app in front, the end of a call doesn't tick, so the call may have ended long before the deadline, and the
+    // break starts with no grace period.
     #expect(timer.tick(at: 20.05, activity: .active) == .started)
 }
 
@@ -1718,8 +1718,8 @@ func restartingABreakThatHasRunOutLeavesItToFinish(restartTime: TimeInterval) {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 20, activity: .meeting)
     #expect(timer.pauseReason == .meeting)
-    // A call can end without a device notification (see `timeUntilNextTick`), so only this poll then starts the held
-    // break, within about a second.
+    // Nothing reports the end of a call (see `timeUntilNextTick`), so this poll starts the held break, within about a
+    // second.
     #expect(timeUntilNextTick(of: timer, countdown: .always) == 1)
     // It keeps polling for as long as the call goes on. Check it's still held: a break that had just started would
     // also tick after a second.
@@ -1735,8 +1735,8 @@ func restartingABreakThatHasRunOutLeavesItToFinish(restartTime: TimeInterval) {
     // just the same.
     #expect(timer.isBreakDue(at: 30))
     timer.tick(at: 30, activity: .active)
-    // So does the sample of each tick during the grace period, such as one for the microphone starting, so that a
-    // call that starts again holds the break again also while the menu is closed.
+    // So does the sample of each tick during the grace period, so that a call that starts again holds the break again
+    // also while the menu is closed.
     #expect(timer.isBreakDue(at: 31))
     #expect(timer.isBreakDue(at: 40))
     // A pause by hand holds the grace period, so no sample decides the break then.

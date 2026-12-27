@@ -9,9 +9,7 @@ final class ActivityMonitor {
     /// What made the last sample a meeting.
     private(set) var meetingCause: MeetingCause?
     /// Identifiers of apps whose microphone use isn't a meeting. Ignoring them doesn't cover the camera.
-    var ignoredMicrophoneApps: Set<String> = [] {
-        didSet { microphone?.ignoredApps = ignoredMicrophoneApps }
-    }
+    var ignoredMicrophoneApps: Set<String> = []
     /// Identifiers of the apps that hold a due break while they're in front.
     var appsHoldingBreaks: Set<String> = [] {
         // The first choice can be the app already in front. Watch for it quitting from then on.
@@ -33,7 +31,7 @@ final class ActivityMonitor {
         position: .unspecified
     )
     private var observers: [(center: NotificationCenter, token: NSObjectProtocol)] = []
-    private(set) var microphone: MicrophoneMonitor?
+    private let readMicrophone: @MainActor (Set<String>) -> MeetingCause?
     private var systemAsleep = false
     private var screensAsleep = CGDisplayIsAsleep(CGMainDisplayID()) != 0
     private var sessionSwitches = SessionSwitches()
@@ -41,7 +39,10 @@ final class ActivityMonitor {
     /// A screen saver that is already running at launch isn't detected.
     private var screenSaverRunning = false
 
-    init(workspace: NotificationCenter = NSWorkspace.shared.notificationCenter) {
+    /// - Parameter readMicrophone: Finds a meeting on the microphone, given the identifiers of the ignored apps.
+    init(workspace: NotificationCenter = NSWorkspace.shared.notificationCenter,
+         readMicrophone: @escaping @MainActor (Set<String>) -> MeetingCause? = MicrophoneMonitor().meetingCause) {
+        self.readMicrophone = readMicrophone
         observe(NSWorkspace.willSleepNotification, in: workspace) { $0.systemAsleep = true }
         observe(NSWorkspace.didWakeNotification, in: workspace) { $0.systemAsleep = false; $0.returned() }
         observe(NSWorkspace.screensDidSleepNotification, in: workspace) { $0.screensAsleep = true }
@@ -96,24 +97,14 @@ final class ActivityMonitor {
         if detectMeetings && includingCamera { _ = cameras }
         meetingCause = nil
         let state = activityWithoutMeetings
-        guard detectMeetings, readDevices, state == .active else {
-            // Even starting or stopping playback on the speakers ticks the timer while we're listening. Drop the
-            // listeners until a call can affect a break or the menu again.
-            microphone = nil
-            return state
-        }
-        if microphone == nil {
-            microphone = MicrophoneMonitor(ignoredApps: ignoredMicrophoneApps) { [weak self] in self?.onChange?() }
-        }
-        // Listen before reading, so a change just after the read still ticks.
-        microphone?.observe()
+        guard detectMeetings, readDevices, state == .active else { return state }
         // The camera check is cheap once its session is set up, so let it skip the Core Audio reads behind the
         // microphone check.
         // There's no public way to learn which app uses the camera, so ignoring an app can't cover it.
         if includingCamera && cameras.devices.contains(where: \.isInUseByAnotherApplication) {
             meetingCause = .camera
-        } else if let recorder = microphone?.recorder() {
-            meetingCause = .microphone(recorder.app)
+        } else {
+            meetingCause = readMicrophone(ignoredMicrophoneApps)
         }
         return meetingCause == nil ? .active : .meeting
     }
