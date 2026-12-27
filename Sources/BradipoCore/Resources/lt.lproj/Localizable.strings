@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "Ciklas trunka %@, tada kartojasi.";
 "Work interval" = "Darbo tarpsnis";
 "Short break length" = "Trumpos pertraukos trukmė";
 "Long breaks" = "Ilgos pertraukos";

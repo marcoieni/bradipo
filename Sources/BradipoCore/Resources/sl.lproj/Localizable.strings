@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "Cikel traja %@, nato se ponovi.";
 "Work interval" = "Delovni interval";
 "Short break length" = "Trajanje kratkega odmora";
 "Long breaks" = "Dolgi odmori";

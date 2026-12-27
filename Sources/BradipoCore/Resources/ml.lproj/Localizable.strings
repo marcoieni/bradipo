@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "ഈ ചക്രം %@ നീണ്ടുനിൽക്കും, തുടർന്ന് വീണ്ടും തുടങ്ങും.";
 "Work interval" = "ജോലി സമയം";
 "Short break length" = "ചെറിയ ഇടവേളയുടെ ദൈർഘ്യം";
 "Long breaks" = "നീണ്ട ഇടവേളകൾ";

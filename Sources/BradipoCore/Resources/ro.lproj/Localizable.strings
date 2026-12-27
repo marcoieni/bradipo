@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "Ciclul durează %@, apoi se repetă.";
 "Work interval" = "Interval de lucru";
 "Short break length" = "Durata pauzei scurte";
 "Long breaks" = "Pauze lungi";

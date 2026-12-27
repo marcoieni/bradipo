@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "Tsükkel kestab %@ ja seejärel kordub.";
 "Work interval" = "Tööaeg pauside vahel";
 "Short break length" = "Lühikese pausi kestus";
 "Long breaks" = "Pikad pausid";

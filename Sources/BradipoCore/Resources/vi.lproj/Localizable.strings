@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "Chu kỳ kéo dài %@, sau đó lặp lại.";
 "Work interval" = "Phiên làm việc";
 "Short break length" = "Thời lượng nghỉ ngắn";
 "Long breaks" = "Giờ nghỉ dài";

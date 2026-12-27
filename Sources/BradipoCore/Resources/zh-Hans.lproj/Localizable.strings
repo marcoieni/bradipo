@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "每轮循环持续%@，然后重新开始。";
 "Work interval" = "工作时段";
 "Short break length" = "短休息时长";
 "Long breaks" = "长休息";

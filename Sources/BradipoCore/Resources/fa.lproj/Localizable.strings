@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "این چرخه %@ طول می‌کشد و سپس تکرار می‌شود.";
 "Work interval" = "بازهٔ کار";
 "Short break length" = "مدت استراحت کوتاه";
 "Long breaks" = "استراحت‌های طولانی";

@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "Döngü %@ sürer, ardından tekrarlanır.";
 "Work interval" = "Çalışma süresi";
 "Short break length" = "Kısa mola süresi";
 "Long breaks" = "Uzun molalar";

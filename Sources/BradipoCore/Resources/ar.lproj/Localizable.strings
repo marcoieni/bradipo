@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "تستغرق الدورة %@، ثم تتكرر.";
 "Work interval" = "فترة العمل";
 "Short break length" = "مدة الاستراحة القصيرة";
 "Long breaks" = "الاستراحات الطويلة";

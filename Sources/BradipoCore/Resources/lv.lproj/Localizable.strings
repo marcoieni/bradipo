@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "Cikls ilgst %@, pēc tam atkārtojas.";
 "Work interval" = "Darba posms";
 "Short break length" = "Īsā pārtraukuma ilgums";
 "Long breaks" = "Garie pārtraukumi";

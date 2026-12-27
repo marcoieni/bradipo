@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "Tumatagal nang %@ ang siklo, saka ito umuulit.";
 "Work interval" = "Tagal ng trabaho";
 "Short break length" = "Tagal ng maikling pahinga";
 "Long breaks" = "Mahahabang pahinga";

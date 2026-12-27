@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "Jakso kestää %@ ja alkaa sitten uudelleen.";
 "Work interval" = "Työjakso";
 "Short break length" = "Lyhyen tauon kesto";
 "Long breaks" = "Pitkät tauot";

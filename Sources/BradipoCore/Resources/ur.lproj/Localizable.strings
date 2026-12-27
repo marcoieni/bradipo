@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "یہ چکر %@ کا ہوتا ہے، پھر دوبارہ شروع ہو جاتا ہے۔";
 "Work interval" = "کام کا دورانیہ";
 "Short break length" = "مختصر وقفے کا دورانیہ";
 "Long breaks" = "طویل وقفے";

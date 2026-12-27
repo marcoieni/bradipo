@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "1サイクルは%@で、これを繰り返します。";
 "Work interval" = "作業時間";
 "Short break length" = "短い休憩の長さ";
 "Long breaks" = "長い休憩";

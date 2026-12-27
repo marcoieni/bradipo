@@ -125,6 +125,7 @@
 
 /* The settings, and the line under some of them */
 
+"The cycle takes %@, then repeats." = "De cyclus duurt %@ en begint dan opnieuw.";
 "Work interval" = "Werkinterval";
 "Short break length" = "Duur van korte pauzes";
 "Long breaks" = "Lange pauzes";
