@@ -49,11 +49,23 @@ extension WorkingHours {
     }
 }
 
-/// A set of defaults of its own, as on a Mac that bradipo has never run on, with the settings' defaults registered as
-/// at launch, and the name of its domain, which the test removes once it's done.
+/// The folder where the tests' defaults are saved, which goes as the run ends. Removing a domain empties its file but
+/// doesn't delete it, so domains saved in ~/Library/Preferences, as those with a plain name are, would pile up there.
+private let defaultsFolder: URL = {
+    atexit { try? FileManager.default.removeItem(at: defaultsFolder) }
+    return FileManager.default.temporaryDirectory.appending(path: "bradipo-tests-\(UUID().uuidString)")
+}()
+
+/// A set of defaults of its own, as on a Mac that bradipo has never run on, and the name of its domain, which the test
+/// removes once it's done. The name is a path, which is where the domain is saved.
+func emptyDefaults() throws -> (defaults: UserDefaults, suite: String) {
+    let suite = defaultsFolder.appending(path: UUID().uuidString).path
+    return (try #require(UserDefaults(suiteName: suite)), suite)
+}
+
+/// Empty defaults with the settings' defaults registered, as at launch.
 @MainActor func registeredDefaults() throws -> (defaults: UserDefaults, suite: String) {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try emptyDefaults()
     DefaultsKey.registerSettings(in: defaults, domain: suite)
     return (defaults, suite)
 }

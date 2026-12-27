@@ -121,15 +121,12 @@ private extension DefaultsKey {
 }
 
 @MainActor @Test func onlySettingsAndBannerPlacementsSavedByThisAppCanBeRestored() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let inheritedSuite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
-    let inherited = try #require(UserDefaults(suiteName: inheritedSuite))
+    let (defaults, suite) = try registeredDefaults()
+    let (inherited, inheritedSuite) = try emptyDefaults()
     defer {
         defaults.removePersistentDomain(forName: suite)
         inherited.removePersistentDomain(forName: inheritedSuite)
     }
-    DefaultsKey.registerSettings(in: defaults, domain: suite)
     // Like a launch override, another domain can supply a value when the app has never saved its own.
     inherited.set("always", forKey: DefaultsKey.menuBarCountdown)
     inherited.set([0.3, 0.3, 1, 1], forKey: "breakCardPlacement.inherited")
@@ -244,8 +241,7 @@ private extension DefaultsKey {
 }
 
 @MainActor @Test func launchingForgetsTheOriginalPhrasesThatEarlierVersionsSaved() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try emptyDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
     func saved(_ kind: BreakKind) -> String? {
         defaults.persistentDomain(forName: suite)?[kind.phrasesKey] as? String
@@ -268,16 +264,15 @@ private extension DefaultsKey {
 }
 
 @MainActor @Test func phrasesReadInsteadOfTheSavedListLeaveItAlone() throws {
-    let suite = "bradipo-tests-\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
+    let (defaults, suite) = try emptyDefaults()
     let key = DefaultsKey.shortBreakPhrases
     // Like `defaults -currentHost write`, which saves a value for this Mac alone. It's read before the value saved for
     // any Mac, which is the one the app saves and removes. Unlike a launch argument, which every set of defaults in
-    // the process reads, it belongs to this test's suite alone.
+    // the process reads, it belongs to this test's suite alone. As that's named by a path, macOS keeps the value in
+    // memory rather than in a file, and reads it the same.
     func setForThisMac(_ text: String?) {
         CFPreferencesSetValue(key as CFString, text.map { $0 as CFString }, suite as CFString,
                               kCFPreferencesCurrentUser, kCFPreferencesCurrentHost)
-        CFPreferencesSynchronize(suite as CFString, kCFPreferencesCurrentUser, kCFPreferencesCurrentHost)
     }
     defer {
         setForThisMac(nil)
