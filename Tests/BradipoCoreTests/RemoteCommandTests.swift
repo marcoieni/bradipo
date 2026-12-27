@@ -544,7 +544,7 @@ private var paused: BreakTimer {
 }
 
 @Test func neitherTimeLinkWorksWhileTheMacIsAway() {
-    // Each tick starts the countdown over at the full work interval, which would undo the move, so the menu greys
+    // The return can start the countdown over at the full work interval, which would undo the move, so the menu greys
     // out both buttons.
     var away = working
     away.tick(at: 60, activity: .unavailable)

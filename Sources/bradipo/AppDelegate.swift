@@ -504,7 +504,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let isBreakDue = clock.isBreakDue(at: time, withinWorkingHours: within, continuousTime: continuousTime)
         let state = sampleActivity(readDevices: isBreakDue || isOpeningOrTrackingMenu)
         // The break that the tick starts or finishes. Once a break finishes, `breakKind` is the next one. The tick that
-        // ends time away can start a new cycle, but it never starts or finishes a break.
+        // ends time away can start a new cycle, but then it never starts or finishes a break.
         let kind = clock.breakKind
         let transition = clock.tick(at: time, activity: state, withinWorkingHours: within,
                                     continuousTime: continuousTime)

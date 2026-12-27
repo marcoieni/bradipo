@@ -1008,12 +1008,12 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
 @Test func theCountdownDoesntMoveWhileTheMacIsAway() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
     timer.tick(at: 60, activity: .unavailable)
-    // Each tick starts the countdown over at the full work interval, which would undo the move.
+    // The return can start the countdown over at the full work interval, which would undo the move.
     #expect(!timer.canMoveCountdown(by: 60))
     #expect(!timer.canMoveCountdown(by: -60))
     let moved = timer.moveCountdown(by: 60, at: 60)
     #expect(!moved)
-    #expect(timer.remainingSeconds == 20 * 60)
+    #expect(timer.remainingSeconds == 19 * 60)
 }
 
 @Test func twoShortBreaksThenALongBreakRepeatAcrossWorkIntervals() {
@@ -1342,7 +1342,7 @@ private func longBreakNext() -> BreakTimer {
     // The hour counts as the long break, so a new cycle starts with both of its short breaks to come.
     #expect(timer.breakKind == .short)
     #expect(timer.shortBreaksRemaining == 2)
-    // As after any time away, the work interval starts over, and the break at its end is short.
+    // The work interval starts over, and the break at its end is short.
     #expect(timer.remainingSeconds == 60)
     #expect(timer.tick(at: 101, activity: .active, continuousTime: 4701) == .started)
     #expect(timer.breakKind == .short)
@@ -1924,7 +1924,7 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     outsideWorkingHours.tick(at: 15 * 60, activity: .active)
     #expect(outsideWorkingHours.remainingSeconds == 20 * 60)
 
-    // Time away holds it at its full length too.
+    // Time away holds it where it was, here at its full length too.
     var away = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     away.tick(at: 0, activity: .unavailable)
     away.setManuallyPaused(true, at: 5 * 60)
@@ -1939,6 +1939,190 @@ private func shown(ticking timer: BreakTimer, at now: TimeInterval, activity: Ac
     timer.tick(at: 100, activity: .active)
     #expect(!timer.isBreakDue(at: 119))
     #expect(timer.isBreakDue(at: 120))
+}
+
+@Test func theCountdownGoesOnAfterTimeAwayShorterThanAShortBreak() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
+    // With the sloth in the countdown's place, nothing ticks before the screen locks 10 seconds before the break. The
+    // time until then is work all the same.
+    timer.tick(at: 1190, activity: .unavailable)
+    #expect(timer.pauseReason == .unavailable)
+    #expect(timer.formattedRemainingTime == "00:10")
+    // A countdown that stands still isn't about to reach a break, and needs no ticks.
+    #expect(MenuBarCountdown.always.isShown(for: timer))
+    #expect(!MenuBarCountdown.nearBreaks.isShown(for: timer))
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == nil)
+
+    // The display goes to sleep behind the lock screen, past the old deadline, and no break starts.
+    #expect(timer.tick(at: 1201, activity: .unavailable) == nil)
+    #expect(timer.phase == .working)
+    #expect(!timer.canStartBreak)
+    #expect(timer.remainingSeconds == 10)
+
+    // Back after 15 seconds, the countdown runs on from the 10 that were left.
+    #expect(!timer.isBreakDue(at: 1205))
+    #expect(timer.tick(at: 1205, activity: .active) == nil)
+    #expect(timer.pauseReason == nil)
+    #expect(timer.remainingSeconds == 10)
+    #expect(MenuBarCountdown.nearBreaks.isShown(for: timer))
+    #expect(timeUntilNextTick(of: timer, countdown: .never) == 10)
+    #expect(timer.tick(at: 1214, activity: .active) == nil)
+    #expect(timer.tick(at: 1215, activity: .active) == .started)
+}
+
+@Test(arguments: [(119, 15 * 60), (120, 20 * 60)] as [(TimeInterval, Int)])
+func timeAwayAsLongAsAShortBreakStartsAFreshWorkInterval(length: TimeInterval, secondsLeft: Int) {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
+    // The Mac sleeps with 15 minutes to go. `now` stands still through all but a second of it, so only the continuous
+    // clock, which an earlier sleep put 1000 s ahead, can tell how long it was.
+    timer.tick(at: 300, activity: .unavailable, continuousTime: 1300)
+    timer.tick(at: 301, activity: .active, continuousTime: 1300 + length)
+    #expect(timer.remainingSeconds == secondsLeft)
+}
+
+@Test func separateTimesAwayDontAddUpToAShortBreak() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
+    // The screen is locked for 100 seconds of every 6 minutes. That's 5 minutes in all, but none of them is as long as
+    // a short break, so the break comes after 20 minutes at the Mac.
+    for start in [260, 620, 980] as [TimeInterval] {
+        timer.tick(at: start, activity: .unavailable)
+        timer.tick(at: start + 100, activity: .active)
+    }
+    #expect(timer.remainingSeconds == 7 * 60)
+    #expect(timer.tick(at: 1499, activity: .active) == nil)
+    #expect(timer.tick(at: 1500, activity: .active) == .started)
+}
+
+@Test func timeAwayThatCountsAsALongBreakShorterThanTheShortOneStartsAFreshWorkInterval() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 20, longBreakDuration: 10, shortBreaksBeforeLongBreak: 1,
+                           now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    timer.endBreak(at: 1)
+    #expect(timer.breakKind == .long)
+    // The 10 seconds away are the long break that was next, though a short one is longer.
+    timer.tick(at: 31, activity: .unavailable)
+    timer.tick(at: 41, activity: .active)
+    #expect(timer.breakKind == .short)
+    #expect(timer.remainingSeconds == 60)
+}
+
+@Test(arguments: [ActivityState.meeting, .appInFront("Factorio")])
+func aBreakHeldBeforeAShortAbsenceIsStillDueAfterIt(holding: ActivityState) {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 20, activity: holding)
+    timer.tick(at: 30, activity: .unavailable)
+    #expect(timer.pauseReason == .unavailable)
+
+    // The return's sample decides, as at any deadline: what held the break still does.
+    #expect(timer.isBreakDue(at: 33))
+    #expect(timer.tick(at: 33, activity: holding) == nil)
+    #expect(timer.pauseReason != nil)
+    #expect(timer.remainingSeconds == 0)
+
+    // Once it's over by the return from another short absence, the break starts then.
+    timer.tick(at: 40, activity: .unavailable)
+    #expect(timer.tick(at: 43, activity: .active) == .started)
+}
+
+@Test func aShortAbsenceHoldsWhatsLeftOfTheGracePeriod() {
+    var timer = gracePeriodAfterACall()
+    // The screen locks 4 seconds into the grace period's 10, for 3 seconds.
+    timer.tick(at: 34, activity: .unavailable)
+    #expect(timer.remainingSeconds == 6)
+    // A call on return holds the break again, as it would without the absence.
+    var call = timer
+    #expect(call.tick(at: 37, activity: .meeting) == nil)
+    #expect(call.pauseReason == .meeting)
+    // Without one, the grace period runs on to the break.
+    #expect(timer.isBreakDue(at: 37))
+    #expect(timer.tick(at: 37, activity: .active) == nil)
+    #expect(timer.remainingSeconds == 6)
+    #expect(timer.tick(at: 43, activity: .active) == .started)
+}
+
+@Test func aShortAbsenceThatBeginsJustAfterTheDeadlineLeavesTheBreakDue() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 10, appGracePeriod: 2, now: 0)
+    timer.tick(at: 19, activity: .appInFront("Factorio"))
+    // The screen locks before the tick for the deadline, a moment earlier, so the game held the break until then.
+    timer.tick(at: 20.05, activity: .unavailable)
+    #expect(timer.pauseReason == .unavailable)
+    #expect(timer.remainingSeconds == 0)
+    // The game is gone on return, and the grace period after an app follows.
+    #expect(timer.tick(at: 23, activity: .active) == nil)
+    #expect(timer.remainingSeconds == 2)
+    #expect(timer.tick(at: 25, activity: .active) == .started)
+}
+
+@Test func aShortAbsenceWhileRemindersArePausedLeavesThePausedCountdown() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 8, activity: .active)
+    timer.setManuallyPaused(true, at: 8)
+    timer.tick(at: 10, activity: .unavailable)
+    timer.tick(at: 13, activity: .active)
+    // The pause goes on until it's resumed, and the countdown then goes on from its 12 seconds.
+    #expect(timer.pauseReason == .manual)
+    #expect(timer.remainingSeconds == 12)
+    timer.setManuallyPaused(false, at: 100)
+    timer.tick(at: 101, activity: .active)
+    #expect(timer.remainingSeconds == 11)
+}
+
+@Test func aTimedPauseThatEndsDuringAShortAbsenceLeavesTheCountdownWaitingForTheReturn() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 8, activity: .active)
+    timer.setManuallyPaused(true, until: moment("2026-11-30T15:00:00+01:00"), at: 8)
+    timer.tick(at: 10, activity: .unavailable)
+    // The app wakes for the pause's end with the screen still locked, which holds the countdown now.
+    timer.resumeIfPauseEnded(by: moment("2026-11-30T15:00:00+01:00"), at: 12)
+    timer.tick(at: 12, activity: .unavailable)
+    #expect(timer.pauseReason == .unavailable)
+    timer.tick(at: 14, activity: .active)
+    #expect(timer.pauseReason == nil)
+    #expect(timer.remainingSeconds == 12)
+}
+
+@Test(arguments: [true, false])
+func theEndOfWorkingHoursDuringAShortAbsenceStartsTheCountdownOver(ticksAtTheEnd: Bool) {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 15, activity: .unavailable)
+    #expect(timer.remainingSeconds == 5)
+    // The app wakes as the hours end, unless the Mac sleeps through it. Then the return is the first tick after them.
+    if ticksAtTheEnd { timer.tick(at: 16, activity: .unavailable, withinWorkingHours: false) }
+    timer.tick(at: 18, activity: .active, withinWorkingHours: false)
+    #expect(timer.pauseReason == .outsideWorkingHours)
+    #expect(timer.remainingSeconds == 20)
+}
+
+@Test func aShortAbsenceAsWorkingHoursBeginLeavesTheFullWorkInterval() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 10, activity: .unavailable, withinWorkingHours: false)
+    timer.tick(at: 12, activity: .unavailable)
+    #expect(timer.pauseReason == .unavailable)
+    timer.tick(at: 14, activity: .active)
+    #expect(timer.remainingSeconds == 20)
+}
+
+@Test func theLengthsOnReturnDecideWhetherAShortAbsenceStartsAFreshWorkInterval() {
+    var away = BreakTimer(workDuration: 60, breakDuration: 10, now: 0)
+    away.tick(at: 30, activity: .unavailable)
+
+    // A short break that grows from 10 seconds to 20 during 15 seconds away makes them too short for a rest.
+    var longerBreak = away
+    longerBreak.configure(workDuration: 60, breakDuration: 20, at: 35)
+    longerBreak.tick(at: 45, activity: .active)
+    #expect(longerBreak.remainingSeconds == 30)
+
+    // One that shrinks to 5 seconds makes 5 seconds away enough.
+    var shorterBreak = away
+    shorterBreak.configure(workDuration: 60, breakDuration: 5, at: 32)
+    shorterBreak.tick(at: 35, activity: .active)
+    #expect(shorterBreak.remainingSeconds == 60)
+
+    // Another work interval starts over at its new length, as at any time between breaks, and waits there.
+    var longerWork = away
+    longerWork.configure(workDuration: 90, breakDuration: 10, at: 32)
+    longerWork.tick(at: 35, activity: .active)
+    #expect(longerWork.remainingSeconds == 90)
 }
 
 @Test func outsideWorkingHoursTheCountdownWaitsAtTheFullWorkInterval() {
@@ -2081,12 +2265,13 @@ func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: Ac
 
 @Test func aTimedPauseThatEndedWhileTheMacSleptIsOverOnWake() {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
-    timer.tick(at: 5, activity: .active)
+    timer.tick(at: 5, activity: .active, continuousTime: 5)
     timer.setManuallyPaused(true, until: moment("2026-11-30T15:00:00+01:00"), at: 5)
-    timer.tick(at: 6, activity: .unavailable)
-    // The Mac wakes at 15:30. The first tick finds the pause over, and the time away has reset the interval.
+    timer.tick(at: 6, activity: .unavailable, continuousTime: 6)
+    // The Mac wakes at 15:30, an hour and a half after it went to sleep. The first tick finds the pause over, and the
+    // time away resets the interval.
     timer.resumeIfPauseEnded(by: moment("2026-11-30T15:30:00+01:00"), at: 8)
-    timer.tick(at: 8, activity: .active)
+    timer.tick(at: 8, activity: .active, continuousTime: 5406)
     #expect(timer.pauseReason == nil)
     #expect(timer.remainingSeconds == 20)
 }
@@ -2596,13 +2781,13 @@ private func snoozedLongBreak() -> BreakTimer {
     return timer
 }
 
-@Test func aBriefAbsenceDuringASnoozedLongBreakStartsAFullWorkIntervalWithItNext() {
+@Test func anAbsenceShorterThanASnoozedLongBreakStartsAFullWorkIntervalWithItNext() {
     var timer = snoozedLongBreak()
-    // Locking the screen drops the snooze, as it drops a break. The lock lasts from 5 s until 94 s, a second short of
-    // the long break's 90 seconds, so it doesn't count as the long break.
+    // The screen is locked from 5 s until 94 s, a second short of the long break's 90 seconds, so it doesn't count as
+    // the long break. It's longer than a short break, so it ends the snooze.
     timer.tick(at: 5, activity: .unavailable)
-    #expect(!timer.isSnoozed)
     timer.tick(at: 94, activity: .active)
+    #expect(!timer.isSnoozed)
     // A full work interval of a minute starts on return, so it comes due at 154 s.
     #expect(timer.remainingSeconds == 60)
     // The break that was snoozed still hasn't been taken.
@@ -2611,6 +2796,20 @@ private func snoozedLongBreak() -> BreakTimer {
     #expect(timer.tick(at: 154, activity: .active) == .started)
     #expect(timer.breakKind == .long)
     #expect(timer.remainingSeconds == 90)
+}
+
+@Test func anAbsenceShorterThanAShortBreakDuringASnoozeLeavesTheSnoozeRunning() {
+    var timer = snoozedLongBreak()
+    // The snooze started at 1 s, so 16 of its 20 seconds are left as the screen locks, for 5 seconds.
+    timer.tick(at: 5, activity: .unavailable)
+    #expect(timer.pauseReason == .unavailable)
+    timer.tick(at: 10, activity: .active)
+    #expect(timer.isSnoozed)
+    #expect(timer.remainingSeconds == 16)
+    // The snoozed long break comes back once they've run out.
+    #expect(timer.tick(at: 25, activity: .active) == nil)
+    #expect(timer.tick(at: 26, activity: .active) == .started)
+    #expect(timer.breakKind == .long)
 }
 
 @Test func aLongAbsenceDuringASnoozedLongBreakCountsAsTheLongBreak() {
@@ -2629,7 +2828,7 @@ private func snoozedLongBreak() -> BreakTimer {
     #expect(!timer.isSnoozed)
     #expect(timer.breakKind == .short)
     #expect(timer.shortBreaksRemaining == 2)
-    // As after any time away, the work interval starts over, and the break at its end is short.
+    // The work interval starts over, and the break at its end is short.
     #expect(timer.remainingSeconds == 60)
     #expect(timer.tick(at: 66, activity: .active, continuousTime: 3665) == .started)
     #expect(timer.breakKind == .short)

@@ -87,7 +87,7 @@ final class ActivityMonitor {
         appInFrontObservation?.invalidate()
     }
 
-    /// Time away is checked every time, since it resets the countdown, and so is an app in front that holds breaks,
+    /// Time away is checked every time, since it stops the countdown, and so is an app in front that holds breaks,
     /// which comes before a meeting. Unless `readDevices` is set, the sample doesn't check whether the camera or
     /// microphone is in use, and reports no meeting.
     /// Without `includingCamera`, it leaves the camera out and doesn't set up the camera's session.

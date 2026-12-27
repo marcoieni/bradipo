@@ -231,12 +231,24 @@ private struct Recorded {
     var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, snoozeDuration: 10, now: 0))
     recorded.entry(at: wallClock(20)) { $0.tick(at: 20, activity: .active) }
     recorded.entry(at: wallClock(22)) { $0.snoozeBreak(at: 22) }
-    // The countdown starts over after time away, which ends the snooze, so the break that comes a full work interval
-    // later didn't come back after one.
+    // The countdown starts over after time away as long as a short break, which ends the snooze, so the break that
+    // comes a full work interval later didn't come back after one.
     recorded.entry(at: wallClock(25)) { $0.tick(at: 25, activity: .unavailable) }
     recorded.entry(at: wallClock(30)) { $0.tick(at: 30, activity: .active) }
     recorded.entry(at: wallClock(50)) { $0.tick(at: 50, activity: .active) }
     #expect(recorded.timer.runningBreakStart == .due)
+}
+
+@Test func timeAwayShorterThanAShortBreakRecordsNothingAndASnoozedBreakStillComesBackAfterIt() {
+    var recorded = Recorded(timer: BreakTimer(workDuration: 20, breakDuration: 5, snoozeDuration: 10, now: 0))
+    recorded.entry(at: wallClock(20)) { $0.tick(at: 20, activity: .active) }
+    recorded.entry(at: wallClock(22)) { $0.snoozeBreak(at: 22) }
+    // The screen is locked for 4 of the snooze's 10 seconds, a second short of the break's 5.
+    #expect(recorded.entry(at: wallClock(25)) { $0.tick(at: 25, activity: .unavailable) } == nil)
+    #expect(recorded.entry(at: wallClock(29)) { $0.tick(at: 29, activity: .active) } == nil)
+    // The 7 seconds that were left run out at 36 s, so the snooze goes on to its break.
+    recorded.entry(at: wallClock(36)) { $0.tick(at: 36, activity: .active) }
+    #expect(recorded.timer.runningBreakStart == .afterSnooze)
 }
 
 /// A timer with one short break before each long one, whose short break has just been stopped, so the long break is
