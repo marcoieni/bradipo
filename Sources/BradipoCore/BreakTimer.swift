@@ -120,7 +120,7 @@ public struct BreakTimer: Sendable {
     /// interval shorter than every other preset leaves none.
     public var hasSnoozeChoice: Bool { !otherSnoozeLengths.isEmpty }
     /// Whether the work countdown is running down to a break of the kind that was snoozed, which is next. A countdown
-    /// that starts over, as after time away, ends the snooze, and so does a break that starts.
+    /// that starts over, as after time away as long as a short break, ends the snooze, and so does a break that starts.
     public private(set) var isSnoozed = false
     /// Whether the menu and the banner offer to snooze, which they do during a break.
     public var canSnooze: Bool { phase == .resting }
@@ -228,7 +228,7 @@ public struct BreakTimer: Sendable {
         // Resuming from the menu ticks, and notifications report the end of each away state. The app in front is
         // observed too, so another app coming to the front ticks, and so does that app quitting, also when macOS
         // reports no quit. The app also wakes as working hours begin or end, and the end resets a countdown that's
-        // paused by hand or held by an app in front. It wakes as well when a pause reaches its end.
+        // paused by hand or held by an app in front or time away. It wakes as well when a pause reaches its end.
         case .manual, .outsideWorkingHours, .unavailable, .appInFront:
             return [nextWorkingHoursBoundary(), pauseEnd].compactMap { $0?.timeIntervalSince(date) }.min()
         case nil:
@@ -308,7 +308,8 @@ public struct BreakTimer: Sendable {
     /// which grace period follows. A pause by hand during a grace period leaves it too, even one that stops the
     /// countdown at zero, as the grace period belongs to the hold that started it. A pause by hand that stops any other
     /// work countdown that runs, which can stop it at zero, sets it to the app in front if the countdown ran out with
-    /// one, as a late tick for the deadline would, or else to nil, as nothing is known to have held the break.
+    /// one, as a late tick for the deadline would, or else to nil, as nothing is known to have held the break. Time
+    /// away stops the countdown as a pause by hand does.
     private var lastHold: Hold?
 
     public init(workDuration: TimeInterval, breakDuration: TimeInterval,
@@ -342,11 +343,14 @@ public struct BreakTimer: Sendable {
     /// Outside working hours no break comes due, and the work interval waits at its full length, so a fresh one
     /// starts when they begin. A break that's running when they end still finishes.
     ///
-    /// Time away restarts the work interval, and ends a break that's running without finishing it. If the long break
-    /// is next when the Mac is back, and the time away lasted at least the long break's length, it counts as the
-    /// long break and starts a new cycle. Time away is measured on `continuousTime`, a clock that, unlike `now`'s,
-    /// keeps counting while the Mac sleeps, or on `now` without it. Pass `continuousTime` on every call or on none:
-    /// time away that starts on one clock and ends on the other would be measured wrongly.
+    /// Time away stops the work countdown, and ends a break that's running without finishing it. If the long break is
+    /// next when the Mac is back, and the time away lasted at least the long break's length, it counts as the long
+    /// break and starts a new cycle. The work interval starts over then, and also after time away of at least the short
+    /// break's length, whichever break is next. Anything shorter isn't a rest, so the countdown goes on from where it
+    /// stopped: otherwise locking the screen for a few seconds more often than breaks come would keep them all from
+    /// coming. Each time away is measured by itself, on `continuousTime`, a clock that, unlike `now`'s, keeps counting
+    /// while the Mac sleeps, or on `now` without it. Pass `continuousTime` on every call or on none: time away that
+    /// starts on one clock and ends on the other would be measured wrongly.
     @discardableResult
     public mutating func tick(at now: TimeInterval, activity newActivity: ActivityState,
                               withinWorkingHours: Bool = true,
@@ -360,6 +364,8 @@ public struct BreakTimer: Sendable {
     private mutating func tick(at now: TimeInterval, activity newActivity: ActivityState, withinWorkingHours: Bool,
                                continuousTime: TimeInterval?, byHand: Bool,
                                starting kind: BreakKind?) -> BreakTransition? {
+        // Time away stops the countdown first, as the last tick's sample and time tell where it is now.
+        if newActivity == .unavailable && phase == .working { stopWorkCountdown(at: now) }
         let wasPaused = pauseReason != nil
         // Read before this tick's sample and time replace the last tick's.
         let appHeldTheBreak = appInFrontHeldTheBreak(at: now)
@@ -375,17 +381,20 @@ public struct BreakTimer: Sendable {
             awaySince = nil
             // The kind is the one next on return: time away that begins during the last short break of a cycle ends
             // it, which makes the long break next. While long breaks are off, the next break is never long.
-            if breakKind == .long && awayClock - start >= longBreakDuration {
+            let countsAsLongBreak = breakKind == .long && awayClock - start >= longBreakDuration
+            if countsAsLongBreak {
                 shortBreaksTaken = 0
                 lastTimeAwayCountedAsLongBreak = TimeAway(start: start, end: awayClock)
             }
+            // Settings can make the long break shorter than the short one. Time away that counts as it is a rest too.
+            if countsAsLongBreak || awayClock - start >= breakDuration { resetWorkCountdown() }
         }
 
         switch phase {
         case .working:
-            if activity == .unavailable || outsideWorkingHours {
+            if outsideWorkingHours {
                 resetWorkCountdown()
-            } else if !isManuallyPaused {
+            } else if !isManuallyPaused && activity != .unavailable {
                 // A break that waits out its grace period was due already, so a meeting or an app in front holds it
                 // again at once.
                 if activity != .active && isInGracePeriod {
@@ -395,7 +404,7 @@ public struct BreakTimer: Sendable {
                 if pauseReason == nil {
                     // A pause by hand made past the deadline, or past the end of a grace period, before the tick for
                     // it, leaves the countdown at zero too, so once resumed the break waits out the grace period that
-                    // `lastHold` picks.
+                    // `lastHold` picks. So does time away that begins then, once the Mac is back.
                     var wasHeld = remaining == 0
                     if !wasPaused {
                         // The tick for the deadline can fire late, and leaving an app that holds breaks ticks at once,
@@ -493,9 +502,9 @@ public struct BreakTimer: Sendable {
     ///
     /// A paused work countdown moves either way, and waits at the new time. One that a meeting or an app in front
     /// holds at zero has nothing to take, but time can be added to it: it runs again, and the break comes due once more
-    /// when it runs out. Time can't be added or taken while time away or the end of working hours start the work
-    /// countdown over at each tick, nor once a break has run out, which the next tick finishes. A move of no time is
-    /// no move.
+    /// when it runs out. Time can't be added or taken outside working hours, when each tick starts the work countdown
+    /// over, nor during time away, which can start it over once the Mac is back, nor once a break has run out, which
+    /// the next tick finishes. A move of no time is no move.
     public func canMoveCountdown(by seconds: TimeInterval) -> Bool {
         canMoveCountdown(by: seconds, at: lastTick)
     }
@@ -525,8 +534,8 @@ public struct BreakTimer: Sendable {
     /// Whether the app in front that the last tick found held the break by `now`: whether the countdown ran out before
     /// `now`. Leaving an app that holds breaks ticks at once, so the app was still in front then. It means something
     /// only for a work countdown that runs, so callers check `pauseReason` first. On a tick, a countdown that runs out
-    /// right at `now` is for the sample at `now` to decide. A pause has no sample, so for a pause nothing is known to
-    /// have held it.
+    /// right at `now` is for the sample at `now` to decide. A pause has no sample, and time away's doesn't tell which
+    /// app is in front, so for either nothing is known to have held it.
     private func appInFrontHeldTheBreak(at now: TimeInterval) -> Bool {
         guard case .appInFront = activity else { return false }
         return remaining < now - lastTick
@@ -543,11 +552,11 @@ public struct BreakTimer: Sendable {
     /// snooze makes the other kind due. While long breaks are off, the break that comes is short. Turning them on
     /// again, during the break or the snooze, starts a new cycle, so a short break comes then too.
     ///
-    /// The countdown to it is the work countdown, so it's held as that is: by a pause, by a meeting or an app in front
-    /// once it runs out, and it starts over at the full work interval after time away or at the end of working hours,
-    /// with that kind of break still next. A snoozed long break is next like any other, so time away that counts as
-    /// the long break (see `tick`) starts a new cycle instead. Like stopping a break, it reports no transition, as a
-    /// snooze plays no sound.
+    /// The countdown to it is the work countdown, so it's held as that is: by a pause, by time away, by a meeting or an
+    /// app in front once it runs out, and it starts over at the full work interval after time away as long as a short
+    /// break or at the end of working hours, with that kind of break still next. A snoozed long break is next like any
+    /// other, so time away that counts as the long break (see `tick`) starts a new cycle instead. Like stopping a
+    /// break, it reports no transition, as a snooze plays no sound.
     ///
     /// Outside working hours, as the last tick found them, there's no `snoozeLength`. The break isn't counted then
     /// either, but no snooze starts: the work countdown is at its full length, which is what a click that lands just
@@ -580,16 +589,20 @@ public struct BreakTimer: Sendable {
         guard phase == .working else { return }
         pauseEnd = paused ? end : nil
         guard paused != isManuallyPaused else { return }
-        if paused {
-            // A countdown that's held, or that runs down a grace period, keeps its hold. Otherwise the pause sets it as
-            // `lastHold` says.
-            if pauseReason == nil && !isInGracePeriod {
-                lastHold = appInFrontHeldTheBreak(at: now) ? .appInFront : nil
-            }
-            remaining = workLeft(at: now)
-        }
+        if paused { stopWorkCountdown(at: now) }
         isManuallyPaused = paused
         lastTick = now
+    }
+
+    /// Stops the work countdown where it is at `now`, for a pause by hand or time away. One that's held already stays
+    /// where it is.
+    private mutating func stopWorkCountdown(at now: TimeInterval) {
+        // A countdown that's held, or that runs down a grace period, keeps its hold. Otherwise stopping it sets it as
+        // `lastHold` says.
+        if pauseReason == nil && !isInGracePeriod {
+            lastHold = appInFrontHeldTheBreak(at: now) ? .appInFront : nil
+        }
+        remaining = workLeft(at: now)
     }
 
     /// Pauses reminders by hand, as the menu's pause choices and the `pause` link ask: until `end`, or until they're

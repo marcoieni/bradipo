@@ -293,7 +293,7 @@ final class BreakOverlay: NSObject {
 
     /// A preview's timer runs on `BreakTimer.now`, the Mac's uptime, which stands still while the Mac sleeps. A
     /// preview still on screen then would come back on waking, maybe hours later, with the time it had left, while the
-    /// app's own timer has started the work interval over. The display sleeping or the screen locking alone doesn't
+    /// app's own timer has gone on without it. The display sleeping or the screen locking alone doesn't
     /// stop uptime, so a preview runs out then by itself.
     @objc private func systemWillSleep() {
         endBreakPreview()
