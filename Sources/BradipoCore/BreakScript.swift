@@ -30,11 +30,14 @@ public enum BreakScript {
     }
 
     /// What keeps the file at `path` from running, or nil if nothing that shows without running it does. A script
-    /// with no shebang line, or with one that names a missing interpreter, only fails as it runs. So does a folder or
-    /// an app, which the file manager counts as executable. Settings doesn't let one be chosen, so only a path that's
-    /// saved by hand names one.
+    /// with no shebang line, or with one that names a missing interpreter, only fails as it runs. A folder or an app,
+    /// which the file manager counts as executable, leaves no file to run, so the file is missing. Settings doesn't let
+    /// one be chosen, but one can take the place of the chosen file.
     public static func problem(atPath path: String) -> Problem? {
-        guard FileManager.default.fileExists(atPath: path) else { return .missing }
+        var isFolder: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: path, isDirectory: &isFolder), !isFolder.boolValue else {
+            return .missing
+        }
         return FileManager.default.isExecutableFile(atPath: path) ? nil : .notExecutable
     }
 
