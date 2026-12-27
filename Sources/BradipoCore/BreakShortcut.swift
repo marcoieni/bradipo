@@ -46,7 +46,7 @@ public enum BreakShortcut {
     /// `timeout` seconds, the list fails and a still-running command is killed.
     ///
     /// - Throws: A `Failure` with what the command said or that it took too long, or else what `Process` reports for a
-    ///   launch that fails, or a pipe read error.
+    ///   launch that fails, or a pipe error.
     public static func list(tool: URL = tool, timeout: TimeInterval = 10) throws -> [Shortcut] {
         // A thread can list repeatedly without emptying its autorelease pool. Release Foundation's Process and
         // Pipe objects at the end of each list.
@@ -54,8 +54,8 @@ public enum BreakShortcut {
             let process = Process()
             process.executableURL = tool
             process.arguments = ["list", "--show-identifiers"]
-            let output = Pipe()
-            let errors = Pipe()
+            let output = try makePipe()
+            let errors = try makePipe()
             process.standardInput = FileHandle.nullDevice
             process.standardOutput = output
             process.standardError = errors
