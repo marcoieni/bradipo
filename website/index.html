@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bradipo: break reminders that never cover your work</title>
+  <meta name="description" content="bradipo is a free, open-source Mac app that reminds you to take breaks with a glow around the screen and a small banner, while you keep working.">
+  <link rel="icon" href="images/app-icon.svg">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="bradipo.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script src="bradipo.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+
+  <header class="bar">
+    <a class="home" href="#top">bradipo</a>
+    <nav aria-label="Page">
+      <a href="#settings">Settings</a>
+      <a href="#compare">Compare</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/marcoieni/bradipo">GitHub</a>
+    </nav>
+    <span data-bradipo="status-item"></span>
+    <button class="theme" type="button" aria-label="Dark mode">
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/>
+      </svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <!-- Under the sloth in the bar, which its tail points at. -->
+    <button class="callout" type="button">
+      <img src="images/app-icon.svg" alt="" width="52" height="52">
+      <span><strong><span class="mouse">Click</span><span class="finger">Tap</span> me, I'm running</strong> Start a break from my menu.</span>
+      <span class="in-break"><strong>This is a break</strong> The page still works, and so would your apps.</span>
+    </button>
+
+    <section class="hero">
+      <div class="note">
+        <div class="note-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h1><span id="title" role="textbox" aria-label="Title" contenteditable="plaintext-only" spellcheck="false">Break reminders that never cover your work</span></h1>
+        <textarea id="note" rows="4" aria-label="Note" spellcheck="false">bradipo lives in your Mac's menu bar.
+
+Start a break from there, then write something here. Your clicks and typing still reach every window, so you get up when you're ready.</textarea>
+      </div>
+      <div class="command">
+        <code id="brew">brew install --cask marcoieni/tap/bradipo</code>
+        <button type="button" data-copy="#brew" aria-label="Copy the install command"><span>Copy</span></button>
+      </div>
+      <p class="fine">Free and open source, for macOS 26 or later on Apple silicon.</p>
+    </section>
+
+    <section class="tour" id="settings">
+      <div class="tour-intro">
+        <h2>Try the settings</h2>
+        <p>This is the app's own settings window. Change something, and the bradipo on this page follows.</p>
+      </div>
+      <!-- The window's caption says what works only in the app. -->
+      <div class="tour-window">
+        <div class="stage">
+          <svg class="dunes" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 640c220-70 420-60 640 10s520 30 960-120v470H0z"/>
+            <path d="M0 760c300-90 520-20 800 10s520-60 800-90v320H0z"/>
+            <path d="M0 880c260-50 560-60 860-20s480 20 740-20v160H0z"/>
+          </svg>
+          <div data-bradipo="settings"><p>The settings window needs JavaScript.</p></div>
+        </div>
+        <div class="fine" data-bradipo="settings-note"></div>
+      </div>
+      <div class="tour-blocks">
+        <div data-settings-section="rhythm">
+          <h3>Two short breaks, then a long one</h3>
+          <p>Every length is yours to change, and the strip at the top shows what they add up to. If the long break is next and you lock your Mac for at least that long, bradipo counts it as taken.</p>
+        </div>
+        <div data-settings-section="working-hours">
+          <h3>Off when you're off</h3>
+          <p>Give each day its hours, with a gap for lunch or a shift that ends the next morning. Outside them, no break comes due.</p>
+        </div>
+        <div data-settings-section="break-screen">
+          <h3>As faint or as bright as you like</h3>
+          <p>Pick the color and the strength of the glow, and write the phrases for the banner. During a break, drag the banner to move it, or drag an edge or a corner to resize it.</p>
+        </div>
+        <div data-settings-section="sounds">
+          <h3>Look away from the screen for real</h3>
+          <p>With a sound at the end of the break, you don't have to watch the countdown to know when it's over. Sounds are off until you turn them on.</p>
+        </div>
+        <div data-settings-section="automation">
+          <h3>Pause the music while you're up</h3>
+          <p>Run a script or a shortcut when a break starts and another when it ends. It works the other way too: a link such as <code>bradipo://pause?minutes=30</code> controls bradipo from Raycast, Shortcuts or a script.</p>
+          <p><a href="https://github.com/marcoieni/bradipo/blob/main/docs/automation.md">Scripts and shortcuts</a><br><a href="https://github.com/marcoieni/bradipo/blob/main/docs/links.md">Links</a></p>
+        </div>
+        <div data-settings-section="meetings">
+          <h3>On a call, the break waits</h3>
+          <p>A break that comes due while another app uses the microphone or the camera starts once you hang up, or a little later if you want a moment.</p>
+          <p>Join a pretend one below the window, and see what the menu bar does.</p>
+        </div>
+        <div data-settings-section="apps">
+          <h3>So does your game</h3>
+          <p>Choose the apps that hold a break while they're in front, such as a game or the one you present with. With one switch, whatever is in full screen holds it too, such as a video.</p>
+        </div>
+        <div data-settings-section="history">
+          <h3>Seven days, then it forgets</h3>
+          <p>See how many breaks ran their full length and how many you snoozed or stopped. It stays on your Mac, and you can turn it off. The breaks you take on this page show up here too.</p>
+        </div>
+        <div data-settings-section="general">
+          <h3>A sloth, or the time left</h3>
+          <p>Show the countdown in the menu bar always, in the last minute, during breaks, or never. Then turn on Launch at login and forget about bradipo until the screen glows.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="more" aria-label="More about bradipo">
+      <div class="snooze">
+        <h2>Not a good moment?</h2>
+        <p><span class="mouse">Point at</span><span class="finger">Tap</span> the banner to snooze the break, stop it, or make it a minute longer or shorter. If it's in your way, drag it somewhere else. To resize it, drag any edge or corner.</p>
+        <div class="close-up" inert>
+          <svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7l7-6v4h12V1l7 6-7 6V9H8v4z"/></svg>
+        </div>
+      </div>
+      <div class="weight">
+        <h2>Light enough to forget</h2>
+        <dl>
+          <div><dt>of memory</dt><dd>16.8 MB</dd></div>
+          <div><dt>of a processor core</dt><dd>&lt;0.01 %</dd></div>
+          <div><dt>to download</dt><dd>2.6 MB</dd></div>
+        </dl>
+        <p>bradipo 0.1.6 on an idle M1 Pro, 22 December 2026. <a href="#compare">How other apps do</a></p>
+      </div>
+    </section>
+
+    <section class="compare" id="compare">
+      <div class="compare-intro">
+        <h2>How it compares</h2>
+        <p>bradipo does less than most. It has no full-screen or strict breaks and doesn't warn you before one. It only runs on
+          macOS 26 or later, and Apple hasn't notarized it. If you need any of that, one of the others will suit you better.</p>
+      </div>
+      <div class="comparison" role="region" tabindex="0" aria-label="Comparison with other break reminders">
+        <table>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col"><a href="https://github.com/marcoieni/bradipo">bradipo</a> <small>0.1.6</small></th>
+              <th scope="col"><a href="https://github.com/hovancik/stretchly">Stretchly</a> <small>1.22.1</small></th>
+              <th scope="col"><a href="https://breaktimer.app">BreakTimer</a> <small>2.0.3</small></th>
+              <th scope="col"><a href="https://blinkeye.app">Blink Eye</a> <small>2.9.3</small></th>
+              <th scope="col"><a href="https://allanchain.github.io/sane-break/">Sane Break</a> <small>0.10.8</small></th>
+              <th scope="col"><a href="https://github.com/fikrikarim/repose">Repose</a> <small>1.1.1</small></th>
+              <th scope="col"><a href="https://dejal.com/timeout/">Time Out</a> <small>4.1</small></th>
+              <th scope="col"><a href="https://lookaway.com">LookAway</a> <small>2.5.3</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Free and open source <small>With its stars on GitHub</small></th>
+              <td class="yes">Yes <small>2 stars</small></td>
+              <td class="yes">Yes <small>6,704 stars</small></td>
+              <td class="yes">Yes <small>1,620 stars</small></td>
+              <td class="some">Source available <small>265 stars. Free, but commercial use needs permission and some features need a purchase.</small></td>
+              <td class="yes">Yes <small>111 stars</small></td>
+              <td class="yes">Yes <small>35 stars</small></td>
+              <td class="no">No <small>Closed source. Free, but some features need a purchase.</small></td>
+              <td class="no">No <small>Closed source. Paid, up front or after a trial.</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Download</th>
+              <td>2.6&nbsp;MB <small>DMG</small></td>
+              <td>185&nbsp;MB <small>DMG</small></td>
+              <td>209&nbsp;MB <small>DMG</small></td>
+              <td>15&nbsp;MB <small>DMG</small></td>
+              <td>12&nbsp;MB <small>DMG</small></td>
+              <td>1.6&nbsp;MB <small>DMG</small></td>
+              <td>12&nbsp;MB <small>zip</small></td>
+              <td>56&nbsp;MB <small>DMG</small></td>
+            </tr>
+            <tr>
+              <th scope="row">RAM <small>After five minutes, unlocked and idle</small></th>
+              <td>16.8&nbsp;MB</td>
+              <td>103.4&nbsp;MB</td>
+              <td>107.8&nbsp;MB</td>
+              <td>189.2&nbsp;MB</td>
+              <td>37.8&nbsp;MB</td>
+              <td>20.9&nbsp;MB</td>
+              <td>52.2&nbsp;MB <small>Its settings window stayed open</small></td>
+              <td>Not measured <small>Its trial had expired, so its timer couldn't be verified.</small></td>
+            </tr>
+            <tr>
+              <th scope="row">CPU <small>Average, as a share of one core</small></th>
+              <td>&lt;0.01&nbsp;%</td>
+              <td>0.42&nbsp;%</td>
+              <td>0.37&nbsp;%</td>
+              <td>0.17&nbsp;%</td>
+              <td>1.60&nbsp;%</td>
+              <td>2.19&nbsp;%</td>
+              <td>3.21&nbsp;% <small>Its settings window stayed open</small></td>
+              <td>Not measured <small>Its trial had expired, so its timer couldn't be verified.</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Platforms</th>
+              <td>macOS&nbsp;26+</td>
+              <td>macOS&nbsp;12+, Windows, Linux, FreeBSD</td>
+              <td>macOS&nbsp;11+, Windows, Linux</td>
+              <td>macOS&nbsp;11+, Windows, Linux</td>
+              <td>macOS&nbsp;13+, Windows, Linux <small>The App Store lists macOS&nbsp;12</small></td>
+              <td>macOS&nbsp;13+</td>
+              <td>macOS&nbsp;26+</td>
+              <td>macOS&nbsp;13+</td>
+            </tr>
+            <tr>
+              <th scope="row">Languages</th>
+              <td>50</td>
+              <td>51</td>
+              <td>1</td>
+              <td>38</td>
+              <td>15</td>
+              <td>1</td>
+              <td>1</td>
+              <td>8</td>
+            </tr>
+            <tr>
+              <th scope="row">Notarized by Apple <small>Without it, macOS warns before it opens a downloaded app</small></th>
+              <td class="no">No</td>
+              <td class="no">No</td>
+              <td class="yes">Yes</td>
+              <td class="yes">Yes</td>
+              <td class="yes">Yes</td>
+              <td class="yes">Yes</td>
+              <td class="yes">Yes</td>
+              <td class="yes">Yes</td>
+            </tr>
+          </tbody>
+          <tbody>
+            <tr>
+              <th scope="row">Breaks let you keep typing and clicking <small>Partial: the break covers most of the screen or lets you keep working only at first</small></th>
+              <td class="yes">Yes</td>
+              <td class="some">Partial</td>
+              <td class="some">Option</td>
+              <td class="no">No</td>
+              <td class="some">Partial</td>
+              <td class="no">No</td>
+              <td class="some">Option</td>
+              <td class="no">No</td>
+            </tr>
+            <tr>
+              <th scope="row">Waits while the mic or camera is in use</th>
+              <td class="yes">Yes</td>
+              <td class="no">No</td>
+              <td class="no">No</td>
+              <td class="no">No</td>
+              <td class="some">Manual <small>You start a meeting mode yourself</small></td>
+              <td class="yes">Yes</td>
+              <td class="some">Paid <small>Needs a purchase</small></td>
+              <td class="yes">Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">Waits while apps you choose are open or in front</th>
+              <td class="yes">Yes <small>In front</small></td>
+              <td class="some">Partial <small>You edit its preferences file</small></td>
+              <td class="no">No</td>
+              <td class="no">No</td>
+              <td class="yes">Yes</td>
+              <td class="no">No</td>
+              <td class="yes">Yes</td>
+              <td class="yes">Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">Add or remove minutes during a break</th>
+              <td class="yes">Yes</td>
+              <td class="no">No</td>
+              <td class="no">No</td>
+              <td class="no">No</td>
+              <td class="some">Partial <small>Can restart a long break as a short one</small></td>
+              <td class="no">No</td>
+              <td class="no">No</td>
+              <td class="unknown">Unknown <small>Not enough information</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Runs a script or shortcut when a break starts or ends</th>
+              <td class="yes">Yes</td>
+              <td class="no">No</td>
+              <td class="no">No</td>
+              <td class="no">No</td>
+              <td class="yes">Yes <small>Except on the App Store</small></td>
+              <td class="no">No</td>
+              <td class="yes">Yes</td>
+              <td class="yes">Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">Other apps can control it <small>With links, commands, AppleScript or Shortcuts</small></th>
+              <td class="yes">Yes</td>
+              <td class="yes">Yes</td>
+              <td class="no">No</td>
+              <td class="no">No</td>
+              <td class="yes">Yes</td>
+              <td class="no">No</td>
+              <td class="yes">Yes</td>
+              <td class="yes">Yes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">Each app's latest stable release on 22 December 2026, one at a time on an idle, unlocked MacBook Pro (M1 Pro, 16&nbsp;GB) with
+        macOS 27.3.1. After a two-minute warm-up, CPU is the average of five minutes and RAM is what the app uses at their end. Each result is from a
+        single run, so small differences may be noise.<span class="mouse"> Point at an app's name to see its version.</span></p>
+      <p class="fine">An option is a setting you can turn on. Manual means that you start it yourself. A paid feature needs a purchase in an app that's
+        otherwise free.</p>
+    </section>
+
+    <section class="install" id="install">
+      <h2>Install</h2>
+      <div class="install-ways">
+        <p>With Homebrew, on macOS 26 or later with Apple silicon:</p>
+        <div class="command large">
+          <code id="brew-again">brew install --cask marcoieni/tap/bradipo</code>
+          <button type="button" data-copy="#brew-again" aria-label="Copy the install command"><span>Copy</span></button>
+        </div>
+        <p class="fine">Once it's installed, click the sloth and turn on <strong>Launch at login</strong> in <strong>Settings &gt; General</strong> to have bradipo start whenever you log in.</p>
+        <details name="install">
+          <summary>Update or uninstall</summary>
+          <p>To update, run <code>brew upgrade --cask marcoieni/tap/bradipo</code>.</p>
+          <p>To uninstall, run <code>brew uninstall --cask bradipo</code>. Add <code class="whole">--zap</code> to delete your settings and break history too.</p>
+        </details>
+        <details name="install">
+          <summary>Without Homebrew</summary>
+          <p>Paste this into Terminal:</p>
+          <div class="command block">
+            <pre id="script" tabindex="0">curl -fL https://github.com/marcoieni/bradipo/releases/latest/download/bradipo.tar.gz -o "$TMPDIR/bradipo.tar.gz" &amp;&amp;
+  rm -rf "$TMPDIR/bradipo.app" &amp;&amp;
+  tar -xzf "$TMPDIR/bradipo.tar.gz" -C "$TMPDIR" &amp;&amp;
+  codesign --verify --strict "$TMPDIR/bradipo.app" &amp;&amp;
+  test -x "$TMPDIR/bradipo.app/Contents/MacOS/bradipo" &amp;&amp;
+  test -w /Applications &amp;&amp;
+  rm -rf /Applications/bradipo.app &amp;&amp;
+  mv "$TMPDIR/bradipo.app" /Applications</pre>
+            <button type="button" data-copy="#script" aria-label="Copy the command"><span>Copy</span></button>
+          </div>
+          <p class="fine">Without permission to change <code>/Applications</code>, the command stops without a message and leaves any installed bradipo as it was. Ask an administrator to run it.</p>
+          <p class="fine">To update, choose <strong>Check for Updates…</strong> in <strong>Settings &gt; General</strong>, or quit bradipo and run the command again.</p>
+        </details>
+        <details name="install">
+          <summary>Ask your agent</summary>
+          <p>Paste this into a coding agent, such as Claude Code or Codex, on the Mac where you want bradipo.</p>
+          <div class="command block">
+            <pre id="agent" class="wraps">Install bradipo, a macOS menu-bar app, on this Mac.
+1. Check that this Mac has Apple silicon and macOS 26 or later. Stop if it doesn't.
+2. Fetch https://raw.githubusercontent.com/marcoieni/bradipo/main/README.md with curl.
+3. If Homebrew is installed, run the command under "Install with Homebrew (recommended)".
+   Otherwise, run the command under "Install without Homebrew".
+   Run only that one command, exactly as written.
+4. Once it's installed, open bradipo.</pre>
+            <button type="button" data-copy="#agent" aria-label="Copy the prompt"><span>Copy</span></button>
+          </div>
+        </details>
+        <details name="install">
+          <summary>From the disk image</summary>
+          <p>Download <code>bradipo-&lt;version&gt;.dmg</code> from the <a href="https://github.com/marcoieni/bradipo/releases/latest">latest release</a>, open it, and drag bradipo into Applications.</p>
+          <p>Since bradipo isn't notarized by Apple, macOS blocks it when you download this way. To open it:</p>
+          <ol>
+            <li>Click <strong>Done</strong> in the warning (not <strong>Move to Trash</strong>).</li>
+            <li>Open <strong>System Settings &gt; Privacy &amp; Security</strong>.</li>
+            <li>Click <strong>Open Anyway</strong> next to the bradipo message and confirm.</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <section class="author">
+      <img src="images/marco-ieni.jpg" alt="Marco Ieni" width="400" height="400">
+      <div>
+        <h2>Made by Marco Ieni</h2>
+        <blockquote>“I've been maintaining open source since 2019. I developed bradipo to have a non-intrusive break reminder to have a healthier work-life balance.”</blockquote>
+        <p><a href="https://github.com/marcoieni">github.com/marcoieni</a><br><a href="https://ieni.dev">ieni.dev</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><span class="bradipo-sloth"></span> bradipo is Italian for sloth.</p>
+    <nav aria-label="Project">
+      <a href="https://github.com/marcoieni/bradipo">Source code</a>
+      <a href="https://github.com/marcoieni/bradipo/releases/latest">Latest release</a>
+      <a href="https://github.com/marcoieni/bradipo/blob/main/docs/automation.md">Scripts and shortcuts</a>
+      <a href="https://github.com/marcoieni/bradipo/blob/main/docs/links.md">Links</a>
+      <a href="https://github.com/marcoieni/bradipo/blob/main/LICENSE">MIT license</a>
+    </nav>
+  </footer>
+</body>
+</html>
