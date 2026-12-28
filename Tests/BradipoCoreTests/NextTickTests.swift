@@ -115,6 +115,21 @@ func timeUntilNextTick(of timer: BreakTimer, countdown: MenuBarCountdown, menuIs
     #expect(timeUntilNextTick(of: timer, countdown: .never) == 1)
 }
 
+@Test func aFullScreenWindowCanLeaveFullScreenWithoutSwitchingApps() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 20, activity: .fullScreen("Safari"))
+    #expect(timeUntilNextTick(of: timer, countdown: .never) == 1)
+    #expect(timer.tick(at: 21, activity: .active) == .started)
+}
+
+@Test func outsideWorkingHoursFullScreenNeedsRecheckingOnlyWhileTheMenuIsOpen() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 0, activity: .fullScreen("Safari"), withinWorkingHours: false)
+    #expect(!timer.canStartBreak)
+    #expect(timeUntilNextTick(of: timer, countdown: .never, menuIsOpen: true) == 1)
+    #expect(timeUntilNextTick(of: timer, countdown: .never) == nil)
+}
+
 @Test func aBreakThatAnAppInFrontHoldsSleepsUntilWorkingHoursEnd() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.tick(at: 20 * 60, activity: .appInFront("Factorio"))

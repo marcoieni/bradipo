@@ -13,6 +13,7 @@
 "Mic in use" = "ಮೈಕ್ರೊಫೋನ್ ಬಳಕೆಯಲ್ಲಿದೆ";
 "%@ is using the mic" = "%@ ಮೈಕ್ರೊಫೋನ್ ಬಳಸುತ್ತಿದೆ";
 "%@ is in front" = "%@ ಮುನ್ನೆಲೆಯಲ್ಲಿದೆ";
+"%@ is in full screen" = "%@ ಪೂರ್ಣ ಪರದೆಯಲ್ಲಿದೆ";
 "Outside working hours" = "ಕೆಲಸದ ಸಮಯದ ಹೊರಗೆ";
 "Outside working hours · Back at %@" = "ಕೆಲಸದ ಸಮಯದ ಹೊರಗೆ · %@ಕ್ಕೆ ಮತ್ತೆ ಆರಂಭ";
 "Outside working hours · Back tomorrow at %@" = "ಕೆಲಸದ ಸಮಯದ ಹೊರಗೆ · ನಾಳೆ %@ಕ್ಕೆ ಮತ್ತೆ ಆರಂಭ";
@@ -175,6 +176,8 @@
 "The work interval is shorter, so the grace period lasts at most %@." = "ಕೆಲಸದ ಅವಧಿ ಇದಕ್ಕಿಂತ ಕಡಿಮೆ ಇರುವುದರಿಂದ, ಹೆಚ್ಚುವರಿ ಸಮಯ ಗರಿಷ್ಠ %@ ಇರುತ್ತದೆ.";
 "Ignored apps" = "ಕಡೆಗಣಿಸಿದ ಆ್ಯಪ್‌ಗಳು";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "ಈ ಆ್ಯಪ್‌ಗಳು ಮೈಕ್ರೊಫೋನ್ ಬಳಸಿದರೂ ವಿರಾಮ ಮುಂದೂಡುವುದಿಲ್ಲ. ಈ ವಿನಾಯಿತಿ ಕ್ಯಾಮರಾಗೆ ಅನ್ವಯಿಸುವುದಿಲ್ಲ.";
+"Defer breaks in full screen" = "ಪೂರ್ಣ ಪರದೆಯಲ್ಲಿ ವಿರಾಮಗಳನ್ನು ಮುಂದೂಡಿ";
+"A break that comes due waits while the app in front fills a screen." = "ವಿರಾಮದ ಸಮಯ ಬಂದಾಗ ಮುನ್ನೆಲೆಯಲ್ಲಿರುವ ಆ್ಯಪ್ ಇಡೀ ಪರದೆಯನ್ನು ಆವರಿಸಿರುವವರೆಗೆ ವಿರಾಮ ಕಾಯುತ್ತದೆ.";
 "Grace period after an app" = "ಆ್ಯಪ್‌ನ ನಂತರದ ಹೆಚ್ಚುವರಿ ಸಮಯ";
 "Once an app in front stops holding a break, the break waits before it starts." = "ಮುನ್ನೆಲೆಯಲ್ಲಿರುವ ಆ್ಯಪ್ ವಿರಾಮವನ್ನು ಮುಂದೂಡುವುದನ್ನು ನಿಲ್ಲಿಸಿದಾಗ, ವಿರಾಮ ಪ್ರಾರಂಭವಾಗುವ ಮೊದಲು ಕಾಯುತ್ತದೆ.";
 "Apps that hold breaks" = "ವಿರಾಮವನ್ನು ಮುಂದೂಡುವ ಆ್ಯಪ್‌ಗಳು";
@@ -206,7 +209,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "ಶಾರ್ಟ್‌ಕಟ್‌ಗೆ ಇನ್‌ಪುಟ್ ಆಗಿ ಒಂದು ಡಿಕ್ಷನರಿ ಸಿಗುತ್ತದೆ: `event` ಮೌಲ್ಯ `break-start` ಅಥವಾ `break-end`, `break` ಮೌಲ್ಯ `short` ಅಥವಾ `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "ಹೆಚ್ಚುವರಿ ಸಮಯದಲ್ಲಿ ಸಭೆ ಮತ್ತೆ ವಿರಾಮವನ್ನು ಮುಂದೂಡಿದರೆ, ಸಭೆ ಮುಗಿದಾಗ ಹೆಚ್ಚುವರಿ ಸಮಯ ಮತ್ತೆ ಮೊದಲಿನಿಂದ ಶುರುವಾಗುತ್ತದೆ. ಕೊನೆಯದಾಗಿ ವಿರಾಮವನ್ನು ಮುಂದೂಡಿದ್ದು ಮುನ್ನೆಲೆಯಲ್ಲಿರುವ ಆ್ಯಪ್ ಆಗಿದ್ದರೆ, ಅದರ ಬದಲು ಆ್ಯಪ್‌ನ ನಂತರದ ಹೆಚ್ಚುವರಿ ಸಮಯ ಅನ್ವಯವಾಗುತ್ತದೆ.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "ಕೆಲವು ಆ್ಯಪ್‌ಗಳು macOSನ ಹಂಚಿಕೆಯ ಸೇವೆಯ ಮೂಲಕ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತವೆ, ಉದಾಹರಣೆಗೆ Safari `com.apple.WebKit.GPU` ಮೂಲಕ. ಅಂತಹ ಆ್ಯಪ್ ಅನ್ನು ಕಡೆಗಣಿಸಲು, ಆ ಆ್ಯಪ್ ಮೈಕ್ರೊಫೋನ್ ಬಳಸುತ್ತಿರುವಾಗ ಇಲ್ಲಿ ಆ ಸೇವೆಯನ್ನು ಆನ್ ಮಾಡಿ. ಆಗ ಆ ಸೇವೆಯ ಮೂಲಕ ರೆಕಾರ್ಡ್ ಮಾಡುವ ಎಲ್ಲ ಆ್ಯಪ್‌ಗಳನ್ನೂ ಕಡೆಗಣಿಸಲಾಗುತ್ತದೆ.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "ಹೆಚ್ಚುವರಿ ಸಮಯದಲ್ಲಿ ಮುನ್ನೆಲೆಯಲ್ಲಿರುವ ಆ್ಯಪ್ ಮತ್ತೆ ವಿರಾಮವನ್ನು ಮುಂದೂಡಿದರೆ, ಆ ಆ್ಯಪ್ ಮುನ್ನೆಲೆಯಲ್ಲಿ ಇಲ್ಲದಾಗ ಹೆಚ್ಚುವರಿ ಸಮಯ ಮತ್ತೆ ಮೊದಲಿನಿಂದ ಶುರುವಾಗುತ್ತದೆ. ಕೊನೆಯದಾಗಿ ವಿರಾಮವನ್ನು ಮುಂದೂಡಿದ್ದು ಸಭೆ ಆಗಿದ್ದರೆ, ಉದಾಹರಣೆಗೆ ಆಗಲೂ ನಡೆಯುತ್ತಿರುವ ಕರೆ, ಅದರ ಬದಲು ಸಭೆಯ ನಂತರದ ಹೆಚ್ಚುವರಿ ಸಮಯ ಅನ್ವಯವಾಗುತ್ತದೆ.";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "ಹೆಚ್ಚುವರಿ ಸಮಯದಲ್ಲಿ ಮುನ್ನೆಲೆಯಲ್ಲಿರುವ ಆ್ಯಪ್ ಮತ್ತೆ ವಿರಾಮವನ್ನು ಮುಂದೂಡಿದರೆ, ಆ ಆ್ಯಪ್ ವಿರಾಮವನ್ನು ಮುಂದೂಡುವುದನ್ನು ನಿಲ್ಲಿಸಿದಾಗ ಹೆಚ್ಚುವರಿ ಸಮಯ ಮತ್ತೆ ಮೊದಲಿನಿಂದ ಶುರುವಾಗುತ್ತದೆ. ಕೊನೆಯದಾಗಿ ವಿರಾಮವನ್ನು ಮುಂದೂಡಿದ್ದು ಸಭೆ ಆಗಿದ್ದರೆ, ಉದಾಹರಣೆಗೆ ಆಗಲೂ ನಡೆಯುತ್ತಿರುವ ಕರೆ, ಅದರ ಬದಲು ಸಭೆಯ ನಂತರದ ಹೆಚ್ಚುವರಿ ಸಮಯ ಅನ್ವಯವಾಗುತ್ತದೆ.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Dockನಲ್ಲಿ ಐಕಾನ್ ಇರುವ ಆ್ಯಪ್ ಮಾತ್ರ ಮುನ್ನೆಲೆಯಲ್ಲಿ ಇರಬಲ್ಲದು. ಅಲ್ಲಿ ಐಕಾನ್ ಇಲ್ಲದ ಆ್ಯಪ್, ಉದಾಹರಣೆಗೆ ಮೆನು ಪಟ್ಟಿಯ ಆ್ಯಪ್ ಅಥವಾ Raycast ಲಾಂಚರ್, ಇಲ್ಲಿ ಸೇರಿಸಿದರೂ ವಿರಾಮವನ್ನು ಎಂದಿಗೂ ಮುಂದೂಡುವುದಿಲ್ಲ.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "ನೀವು ವಿಶ್ರಾಂತಿ ಪಡೆದಿರೋ ಇಲ್ಲವೋ ಎಂದು bradipo ತಿಳಿಯಲಾರದು, ಹಾಗಾಗಿ ಪ್ರತಿ ವಿರಾಮ ಹೇಗೆ ಮುಗಿಯಿತು ಎಂಬುದನ್ನು ಮಾತ್ರ ಇತಿಹಾಸ ಹೇಳುತ್ತದೆ: ಅದು ಪೂರ್ಣ ಅವಧಿಯವರೆಗೆ ನಡೆಯಿತು, ನೀವು ಅದನ್ನು ಮುಗಿಸಿದಿರಿ ಅಥವಾ ಮುಂದೂಡಿದಿರಿ, ಅಥವಾ ಉದಾಹರಣೆಗೆ ಸ್ಕ್ರೀನ್ ಲಾಕ್ ಮಾಡಿದಾಗ, ನೀವು Macನಿಂದ ದೂರ ಇದ್ದುದರಿಂದ ಅದು ಮುಗಿಯಿತು. ಮುಂದೂಡಿದ ವಿರಾಮವು ಪ್ರತ್ಯೇಕ ವಿರಾಮವಾಗಿ ಮತ್ತೆ ಬರುತ್ತದೆ. ಮುಂದಿನದು ದೀರ್ಘ ವಿರಾಮವಾಗಿದ್ದರೆ, ನೀವು ದೂರ ಇದ್ದ ಸಮಯವನ್ನು ದೀರ್ಘ ವಿರಾಮವೆಂದು ಪರಿಗಣಿಸಬಹುದು.";
 
@@ -322,6 +325,7 @@
 "Webcam" = "ವೆಬ್‌ಕ್ಯಾಮ್";
 "Microphone only" = "ಮೈಕ್ರೊಫೋನ್ ಮಾತ್ರ";
 "Wait" = "ಕಾಯಿರಿ";
+"Fullscreen" = "ಫುಲ್‌ಸ್ಕ್ರೀನ್";
 "Games" = "ಆಟಗಳು";
 "In front" = "ಮುನ್ನೆಲೆಯಲ್ಲಿ";
 "Icon" = "ಚಿಹ್ನೆ";

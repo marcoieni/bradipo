@@ -13,6 +13,7 @@
 "Mic in use" = "Mikrofoni on käytössä";
 "%@ is using the mic" = "%@ käyttää mikrofonia";
 "%@ is in front" = "%@ on etualalla";
+"%@ is in full screen" = "%@ on koko näytön tilassa";
 "Outside working hours" = "Työajan ulkopuolella";
 "Outside working hours · Back at %@" = "Työajan ulkopuolella · Jatkuu klo %@";
 "Outside working hours · Back tomorrow at %@" = "Työajan ulkopuolella · Jatkuu huomenna klo %@";
@@ -175,6 +176,8 @@
 "The work interval is shorter, so the grace period lasts at most %@." = "Työjakso on lyhyempi, joten odotusaika kestää enintään %@.";
 "Ignored apps" = "Ohitettavat apit";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ohitettava appi voi käyttää mikrofonia siirtämättä taukoja. Poikkeus ei koske kameraa.";
+"Defer breaks in full screen" = "Siirrä taukoja koko näytön tilassa";
+"A break that comes due waits while the app in front fills a screen." = "Tauko odottaa, kun etualalla oleva appi täyttää koko näytön.";
 "Grace period after an app" = "Odotusaika apin jälkeen";
 "Once an app in front stops holding a break, the break waits before it starts." = "Kun etualalla oleva appi lakkaa siirtämästä taukoa, tauko odottaa ennen kuin se alkaa.";
 "Apps that hold breaks" = "Taukoja siirtävät apit";
@@ -206,7 +209,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Pikakomento saa syötteenä sanakirjan: `event` on `break-start` tai `break-end`, ja `break` on `short` tai `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Jos kokous siirtää taukoa uudelleen odotusajan aikana, odotusaika alkaa alusta, kun kokous päättyy. Jos taukoa siirsi viimeksi etualalla oleva appi, käytetään sen sijaan apin jälkeistä odotusaikaa.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Jotkin apit äänittävät jaetun macOS-palvelun kautta, kuten Safari palvelun `com.apple.WebKit.GPU` kautta. Jos haluat ohittaa tällaisen apin, ota palvelu käyttöön tässä, kun appi käyttää mikrofonia. Silloin ohitetaan kaikki apit, jotka äänittävät palvelun kautta.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Jos etualalla oleva appi siirtää taukoa uudelleen odotusajan aikana, odotusaika alkaa alusta, kun appi ei ole enää etualalla. Jos taukoa siirsi viimeksi kokous, kuten puhelu, joka on silloin yhä käynnissä, käytetään sen sijaan kokouksen jälkeistä odotusaikaa.";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Jos etualalla oleva appi siirtää taukoa uudelleen odotusajan aikana, odotusaika alkaa alusta, kun appi ei enää siirrä taukoa. Jos taukoa siirsi viimeksi kokous, kuten puhelu, joka on silloin yhä käynnissä, käytetään sen sijaan kokouksen jälkeistä odotusaikaa.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Vain appi, jolla on kuvake Dockissa, voi olla etualalla. Appi, jolla ei ole kuvaketta, kuten valikkorivin appi tai Raycast-käynnistin, ei koskaan siirrä taukoja, vaikka lisäisit sen tähän.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo ei voi tietää, lepäsitkö, joten historia kertoo vain, miten kukin tauko päättyi: se kesti loppuun asti, lopetit tai siirsit sen, tai se päättyi poissaolosi aikana, esimerkiksi kun lukitsit näytön. Siirretty tauko palaa omana taukonaan. Kun seuraavana on pitkä tauko, poissaolo voidaan laskea pitkäksi tauoksi.";
 
@@ -322,6 +325,7 @@
 "Webcam" = "Verkkokamera";
 "Microphone only" = "Vain mikrofoni";
 "Wait" = "Odota";
+"Fullscreen" = "Koko näyttö";
 "Games" = "Pelit";
 "In front" = "Etualalla";
 "Icon" = "Kuvake";

@@ -470,6 +470,15 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
     #expect(status.breakActionSubtitle == "Factorio is in front")
 }
 
+@Test func aFullScreenHoldNamesTheAppAndSaysWhyItHoldsBreaks() {
+    var timer = workInterval(during: .fullScreen("Safari"))
+    #expect(text(timer).breakActionSubtitle == "Safari is in full screen")
+    timer.tick(at: 20 * 60, activity: .fullScreen("Safari"))
+    let status = text(timer)
+    #expect(status.statusLine == "Short break due · Safari is in full screen")
+    #expect(status.menuAccessibilityLabel == status.statusLine)
+}
+
 @Test func withLongBreaksOffTheBreakActionStillSaysWhatKeepsItFromStartingABreak() {
     // There's no cycle to count, but the greyed-out item still needs a reason.
     let status = text(workInterval(during: .meeting, longBreaksEnabled: false), meeting: .camera)

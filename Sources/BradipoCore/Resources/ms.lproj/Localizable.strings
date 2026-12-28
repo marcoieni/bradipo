@@ -13,6 +13,7 @@
 "Mic in use" = "Mikrofon sedang digunakan";
 "%@ is using the mic" = "%@ sedang menggunakan mikrofon";
 "%@ is in front" = "%@ berada di hadapan";
+"%@ is in full screen" = "%@ dalam mod skrin penuh";
 "Outside working hours" = "Di luar waktu kerja";
 "Outside working hours · Back at %@" = "Di luar waktu kerja · Sambung pada %@";
 "Outside working hours · Back tomorrow at %@" = "Di luar waktu kerja · Sambung esok pada %@";
@@ -175,6 +176,8 @@
 "The work interval is shorter, so the grace period lasts at most %@." = "Sesi kerja lebih singkat, jadi tempoh tenggang paling lama %@.";
 "Ignored apps" = "App yang diabaikan";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "App yang diabaikan boleh menggunakan mikrofon tanpa menangguhkan rehat. Pengecualian ini tidak meliputi kamera.";
+"Defer breaks in full screen" = "Tangguhkan rehat dalam mod skrin penuh";
+"A break that comes due waits while the app in front fills a screen." = "Rehat yang dijadualkan menunggu selagi app di hadapan memenuhi seluruh skrin.";
 "Grace period after an app" = "Tempoh tenggang selepas app";
 "Once an app in front stops holding a break, the break waits before it starts." = "Apabila app di hadapan berhenti menangguhkan rehat, rehat menunggu sebelum bermula.";
 "Apps that hold breaks" = "App yang menangguhkan rehat";
@@ -206,7 +209,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Pintasan menerima kamus sebagai input: `event` bernilai `break-start` atau `break-end`, dan `break` bernilai `short` atau `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Jika mesyuarat menangguhkan rehat lagi semasa tempoh tenggang, tempoh tenggang bermula semula apabila mesyuarat tamat. Jika yang terakhir menangguhkan rehat ialah app di hadapan, tempoh tenggang selepas app yang digunakan.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Sesetengah app merakam melalui perkhidmatan macOS yang dikongsi, seperti Safari melalui `com.apple.WebKit.GPU`. Untuk mengabaikan app sebegini, hidupkan perkhidmatan itu di sini semasa app sedang menggunakan mikrofon. Dengan itu, semua app yang merakam melalui perkhidmatan tersebut diabaikan.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Jika app di hadapan menangguhkan rehat lagi semasa tempoh tenggang, tempoh tenggang bermula semula apabila app itu tidak lagi di hadapan. Jika yang terakhir menangguhkan rehat ialah mesyuarat, seperti panggilan yang masih berlangsung ketika itu, tempoh tenggang selepas mesyuarat yang digunakan.";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Jika app di hadapan menangguhkan rehat lagi semasa tempoh tenggang, tempoh tenggang bermula semula apabila app itu berhenti menangguhkan rehat. Jika yang terakhir menangguhkan rehat ialah mesyuarat, seperti panggilan yang masih berlangsung ketika itu, tempoh tenggang selepas mesyuarat yang digunakan.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Hanya app yang mempunyai ikon dalam Dock boleh berada di hadapan. App tanpa ikon di situ, seperti app bar menu atau pelancar Raycast, tidak sekali-kali menangguhkan rehat, walaupun anda menambahnya di sini.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo tidak dapat mengetahui sama ada anda berehat, jadi sejarah hanya menunjukkan cara setiap rehat tamat: rehat berlangsung sehingga tamat tempohnya, anda menamatkan atau menangguhkannya, atau rehat tamat semasa anda tiada, contohnya apabila skrin dikunci. Rehat yang ditangguhkan kembali sebagai rehat tersendiri. Apabila rehat seterusnya ialah rehat panjang, masa anda tiada boleh dikira sebagai rehat panjang.";
 
@@ -322,6 +325,7 @@
 "Webcam" = "Kamera web";
 "Microphone only" = "Mikrofon sahaja";
 "Wait" = "Tunggu";
+"Fullscreen" = "Skrin penuh";
 "Games" = "Permainan";
 "In front" = "Di hadapan";
 "Icon" = "Ikon";

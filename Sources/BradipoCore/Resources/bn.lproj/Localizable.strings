@@ -13,6 +13,7 @@
 "Mic in use" = "মাইক্রোফোন ব্যবহৃত হচ্ছে";
 "%@ is using the mic" = "%@ মাইক্রোফোন ব্যবহার করছে";
 "%@ is in front" = "%@ সামনে খোলা আছে";
+"%@ is in full screen" = "%@ পূর্ণ স্ক্রিনে আছে";
 "Outside working hours" = "কাজের সময়ের বাইরে";
 "Outside working hours · Back at %@" = "কাজের সময়ের বাইরে · আবার শুরু %@";
 "Outside working hours · Back tomorrow at %@" = "কাজের সময়ের বাইরে · আবার শুরু আগামীকাল %@";
@@ -175,6 +176,8 @@
 "The work interval is shorter, so the grace period lasts at most %@." = "কাজের সময় এর চেয়ে কম, তাই বাড়তি সময় সর্বোচ্চ %@ চলে।";
 "Ignored apps" = "উপেক্ষিত অ্যাপ";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "এই অ্যাপগুলি মাইক্রোফোন ব্যবহার করলেও বিরতি পিছোবে না। ক্যামেরার ক্ষেত্রে এই ছাড় প্রযোজ্য নয়।";
+"Defer breaks in full screen" = "পূর্ণ স্ক্রিনে বিরতি পেছান";
+"A break that comes due waits while the app in front fills a screen." = "বিরতির সময় হলে সামনের অ্যাপটি পুরো স্ক্রিন জুড়ে থাকা পর্যন্ত বিরতি অপেক্ষা করবে।";
 "Grace period after an app" = "অ্যাপের পরে বাড়তি সময়";
 "Once an app in front stops holding a break, the break waits before it starts." = "সামনে থাকা কোনো অ্যাপ বিরতি পেছানো বন্ধ করলে, বিরতি শুরু হওয়ার আগে অপেক্ষা করে।";
 "Apps that hold breaks" = "যেসব অ্যাপ বিরতি পেছায়";
@@ -206,7 +209,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "শর্টকাটটি ইনপুট হিসেবে একটি ডিকশনারি পায়: `event`-এর মান `break-start` বা `break-end`, আর `break`-এর মান `short` বা `long`।";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "বাড়তি সময়ের মধ্যে মিটিং আবার বিরতি পেছালে, মিটিং শেষ হলে বাড়তি সময় আবার গোড়া থেকে শুরু হয়। শেষবার যদি সামনে থাকা কোনো অ্যাপ বিরতি পিছিয়ে থাকে, তাহলে এর বদলে অ্যাপের পরে বাড়তি সময় প্রযোজ্য হয়।";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "কিছু অ্যাপ macOS-এর একটি শেয়ার্ড সার্ভিসের মাধ্যমে রেকর্ড করে, যেমন Safari করে `com.apple.WebKit.GPU`-এর মাধ্যমে। এমন অ্যাপকে উপেক্ষা করতে, অ্যাপটি মাইক্রোফোন ব্যবহার করার সময় এখানে সেই সার্ভিসটি চালু করুন। এতে ওই সার্ভিসের মাধ্যমে রেকর্ড করা সব অ্যাপই উপেক্ষিত হয়।";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "বাড়তি সময়ের মধ্যে সামনে থাকা কোনো অ্যাপ আবার বিরতি পেছালে, অ্যাপটি আর সামনে না থাকলে বাড়তি সময় আবার গোড়া থেকে শুরু হয়। শেষবার যদি কোনো মিটিং বিরতি পিছিয়ে থাকে, যেমন তখনও চলতে থাকা কোনো কল, তাহলে এর বদলে মিটিংয়ের পরে বাড়তি সময় প্রযোজ্য হয়।";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "বাড়তি সময়ের মধ্যে সামনে থাকা কোনো অ্যাপ আবার বিরতি পেছালে, অ্যাপটি আর বিরতি না পেছালে বাড়তি সময় আবার গোড়া থেকে শুরু হয়। শেষবার যদি কোনো মিটিং বিরতি পিছিয়ে থাকে, যেমন তখনও চলতে থাকা কোনো কল, তাহলে এর বদলে মিটিংয়ের পরে বাড়তি সময় প্রযোজ্য হয়।";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "শুধু Dock-এ আইকন আছে এমন অ্যাপই সামনে থাকতে পারে। আইকন নেই এমন অ্যাপ, যেমন মেনু বারের অ্যাপ বা Raycast লঞ্চার, কখনো বিরতি পেছায় না, এখানে যোগ করলেও না।";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "আপনার বিশ্রাম হয়েছে কি না, bradipo তা বুঝতে পারে না, তাই ইতিহাসে শুধু দেখানো হয় প্রতিটি বিরতি কীভাবে শেষ হয়েছে: পুরো সময় ধরে চলেছে, আপনি শেষ করেছেন বা পিছিয়ে দিয়েছেন, অথবা আপনি সরে যাওয়ায়, যেমন স্ক্রিন লক করায়, শেষ হয়েছে। পিছিয়ে দেওয়া বিরতি আলাদা একটি বিরতি হিসেবে ফিরে আসে। পরের বিরতিটি দীর্ঘ বিরতি হলে, সরে থাকার সময়টিকে দীর্ঘ বিরতি হিসেবে ধরা হতে পারে।";
 
@@ -322,6 +325,7 @@
 "Webcam" = "ওয়েবক্যাম";
 "Microphone only" = "শুধু মাইক্রোফোন";
 "Wait" = "অপেক্ষা";
+"Fullscreen" = "ফুলস্ক্রিন";
 "Games" = "গেম";
 "In front" = "সামনে খোলা";
 "Icon" = "আইকন";

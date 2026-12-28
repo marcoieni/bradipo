@@ -13,6 +13,7 @@
 "Mic in use" = "Micròfon en ús";
 "%@ is using the mic" = "%@ fa servir el micròfon";
 "%@ is in front" = "%@ és en primer pla";
+"%@ is in full screen" = "%@ és a pantalla completa";
 "Outside working hours" = "Fora de l’horari laboral";
 "Outside working hours · Back at %@" = "Fora de l’horari laboral · Represa a les %@";
 "Outside working hours · Back tomorrow at %@" = "Fora de l’horari laboral · Represa demà a les %@";
@@ -175,6 +176,8 @@
 "The work interval is shorter, so the grace period lasts at most %@." = "L’interval de feina és més curt, així que el període de gràcia dura com a màxim %@.";
 "Ignored apps" = "Apps ignorades";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Una app ignorada pot fer servir el micròfon sense ajornar les pauses. L’excepció no s’aplica a la càmera.";
+"Defer breaks in full screen" = "Ajorna les pauses a pantalla completa";
+"A break that comes due waits while the app in front fills a screen." = "Quan toca fer una pausa, s’espera mentre l’app en primer pla ocupa tota la pantalla.";
 "Grace period after an app" = "Període de gràcia després d’una app";
 "Once an app in front stops holding a break, the break waits before it starts." = "Quan una app en primer pla deixa d’ajornar una pausa, la pausa s’espera abans de començar.";
 "Apps that hold breaks" = "Apps que ajornen les pauses";
@@ -206,7 +209,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "La drecera rep un diccionari com a entrada: `event` és `break-start` o `break-end`, i `break` és `short` o `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Si una reunió torna a ajornar la pausa durant el període de gràcia, aquest torna a començar quan acaba la reunió. Si l’última a ajornar la pausa és una app en primer pla, s’aplica en canvi el període de gràcia després d’una app.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Algunes apps graven a través d’un servei compartit del macOS, com fa el Safari amb `com.apple.WebKit.GPU`. Per ignorar-ne una, activa aquí aquest servei mentre l’app fa servir el micròfon. Així s’ignoren totes les apps que graven a través del servei.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Si una app en primer pla torna a ajornar la pausa durant el període de gràcia, aquest torna a començar quan l’app deixa d’estar en primer pla. Si l’última a ajornar la pausa és una reunió, com ara una trucada que encara continua aleshores, s’aplica en canvi el període de gràcia després d’una reunió.";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Si una app en primer pla torna a ajornar la pausa durant el període de gràcia, aquest torna a començar quan l’app deixa d’ajornar-la. Si l’última a ajornar la pausa és una reunió, com ara una trucada que encara continua aleshores, s’aplica en canvi el període de gràcia després d’una reunió.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Només una app amb icona al Dock pot ser en primer pla. Una app que no en té, com ara una app de la barra de menús o el llançador Raycast, no ajorna mai les pauses, encara que l’afegeixis aquí.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "El bradipo no pot saber si has descansat, així que l’historial només indica com ha acabat cada pausa: ha durat tot el temps previst, l’has acabada o ajornada, o s’ha acabat mentre eres fora, per exemple amb la pantalla bloquejada. Una pausa ajornada torna com una pausa a part. Quan la pausa següent és la llarga, l’absència pot comptar com a pausa llarga.";
 
@@ -322,6 +325,7 @@
 "Webcam" = "Càmera web";
 "Microphone only" = "Només micròfon";
 "Wait" = "Espera";
+"Fullscreen" = "Pantalla sencera";
 "Games" = "Jocs";
 "In front" = "En primer pla";
 "Icon" = "Icona";

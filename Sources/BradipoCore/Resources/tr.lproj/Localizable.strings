@@ -13,6 +13,7 @@
 "Mic in use" = "Mikrofon kullanımda";
 "%@ is using the mic" = "%@ mikrofonu kullanıyor";
 "%@ is in front" = "%@ ön planda";
+"%@ is in full screen" = "%@ tam ekranda";
 "Outside working hours" = "Çalışma saatleri dışında";
 "Outside working hours · Back at %@" = "Çalışma saatleri dışında · Dönüş: %@";
 "Outside working hours · Back tomorrow at %@" = "Çalışma saatleri dışında · Dönüş yarın %@";
@@ -175,6 +176,8 @@
 "The work interval is shorter, so the grace period lasts at most %@." = "Çalışma süresi daha kısa olduğundan ek süre en fazla %@ sürer.";
 "Ignored apps" = "Yok sayılan uygulamalar";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Yok sayılan uygulamalar molaları bekletmeden mikrofonu kullanabilir. Bu istisna kamerayı kapsamaz.";
+"Defer breaks in full screen" = "Tam ekranda molaları ertele";
+"A break that comes due waits while the app in front fills a screen." = "Mola zamanı geldiğinde ön plandaki uygulama ekranın tamamını kapladığı sürece mola bekler.";
 "Grace period after an app" = "Uygulama sonrası ek süre";
 "Once an app in front stops holding a break, the break waits before it starts." = "Ön plandaki bir uygulama molayı bekletmeyi bıraktığında, mola başlamadan önce bekler.";
 "Apps that hold breaks" = "Molaları bekleten uygulamalar";
@@ -206,7 +209,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Kestirme, girdi olarak bir sözlük alır: `event` değeri `break-start` veya `break-end`, `break` değeri ise `short` veya `long` olur.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Ek süre sırasında bir toplantı molayı yeniden bekletirse, toplantı bittiğinde ek süre baştan başlar. Molayı son bekleten ön plandaki bir uygulamaysa, bunun yerine uygulama sonrası ek süre geçerli olur.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Bazı uygulamalar ortak bir macOS servisi üzerinden kayıt yapar; örneğin Safari, `com.apple.WebKit.GPU` üzerinden. Böyle bir uygulamayı yok saymak için, uygulama mikrofonu kullanırken bu servisi buradan açın. Böylece bu servis üzerinden kayıt yapan tüm uygulamalar yok sayılır.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Ek süre sırasında ön plandaki bir uygulama molayı yeniden bekletirse, uygulama artık ön planda olmadığında ek süre baştan başlar. Molayı son bekleten bir toplantıysa, örneğin o sırada hâlâ süren bir arama, bunun yerine toplantı sonrası ek süre geçerli olur.";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Ek süre sırasında ön plandaki bir uygulama molayı yeniden bekletirse, uygulama molayı bekletmeyi bıraktığında ek süre baştan başlar. Molayı son bekleten bir toplantıysa, örneğin o sırada hâlâ süren bir arama, bunun yerine toplantı sonrası ek süre geçerli olur.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Yalnızca Dock’ta simgesi olan bir uygulama ön planda olabilir. Menü çubuğu uygulaması veya Raycast başlatıcısı gibi Dock’ta simgesi olmayan bir uygulama, buraya ekleseniz bile molaları hiçbir zaman bekletmez.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo dinlenip dinlenmediğinizi bilemez. Bu yüzden geçmiş yalnızca her molanın nasıl bittiğini gösterir: süresinin tamamı geçti, siz bitirdiniz ya da ertelediniz veya Mac’ten uzak kalmanız, örneğin ekranı kilitlemeniz, molayı bitirdi. Ertelenen bir mola ayrı bir mola olarak geri gelir. Sırada uzun mola varsa Mac’ten uzak kaldığınız süre uzun mola sayılabilir.";
 
@@ -322,6 +325,7 @@
 "Webcam" = "Web kamerası";
 "Microphone only" = "Yalnızca mikrofon";
 "Wait" = "Bekle";
+"Fullscreen" = "Tam ekran";
 "Games" = "Oyunlar";
 "In front" = "Ön planda";
 "Icon" = "Simge";

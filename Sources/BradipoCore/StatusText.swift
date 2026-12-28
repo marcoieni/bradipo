@@ -135,6 +135,7 @@ public struct StatusText: Sendable {
         switch activity {
         case .meeting: meetingDescription(meetingCause, locale: locale)
         case .appInFront(let name): String(bradipo: "\(name) is in front", locale: locale)
+        case .fullScreen(let name): String(bradipo: "\(name) is in full screen", locale: locale)
         case .active, .unavailable: nil
         }
     }

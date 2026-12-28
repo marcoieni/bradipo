@@ -268,6 +268,11 @@ private func highlights(of query: String, in title: String) -> [String]? {
     #expect(SettingsSearch.results(for: "mic only").settings.map(\.place.setting) == [.cameraHoldsBreaks])
 }
 
+@Test(arguments: ["full screen", "fullscreen"])
+func searchFindsTheFullScreenSwitch(query: String) {
+    #expect(SettingsSearch.results(for: query).preview == .init(section: .apps, setting: .deferInFullScreen))
+}
+
 @Test func searchFindsTheAppsThatHoldBreaksByWhatTheyAreAndWhereTheyHoldThem() {
     // Someone who doesn't want a break over a game looks for games, or for the app in front, rather than for holding.
     #expect(SettingsSearch.results(for: "game").settings.map(\.place.setting) == [.appsHoldingBreaks])

@@ -13,6 +13,7 @@
 "Mic in use" = "Maikrofoni inatumika";
 "%@ is using the mic" = "%@ inatumia maikrofoni";
 "%@ is in front" = "%@ iko mbele";
+"%@ is in full screen" = "%@ inatumia skrini nzima";
 "Outside working hours" = "Nje ya saa za kazi";
 "Outside working hours · Back at %@" = "Nje ya saa za kazi · Kazi itaendelea saa %@";
 "Outside working hours · Back tomorrow at %@" = "Nje ya saa za kazi · Kazi itaendelea kesho saa %@";
@@ -175,6 +176,8 @@
 "The work interval is shorter, so the grace period lasts at most %@." = "Kikomo cha muda wa ziada ni %@, kwa kuwa muda wa kazi ni mfupi zaidi.";
 "Ignored apps" = "Programu zinazopuuzwa";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Programu inayopuuzwa inaweza kutumia maikrofoni bila kuahirisha mapumziko. Hii haihusu kamera.";
+"Defer breaks in full screen" = "Ahirisha mapumziko katika hali ya skrini nzima";
+"A break that comes due waits while the app in front fills a screen." = "Wakati wa mapumziko ukifika, yatasubiri ikiwa programu iliyo mbele inajaza skrini nzima.";
 "Grace period after an app" = "Muda wa ziada baada ya programu";
 "Once an app in front stops holding a break, the break waits before it starts." = "Programu iliyo mbele inapoacha kuahirisha mapumziko, mapumziko husubiri kabla ya kuanza.";
 "Apps that hold breaks" = "Programu zinazoahirisha mapumziko";
@@ -206,7 +209,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Njia ya mkato hupewa kamusi kama ingizo: `event` huwa `break-start` au `break-end`, na `break` huwa `short` au `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Mkutano ukiahirisha mapumziko tena wakati wa muda wa ziada, muda wa ziada huanza upya mkutano unapokwisha. Ikiwa kilichoahirisha mapumziko mwisho ni programu iliyo mbele, muda wa ziada baada ya programu ndio hutumika badala yake.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Baadhi ya programu hurekodi kupitia huduma ya macOS inayoshirikiwa, kama Safari inavyofanya kupitia `com.apple.WebKit.GPU`. Ili kupuuza programu kama hiyo, washa huduma hiyo hapa wakati programu inatumia maikrofoni. Hilo hupuuza kila programu inayorekodi kupitia huduma hiyo.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Programu iliyo mbele ikiahirisha mapumziko tena wakati wa muda wa ziada, muda wa ziada huanza upya programu hiyo inapoacha kuwa mbele. Ikiwa kilichoahirisha mapumziko mwisho ni mkutano, kama simu ambayo bado inaendelea wakati huo, muda wa ziada baada ya mkutano ndio hutumika badala yake.";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Programu iliyo mbele ikiahirisha mapumziko tena wakati wa muda wa ziada, muda wa ziada huanza upya programu hiyo inapoacha kuahirisha mapumziko. Ikiwa kilichoahirisha mapumziko mwisho ni mkutano, kama simu ambayo bado inaendelea wakati huo, muda wa ziada baada ya mkutano ndio hutumika badala yake.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Ni programu yenye aikoni kwenye Dock pekee inayoweza kuwa mbele. Programu isiyo na aikoni hapo, kama programu ya upau wa menyu au kizinduzi cha Raycast, haiahirishi mapumziko kamwe, hata ukiiongeza hapa.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo haiwezi kujua kama ulipumzika, kwa hivyo historia inaonyesha tu jinsi kila kipindi cha mapumziko kilivyoisha: kilidumu kwa muda wake wote, ulikimaliza au kukiahirisha, au kiliisha kwa sababu ulikuwa mbali na Mac, kwa mfano ulipofunga skrini. Mapumziko yaliyoahirishwa hurudi kama kipindi tofauti cha mapumziko. Ikiwa mapumziko marefu ndiyo yanayofuata, muda wa kuwa mbali unaweza kuhesabiwa kuwa mapumziko hayo.";
 
@@ -322,6 +325,7 @@
 "Webcam" = "Kamera ya wavuti";
 "Microphone only" = "Maikrofoni pekee";
 "Wait" = "Subiri";
+"Fullscreen" = "Skrini nzima";
 "Games" = "Michezo";
 "In front" = "Mbele";
 "Icon" = "Ikoni";
