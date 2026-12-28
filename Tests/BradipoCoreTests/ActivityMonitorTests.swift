@@ -121,20 +121,38 @@ private final class RegularApp: NSRunningApplication, @unchecked Sendable {
     #expect(bounds(layer: 0, alpha: 0) == nil)
 }
 
-@MainActor @Test func fullScreenIncludesTheAreaBelowTheCameraHousingButNotTheUsualZoomedWindow() {
-    let display = CGRect(x: 0, y: 0, width: 1512, height: 982)
-    #expect(ActivityMonitor.fillsScreen(display, bounds: display, topInset: 32))
-    let belowCamera = CGRect(x: 0, y: 33, width: 1512, height: 949)
-    #expect(ActivityMonitor.fillsScreen(belowCamera, bounds: display, topInset: 32))
-    #expect(!ActivityMonitor.fillsScreen(belowCamera, bounds: display, topInset: 0))
-    let aboveDock = CGRect(x: 0, y: 33, width: 1512, height: 874)
-    #expect(!ActivityMonitor.fillsScreen(aboveDock, bounds: display, topInset: 32))
+private func desktopIcons(on display: CGRect) -> NSDictionary {
+    [kCGWindowLayer: CGWindowLevelForKey(.desktopIconWindow), kCGWindowBounds: display.dictionaryRepresentation]
 }
 
-@MainActor @Test func fullScreenMatchesTheDisplayAtItsOwnOrigin() {
+@MainActor @Test func fullScreenBelowTheCameraHousingNeedsItsOwnSpace() {
+    let display = CGRect(x: 0, y: 0, width: 1512, height: 982)
+    func fills(_ frame: CGRect, windows: [NSDictionary] = []) -> Bool {
+        ActivityMonitor.fillsScreen(frame, bounds: display, topInset: 32, menuBarHeight: 0, windows: windows)
+    }
+
+    let desktop = desktopIcons(on: display)
+    #expect(fills(display, windows: [desktop]))
+    let belowCamera = CGRect(x: 0, y: 33, width: 1512, height: 949)
+    #expect(fills(belowCamera))
+    #expect(!fills(belowCamera, windows: [desktop]))
+    let aboveDock = CGRect(x: 0, y: 33, width: 1512, height: 874)
+    #expect(!fills(aboveDock))
+}
+
+@MainActor @Test func fullScreenBelowTheMenuBarAllowsADesktopOnAnotherDisplay() {
     let display = CGRect(x: -1920, y: -300, width: 1920, height: 1080)
-    #expect(ActivityMonitor.fillsScreen(display, bounds: display, topInset: 0))
-    #expect(!ActivityMonitor.fillsScreen(display.offsetBy(dx: 20, dy: 0), bounds: display, topInset: 0))
+    let other = desktopIcons(on: CGRect(origin: .zero, size: display.size))
+    func fills(_ frame: CGRect, windows: [NSDictionary]) -> Bool {
+        ActivityMonitor.fillsScreen(frame, bounds: display, topInset: 0, menuBarHeight: 24, windows: windows)
+    }
+
+    #expect(fills(display, windows: [other]))
+    #expect(!fills(display.offsetBy(dx: 20, dy: 0), windows: [other]))
+    let belowMenu = CGRect(x: -1920, y: -276, width: 1920, height: 1056)
+    #expect(fills(belowMenu, windows: [other]))
+    #expect(!fills(belowMenu, windows: [other, desktopIcons(on: display)]))
+    #expect(!fills(CGRect(x: -1920, y: -267, width: 1920, height: 1047), windows: [other]))
 }
 
 @MainActor @Test(arguments: [false, true])

@@ -129,14 +129,20 @@ final class ActivityMonitor {
     /// Compare on-screen window bounds with display bounds, both in Core Graphics coordinates.
     private static func hasFullScreenWindow(_ pid: pid_t) -> Bool {
         // Keep the dictionaries as they are, so checking the owner doesn't bridge every key of every window.
-        guard let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements],
-                                                        kCGNullWindowID) as? [NSDictionary] else { return false }
+        guard let windows = CGWindowListCopyWindowInfo(.optionOnScreenOnly, kCGNullWindowID) as? [NSDictionary]
+        else { return false }
         let screens = NSScreen.screens.compactMap { screen in
-            screen.cgDirectDisplayID.map { (bounds: CGDisplayBounds($0), topInset: screen.safeAreaInsets.top) }
+            screen.cgDirectDisplayID.map {
+                (bounds: CGDisplayBounds($0), topInset: screen.safeAreaInsets.top,
+                 menuBarHeight: screen.frame.maxY - screen.visibleFrame.maxY)
+            }
         }
         return windows.contains { window in
             guard let frame = visibleWindowBounds(window, for: pid) else { return false }
-            return screens.contains { fillsScreen(frame, bounds: $0.bounds, topInset: $0.topInset) }
+            return screens.contains {
+                fillsScreen(frame, bounds: $0.bounds, topInset: $0.topInset, menuBarHeight: $0.menuBarHeight,
+                            windows: windows)
+            }
         }
     }
 
@@ -144,18 +150,27 @@ final class ActivityMonitor {
     static func visibleWindowBounds(_ window: NSDictionary, for pid: pid_t) -> CGRect? {
         guard window[kCGWindowOwnerPID] as? pid_t == pid,
               let layer = window[kCGWindowLayer] as? Int, layer >= NSWindow.Level.normal.rawValue,
-              let alpha = window[kCGWindowAlpha] as? Double, alpha > 0,
-              let bounds = window[kCGWindowBounds] as? NSDictionary else { return nil }
+              let alpha = window[kCGWindowAlpha] as? Double, alpha > 0 else { return nil }
+        return windowBounds(window)
+    }
+
+    private static func windowBounds(_ window: NSDictionary) -> CGRect? {
+        guard let bounds = window[kCGWindowBounds] as? NSDictionary else { return nil }
         return CGRect(dictionaryRepresentation: bounds)
     }
 
-    static func fillsScreen(_ window: CGRect, bounds: CGRect, topInset: CGFloat) -> Bool {
+    static func fillsScreen(_ window: CGRect, bounds: CGRect, topInset: CGFloat, menuBarHeight: CGFloat,
+                            windows: [NSDictionary]) -> Bool {
+        // A borderless game can cover even the menu bar without moving to its own Space.
         if window == bounds { return true }
-        // A full-screen window can begin just below the camera housing, with a one-point separator. It must
-        // still reach both sides and the bottom, unlike a window zoomed to leave room for the Dock.
+        // A full-screen window can leave room for the menu bar or the camera housing and a one-point separator.
         let gap = window.minY - bounds.minY
-        return topInset > 0 && (topInset ... topInset + 1).contains(gap)
-            && window.minX == bounds.minX && window.width == bounds.width && window.maxY == bounds.maxY
+        guard window.minX == bounds.minX, window.width == bounds.width, window.maxY == bounds.maxY,
+              gap == menuBarHeight || (topInset > 0 && (topInset ... topInset + 1).contains(gap)) else { return false }
+        // With the Dock elsewhere a zoomed window can fit just as well. In a desktop Space the desktop icons
+        // have a window covering this display. A full-screen Space leaves that window behind.
+        let desktop = CGWindowLevelForKey(.desktopIconWindow)
+        return !windows.contains { $0[kCGWindowLayer] as? CGWindowLevel == desktop && windowBounds($0) == bounds }
     }
 
     /// Every open app that can be in front, with an entry for each copy that's running.
