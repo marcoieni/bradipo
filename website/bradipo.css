@@ -1,0 +1,465 @@
+/* bradipo in a web page: the menu bar item, the menu, the break, the alerts and the settings window, as macOS draws them.
+ *
+ * The page only places them, and its own rules don't reach into them, except for one with `!important`. What it can set:
+ *
+ *   --bradipo-settings-height   The settings window's height, 512px. It's as wide as its place, up to 720px.
+ *   --bradipo-banner-size       How large a copy of the banner in the page is: 16px is its real size.
+ *
+ * bradipo.js sets `--bradipo-accent` and `--bradipo-glow`, the color and the intensity chosen in the settings. */
+
+/* A point of the app. The banner's grows and shrinks with it, and an icon's sets how large it is. */
+@property --bradipo-pt { syntax: "<length>"; inherits: true; initial-value: 1px; }
+
+[hidden] { display: none !important; }
+:root {
+  color-scheme: light dark;
+  /* In here instead of in a file, as browsers don't load a mask from another file for a page opened from disk. */
+  --bradipo-sloth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='.5 3.7 23 17.2'%3E%3Cpath fill-rule='evenodd' d='M 1.1 17.4 C 2.8 12.5 8.3 5.2 15.6 4.1 c 3.8 -.6 6.7 .9 7.1 4 .6 4 -2.6 6.5 -6.5 7.3 -4.7 1 -8.3 2.2 -12.1 5.1 -1.6 1.1 -3.8 -.6 -3 -3.1 Z M 9.3 10.6 c .4 2.4 2.6 3.4 5.3 2.4 2.2 -.8 3.8 -2.6 4 -4.9 -1.6 1.8 -3.2 2.8 -4.9 3.2 -1.6 .4 -3 .2 -4.4 -.7 Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* `only`, or Chrome on Android can darken the page by itself, but not the sloth. */
+:root[data-theme="light"] { color-scheme: only light; }
+:root[data-theme="dark"] { color-scheme: only dark; }
+
+.bradipo-sloth { display: inline-block; flex: none; height: 1em; aspect-ratio: 23 / 17.2; background: currentColor; mask: var(--bradipo-sloth); }
+.bradipo-announcer { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* What works only in the app. The notes of all sections share one cell, so that its height stays as they change. In a flex
+   container they need a width, as they don't take one from their text. */
+.bradipo-notes { display: grid; container-type: inline-size; }
+.bradipo-note { grid-area: 1 / 1; margin: 0; overflow-wrap: anywhere; }
+.bradipo-note:not([data-shown]) { visibility: hidden; }
+/* This and the status can have the long name of an app. */
+.bradipo-note button { max-width: 60cqi; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bradipo-note-status { display: block; contain: inline-size; min-height: 1lh; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* No element has these ids. They're here for their weight, which every rule in the block takes on. */
+:is(.bradipo-status, .bradipo-menu, .bradipo-glow, .bradipo-banner, .bradipo-dialog, .bradipo-settings, #bradipo#bradipo) {
+  all: initial;
+  /* Presentation attributes count as the page's rules, so only a path keeps them: its `d` is one in Chrome. */
+  & :not(path), &::before, &::after, & ::before, & ::after { all: revert; box-sizing: border-box; }
+
+  --text: light-dark(rgb(0 0 0 / .85), rgb(255 255 255 / .85));
+  --text-2: light-dark(rgb(0 0 0 / .5), rgb(255 255 255 / .55));
+  --text-3: light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .25));
+  --line: light-dark(rgb(0 0 0 / .05), rgb(255 255 255 / .05));
+  --fill: light-dark(rgb(0 0 0 / .077), rgb(255 255 255 / .077));
+  --track: light-dark(rgb(0 0 0 / .1), rgb(255 255 255 / .1));
+  --blue: light-dark(#0077f8, #117dff);
+  --link: light-dark(#0068da, #419cff);
+  --glass: light-dark(rgb(253 253 253 / .96), rgb(63 63 63 / .96));
+  --font: -apple-system, BlinkMacSystemFont, Inter, "Segoe UI", Roboto, sans-serif;
+  --font-rounded: ui-rounded, "SF Pro Rounded", var(--font);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  box-sizing: border-box;
+  color: var(--text);
+  color-scheme: inherit;
+  cursor: default;
+  font: 400 13px/16px var(--font);
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+
+  & :is(button, input, select, textarea) {
+    appearance: none; margin: 0; border: 0; padding: 0; border-radius: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit;
+  }
+  & :focus-visible, &:focus-visible { outline: 3px solid light-dark(rgb(0 103 244 / .5), rgb(26 169 255 / .5)); }
+  & .bradipo-icon { display: block; flex: none; width: calc(var(--w) * var(--bradipo-pt)); height: calc(var(--h) * var(--bradipo-pt)); fill: currentColor; }
+  & path { display: inline; fill: inherit; stroke: none; }
+  & .bradipo-sloth { display: inline-block; flex: none; height: 13px; aspect-ratio: 23 / 17.2; background: currentColor; mask: var(--bradipo-sloth); }
+
+  /* MARK: Status item */
+
+  &.bradipo-status {
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    min-width: 34px; height: 24px; padding: 0 8px; border-radius: 99px;
+    color: light-dark(#000, #fff); font: 400 13px/16px var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  &.bradipo-status[aria-expanded="true"] { background: light-dark(rgb(0 0 0 / .1), rgb(255 255 255 / .2)); }
+  &.bradipo-status[data-face="countdown"] .bradipo-sloth, &.bradipo-status[data-face="sloth"] .bradipo-status-time { display: none; }
+  /* The icon for what holds the breaks, over the dimmed sloth or in place of the dimmed countdown's colon. */
+  &.bradipo-status[data-held] > :is(.bradipo-sloth, .bradipo-status-time) { opacity: .3; }
+  & .bradipo-status-hold { position: absolute; inset: 0 0 0 1px; display: grid; place-content: center; }
+  &[data-face="countdown"] .bradipo-status-hold[data-short] { translate: -.5ch 0; }
+
+  /* MARK: Menu */
+
+  &.bradipo-menu, & .bradipo-list, &.bradipo-dialog {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
+    box-shadow: 0 0 0 .5px light-dark(rgb(0 0 0 / .26), rgb(0 0 0 / .7)), inset 0 0 0 .5px light-dark(#fff, rgb(255 255 255 / .2)),
+      0 10px 30px rgb(0 0 0 / .22);
+  }
+  &.bradipo-menu, & .bradipo-list { z-index: 2147483002; border-radius: 13px; -webkit-user-select: none; user-select: none; }
+  &.bradipo-menu { position: fixed; display: block; width: 250px; padding: 5px 0; outline: none; }
+  & .bradipo-menu-timer { display: flex; align-items: center; height: 46px; padding: 0 15px 0 14.5px; }
+  & .bradipo-menu-time { min-width: 70px; margin-right: auto; font: 600 22px/26px var(--font); font-variant-numeric: tabular-nums; }
+  & .bradipo-menu-time[data-held] { color: var(--text-3); }
+  & .bradipo-menu-status { padding: 2px 14.5px; color: var(--text-2); }
+
+  & .bradipo-capsule { display: flex; border-radius: 99px; background: var(--track); }
+  & .bradipo-menu-timer .bradipo-capsule:last-of-type { margin-left: 27.5px; }
+  & .bradipo-segment { position: relative; display: flex; align-items: center; justify-content: center; width: 24.6px; height: 24px; color: var(--text-2); }
+  & .bradipo-segment:first-child { border-radius: 99px 0 0 99px; }
+  & .bradipo-segment:last-of-type { border-radius: 0 99px 99px 0; }
+  & .bradipo-segment + .bradipo-segment::before { content: ""; position: absolute; left: -.5px; top: 5px; width: 1px; height: 14px; background: var(--track); }
+  & .bradipo-segment:is(:hover, [aria-expanded="true"]):enabled { background: var(--track); }
+  & .bradipo-segment:disabled { color: var(--text-3); }
+
+  & :is(.bradipo-menu-item, .bradipo-list-item) {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    width: calc(100% - 10px); min-height: 24px; margin: 0 5px; padding: 4px 11px; border-radius: 8px; text-align: left;
+  }
+  & :is(.bradipo-menu-item, .bradipo-list-item):disabled { color: var(--text-3); }
+  & .bradipo-menu-item:has(small:not(:empty)) { padding: 3px 11px 3.5px; }
+  & .bradipo-menu-item small { flex-basis: 100%; margin: -.5px 0 0; color: var(--text-2); font-size: 11px; line-height: 14px; }
+  & .bradipo-menu-item small:empty { display: none; }
+  & .bradipo-menu-item kbd { width: 24.5px; color: var(--text-3); font: inherit; letter-spacing: .75px; }
+  & .bradipo-menu-item:disabled small { color: inherit; }
+  & :is(.bradipo-menu-item, .bradipo-list-item):focus { outline: none; background: #007aff; color: #fff; }
+  & .bradipo-menu-item:focus :is(small, kbd) { color: inherit; }
+  & .bradipo-menu-separator { height: 1px; margin: 5px 16px; background: light-dark(rgb(0 0 0 / .1), rgb(255 255 255 / .15)); }
+
+  & .bradipo-list { position: absolute; width: max-content; padding: 5px 0; }
+  & .bradipo-list-title { padding: 7px 16px 3px; color: var(--text-3); font-size: 11px; font-weight: 700; line-height: 14px; }
+
+  /* MARK: Break */
+
+  /* The app's own drawing: a wide stroke along the edges of the screen, blurred. The lower half of the intensity makes it
+     visible, and the upper half widens it. */
+  &.bradipo-glow {
+    --spread: max(0, var(--bradipo-glow) * 2 - 1);
+    --stroke: calc(22px + 234px * var(--spread));
+    position: fixed; z-index: 2147483000; inset: 0; display: block; overflow: hidden; pointer-events: none; animation: bradipo-appear .55s ease-out;
+  }
+  &.bradipo-glow::before {
+    content: ""; position: absolute; inset: calc(var(--stroke) / -2);
+    border: var(--stroke) solid var(--bradipo-accent); border-radius: calc(18px + var(--stroke) / 2);
+    filter: blur(calc(12px + 32px * var(--spread))); opacity: min(1, var(--bradipo-glow) * 2);
+  }
+
+  &.bradipo-banner {
+    /* bradipo.js sets these on the real one. */
+    --width: max-content; --height: calc(58 * var(--bradipo-pt)); --x: 0; --y: 0; --natural: 0;
+    --cream: 247 245 227;
+    --surface: color-mix(in oklab, var(--bradipo-accent), #000 var(--bradipo-shade));
+    --divider: color-mix(in oklab, var(--bradipo-accent), #fff 40%);
+    --bradipo-pt: calc(var(--bradipo-banner-size, 16px) / 16);
+    position: relative; display: flex; align-items: center; justify-content: center; width: var(--width); max-width: 100%; height: var(--height);
+    border-radius: calc(29 * var(--bradipo-pt)); background: var(--surface); color: rgb(var(--cream));
+    font: 600 calc(16 * var(--bradipo-pt)) / 1.2 var(--font-rounded); -webkit-user-select: none; user-select: none;
+  }
+  &.bradipo-banner::after { content: ""; position: absolute; inset: 0; border: 1px solid rgb(var(--cream) / .24); border-radius: inherit; pointer-events: none; }
+  /* The real one, which bradipo.js places and gives its size. A radius stays as it is then. */
+  body > &.bradipo-banner {
+    --bradipo-pt: calc(1px * var(--bradipo-scale, 1));
+    position: fixed; z-index: 2147483001; inset: 0 auto auto 0; max-width: none; border-radius: 29px;
+    translate: var(--x) var(--y); touch-action: none; cursor: grab; animation: bradipo-appear .35s ease-out;
+  }
+  body > &.bradipo-banner[data-dragged] { cursor: grabbing; }
+  /* The corners outside the curve belong to it too, and a finger can take an edge from a little outside. */
+  body > &.bradipo-banner::before { content: ""; position: absolute; inset: 0; }
+  @media (pointer: coarse) { body > &.bradipo-banner::before { inset: -10px; } }
+  & .bradipo-banner-label { position: relative; display: flex; align-items: center; gap: calc(12 * var(--bradipo-pt)); width: 100%; padding: 0 calc(20 * var(--bradipo-pt)) 0 calc(8 * var(--bradipo-pt)); }
+  &[data-stretched] .bradipo-banner-label { width: max-content; min-width: calc(var(--natural) * var(--bradipo-pt)); max-width: 100%; }
+  /* Drains to the left as the break runs. */
+  & .bradipo-tide { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+  & .bradipo-tide::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to left, transparent, var(--divider) calc(22 / 58 * var(--height))); opacity: .26;
+    transform: translateX(calc((var(--bradipo-left) - 1) * 100%)); transition: transform 1s linear;
+  }
+  & .bradipo-avatar { flex: none; width: calc(42 * var(--bradipo-pt)); height: calc(42 * var(--bradipo-pt)); -webkit-user-drag: none; }
+  & .bradipo-banner-middle { display: grid; flex: 1; align-items: center; min-width: 0; }
+  & .bradipo-banner-middle > * { grid-area: 1 / 1; min-width: 0; transition: opacity .18s ease-out; }
+  & .bradipo-phrase { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: calc(480 * var(--bradipo-pt)); }
+  &[data-stretched] .bradipo-phrase { max-width: none; }
+  /* No wider than the buttons, so that a phone's banner isn't scaled down further than they need. */
+  @media (max-width: 640px) { &:not([data-stretched]) .bradipo-phrase { max-width: calc(332 * var(--bradipo-pt)); } }
+  & .bradipo-banner-time {
+    display: flex; align-items: center; justify-content: flex-end; min-width: calc(56.3 * var(--bradipo-pt));
+    color: color-mix(in oklab, var(--bradipo-accent), #fff 75%); font: 500 calc(14 * var(--bradipo-pt)) / 1.2 var(--font-mono);
+  }
+  & .bradipo-banner-time::before { content: ""; width: var(--bradipo-pt); height: calc(18 * var(--bradipo-pt)); margin-right: auto; background: var(--divider); opacity: .4; }
+  & .bradipo-banner-controls { display: flex; gap: calc(6 * var(--bradipo-pt)); opacity: 0; pointer-events: none; font-size: calc(13 * var(--bradipo-pt)); }
+  /* Invisible, it would still be in front of the buttons. */
+  &[data-open] .bradipo-phrase { opacity: 0; pointer-events: none; }
+  &[data-open] .bradipo-banner-controls { opacity: 1; pointer-events: auto; }
+  & .bradipo-banner-controls .bradipo-capsule { background: rgb(var(--cream) / .11); }
+  & .bradipo-banner-controls .bradipo-capsule:last-child { margin-left: auto; }
+  & .bradipo-banner-controls :is(.bradipo-segment, .bradipo-stop) {
+    gap: calc(6 * var(--bradipo-pt)); width: auto; height: calc(34 * var(--bradipo-pt)); padding: 0 calc(11 * var(--bradipo-pt)); color: inherit; white-space: nowrap;
+  }
+  & .bradipo-banner-controls :is(.bradipo-stop, [data-do="snooze"]) { padding: 0 calc(13 * var(--bradipo-pt)); }
+  /* As wide as a finger needs, in a phone's banner too. */
+  & .bradipo-banner-controls [data-do="snooze-for"]::after { content: ""; position: absolute; inset: 0 calc(-4 * var(--bradipo-pt)) 0 0; }
+  & .bradipo-banner-controls [data-do="snooze-for"] { padding: 0 calc(10 * var(--bradipo-pt)) 0 calc(8 * var(--bradipo-pt)); }
+  & .bradipo-banner-controls .bradipo-segment + .bradipo-segment { margin-left: var(--bradipo-pt); }
+  & .bradipo-banner-controls .bradipo-segment + .bradipo-segment::before { top: 0; left: calc(-1 * var(--bradipo-pt)); width: var(--bradipo-pt); height: 100%; background: rgb(var(--cream) / .17); }
+  & .bradipo-stop { border-radius: 99px; box-shadow: inset 0 0 0 var(--bradipo-pt) rgb(var(--cream) / .26); }
+  & .bradipo-banner-controls :is(.bradipo-segment, .bradipo-stop):is(:hover, [aria-expanded="true"]):enabled { background: rgb(var(--cream)); color: var(--surface); }
+  /* A finger's tap leaves its button hovered. */
+  @media (hover: none) { & .bradipo-banner-controls :is(.bradipo-segment, .bradipo-stop):hover:not([aria-expanded="true"]):enabled { background: none; color: inherit; } }
+  &:not([data-dragged]) .bradipo-banner-controls :is(.bradipo-segment, .bradipo-stop):active:enabled { background: rgb(var(--cream) / .8); color: var(--surface); }
+  & .bradipo-banner-controls .bradipo-segment:disabled { color: rgb(var(--cream) / .35); }
+  & .bradipo-banner-controls .bradipo-list { color: var(--text); font: 400 13px/16px var(--font); }
+
+  /* MARK: Alerts */
+
+  &.bradipo-dialog { position: fixed; inset: 0; width: 260px; height: fit-content; margin: auto; padding: 20px 16px 16px; border-radius: 26px; }
+  &.bradipo-dialog:not([open]) { display: none; }
+  &.bradipo-dialog::backdrop { background: none; }
+  & .bradipo-dialog-icon { display: block; width: 64px; height: 64px; margin-left: 4px; padding: 6px; }
+  & .bradipo-dialog-title { display: block; margin: 16px 4px 0; font-weight: 700; }
+  & .bradipo-dialog-text { margin: 10px 4px 0; }
+  &.bradipo-dialog > .bradipo-field { display: block; width: 100%; height: 24px; margin-top: 16px; text-align: left; }
+  & .bradipo-dialog-buttons { display: flex; flex-wrap: wrap-reverse; gap: 6px 8px; margin-top: 16px; }
+  & .bradipo-dialog-buttons .bradipo-button { flex: 1 0 110px; height: 28px; border-radius: 99px; }
+  /* A single button centers what's above it. */
+  &.bradipo-dialog[data-single] .bradipo-dialog-icon { margin: 0 auto; }
+  &.bradipo-dialog[data-single] :is(.bradipo-dialog-title, .bradipo-dialog-text) { text-align: center; }
+
+  /* MARK: Controls */
+
+  & a { color: var(--link); text-decoration: none; }
+  & a:hover { text-decoration: underline; }
+  & .bradipo-link { color: var(--link); text-align: left; }
+  & code { font: 12px/1 var(--font-mono); }
+
+  & .bradipo-button { height: 24px; padding: 0 12px; border-radius: 6px; background: var(--fill); white-space: nowrap; }
+  & .bradipo-button:active:enabled { background: var(--track); }
+  & .bradipo-button:disabled { background: light-dark(rgb(0 0 0 / .04), rgb(255 255 255 / .04)); color: var(--text-3); }
+  & .bradipo-button.bradipo-primary { background: #007aff; color: #fff; }
+  & .bradipo-button.bradipo-destructive { color: light-dark(#ff383c, #ff4245); }
+  /* The circles are 13 points wide, and what can be clicked is as large as a finger or a shaky hand needs. */
+  & :is(.bradipo-icon-button, .bradipo-info) { display: grid; place-items: center; flex: none; width: 24px; height: 24px; margin: -4px -5.5px; color: var(--text-2); }
+  & :is(.bradipo-icon-button, .bradipo-info):active:enabled { color: var(--text); }
+  & .bradipo-icon-button:disabled { color: var(--text-3); }
+
+  & .bradipo-field { height: 26px; padding: 0 6px; border: 1px solid var(--fill); border-radius: 6px; background: light-dark(#fff, #191919) padding-box; font-variant-numeric: tabular-nums; }
+  & .bradipo-field[type="number"] { width: 58px; text-align: right; -moz-appearance: textfield; }
+  & .bradipo-field::-webkit-inner-spin-button { display: none; }
+  & :is(.bradipo-field, .bradipo-phrases):focus { outline: 3px solid light-dark(rgb(0 103 244 / .5), rgb(26 169 255 / .5)); outline-offset: -1px; }
+  & :disabled { color: var(--text-3); -webkit-text-fill-color: currentColor; opacity: 1; }
+  & .bradipo-stepper { position: relative; display: grid; width: 20px; height: 24px; border-radius: 6px; background: var(--fill); }
+  & .bradipo-stepper button { --bradipo-pt: 1.13px; position: relative; display: grid; place-items: center; }
+  /* As wide as a finger needs, and half of it as tall, as the two touch. */
+  & .bradipo-stepper button::after { content: ""; position: absolute; inset: 0 -2px; }
+  & .bradipo-stepper button:first-child::after { top: -12px; }
+  & .bradipo-stepper button:last-child::after { bottom: -12px; }
+  & .bradipo-stepper::before { content: ""; position: absolute; inset: 11.5px 3px auto; height: 1px; background: light-dark(rgb(0 0 0 / .14), rgb(255 255 255 / .14)); }
+
+  & .bradipo-popup { position: relative; display: flex; min-width: 0; max-width: 100%; }
+  & .bradipo-popup select { field-sizing: content; max-width: 100%; height: 24px; padding: 0 35.5px 0 11.5px; border-radius: 6px; text-align: right; text-align-last: right; }
+  & .bradipo-popup > span { position: absolute; top: 2px; right: 3.5px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--fill); pointer-events: none; }
+  & .bradipo-popup:has(:disabled) > span { background: light-dark(rgb(0 0 0 / .04), rgb(255 255 255 / .04)); color: var(--text-3); }
+  & .bradipo-popup option { background: light-dark(#fff, #2b2a29); color: light-dark(#000, #fff); }
+
+  & .bradipo-switch { position: relative; flex: none; width: 36px; height: 16px; border-radius: 99px; background: var(--track); transition: background .2s; }
+  & .bradipo-switch::before {
+    content: ""; position: absolute; left: 1.5px; top: 1.5px; width: 21px; height: 13px; border-radius: 99px; background: #fff;
+    box-shadow: 0 0 6px rgb(0 0 0 / .1); transition: translate .2s;
+  }
+  & .bradipo-switch::after { content: ""; position: absolute; inset: -4px 0; }
+  & .bradipo-switch:checked { background: var(--blue); }
+  & .bradipo-switch:checked::before { translate: 12px 0; }
+  & .bradipo-switch:disabled { opacity: .5; }
+
+  & .bradipo-slider { width: 150px; height: 24px; background: linear-gradient(to right, var(--blue) calc(10px + var(--value) * (100% - 20px)), var(--track) 0) center / 100% 6px no-repeat; }
+  & .bradipo-slider::-webkit-slider-runnable-track { background: none; }
+  & .bradipo-slider::-webkit-slider-thumb { appearance: none; width: 20px; height: 16px; border-radius: 99px; background: #fff; box-shadow: 0 0 6px rgb(0 0 0 / .2); }
+  & .bradipo-slider::-moz-range-thumb { width: 20px; height: 16px; border: 0; border-radius: 99px; background: #fff; box-shadow: 0 0 6px rgb(0 0 0 / .2); }
+  & .bradipo-percent { min-width: 32px; color: var(--text-2); text-align: right; font-variant-numeric: tabular-nums; }
+
+  & .bradipo-color { width: 48px; height: 24px; border: 3px solid var(--track); border-radius: 99px; }
+  & .bradipo-color::-webkit-color-swatch-wrapper { padding: 0; }
+  & .bradipo-color::-webkit-color-swatch { border: 0; border-radius: 99px; }
+  & .bradipo-color::-moz-color-swatch { border: 0; border-radius: 99px; }
+
+  /* The sloth or the countdown, side by side. */
+  & .bradipo-segments { display: flex; border-radius: 6px; background: var(--fill); }
+  & .bradipo-segments label { position: relative; display: grid; place-items: center; width: 57px; height: 24px; border-radius: 6px; font-family: var(--font-mono); }
+  & .bradipo-segments label:has(:checked) { background: var(--blue); color: #fff; }
+  & .bradipo-segments label:has(:focus-visible) { outline: 3px solid light-dark(rgb(0 103 244 / .5), rgb(26 169 255 / .5)); }
+  & .bradipo-segments span:not(.bradipo-sloth) { padding-top: 1px; }
+  & .bradipo-segments input { position: absolute; inset: 0; opacity: 0; }
+
+  /* MARK: Settings window */
+
+  &.bradipo-settings { container: bradipo-settings / inline-size; display: block; width: 100%; max-width: 720px; }
+  & .bradipo-window {
+    --panel: light-dark(#fff, #242322);
+    display: grid; grid-template-columns: 215px minmax(0, 1fr); height: var(--bradipo-settings-height, 512px); overflow: hidden;
+    border-radius: 16px; background: var(--panel); text-align: left;
+    box-shadow: 0 0 0 .5px light-dark(rgb(0 0 0 / .2), #000), 0 16px 48px rgb(0 0 0 / .3);
+  }
+  /* The light edge of a dark window. */
+  & .bradipo-sidebar { display: grid; grid-template-rows: 42px 30px minmax(0, 1fr); min-width: 0; min-height: 0; border-right: .5px solid light-dark(rgb(0 0 0 / .1), rgb(255 255 255 / .13)); background: light-dark(#eeedec, #2b2724); }
+  & .bradipo-lights { display: flex; gap: 9px; padding: 9px; }
+  & .bradipo-lights i { width: 14px; height: 14px; border-radius: 50%; }
+  & .bradipo-lights i:nth-child(1) { background: linear-gradient(light-dark(#fe6f65, #f75c51), light-dark(#f58d84, #ef6861)); box-shadow: inset 0 0 0 .5px light-dark(rgb(200 40 30 / .5), rgb(255 200 190 / .7)); }
+  & .bradipo-lights i:nth-child(2) { background: light-dark(#e6e6e9, #4c4846); box-shadow: inset 0 0 0 .5px light-dark(rgb(0 0 40 / .1), rgb(255 255 255 / .5)); }
+  & .bradipo-lights i:nth-child(3) { background: linear-gradient(light-dark(#5fce2a, #2fc000), light-dark(#99d97b, #4fc33b)); box-shadow: inset 0 0 0 .5px light-dark(rgb(30 130 0 / .5), rgb(180 255 150 / .7)); }
+
+  & .bradipo-search { position: relative; margin: 0 9.5px 0 10px; }
+  & .bradipo-search input {
+    width: 100%; height: 24px; padding: 0 28px 0 24px; border-radius: 99px; background: light-dark(#ecebea, #5f5a57);
+    box-shadow: 0 0 0 .5px light-dark(rgb(0 0 0 / .13), transparent), inset 0 0 0 .5px light-dark(#fff, rgb(255 255 255 / .35)), inset 0 0 4px 1px light-dark(#fff, transparent);
+  }
+  & .bradipo-search input::placeholder { color: var(--text-2); opacity: 1; }
+  & .bradipo-search input::-webkit-search-cancel-button { display: none; }
+  & .bradipo-search > .bradipo-icon { position: absolute; left: 6.5px; top: 4.5px; color: var(--text-2); pointer-events: none; }
+  & .bradipo-search .bradipo-icon-button { position: absolute; top: 0; right: 0; margin: 0; }
+
+  & .bradipo-tabs { padding: 0 9.5px 10px 10px; overflow-y: auto; }
+  & .bradipo-tab { display: flex; gap: 7px; width: 100%; padding: 6px 9px; border-radius: 8px; color: light-dark(#000, #fff); text-align: left; }
+  & .bradipo-tab-title { padding: 2px 0; }
+  & .bradipo-tab[aria-selected="true"] { background: light-dark(rgb(0 0 0 / .093), rgb(255 255 255 / .137)); }
+  & .bradipo-tab:not([data-setting])[aria-selected="true"] { font-weight: 600; }
+  & .bradipo-tab:focus-visible { outline: none; background: var(--blue); color: #fff; }
+  & .bradipo-tab[data-setting] { padding-block: 3px; }
+  & .bradipo-tabs mark { background: light-dark(rgb(0 94 249 / .3), rgb(32 111 227 / .4)); color: inherit; }
+  & .bradipo-results-title { padding: 15px 4px 4px; color: var(--text-3); font-size: 11px; font-weight: 700; line-height: 14px; }
+  & .bradipo-no-results { display: grid; justify-items: center; padding: 60px 6px; color: var(--text-2); font-size: 11px; line-height: 14px; text-align: center; }
+  & .bradipo-no-results .bradipo-icon { --bradipo-pt: 2.2px; }
+  & .bradipo-no-results strong { margin: 8px 0 4px; color: var(--text); font-size: 15px; line-height: 19px; overflow-wrap: anywhere; }
+
+  & .bradipo-tile { --bradipo-pt: 1px; display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 5px; background: linear-gradient(var(--tint)); color: #fff; }
+  & [data-tint="green"] { --tint: light-dark(#53d676, #5feb83), light-dark(#24bf4e, #3bdb63); }
+  & [data-tint="orange"] { --tint: light-dark(#ffa753, #ffb75d), light-dark(#f58625, #ff9e33); }
+  & [data-tint="purple"] { --tint: light-dark(#d557e7, #fb6cff), light-dark(#b72cca, #e547fc); }
+  & [data-tint="pink"] { --tint: light-dark(#ff4f74, #ff678c), light-dark(#f5234b, #ff4169); }
+  & [data-tint="indigo"] { --tint: light-dark(#8178fe, #9186ff), light-dark(#5c50e6, #7063ff); }
+  & [data-tint="teal"] { --tint: light-dark(#31ced8, #53e8ef), light-dark(#02b3bf, #2cd7e0); }
+  & [data-tint="blue"] { --tint: light-dark(#2c9aff, #3cbaff), light-dark(#0078f0, #0499ff); }
+  & [data-tint="brown"] { --tint: light-dark(#b99477, #d8b494), light-dark(#9d7354, #c29672); }
+  & [data-tint="gray"] { --tint: #adaeb2, #8e8e93; }
+
+  /* What gets the focus stays clear of the title, which covers what scrolls under it. */
+  & .bradipo-panel { padding: 0 20px 20px; overflow-y: auto; scroll-padding: 56px 0 20px; outline: none; }
+  & .bradipo-panel-title { position: sticky; top: 0; z-index: 1; height: 52px; margin: 0 -20px; padding: 7px 15px; background: linear-gradient(var(--panel) 34px, transparent); color: light-dark(#595959, #a0a09f); font-size: 13px; font-weight: 700; line-height: 19px; pointer-events: none; }
+  /* The opaque part, as what's under the rest shows, and takes the pointer. */
+  & .bradipo-panel-title::before { content: ""; position: absolute; inset: 0 0 auto; height: 34px; pointer-events: auto; }
+  & .bradipo-box { border-radius: 12px; background: light-dark(#f7f7f7, #2b2a29); }
+  & .bradipo-box + .bradipo-box { margin-top: 10px; }
+
+  /* Each part is as wide as its length, or as its text if that's wider, which leaves less for the others. Its block then
+     stays to scale, in the middle. The gaps belong to the parts, so that the pointer is always over one of them. */
+  & .bradipo-cycle-strip { padding: 10px; }
+  & .bradipo-cycle { display: flex; margin: 0 -1.5px; }
+  & .bradipo-cycle-part { position: relative; flex: var(--length) 1 0; box-sizing: content-box; min-width: max-content; padding: 32px 1.5px 0; color: var(--text-2); font-size: 11px; line-height: 14px; font-variant-numeric: tabular-nums; text-align: center; }
+  & .bradipo-cycle-part span { display: block; }
+  & .bradipo-cycle-part i { position: absolute; top: 0; left: 50%; width: max(6px, var(--length) * var(--second)); height: 28px; translate: -50% 0; border-radius: 5px; background: light-dark(rgb(0 0 0 / .1), rgb(255 255 255 / .1)); }
+  & .bradipo-cycle-part[data-break] { color: var(--text); }
+  /* The accent can be any color, also that of the box. */
+  & .bradipo-cycle-part[data-break] i { background: var(--bradipo-accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 20%, transparent); }
+  & .bradipo-cycle-part:not(:has(i)) { padding-top: 0; line-height: 28px; }
+  & .bradipo-cycle[data-pointed] > :not(:hover) { opacity: .4; }
+  & .bradipo-cycle[data-pointed] > :hover, & .bradipo-cycle[data-pointed] + small { color: var(--text); }
+  & .bradipo-cycle + small { margin-top: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  & .bradipo-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; min-height: 36.4px; padding: 10px; }
+  & .bradipo-row:not(.bradipo-box > :first-child > :first-child) { margin-top: 1px; }
+  & .bradipo-row:not(.bradipo-box > :first-child > :first-child)::before { content: ""; position: absolute; inset: -1px 10px auto; height: 1px; background: var(--line); }
+  /* A script's long name goes below its title with the buttons, as in the app, and so do a day's hours or a sound on a phone. */
+  & .bradipo-row:has(.bradipo-file, .bradipo-time, .bradipo-popup + .bradipo-switch) { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+  & .bradipo-row:has(.bradipo-file) > .bradipo-label { flex: 1 1 190px; }
+  & .bradipo-row:has(.bradipo-popup + .bradipo-switch) > .bradipo-label { flex: 1 1 110px; }
+  & .bradipo-row:has(.bradipo-time) > .bradipo-title { flex: 1 0 30px; }
+  & .bradipo-file { min-width: 0; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* The setting that was chosen in the search. */
+  & .bradipo-row { isolation: isolate; }
+  & .bradipo-row::after { content: ""; position: absolute; z-index: -1; inset: 5px 2px; border-radius: 6px; background: var(--blue); opacity: 0; transition: opacity .35s; }
+  & .bradipo-setting[data-marked] .bradipo-row::after { opacity: .2; transition: none; }
+  & fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  & .bradipo-setting[data-disabled] :is(.bradipo-title, small, .bradipo-row, .bradipo-value) { color: var(--text-3); }
+  & small { display: block; margin-top: 2.5px; color: var(--text-2); font-size: 11px; line-height: 14px; }
+  & .bradipo-label { margin-top: -.5px; }
+  & .bradipo-info { position: relative; top: -1px; display: inline-grid; margin: -8px -5.5px -8px 0; vertical-align: middle; }
+  /* As tall as its title, whose line it's centered on, so that a taller control reaches into the padding above. */
+  & .bradipo-control { display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 24px; margin: -4px 0; }
+  & .bradipo-control:has(.bradipo-button, .bradipo-popup, .bradipo-stepper, .bradipo-segments, .bradipo-slider) { margin-bottom: 0; }
+  & .bradipo-control:has(.bradipo-popup) { margin: -3.75px 0 .25px; }
+  & .bradipo-control > .bradipo-switch:only-child { margin-left: 28px; }
+  & .bradipo-value { color: var(--text-2); }
+  & .bradipo-length { display: inline-flex; align-items: center; gap: 5px; }
+
+  & .bradipo-phrases {
+    display: block; width: calc(100% - 20px); min-height: 73px; max-height: 169px; margin: -3.5px 10px 10.5px; padding: 4px 7px 3px; resize: none; field-sizing: content;
+    border: 1px solid light-dark(#f3f3f3, #292929); border-radius: 5px; background: light-dark(#fff, #1e1e1e); color: light-dark(#000, #fff);
+  }
+  & .bradipo-day { display: grid; gap: 6px; margin: -4px 1px -4px 0; }
+  & .bradipo-day:has(.bradipo-time) { margin-bottom: .3px; }
+  & .bradipo-hours { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; column-gap: 7.5px; min-height: 24px; }
+  & .bradipo-hours .bradipo-icon-button:not(:nth-child(3)) { margin-left: -3px; }
+  & .bradipo-hours small { flex-basis: 100%; width: 0; margin: 0; text-align: right; }
+  & .bradipo-hours small:empty { display: none; }
+  & .bradipo-time { position: relative; top: 1px; display: flex; align-items: center; height: 23px; padding-right: 1px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--line); }
+  & .bradipo-time input { height: 23px; padding-left: 4px; font-variant-numeric: tabular-nums; }
+  & .bradipo-time input::-webkit-datetime-edit-hour-field, & .bradipo-time input::-webkit-datetime-edit-minute-field,
+  & .bradipo-time input::-webkit-datetime-edit-ampm-field, & .bradipo-time input::-webkit-datetime-edit-text { padding: 0; }
+  & .bradipo-time input::-webkit-calendar-picker-indicator { display: none; }
+  & .bradipo-time .bradipo-stepper { background: none; }
+  & .bradipo-app { grid-template-columns: 16px minmax(0, 1fr) auto; padding-left: 11px; }
+  & .bradipo-app .bradipo-title { overflow-wrap: anywhere; }
+  & .bradipo-app-icon { display: grid; place-items: center; height: 16px; border-radius: 4px; background: var(--track); color: var(--text-2); font-size: 10px; font-weight: 600; }
+  & .bradipo-days { width: calc(100% - 20px); margin: 0 10px 10px; border-spacing: 0; font-variant-numeric: tabular-nums; }
+  & .bradipo-days :is(th, td) { padding: 0 0 6px 12px; font-weight: 400; text-align: center; }
+  & .bradipo-days thead th { color: var(--text-2); font-size: 11px; line-height: 14px; }
+  & .bradipo-days thead th:last-child { color: var(--text); font-weight: 600; }
+  & .bradipo-days tbody th { padding-left: 0; text-align: left; }
+  & .bradipo-days [data-zero] { color: var(--text-2); }
+  & .bradipo-day-list { display: none; text-align: right; white-space: pre-line; }
+  & .bradipo-day-list .bradipo-row { grid-template-columns: auto minmax(0, 1fr); }
+
+  /* An info button's words, below it with an arrow, or above it where there's no room. */
+  & .bradipo-popover {
+    position: fixed; inset: auto; width: min(328px, 100vw - 16px); margin: 0; padding: 14px; border: 0; overflow: visible; border-radius: 12px;
+    background: light-dark(#fff, #383838); color: var(--text); cursor: auto; -webkit-user-select: text; user-select: text;
+    filter: drop-shadow(0 0 .5px light-dark(rgb(0 0 0 / .4), #000)) drop-shadow(0 6px 16px rgb(0 0 0 / .25));
+  }
+  & .bradipo-popover::before { content: ""; position: absolute; bottom: 100%; left: calc(var(--arrow) - 13px); width: 26px; height: 13px; background: inherit; clip-path: path("M0 13C6 13 8.500 7 11 3Q13 0 15 3C17.500 7 20 13 26 13Z"); }
+  & .bradipo-popover[data-above]::before { top: 100%; bottom: auto; rotate: 180deg; }
+
+  /* Too narrow for the fields of a custom length beside their title. */
+  @container bradipo-settings (max-width: 700px) {
+    & .bradipo-control:has(.bradipo-length:not([hidden])) { grid-column: 1 / -1; margin: 6px 0 0; }
+  }
+  /* Too narrow for a sidebar: its sections become a row of tiles, and the panel's title says which one is selected. */
+  @container bradipo-settings (max-width: 560px) {
+    & .bradipo-window { grid-template: fit-content(50%) minmax(0, 1fr) / minmax(0, 1fr); }
+    & .bradipo-sidebar { grid-template-rows: auto minmax(0, 1fr); padding-top: 10px; border-right: 0; border-bottom: .5px solid light-dark(rgb(0 0 0 / .1), rgb(255 255 255 / .13)); }
+    & .bradipo-lights { display: none; }
+    & .bradipo-tabs { max-height: 180px; padding: 6px 10px; }
+    & .bradipo-no-results { padding: 2px 6px; }
+    & .bradipo-tabs:not([data-results]) { display: flex; }
+    & .bradipo-tabs:not([data-results]) .bradipo-tab { flex: 1; justify-content: center; padding: 6px 0; }
+    & .bradipo-tabs:not([data-results]) .bradipo-tab-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    & .bradipo-panel { padding: 0 12px 12px; }
+    & .bradipo-panel-title { margin: 0 -12px; }
+    & .bradipo-slider { width: 110px; }
+    & .bradipo-hours { gap: 6px 4px; }
+  }
+  /* Too narrow for whole names of days beside their hours, and for the history's table. */
+  @container bradipo-settings (max-width: 440px) {
+    & :is(.bradipo-rest, .bradipo-days) { display: none; }
+    & .bradipo-day-list { display: block; }
+    & .bradipo-control:has(.bradipo-length:not([hidden])) { flex-wrap: wrap; row-gap: 6px; height: auto; }
+  }
+  /* A phone with large text: too narrow for these beside their titles. */
+  @container bradipo-settings (max-width: 280px) {
+    & .bradipo-control:has(.bradipo-button, .bradipo-color, .bradipo-slider, a) { grid-column: 1 / -1; margin: 6px 0 0; }
+  }
+  /* A phone zooms in on a field with smaller text. */
+  @media (pointer: coarse) {
+    & :is(input, select, textarea) { font-size: 16px; }
+    & .bradipo-phrases { line-height: 20px; }
+  }
+
+  /* MARK: Motion */
+
+  @media (prefers-reduced-motion: reduce) {
+    &.bradipo-glow, body > &.bradipo-banner { animation: none; }
+    & .bradipo-tide::before, & .bradipo-banner-middle > *, & .bradipo-switch, & .bradipo-switch::before, & .bradipo-row::after { transition: none; }
+  }
+}
+
+@keyframes bradipo-appear { from { opacity: 0; } }
