@@ -13,6 +13,7 @@
 "Mic in use" = "മൈക്രോഫോൺ ഉപയോഗത്തിലാണ്";
 "%@ is using the mic" = "%@ മൈക്രോഫോൺ ഉപയോഗിക്കുന്നു";
 "%@ is in front" = "%@ മുൻനിരയിലാണ്";
+"%@ is in full screen" = "%@ ഫുൾ സ്‌ക്രീനിലാണ്";
 "Outside working hours" = "ജോലിസമയത്തിന് പുറത്ത്";
 "Outside working hours · Back at %@" = "ജോലിസമയത്തിന് പുറത്ത് · %@-ന് വീണ്ടും തുടങ്ങും";
 "Outside working hours · Back tomorrow at %@" = "ജോലിസമയത്തിന് പുറത്ത് · നാളെ %@-ന് വീണ്ടും തുടങ്ങും";
@@ -175,6 +176,8 @@
 "The work interval is shorter, so the grace period lasts at most %@." = "ജോലി സമയം ഇതിലും കുറവായതിനാൽ ഇളവ് സമയം പരമാവധി %@ മാത്രമേ ഉണ്ടാകൂ.";
 "Ignored apps" = "ഒഴിവാക്കിയ ആപ്പുകൾ";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "ഈ ആപ്പുകൾ മൈക്രോഫോൺ ഉപയോഗിച്ചാലും ഇടവേളകൾ മാറ്റിവയ്ക്കില്ല. ഈ ഇളവ് ക്യാമറയ്ക്ക് ബാധകമല്ല.";
+"Defer breaks in full screen" = "ഫുൾ സ്‌ക്രീനിൽ ഇടവേളകൾ മാറ്റിവയ്ക്കുക";
+"A break that comes due waits while the app in front fills a screen." = "ഇടവേളയ്ക്കുള്ള സമയമായാലും മുൻനിരയിലെ ആപ്പ് സ്‌ക്രീൻ മുഴുവൻ നിറഞ്ഞുനിൽക്കുന്നിടത്തോളം ഇടവേള കാത്തിരിക്കും.";
 "Grace period after an app" = "ആപ്പിനു ശേഷമുള്ള ഇളവ് സമയം";
 "Once an app in front stops holding a break, the break waits before it starts." = "മുൻനിരയിലുള്ള ഒരു ആപ്പ് ഇടവേള മാറ്റിവയ്ക്കുന്നത് നിർത്തിയാൽ, ഇടവേള തുടങ്ങുംമുമ്പ് കാത്തിരിക്കും.";
 "Apps that hold breaks" = "ഇടവേളകൾ മാറ്റിവയ്ക്കുന്ന ആപ്പുകൾ";
@@ -206,7 +209,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "കുറുക്കുവഴിക്ക് ഇൻപുട്ടായി ഒരു ഡിക്ഷണറി ലഭിക്കും: `event` എന്നത് `break-start` അല്ലെങ്കിൽ `break-end` ആയിരിക്കും, `break` എന്നത് `short` അല്ലെങ്കിൽ `long` ആയിരിക്കും.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "ഇളവ് സമയത്ത് ഒരു യോഗം വീണ്ടും ഇടവേള മാറ്റിവച്ചാൽ, യോഗം കഴിയുമ്പോൾ ഇളവ് സമയം വീണ്ടും ആദ്യം മുതൽ തുടങ്ങും. അവസാനമായി ഇടവേള മാറ്റിവച്ചത് മുൻനിരയിലുള്ള ഒരു ആപ്പാണെങ്കിൽ, പകരം ആപ്പിനു ശേഷമുള്ള ഇളവ് സമയം ബാധകമാകും.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "ചില ആപ്പുകൾ macOS-ന്റെ പങ്കിട്ട സേവനം വഴിയാണ് റെക്കോർഡ് ചെയ്യുന്നത്, ഉദാഹരണത്തിന് Safari `com.apple.WebKit.GPU` വഴി. അത്തരം ആപ്പിനെ ഒഴിവാക്കാൻ, ആപ്പ് മൈക്രോഫോൺ ഉപയോഗിക്കുമ്പോൾ ആ സേവനം ഇവിടെ ഓണാക്കുക. അപ്പോൾ ആ സേവനം വഴി റെക്കോർഡ് ചെയ്യുന്ന എല്ലാ ആപ്പുകളും ഒഴിവാക്കപ്പെടും.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "ഇളവ് സമയത്ത് മുൻനിരയിലുള്ള ഒരു ആപ്പ് വീണ്ടും ഇടവേള മാറ്റിവച്ചാൽ, ആ ആപ്പ് മുൻനിരയിൽ ഇല്ലാതാകുമ്പോൾ ഇളവ് സമയം വീണ്ടും ആദ്യം മുതൽ തുടങ്ങും. അവസാനമായി ഇടവേള മാറ്റിവച്ചത് ഒരു യോഗമാണെങ്കിൽ, ഉദാഹരണത്തിന് അപ്പോഴും തുടരുന്ന ഒരു കോൾ, പകരം യോഗത്തിനു ശേഷമുള്ള ഇളവ് സമയം ബാധകമാകും.";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "ഇളവ് സമയത്ത് മുൻനിരയിലുള്ള ഒരു ആപ്പ് വീണ്ടും ഇടവേള മാറ്റിവച്ചാൽ, ആ ആപ്പ് ഇടവേള മാറ്റിവയ്ക്കുന്നത് നിർത്തുമ്പോൾ ഇളവ് സമയം വീണ്ടും ആദ്യം മുതൽ തുടങ്ങും. അവസാനമായി ഇടവേള മാറ്റിവച്ചത് ഒരു യോഗമാണെങ്കിൽ, ഉദാഹരണത്തിന് അപ്പോഴും തുടരുന്ന ഒരു കോൾ, പകരം യോഗത്തിനു ശേഷമുള്ള ഇളവ് സമയം ബാധകമാകും.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Dock-ൽ ഐക്കൺ ഉള്ള ആപ്പിന് മാത്രമേ മുൻനിരയിലാകാൻ കഴിയൂ. അവിടെ ഐക്കൺ ഇല്ലാത്ത ആപ്പ്, ഉദാഹരണത്തിന് മെനു ബാറിലെ ആപ്പോ Raycast ലോഞ്ചറോ, ഇവിടെ ചേർത്താലും ഇടവേളകളെ ഒരിക്കലും മാറ്റിവയ്ക്കില്ല.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "നിങ്ങൾ വിശ്രമിച്ചോ എന്ന് bradipo-യ്ക്ക് അറിയാനാവില്ല, അതിനാൽ ഓരോ ഇടവേളയും എങ്ങനെ അവസാനിച്ചു എന്നു മാത്രമാണ് ചരിത്രം പറയുന്നത്: അത് മുഴുവൻ ദൈർഘ്യവും നീണ്ടുനിന്നു, നിങ്ങൾ അത് അവസാനിപ്പിച്ചു അല്ലെങ്കിൽ മാറ്റിവച്ചു, അല്ലെങ്കിൽ സ്ക്രീൻ ലോക്ക് ചെയ്യുന്നതുപോലെ Mac-ൽ നിന്ന് അകന്നതുകൊണ്ട് അത് അവസാനിച്ചു. മാറ്റിവച്ച ഇടവേള ഒരു പ്രത്യേക ഇടവേളയായി വീണ്ടും വരും. അടുത്തത് നീണ്ട ഇടവേളയാണെങ്കിൽ, നിങ്ങൾ അകന്നിരുന്ന സമയം നീണ്ട ഇടവേളയായി കണക്കാക്കിയേക്കാം.";
 
@@ -322,6 +325,7 @@
 "Webcam" = "വെബ്ക്യാം";
 "Microphone only" = "മൈക്രോഫോൺ മാത്രം";
 "Wait" = "കാത്തിരിക്കുക";
+"Fullscreen" = "ഫുൾസ്‌ക്രീൻ";
 "Games" = "ഗെയിമുകൾ";
 "In front" = "മുൻനിരയിൽ";
 "Icon" = "ചിഹ്നം";

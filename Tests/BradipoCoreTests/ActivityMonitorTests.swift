@@ -7,6 +7,9 @@ import Testing
 private final class RegularApp: NSRunningApplication, @unchecked Sendable {
     override var activationPolicy: NSApplication.ActivationPolicy { .regular }
     override var bundleIdentifier: String? { "example.game" }
+    override var localizedName: String? { "Game" }
+    override var processIdentifier: pid_t { 123 }
+    var isInFullScreen = true
     private var hasQuit = false
     override dynamic var isTerminated: Bool { hasQuit }
 
@@ -49,15 +52,16 @@ private final class RegularApp: NSRunningApplication, @unchecked Sendable {
 @MainActor @Test func samplesReadTheMicrophoneOnlyWhenACallCanMatter() {
     let workspace = NotificationCenter()
     var reads: [Set<String>] = []
-    let monitor = ActivityMonitor(workspace: workspace) { reads.append($0); return .microphone(nil) }
+    let monitor = ActivityMonitor(workspace: workspace, readMicrophone: { reads.append($0); return .microphone(nil) })
     // The Mac running the tests can be locked or its display asleep.
     workspace.post(name: NSWorkspace.screensDidWakeNotification, object: nil)
     monitor.notePersonPresent()
-    func sample(detectMeetings: Bool = true, readDevices: Bool = true) -> ActivityState {
-        monitor.sample(detectMeetings: detectMeetings, includingCamera: false, readDevices: readDevices)
+    func sample(detectMeetings: Bool = true, pollForHolds: Bool = true) -> ActivityState {
+        monitor.sample(detectMeetings: detectMeetings, includingCamera: false,
+                       detectFullScreen: false, pollForHolds: pollForHolds)
     }
 
-    #expect(sample(readDevices: false) == .active)
+    #expect(sample(pollForHolds: false) == .active)
     #expect(sample(detectMeetings: false) == .active)
     #expect(reads.isEmpty)
     monitor.ignoredMicrophoneApps = ["example.recorder"]
@@ -66,6 +70,71 @@ private final class RegularApp: NSRunningApplication, @unchecked Sendable {
     workspace.post(name: NSWorkspace.willSleepNotification, object: nil)
     #expect(sample() == .unavailable)
     #expect(reads.count == 1)
+}
+
+@MainActor @Test func samplesReadWindowsOnlyWhenFullScreenCanHoldABreak() {
+    let workspace = NotificationCenter()
+    var reads: [pid_t] = []
+    let app = RegularApp()
+    let monitor = ActivityMonitor(workspace: workspace, isInFullScreen: { pid in
+        reads.append(pid)
+        return app.isInFullScreen
+    }, readMicrophone: { _ in .microphone(nil) })
+    workspace.post(name: NSWorkspace.screensDidWakeNotification, object: nil)
+    monitor.notePersonPresent()
+    app.activate(in: workspace)
+    func sample(enabled: Bool = true, poll: Bool = true, meetings: Bool = false) -> ActivityState {
+        monitor.sample(detectMeetings: meetings, includingCamera: false, detectFullScreen: enabled, pollForHolds: poll)
+    }
+
+    #expect(sample(enabled: false) == .active)
+    #expect(sample(poll: false) == .active)
+    monitor.appsHoldingBreaks = ["example.game"]
+    #expect(sample() == .appInFront("Game"))
+    monitor.appsHoldingBreaks = []
+    #expect(reads.isEmpty)
+
+    #expect(sample() == .fullScreen("Game"))
+    #expect(sample(meetings: true) == .fullScreen("Game"))
+    #expect(monitor.meetingCause == nil)
+    // The game can leave full screen without another activation.
+    app.isInFullScreen = false
+    #expect(sample(meetings: true) == .meeting)
+    #expect(reads == [app.processIdentifier, app.processIdentifier, app.processIdentifier])
+    workspace.post(name: NSWorkspace.willSleepNotification, object: nil)
+    #expect(sample() == .unavailable)
+    #expect(reads.count == 3)
+}
+
+@MainActor @Test func fullScreenChecksVisibleWindowsOfTheAppInFrontEvenAboveTheMenuBar() {
+    let display = CGRect(x: 0, y: 0, width: 1920, height: 1080)
+    func bounds(layer: Int, owner: pid_t = 123, alpha: Double = 1) -> CGRect? {
+        let window: NSDictionary = [kCGWindowOwnerPID: owner, kCGWindowLayer: layer, kCGWindowAlpha: alpha,
+                                    kCGWindowBounds: display.dictionaryRepresentation]
+        return ActivityMonitor.visibleWindowBounds(window, for: 123)
+    }
+
+    #expect(bounds(layer: 0) == display)
+    #expect(bounds(layer: NSWindow.Level.mainMenu.rawValue + 1) == display)
+    #expect(bounds(layer: -1) == nil)
+    #expect(bounds(layer: 0, owner: 456) == nil)
+    #expect(bounds(layer: 0, alpha: 0) == nil)
+}
+
+@MainActor @Test func fullScreenIncludesTheAreaBelowTheCameraHousingButNotTheUsualZoomedWindow() {
+    let display = CGRect(x: 0, y: 0, width: 1512, height: 982)
+    #expect(ActivityMonitor.fillsScreen(display, bounds: display, topInset: 32))
+    let belowCamera = CGRect(x: 0, y: 33, width: 1512, height: 949)
+    #expect(ActivityMonitor.fillsScreen(belowCamera, bounds: display, topInset: 32))
+    #expect(!ActivityMonitor.fillsScreen(belowCamera, bounds: display, topInset: 0))
+    let aboveDock = CGRect(x: 0, y: 33, width: 1512, height: 874)
+    #expect(!ActivityMonitor.fillsScreen(aboveDock, bounds: display, topInset: 32))
+}
+
+@MainActor @Test func fullScreenMatchesTheDisplayAtItsOwnOrigin() {
+    let display = CGRect(x: -1920, y: -300, width: 1920, height: 1080)
+    #expect(ActivityMonitor.fillsScreen(display, bounds: display, topInset: 0))
+    #expect(!ActivityMonitor.fillsScreen(display.offsetBy(dx: 20, dy: 0), bounds: display, topInset: 0))
 }
 
 @MainActor @Test(arguments: [false, true])

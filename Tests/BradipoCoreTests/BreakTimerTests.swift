@@ -140,6 +140,35 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
     #expect(timer.remainingSeconds == 20)
 }
 
+@Test func fullScreenHoldsOneBreakAtZeroAndUsesTheAppGracePeriod() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 2, appGracePeriod: 4, now: 0)
+    let fullScreen = ActivityState.fullScreen("Safari")
+    timer.startBreak(at: 10, activity: fullScreen)
+    #expect(!timer.canStartBreak)
+    #expect(timer.remainingSeconds == 10)
+    #expect(timer.tick(at: 20, activity: fullScreen) == nil)
+    #expect(timer.pauseReason == .appInFront("Safari"))
+    #expect(timer.remainingSeconds == 0)
+    #expect(timer.isBreakDue(at: 21))
+    #expect(timer.tick(at: 21, activity: .active) == nil)
+    #expect(timer.remainingSeconds == 4)
+    // Going back into full screen during the grace period holds the same break again.
+    #expect(timer.tick(at: 23, activity: fullScreen) == nil)
+    #expect(timer.remainingSeconds == 0)
+    #expect(timer.tick(at: 24, activity: .active) == nil)
+    #expect(timer.tick(at: 28, activity: .active) == .started)
+    #expect(timer.remainingSeconds == 5)
+    #expect(timer.tick(at: 33, activity: fullScreen) == .finished)
+}
+
+@Test func aFullScreenWindowSeenBeforeTheDeadlineDoesntImplyAHoldAtTheDeadline() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, appGracePeriod: 4, now: 0)
+    // The menu saw full screen at 10 seconds. Leaving it doesn't trigger a tick, so a late tick can't assume
+    // the window was still in full screen when the break came due.
+    timer.tick(at: 10, activity: .fullScreen("Safari"))
+    #expect(timer.tick(at: 20.25, activity: .active) == .started)
+}
+
 @Test func anAppInFrontKeepsABreakTakenByHandFromStarting() {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 4, activity: .appInFront("Factorio"))
@@ -374,13 +403,14 @@ private func gracePeriodAfterACall() -> BreakTimer {
     #expect(timer.tick(at: 55, activity: .active) == .started)
 }
 
-@Test func aCallThatGoesOnOnceAnAppLeavesTheFrontIsFollowedByTheGracePeriodAfterAMeeting() {
+@Test(arguments: [ActivityState.appInFront("Factorio"), .fullScreen("Factorio")])
+func aCallThatOutlastsAnAppHoldIsFollowedByTheGracePeriodAfterAMeeting(holding: ActivityState) {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 10, appGracePeriod: 15, now: 0)
     // A game is in front during a call as the break comes due. A sample that finds both reports the app, so it's the
     // game that holds the break.
-    timer.tick(at: 20, activity: .appInFront("Factorio"))
+    timer.tick(at: 20, activity: holding)
     #expect(timer.pauseReason == .appInFront("Factorio"))
-    // The game leaves the front while the call goes on, which holds the break in turn, so no grace period starts yet.
+    // The game leaves the front or exits full screen while the call goes on, so no grace period starts yet.
     #expect(timer.tick(at: 30, activity: .meeting) == nil)
     #expect(timer.pauseReason == .meeting)
     #expect(timer.remainingSeconds == 0)
@@ -2006,7 +2036,7 @@ func timeAwayAsLongAsAShortBreakStartsAFreshWorkInterval(length: TimeInterval, s
     #expect(timer.remainingSeconds == 60)
 }
 
-@Test(arguments: [ActivityState.meeting, .appInFront("Factorio")])
+@Test(arguments: [ActivityState.meeting, .appInFront("Factorio"), .fullScreen("Safari")])
 func aBreakHeldBeforeAShortAbsenceIsStillDueAfterIt(holding: ActivityState) {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 20, activity: holding)
@@ -2171,7 +2201,7 @@ func theEndOfWorkingHoursDuringAShortAbsenceStartsTheCountdownOver(ticksAtTheEnd
     #expect(timeUntilNextTick(of: timer, countdown: .always) == nil)
 }
 
-@Test(arguments: [ActivityState.meeting, .appInFront("Factorio")])
+@Test(arguments: [ActivityState.meeting, .appInFront("Factorio"), .fullScreen("Safari")])
 func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: ActivityState) {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 20, activity: holding)

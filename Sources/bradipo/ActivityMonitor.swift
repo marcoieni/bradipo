@@ -31,6 +31,7 @@ final class ActivityMonitor {
         position: .unspecified
     )
     private var observers: [(center: NotificationCenter, token: NSObjectProtocol)] = []
+    private let isInFullScreen: @MainActor (pid_t) -> Bool
     private let readMicrophone: @MainActor (Set<String>) -> MeetingCause?
     private var systemAsleep = false
     private var screensAsleep = CGDisplayIsAsleep(CGMainDisplayID()) != 0
@@ -39,9 +40,13 @@ final class ActivityMonitor {
     /// A screen saver that is already running at launch isn't detected.
     private var screenSaverRunning = false
 
-    /// - Parameter readMicrophone: Finds a meeting on the microphone, given the identifiers of the ignored apps.
+    /// - Parameters:
+    ///   - isInFullScreen: Whether a window of the given process fills a display.
+    ///   - readMicrophone: Finds a meeting on the microphone, given the identifiers of the ignored apps.
     init(workspace: NotificationCenter = NSWorkspace.shared.notificationCenter,
+         isInFullScreen: @escaping @MainActor (pid_t) -> Bool = ActivityMonitor.hasFullScreenWindow,
          readMicrophone: @escaping @MainActor (Set<String>) -> MeetingCause? = MicrophoneMonitor().meetingCause) {
+        self.isInFullScreen = isInFullScreen
         self.readMicrophone = readMicrophone
         observe(NSWorkspace.willSleepNotification, in: workspace) { $0.systemAsleep = true }
         observe(NSWorkspace.didWakeNotification, in: workspace) { $0.systemAsleep = false; $0.returned() }
@@ -88,16 +93,27 @@ final class ActivityMonitor {
         appInFrontObservation?.invalidate()
     }
 
-    /// Time away is checked every time, since it stops the countdown, and so is an app in front that holds breaks,
-    /// which comes before a meeting. Unless `readDevices` is set, the sample doesn't check whether the camera or
-    /// microphone is in use, and reports no meeting.
+    /// Time away and apps chosen to hold breaks are checked every time. Only `pollForHolds` checks the windows
+    /// and devices, as full screen and meetings can end without a notification.
     /// Without `includingCamera`, it leaves the camera out and doesn't set up the camera's session.
-    func sample(detectMeetings: Bool, includingCamera: Bool, readDevices: Bool) -> ActivityState {
+    func sample(detectMeetings: Bool, includingCamera: Bool, detectFullScreen: Bool, pollForHolds: Bool) -> ActivityState {
         // Setting up the camera session can take a second, which the first read would otherwise wait for.
         if detectMeetings && includingCamera { _ = cameras }
         meetingCause = nil
-        let state = activityWithoutMeetings
-        guard detectMeetings, readDevices, state == .active else { return state }
+        if systemAsleep || screensAsleep || sessionSwitches.isAway || screenLocked || screenSaverRunning {
+            return .unavailable
+        }
+        // A chosen app holds the break even after leaving full screen, so it takes precedence. An app that quit
+        // isn't in front, even before another app is activated (see `observeAppInFront`).
+        if let running = appInFront, !running.isTerminated {
+            if !appsHoldingBreaks.isEmpty, let app = NamedApp(running), appsHoldingBreaks.contains(app.id) {
+                return .appInFront(app.name)
+            }
+            if pollForHolds, detectFullScreen, let name = running.localizedName, isInFullScreen(running.processIdentifier) {
+                return .fullScreen(name)
+            }
+        }
+        guard detectMeetings, pollForHolds else { return .active }
         // The camera check is cheap once its session is set up, so let it skip the Core Audio reads behind the
         // microphone check.
         // There's no public way to learn which app uses the camera, so ignoring an app can't cover it.
@@ -109,17 +125,37 @@ final class ActivityMonitor {
         return meetingCause == nil ? .active : .meeting
     }
 
-    private var activityWithoutMeetings: ActivityState {
-        if systemAsleep || screensAsleep || sessionSwitches.isAway || screenLocked || screenSaverRunning {
-            return .unavailable
+    /// AppKit's system presentation options can omit full screen even for a native full-screen window.
+    /// Compare on-screen window bounds with display bounds, both in Core Graphics coordinates.
+    private static func hasFullScreenWindow(_ pid: pid_t) -> Bool {
+        // Keep the dictionaries as they are, so checking the owner doesn't bridge every key of every window.
+        guard let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements],
+                                                        kCGNullWindowID) as? [NSDictionary] else { return false }
+        let screens = NSScreen.screens.compactMap { screen in
+            screen.cgDirectDisplayID.map { (bounds: CGDisplayBounds($0), topInset: screen.safeAreaInsets.top) }
         }
-        // An app that quit isn't in front, even before another app is activated. Some quits go unreported, and the
-        // app in front is observed for them (see `observeAppInFront`).
-        if !appsHoldingBreaks.isEmpty, let running = appInFront, !running.isTerminated, let app = NamedApp(running),
-           appsHoldingBreaks.contains(app.id) {
-            return .appInFront(app.name)
+        return windows.contains { window in
+            guard let frame = visibleWindowBounds(window, for: pid) else { return false }
+            return screens.contains { fillsScreen(frame, bounds: $0.bounds, topInset: $0.topInset) }
         }
-        return .active
+    }
+
+    /// Games can put a full-screen window above the menu bar. Only exclude layers below ordinary windows.
+    static func visibleWindowBounds(_ window: NSDictionary, for pid: pid_t) -> CGRect? {
+        guard window[kCGWindowOwnerPID] as? pid_t == pid,
+              let layer = window[kCGWindowLayer] as? Int, layer >= NSWindow.Level.normal.rawValue,
+              let alpha = window[kCGWindowAlpha] as? Double, alpha > 0,
+              let bounds = window[kCGWindowBounds] as? NSDictionary else { return nil }
+        return CGRect(dictionaryRepresentation: bounds)
+    }
+
+    static func fillsScreen(_ window: CGRect, bounds: CGRect, topInset: CGFloat) -> Bool {
+        if window == bounds { return true }
+        // A full-screen window can begin just below the camera housing, with a one-point separator. It must
+        // still reach both sides and the bottom, unlike a window zoomed to leave room for the Dock.
+        let gap = window.minY - bounds.minY
+        return topInset > 0 && (topInset ... topInset + 1).contains(gap)
+            && window.minX == bounds.minX && window.width == bounds.width && window.maxY == bounds.maxY
     }
 
     /// Every open app that can be in front, with an entry for each copy that's running.

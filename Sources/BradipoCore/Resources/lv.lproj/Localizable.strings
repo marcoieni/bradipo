@@ -13,6 +13,7 @@
 "Mic in use" = "Mikrofons tiek lietots";
 "%@ is using the mic" = "%@ lieto mikrofonu";
 "%@ is in front" = "%@ ir priekšplānā";
+"%@ is in full screen" = "%@ ir pilnekrāna režīmā";
 "Outside working hours" = "Ārpus darba laika";
 "Outside working hours · Back at %@" = "Ārpus darba laika · atsākas plkst. %@";
 "Outside working hours · Back tomorrow at %@" = "Ārpus darba laika · atsākas rīt plkst. %@";
@@ -175,6 +176,8 @@
 "The work interval is shorter, so the grace period lasts at most %@." = "Darba posms ir īsāks, tāpēc nogaidīšanas laiks ilgst ne vairāk kā %@.";
 "Ignored apps" = "Ignorētās lietotnes";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Šīs lietotnes var izmantot mikrofonu, neaizkavējot pārtraukumus. Izņēmums neattiecas uz kameru.";
+"Defer breaks in full screen" = "Atlikt pārtraukumus pilnekrāna režīmā";
+"A break that comes due waits while the app in front fills a screen." = "Paredzētais pārtraukums nogaida, kamēr priekšplānā esošā lietotne aizņem visu ekrānu.";
 "Grace period after an app" = "Nogaidīšanas laiks pēc lietotnes";
 "Once an app in front stops holding a break, the break waits before it starts." = "Kad priekšplānā esoša lietotne vairs neaizkavē pārtraukumu, pārtraukums vēl nogaida, pirms sākas.";
 "Apps that hold breaks" = "Lietotnes, kas aizkavē pārtraukumus";
@@ -206,7 +209,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Saīsne kā ievadi saņem vārdnīcu: `event` ir `break-start` vai `break-end`, bet `break` ir `short` vai `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Ja sapulce nogaidīšanas laikā atkal aizkavē pārtraukumu, nogaidīšanas laiks sākas no jauna, kad sapulce beidzas. Ja pārtraukumu pēdējā aizkavēja priekšplānā esoša lietotne, tā vietā ir spēkā nogaidīšanas laiks pēc lietotnes.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Dažas lietotnes ieraksta, izmantojot koplietotu macOS pakalpojumu, piemēram, Safari izmanto `com.apple.WebKit.GPU`. Lai ignorētu šādu lietotni, ieslēdziet šeit šo pakalpojumu, kamēr lietotne izmanto mikrofonu. Tad tiek ignorētas visas lietotnes, kas ieraksta, izmantojot šo pakalpojumu.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Ja priekšplānā esoša lietotne nogaidīšanas laikā atkal aizkavē pārtraukumu, nogaidīšanas laiks sākas no jauna, kad lietotne vairs nav priekšplānā. Ja pārtraukumu pēdējā aizkavēja sapulce, piemēram, zvans, kas tobrīd vēl turpinās, tā vietā ir spēkā nogaidīšanas laiks pēc sapulces.";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Ja priekšplānā esoša lietotne nogaidīšanas laikā atkal aizkavē pārtraukumu, nogaidīšanas laiks sākas no jauna, kad lietotne pārstāj aizkavēt pārtraukumu. Ja pārtraukumu pēdējā aizkavēja sapulce, piemēram, zvans, kas tobrīd vēl turpinās, tā vietā ir spēkā nogaidīšanas laiks pēc sapulces.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Priekšplānā var būt tikai lietotne, kurai ir ikona joslā Dock. Lietotne bez ikonas, piemēram, izvēļņu joslas lietotne vai palaidējs Raycast, nekad neaizkavē pārtraukumus, pat ja to šeit pievienojat.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo nevar zināt, vai atpūtāties, tāpēc vēsture rāda tikai to, kā beidzās katrs pārtraukums: tas ilga visu paredzēto laiku, jūs to beidzāt vai atlikāt, vai arī tas beidzās jūsu prombūtnes dēļ, piemēram, kad bloķējāt ekrānu. Atlikts pārtraukums atgriežas kā atsevišķs pārtraukums. Ja nākamais ir garais pārtraukums, prombūtne var tikt ieskaitīta kā garais pārtraukums.";
 
@@ -322,6 +325,7 @@
 "Webcam" = "Tīmekļkamera";
 "Microphone only" = "Tikai mikrofons";
 "Wait" = "Gaidīt";
+"Fullscreen" = "Pilnekrāns";
 "Games" = "Spēles";
 "In front" = "Priekšplānā";
 "Icon" = "Ikona";

@@ -13,6 +13,7 @@
 "Mic in use" = "Mikrofon je v uporabi";
 "%@ is using the mic" = "%@ uporablja mikrofon";
 "%@ is in front" = "%@ je v ospredju";
+"%@ is in full screen" = "%@ je v celozaslonskem načinu";
 "Outside working hours" = "Zunaj delovnega časa";
 "Outside working hours · Back at %@" = "Zunaj delovnega časa · Nadaljevanje ob %@";
 "Outside working hours · Back tomorrow at %@" = "Zunaj delovnega časa · Nadaljevanje jutri ob %@";
@@ -175,6 +176,8 @@
 "The work interval is shorter, so the grace period lasts at most %@." = "Delovni interval je krajši, zato čakalni čas traja največ %@.";
 "Ignored apps" = "Prezrte aplikacije";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Prezrta aplikacija lahko uporablja mikrofon brez odloga odmorov. Izjema ne velja za kamero.";
+"Defer breaks in full screen" = "Preloži odmore v celozaslonskem načinu";
+"A break that comes due waits while the app in front fills a screen." = "Odmor počaka, dokler aplikacija v ospredju zaseda ves zaslon.";
 "Grace period after an app" = "Čakalni čas po aplikaciji";
 "Once an app in front stops holding a break, the break waits before it starts." = "Ko aplikacija v ospredju neha odlagati odmor, odmor pred začetkom počaka.";
 "Apps that hold breaks" = "Aplikacije, ki preložijo odmore";
@@ -206,7 +209,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Bližnjica kot vhod prejme slovar: `event` je `break-start` ali `break-end`, `break` pa `short` ali `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Če sestanek med čakalnim časom znova odloži odmor, čakalni čas začne znova, ko se sestanek konča. Če je odmor nazadnje odložila aplikacija v ospredju, namesto tega velja čakalni čas po aplikaciji.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Nekatere aplikacije snemajo prek skupne storitve sistema macOS, na primer Safari prek `com.apple.WebKit.GPU`. Če želite tako aplikacijo prezreti, tukaj vklopite to storitev, medtem ko aplikacija uporablja mikrofon. S tem so prezrte vse aplikacije, ki snemajo prek te storitve.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Če aplikacija v ospredju med čakalnim časom znova odloži odmor, čakalni čas začne znova, ko aplikacija ni več v ospredju. Če je odmor nazadnje odložil sestanek, na primer klic, ki takrat še poteka, namesto tega velja čakalni čas po sestanku.";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Če aplikacija v ospredju med čakalnim časom znova odloži odmor, čakalni čas začne znova, ko aplikacija preneha odlagati odmor. Če je odmor nazadnje odložil sestanek, na primer klic, ki takrat še poteka, namesto tega velja čakalni čas po sestanku.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "V ospredju je lahko samo aplikacija, ki ima ikono v Docku. Aplikacija brez nje, na primer aplikacija iz menijske vrstice ali zaganjalnik Raycast, odmorov nikoli ne preloži, tudi če jo dodate sem.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo ne more vedeti, ali ste si odpočili, zato zgodovina navaja le, kako se je posamezen odmor končal: trajal je do konca, končali ali preložili ste ga oziroma se je končal med vašo odsotnostjo, na primer, ko ste zaklenili zaslon. Preložen odmor se vrne kot samostojen odmor. Ko je naslednji dolgi odmor, se lahko odsotnost šteje kot dolgi odmor.";
 
@@ -322,6 +325,7 @@
 "Webcam" = "Spletna kamera";
 "Microphone only" = "Samo mikrofon";
 "Wait" = "Počakaj";
+"Fullscreen" = "Cel zaslon";
 "Games" = "Igre";
 "In front" = "V ospredju";
 "Icon" = "Ikona";

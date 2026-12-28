@@ -23,6 +23,7 @@
 "%@ is using the mic" = "%@ is using the mic";
 /* The name of an app that holds breaks while it's in front, such as a game. */
 "%@ is in front" = "%@ is in front";
+"%@ is in full screen" = "%@ is in full screen";
 "Outside working hours" = "Outside working hours";
 /* A time such as "9:00", later the same day. */
 "Outside working hours · Back at %@" = "Outside working hours · Back at %@";
@@ -228,6 +229,8 @@
 "The work interval is shorter, so the grace period lasts at most %@." = "The work interval is shorter, so the grace period lasts at most %@.";
 "Ignored apps" = "Ignored apps";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera.";
+"Defer breaks in full screen" = "Defer breaks in full screen";
+"A break that comes due waits while the app in front fills a screen." = "A break that comes due waits while the app in front fills a screen.";
 "Grace period after an app" = "Grace period after an app";
 "Once an app in front stops holding a break, the break waits before it starts." = "Once an app in front stops holding a break, the break waits before it starts.";
 "Apps that hold breaks" = "Apps that hold breaks";
@@ -275,7 +278,7 @@
 /* Ignored apps. */
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service.";
 /* Grace period after an app. */
-"If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead.";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead.";
 /* Apps that hold breaks. */
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here.";
 /* The last 7 days. */
@@ -444,6 +447,7 @@
 "Webcam" = "Webcam";
 "Microphone only" = "Microphone only";
 "Wait" = "Wait";
+"Fullscreen" = "Fullscreen";
 "Games" = "Games";
 "In front" = "In front";
 "Icon" = "Icon";

@@ -103,6 +103,15 @@ private extension DefaultsKey {
     #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
 }
 
+@MainActor @Test func fullScreenOnlyHoldsBreaksWhenTurnedOn() throws {
+    let (defaults, suite) = try registeredDefaults()
+    defer { defaults.removePersistentDomain(forName: suite) }
+    #expect(!defaults.bool(forKey: DefaultsKey.deferBreaksInFullScreen))
+    defaults.set(true, forKey: DefaultsKey.deferBreaksInFullScreen)
+    DefaultsKey.restoreSettings(in: defaults)
+    #expect(!defaults.bool(forKey: DefaultsKey.deferBreaksInFullScreen))
+}
+
 @MainActor @Test func theGracePeriodAfterAnAppIsOffUntilALengthIsChosen() throws {
     let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
@@ -411,6 +420,7 @@ private extension DefaultsKey {
     (DefaultsKey.breakEndShortcut, "8A1F3C52-6D0E-4B7A-9C21-5E4D3B2A1F06", true),
     (DefaultsKey.deferBreaksDuringMeetings, false, false),
     (DefaultsKey.cameraHoldsBreaks, false, false),
+    (DefaultsKey.deferBreaksInFullScreen, true, false),
     (DefaultsKey.appsHoldingBreaks, ["com.example.game": "Example Game"], false),
     (DefaultsKey.ignoredMeetingApps, ["com.example.call": "Example Call"], false),
     (DefaultsKey.breakStartSound, true, false),

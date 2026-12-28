@@ -13,6 +13,7 @@
 "Mic in use" = "Mikrofon in Verwendung";
 "%@ is using the mic" = "%@ verwendet das Mikrofon";
 "%@ is in front" = "%@ ist im Vordergrund";
+"%@ is in full screen" = "%@ ist im Vollbildmodus";
 "Outside working hours" = "Außerhalb der Arbeitszeit";
 "Outside working hours · Back at %@" = "Außerhalb der Arbeitszeit · Weiter um %@";
 "Outside working hours · Back tomorrow at %@" = "Außerhalb der Arbeitszeit · Morgen um %@ geht’s weiter";
@@ -175,6 +176,8 @@
 "The work interval is shorter, so the grace period lasts at most %@." = "Die Schonfrist dauert höchstens %@, da das Arbeitsintervall kürzer ist.";
 "Ignored apps" = "Ignorierte Apps";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ignorierte Apps können das Mikrofon verwenden, ohne Pausen zurückzustellen. Für die Kamera gilt diese Ausnahme nicht.";
+"Defer breaks in full screen" = "Pausen im Vollbildmodus zurückstellen";
+"A break that comes due waits while the app in front fills a screen." = "Eine fällige Pause wartet, solange die App im Vordergrund einen ganzen Bildschirm ausfüllt.";
 "Grace period after an app" = "Schonfrist nach einer App";
 "Once an app in front stops holding a break, the break waits before it starts." = "Sobald eine App im Vordergrund eine Pause nicht mehr zurückstellt, wartet die Pause noch, bevor sie beginnt.";
 "Apps that hold breaks" = "Apps, die Pausen zurückstellen";
@@ -206,7 +209,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Der Kurzbefehl erhält ein Wörterbuch als Eingabe: `event` ist `break-start` oder `break-end`, und `break` ist `short` oder `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Stellt eine Besprechung die Pause während der Schonfrist erneut zurück, beginnt die Schonfrist von vorn, sobald die Besprechung endet. Hat zuletzt eine App im Vordergrund die Pause zurückgestellt, gilt stattdessen die Schonfrist nach einer App.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Manche Apps nehmen über einen gemeinsam genutzten macOS-Dienst auf, etwa Safari über `com.apple.WebKit.GPU`. Um eine solche App zu ignorieren, schalte hier diesen Dienst ein, während die App das Mikrofon verwendet. Damit werden alle Apps ignoriert, die über den Dienst aufnehmen.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Stellt eine App im Vordergrund die Pause während der Schonfrist erneut zurück, beginnt die Schonfrist von vorn, sobald die App nicht mehr im Vordergrund ist. Hat zuletzt eine Besprechung die Pause zurückgestellt, etwa ein Anruf, der dann noch läuft, gilt stattdessen die Schonfrist nach einer Besprechung.";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Stellt eine App im Vordergrund die Pause während der Schonfrist erneut zurück, beginnt die Schonfrist von vorn, sobald die App die Pause nicht mehr zurückstellt. Hat zuletzt eine Besprechung die Pause zurückgestellt, etwa ein Anruf, der dann noch läuft, gilt stattdessen die Schonfrist nach einer Besprechung.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Nur eine App mit einem Symbol im Dock kann im Vordergrund sein. Eine App ohne Symbol im Dock, etwa eine Menüleisten-App oder der Launcher Raycast, stellt Pausen nie zurück, auch wenn du sie hier hinzufügst.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo kann nicht wissen, ob du dich ausgeruht hast. Deshalb zeigt der Verlauf nur, wie jede Pause endete: Sie lief vollständig ab, du hast sie beendet oder verschoben, oder sie endete durch Abwesenheit, etwa weil du den Bildschirm gesperrt hast. Eine verschobene Pause kommt als eigene Pause wieder. Steht als Nächstes die lange Pause an, kann Abwesenheit als lange Pause zählen.";
 
@@ -322,6 +325,7 @@
 "Webcam" = "Webcam";
 "Microphone only" = "Nur Mikrofon";
 "Wait" = "Warten";
+"Fullscreen" = "Vollbild";
 "Games" = "Spiele";
 "In front" = "Im Vordergrund";
 "Icon" = "Symbol";

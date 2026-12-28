@@ -13,6 +13,7 @@
 "Mic in use" = "Мікрофон використовується";
 "%@ is using the mic" = "%@ використовує мікрофон";
 "%@ is in front" = "%@ на передньому плані";
+"%@ is in full screen" = "%@ у повноекранному режимі";
 "Outside working hours" = "Поза робочим часом";
 "Outside working hours · Back at %@" = "Поза робочим часом · Повернення о %@";
 "Outside working hours · Back tomorrow at %@" = "Поза робочим часом · Повернення завтра о %@";
@@ -175,6 +176,8 @@
 "The work interval is shorter, so the grace period lasts at most %@." = "Інтервал роботи коротший, тому очікування триває не довше ніж %@.";
 "Ignored apps" = "Ігноровані програми";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Ці програми можуть використовувати мікрофон без відкладання перерв. Виняток не поширюється на камеру.";
+"Defer breaks in full screen" = "Відкладати перерви в повноекранному режимі";
+"A break that comes due waits while the app in front fills a screen." = "Коли настає час перерви, вона відкладається, поки програма на передньому плані займає весь екран.";
 "Grace period after an app" = "Очікування після програми";
 "Once an app in front stops holding a break, the break waits before it starts." = "Коли програма на передньому плані перестає відкладати перерву, перерва ще чекає, перш ніж почнеться.";
 "Apps that hold breaks" = "Програми, що відкладають перерви";
@@ -206,7 +209,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Швидка команда отримує на вході словник: `event` має значення `break-start` або `break-end`, а `break` — `short` або `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Якщо під час очікування зустріч знову відкладає перерву, очікування починається спочатку, коли зустріч закінчується. Якщо останньою перерву відклала програма на передньому плані, натомість діє очікування після програми.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Деякі програми записують звук через спільну службу macOS, як Safari через `com.apple.WebKit.GPU`. Щоб ігнорувати таку програму, увімкніть тут цю службу, поки програма використовує мікрофон. Тоді ігноруються всі програми, які записують через цю службу.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Якщо під час очікування програма на передньому плані знову відкладає перерву, очікування починається спочатку, коли програма вже не на передньому плані. Якщо останньою перерву відклала зустріч, наприклад дзвінок, який тоді ще триває, натомість діє очікування після зустрічі.";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Якщо під час очікування програма на передньому плані знову відкладає перерву, очікування починається спочатку, коли програма перестає відкладати перерву. Якщо останньою перерву відклала зустріч, наприклад дзвінок, який тоді ще триває, натомість діє очікування після зустрічі.";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "На передньому плані може бути лише програма з іконкою в Dock. Програма без іконки в Dock, як-от програма зі смуги меню чи лаунчер Raycast, ніколи не відкладає перерви, навіть якщо додати її сюди.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo не може знати, чи ви відпочили, тож в історії вказано лише, як закінчилася кожна перерва: вона тривала весь відведений час, ви завершили чи відклали її або вона закінчилася за вашої відсутності, наприклад, коли ви заблокували екран. Відкладена перерва повертається як окрема перерва. Якщо наступною є довга перерва, відсутність може зараховуватися як довга перерва.";
 
@@ -322,6 +325,7 @@
 "Webcam" = "Вебкамера";
 "Microphone only" = "Лише мікрофон";
 "Wait" = "Чекати";
+"Fullscreen" = "На весь екран";
 "Games" = "Ігри";
 "In front" = "На передньому плані";
 "Icon" = "Іконка";

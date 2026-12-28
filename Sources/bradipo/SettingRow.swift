@@ -84,6 +84,8 @@ struct SettingRow: View {
                         addedBundle: NamedApp.outermostAppBundlePath(of:),
                         readCandidates: MicrophoneMonitor.recordingApps)
             }
+        case .deferInFullScreen:
+            SavedToggle(setting: setting, key: DefaultsKey.deferBreaksInFullScreen, apply: host.apply)
         case .appGracePeriod:
             BreakDelayPicker(setting: setting, key: DefaultsKey.appGracePeriodSeconds, apply: host.apply)
         case .appsHoldingBreaks:

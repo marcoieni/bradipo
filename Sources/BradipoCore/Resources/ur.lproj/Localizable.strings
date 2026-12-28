@@ -13,6 +13,7 @@
 "Mic in use" = "مائیک زیر استعمال ہے";
 "%@ is using the mic" = "%@ مائیک استعمال کر رہی ہے";
 "%@ is in front" = "%@ سامنے ہے";
+"%@ is in full screen" = "%@ فل اسکرین میں ہے";
 "Outside working hours" = "اوقاتِ کار سے باہر";
 "Outside working hours · Back at %@" = "اوقاتِ کار سے باہر · %@ بجے دوبارہ آغاز";
 "Outside working hours · Back tomorrow at %@" = "اوقاتِ کار سے باہر · کل %@ بجے دوبارہ آغاز";
@@ -175,6 +176,8 @@
 "The work interval is shorter, so the grace period lasts at most %@." = "کام کا دورانیہ اس سے کم ہے، اس لیے مہلت زیادہ سے زیادہ %@ کی ہوتی ہے۔";
 "Ignored apps" = "نظر انداز کی گئی ایپس";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "یہ ایپس وقفہ روکے بغیر مائیکروفون استعمال کر سکتی ہیں۔ یہ رعایت کیمرے پر لاگو نہیں ہوتی۔";
+"Defer breaks in full screen" = "فل اسکرین میں وقفے ملتوی کریں";
+"A break that comes due waits while the app in front fills a screen." = "وقفے کا وقت آنے پر جب تک سامنے والی ایپ پوری اسکرین گھیرے رکھتی ہے، وقفہ ملتوی رہتا ہے۔";
 "Grace period after an app" = "ایپ کے بعد مہلت";
 "Once an app in front stops holding a break, the break waits before it starts." = "جب کوئی سامنے موجود ایپ وقفہ روکنا بند کر دے تو وقفہ شروع ہونے سے پہلے انتظار کرتا ہے۔";
 "Apps that hold breaks" = "وقفے روکنے والی ایپس";
@@ -206,7 +209,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "شارٹ کٹ کو اِن پٹ کے طور پر ایک ڈکشنری ملتی ہے: `event` کی قدر `break-start` یا `break-end` ہوتی ہے، اور `break` کی قدر `short` یا `long`۔";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "اگر مہلت کے دوران کوئی میٹنگ وقفہ دوبارہ روک دے تو میٹنگ ختم ہونے پر مہلت نئے سرے سے شروع ہوتی ہے۔ اگر وقفہ آخری بار کسی سامنے موجود ایپ نے روکا ہو تو اس کے بجائے ایپ کے بعد مہلت لاگو ہوتی ہے۔";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "کچھ ایپس macOS کی ایک مشترکہ سروس کے ذریعے ریکارڈ کرتی ہیں، جیسے Safari `com.apple.WebKit.GPU` کے ذریعے۔ ایسی ایپ کو نظر انداز کرنے کے لیے، جب ایپ مائیکروفون استعمال کر رہی ہو تو یہاں وہ سروس آن کریں۔ اس سے وہ تمام ایپس نظر انداز ہو جاتی ہیں جو اس سروس کے ذریعے ریکارڈ کرتی ہیں۔";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "اگر مہلت کے دوران کوئی سامنے موجود ایپ وقفہ دوبارہ روک دے تو جب وہ ایپ سامنے نہ رہے، مہلت نئے سرے سے شروع ہوتی ہے۔ اگر وقفہ آخری بار کسی میٹنگ نے روکا ہو، جیسے کوئی کال جو تب بھی جاری ہو، تو اس کے بجائے میٹنگ کے بعد مہلت لاگو ہوتی ہے۔";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "اگر مہلت کے دوران کوئی سامنے موجود ایپ وقفہ دوبارہ روک دے تو جب وہ ایپ وقفہ روکنا بند کر دے، مہلت نئے سرے سے شروع ہوتی ہے۔ اگر وقفہ آخری بار کسی میٹنگ نے روکا ہو، جیسے کوئی کال جو تب بھی جاری ہو، تو اس کے بجائے میٹنگ کے بعد مہلت لاگو ہوتی ہے۔";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "صرف وہی ایپ سامنے ہو سکتی ہے جس کا Dock میں آئیکن ہو۔ جس ایپ کا وہاں آئیکن نہیں، جیسے مینو بار کی ایپ یا Raycast لانچر، وہ کبھی وقفے نہیں روکتی، چاہے آپ اسے یہاں شامل کر دیں۔";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo یہ نہیں جان سکتا کہ آپ نے آرام کیا یا نہیں، اس لیے ہسٹری صرف یہ بتاتی ہے کہ ہر وقفہ کیسے ختم ہوا: وہ اپنی پوری مدت تک چلا، آپ نے اسے ختم یا ملتوی کیا، یا Mac سے دور رہنے کی وجہ سے، جیسے اسکرین لاک کرنے پر، ختم ہوا۔ ملتوی کیا گیا وقفہ الگ وقفے کے طور پر واپس آتا ہے۔ جب اگلا وقفہ طویل ہو تو Mac سے دوری طویل وقفہ شمار ہو سکتی ہے۔";
 
@@ -322,6 +325,7 @@
 "Webcam" = "ویب کیم";
 "Microphone only" = "صرف مائیکروفون";
 "Wait" = "انتظار";
+"Fullscreen" = "پوری اسکرین";
 "Games" = "گیمز";
 "In front" = "سامنے";
 "Icon" = "آئیکن";

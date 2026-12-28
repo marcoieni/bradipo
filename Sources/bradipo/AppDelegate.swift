@@ -80,10 +80,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let keysSavedBeforeLaunch: [String]
     private var deferBreaksDuringMeetings: Bool { defaults.bool(forKey: DefaultsKey.deferBreaksDuringMeetings) }
     private var cameraHoldsBreaks: Bool { defaults.bool(forKey: DefaultsKey.cameraHoldsBreaks) }
-    /// Every sample goes through here, so that each one follows both meeting settings.
-    private func sampleActivity(readDevices: Bool) -> ActivityState {
+    /// Every sample follows the meeting and full-screen settings, including one for a break started by hand.
+    private func sampleActivity(pollForHolds: Bool) -> ActivityState {
         activity.sample(detectMeetings: deferBreaksDuringMeetings, includingCamera: cameraHoldsBreaks,
-                        readDevices: readDevices)
+                        detectFullScreen: defaults.bool(forKey: DefaultsKey.deferBreaksInFullScreen),
+                        pollForHolds: pollForHolds)
     }
     /// Without the sloth's image the countdown always shows, as an empty status item would leave no way to the menu.
     private var menuBarCountdown: MenuBarCountdown {
@@ -224,7 +225,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             }
         }
         // The tick follows a restart, so it can't start a break.
-        let state = sampleActivity(readDevices: false)
+        let state = sampleActivity(pollForHolds: false)
         let start = now
         let date = Date()
         clock.restart(at: start)
@@ -422,9 +423,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
-        // The tick reads the camera and microphone because `isOpeningOrTrackingMenu` is set, unless time away or an
-        // app in front settles the sample first. While the menu is closed, ticks leave them unread unless a break is
-        // due or waits out its grace period, and an unread call could leave a break action enabled.
+        // Opening the menu checks for meetings and full screen even before a break is due, as either keeps a break
+        // from starting by hand.
         tick()
     }
 
@@ -483,13 +483,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         overlay.refreshBannerCursor()
     }
 
-    /// Reads the camera and microphone only if the tick could start a break, or the break waits out the grace period
-    /// after a hold, which a call would hold again, or the menu is open, since a call turns its break actions off.
-    /// Other ticks leave them unread: a meeting only holds a break that's due, and changes nothing during a break. An
-    /// ignored app can keep the microphone running all day, and a read then scans every audio process, about 5 ms,
-    /// unless the camera holds breaks and is on, or the meeting that a read last found goes on.
+    /// Reads windows, camera and microphone only if a break is due, including during the grace period, or the menu
+    /// is open. Other ticks need neither a list of windows nor a scan of every audio process, which an ignored
+    /// app that keeps the microphone running all day can cost on each read.
     @objc private func tick() {
-        // Use one timestamp, so the tick that starts a break is the one whose sample read the camera and microphone.
+        // Use one timestamp, so the tick that starts a break is the one whose sample checked what could hold it.
         let time = now
         // The clock for time away is read once too, so the trial tick stays an exact copy of the tick.
         let continuousTime = self.continuousTime
@@ -501,7 +499,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let hours = workingHours
         let within = hours?.contains(date, in: calendar) ?? true
         let isBreakDue = clock.isBreakDue(at: time, withinWorkingHours: within, continuousTime: continuousTime)
-        let state = sampleActivity(readDevices: isBreakDue || isOpeningOrTrackingMenu)
+        let state = sampleActivity(pollForHolds: isBreakDue || isOpeningOrTrackingMenu)
         // The break that the tick starts or finishes. Once a break finishes, `breakKind` is the next one. The tick that
         // ends time away can start a new cycle, but then it never starts or finishes a break.
         let kind = clock.breakKind
@@ -738,7 +736,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let hours = workingHours
         let old = clock
         clock.startBreak(long ? .long : nil, at: time,
-                         activity: sampleActivity(readDevices: true),
+                         activity: sampleActivity(pollForHolds: true),
                          withinWorkingHours: hours?.contains(date, in: calendar) ?? true, continuousTime: continuousTime)
         render(at: date, workingHours: hours)
         // After the render, which picks the break's phrase.

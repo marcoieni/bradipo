@@ -13,6 +13,7 @@
 "Mic in use" = "กำลังใช้งานไมโครโฟน";
 "%@ is using the mic" = "%@ กำลังใช้ไมโครโฟน";
 "%@ is in front" = "%@ อยู่เบื้องหน้า";
+"%@ is in full screen" = "%@ แสดงผลเต็มหน้าจอ";
 "Outside working hours" = "นอกเวลาทำงาน";
 "Outside working hours · Back at %@" = "นอกเวลาทำงาน · กลับมาเวลา %@";
 "Outside working hours · Back tomorrow at %@" = "นอกเวลาทำงาน · กลับมาพรุ่งนี้เวลา %@";
@@ -175,6 +176,8 @@
 "The work interval is shorter, so the grace period lasts at most %@." = "ช่วงทำงานสั้นกว่า ช่วงผ่อนผันจึงนานได้ไม่เกิน %@";
 "Ignored apps" = "แอปที่ยกเว้น";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "แอปที่ยกเว้นสามารถใช้ไมโครโฟนได้โดยไม่เลื่อนการพัก ข้อยกเว้นนี้ไม่ครอบคลุมกล้อง";
+"Defer breaks in full screen" = "เลื่อนการพักเมื่อใช้โหมดเต็มหน้าจอ";
+"A break that comes due waits while the app in front fills a screen." = "เมื่อถึงเวลาพัก ระบบจะรอขณะที่แอปเบื้องหน้าแสดงผลเต็มหน้าจอ";
 "Grace period after an app" = "ช่วงผ่อนผันหลังแอป";
 "Once an app in front stops holding a break, the break waits before it starts." = "เมื่อแอปที่อยู่เบื้องหน้าเลิกเลื่อนการพัก การพักจะรอก่อนเริ่ม";
 "Apps that hold breaks" = "แอปที่ทำให้เลื่อนการพัก";
@@ -206,7 +209,7 @@
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "คำสั่งลัดจะได้รับพจนานุกรมเป็นอินพุต: `event` มีค่าเป็น `break-start` หรือ `break-end` และ `break` มีค่าเป็น `short` หรือ `long`";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "หากการประชุมเลื่อนการพักอีกครั้งระหว่างช่วงผ่อนผัน ช่วงผ่อนผันจะเริ่มใหม่เมื่อการประชุมสิ้นสุด หากสิ่งสุดท้ายที่เลื่อนการพักคือแอปที่อยู่เบื้องหน้า จะใช้ช่วงผ่อนผันหลังแอปแทน";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "แอปบางตัวบันทึกเสียงผ่านบริการที่ใช้ร่วมกันของ macOS เช่น Safari ที่บันทึกผ่าน `com.apple.WebKit.GPU` หากต้องการยกเว้นแอปลักษณะนี้ ให้เปิดบริการนั้นที่นี่ขณะที่แอปกำลังใช้ไมโครโฟน การทำเช่นนี้จะยกเว้นแอปทุกตัวที่บันทึกเสียงผ่านบริการนั้น";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "หากแอปที่อยู่เบื้องหน้าเลื่อนการพักอีกครั้งระหว่างช่วงผ่อนผัน ช่วงผ่อนผันจะเริ่มใหม่เมื่อแอปนั้นไม่ได้อยู่เบื้องหน้าแล้ว หากสิ่งสุดท้ายที่เลื่อนการพักคือการประชุม เช่น สายที่ยังคุยอยู่ในตอนนั้น จะใช้ช่วงผ่อนผันหลังการประชุมแทน";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "หากแอปที่อยู่เบื้องหน้าเลื่อนการพักอีกครั้งระหว่างช่วงผ่อนผัน ช่วงผ่อนผันจะเริ่มใหม่เมื่อแอปนั้นหยุดเลื่อนการพัก หากสิ่งสุดท้ายที่เลื่อนการพักคือการประชุม เช่น สายที่ยังคุยอยู่ในตอนนั้น จะใช้ช่วงผ่อนผันหลังการประชุมแทน";
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "เฉพาะแอปที่มีไอคอนใน Dock เท่านั้นที่อยู่เบื้องหน้าได้ แอปที่ไม่มีไอคอนใน Dock เช่น แอปในแถบเมนูหรือตัวเปิดแอป Raycast จะไม่ทำให้เลื่อนการพัก แม้คุณจะเพิ่มไว้ที่นี่";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo ไม่สามารถรู้ได้ว่าคุณได้พักผ่อนหรือไม่ ประวัติจึงบอกเพียงว่าการพักแต่ละครั้งจบลงอย่างไร ได้แก่ ครบเวลา คุณจบหรือเลื่อนเอง หรือจบลงระหว่างที่คุณไม่อยู่ เช่น เมื่อล็อคหน้าจอ การพักที่เลื่อนไว้จะกลับมาเป็นการพักอีกครั้งแยกต่างหาก เมื่อการพักครั้งถัดไปเป็นการพักยาว ช่วงเวลาที่คุณไม่อยู่อาจนับเป็นการพักยาวได้";
 
@@ -322,6 +325,7 @@
 "Webcam" = "เว็บแคม";
 "Microphone only" = "เฉพาะไมโครโฟน";
 "Wait" = "รอ";
+"Fullscreen" = "เต็มจอ";
 "Games" = "เกม";
 "In front" = "เบื้องหน้า";
 "Icon" = "ไอคอน";

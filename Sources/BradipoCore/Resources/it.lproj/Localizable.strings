@@ -22,6 +22,7 @@
 "%@ is using the mic" = "%@ sta usando il microfono";
 /* The name of an app that holds breaks while it's in front, such as a game. */
 "%@ is in front" = "%@ è in primo piano";
+"%@ is in full screen" = "%@ è a tutto schermo";
 "Outside working hours" = "Fuori dall’orario di lavoro";
 /* A time such as "9:00", later the same day. */
 "Outside working hours · Back at %@" = "Fuori dall’orario di lavoro · Si riprende alle ore %@";
@@ -223,6 +224,8 @@
 "The work interval is shorter, so the grace period lasts at most %@." = "L’intervallo di lavoro è più breve, quindi il periodo di tolleranza dura al massimo %@.";
 "Ignored apps" = "App ignorate";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Un’app ignorata può usare il microfono senza rimandare le pause. Ignorarla non vale per la fotocamera.";
+"Defer breaks in full screen" = "Rimanda le pause a tutto schermo";
+"A break that comes due waits while the app in front fills a screen." = "Una pausa in arrivo attende finché l’app in primo piano occupa tutto lo schermo.";
 "Grace period after an app" = "Periodo di tolleranza dopo un’app";
 "Once an app in front stops holding a break, the break waits before it starts." = "Quando un’app in primo piano smette di rimandare una pausa, la pausa attende prima di iniziare.";
 "Apps that hold breaks" = "App che rimandano le pause";
@@ -268,7 +271,7 @@
 /* Ignored apps. */
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Alcune app registrano tramite un servizio condiviso di macOS, come fa Safari con `com.apple.WebKit.GPU`. Per ignorarne una, attiva qui quel servizio mentre l’app usa il microfono. Così vengono ignorate tutte le app che registrano tramite il servizio.";
 /* Grace period after an app. */
-"If an app in front holds the break again during the grace period, the grace period starts over once the app is no longer in front. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Se un’app in primo piano rimanda di nuovo la pausa durante il periodo di tolleranza, il periodo di tolleranza riparte quando l’app non è più in primo piano. Se l’ultima a rimandare la pausa è una riunione, come una chiamata ancora in corso a quel punto, vale invece il periodo di tolleranza dopo una riunione.";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Se un’app in primo piano rimanda di nuovo la pausa durante il periodo di tolleranza, il periodo di tolleranza riparte quando l’app smette di rimandarla. Se l’ultima a rimandare la pausa è una riunione, come una chiamata ancora in corso a quel punto, vale invece il periodo di tolleranza dopo una riunione.";
 /* Apps that hold breaks. */
 "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Solo un’app con un’icona nel Dock può essere in primo piano. Un’app che non ce l’ha, come un’app della barra dei menu o il launcher Raycast, non rimanda mai le pause, anche se la aggiungi qui.";
 /* The last 7 days. */
@@ -432,6 +435,7 @@
 "Webcam" = "Webcam";
 "Microphone only" = "Solo microfono";
 "Wait" = "Attendi";
+"Fullscreen" = "Schermo intero";
 "Games" = "Giochi";
 "In front" = "In primo piano";
 "Icon" = "Icona";
