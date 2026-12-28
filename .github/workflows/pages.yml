@@ -8,27 +8,44 @@ on:
       - .github/workflows/pages.yml
   workflow_dispatch:
 
+concurrency: pages-${{ github.ref }}
+
 jobs:
-  deploy:
-    name: Deploy to GitHub Pages
+  upload:
+    name: Upload website
     # Manual runs can target any branch or tag.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    concurrency: pages
+    timeout-minutes: 5
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    # A full re-run needs a fresh name. Retrying only deploy reuses this upload.
+    env:
+      ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+    outputs:
+      artifact_name: ${{ env.ARTIFACT_NAME }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
+          name: ${{ env.ARTIFACT_NAME }}
           path: website
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: upload
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: ${{ needs.upload.outputs.artifact_name }}
