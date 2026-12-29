@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150">
+<!-- A sailing boat, and its reflection for where the water is still. -->
+<path fill="#ffcf33" d="M54 20C46 46 32 70 14 86H54Z"/>
+<path fill="#f0563d" d="M61 8C90 34 104 60 108 86H61Z"/>
+<path fill="#8a5a3c" d="M56 4h3v90h-3z"/>
+<path fill="#fff3da" d="M11 96H111C107 109 99 116 86 116H36C23 116 15 109 11 96Z"/>
+<path fill="#c23f2b" d="M8 91H114L111 98H11Z"/>
+<path fill="#fff" opacity=".5" d="M22 124q38-5 76 0q-38 5-76 0ZM34 133q24-4 48 0q-24 4-48 0ZM52 141q19-3 38 0q-19 3-38 0ZM46 148q9-2 18 0q-9 2-18 0Z"/>
+</svg>

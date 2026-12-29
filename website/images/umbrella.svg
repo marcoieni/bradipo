@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -10 340 310">
+<!-- A beach umbrella that leans away from the sun. -->
+<g transform="rotate(8 160 300)">
+  <path fill="#fff3da" d="M156 84h8v216h-8z"/>
+  <path fill="#c23f2b" d="M10 100C60 78 260 78 310 100Q160 134 10 100Z"/>
+  <path fill="#f0563d" d="M10 100C22-16 298-16 310 100Q280 118 250 100Q220 118 190 100Q160 118 130 100Q100 118 70 100Q40 118 10 100Z"/>
+  <path fill="#fff3da" d="M160 13C104 18 72 58 70 100Q100 118 130 100C132 60 142 30 160 13ZM160 13C216 18 248 58 250 100Q220 118 190 100C188 60 178 30 160 13Z"/>
+  <path fill="#14294d" opacity=".13" d="M160 13C232 13 304 42 310 100Q280 118 250 100C248 58 216 18 160 13Z"/>
+  <circle cx="160" cy="11" r="6" fill="#fff3da"/>
+</g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 160" preserveAspectRatio="none" fill="#6fb6ff" fill-opacity=".09">
+<!-- Three long waves, to lie on any color of the sea. -->
+<path d="M0 40C180 4 380 10 600 36S1000 60 1200 18V160H0Z"/>
+<path d="M0 72C260 100 420 62 640 66S1020 108 1200 78V160H0Z"/>
+<path d="M0 122C200 100 460 104 700 124S1040 126 1200 106V160H0Z"/>
+</svg>
