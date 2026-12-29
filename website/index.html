@@ -42,6 +42,44 @@
     </button>
 
     <section class="hero">
+      <!-- What's behind the window. The sky, its sun and the sea are in style.css. -->
+      <div class="riviera" aria-hidden="true">
+        <img class="boat" src="images/boat.svg" alt="">
+        <svg class="town" viewBox="0 0 380 250">
+          <defs>
+            <pattern id="windows" x="8" y="24" width="44" height="60" patternUnits="userSpaceOnUse">
+              <path class="shutters" d="M3 6h16v15H3zM25 6h16v15H25zM3 36h16v15H3zM25 36h16v15H25z"/>
+              <path class="lit" d="M7 6h8v15H7zM29 36h8v15H29zM7 36h8v15H7z"/>
+              <path class="unlit" d="M29 6h8v15H29z"/>
+            </pattern>
+            <g id="house">
+              <path fill="currentColor" d="M4 18h52v180H4z"/>
+              <path class="shade" d="M44 18h12v180H44z"/>
+              <path fill="url(#windows)" d="M8 24h44v174H8z"/>
+              <path class="roof" d="M0 20L9 4H51L60 20Z"/>
+            </g>
+            <path id="cypress" d="M0 0C9 20 13 52 8 84H-8C-13 52-9 20 0 0Z"/>
+          </defs>
+          <use class="ocher" href="#house" x="292" y="30"/>
+          <path class="cream" fill="currentColor" d="M188 96h26v120h-26z"/>
+          <path class="shade" d="M206 96h8v120h-8z"/>
+          <path class="unlit" d="M196 122v-10a5 5 0 0 1 10 0v10z"/>
+          <path class="roof" d="M184 98l17-26 17 26z"/>
+          <use class="coral" href="#house" x="340" y="78"/>
+          <use class="cream" href="#house" x="248" y="98"/>
+          <g class="trees"><use href="#cypress" x="324" y="138"/><use href="#cypress" x="232" y="142"/><use href="#cypress" x="168" y="146"/></g>
+          <path class="hill" d="M0 250C44 246 70 238 104 224S180 204 240 210S330 214 380 200V250Z"/>
+          <path class="rocks" d="M58 250l16-7 22 2 12 5zM128 250l20-11 30 3 16 8zM236 250l18-9 34 1 22 8zM330 250l14-8 36-2v10z"/>
+        </svg>
+        <svg class="beach" viewBox="0 0 1440 144" preserveAspectRatio="none">
+          <path class="foam" d="M0 86C180 60 330 84 520 74S860 50 1080 58S1330 42 1440 14V144H0Z"/>
+          <path class="wet" d="M0 98C180 72 330 95 520 86S860 64 1080 72S1330 56 1440 30V144H0Z"/>
+          <path class="sand" d="M0 110C200 86 340 104 540 97S880 76 1090 84S1340 70 1440 46V144H0Z"/>
+          <path class="page" d="M0 132C240 122 420 128 700 134S1120 142 1440 132V145H0Z"/>
+        </svg>
+        <img class="umbrella" src="images/umbrella.svg" alt="">
+        <img class="sunbed" src="images/sunbed.svg" alt="">
+      </div>
       <div class="note">
         <div class="note-bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <h1><span id="title" role="textbox" aria-label="Title" contenteditable="plaintext-only" spellcheck="false">Break reminders that never cover your work</span></h1>
@@ -64,11 +102,6 @@ Start a break from there, then write something here. Your clicks and typing stil
       <!-- The window's caption says what works only in the app. -->
       <div class="tour-window">
         <div class="stage">
-          <svg class="dunes" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 640c220-70 420-60 640 10s520 30 960-120v470H0z"/>
-            <path d="M0 760c300-90 520-20 800 10s520-60 800-90v320H0z"/>
-            <path d="M0 880c260-50 560-60 860-20s480 20 740-20v160H0z"/>
-          </svg>
           <div data-bradipo="settings"><p>The settings window needs JavaScript.</p></div>
         </div>
         <div class="fine" data-bradipo="settings-note"></div>
@@ -380,6 +413,11 @@ Start a break from there, then write something here. Your clicks and typing stil
   </main>
 
   <footer class="foot">
+    <div class="waves" aria-hidden="true">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="far" d="M0 40C200 12 420 16 700 36S1180 50 1440 16V90H0Z"/></svg>
+      <img src="images/boat.svg" alt=""><img src="images/boat.svg" alt="">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="near" d="M0 58C260 80 480 48 760 48S1200 64 1440 44V90H0Z"/></svg>
+    </div>
     <p><span class="bradipo-sloth"></span> bradipo is Italian for sloth.</p>
     <nav aria-label="Project">
       <a href="https://github.com/marcoieni/bradipo">Source code</a>
