@@ -50,6 +50,7 @@ main a, .foot a, .bradipo-note button { color: inherit; text-decoration-color: c
 .fine { color: var(--ink-2); font-size: .9375rem; }
 code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .9em; }
 .whole { white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .finger { display: none; }
 @media (pointer: coarse) { .mouse { display: none; } .finger { display: inline; } }
 /* Without JavaScript, there's no bradipo to click on, and these do nothing. The stage has only a line of text. */
@@ -249,7 +250,7 @@ main, .foot { position: relative; isolation: isolate; }
 /* A shade on the side where there's more, which the first layer covers once the table is scrolled to its end. */
 .comparison {
   /* What gets the focus isn't under the columns that stay in place. */
-  overflow-x: auto; scroll-padding-inline: 175px 14px;
+  position: relative; overflow-x: auto; scroll-padding-inline: 175px 14px;
   background:
     linear-gradient(to left, var(--page) 50%, transparent) right / 56px 100% no-repeat local,
     linear-gradient(to left, color-mix(in srgb, var(--ink) 20%, transparent), transparent) right / 22px 100% no-repeat;

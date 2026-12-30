@@ -168,8 +168,7 @@ Start a break, then try typing here.</textarea>
     <section class="compare" id="compare">
       <div class="compare-intro">
         <h2>How it compares</h2>
-        <p>bradipo does less than most. It has no full-screen or strict breaks and doesn't warn you before one. It only runs on
-          macOS 26 or later, and Apple hasn't notarized it. If you need any of that, one of the others will suit you better.</p>
+        <p>bradipo has no full-screen breaks, strict mode or advance warnings. It requires macOS&nbsp;26+ on Apple silicon and isn't notarized by Apple.</p>
       </div>
       <div class="comparison" role="region" tabindex="0" aria-label="Comparison with other break reminders">
         <table>
@@ -188,48 +187,48 @@ Start a break, then try typing here.</textarea>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Free and open source <small>With its stars on GitHub</small></th>
-              <td class="yes">Yes <small>2 stars</small></td>
-              <td class="yes">Yes <small>6,704 stars</small></td>
-              <td class="yes">Yes <small>1,620 stars</small></td>
-              <td class="some">Source available <small>265 stars. Free, but commercial use needs permission and some features need a purchase.</small></td>
-              <td class="yes">Yes <small>111 stars</small></td>
-              <td class="yes">Yes <small>35 stars</small></td>
-              <td class="no">No <small>Closed source. Free, but some features need a purchase.</small></td>
-              <td class="no">No <small>Closed source. Paid, up front or after a trial.</small></td>
+              <th scope="row">Free and open source <small>GitHub stars</small></th>
+              <td class="yes whole"><span class="sr-only">Yes, </span>2 stars</td>
+              <td class="yes whole"><span class="sr-only">Yes, </span>6,704 stars</td>
+              <td class="yes whole"><span class="sr-only">Yes, </span>1,620 stars</td>
+              <td class="some">Source available <small>265 stars. Free with paid extras. Commercial use needs permission.</small></td>
+              <td class="yes whole"><span class="sr-only">Yes, </span>111 stars</td>
+              <td class="yes whole"><span class="sr-only">Yes, </span>35 stars</td>
+              <td class="no">No <small>Closed source. Free with paid extras.</small></td>
+              <td class="no">No <small>Closed source. Paid, with an optional trial.</small></td>
             </tr>
             <tr>
               <th scope="row">Download</th>
-              <td>2.6&nbsp;MB <small>DMG</small></td>
-              <td>185&nbsp;MB <small>DMG</small></td>
-              <td>209&nbsp;MB <small>DMG</small></td>
-              <td>15&nbsp;MB <small>DMG</small></td>
-              <td>12&nbsp;MB <small>DMG</small></td>
-              <td>1.6&nbsp;MB <small>DMG</small></td>
-              <td>12&nbsp;MB <small>zip</small></td>
-              <td>56&nbsp;MB <small>DMG</small></td>
+              <td>2.6&nbsp;MB</td>
+              <td>185&nbsp;MB</td>
+              <td>209&nbsp;MB</td>
+              <td>15&nbsp;MB</td>
+              <td>12&nbsp;MB</td>
+              <td>1.6&nbsp;MB</td>
+              <td>12&nbsp;MB</td>
+              <td>56&nbsp;MB</td>
             </tr>
             <tr>
-              <th scope="row">RAM <small>After five minutes, unlocked and idle</small></th>
+              <th scope="row">RAM at idle</th>
               <td>16.8&nbsp;MB</td>
               <td>103.4&nbsp;MB</td>
               <td>107.8&nbsp;MB</td>
               <td>189.2&nbsp;MB</td>
               <td>37.8&nbsp;MB</td>
               <td>20.9&nbsp;MB</td>
-              <td>52.2&nbsp;MB <small>Its settings window stayed open</small></td>
-              <td>Not measured <small>Its trial had expired, so its timer couldn't be verified.</small></td>
+              <td>52.2&nbsp;MB <small>Settings open</small></td>
+              <td>Not measured</td>
             </tr>
             <tr>
-              <th scope="row">CPU <small>Average, as a share of one core</small></th>
+              <th scope="row">CPU at idle <small>Average share of one core</small></th>
               <td>&lt;0.01&nbsp;%</td>
               <td>0.42&nbsp;%</td>
               <td>0.37&nbsp;%</td>
               <td>0.17&nbsp;%</td>
               <td>1.60&nbsp;%</td>
               <td>2.19&nbsp;%</td>
-              <td>3.21&nbsp;% <small>Its settings window stayed open</small></td>
-              <td>Not measured <small>Its trial had expired, so its timer couldn't be verified.</small></td>
+              <td>3.21&nbsp;% <small>Settings open</small></td>
+              <td>Not measured</td>
             </tr>
             <tr>
               <th scope="row">Platforms</th>
@@ -254,7 +253,7 @@ Start a break, then try typing here.</textarea>
               <td>8</td>
             </tr>
             <tr>
-              <th scope="row">Notarized by Apple <small>Without it, macOS warns before it opens a downloaded app</small></th>
+              <th scope="row">Apple notarization <small>Without it, macOS may warn at launch</small></th>
               <td class="no">No</td>
               <td class="no">No</td>
               <td class="yes">Yes</td>
@@ -267,51 +266,51 @@ Start a break, then try typing here.</textarea>
           </tbody>
           <tbody>
             <tr>
-              <th scope="row">Breaks let you keep typing and clicking <small>Partial: the break covers most of the screen or lets you keep working only at first</small></th>
+              <th scope="row">Type and click during breaks <small>Partial means limited time or screen space</small></th>
               <td class="yes">Yes</td>
               <td class="some">Partial</td>
-              <td class="some">Option</td>
+              <td class="some">Optional</td>
               <td class="no">No</td>
               <td class="some">Partial</td>
               <td class="no">No</td>
-              <td class="some">Option</td>
+              <td class="some">Optional</td>
               <td class="no">No</td>
             </tr>
             <tr>
-              <th scope="row">Waits while the mic or camera is in use</th>
+              <th scope="row">Waits during mic or camera use</th>
               <td class="yes">Yes</td>
               <td class="no">No</td>
               <td class="no">No</td>
               <td class="no">No</td>
-              <td class="some">Manual <small>You start a meeting mode yourself</small></td>
+              <td class="some">Manual <small>Meeting mode</small></td>
               <td class="yes">Yes</td>
-              <td class="some">Paid <small>Needs a purchase</small></td>
-              <td class="yes">Yes</td>
-            </tr>
-            <tr>
-              <th scope="row">Waits while apps you choose are open or in front</th>
-              <td class="yes">Yes <small>In front</small></td>
-              <td class="some">Partial <small>You edit its preferences file</small></td>
-              <td class="no">No</td>
-              <td class="no">No</td>
-              <td class="yes">Yes</td>
-              <td class="no">No</td>
-              <td class="yes">Yes</td>
+              <td class="some">Paid</td>
               <td class="yes">Yes</td>
             </tr>
             <tr>
-              <th scope="row">Add or remove minutes during a break</th>
+              <th scope="row">Waits while selected apps are open or in front</th>
+              <td class="yes">Yes <small>Only when in front</small></td>
+              <td class="some">Partial <small>Edit preferences file</small></td>
+              <td class="no">No</td>
+              <td class="no">No</td>
+              <td class="yes">Yes</td>
+              <td class="no">No</td>
+              <td class="yes">Yes</td>
+              <td class="yes">Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">Adjust time mid-break</th>
               <td class="yes">Yes</td>
               <td class="no">No</td>
               <td class="no">No</td>
               <td class="no">No</td>
-              <td class="some">Partial <small>Can restart a long break as a short one</small></td>
+              <td class="some">Partial <small>Restart a long break as a short one</small></td>
               <td class="no">No</td>
               <td class="no">No</td>
-              <td class="unknown">Unknown <small>Not enough information</small></td>
+              <td class="unknown">Unknown</td>
             </tr>
             <tr>
-              <th scope="row">Runs a script or shortcut when a break starts or ends</th>
+              <th scope="row">Scripts or shortcuts at break start or end</th>
               <td class="yes">Yes</td>
               <td class="no">No</td>
               <td class="no">No</td>
@@ -322,7 +321,7 @@ Start a break, then try typing here.</textarea>
               <td class="yes">Yes</td>
             </tr>
             <tr>
-              <th scope="row">Other apps can control it <small>With links, commands, AppleScript or Shortcuts</small></th>
+              <th scope="row">Control from other apps</th>
               <td class="yes">Yes</td>
               <td class="yes">Yes</td>
               <td class="no">No</td>
@@ -335,11 +334,14 @@ Start a break, then try typing here.</textarea>
           </tbody>
         </table>
       </div>
-      <p class="fine">Each app's latest stable release on 22 December 2026, one at a time on an idle, unlocked MacBook Pro (M1 Pro, 16&nbsp;GB) with
-        macOS 27.3.1. After a two-minute warm-up, CPU is the average of five minutes and RAM is what the app uses at their end. Each result is from a
-        single run, so small differences may be noise.<span class="mouse"> Point at an app's name to see its version.</span></p>
-      <p class="fine">An option is a setting you can turn on. Manual means that you start it yourself. A paid feature needs a purchase in an app that's
-        otherwise free.</p>
+      <p class="fine">Latest stable releases as of 22 December 2026. Each result is from one run, so small differences may be noise.
+        <span class="mouse">Hover over or focus an app name to see its version.</span></p>
+      <details>
+        <summary>How the apps were tested</summary>
+        <p>Each app ran alone on an idle, unlocked MacBook Pro (M1 Pro, 16&nbsp;GB, macOS 27.3.1). After a two-minute warm-up, CPU use was averaged
+          over five minutes and RAM was measured at the end.</p>
+        <p>LookAway's trial had expired, so we couldn't verify its timer or measure RAM and CPU use. Download sizes are for disk images except for Time Out (ZIP).</p>
+      </details>
     </section>
 
     <section class="install" id="install">
