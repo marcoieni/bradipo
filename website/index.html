@@ -347,12 +347,12 @@ Start a break from there, then write something here. Your clicks and typing stil
     <section class="install" id="install">
       <h2>Install</h2>
       <div class="install-ways">
-        <p>With Homebrew, on macOS 26 or later with Apple silicon:</p>
+        <p>Use Homebrew on macOS 26+ with Apple silicon.</p>
         <div class="command large">
           <code id="brew-again">brew install --cask marcoieni/tap/bradipo</code>
           <button type="button" data-copy="#brew-again" aria-label="Copy the install command"><span>Copy</span></button>
         </div>
-        <p class="fine">Once it's installed, click the sloth and turn on <strong>Launch at login</strong> in <strong>Settings &gt; General</strong> to have bradipo start whenever you log in.</p>
+        <p class="fine">After installing, click the sloth in your Mac's menu bar and turn on <strong>Settings &gt; General &gt; Launch at login</strong>.</p>
         <details name="install">
           <summary>Update or uninstall</summary>
           <p>To update, run <code>brew upgrade --cask marcoieni/tap/bradipo</code>.</p>
@@ -360,7 +360,7 @@ Start a break from there, then write something here. Your clicks and typing stil
         </details>
         <details name="install">
           <summary>Without Homebrew</summary>
-          <p>Paste this into Terminal:</p>
+          <p>Run this in Terminal.</p>
           <div class="command block">
             <pre id="script" tabindex="0">curl -fL https://github.com/marcoieni/bradipo/releases/latest/download/bradipo.tar.gz -o "$TMPDIR/bradipo.tar.gz" &amp;&amp;
   rm -rf "$TMPDIR/bradipo.app" &amp;&amp;
@@ -372,12 +372,12 @@ Start a break from there, then write something here. Your clicks and typing stil
   mv "$TMPDIR/bradipo.app" /Applications</pre>
             <button type="button" data-copy="#script" aria-label="Copy the command"><span>Copy</span></button>
           </div>
-          <p class="fine">Without permission to change <code>/Applications</code>, the command stops without a message and leaves any installed bradipo as it was. Ask an administrator to run it.</p>
-          <p class="fine">To update, choose <strong>Check for Updates…</strong> in <strong>Settings &gt; General</strong>, or quit bradipo and run the command again.</p>
+          <p class="fine">Without write access to <code>/Applications</code>, the command stops silently and leaves bradipo unchanged. Ask an administrator to run it.</p>
+          <p class="fine">To update, use <strong>Settings &gt; General &gt; Check for Updates…</strong> or quit bradipo and run the command again.</p>
         </details>
         <details name="install">
           <summary>Ask your agent</summary>
-          <p>Paste this into a coding agent, such as Claude Code or Codex, on the Mac where you want bradipo.</p>
+          <p>Paste this into a coding agent on your Mac.</p>
           <div class="command block">
             <pre id="agent" class="wraps">Install bradipo, a macOS menu-bar app, on this Mac.
 1. Check that this Mac has Apple silicon and macOS 26 or later. Stop if it doesn't.
@@ -391,8 +391,8 @@ Start a break from there, then write something here. Your clicks and typing stil
         </details>
         <details name="install">
           <summary>From the disk image</summary>
-          <p>Download <code>bradipo-&lt;version&gt;.dmg</code> from the <a href="https://github.com/marcoieni/bradipo/releases/latest">latest release</a>, open it, and drag bradipo into Applications.</p>
-          <p>Since bradipo isn't notarized by Apple, macOS blocks it when you download this way. To open it:</p>
+          <p>Open the <code>.dmg</code> from the <a href="https://github.com/marcoieni/bradipo/releases/latest">latest release</a> and drag bradipo into Applications.</p>
+          <p>Apple hasn't notarized bradipo, so macOS blocks it on first launch.</p>
           <ol>
             <li>Click <strong>Done</strong> in the warning (not <strong>Move to Trash</strong>).</li>
             <li>Open <strong>System Settings &gt; Privacy &amp; Security</strong>.</li>
