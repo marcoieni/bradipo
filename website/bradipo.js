@@ -1824,7 +1824,7 @@ const Bradipo = (() => {
           detail: "Also in recordings and screenshots. Some capture apps might show breaks anyway." }],
       ] },
     sounds: { title: "Sounds", icon: "sidebar-speaker.wave.2.fill", tint: "pink",
-      note: "On this page, the sounds are only similar to those of macOS.", boxes: [
+      note: "The demo imitates macOS sounds.", boxes: [
         [{ title: "Play a sound when a break starts", control: soundPicker("startSound"), detail: "Not when you start the break yourself.",
           words: "Play Sound When Breaks Start" },
           { title: "Play a sound when a break ends", control: soundPicker("endSound"), detail: "Only after a break that runs its full length.",
@@ -1838,7 +1838,7 @@ const Bradipo = (() => {
           { title: "Run a shortcut when a break ends", control: shortcutPicker("endShortcut"), detail: AT_END, info: SHORTCUT_INFO, words: SHORTCUT_WORDS }],
       ] },
     meetings: { title: "Meetings", icon: "sidebar-video.fill", tint: "teal",
-      note: "Only the app notices a call by itself, from the microphone and the camera, so here you can pretend to be on one.",
+      note: "Try a simulated call in the demo.",
       pretend: { what: call, start: () => "Join a Call", stop: () => "Hang Up" }, boxes: [
         [{ title: "Defer breaks during meetings", control: switchFor("deferMeetings"), words: "Microphone, Camera",
           detail: "A break that comes due waits while another app uses the microphone." },
@@ -1856,7 +1856,7 @@ const Bradipo = (() => {
           info: "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." }],
       ] },
     apps: { title: "Apps", icon: "sidebar-square.grid.2x2.fill", tint: "blue",
-      note: "Only the app sees which app is in front or in full screen, so here you can pretend to open one.",
+      note: "The demo simulates opening an app.",
       pretend: { what: frontApp, start: ({ name, isFullScreen }) => `Open ${name}${isFullScreen ? " in Full Screen" : ""}`, stop: ({ name }) => `Close ${name}` }, boxes: [
         [{ title: "Defer breaks in full screen", control: switchFor("deferFullScreen"), words: "Fullscreen",
           detail: "A break that comes due waits while the app in front fills a screen." },
