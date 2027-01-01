@@ -229,8 +229,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 MainActor.assumeIsolated { self?.tick() }
             }
         }
-        // The tick follows a restart, so it can't start a break.
-        let state = sampleActivity(pollForHolds: false)
+        // The tick follows a restart, so it can't start a break, but it can bring up a warning that's no shorter than
+        // the work interval.
+        let state = sampleActivity(pollForHolds: warning.isDue(fromStartOf: clock.workDuration))
         let start = now
         let date = Date()
         clock.restart(at: start)

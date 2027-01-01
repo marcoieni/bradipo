@@ -96,6 +96,15 @@ private let english = Locale(identifier: "en")
     #expect(halfAMinute.text(for: timer, in: english) == "Short break in 0:20")
 }
 
+@Test(arguments: [0, 19, 20, 21])
+func theLaunchChecksForHoldsIfItsFirstTickCouldBringUpTheWarning(lead: Int) {
+    let warning = BreakWarning(lead: lead)
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.restart(at: 3)
+    #expect(warning.isDue(fromStartOf: 20) == (lead >= 20))
+    #expect(warning.isDue(fromStartOf: 20) == warning.isDue(for: timer, at: 3))
+}
+
 @Test func theGracePeriodAfterAMeetingWarnsOfTheBreakItRunsDownTo() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, meetingGracePeriod: 10, now: 0)
     // The break waits at zero for the meeting, so there's nothing to count down.

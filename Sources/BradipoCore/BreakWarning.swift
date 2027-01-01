@@ -34,6 +34,12 @@ public struct BreakWarning: Equatable, Sendable {
         return isDue(for: trial)
     }
 
+    /// Whether the warning is due as soon as a work interval of `workDuration` starts. It's for the launch, which
+    /// samples the activity before it starts the countdown.
+    public func isDue(fromStartOf workDuration: TimeInterval) -> Bool {
+        lead > 0 && TimeInterval(lead) >= workDuration
+    }
+
     /// Whether the notice shows. A meeting or an app in front that would hold the break keeps it off the screen, as it
     /// would count down to a break that doesn't come then, in the middle of a call or a game.
     public func isShown(for timer: BreakTimer) -> Bool {
