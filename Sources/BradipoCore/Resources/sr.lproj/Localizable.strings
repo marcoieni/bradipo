@@ -38,6 +38,7 @@
 "Stop Short Break" = "Прекини кратку паузу";
 "Stop Long Break" = "Прекини дугу паузу";
 "Long break next" = "Следи дуга пауза";
+"Strict breaks can't be stopped" = "Строге паузе не могу да се прекину";
 "Snooze Short Break" = "Одложи кратку паузу";
 "Snooze Long Break" = "Одложи дугу паузу";
 "Restart Timer" = "Поново покрени тајмер";
@@ -70,6 +71,8 @@
 "End long break" = "Прекини дугу паузу";
 "Snooze for %@" = "Одложи за %@";
 "Snooze until working hours" = "Одложи до почетка радног времена";
+"Short break in %@" = "Кратка пауза за %@";
+"Long break in %@" = "Дуга пауза за %@";
 
 /* Lengths */
 
@@ -133,6 +136,10 @@
 "Turn off to take only short breaks." = "Искључите ако желите само кратке паузе.";
 "Long break length" = "Трајање дуге паузе";
 "Short breaks before a long break" = "Број кратких пауза пре дуге";
+"Warn before a break" = "Упозори пре паузе";
+"Shows a small notice on every display. Your clicks go through it." = "Приказује мало обавештење на сваком екрану. Кликови пролазе кроз њега.";
+"Strict breaks" = "Строге паузе";
+"You can't stop, snooze or shorten a break once it starts." = "Када пауза почне, не можете да је прекинете, одложите ни скратите.";
 "Snooze length" = "Трајање одлагања";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Одложена пауза се не рачуна у паузе пре дуге. После овог времена враћа се пауза исте врсте.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Радни интервал је краћи, па одлагање траје највише %@.";
@@ -205,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Ако је следећа дуга пауза, а одсутни сте од Mac-а бар оволико, одсуство се рачуна као дуга пауза и почиње нови циклус. Одсутни сте док је екран закључан, док је укључен чувар екрана, док је Mac или његов екран у стању спавања или док је Mac пребачен на другог корисника.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "У хитном случају закључајте екран: одсуство увек завршава паузу. Строге су и паузе које сами започнете. Ако ово промените током паузе, важи од следеће.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Датотека мора бити извршна, а скрипта мора почињати редом који наводи њен интерпретер, на пример `#!/bin/sh`. Добија две променљиве окружења: `BRADIPO_EVENT` је `break-start` или `break-end`, а `BRADIPO_BREAK` је `short` или `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Пречица као улаз добија речник: `event` је `break-start` или `break-end`, а `break` је `short` или `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Ако састанак поново задржи паузу током чекања, чекање почиње испочетка када се састанак заврши. Ако је паузу последња задржала апликација у првом плану, уместо тога важи чекање после апликације.";
@@ -284,6 +292,10 @@
 "Break duration" = "Дужина пауза";
 "Long break after" = "Дуга пауза после";
 "Long break frequency" = "Учесталост дугих пауза";
+"Advance warning" = "Претходно упозорење";
+"Notification" = "Обавештење";
+"Strict mode" = "Строги режим";
+"Skip" = "Прескочи";
 "Postpone" = "Одложи";
 "Delay" = "Одлагање";
 "Later" = "Касније";

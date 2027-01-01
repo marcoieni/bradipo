@@ -38,6 +38,7 @@
 "Stop Short Break" = "Încheie pauza scurtă";
 "Stop Long Break" = "Încheie pauza lungă";
 "Long break next" = "Urmează o pauză lungă";
+"Strict breaks can't be stopped" = "Pauzele stricte nu pot fi încheiate mai devreme";
 "Snooze Short Break" = "Amână pauza scurtă";
 "Snooze Long Break" = "Amână pauza lungă";
 "Restart Timer" = "Repornește cronometrul";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Pauze scurte înaintea unei pauze lungi";
 "Warn before a break" = "Avertizează înaintea unei pauze";
 "Shows a small notice on every display. Your clicks go through it." = "Afișează o mică notificare pe toate ecranele. Clicurile trec prin ea.";
+"Strict breaks" = "Pauze stricte";
+"You can't stop, snooze or shorten a break once it starts." = "După ce începe o pauză, nu o poți încheia, amâna sau scurta.";
 "Snooze length" = "Durata amânării";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "O pauză amânată nu se ia în calcul pentru pauza lungă. După acest timp revine o pauză de același fel.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Intervalul de lucru e mai scurt, așa că o amânare durează cel mult %@.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Dacă urmează pauza lungă și lipsești de la Mac cel puțin atât timp, absența contează drept pauza lungă și începe un ciclu nou. Se consideră că lipsești cât timp ecranul este blocat, economizorul de ecran este activ, Mac-ul ori afișajul său este în repaus sau Mac-ul a trecut la alt utilizator.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "În caz de urgență, blochează ecranul: absența încheie întotdeauna pauza. Și pauzele pe care le începi manual sunt stricte. Dacă modifici opțiunea în timpul unei pauze, schimbarea se aplică de la următoarea.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Fișierul trebuie să fie executabil, iar un script trebuie să înceapă cu o linie care îi indică interpretorul, de exemplu `#!/bin/sh`. Primește două variabile de mediu: `BRADIPO_EVENT` este `break-start` sau `break-end`, iar `BRADIPO_BREAK` este `short` sau `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Scurtătura primește un dicționar ca intrare: `event` este `break-start` sau `break-end`, iar `break` este `short` sau `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Dacă o întâlnire amână din nou pauza în perioada de grație, perioada de grație reîncepe când se termină întâlnirea. Dacă ultima care a amânat pauza este o aplicație din prim-plan, se aplică în schimb perioada de grație după o aplicație.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Frecvența pauzelor lungi";
 "Advance warning" = "Avertizare prealabilă";
 "Notification" = "Notificare";
+"Strict mode" = "Mod strict";
+"Skip" = "Omite";
 "Postpone" = "Amână";
 "Delay" = "Întârziere";
 "Later" = "Mai târziu";

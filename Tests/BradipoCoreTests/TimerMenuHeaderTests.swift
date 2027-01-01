@@ -188,6 +188,48 @@ private var resting: BreakTimer {
     #expect(commandP.action == #selector(MenuActions.snooze))
 }
 
+@MainActor @Test func duringAStrictBreakTheRowOnlyMakesItLonger() throws {
+    let header = header()
+    let menu = NSMenu()
+    // As the status menu, so that its items say whether they work rather than whether their target responds.
+    menu.autoenablesItems = false
+    header.add(to: menu)
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 5 * 60, now: 0)
+    timer.strictBreaks = true
+    timer.startBreak(at: 0, activity: .active)
+    show(timer, in: header)
+
+    #expect(try #require(button(named: "Snooze Short Break", in: header)).isEnabled == false)
+    #expect(try #require(button(named: "Remove a minute", in: header)).isEnabled == false)
+    #expect(try #require(button(named: "Add a minute", in: header)).isEnabled)
+    #expect(try #require(button(named: "Restart Timer", in: header)).isEnabled)
+    // Nor is there a list of other lengths to snooze it for, or a chevron to open one.
+    #expect(header.submenu == nil)
+    #expect(button(named: "Snooze for another length", in: header) == nil)
+    // The shortcuts go by the buttons.
+    func shortcutWorks(_ key: String) -> Bool? { menu.items.first { $0.keyEquivalent == key }?.isEnabled }
+    #expect(shortcutWorks("p") == false)
+    #expect(shortcutWorks("-") == false)
+    #expect(shortcutWorks("+") == true)
+    #expect(shortcutWorks("r") == true)
+
+    // A minute that was added can be taken back.
+    timer.moveCountdown(by: 60, at: 0)
+    show(timer, in: header)
+    #expect(try #require(button(named: "Remove a minute", in: header)).isEnabled)
+    #expect(shortcutWorks("-") == true)
+    timer.moveCountdown(by: -60, at: 0)
+    show(timer, in: header)
+    #expect(try #require(button(named: "Remove a minute", in: header)).isEnabled == false)
+
+    // Once the break is over, reminders can be paused again.
+    timer.tick(at: 5 * 60, activity: .active)
+    show(timer, in: header)
+    #expect(try #require(button(named: "Pause Reminders", in: header)).isEnabled)
+    #expect(shortcutWorks("p") == true)
+    #expect(header.submenu === header.pauseDurations)
+}
+
 @MainActor @Test func mouseUpExposesPauseDurationsOnlyWhenTheChevronOpensThem() throws {
     let header = header()
     show(working, in: header)

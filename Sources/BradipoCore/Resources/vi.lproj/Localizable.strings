@@ -38,6 +38,7 @@
 "Stop Short Break" = "Kết thúc giờ nghỉ ngắn";
 "Stop Long Break" = "Kết thúc giờ nghỉ dài";
 "Long break next" = "Tiếp theo là giờ nghỉ dài";
+"Strict breaks can't be stopped" = "Không thể kết thúc sớm giờ nghỉ nghiêm ngặt";
 "Snooze Short Break" = "Hoãn giờ nghỉ ngắn";
 "Snooze Long Break" = "Hoãn giờ nghỉ dài";
 "Restart Timer" = "Khởi động lại bộ hẹn giờ";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Số lần nghỉ ngắn trước khi nghỉ dài";
 "Warn before a break" = "Báo trước giờ nghỉ";
 "Shows a small notice on every display. Your clicks go through it." = "Hiển thị một thông báo nhỏ trên mọi màn hình. Cú bấm chuột của bạn sẽ đi xuyên qua thông báo.";
+"Strict breaks" = "Giờ nghỉ nghiêm ngặt";
+"You can't stop, snooze or shorten a break once it starts." = "Khi giờ nghỉ đã bắt đầu, bạn không thể kết thúc, hoãn hay rút ngắn.";
 "Snooze length" = "Thời gian hoãn";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Lần nghỉ bị hoãn không được tính vào số lần trước khi nghỉ dài. Sau khoảng thời gian này, bạn sẽ được nhắc nghỉ cùng loại.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Phiên làm việc ngắn hơn nên thời gian hoãn tối đa là %@.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Nếu lượt nghỉ tiếp theo là nghỉ dài và bạn rời máy Mac trong ít nhất khoảng thời gian này, thời gian rời máy được tính là nghỉ dài và một chu kỳ mới bắt đầu. Bạn được coi là rời máy khi màn hình bị khóa, trình bảo vệ màn hình đang bật, máy Mac hay màn hình của máy đang ở chế độ ngủ, hoặc máy Mac được chuyển sang người dùng khác.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "Trong trường hợp khẩn cấp, hãy khóa màn hình: rời máy luôn kết thúc giờ nghỉ. Giờ nghỉ do bạn tự bắt đầu cũng nghiêm ngặt. Nếu bạn thay đổi tùy chọn này trong giờ nghỉ, thay đổi có hiệu lực từ giờ nghỉ tiếp theo.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Tệp phải có quyền thực thi và tập lệnh phải bắt đầu bằng một dòng chỉ định trình thông dịch, chẳng hạn như `#!/bin/sh`. Tập lệnh nhận hai biến môi trường: `BRADIPO_EVENT` là `break-start` hoặc `break-end`, còn `BRADIPO_BREAK` là `short` hoặc `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Phím tắt nhận một từ điển làm đầu vào: `event` là `break-start` hoặc `break-end`, còn `break` là `short` hoặc `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Nếu cuộc họp làm hoãn giờ nghỉ lần nữa trong thời gian chờ, thời gian chờ sẽ bắt đầu lại khi cuộc họp kết thúc. Nếu thứ làm hoãn giờ nghỉ sau cùng là ứng dụng ở phía trước, thời gian chờ sau ứng dụng sẽ được áp dụng thay thế.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Tần suất nghỉ dài";
 "Advance warning" = "Cảnh báo sớm";
 "Notification" = "Thông báo";
+"Strict mode" = "Chế độ nghiêm ngặt";
+"Skip" = "Bỏ qua";
 "Postpone" = "Hoãn";
 "Delay" = "Trì hoãn";
 "Later" = "Để sau";

@@ -85,6 +85,27 @@ private let breakActionIndex = 1
     #expect(!take.isEnabled)
 }
 
+@MainActor @Test func duringAStrictBreakTheMenuGreysOutStoppingIt() {
+    let (menu, items) = breakActionMenu()
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.strictBreaks = true
+    timer.tick(at: 20, activity: .active)
+    show(timer, in: items)
+    let stop = breakAction(in: menu)
+    #expect(stop.title == "Stop Short Break")
+    #expect(stop.subtitle == "Strict breaks")
+    #expect(!stop.isEnabled)
+
+    // The next break isn't strict, so the same item stops it.
+    timer.strictBreaks = false
+    timer.tick(at: 25, activity: .active)
+    show(timer, in: items)
+    timer.tick(at: 45, activity: .active)
+    show(timer, in: items)
+    #expect(breakAction(in: menu) === stop)
+    #expect(stop.isEnabled)
+}
+
 // AppKit sends a chosen item's action only once the menu has faded out, about half a second after the choice, and it
 // sends the action that the item has by then. The open menu renders every second, so a break can start or end in
 // between. These tests check that the item that was chosen keeps its action through that render, as the item for the

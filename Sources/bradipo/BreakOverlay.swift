@@ -104,6 +104,8 @@ final class BreakOverlay: NSObject {
         let now = BreakTimer.now
         let date = Date()
         var timer = BreakTimer(savedIn: defaults, now: now)
+        // A preview can always be ended.
+        timer.strictBreaks = false
         // Nothing holds it, as a pause, a meeting, an app in front, time away or working hours would hold a break.
         // Within working hours, as the break that comes due is, the snooze button names its length.
         timer.startBreak(.short, at: now, activity: .active)
@@ -895,7 +897,8 @@ struct BannerButtons: Equatable {
     let snoozeLength: TimeInterval?
     let otherSnoozeLengths: [TimeInterval]
     var hasSnoozeChoice: Bool { !otherSnoozeLengths.isEmpty }
-    let canSnooze: Bool
+    /// Whether the banner has its Snooze and Stop buttons. It has neither during a strict break.
+    let canStopBreak: Bool
     private let canRemoveMinute: Bool
     private let canAddMinute: Bool
 
@@ -903,7 +906,7 @@ struct BannerButtons: Equatable {
         breakKind = timer.breakKind
         snoozeLength = timer.snoozeLength
         otherSnoozeLengths = timer.otherSnoozeLengths
-        canSnooze = timer.canSnooze
+        canStopBreak = timer.canStopBreak
         canRemoveMinute = timer.canMoveCountdown(by: -BreakTimer.countdownStep)
         canAddMinute = timer.canMoveCountdown(by: BreakTimer.countdownStep)
     }
@@ -1084,47 +1087,56 @@ private struct BreakCard: View {
         let restart = String(bradipo: "Restart Timer")
         let restartArrow = "arrow.counterclockwise"
         return HStack(spacing: 6 * scale) {
-            capsule(scale: scale) {
-                button(.snooze, scale: scale) {
-                    HStack(spacing: 6 * scale) {
-                        Image(systemName: "zzz").font(.system(size: 11 * scale, weight: .bold))
-                        // Outside working hours, a snoozed break waits for them, however long that is.
-                        Text(verbatim: timedSnooze ?? snooze)
+            if buttons.canStopBreak {
+                capsule(scale: scale) {
+                    button(.snooze, scale: scale) {
+                        HStack(spacing: 6 * scale) {
+                            Image(systemName: "zzz").font(.system(size: 11 * scale, weight: .bold))
+                            // Outside working hours, a snoozed break waits for them, however long that is.
+                            Text(verbatim: timedSnooze ?? snooze)
+                        }
+                        .padding(.horizontal, 13 * scale)
                     }
-                    .padding(.horizontal, 13 * scale)
-                }
-                // The arrow's menu is for another length than the button's own, so it needs one to offer.
-                if buttons.hasSnoozeChoice {
-                    capsuleDivider(scale: scale)
-                    button(.snoozeFor, scale: scale) {
-                        Image(systemName: "chevron.down").font(.system(size: 10 * scale, weight: .bold))
-                            .padding(.leading, 8 * scale)
-                            .padding(.trailing, 10 * scale)
+                    // The arrow's menu is for another length than the button's own, so it needs one to offer.
+                    if buttons.hasSnoozeChoice {
+                        capsuleDivider(scale: scale)
+                        button(.snoozeFor, scale: scale) {
+                            Image(systemName: "chevron.down").font(.system(size: 10 * scale, weight: .bold))
+                                .padding(.leading, 8 * scale)
+                                .padding(.trailing, 10 * scale)
+                        }
+                        .help(String(bradipo: "Snooze for another length"))
                     }
-                    .help(String(bradipo: "Snooze for another length"))
                 }
-            }
-            // Expose the controls even with the pointer away, when the phrase is visible in their place.
-            .accessibilityRepresentation {
-                Button(spokenSnooze) { act(.snooze(for: nil)) }
-                    .accessibilityInputLabels([timedSnooze, snooze, spokenSnooze].compactMap { $0 }.map(Text.init(verbatim:)))
-                    .accessibilityActions {
-                        ForEach(buttons.otherSnoozeLengths, id: \.self) { length in
-                            Button(snoozeDescription(length)) {
-                                act(.snooze(for: length))
+                // Expose the controls even with the pointer away, when the phrase is visible in their place.
+                .accessibilityRepresentation {
+                    Button(spokenSnooze) { act(.snooze(for: nil)) }
+                        .accessibilityInputLabels([timedSnooze, snooze, spokenSnooze].compactMap { $0 }
+                            .map(Text.init(verbatim:)))
+                        .accessibilityActions {
+                            ForEach(buttons.otherSnoozeLengths, id: \.self) { length in
+                                Button(snoozeDescription(length)) {
+                                    act(.snooze(for: length))
+                                }
                             }
                         }
-                    }
-            }
-            .accessibilityHidden(!buttons.canSnooze)
-            button(.stop, scale: scale) { Text(verbatim: stop).padding(.horizontal, 13 * scale) }
-                .clipShape(Capsule())
-                .overlay { Capsule().strokeBorder(cream.opacity(increasesContrast ? 1 : 0.26), lineWidth: scale) }
-                .opacity(pointer.state.isOver ? 1 : 0)
-                .accessibilityRepresentation {
-                    Button(end) { act(.stop) }
-                        .accessibilityInputLabels([Text(verbatim: stop), Text(verbatim: end)])
                 }
+                button(.stop, scale: scale) { Text(verbatim: stop).padding(.horizontal, 13 * scale) }
+                    .clipShape(Capsule())
+                    .overlay { Capsule().strokeBorder(cream.opacity(increasesContrast ? 1 : 0.26), lineWidth: scale) }
+                    .opacity(pointer.state.isOver ? 1 : 0)
+                    .accessibilityRepresentation {
+                        Button(end) { act(.stop) }
+                            .accessibilityInputLabels([Text(verbatim: stop), Text(verbatim: end)])
+                    }
+            } else {
+                // A strict break has nothing to put there, so the banner says why.
+                Text(verbatim: StatusText.strictBreakNote())
+                    .foregroundStyle(cream)
+                    .padding(.leading, 6 * scale)
+                    .opacity(pointer.state.isOver ? 1 : 0)
+                    .accessibilityRepresentation { Text(verbatim: StatusText.strictBreakNote()) }
+            }
             // After Stop, as the parts of one capsule like Snooze and its arrow: − and +, then restart, which sets the
             // countdown too, back to the break's full length. As in the menu, the capsule is beside the time it sets,
             // so any room the buttons don't need, such as in a long phrase's place, goes between Stop and it.
@@ -1173,7 +1185,8 @@ private struct BreakCard: View {
     }
 
     /// The button that takes a minute from the break, or the one that adds a minute to it. It's dimmed while the timer
-    /// won't move the countdown its way, such as with a minute or less left to take from.
+    /// won't move the countdown its way, such as with a minute or less left to take from, or for − during a strict
+    /// break that no minute was added to.
     @ViewBuilder
     private func minuteButton(_ button: BreakCardPointer.Button, scale: CGFloat) -> some View {
         if let step = button.countdownStep {

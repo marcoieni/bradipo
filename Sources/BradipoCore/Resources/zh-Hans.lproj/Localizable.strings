@@ -38,6 +38,7 @@
 "Stop Short Break" = "结束短休息";
 "Stop Long Break" = "结束长休息";
 "Long break next" = "下次为长休息";
+"Strict breaks can't be stopped" = "严格休息无法提前结束";
 "Snooze Short Break" = "推迟短休息";
 "Snooze Long Break" = "推迟长休息";
 "Restart Timer" = "重新开始计时";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "长休息前的短休息次数";
 "Warn before a break" = "休息前提醒";
 "Shows a small notice on every display. Your clicks go through it." = "在所有显示器上显示一个小提示。点按会穿透该提示。";
+"Strict breaks" = "严格休息";
+"You can't stop, snooze or shorten a break once it starts." = "休息开始后，无法结束、推迟或缩短。";
 "Snooze length" = "推迟时长";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "推迟的休息不计入长休息前的次数。经过这段时间后，会再次安排同一类型的休息。";
 "The work interval is shorter, so a snooze lasts at most %@." = "工作时段短于推迟时长，因此最多只能推迟%@。";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "如果接下来是长休息，而离开 Mac 的时间不少于此时长，这段离开时间会算作长休息，并开始新一轮循环。屏幕锁定、屏幕保护程序运行、Mac 或显示器进入睡眠，或者 Mac 切换到其他用户时，都视为离开。";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "紧急情况下，请锁定屏幕：离开电脑总会结束休息。手动开始的休息同样严格。如果在休息期间更改此设置，将从下次休息起生效。";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "文件必须具有执行权限，脚本还必须以指定解释器的一行开头，例如 `#!/bin/sh`。脚本会收到两个环境变量：`BRADIPO_EVENT` 为 `break-start` 或 `break-end`，`BRADIPO_BREAK` 为 `short` 或 `long`。";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "快捷指令会收到一个字典作为输入：`event` 为 `break-start` 或 `break-end`，`break` 为 `short` 或 `long`。";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "如果会议在宽限时间内再次暂缓休息，宽限时间会在会议结束后重新开始。如果最后暂缓休息的是前台 App，则改用 App 后的宽限时间。";
@@ -290,6 +294,8 @@
 "Long break frequency" = "长休息频率";
 "Advance warning" = "提前警告";
 "Notification" = "通知";
+"Strict mode" = "严格模式";
+"Skip" = "跳过";
 "Postpone" = "推迟";
 "Delay" = "延迟";
 "Later" = "稍后";

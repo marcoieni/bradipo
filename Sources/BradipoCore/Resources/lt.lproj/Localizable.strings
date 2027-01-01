@@ -38,6 +38,7 @@
 "Stop Short Break" = "Baigti trumpą pertrauką";
 "Stop Long Break" = "Baigti ilgą pertrauką";
 "Long break next" = "Toliau – ilga pertrauka";
+"Strict breaks can't be stopped" = "Griežtų pertraukų negalima baigti anksčiau laiko";
 "Snooze Short Break" = "Atidėti trumpą pertrauką";
 "Snooze Long Break" = "Atidėti ilgą pertrauką";
 "Restart Timer" = "Paleisti laikmatį iš naujo";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Trumpų pertraukų skaičius prieš ilgąją";
 "Warn before a break" = "Įspėti prieš pertrauką";
 "Shows a small notice on every display. Your clicks go through it." = "Rodo nedidelį pranešimą visuose ekranuose. Spustelėjimai eina kiaurai pro jį.";
+"Strict breaks" = "Griežtos pertraukos";
+"You can't stop, snooze or shorten a break once it starts." = "Pertraukai prasidėjus, negalite jos baigti, atidėti ar sutrumpinti.";
 "Snooze length" = "Atidėjimo trukmė";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Atidėta pertrauka neįskaičiuojama į pertraukas iki ilgosios. Po tiek laiko vėl prasidės tos pačios rūšies pertrauka.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Atidėjimas trunka ne ilgiau kaip %@, nes darbo tarpsnis trumpesnis.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Jei kita pertrauka yra ilgoji ir bent tiek laiko esate pasitraukę nuo „Mac“, šis laikas įskaitomas kaip ilgoji pertrauka ir pradedamas naujas ciklas. Laikoma, kad esate pasitraukę, kol ekranas užrakintas, veikia ekrano užsklanda, „Mac“ ar jo ekranas veikia miego režimu arba „Mac“ perjungtas kitam naudotojui.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "Kritiniu atveju užrakinkite ekraną: jums pasitraukus nuo kompiuterio, pertrauka visada baigiasi. Griežtos ir tos pertraukos, kurias pradedate patys. Jei tai pakeisite per pertrauką, pakeitimas galios nuo kitos pertraukos.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Failas turi būti vykdomasis, o scenarijus turi prasidėti eilute, nurodančia jo interpretatorių, pavyzdžiui, `#!/bin/sh`. Jis gauna du aplinkos kintamuosius: `BRADIPO_EVENT` yra `break-start` arba `break-end`, o `BRADIPO_BREAK` yra `short` arba `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Sparčioji komanda kaip įvestį gauna žodyną: `event` yra `break-start` arba `break-end`, o `break` yra `short` arba `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Jei per lengvatinį laikotarpį susitikimas vėl atideda pertrauką, lengvatinis laikotarpis prasideda iš naujo, kai susitikimas baigiasi. Jei pertrauką paskutinė atidėjo pirmame plane esanti programa, vietoj jo taikomas lengvatinis laikotarpis po programos.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Ilgų pertraukų dažnis";
 "Advance warning" = "Išankstinis įspėjimas";
 "Notification" = "Pranešimas";
+"Strict mode" = "Griežtas režimas";
+"Skip" = "Praleisti";
 "Postpone" = "Atidėti";
 "Delay" = "Uždelsti";
 "Later" = "Vėliau";

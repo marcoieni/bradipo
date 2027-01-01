@@ -273,6 +273,11 @@ func searchFindsTheFullScreenSwitch(query: String) {
     #expect(SettingsSearch.results(for: query).preview == .init(section: .apps, setting: .deferInFullScreen))
 }
 
+@Test(arguments: ["strict mode", "skip"])
+func searchFindsTheStrictBreaksByWhatOtherAppsCallThem(query: String) {
+    #expect(SettingsSearch.results(for: query).settings.map(\.place.setting) == [.strictBreaks])
+}
+
 @Test func searchFindsTheAppsThatHoldBreaksByWhatTheyAreAndWhereTheyHoldThem() {
     // Someone who doesn't want a break over a game looks for games, or for the app in front, rather than for holding.
     #expect(SettingsSearch.results(for: "game").settings.map(\.place.setting) == [.appsHoldingBreaks])

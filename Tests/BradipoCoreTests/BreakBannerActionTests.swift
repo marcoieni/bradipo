@@ -94,6 +94,24 @@ private func aBreak() -> BreakTimer {
         #expect(handlers.calls.isEmpty)
     }
 
+    /// Strict breaks are for breaks alone: a preview can always be ended, so its banner still has a menu of lengths to
+    /// snooze it for, while a strict break's has none.
+    @Test func aPreviewIsNeverStrict() throws {
+        defaults.set(true, forKey: DefaultsKey.strictBreaks)
+        overlay.startBreakPreview()
+        #expect(overlay.snoozeLengthsMenu != nil)
+        // Nor does a change in Settings, which the preview follows, make it strict.
+        overlay.applySettings()
+        #expect(overlay.snoozeLengthsMenu != nil)
+        overlay.endBreakPreview()
+
+        // The app's own timer reads the same setting, and its breaks are strict.
+        var timer = BreakTimer(savedIn: defaults, now: 0)
+        timer.startBreak(at: 0, activity: .active)
+        overlay.show(timer: timer)
+        #expect(overlay.snoozeLengthsMenu == nil)
+    }
+
     /// VoiceOver might still press a banner that has gone. With no break on screen, the buttons of a preview that has
     /// ended would otherwise have gone to the app's timer: − and + would move the work interval's countdown.
     @Test func theBannerOfAnEndedPreviewLeavesTheWorkIntervalAlone() throws {

@@ -38,6 +38,7 @@
 "Stop Short Break" = "مختصر وقفہ ختم کریں";
 "Stop Long Break" = "طویل وقفہ ختم کریں";
 "Long break next" = "اگلا وقفہ طویل ہوگا";
+"Strict breaks can't be stopped" = "سخت وقفے وقت سے پہلے ختم نہیں کیے جا سکتے";
 "Snooze Short Break" = "مختصر وقفہ ملتوی کریں";
 "Snooze Long Break" = "طویل وقفہ ملتوی کریں";
 "Restart Timer" = "ٹائمر دوبارہ شروع کریں";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "طویل وقفے سے پہلے مختصر وقفوں کی تعداد";
 "Warn before a break" = "وقفے سے پہلے خبردار کریں";
 "Shows a small notice on every display. Your clicks go through it." = "ہر ڈسپلے پر ایک چھوٹی اطلاع دکھاتا ہے۔ آپ کے کلک اس کے آر پار گزر جاتے ہیں۔";
+"Strict breaks" = "سخت وقفے";
+"You can't stop, snooze or shorten a break once it starts." = "وقفہ شروع ہونے کے بعد آپ اسے ختم، ملتوی یا مختصر نہیں کر سکتے۔";
 "Snooze length" = "التوا کا دورانیہ";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "ملتوی کیا گیا وقفہ طویل وقفے سے پہلے کی گنتی میں شامل نہیں ہوتا۔ اتنی دیر بعد اسی قسم کا وقفہ واپس آتا ہے۔";
 "The work interval is shorter, so a snooze lasts at most %@." = "کام کا دورانیہ اس سے کم ہے، اس لیے التوا زیادہ سے زیادہ %@ کا ہوتا ہے۔";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "اگر اگلا وقفہ طویل ہو اور آپ کم از کم اتنی دیر Mac سے دور رہیں تو یہ دوری طویل وقفہ شمار ہوتی ہے اور نیا چکر شروع ہو جاتا ہے۔ جب تک اسکرین لاک ہو، اسکرین سیور چل رہا ہو، Mac یا اس کا ڈسپلے سلیپ میں ہو یا Mac کسی دوسرے صارف پر منتقل ہو، آپ دور شمار ہوتے ہیں۔";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "ہنگامی صورت میں اسکرین لاک کریں: دور جانے سے وقفہ ہمیشہ ختم ہو جاتا ہے۔ جو وقفے آپ خود شروع کرتے ہیں وہ بھی سخت ہوتے ہیں۔ اگر آپ اسے وقفے کے دوران تبدیل کریں تو یہ اگلے وقفے سے لاگو ہوگا۔";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "فائل کا چلانے کے قابل ہونا ضروری ہے، اور اسکرپٹ ایسی سطر سے شروع ہونی چاہیے جو اس کا انٹرپریٹر بتائے، جیسے ‎`#!/bin/sh`۔ اسے دو انوائرمنٹ ویری ایبلز ملتے ہیں: `BRADIPO_EVENT` کی قدر `break-start` یا `break-end` ہوتی ہے، اور `BRADIPO_BREAK` کی قدر `short` یا `long`۔";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "شارٹ کٹ کو اِن پٹ کے طور پر ایک ڈکشنری ملتی ہے: `event` کی قدر `break-start` یا `break-end` ہوتی ہے، اور `break` کی قدر `short` یا `long`۔";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "اگر مہلت کے دوران کوئی میٹنگ وقفہ دوبارہ روک دے تو میٹنگ ختم ہونے پر مہلت نئے سرے سے شروع ہوتی ہے۔ اگر وقفہ آخری بار کسی سامنے موجود ایپ نے روکا ہو تو اس کے بجائے ایپ کے بعد مہلت لاگو ہوتی ہے۔";
@@ -290,6 +294,8 @@
 "Long break frequency" = "طویل وقفے کی تکرار";
 "Advance warning" = "پیشگی انتباہ";
 "Notification" = "اطلاع";
+"Strict mode" = "سخت موڈ";
+"Skip" = "چھوڑیں";
 "Postpone" = "ملتوی کریں";
 "Delay" = "تاخیر";
 "Later" = "بعد میں";

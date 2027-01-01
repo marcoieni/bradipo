@@ -38,6 +38,7 @@
 "Stop Short Break" = "Beigt īso pārtraukumu";
 "Stop Long Break" = "Beigt garo pārtraukumu";
 "Long break next" = "Nākamais būs garais pārtraukums";
+"Strict breaks can't be stopped" = "Stingros pārtraukumus nevar beigt priekšlaikus";
 "Snooze Short Break" = "Atlikt īso pārtraukumu";
 "Snooze Long Break" = "Atlikt garo pārtraukumu";
 "Restart Timer" = "Sākt taimeri no jauna";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Īso pārtraukumu skaits pirms garā";
 "Warn before a break" = "Brīdināt pirms pārtraukuma";
 "Shows a small notice on every display. Your clicks go through it." = "Rāda nelielu paziņojumu visos ekrānos. Klikšķi iet tam cauri.";
+"Strict breaks" = "Stingrie pārtraukumi";
+"You can't stop, snooze or shorten a break once it starts." = "Kad pārtraukums ir sācies, to nevar beigt, atlikt vai saīsināt.";
 "Snooze length" = "Atlikšanas ilgums";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Atlikts pārtraukums netiek ieskaitīts pārtraukumos līdz garajam. Pēc tik ilga laika atkal pienāk tāda paša veida pārtraukums.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Darba posms ir īsāks, tāpēc atlikšana ilgst ne vairāk kā %@.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Ja nākamais ir garais pārtraukums un esat prom no Mac datora vismaz tik ilgi, prombūtne tiek ieskaitīta kā garais pārtraukums un sākas jauns cikls. Jūs esat prom, kamēr ekrāns ir bloķēts, darbojas ekrānsaudzētājs, Mac dators vai tā displejs ir miega režīmā vai Mac datorā ir pārslēgts cits lietotājs.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "Ārkārtas gadījumā bloķējiet ekrānu: prombūtne vienmēr beidz pārtraukumu. Stingri ir arī pārtraukumi, kurus sākat pats. Ja šo maināt pārtraukuma laikā, izmaiņa ir spēkā no nākamā pārtraukuma.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Failam jābūt izpildāmam, un skriptam jāsākas ar rindu, kas norāda tā interpretatoru, piemēram, `#!/bin/sh`. Tas saņem divus vides mainīgos: `BRADIPO_EVENT` ir `break-start` vai `break-end`, bet `BRADIPO_BREAK` ir `short` vai `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Saīsne kā ievadi saņem vārdnīcu: `event` ir `break-start` vai `break-end`, bet `break` ir `short` vai `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Ja sapulce nogaidīšanas laikā atkal aizkavē pārtraukumu, nogaidīšanas laiks sākas no jauna, kad sapulce beidzas. Ja pārtraukumu pēdējā aizkavēja priekšplānā esoša lietotne, tā vietā ir spēkā nogaidīšanas laiks pēc lietotnes.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Garo pārtraukumu biežums";
 "Advance warning" = "Iepriekšējs brīdinājums";
 "Notification" = "Paziņojums";
+"Strict mode" = "Stingrais režīms";
+"Skip" = "Izlaist";
 "Postpone" = "Atlikt";
 "Delay" = "Aizkavēt";
 "Later" = "Vēlāk";

@@ -119,16 +119,16 @@ public enum RemoteCommand: Equatable, Sendable {
         let working = timer.phase == .working
         switch self {
         // While reminders are paused, this changes when the pause ends, as choosing again in the menu does. During a
-        // break, the timer snoozes it before it pauses.
-        case .pause(let end): return .pause(until: end)
+        // break, the timer snoozes it before it pauses, which it can't do with a strict one.
+        case .pause(let end): return working || timer.canSnooze ? .pause(until: end) : nil
         case .resume: return timer.isManuallyPaused ? .resume : nil
         case .togglePause(let end):
             return (timer.isManuallyPaused ? Self.resume : .pause(until: end)).action(for: timer)
         // During a break the menu's break action stops it instead, which a link asks for with `stop-break`.
         case .takeBreak: return working && !timer.isManuallyPaused ? .takeBreak : nil
         case .takeLongBreak: return working && !timer.isManuallyPaused && timer.longBreaksEnabled ? .takeLongBreak : nil
-        case .stopBreak: return working ? nil : .stopBreak
-        // The menu offers it only during a break.
+        // The menu offers neither between breaks, and greys them out during a strict break.
+        case .stopBreak: return timer.canStopBreak ? .stopBreak : nil
         case .snoozeBreak: return timer.canSnooze ? .snoozeBreak : nil
         case .restartTimer: return .restartTimer
         // The menu and the banner grey out a button that can't move the countdown, such as − with 1:00 or less to go.

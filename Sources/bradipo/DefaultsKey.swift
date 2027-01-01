@@ -11,6 +11,7 @@ enum DefaultsKey {
     static let snoozeSeconds = "snoozeSeconds"
     /// How many seconds before a break its warning comes up. At 0, which Settings shows as Off, there's none.
     static let breakWarningSeconds = "breakWarningSeconds"
+    static let strictBreaks = "strictBreaks"
     static let showBreakBanner = "showBreakBanner"
     /// The phrases the banner can show for a kind of break, as typed: one on each line. Until the list is edited,
     /// they're `BreakPhrases.initialText(for:)`. Saved empty, they leave the banner saying which kind of break it is.
@@ -78,6 +79,7 @@ enum DefaultsKey {
         shortBreaksBeforeLongBreak: BreakTimer.defaultShortBreaksBeforeLongBreak,
         snoozeSeconds: Int(BreakTimer.defaultSnoozeDuration),
         breakWarningSeconds: 0,
+        strictBreaks: false,
         workingHoursOnly: false, workingHours: WorkingHours.default.rawValue,
         showBreakBanner: true,
         // Registered rather than saved so unedited phrases follow the app's language on its next launch.
@@ -160,16 +162,18 @@ enum DefaultsKey {
     /// be cleared.", doesn't name. It names every length or time (Rhythm, Working Hours, and the grace periods after a
     /// meeting and after an app), both lists of break phrases, and Automation's scripts and shortcuts. Whether meetings
     /// or the camera hold breaks, and which apps do or are ignored, are conditions rather than times, so it doesn't
-    /// name them, nor how breaks look and sound or the menu bar's countdown. After changes to these alone, the alert
-    /// leaves the sentence out, as it would warn about choices that were never made, and its title still says that
-    /// every setting is restored. Any setting not listed here counts, so one added later warns until it's listed:
-    /// restoring can't be undone, and a warning too many does less harm than one missing.
+    /// name them, nor whether breaks are strict, how they look and sound or the menu bar's countdown. After changes to
+    /// these alone, the alert leaves the sentence out, as it would warn about choices that were never made, and its
+    /// title still says that every setting is restored. Any setting not listed here counts, so one added later warns
+    /// until it's listed: restoring can't be undone, and a warning too many does less harm than one missing.
     private static let settingsLeftOutOfRestoreMessage: Set<String> = [
         // How breaks look and sound, and the menu bar's countdown.
         showBreakBanner, accentColor, borderGlowIntensity, showBreaksInScreenSharing,
         breakStartSound, breakEndSound, breakStartSoundName, breakEndSoundName, menuBarCountdown,
         // What holds breaks, or doesn't: conditions, not times.
         deferBreaksDuringMeetings, cameraHoldsBreaks, deferBreaksInFullScreen, appsHoldingBreaks, ignoredMeetingApps,
+        // Whether a break can be ended early: no time either.
+        strictBreaks,
         // The history's switch, which has a sentence of its own.
         keepBreakHistory,
     ]

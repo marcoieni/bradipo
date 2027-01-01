@@ -29,6 +29,8 @@ struct SettingRow: View {
         case .breakWarning:
             DurationPicker(setting: setting, key: DefaultsKey.breakWarningSeconds, presets: [5, 10, 20, 30, 60],
                            canBeOff: true, apply: host.apply)
+        case .strictBreaks:
+            SavedToggle(setting: setting, key: DefaultsKey.strictBreaks, apply: host.apply)
         case .snoozeLength:
             BreakDelayPicker(setting: setting, key: DefaultsKey.snoozeSeconds, apply: host.apply)
         case .workingHoursOnly:

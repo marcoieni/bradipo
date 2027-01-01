@@ -38,6 +38,7 @@
 "Stop Short Break" = "סיום ההפסקה הקצרה";
 "Stop Long Break" = "סיום ההפסקה הארוכה";
 "Long break next" = "ההפסקה הבאה ארוכה";
+"Strict breaks can't be stopped" = "אי אפשר לסיים הפסקות קפדניות לפני הזמן";
 "Snooze Short Break" = "דחיית ההפסקה הקצרה";
 "Snooze Long Break" = "דחיית ההפסקה הארוכה";
 "Restart Timer" = "הפעלה מחדש של הטיימר";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "מספר ההפסקות הקצרות לפני הפסקה ארוכה";
 "Warn before a break" = "התראה לפני הפסקה";
 "Shows a small notice on every display. Your clicks go through it." = "מציגה הודעה קטנה בכל הצגים. הלחיצות שלך עוברות דרכה.";
+"Strict breaks" = "הפסקות קפדניות";
+"You can't stop, snooze or shorten a break once it starts." = "אחרי שהפסקה מתחילה, אי אפשר לסיים, לדחות או לקצר אותה.";
 "Snooze length" = "משך הדחייה";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "הפסקה שנדחתה אינה נספרת במניין ההפסקות שלפני ההפסקה הארוכה. בתום הזמן הזה תחזור הפסקה מאותו סוג.";
 "The work interval is shorter, so a snooze lasts at most %@." = "פרק העבודה קצר יותר, ולכן דחייה נמשכת לכל היותר %@.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "אם ההפסקה הארוכה היא הבאה בתור ולא נמצאים ליד ה‑Mac למשך זמן כזה לפחות, ההיעדרות נחשבת להפסקה הארוכה ומתחיל מחזור חדש. היעדרות נמשכת כל עוד המסך נעול, שומר המסך פועל, ה‑Mac או הצג שלו במצב שינה, או שה‑Mac עבר למשתמש אחר.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "במקרה חירום יש לנעול את המסך: היעדרות תמיד מסיימת את ההפסקה. גם הפסקות שהתחלת ידנית הן קפדניות. שינוי של האפשרות הזו במהלך הפסקה יחול מההפסקה הבאה.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "הקובץ חייב להיות בעל הרשאת הרצה, וסקריפט חייב להתחיל בשורה שמציינת את המפרש שלו, למשל ‎`#!/bin/sh`. הוא מקבל שני משתני סביבה: הערך של `BRADIPO_EVENT` הוא `break-start` או `break-end`, והערך של `BRADIPO_BREAK` הוא `short` או `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "הקיצור מקבל מילון כקלט: הערך של `event` הוא `break-start` או `break-end`, והערך של `break` הוא `short` או `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "אם פגישה דוחה שוב את ההפסקה במהלך תקופת החסד, תקופת החסד מתחילה מחדש כשהפגישה מסתיימת. אם יישום בחזית הוא האחרון שדחה את ההפסקה, חלה במקום זאת תקופת החסד אחרי יישום.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "תדירות הפסקות ארוכות";
 "Advance warning" = "אזהרה מראש";
 "Notification" = "התראות";
+"Strict mode" = "מצב קפדני";
+"Skip" = "דילוג";
 "Postpone" = "דחייה";
 "Delay" = "השהיה";
 "Later" = "אחר כך";

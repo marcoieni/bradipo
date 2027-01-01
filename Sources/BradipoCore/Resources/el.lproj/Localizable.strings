@@ -38,6 +38,7 @@
 "Stop Short Break" = "Τερματισμός σύντομου διαλείμματος";
 "Stop Long Break" = "Τερματισμός μεγάλου διαλείμματος";
 "Long break next" = "Ακολουθεί μεγάλο διάλειμμα";
+"Strict breaks can't be stopped" = "Τα αυστηρά διαλείμματα δεν τερματίζονται πρόωρα";
 "Snooze Short Break" = "Αναβολή σύντομου διαλείμματος";
 "Snooze Long Break" = "Αναβολή μεγάλου διαλείμματος";
 "Restart Timer" = "Επανεκκίνηση χρονομέτρου";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Σύντομα διαλείμματα πριν από το μεγάλο";
 "Warn before a break" = "Προειδοποίηση πριν από ένα διάλειμμα";
 "Shows a small notice on every display. Your clicks go through it." = "Εμφανίζει μια μικρή ειδοποίηση σε όλες τις οθόνες. Τα κλικ σας περνούν μέσα από αυτήν.";
+"Strict breaks" = "Αυστηρά διαλείμματα";
+"You can't stop, snooze or shorten a break once it starts." = "Μόλις ξεκινήσει ένα διάλειμμα, δεν μπορείτε να το τερματίσετε, να το αναβάλετε ή να το συντομεύσετε.";
 "Snooze length" = "Διάρκεια αναβολής";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Ένα διάλειμμα που αναβάλλεται δεν προσμετράται στα διαλείμματα πριν από το μεγάλο. Μετά από τόσο χρόνο επιστρέφει διάλειμμα του ίδιου τύπου.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Η αναβολή διαρκεί το πολύ %@, αφού η περίοδος εργασίας είναι μικρότερη.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Αν ακολουθεί το μεγάλο διάλειμμα και λείπετε από το Mac για τουλάχιστον τόσο χρόνο, η απουσία μετρά ως το μεγάλο διάλειμμα και ξεκινά νέος κύκλος. Θεωρείται ότι λείπετε όσο η οθόνη είναι κλειδωμένη, η προφύλαξη οθόνης είναι ενεργή, το Mac ή η οθόνη του είναι σε ύπνο ή το Mac έχει μεταβεί σε άλλον χρήστη.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "Σε περίπτωση ανάγκης, κλειδώστε την οθόνη: η απουσία σας τερματίζει πάντα το διάλειμμα. Αυστηρά είναι και τα διαλείμματα που ξεκινάτε εσείς. Αν το αλλάξετε στη διάρκεια ενός διαλείμματος, ισχύει από το επόμενο.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Το αρχείο πρέπει να είναι εκτελέσιμο και ένα σκριπτ πρέπει να ξεκινά με μια γραμμή που ορίζει τον διερμηνέα του, όπως `#!/bin/sh`. Λαμβάνει δύο μεταβλητές περιβάλλοντος: η `BRADIPO_EVENT` είναι `break-start` ή `break-end` και η `BRADIPO_BREAK` είναι `short` ή `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Η συντόμευση λαμβάνει ένα λεξικό ως είσοδο: το `event` είναι `break-start` ή `break-end` και το `break` είναι `short` ή `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Αν μια συνάντηση αναβάλει ξανά το διάλειμμα κατά την περίοδο χάριτος, η περίοδος χάριτος ξεκινά από την αρχή όταν τελειώσει η συνάντηση. Αν το διάλειμμα το ανέβαλε τελευταία μια εφαρμογή στο προσκήνιο, ισχύει αντί για αυτήν η περίοδος χάριτος μετά από εφαρμογή.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Συχνότητα μεγάλων διαλειμμάτων";
 "Advance warning" = "Έγκαιρη προειδοποίηση";
 "Notification" = "Ειδοποίηση";
+"Strict mode" = "Αυστηρή λειτουργία";
+"Skip" = "Παράλειψη";
 "Postpone" = "Αναβολή";
 "Delay" = "Καθυστέρηση";
 "Later" = "Αργότερα";

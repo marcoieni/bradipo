@@ -38,6 +38,7 @@
 "Stop Short Break" = "Kısa molayı bitir";
 "Stop Long Break" = "Uzun molayı bitir";
 "Long break next" = "Sırada uzun mola var";
+"Strict breaks can't be stopped" = "Katı molalar erken bitirilemez";
 "Snooze Short Break" = "Kısa molayı ertele";
 "Snooze Long Break" = "Uzun molayı ertele";
 "Restart Timer" = "Sayacı yeniden başlat";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Uzun moladan önceki kısa mola sayısı";
 "Warn before a break" = "Moladan önce uyar";
 "Shows a small notice on every display. Your clicks go through it." = "Her ekranda küçük bir bildirim gösterir. Tıklamalarınız içinden geçer.";
+"Strict breaks" = "Katı molalar";
+"You can't stop, snooze or shorten a break once it starts." = "Mola başladıktan sonra onu bitiremez, erteleyemez veya kısaltamazsınız.";
 "Snooze length" = "Erteleme süresi";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Ertelenen mola, uzun molaya kadarki sayıma dahil edilmez. Bu süre dolunca aynı tür mola geri gelir.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Çalışma süresi daha kısa olduğundan erteleme en fazla %@ sürer.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Sırada uzun mola varsa ve en az bu kadar süre Mac’ten uzak kalırsanız, bu süre uzun mola sayılır ve yeni bir döngü başlar. Ekran kilitliyken, ekran koruyucu açıkken, Mac veya ekranı uyku durumundayken ya da Mac başka bir kullanıcıya geçmişken uzakta sayılırsınız.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "Acil durumda ekranı kilitleyin: Mac’ten uzak kalmanız molayı her zaman bitirir. Kendiniz başlattığınız molalar da katıdır. Bunu mola sırasında değiştirirseniz bir sonraki moladan itibaren geçerli olur.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Dosya çalıştırılabilir olmalı, betik ise yorumlayıcısını belirten bir satırla başlamalıdır, örneğin `#!/bin/sh`. Betiğe iki ortam değişkeni verilir: `BRADIPO_EVENT` değeri `break-start` veya `break-end`, `BRADIPO_BREAK` değeri ise `short` veya `long` olur.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Kestirme, girdi olarak bir sözlük alır: `event` değeri `break-start` veya `break-end`, `break` değeri ise `short` veya `long` olur.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Ek süre sırasında bir toplantı molayı yeniden bekletirse, toplantı bittiğinde ek süre baştan başlar. Molayı son bekleten ön plandaki bir uygulamaysa, bunun yerine uygulama sonrası ek süre geçerli olur.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Uzun mola sıklığı";
 "Advance warning" = "Ön uyarı";
 "Notification" = "Bildirim";
+"Strict mode" = "Katı mod";
+"Skip" = "Atla";
 "Postpone" = "Ertele";
 "Delay" = "Geciktir";
 "Later" = "Daha sonra";

@@ -38,6 +38,7 @@
 "Stop Short Break" = "จบการพักสั้น";
 "Stop Long Break" = "จบการพักยาว";
 "Long break next" = "ครั้งถัดไปเป็นการพักยาว";
+"Strict breaks can't be stopped" = "จบการพักแบบเข้มงวดก่อนกำหนดไม่ได้";
 "Snooze Short Break" = "เลื่อนการพักสั้น";
 "Snooze Long Break" = "เลื่อนการพักยาว";
 "Restart Timer" = "เริ่มตัวจับเวลาใหม่";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "จำนวนครั้งที่พักสั้นก่อนพักยาว";
 "Warn before a break" = "เตือนก่อนพัก";
 "Shows a small notice on every display. Your clicks go through it." = "แสดงข้อความแจ้งขนาดเล็กบนจอภาพทุกจอ การคลิกของคุณจะทะลุผ่านไป";
+"Strict breaks" = "การพักแบบเข้มงวด";
+"You can't stop, snooze or shorten a break once it starts." = "เมื่อการพักเริ่มแล้ว คุณจะจบ เลื่อน หรือทำให้สั้นลงไม่ได้";
 "Snooze length" = "ระยะเวลาเลื่อน";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "การพักที่เลื่อนจะไม่นับรวมในรอบก่อนพักยาว เมื่อครบเวลานี้จะมีการพักประเภทเดิมกลับมา";
 "The work interval is shorter, so a snooze lasts at most %@." = "ช่วงทำงานสั้นกว่า การเลื่อนจึงนานได้ไม่เกิน %@";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "หากการพักครั้งถัดไปเป็นการพักยาวและคุณไม่อยู่ที่ Mac นานอย่างน้อยเท่านี้ ช่วงเวลาที่ไม่อยู่จะนับเป็นการพักยาวและเริ่มรอบใหม่ ระบบถือว่าคุณไม่อยู่ขณะที่หน้าจอล็อคอยู่ โปรแกรมรักษาหน้าจอทำงานอยู่ Mac หรือจอภาพกำลังพักเครื่อง หรือ Mac ถูกสลับไปยังผู้ใช้รายอื่น";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "ในกรณีฉุกเฉิน ให้ล็อคหน้าจอ การพักจะสิ้นสุดเสมอเมื่อคุณไม่อยู่ การพักที่คุณเริ่มเองก็เข้มงวดเช่นกัน หากเปลี่ยนตัวเลือกนี้ระหว่างการพัก จะมีผลตั้งแต่การพักครั้งถัดไป";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "ไฟล์ต้องมีสิทธิ์เรียกใช้ และสคริปต์ต้องขึ้นต้นด้วยบรรทัดที่ระบุตัวแปลคำสั่ง เช่น `#!/bin/sh` สคริปต์จะได้รับตัวแปรสภาพแวดล้อมสองตัว: `BRADIPO_EVENT` มีค่าเป็น `break-start` หรือ `break-end` และ `BRADIPO_BREAK` มีค่าเป็น `short` หรือ `long`";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "คำสั่งลัดจะได้รับพจนานุกรมเป็นอินพุต: `event` มีค่าเป็น `break-start` หรือ `break-end` และ `break` มีค่าเป็น `short` หรือ `long`";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "หากการประชุมเลื่อนการพักอีกครั้งระหว่างช่วงผ่อนผัน ช่วงผ่อนผันจะเริ่มใหม่เมื่อการประชุมสิ้นสุด หากสิ่งสุดท้ายที่เลื่อนการพักคือแอปที่อยู่เบื้องหน้า จะใช้ช่วงผ่อนผันหลังแอปแทน";
@@ -290,6 +294,8 @@
 "Long break frequency" = "ความถี่ของการพักยาว";
 "Advance warning" = "คำเตือนล่วงหน้า";
 "Notification" = "การแจ้งเตือน";
+"Strict mode" = "โหมดเข้มงวด";
+"Skip" = "ข้าม";
 "Postpone" = "เลื่อน";
 "Delay" = "หน่วงเวลา";
 "Later" = "ภายหลัง";

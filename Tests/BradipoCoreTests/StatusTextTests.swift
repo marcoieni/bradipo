@@ -529,6 +529,19 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
     #expect(text(timer).breakActionSubtitle == "1 before the long break")
 }
 
+@Test func duringAStrictBreakTheBreakActionSaysWhyItCannotStopIt() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.strictBreaks = true
+    // Before the break, the setting changes nothing.
+    #expect(text(timer).breakActionSubtitle == "2 before the long break")
+    timer.startBreak(at: 0, activity: .active)
+    #expect(text(timer).breakActionTitle == "Stop Short Break")
+    #expect(text(timer).breakActionSubtitle == "Strict breaks")
+    // Also with long breaks off, when there's nothing under the title otherwise.
+    timer.configure(workDuration: 20 * 60, breakDuration: 20, longBreaksEnabled: false, at: 1)
+    #expect(text(timer).breakActionSubtitle == "Strict breaks")
+}
+
 @Test func duringASnoozeTheTooltipAndVoiceOverSayTheShortBreakIsSnoozed() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, snoozeDuration: 2 * 60,
                            now: 0)

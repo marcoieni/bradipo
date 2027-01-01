@@ -38,6 +38,7 @@
 "Stop Short Break" = "Avslutt kort pause";
 "Stop Long Break" = "Avslutt lang pause";
 "Long break next" = "Neste pause er lang";
+"Strict breaks can't be stopped" = "Strenge pauser kan ikke avsluttes før tiden";
 "Snooze Short Break" = "Utsett kort pause";
 "Snooze Long Break" = "Utsett lang pause";
 "Restart Timer" = "Start nedtellingen på nytt";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Korte pauser før en lang pause";
 "Warn before a break" = "Varsle før en pause";
 "Shows a small notice on every display. Your clicks go through it." = "Viser en liten melding på alle skjermer. Klikkene dine går gjennom den.";
+"Strict breaks" = "Strenge pauser";
+"You can't stop, snooze or shorten a break once it starts." = "Når en pause har startet, kan du ikke avslutte, utsette eller forkorte den.";
 "Snooze length" = "Utsettelsens lengde";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "En utsatt pause telles ikke med blant pausene før den lange. Etter så lang tid kommer en pause av samme type tilbake.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Arbeidsøkten er kortere, så en utsettelse varer høyst %@.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Hvis den lange pausen er den neste og du er borte fra Macen i minst så lang tid, teller fraværet som den lange pausen, og en ny syklus starter. Du er borte mens skjermen er låst, skjermspareren er på, Macen eller skjermen er i dvale, eller Macen har byttet til en annen bruker.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "Lås skjermen i en nødssituasjon: Fravær avslutter alltid pausen. Pauser du starter selv, er også strenge. Hvis du endrer dette under en pause, gjelder det fra den neste.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Filen må være kjørbar, og et skript må begynne med en linje som angir tolkeren, for eksempel `#!/bin/sh`. Det får to miljøvariabler: `BRADIPO_EVENT` er `break-start` eller `break-end`, og `BRADIPO_BREAK` er `short` eller `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Snarveien får en ordbok som inndata: `event` er `break-start` eller `break-end`, og `break` er `short` eller `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Hvis et møte utsetter pausen igjen i ventetiden, starter ventetiden på nytt når møtet er over. Hvis det siste som utsatte pausen, er en app i forgrunnen, gjelder ventetiden etter en app i stedet.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Hyppighet av lange pauser";
 "Advance warning" = "Forhåndsvarsel";
 "Notification" = "Varsling";
+"Strict mode" = "Streng modus";
+"Skip" = "Hopp over";
 "Postpone" = "Utsett";
 "Delay" = "Forsink";
 "Later" = "Senere";

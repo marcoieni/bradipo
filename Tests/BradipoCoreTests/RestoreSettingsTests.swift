@@ -439,6 +439,7 @@ private extension DefaultsKey {
     (DefaultsKey.deferBreaksInFullScreen, true, false),
     (DefaultsKey.appsHoldingBreaks, ["com.example.game": "Example Game"], false),
     (DefaultsKey.ignoredMeetingApps, ["com.example.call": "Example Call"], false),
+    (DefaultsKey.strictBreaks, true, false),
     (DefaultsKey.breakStartSound, true, false),
     (DefaultsKey.showBreakBanner, false, false),
     (DefaultsKey.menuBarCountdown, MenuBarCountdown.always.rawValue, false),

@@ -38,6 +38,7 @@
 "Stop Short Break" = "Encerrar pausa curta";
 "Stop Long Break" = "Encerrar pausa longa";
 "Long break next" = "A próxima pausa será longa";
+"Strict breaks can't be stopped" = "Pausas estritas não podem ser encerradas antes";
 "Snooze Short Break" = "Adiar pausa curta";
 "Snooze Long Break" = "Adiar pausa longa";
 "Restart Timer" = "Reiniciar temporizador";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Pausas curtas antes de uma longa";
 "Warn before a break" = "Avisar antes de uma pausa";
 "Shows a small notice on every display. Your clicks go through it." = "Mostra um pequeno aviso em todas as telas. Seus cliques passam por ele.";
+"Strict breaks" = "Pausas estritas";
+"You can't stop, snooze or shorten a break once it starts." = "Depois que uma pausa começa, você não pode encerrá-la, adiá-la nem encurtá-la.";
 "Snooze length" = "Tempo de adiamento";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Uma pausa adiada não conta para a pausa longa. Depois desse tempo, volta uma pausa do mesmo tipo.";
 "The work interval is shorter, so a snooze lasts at most %@." = "O período de trabalho é mais curto, então um adiamento dura no máximo %@.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Se a pausa longa for a próxima e você ficar longe do Mac por pelo menos esse tempo, a ausência conta como pausa longa e um novo ciclo começa. Você está ausente enquanto a tela está bloqueada, o protetor de tela está ativo, o Mac ou a tela dele está em repouso ou o Mac passou para outro usuário.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "Em uma emergência, bloqueie a tela: a ausência sempre encerra a pausa. As pausas que você inicia manualmente também são estritas. Se você mudar isso durante uma pausa, a mudança vale a partir da próxima.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "O arquivo precisa ser executável, e um script precisa começar com uma linha que indique o interpretador, como `#!/bin/sh`. Ele recebe duas variáveis de ambiente: `BRADIPO_EVENT` é `break-start` ou `break-end`, e `BRADIPO_BREAK` é `short` ou `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "O atalho recebe um dicionário como entrada: `event` é `break-start` ou `break-end`, e `break` é `short` ou `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Se uma reunião adiar a pausa de novo durante o período de tolerância, ele recomeça quando a reunião terminar. Se o último a adiar a pausa for um app em primeiro plano, vale em vez disso o período de tolerância após um app.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Frequência das pausas longas";
 "Advance warning" = "Aviso prévio";
 "Notification" = "Notificação";
+"Strict mode" = "Modo estrito";
+"Skip" = "Pular";
 "Postpone" = "Adiar";
 "Delay" = "Atrasar";
 "Later" = "Mais tarde";

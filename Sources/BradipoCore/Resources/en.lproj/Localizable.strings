@@ -57,6 +57,8 @@
 "Stop Long Break" = "Stop Long Break";
 /* Under the break action, during the last short break of a cycle. */
 "Long break next" = "Long break next";
+/* On the banner during a strict break, in place of its Snooze and Stop buttons. */
+"Strict breaks can't be stopped" = "Strict breaks can't be stopped";
 /* VoiceOver's name for the menu's snooze button, which takes the pause button's place during a break. */
 "Snooze Short Break" = "Snooze Short Break";
 "Snooze Long Break" = "Snooze Long Break";
@@ -184,6 +186,9 @@
 "Short breaks before a long break" = "Short breaks before a long break";
 "Warn before a break" = "Warn before a break";
 "Shows a small notice on every display. Your clicks go through it." = "Shows a small notice on every display. Your clicks go through it.";
+/* A setting, and during a strict break also what's under the menu's greyed-out Stop Short Break or Stop Long Break. */
+"Strict breaks" = "Strict breaks";
+"You can't stop, snooze or shorten a break once it starts." = "You can't stop, snooze or shorten a break once it starts.";
 "Snooze length" = "Snooze length";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long.";
 /* Under the snooze length while the work interval is shorter: the longest a snooze lasts then, such as "5 min". */
@@ -274,6 +279,8 @@
 
 /* Long break length. */
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user.";
+/* Strict breaks. Time away is as for the long break above, such as while the screen is locked. */
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one.";
 /* The script that runs when a break starts, and the one that runs when it ends. */
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`.";
 /* The shortcut that runs when a break starts, and the one that runs when it ends. */
@@ -411,6 +418,9 @@
 /* Other words for the warning before a break: one given ahead of time, and a message on screen. */
 "Advance warning" = "Advance warning";
 "Notification" = "Notification";
+/* Strict breaks by the name that other apps give them, and what they keep someone from doing with a break. */
+"Strict mode" = "Strict mode";
+"Skip" = "Skip";
 "Postpone" = "Postpone";
 "Delay" = "Delay";
 "Later" = "Later";

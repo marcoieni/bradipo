@@ -304,6 +304,9 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
         }
         toggle.action = resting ? snooze : togglePause
         toggleShortcut.action = toggle.action
+        // A strict break can't be snoozed.
+        toggle.isEnabled = !resting || timer.canSnooze
+        toggleShortcut.isEnabled = toggle.isEnabled
         showList()
         removeMinute.isEnabled = timer.canMoveCountdown(by: -BreakTimer.countdownStep)
         addMinute.isEnabled = timer.canMoveCountdown(by: BreakTimer.countdownStep)
@@ -331,7 +334,8 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
     /// a pause chosen from it during a break snoozes the break first, and a snooze length chosen once the break is over
     /// beeps.
     ///
-    /// A break can have no other length to snooze it for, such as outside working hours. The chevron is hidden then.
+    /// A break can have no other length to snooze it for, such as outside working hours or during a strict break. The
+    /// chevron is hidden then.
     /// The item's title names the list, as its help for VoiceOver, which reads the countdown as the item's title
     /// instead (see `StatusText.menuAccessibilityLabel`).
     @objc private func showList() {
