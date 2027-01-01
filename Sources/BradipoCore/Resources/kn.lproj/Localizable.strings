@@ -153,7 +153,7 @@
 "Without it, a break shows only the border glow." = "ಇದನ್ನು ಆಫ್ ಮಾಡಿದರೆ ವಿರಾಮದಲ್ಲಿ ಅಂಚಿನ ಹೊಳಪು ಮಾತ್ರ ಕಾಣಿಸುತ್ತದೆ.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "ಅಂಚಿನ ಹೊಳಪು 0% ಇದೆ, ಆದ್ದರಿಂದ ಬ್ಯಾನರ್ ಇಲ್ಲದೆ ವಿರಾಮದಲ್ಲಿ ಏನೂ ಕಾಣಿಸುವುದಿಲ್ಲ.";
 "Banner size and position" = "ಬ್ಯಾನರ್ ಗಾತ್ರ ಮತ್ತು ಸ್ಥಾನ";
-"Drag the banner during a break or a preview to move or resize it." = "ವಿರಾಮ ಅಥವಾ ಮುನ್ನೋಟದ ವೇಳೆ ಬ್ಯಾನರ್ ಎಳೆದು ಅದರ ಸ್ಥಾನ ಅಥವಾ ಗಾತ್ರವನ್ನು ಬದಲಿಸಿ.";
+"Drag the banner during a break or a preview to move or resize it. Make it larger to keep its buttons in view." = "ವಿರಾಮ ಅಥವಾ ಮುನ್ನೋಟದ ವೇಳೆ ಬ್ಯಾನರ್ ಎಳೆದು ಅದರ ಸ್ಥಾನ ಅಥವಾ ಗಾತ್ರವನ್ನು ಬದಲಿಸಿ. ಅದರ ಬಟನ್‌ಗಳು ಯಾವಾಗಲೂ ಕಾಣಲು ಅದನ್ನು ದೊಡ್ಡದಾಗಿಸಿ.";
 "Short break phrases" = "ಸಣ್ಣ ವಿರಾಮದ ಸಂದೇಶಗಳು";
 "One per line. Each short break shows one of them at random in the banner." = "ಸಾಲಿಗೆ ಒಂದು ಸಂದೇಶ ಬರೆಯಿರಿ. ಪ್ರತಿ ಸಣ್ಣ ವಿರಾಮದಲ್ಲಿ ಅವುಗಳಲ್ಲಿ ಯಾವುದಾದರೂ ಒಂದು ಬ್ಯಾನರ್‌ನಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.";
 "Long break phrases" = "ದೀರ್ಘ ವಿರಾಮದ ಸಂದೇಶಗಳು";

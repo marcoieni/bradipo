@@ -153,7 +153,7 @@
 "Without it, a break shows only the border glow." = "Sem o banner, apenas a borda da tela se ilumina durante a pausa.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "O brilho da borda está em 0%, então sem o banner uma pausa não mostra nada.";
 "Banner size and position" = "Tamanho e posição do banner";
-"Drag the banner during a break or a preview to move or resize it." = "Arraste o banner durante uma pausa ou uma visualização para movê-lo ou redimensioná-lo.";
+"Drag the banner during a break or a preview to move or resize it. Make it larger to keep its buttons in view." = "Arraste o banner durante uma pausa ou uma visualização para movê-lo ou redimensioná-lo. Aumente-o para que os botões fiquem sempre à vista.";
 "Short break phrases" = "Frases para pausas curtas";
 "One per line. Each short break shows one of them at random in the banner." = "Uma por linha. A cada pausa curta, o banner mostra uma delas ao acaso.";
 "Long break phrases" = "Frases para pausas longas";

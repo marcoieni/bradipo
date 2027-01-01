@@ -153,7 +153,7 @@
 "Without it, a break shows only the border glow." = "Išjungus per pertrauką švytės tik ekrano kraštai.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Kraštų švytėjimas nustatytas ties 0%, todėl be juostos per pertrauką nieko nesimatys.";
 "Banner size and position" = "Juostos dydis ir vieta";
-"Drag the banner during a break or a preview to move or resize it." = "Norėdami perkelti juostą ar pakeisti jos dydį, vilkite ją per pertrauką arba peržiūrą.";
+"Drag the banner during a break or a preview to move or resize it. Make it larger to keep its buttons in view." = "Norėdami perkelti juostą ar pakeisti jos dydį, vilkite ją per pertrauką arba peržiūrą. Padidinkite ją, kad jos mygtukai visada būtų matomi.";
 "Short break phrases" = "Trumpų pertraukų žinutės";
 "One per line. Each short break shows one of them at random in the banner." = "Po vieną eilutėje. Per kiekvieną trumpą pertrauką juostoje rodoma atsitiktinai parinkta žinutė.";
 "Long break phrases" = "Ilgų pertraukų žinutės";

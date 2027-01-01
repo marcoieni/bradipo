@@ -205,7 +205,7 @@
 /* In place of the detail of the banner's switch while the border glow is at 0%, whether the switch is on or off. */
 "The border glow is at 0%, so without the banner a break shows nothing." = "The border glow is at 0%, so without the banner a break shows nothing.";
 "Banner size and position" = "Banner size and position";
-"Drag the banner during a break or a preview to move or resize it." = "Drag the banner during a break or a preview to move or resize it.";
+"Drag the banner during a break or a preview to move or resize it. Make it larger to keep its buttons in view." = "Drag the banner during a break or a preview to move or resize it. Make it larger to keep its buttons in view.";
 "Short break phrases" = "Short break phrases";
 "One per line. Each short break shows one of them at random in the banner." = "One per line. Each short break shows one of them at random in the banner.";
 "Long break phrases" = "Long break phrases";

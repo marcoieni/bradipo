@@ -153,7 +153,7 @@
 "Without it, a break shows only the border glow." = "हे बंद केल्यास विश्रांतीत फक्त कडेचा प्रकाश दिसतो.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "कडेच्या प्रकाशाची तीव्रता ०% आहे, म्हणून बॅनरशिवाय विश्रांतीत काहीही दिसत नाही.";
 "Banner size and position" = "बॅनरचा आकार आणि जागा";
-"Drag the banner during a break or a preview to move or resize it." = "विश्रांती किंवा पूर्वावलोकनादरम्यान बॅनर ओढून त्याची जागा किंवा आकार बदला.";
+"Drag the banner during a break or a preview to move or resize it. Make it larger to keep its buttons in view." = "विश्रांती किंवा पूर्वावलोकनादरम्यान बॅनर ओढून त्याची जागा किंवा आकार बदला. आकार मोठा केल्यास त्याची बटणे नेहमी दिसतात.";
 "Short break phrases" = "लहान विश्रांतीसाठी वाक्ये";
 "One per line. Each short break shows one of them at random in the banner." = "प्रत्येक ओळीवर एक वाक्य लिहा. प्रत्येक लहान विश्रांतीत त्यांपैकी एखादे वाक्य बॅनरवर दिसते.";
 "Long break phrases" = "मोठ्या विश्रांतीसाठी वाक्ये";

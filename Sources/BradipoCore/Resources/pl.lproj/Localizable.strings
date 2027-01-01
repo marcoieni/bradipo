@@ -153,7 +153,7 @@
 "Without it, a break shows only the border glow." = "Po wyłączeniu widoczna będzie tylko poświata na krawędziach ekranu.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Poświata na krawędziach jest ustawiona na 0%, więc bez banera przerwa nic nie pokazuje.";
 "Banner size and position" = "Rozmiar i położenie banera";
-"Drag the banner during a break or a preview to move or resize it." = "Podczas przerwy lub podglądu przeciągnij baner, aby go przesunąć lub zmienić jego rozmiar.";
+"Drag the banner during a break or a preview to move or resize it. Make it larger to keep its buttons in view." = "Podczas przerwy lub podglądu przeciągnij baner, aby go przesunąć lub zmienić jego rozmiar. Powiększ go, aby jego przyciski były zawsze widoczne.";
 "Short break phrases" = "Teksty krótkich przerw";
 "One per line. Each short break shows one of them at random in the banner." = "Jeden tekst na wiersz. Przy każdej krótkiej przerwie baner wyświetla jeden z nich losowo.";
 "Long break phrases" = "Teksty długich przerw";

@@ -153,7 +153,7 @@
 "Without it, a break shows only the border glow." = "عند إيقافها يظهر أثناء الاستراحة توهج الحواف فقط.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "توهج الحواف عند 0%، لذا لا يظهر شيء أثناء الاستراحة من دون اللافتة.";
 "Banner size and position" = "حجم اللافتة وموضعها";
-"Drag the banner during a break or a preview to move or resize it." = "اسحب اللافتة أثناء الاستراحة أو المعاينة لتحريكها أو تغيير حجمها.";
+"Drag the banner during a break or a preview to move or resize it. Make it larger to keep its buttons in view." = "اسحب اللافتة أثناء الاستراحة أو المعاينة لتحريكها أو تغيير حجمها. كبّرها لتبقى أزرارها ظاهرة.";
 "Short break phrases" = "عبارات الاستراحة القصيرة";
 "One per line. Each short break shows one of them at random in the banner." = "اكتب عبارة في كل سطر. تعرض اللافتة عبارة عشوائية منها في كل استراحة قصيرة.";
 "Long break phrases" = "عبارات الاستراحة الطويلة";

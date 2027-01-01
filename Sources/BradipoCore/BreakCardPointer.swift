@@ -4,6 +4,11 @@ import Foundation
 /// What the pointer is doing on a break banner: whether it has moved onto the banner, which brings up the banner's
 /// buttons in place of its phrase, and the button it's on or holds down.
 ///
+/// A banner with room for its phrase and its buttons at once, as `BreakCardLayout` says, shows both wherever the
+/// pointer is. Its buttons take clicks by the same rules, so a click on one presses it the first time, as the pointer
+/// moved onto the banner to get there. Only a click under a pointer that hasn't moved since the banner came up presses
+/// none, as it was most likely meant for what was there before.
+///
 /// The banner's view takes every mouse event itself, so that a press anywhere, also on a button, can turn into a drag
 /// that moves the banner. This says what those events come to. Points and frames are measured from the card's top-left
 /// corner, and locations on screen as AppKit measures them.

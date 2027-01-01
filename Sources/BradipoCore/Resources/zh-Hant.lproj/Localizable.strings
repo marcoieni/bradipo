@@ -153,7 +153,7 @@
 "Without it, a break shows only the border glow." = "關閉後，休息時只有螢幕邊緣會發光。";
 "The border glow is at 0%, so without the banner a break shows nothing." = "邊緣光暈強度為 0%，因此沒有橫幅時，休息期間不會顯示任何內容。";
 "Banner size and position" = "橫幅大小與位置";
-"Drag the banner during a break or a preview to move or resize it." = "休息或預覽時可拖移橫幅來移動位置或調整大小。";
+"Drag the banner during a break or a preview to move or resize it. Make it larger to keep its buttons in view." = "休息或預覽時可拖移橫幅來移動位置或調整大小。放大後，橫幅會一直顯示按鈕。";
 "Short break phrases" = "短休息提示語";
 "One per line. Each short break shows one of them at random in the banner." = "每行一句。每次短休息時，橫幅會隨機顯示其中一句。";
 "Long break phrases" = "長休息提示語";

@@ -153,7 +153,7 @@
 "Without it, a break shows only the border glow." = "Muuten tauon aikana näkyy vain näytön reunan hohde.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Reunan hohde on 0 %, joten ilman taukopalkkia tauko ei näytä mitään.";
 "Banner size and position" = "Palkin koko ja sijainti";
-"Drag the banner during a break or a preview to move or resize it." = "Siirrä palkkia tai muuta sen kokoa vetämällä tauon tai esikatselun aikana.";
+"Drag the banner during a break or a preview to move or resize it. Make it larger to keep its buttons in view." = "Siirrä palkkia tai muuta sen kokoa vetämällä tauon tai esikatselun aikana. Kun suurennat sitä, sen painikkeet pysyvät näkyvissä.";
 "Short break phrases" = "Lyhyen tauon tekstit";
 "One per line. Each short break shows one of them at random in the banner." = "Yksi teksti riville. Jokaisella lyhyellä tauolla palkissa näkyy yksi satunnaisesti valittu teksti.";
 "Long break phrases" = "Pitkän tauon tekstit";
