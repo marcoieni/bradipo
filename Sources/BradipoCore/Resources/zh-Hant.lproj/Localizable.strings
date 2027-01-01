@@ -142,7 +142,7 @@
 "Preview a break" = "預覽休息";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "像短休息一樣顯示螢幕邊緣的光暈和橫幅。不計為休息。";
 "Cover the screen during breaks" = "休息時遮蓋螢幕";
-"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "在休息結束前隱藏你的 App。若要提早結束，請按 Esc 或按一下橫幅上的「結束」。";
+"Hides your apps until the break ends. To end it early, click Stop on the banner." = "在休息結束前隱藏你的 App。若要提早結束，請按一下橫幅上的「結束」。";
 "Show the break banner" = "顯示休息橫幅";
 "Without it, a break shows only the border glow." = "關閉後，休息時只有螢幕邊緣會發光。";
 "The border glow is at 0%, so without the banner a break shows nothing." = "邊緣光暈強度為 0%，因此沒有橫幅時，休息期間不會顯示任何內容。";

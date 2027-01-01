@@ -121,23 +121,6 @@ private final class RegularApp: NSRunningApplication, @unchecked Sendable {
     #expect(bounds(layer: 0, alpha: 0) == nil)
 }
 
-@MainActor @Test func onlyAnAppWithAWindowAboveTheCoverKeepsTheKeyboard() {
-    func keepsKeyboard(layers: [Int], owner: pid_t = 123, alpha: Double = 1) -> Bool {
-        ActivityMonitor.hasWindowAboveBreakCover(123, windows: layers.map {
-            [kCGWindowOwnerPID: owner, kCGWindowLayer: $0, kCGWindowAlpha: alpha,
-             kCGWindowBounds: CGRect(x: 0, y: 100, width: 600, height: 60).dictionaryRepresentation]
-        })
-    }
-
-    let cover = NSWindow.Level.breakCover.rawValue
-    // An ordinary window, a floating one, and one level with the cover are all hidden by it.
-    #expect(!keepsKeyboard(layers: []))
-    #expect(!keepsKeyboard(layers: [NSWindow.Level.normal.rawValue, NSWindow.Level.floating.rawValue, cover]))
-    #expect(keepsKeyboard(layers: [NSWindow.Level.normal.rawValue, cover + 1]))
-    #expect(!keepsKeyboard(layers: [cover + 1], owner: 456))
-    #expect(!keepsKeyboard(layers: [cover + 1], alpha: 0))
-}
-
 private func desktopIcons(on display: CGRect) -> NSDictionary {
     [kCGWindowLayer: CGWindowLevelForKey(.desktopIconWindow), kCGWindowBounds: display.dictionaryRepresentation]
 }

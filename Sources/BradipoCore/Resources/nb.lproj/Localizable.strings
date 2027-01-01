@@ -142,7 +142,7 @@
 "Preview a break" = "Forhåndsvis en pause";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Viser kantlyset og banneret slik en kort pause ville gjort. Det teller ikke som en pause.";
 "Cover the screen during breaks" = "Dekk skjermen i pauser";
-"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Skjuler appene dine til pausen er over. Trykk på Esc eller klikk på «Avslutt» i banneret for å avslutte den tidligere.";
+"Hides your apps until the break ends. To end it early, click Stop on the banner." = "Skjuler appene dine til pausen er over. Klikk på «Avslutt» i banneret for å avslutte den tidligere.";
 "Show the break banner" = "Vis pausebanneret";
 "Without it, a break shows only the border glow." = "Uten banneret vises bare lyset langs skjermkanten i pausen.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Kantlyset står på 0 %, så uten banneret viser en pause ingenting.";

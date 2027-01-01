@@ -142,7 +142,7 @@
 "Preview a break" = "Pertraukos peržiūra";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Rodo kraštų švytėjimą ir juostą kaip trumpa pertrauka. Neskaičiuojama kaip pertrauka.";
 "Cover the screen during breaks" = "Uždengti ekraną per pertraukas";
-"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Paslepia programas iki pertraukos pabaigos. Norėdami ją baigti anksčiau, paspauskite „Esc“ arba juostoje spustelėkite „Baigti“.";
+"Hides your apps until the break ends. To end it early, click Stop on the banner." = "Paslepia programas iki pertraukos pabaigos. Norėdami ją baigti anksčiau, juostoje spustelėkite „Baigti“.";
 "Show the break banner" = "Rodyti pertraukos juostą";
 "Without it, a break shows only the border glow." = "Išjungus per pertrauką švytės tik ekrano kraštai.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Kraštų švytėjimas nustatytas ties 0%, todėl be juostos per pertrauką nieko nesimatys.";

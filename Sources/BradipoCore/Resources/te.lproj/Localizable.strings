@@ -142,7 +142,7 @@
 "Preview a break" = "విరామం ప్రివ్యూ";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "చిన్న విరామంలాగే అంచుల వెలుగును, బ్యానర్‌ను చూపుతుంది. దీన్ని విరామంగా లెక్కించరు.";
 "Cover the screen during breaks" = "విరామాల్లో స్క్రీన్‌ను కప్పు";
-"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "విరామం ముగిసే వరకు మీ యాప్‌లను దాచిపెడుతుంది. ముందుగానే ముగించడానికి Esc నొక్కండి లేదా బ్యానర్‌లో “ముగించు” క్లిక్ చేయండి.";
+"Hides your apps until the break ends. To end it early, click Stop on the banner." = "విరామం ముగిసే వరకు మీ యాప్‌లను దాచిపెడుతుంది. ముందుగానే ముగించడానికి బ్యానర్‌లో “ముగించు” క్లిక్ చేయండి.";
 "Show the break banner" = "విరామ బ్యానర్ చూపు";
 "Without it, a break shows only the border glow." = "దీన్ని ఆఫ్ చేస్తే విరామంలో అంచుల వెలుగు మాత్రమే కనిపిస్తుంది.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "అంచుల వెలుగు 0% వద్ద ఉంది, కాబట్టి బ్యానర్ లేకుంటే విరామంలో ఏమీ కనిపించదు.";

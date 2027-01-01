@@ -142,7 +142,7 @@
 "Preview a break" = "Onyesho la awali la mapumziko";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Huonyesha mwangaza wa ukingo na bango kama mapumziko mafupi. Halihesabiwi kama mapumziko.";
 "Cover the screen during breaks" = "Funika skrini wakati wa mapumziko";
-"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Huficha programu zako hadi mapumziko yaishe. Ili kuyamaliza mapema, bonyeza Esc au bofya “Maliza” kwenye bango.";
+"Hides your apps until the break ends. To end it early, click Stop on the banner." = "Huficha programu zako hadi mapumziko yaishe. Ili kuyamaliza mapema, bofya “Maliza” kwenye bango.";
 "Show the break banner" = "Onyesha bango la mapumziko";
 "Without it, a break shows only the border glow." = "Ukizima bango, utaona mwangaza wa ukingo pekee wakati wa mapumziko.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Mwangaza wa ukingo uko kwenye 0%, kwa hivyo bila bango, mapumziko hayaonyeshi chochote.";

@@ -142,7 +142,7 @@
 "Preview a break" = "ดูตัวอย่างการพัก";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "แสดงแสงที่ขอบหน้าจอและแบนเนอร์เหมือนการพักสั้น โดยไม่นับเป็นการพัก";
 "Cover the screen during breaks" = "บังหน้าจอขณะพัก";
-"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "ซ่อนแอปของคุณจนกว่าการพักจะสิ้นสุด หากต้องการจบก่อน ให้กด Esc หรือคลิก “จบ” บนแบนเนอร์";
+"Hides your apps until the break ends. To end it early, click Stop on the banner." = "ซ่อนแอปของคุณจนกว่าการพักจะสิ้นสุด หากต้องการจบก่อน ให้คลิก “จบ” บนแบนเนอร์";
 "Show the break banner" = "แสดงแบนเนอร์พัก";
 "Without it, a break shows only the border glow." = "เมื่อปิด จะแสดงเพียงแสงเรืองที่ขอบหน้าจอขณะพัก";
 "The border glow is at 0%, so without the banner a break shows nothing." = "แสงที่ขอบหน้าจออยู่ที่ 0% ดังนั้นหากไม่มีแบนเนอร์ จะไม่มีอะไรแสดงขณะพัก";

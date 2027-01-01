@@ -142,7 +142,7 @@
 "Preview a break" = "Pretpregled stanke";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Prikazuje sjaj ruba i natpis kao što bi to učinila kratka stanka. Ne računa se kao stanka.";
 "Cover the screen during breaks" = "Prekrij zaslon tijekom stanki";
-"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Skriva aplikacije do kraja stanke. Da biste je završili ranije, pritisnite Esc ili kliknite „Završi” na natpisu.";
+"Hides your apps until the break ends. To end it early, click Stop on the banner." = "Skriva aplikacije do kraja stanke. Da biste je završili ranije, kliknite „Završi” na natpisu.";
 "Show the break banner" = "Prikaži natpis za stanku";
 "Without it, a break shows only the border glow." = "Bez natpisa tijekom stanke svijetli samo rub zaslona.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Sjaj ruba je na 0 %, pa bez natpisa stanka ne prikazuje ništa.";

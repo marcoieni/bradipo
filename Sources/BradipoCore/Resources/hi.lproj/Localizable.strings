@@ -142,7 +142,7 @@
 "Preview a break" = "ब्रेक का प्रीव्यू देखें";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "छोटे ब्रेक की तरह किनारों की चमक और बैनर दिखाता है। इसे ब्रेक नहीं गिना जाता।";
 "Cover the screen during breaks" = "ब्रेक के दौरान स्क्रीन ढकें";
-"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "ब्रेक खत्म होने तक आपके ऐप छिपे रहते हैं। इसे पहले समाप्त करने के लिए Esc दबाएँ या बैनर पर “समाप्त करें” पर क्लिक करें।";
+"Hides your apps until the break ends. To end it early, click Stop on the banner." = "ब्रेक खत्म होने तक आपके ऐप छिपे रहते हैं। इसे पहले समाप्त करने के लिए बैनर पर “समाप्त करें” पर क्लिक करें।";
 "Show the break banner" = "ब्रेक का बैनर दिखाएँ";
 "Without it, a break shows only the border glow." = "इसे बंद करने पर ब्रेक के दौरान सिर्फ़ स्क्रीन के किनारे चमकते हैं।";
 "The border glow is at 0%, so without the banner a break shows nothing." = "किनारों की चमक 0% पर है, इसलिए बैनर के बिना ब्रेक में कुछ भी नहीं दिखता।";

@@ -206,7 +206,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .workingHoursOnly: "Outside them, no break comes due, and the countdown waits at its full length."
         // The preview is a short break, as most are. Nothing but the screen knows of it.
         case .previewBreak: "Shows the border glow and the banner as a short break would. It doesn't count as a break."
-        case .coverScreen: "Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner."
+        case .coverScreen: "Hides your apps until the break ends. To end it early, click Stop on the banner."
         case .showBanner: "Without it, a break shows only the border glow."
         // A preview's banner is the one to drag without waiting for a break.
         case .bannerPlacement: "Drag the banner during a break or a preview to move or resize it."

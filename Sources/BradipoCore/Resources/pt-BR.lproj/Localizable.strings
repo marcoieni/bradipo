@@ -142,7 +142,7 @@
 "Preview a break" = "Visualizar uma pausa";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Mostra o brilho da borda e o banner como uma pausa curta faria. Não conta como pausa.";
 "Cover the screen during breaks" = "Cobrir a tela durante as pausas";
-"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Oculta seus apps até o fim da pausa. Para encerrá-la antes, pressione Esc ou clique em “Encerrar” no banner.";
+"Hides your apps until the break ends. To end it early, click Stop on the banner." = "Oculta seus apps até o fim da pausa. Para encerrá-la antes, clique em “Encerrar” no banner.";
 "Show the break banner" = "Mostrar o banner de pausa";
 "Without it, a break shows only the border glow." = "Sem o banner, apenas a borda da tela se ilumina durante a pausa.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "O brilho da borda está em 0%, então sem o banner uma pausa não mostra nada.";

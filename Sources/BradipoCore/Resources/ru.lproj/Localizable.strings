@@ -142,7 +142,7 @@
 "Preview a break" = "Предпросмотр перерыва";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Показывает подсветку краёв и баннер так же, как короткий перерыв. Не засчитывается как перерыв.";
 "Cover the screen during breaks" = "Закрывать экран во время перерывов";
-"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Скрывает приложения до конца перерыва. Чтобы закончить его раньше, нажмите Esc или «Закончить» на баннере.";
+"Hides your apps until the break ends. To end it early, click Stop on the banner." = "Скрывает приложения до конца перерыва. Чтобы закончить его раньше, нажмите «Закончить» на баннере.";
 "Show the break banner" = "Показывать баннер перерыва";
 "Without it, a break shows only the border glow." = "Без баннера во время перерыва видна только подсветка краёв экрана.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Подсветка краёв на 0 %, поэтому без баннера во время перерыва ничего не видно.";
