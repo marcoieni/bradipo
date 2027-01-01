@@ -189,7 +189,7 @@
     gap: calc(6 * var(--bradipo-pt)); width: auto; height: calc(34 * var(--bradipo-pt)); padding: 0 calc(11 * var(--bradipo-pt)); color: inherit; white-space: nowrap;
   }
   & .bradipo-banner-controls :is(.bradipo-stop, [data-do="snooze"]) { padding: 0 calc(13 * var(--bradipo-pt)); }
-  /* As wide as a finger needs, in a phone's banner too. */
+  /* The narrowest of them, so a mouse can also click a little beside it. A finger gets more room, below. */
   & .bradipo-banner-controls [data-do="snooze-for"]::after { content: ""; position: absolute; inset: 0 calc(-4 * var(--bradipo-pt)) 0 0; }
   & .bradipo-banner-controls [data-do="snooze-for"] { padding: 0 calc(10 * var(--bradipo-pt)) 0 calc(8 * var(--bradipo-pt)); }
   & .bradipo-banner-controls .bradipo-segment + .bradipo-segment { margin-left: var(--bradipo-pt); }
@@ -426,15 +426,16 @@
   /* Too narrow for a sidebar: its sections become a row of tiles, and the panel's title says which one is selected. */
   @container bradipo-settings (max-width: 560px) {
     & .bradipo-window { grid-template: fit-content(50%) minmax(0, 1fr) / minmax(0, 1fr); }
-    & .bradipo-sidebar { grid-template-rows: auto minmax(0, 1fr); padding-top: 10px; border-right: 0; border-bottom: .5px solid light-dark(rgb(0 0 0 / .1), rgb(255 255 255 / .13)); }
+    & .bradipo-sidebar { grid-template-rows: auto minmax(0, 1fr); padding-top: 8px; border-right: 0; border-bottom: .5px solid light-dark(rgb(0 0 0 / .1), rgb(255 255 255 / .13)); }
     & .bradipo-lights { display: none; }
     & .bradipo-tabs { max-height: 180px; padding: 6px 10px; }
     & .bradipo-no-results { padding: 2px 6px; }
     & .bradipo-tabs:not([data-results]) { display: flex; }
     & .bradipo-tabs:not([data-results]) .bradipo-tab { flex: 1; justify-content: center; padding: 6px 0; }
     & .bradipo-tabs:not([data-results]) .bradipo-tab-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    & .bradipo-panel { padding: 0 12px 12px; }
-    & .bradipo-panel-title { margin: 0 -12px; }
+    & .bradipo-panel { padding: 0 12px 12px; scroll-padding-top: 38px; }
+    & .bradipo-panel-title { height: 34px; margin: 0 -12px; background: linear-gradient(var(--panel) 27px, transparent); }
+    & .bradipo-panel-title::before { height: 27px; }
     & .bradipo-slider { width: 110px; }
     & .bradipo-hours { gap: 6px 4px; }
   }
@@ -448,17 +449,82 @@
   @container bradipo-settings (max-width: 280px) {
     & .bradipo-control:has(.bradipo-button, .bradipo-color, .bradipo-slider, a) { grid-column: 1 / -1; margin: 6px 0 0; }
   }
-  /* A phone zooms in on a field with smaller text. */
+
+  /* MARK: Touch */
+
+  /* What a finger taps is about 44px tall. Where it can, only the area around a control grows and not its look, and never
+     over another control. */
   @media (pointer: coarse) {
+    & :is(.bradipo-segment, .bradipo-stop, .bradipo-control .bradipo-button, .bradipo-segments label, .bradipo-link, .bradipo-control > a, .bradipo-info, .bradipo-tab)::after { content: ""; position: absolute; }
+
+    /* A phone zooms in on a field with smaller text. */
     & :is(input, select, textarea) { font-size: 16px; }
     & .bradipo-phrases { line-height: 20px; }
+
+    &.bradipo-menu { width: min(300px, 100vw - 16px); font-size: 15px; }
+    & .bradipo-menu-timer { height: 50px; }
+    & .bradipo-menu-timer .bradipo-capsule:last-of-type { margin-left: 12px; }
+    & .bradipo-segment { width: 36px; height: 36px; }
+    & .bradipo-segment + .bradipo-segment::before { top: 11px; }
+    & .bradipo-segment::after { inset: -4px 0; }
+    & :is(.bradipo-menu-item, .bradipo-list-item) { align-content: center; min-height: 44px; }
+    & .bradipo-menu-item kbd { display: none; }
+    /* They can be taller than a phone on its side. The menu doesn't scroll while its list is open, which it would cut off. */
+    &.bradipo-menu:not(:has(.bradipo-list:not([hidden]))), & .bradipo-list { overflow-y: auto; }
+    & .bradipo-list { max-height: 100dvh; }
+
+    body > & .bradipo-banner-controls .bradipo-segment:not([data-do="snooze"]) { width: calc(44 * var(--bradipo-pt)); padding: 0; }
+    & .bradipo-stop { position: relative; }
+    & .bradipo-banner-controls :is(.bradipo-segment, .bradipo-stop)::after { inset: calc(17 * var(--bradipo-pt) - 22px) 0; }
+
+    /* With a line as tall as the field, or Safari leaves a date at its top. */
+    &.bradipo-dialog > .bradipo-field, & .bradipo-dialog-buttons .bradipo-button { height: 40px; line-height: 38px; }
+
+    & .bradipo-row { align-content: center; min-height: 44px; padding-block: 12px; }
+    & :is(.bradipo-button, .bradipo-link, .bradipo-control > a) { position: relative; }
+    & :is(.bradipo-control .bradipo-button, .bradipo-segments label)::after { inset: -10px 0; }
+    & .bradipo-link::after { inset: -9px 0; }
+    & .bradipo-control > a::after { inset: -14px 0; }
+    & .bradipo-info::after { inset: -10px -6px -10px -10px; }
+    & .bradipo-switch::after { inset: -14px -10px -14px -5px; }
+    & .bradipo-popup select, & .bradipo-slider { height: 44px; }
+    & .bradipo-popup > span { top: 12px; }
+    & .bradipo-color { height: 32px; }
+    & .bradipo-field { height: 34px; }
+    /* Side by side, as half of a row is too short for each. */
+    & .bradipo-stepper { grid-auto-flow: column; width: 72px; height: 32px; }
+    & .bradipo-stepper::before { inset: 4px auto 4px 50%; width: 1px; height: auto; }
+    & .bradipo-stepper button:is(:first-child, :last-child)::after { inset: -6px 0; }
+    /* A finger gets the system's own picker for a time. */
+    & .bradipo-time .bradipo-stepper { display: none; }
+    & .bradipo-time, & .bradipo-time input { height: 34px; }
+    & .bradipo-day, & .bradipo-day:has(.bradipo-time) { margin-block: -9px; }
+    & .bradipo-icon-button { width: 32px; height: 40px; margin: -8px -9.5px; }
+    & .bradipo-hours .bradipo-icon-button:nth-child(3) { margin-inline: -4px -1px; }
+
+    & .bradipo-search :is(input, .bradipo-icon-button) { height: 32px; }
+    & .bradipo-search > .bradipo-icon { top: 8.5px; }
+    & .bradipo-tabs[data-results] .bradipo-tab { padding-block: 10px; }
+    @container bradipo-settings (width > 560px) { & .bradipo-search { margin-top: -6px; } }
+    @container bradipo-settings (max-width: 560px) {
+      & .bradipo-tab { position: relative; }
+      & .bradipo-tabs:not([data-results]) .bradipo-tab::after { inset: -6px 0; }
+    }
+  }
+  /* The buttons of a phone's banner take the sloth's place too, or they'd be too small for a finger. */
+  @media (pointer: coarse) and (max-width: 640px) {
+    body > & .bradipo-banner-controls { margin-left: calc(-54 * var(--bradipo-pt)); }
+    body > & .bradipo-banner-controls [data-do="snooze"] .bradipo-icon { display: none; }
+    body > &:not([data-stretched]) .bradipo-phrase { max-width: calc(285 * var(--bradipo-pt)); }
+    & .bradipo-avatar { transition: opacity .18s ease-out; }
+    body > &[data-open] .bradipo-avatar { opacity: 0; }
   }
 
   /* MARK: Motion */
 
   @media (prefers-reduced-motion: reduce) {
     &.bradipo-glow, body > &.bradipo-banner { animation: none; }
-    & .bradipo-tide::before, & .bradipo-banner-middle > *, & .bradipo-switch, & .bradipo-switch::before, & .bradipo-row::after { transition: none; }
+    & .bradipo-tide::before, & .bradipo-banner-middle > *, & .bradipo-avatar, & .bradipo-switch, & .bradipo-switch::before, & .bradipo-row::after { transition: none; }
   }
 }
 

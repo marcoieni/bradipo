@@ -778,7 +778,7 @@ const Bradipo = (() => {
         left >= 0 && left + width <= root.clientWidth && top >= 0 && top + height <= innerHeight) ?? all.at(-1);
       const parent = list.offsetParent.getBoundingClientRect();
       list.style.left = `${clamp(left, 0, Math.max(0, root.clientWidth - width)) - parent.left}px`;
-      list.style.top = `${top - parent.top}px`;
+      list.style.top = `${clamp(top, 0, Math.max(0, innerHeight - height)) - parent.top}px`;
     }
 
     opener.addEventListener("click", () => {
@@ -791,6 +791,8 @@ const Bradipo = (() => {
           onpointermove: (event) => event.currentTarget.focus({ preventScroll: true }),
         }, name)));
       list.hidden = false;
+      // Or it stays scrolled from the last time.
+      list.scrollTop = 0;
       place();
       opener.setAttribute("aria-expanded", "true");
       list.querySelector("button").focus({ preventScroll: true });
@@ -802,7 +804,7 @@ const Bradipo = (() => {
       if (event.key === "Escape" || event.key === "ArrowLeft") {
         event.preventDefault();
         close(true);
-      } else moveFocus(event, usable(list, "button"));
+      } else if (moveFocus(event, usable(list, "button"))) reveal(document.activeElement, list);
       event.stopPropagation();
     });
     return close;
@@ -935,6 +937,7 @@ const Bradipo = (() => {
 
   function openMenu(byKeyboard = false) {
     menu.hidden = false;
+    menu.scrollTop = 0;
     statusItem.setAttribute("aria-expanded", "true");
     tick();
     placeMenu();
@@ -962,6 +965,7 @@ const Bradipo = (() => {
     const { left, bottom } = statusItem.getBoundingClientRect();
     menu.style.left = `${clamp(left, 8, Math.max(8, root.clientWidth - menu.offsetWidth - 8))}px`;
     menu.style.top = `${bottom + 4}px`;
+    menu.style.maxHeight = `${innerHeight - bottom - 4}px`;
   }
 
   menu.addEventListener("keydown", (event) => {
@@ -977,6 +981,7 @@ const Bradipo = (() => {
       const inRow = row.includes(document.activeElement);
       if (inRow && event.key.match(/^Arrow(Left|Right)$/)) moveFocus(event, row, "ArrowLeft", "ArrowRight");
       else moveFocus(event, [inRow ? document.activeElement : row[0], ...usable(menu, ".bradipo-menu-item")]);
+      reveal(document.activeElement, menu);
     }
   });
   menu.addEventListener("pointerleave", (event) => {
@@ -2061,7 +2066,7 @@ const Bradipo = (() => {
     if (!chosen) tour.scrollTo(home);
     if (!takesFocus || !place.setting) return;
     const control = mainControl(pane.rows.get(place.setting)), row = control?.closest(".bradipo-row");
-    if (row) reveal(row, pane.panel, TITLE_HEIGHT);
+    if (row) reveal(row, pane.panel, titleHeight());
     // The field that a finger's tap would focus brings up a keyboard over the setting.
     if (!control || (isClick && matchMedia("(pointer: coarse)").matches)) return;
     control.focus({ preventScroll: true });
@@ -2091,7 +2096,7 @@ const Bradipo = (() => {
 
   let unmark;
   /** Of the panel, which its rows scroll under. */
-  const TITLE_HEIGHT = 52;
+  const titleHeight = () => pane.panel.firstElementChild.offsetHeight;
 
   /** Shows a section, or a setting in it, marked for a moment. */
   function show(place) {
@@ -2111,8 +2116,8 @@ const Bradipo = (() => {
     const row = pane.rows.get(place.setting);
     if (row) {
       const box = row.parentNode.getBoundingClientRect(), view = pane.panel.getBoundingClientRect();
-      pane.panel.scrollTop += box.top - view.top - TITLE_HEIGHT;
-      reveal(row, pane.panel, TITLE_HEIGHT);
+      pane.panel.scrollTop += box.top - view.top - titleHeight();
+      reveal(row, pane.panel, titleHeight());
       row.setAttribute("data-marked", "");
       unmark = setTimeout(() => row.removeAttribute("data-marked"), 1500);
     }

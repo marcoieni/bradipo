@@ -232,8 +232,9 @@ main, .foot { position: relative; isolation: isolate; }
   overflow: hidden; box-shadow: inset 0 -26px 40px -22px var(--mist), inset 0 -6px 14px -4px var(--mist);
 }
 .snooze p { max-width: 27em; margin-top: 16px; font-size: 1.1875rem; }
-/* 481 points wide, and with the pointer that resizes it on its right edge. */
-.close-up { --bradipo-banner-size: min(27px, (100vw - 2 * var(--gutter) - 2 * var(--pad)) / 30.2); position: relative; width: fit-content; margin: 38px 0 8px auto; }
+/* 481 points wide, and with the pointer that resizes it on its right edge. On a phone it's as large as the real one, to be
+   read, and the card cuts it off. */
+.close-up { --bradipo-banner-size: clamp(16px, (100vw - 2 * var(--gutter) - 2 * var(--pad)) / 30.2, 27px); position: relative; width: fit-content; margin: 38px 0 8px auto; }
 .close-up > svg { --width: calc(var(--bradipo-banner-size) * 1.26); position: absolute; right: calc(var(--width) / -2); top: calc(50% - var(--width) / 4); width: var(--width); fill: #000; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; overflow: visible; }
 .weight { --focus: #fff; background: url(images/swell.svg) bottom / 100% 42% no-repeat, #14294d; color: #fff; }
 .weight dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 20px; margin: 40px 0; }
@@ -327,15 +328,28 @@ details li + li { margin-top: 6px; }
 .waves img { right: calc(var(--edge) + 100px); bottom: 0; width: 84px; }
 .waves img + img { right: var(--edge); bottom: 18px; width: 52px; }
 
-/* The links give way to the sloth and to the light and dark button, each of them as a whole. */
+/* As tall as a finger needs. */
+@media (pointer: coarse) {
+  .author p a { display: inline-block; padding-block: 8px; }
+  .foot nav { row-gap: 0; margin-block: -10px; }
+  .foot nav a { padding-block: 10px; }
+  .bradipo-note button { margin-block: -10px; padding-block: 10px; }
+}
+
+/* The links give way to the sloth and to the light and dark button, each of them as a whole. GitHub goes first, then
+   Settings, which is next on the page, and Install always stays. */
 @media (max-width: 600px), (pointer: coarse) {
   .bar a { padding-inline: 7px; }
   .bar .home { margin-left: -7px; }
-  .bar nav { flex: 1; flex-wrap: wrap; min-width: 0; height: 44px; overflow: clip; }
+  .bar nav { flex: 1; overflow: clip; container-type: inline-size; }
+  /* A little more than four, three and two links take in San Francisco. In a wider font the last one's padding gives way.
+     In cap, as unlike em it follows the browser's minimum font size. What's hidden this way can't be tapped, but the
+     keyboard still gets to it. */
+  @container (max-width: 25.6cap) { .bar nav :nth-child(4) { position: absolute; clip-path: inset(50%); } }
+  @container (max-width: 19.1cap) { .bar nav :nth-child(1) { position: absolute; clip-path: inset(50%); } }
+  @container (max-width: 12.5cap) { .bar nav :nth-child(2) { position: absolute; clip-path: inset(50%); } }
   /* All of them, for the keyboard. */
-  .bar nav:has(:focus-visible) { align-self: start; min-width: auto; height: auto; background: var(--page); }
-  /* Or the first link would stay on the first line, cut. */
-  .bar nav::before { content: ""; height: 100%; }
+  .bar nav:has(:focus-visible) { flex-wrap: wrap; align-self: start; container-type: normal; background: var(--page); }
 }
 
 /* The window above what explains it, where they don't fit side by side, and not pinned where it would leave no room. */
@@ -344,11 +358,13 @@ details li + li { margin-top: 6px; }
   .hero > .command { max-width: 540px; margin-top: 14px; }
   /* Below the small print, and larger where there's room beside it. */
   .sunbed { width: clamp(var(--beach) * 1.75, 100% - 44.6cap, 205px); }
-  .tour { --bradipo-settings-height: min(512px, 46svh); display: block; }
+  .tour { --bradipo-settings-height: min(512px, 48svh); display: block; }
   .tour-window { top: var(--bar); z-index: 2; margin-inline: calc(-1 * var(--gutter)); padding: 12px var(--gutter) 14px; background: linear-gradient(var(--page) calc(100% - 8px), transparent); }
   .stage { overflow: visible; max-width: 720px; margin-inline: auto; padding: 0; background: none; }
   .tour-window .fine { max-width: 720px; margin-inline: auto; font-size: .875rem; }
-  .tour-blocks > :nth-child(n) { min-height: 40svh; }
+  /* Short enough for a text to show below the window while its section does, and tall enough to keep the one before it from
+     showing right under the caption, also once a phone's toolbar is gone, which svh doesn't follow. */
+  .tour-blocks > :nth-child(n) { min-height: 31svh; padding-block: 10px; }
   .tour-blocks { max-width: 34em; margin-inline: auto; }
   /* So that what gets the focus isn't under the window. */
   .tour-blocks :is(a, button) { scroll-margin-top: calc(var(--bradipo-settings-height) + 110px); }
@@ -357,6 +373,7 @@ details li + li { margin-top: 6px; }
 @media (max-width: 940px) and (max-height: 600px) {
   .tour { --bradipo-settings-height: 400px; }
   .tour-window { position: static; }
+  .tour-blocks > :nth-child(n) { min-height: 0; padding-block: 16px; }
 }
 @media (max-width: 600px) {
   body { font-size: 1.0625rem; }
@@ -372,20 +389,27 @@ details li + li { margin-top: 6px; }
   .tour-window .fine { margin-top: 10px; line-height: 1.4; }
   .bradipo-note-status:empty { display: none; }
   .tour-blocks { font-size: 1rem; line-height: 1.4; }
-  .tour-blocks > :nth-child(n) { gap: 10px; min-height: 34svh; padding-block: 10px; }
+  .tour-blocks > :nth-child(n) { gap: 10px; }
   .tour-blocks h3 { font-size: 1.375rem; }
   /* Safari wraps a short line in a paragraph that's as wide as its text. */
   .tour-blocks p { align-self: stretch; }
   .more > div { border-radius: 30px; }
+  .command { gap: 8px; padding-left: 16px; }
   .command.large { padding: 8px 8px 8px 16px; }
+  .command button { min-width: 72px; }
+  /* Small enough for the app's name on a line of its own, beside the button, unless someone made the text larger. */
+  .command code, .command.large code { font-size: clamp(.8rem, 4.2vw, .9375rem); }
   /* The button above the lines, and not beside all of them. */
   .command.block { flex-direction: column-reverse; align-items: stretch; gap: 0; padding: 0 16px; }
   .command.block pre { padding: 6px 0 16px; }
   .command.block button { align-self: end; margin-right: -10px; }
   .author { align-items: flex-start; flex-direction: column; }
-  /* bradipo stays in view next to whichever app is being read. */
-  .comparison { scroll-padding-inline: 230px 10px; }
+  /* bradipo stays in view next to whichever app is being read, in the room up to the edge of the screen. */
+  .comparison { margin-right: calc(-1 * var(--gutter)); scroll-padding-inline: 230px 10px; }
   .comparison :is(th, td) { min-width: 7.4em; padding-inline: 10px; }
+  /* As wide as that room, or the small print in one column makes a row tall and mostly blank. The gutter and the columns
+     that stay in place take 225px of the screen. */
+  .comparison td:nth-child(n + 5):has(small) { min-width: min(160px, 100vw - 225px); }
   .comparison tr > :first-child { width: 112px; min-width: 112px; padding-left: 0; }
   .comparison tr > :nth-child(2) { position: sticky; left: 112px; z-index: 1; min-width: 96px; }
 }
@@ -395,4 +419,5 @@ details li + li { margin-top: 6px; }
 @media (max-width: 22em) {
   .comparison { scroll-padding-left: 122px; }
   .comparison tr > :nth-child(2) { position: static; }
+  .comparison td:nth-child(n + 5):has(small) { min-width: 160px; }
 }
