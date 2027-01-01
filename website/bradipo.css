@@ -189,7 +189,7 @@
     gap: calc(6 * var(--bradipo-pt)); width: auto; height: calc(34 * var(--bradipo-pt)); padding: 0 calc(11 * var(--bradipo-pt)); color: inherit; white-space: nowrap;
   }
   & .bradipo-banner-controls :is(.bradipo-stop, [data-do="snooze"]) { padding: 0 calc(13 * var(--bradipo-pt)); }
-  /* The narrowest of them, so a mouse can also click a little beside it. A finger gets more room, below. */
+  /* As wide as a finger needs, in a phone's banner too. */
   & .bradipo-banner-controls [data-do="snooze-for"]::after { content: ""; position: absolute; inset: 0 calc(-4 * var(--bradipo-pt)) 0 0; }
   & .bradipo-banner-controls [data-do="snooze-for"] { padding: 0 calc(10 * var(--bradipo-pt)) 0 calc(8 * var(--bradipo-pt)); }
   & .bradipo-banner-controls .bradipo-segment + .bradipo-segment { margin-left: var(--bradipo-pt); }
@@ -455,7 +455,7 @@
   /* What a finger taps is about 44px tall. Where it can, only the area around a control grows and not its look, and never
      over another control. */
   @media (pointer: coarse) {
-    & :is(.bradipo-segment, .bradipo-stop, .bradipo-control .bradipo-button, .bradipo-segments label, .bradipo-link, .bradipo-control > a, .bradipo-info, .bradipo-tab)::after { content: ""; position: absolute; }
+    & :is(.bradipo-menu-timer .bradipo-segment, .bradipo-control .bradipo-button, .bradipo-segments label, .bradipo-link, .bradipo-control > a, .bradipo-info, .bradipo-tab)::after { content: ""; position: absolute; }
 
     /* A phone zooms in on a field with smaller text. */
     & :is(input, select, textarea) { font-size: 16px; }
@@ -464,18 +464,14 @@
     &.bradipo-menu { width: min(300px, 100vw - 16px); font-size: 15px; }
     & .bradipo-menu-timer { height: 50px; }
     & .bradipo-menu-timer .bradipo-capsule:last-of-type { margin-left: 12px; }
-    & .bradipo-segment { width: 36px; height: 36px; }
-    & .bradipo-segment + .bradipo-segment::before { top: 11px; }
-    & .bradipo-segment::after { inset: -4px 0; }
+    & .bradipo-menu-timer .bradipo-segment { width: 36px; height: 36px; }
+    & .bradipo-menu-timer .bradipo-segment + .bradipo-segment::before { top: 11px; }
+    & .bradipo-menu-timer .bradipo-segment::after { inset: -4px 0; }
     & :is(.bradipo-menu-item, .bradipo-list-item) { align-content: center; min-height: 44px; }
     & .bradipo-menu-item kbd { display: none; }
     /* They can be taller than a phone on its side. The menu doesn't scroll while its list is open, which it would cut off. */
     &.bradipo-menu:not(:has(.bradipo-list:not([hidden]))), & .bradipo-list { overflow-y: auto; }
     & .bradipo-list { max-height: 100dvh; }
-
-    body > & .bradipo-banner-controls .bradipo-segment:not([data-do="snooze"]) { width: calc(44 * var(--bradipo-pt)); padding: 0; }
-    & .bradipo-stop { position: relative; }
-    & .bradipo-banner-controls :is(.bradipo-segment, .bradipo-stop)::after { inset: calc(17 * var(--bradipo-pt) - 22px) 0; }
 
     /* With a line as tall as the field, or Safari leaves a date at its top. */
     &.bradipo-dialog > .bradipo-field, & .bradipo-dialog-buttons .bradipo-button { height: 40px; line-height: 38px; }
@@ -511,20 +507,12 @@
       & .bradipo-tabs:not([data-results]) .bradipo-tab::after { inset: -6px 0; }
     }
   }
-  /* The buttons of a phone's banner take the sloth's place too, or they'd be too small for a finger. */
-  @media (pointer: coarse) and (max-width: 640px) {
-    body > & .bradipo-banner-controls { margin-left: calc(-54 * var(--bradipo-pt)); }
-    body > & .bradipo-banner-controls [data-do="snooze"] .bradipo-icon { display: none; }
-    body > &:not([data-stretched]) .bradipo-phrase { max-width: calc(285 * var(--bradipo-pt)); }
-    & .bradipo-avatar { transition: opacity .18s ease-out; }
-    body > &[data-open] .bradipo-avatar { opacity: 0; }
-  }
 
   /* MARK: Motion */
 
   @media (prefers-reduced-motion: reduce) {
     &.bradipo-glow, body > &.bradipo-banner { animation: none; }
-    & .bradipo-tide::before, & .bradipo-banner-middle > *, & .bradipo-avatar, & .bradipo-switch, & .bradipo-switch::before, & .bradipo-row::after { transition: none; }
+    & .bradipo-tide::before, & .bradipo-banner-middle > *, & .bradipo-switch, & .bradipo-switch::before, & .bradipo-row::after { transition: none; }
   }
 }
 
