@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ 正在使用麦克风";
 "%@ is in front" = "%@ 位于前台";
 "%@ is in full screen" = "%@ 正在全屏显示";
+"%@ is open" = "%@ 已打开";
 "Outside working hours" = "非工作时间";
 "Outside working hours · Back at %@" = "非工作时间 · %@ 恢复";
 "Outside working hours · Back tomorrow at %@" = "非工作时间 · 明天 %@ 恢复";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "全屏时暂缓休息";
 "A break that comes due waits while the app in front fills a screen." = "前台 App 占满整个屏幕时，已到时间的休息会暂缓开始。";
 "Grace period after an app" = "App 后的宽限时间";
-"Once an app in front stops holding a break, the break waits before it starts." = "前台 App 不再暂缓休息后，休息仍会等待一段时间再开始。";
+"Once an app stops holding a break, the break waits before it starts." = "App 不再暂缓休息后，休息仍会等待一段时间再开始。";
+"Hold breaks while chosen apps are open" = "所选 App 打开时暂缓休息";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "所选 App 在后台时也会暂缓休息。退出该 App 后，休息即可开始。";
 "Apps that hold breaks" = "暂缓休息的 App";
 "A break that comes due waits while one of them is in front." = "这些 App 中有一个位于前台时，已到时间的休息会暂缓开始。";
+"A break that comes due waits while one of them is open." = "这些 App 中有一个处于打开状态时，已到时间的休息会暂缓开始。";
 "Keep a history of breaks" = "保留休息历史记录";
 "Kept only on this Mac." = "仅保存在这台 Mac 上。";
 "The last 7 days" = "最近 7 天";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "紧急情况下，请锁定屏幕：离开电脑总会结束休息。手动开始的休息同样严格。如果在休息期间更改此设置，将从下次休息起生效。";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "文件必须具有执行权限，脚本还必须以指定解释器的一行开头，例如 `#!/bin/sh`。脚本会收到两个环境变量：`BRADIPO_EVENT` 为 `break-start` 或 `break-end`，`BRADIPO_BREAK` 为 `short` 或 `long`。";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "快捷指令会收到一个字典作为输入：`event` 为 `break-start` 或 `break-end`，`break` 为 `short` 或 `long`。";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "如果会议在宽限时间内再次暂缓休息，宽限时间会在会议结束后重新开始。如果最后暂缓休息的是前台 App，则改用 App 后的宽限时间。";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "如果会议在宽限时间内再次暂缓休息，宽限时间会在会议结束后重新开始。如果最后暂缓休息的是App，则改用 App 后的宽限时间。";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "部分 App 通过共享的 macOS 服务录音，例如 Safari 通过 `com.apple.WebKit.GPU`。要忽略这类 App，请在该 App 使用麦克风时在此处打开这项服务。这样会忽略所有通过该服务录音的 App。";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "如果前台 App 在宽限时间内再次暂缓休息，宽限时间会在该 App 不再暂缓休息后重新开始。如果最后暂缓休息的是会议，例如届时仍在进行的通话，则改用会议后的宽限时间。";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "只有在程序坞中有图标的 App 才能位于前台。在程序坞中没有图标的 App（如菜单栏 App 或启动器 Raycast）即使添加到这里，也不会暂缓休息。";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "如果App 在宽限时间内再次暂缓休息，宽限时间会在该 App 不再暂缓休息后重新开始。如果最后暂缓休息的是会议，例如届时仍在进行的通话，则改用会议后的宽限时间。";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "只有在程序坞中有图标的 App 才能位于前台。在程序坞中没有图标的 App（如菜单栏 App 或启动器 Raycast）只有添加到这里并打开上方的开关，才会暂缓休息。";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo 无法判断你是否休息了，所以历史记录只说明每次休息是如何结束的：休息时间自然结束、你手动结束或推迟了休息，或者因离开电脑（例如锁定屏幕）而结束。推迟的休息会作为一次单独的休息再次出现。如果接下来是长休息，离开时间可以算作长休息。";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "全屏幕";
 "Games" = "游戏";
 "In front" = "前台";
+"Background" = "后台";
 "Icon" = "图标";
 "Hide" = "隐藏";
 "About bradipo" = "关于 bradipo";

@@ -54,7 +54,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// Starts the scripts off the main thread, one after the other, so they start in the order of their events.
     private let scriptQueue = DispatchQueue(label: "com.marcoieni.bradipo.scripts")
     /// Drawn over the countdown's colon, or over the sloth in the countdown's place, while reminders are paused, it's
-    /// outside working hours, or a call or an app in front holds a break that's due. It's a subview because AppKit
+    /// outside working hours, or a call or an app holds a break that's due. It's a subview because AppKit
     /// places an `.imageOverlaps` button image without the status item's padding, so it lands left of the digits, and a
     /// wide image shifts the digits instead.
     private let stateSymbol = ClickThroughImageView()
@@ -156,6 +156,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func applyAppLists() {
         activity.ignoredMicrophoneApps = Set(ignoredApps.keys)
         activity.appsHoldingBreaks = Set(appsHoldingBreaks.keys)
+        activity.holdsBreaksWhileAppsAreOpen = defaults.bool(forKey: DefaultsKey.holdBreaksWhileAppsAreOpen)
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -542,11 +543,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .manual: .init(name: "pause.fill", size: NSFont.systemFontSize)
         // At the text's size the moon would be wider than the pause symbol and cover the digits beside the colon.
         case .outsideWorkingHours: .init(name: "moon.fill", size: 9)
-        // A break that a call or an app in front holds would otherwise look like any other moment, and with the sloth
+        // A break that a call or an app holds would otherwise look like any other moment, and with the sloth
         // there isn't even a 0:00: an app that keeps the microphone on, such as dictation, could hold breaks for hours
         // unseen. Its sand is all in the bottom half, as the time is up. At the text's size the hourglass would be no
         // wider than the pause symbol, but most of a point taller.
-        case .meeting, .appInFront: .init(name: "hourglass.bottomhalf.filled", size: 12)
+        case .meeting, .appInFront, .appOpen: .init(name: "hourglass.bottomhalf.filled", size: 12)
         case .unavailable, nil: nil
         }
         // `menuBarCountdown` already always shows the countdown without the sloth. Checking here too keeps the button
@@ -939,7 +940,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func restoreDefaults() {
         DefaultsKey.restoreSettings(in: defaults, undoManager: settings.undoManager)
-        applyAppLists()
         overlay.resetBanners()
         applySettings()
         login.setEnabled(false)
@@ -948,6 +948,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// Settings saves a change before asking for it to be applied.
     private func applySettings() {
         overlay.applySettings()
+        applyAppLists()
         clock.configure(savedIn: defaults, at: now)
         tick()
     }

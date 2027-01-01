@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ bruger mikrofonen";
 "%@ is in front" = "%@ er forrest";
 "%@ is in full screen" = "%@ vises i fuld skærm";
+"%@ is open" = "%@ er åben";
 "Outside working hours" = "Uden for arbejdstid";
 "Outside working hours · Back at %@" = "Uden for arbejdstid · Tilbage kl. %@";
 "Outside working hours · Back tomorrow at %@" = "Uden for arbejdstid · Tilbage i morgen kl. %@";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "Udsæt pauser i fuld skærm";
 "A break that comes due waits while the app in front fills a screen." = "En planlagt pause venter, mens den forreste app fylder hele skærmen.";
 "Grace period after an app" = "Ventetid efter en app";
-"Once an app in front stops holding a break, the break waits before it starts." = "Når en app forrest holder op med at udsætte en pause, venter pausen, før den begynder.";
+"Once an app stops holding a break, the break waits before it starts." = "Når en app holder op med at udsætte en pause, venter pausen, før den begynder.";
+"Hold breaks while chosen apps are open" = "Udsæt pauser, mens valgte apps er åbne";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "En valgt app udsætter også pauser i baggrunden. Når du slutter den, kan pausen begynde.";
 "Apps that hold breaks" = "Apps, der udsætter pauser";
 "A break that comes due waits while one of them is in front." = "En planlagt pause venter, mens en af dem er forrest.";
+"A break that comes due waits while one of them is open." = "En planlagt pause venter, mens en af dem er åben.";
 "Keep a history of breaks" = "Gem historik over pauser";
 "Kept only on this Mac." = "Gemmes kun på denne Mac.";
 "The last 7 days" = "De seneste 7 dage";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "Lås skærmen i en nødsituation: Fravær afslutter altid en pause. Pauser, du selv starter, er også strenge. Hvis du ændrer dette under en pause, gælder det fra den næste.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Arkivet skal kunne køres, og et script skal begynde med en linje, der angiver dets fortolker, f.eks. `#!/bin/sh`. Det får to miljøvariabler: `BRADIPO_EVENT` er `break-start` eller `break-end`, og `BRADIPO_BREAK` er `short` eller `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Genvejen får en dictionary som input: `event` er `break-start` eller `break-end`, og `break` er `short` eller `long`.";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Hvis et møde udsætter pausen igen i ventetiden, starter ventetiden forfra, når mødet slutter. Hvis det sidste, der udsatte pausen, er en app forrest, gælder ventetiden efter en app i stedet.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "Hvis et møde udsætter pausen igen i ventetiden, starter ventetiden forfra, når mødet slutter. Hvis det sidste, der udsatte pausen, er en app, gælder ventetiden efter en app i stedet.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Nogle apps optager gennem en delt macOS-tjeneste, som Safari gør gennem `com.apple.WebKit.GPU`. Hvis du vil ignorere sådan en app, skal du slå tjenesten til her, mens appen bruger mikrofonen. Så ignoreres alle apps, der optager gennem tjenesten.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Hvis en app forrest udsætter pausen igen i ventetiden, starter ventetiden forfra, når appen ikke længere udsætter pausen. Hvis det sidste, der udsatte pausen, er et møde, f.eks. et opkald, der stadig er i gang til den tid, gælder ventetiden efter et møde i stedet.";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Kun en app med et symbol i Dock kan være forrest. En app uden et, f.eks. en app på menulinjen eller appstarteren Raycast, udsætter aldrig pauser, heller ikke hvis du tilføjer den her.";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Hvis en app udsætter pausen igen i ventetiden, starter ventetiden forfra, når appen ikke længere udsætter pausen. Hvis det sidste, der udsatte pausen, er et møde, f.eks. et opkald, der stadig er i gang til den tid, gælder ventetiden efter et møde i stedet.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "Kun en app med et symbol i Dock kan være forrest. En app uden et, f.eks. en app på menulinjen eller appstarteren Raycast, udsætter kun pauser, hvis du tilføjer den her og slår kontakten ovenfor til.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo kan ikke vide, om du har hvilet dig, så historikken viser kun, hvordan hver pause sluttede: den varede den fulde tid, du afsluttede eller udsatte den, eller den sluttede, mens du var væk, f.eks. fordi du låste skærmen. En udsat pause kommer igen som en selvstændig pause. Når den lange pause er den næste, kan fraværet tælle som den lange pause.";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "Fuldskærm";
 "Games" = "Spil";
 "In front" = "Forrest";
+"Background" = "I baggrunden";
 "Icon" = "Symbol";
 "Hide" = "Skjul";
 "About bradipo" = "Om bradipo";

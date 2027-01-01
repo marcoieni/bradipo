@@ -80,12 +80,13 @@ import Testing
     #expect(MenuBarCountdown.nearBreaks.isShown(for: timer))
 }
 
-@Test func nearBreaksABreakThatAnAppInFrontHoldsKeepsTheCountdown() {
+@Test(arguments: [ActivityState.appInFront("Factorio"), .appOpen("Factorio")])
+func nearBreaksABreakThatAnAppHoldsKeepsTheCountdown(holding: ActivityState) {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
-    timer.tick(at: 20 * 60, activity: .appInFront("Factorio"))
+    timer.tick(at: 20 * 60, activity: holding)
     // The break hasn't started, which would show the countdown too.
-    #expect(timer.pauseReason == .appInFront("Factorio"))
-    // The countdown waits at zero, and the break starts as soon as no app that holds breaks is in front.
+    #expect(timer.pauseReason != nil)
+    // The countdown waits at zero, and the break starts as soon as no app holds it.
     #expect(MenuBarCountdown.nearBreaks.isShown(for: timer))
 }
 

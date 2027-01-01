@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ използва микрофона";
 "%@ is in front" = "%@ е на преден план";
 "%@ is in full screen" = "%@ е на цял екран";
+"%@ is open" = "%@ е отворено";
 "Outside working hours" = "Извън работно време";
 "Outside working hours · Back at %@" = "Извън работно време · Начало в %@ ч.";
 "Outside working hours · Back tomorrow at %@" = "Извън работно време · Начало утре в %@ ч.";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "Отлагай почивките в режим на цял екран";
 "A break that comes due waits while the app in front fills a screen." = "Ако е време за почивка, тя изчаква, докато приложението на преден план заема целия екран.";
 "Grace period after an app" = "Изчакване след приложение";
-"Once an app in front stops holding a break, the break waits before it starts." = "Когато приложение на преден план спре да отлага почивката, тя изчаква, преди да започне.";
+"Once an app stops holding a break, the break waits before it starts." = "Когато приложение спре да отлага почивката, тя изчаква, преди да започне.";
+"Hold breaks while chosen apps are open" = "Отлагай почивките, докато избраните приложения са отворени";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "Избрано приложение отлага почивките и на заден план. Когато излезете от него, почивката може да започне.";
 "Apps that hold breaks" = "Приложения, които отлагат почивките";
 "A break that comes due waits while one of them is in front." = "Ако е време за почивка, тя изчаква, докато някое от тези приложения е на преден план.";
+"A break that comes due waits while one of them is open." = "Ако е време за почивка, тя изчаква, докато някое от тези приложения е отворено.";
 "Keep a history of breaks" = "Пази история на почивките";
 "Kept only on this Mac." = "Съхранява се само на този Mac.";
 "The last 7 days" = "Последните 7 дни";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "При спешност заключете екрана: отсъствието винаги слага край на почивката. Почивките, които започвате сами, също са строги. Ако промените това по време на почивка, промяната важи от следващата.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Файлът трябва да е изпълним, а скриптът трябва да започва с ред, който посочва интерпретатора му, например `#!/bin/sh`. Той получава две променливи на средата: `BRADIPO_EVENT` е `break-start` или `break-end`, а `BRADIPO_BREAK` е `short` или `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Бързата команда получава речник като входни данни: `event` е `break-start` или `break-end`, а `break` е `short` или `long`.";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Ако среща отново отложи почивката по време на изчакването, изчакването започва отначало, когато срещата приключи. Ако последно я е отложило приложение на преден план, вместо това важи изчакването след приложение.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "Ако среща отново отложи почивката по време на изчакването, изчакването започва отначало, когато срещата приключи. Ако последно я е отложило приложение, вместо това важи изчакването след приложение.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Някои приложения записват чрез споделена услуга на macOS, както Safari чрез `com.apple.WebKit.GPU`. За да пренебрегнете такова приложение, включете тук тази услуга, докато приложението използва микрофона. Така се пренебрегват всички приложения, които записват чрез услугата.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Ако приложение на преден план отново отложи почивката по време на изчакването, изчакването започва отначало, когато приложението спре да отлага почивката. Ако последно я е отложила среща, например разговор, който още тече тогава, вместо това важи изчакването след среща.";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "На преден план може да е само приложение с икона в Dock. Приложение без такава икона, например приложение от лентата с менюта или стартерът Raycast, никога не отлага почивките, дори да го добавите тук.";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Ако приложение отново отложи почивката по време на изчакването, изчакването започва отначало, когато приложението спре да отлага почивката. Ако последно я е отложила среща, например разговор, който още тече тогава, вместо това важи изчакването след среща.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "На преден план може да е само приложение с икона в Dock. Приложение без такава икона, например приложение от лентата с менюта или стартерът Raycast, отлага почивките само ако го добавите тук и включите превключвателя по-горе.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo не може да знае дали сте си отпочинали, затова историята показва само как е приключила всяка почивка: продължила е до края, вие сте я прекратили или отложили, или отсъствието ви, например заключването на екрана, е сложило край на почивката. Отложената почивка се връща като отделна почивка. Когато следва дългата почивка, отсъствието може да се зачете за нея.";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "Пълен екран";
 "Games" = "Игри";
 "In front" = "На преден план";
+"Background" = "На заден план";
 "Icon" = "Икона";
 "Hide" = "Скрий";
 "About bradipo" = "Относно bradipo";

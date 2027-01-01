@@ -146,6 +146,21 @@ func timeUntilNextTick(of timer: BreakTimer, countdown: MenuBarCountdown, menuIs
         == 3 * 3600 as TimeInterval)
 }
 
+@Test func aBreakThatAnOpenAppHoldsRechecksOnlyForTheOpenMenu() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
+    timer.tick(at: 20 * 60, activity: .appOpen("Factorio"))
+    #expect(timer.pauseReason == .appOpen("Factorio"))
+    // The app quitting ticks, so the break can wait for it all day without waking the Mac.
+    #expect(timeUntilNextTick(of: timer, countdown: .always) == nil)
+    #expect(timeUntilNextTick(of: timer, countdown: .never, voiceOverIsRunning: true) == nil)
+    // A break can start by hand meanwhile, unless a call starts, which only a tick notices.
+    #expect(timeUntilNextTick(of: timer, countdown: .never, menuIsOpen: true) == 1)
+    timer.tick(at: 20 * 60, activity: .appOpen("Factorio"), withinWorkingHours: false)
+    #expect(timer.pauseReason == .outsideWorkingHours)
+    #expect(timeUntilNextTick(of: timer, countdown: .never, menuIsOpen: true) == 1)
+    #expect(timeUntilNextTick(of: timer, countdown: .never) == nil)
+}
+
 @Test func neverABreakThatAnAppInFrontHeldRechecksEverySecondOnceAMeetingHoldsIt() {
     var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 20, now: 0)
     timer.tick(at: 20 * 60, activity: .appInFront("Factorio"))

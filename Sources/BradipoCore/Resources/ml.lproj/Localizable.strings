@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ മൈക്രോഫോൺ ഉപയോഗിക്കുന്നു";
 "%@ is in front" = "%@ മുൻനിരയിലാണ്";
 "%@ is in full screen" = "%@ ഫുൾ സ്‌ക്രീനിലാണ്";
+"%@ is open" = "%@ തുറന്നിരിക്കുന്നു";
 "Outside working hours" = "ജോലിസമയത്തിന് പുറത്ത്";
 "Outside working hours · Back at %@" = "ജോലിസമയത്തിന് പുറത്ത് · %@-ന് വീണ്ടും തുടങ്ങും";
 "Outside working hours · Back tomorrow at %@" = "ജോലിസമയത്തിന് പുറത്ത് · നാളെ %@-ന് വീണ്ടും തുടങ്ങും";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "ഫുൾ സ്‌ക്രീനിൽ ഇടവേളകൾ മാറ്റിവയ്ക്കുക";
 "A break that comes due waits while the app in front fills a screen." = "ഇടവേളയ്ക്കുള്ള സമയമായാലും മുൻനിരയിലെ ആപ്പ് സ്‌ക്രീൻ മുഴുവൻ നിറഞ്ഞുനിൽക്കുന്നിടത്തോളം ഇടവേള കാത്തിരിക്കും.";
 "Grace period after an app" = "ആപ്പിനു ശേഷമുള്ള ഇളവ് സമയം";
-"Once an app in front stops holding a break, the break waits before it starts." = "മുൻനിരയിലുള്ള ഒരു ആപ്പ് ഇടവേള മാറ്റിവയ്ക്കുന്നത് നിർത്തിയാൽ, ഇടവേള തുടങ്ങുംമുമ്പ് കാത്തിരിക്കും.";
+"Once an app stops holding a break, the break waits before it starts." = "ഒരു ആപ്പ് ഇടവേള മാറ്റിവയ്ക്കുന്നത് നിർത്തിയാൽ, ഇടവേള തുടങ്ങുംമുമ്പ് കാത്തിരിക്കും.";
+"Hold breaks while chosen apps are open" = "തിരഞ്ഞെടുത്ത ആപ്പുകൾ തുറന്നിരിക്കുമ്പോൾ ഇടവേളകൾ മാറ്റിവയ്ക്കുക";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "തിരഞ്ഞെടുത്ത ആപ്പ് പശ്ചാത്തലത്തിലാണെങ്കിലും ഇടവേളകൾ മാറ്റിവയ്ക്കും. അത് അടച്ചാൽ ഇടവേള തുടങ്ങാം.";
 "Apps that hold breaks" = "ഇടവേളകൾ മാറ്റിവയ്ക്കുന്ന ആപ്പുകൾ";
 "A break that comes due waits while one of them is in front." = "ഇടവേളയ്ക്കുള്ള സമയത്ത് ഇവയിലൊന്ന് മുൻനിരയിലാണെങ്കിൽ ഇടവേള കാത്തിരിക്കും.";
+"A break that comes due waits while one of them is open." = "ഇടവേളയ്ക്കുള്ള സമയത്ത് ഇവയിലൊന്ന് തുറന്നിരിക്കുകയാണെങ്കിൽ ഇടവേള കാത്തിരിക്കും.";
 "Keep a history of breaks" = "ഇടവേളകളുടെ ചരിത്രം സൂക്ഷിക്കുക";
 "Kept only on this Mac." = "ഈ Mac-ൽ മാത്രം സൂക്ഷിക്കും.";
 "The last 7 days" = "കഴിഞ്ഞ 7 ദിവസം";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "അടിയന്തര സാഹചര്യത്തിൽ സ്ക്രീൻ ലോക്ക് ചെയ്യുക: Mac-ൽ നിന്ന് അകന്നാൽ ഇടവേള എപ്പോഴും അവസാനിക്കും. നിങ്ങൾ സ്വയം തുടങ്ങുന്ന ഇടവേളകളും കർശനമാണ്. ഇടവേളയ്ക്കിടെ ഇത് മാറ്റിയാൽ അടുത്ത ഇടവേള മുതൽ ബാധകമാകും.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "ഫയൽ പ്രവർത്തിപ്പിക്കാവുന്നതായിരിക്കണം, സ്ക്രിപ്റ്റ് അതിന്റെ ഇന്റർപ്രെട്ടർ വ്യക്തമാക്കുന്ന വരിയിൽ തുടങ്ങണം, ഉദാഹരണത്തിന് `#!/bin/sh`. അതിന് രണ്ട് എൻവയോൺമെന്റ് വേരിയബിളുകൾ ലഭിക്കും: `BRADIPO_EVENT` എന്നത് `break-start` അല്ലെങ്കിൽ `break-end` ആയിരിക്കും, `BRADIPO_BREAK` എന്നത് `short` അല്ലെങ്കിൽ `long` ആയിരിക്കും.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "കുറുക്കുവഴിക്ക് ഇൻപുട്ടായി ഒരു ഡിക്ഷണറി ലഭിക്കും: `event` എന്നത് `break-start` അല്ലെങ്കിൽ `break-end` ആയിരിക്കും, `break` എന്നത് `short` അല്ലെങ്കിൽ `long` ആയിരിക്കും.";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "ഇളവ് സമയത്ത് ഒരു യോഗം വീണ്ടും ഇടവേള മാറ്റിവച്ചാൽ, യോഗം കഴിയുമ്പോൾ ഇളവ് സമയം വീണ്ടും ആദ്യം മുതൽ തുടങ്ങും. അവസാനമായി ഇടവേള മാറ്റിവച്ചത് മുൻനിരയിലുള്ള ഒരു ആപ്പാണെങ്കിൽ, പകരം ആപ്പിനു ശേഷമുള്ള ഇളവ് സമയം ബാധകമാകും.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "ഇളവ് സമയത്ത് ഒരു യോഗം വീണ്ടും ഇടവേള മാറ്റിവച്ചാൽ, യോഗം കഴിയുമ്പോൾ ഇളവ് സമയം വീണ്ടും ആദ്യം മുതൽ തുടങ്ങും. അവസാനമായി ഇടവേള മാറ്റിവച്ചത് ഒരു ആപ്പാണെങ്കിൽ, പകരം ആപ്പിനു ശേഷമുള്ള ഇളവ് സമയം ബാധകമാകും.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "ചില ആപ്പുകൾ macOS-ന്റെ പങ്കിട്ട സേവനം വഴിയാണ് റെക്കോർഡ് ചെയ്യുന്നത്, ഉദാഹരണത്തിന് Safari `com.apple.WebKit.GPU` വഴി. അത്തരം ആപ്പിനെ ഒഴിവാക്കാൻ, ആപ്പ് മൈക്രോഫോൺ ഉപയോഗിക്കുമ്പോൾ ആ സേവനം ഇവിടെ ഓണാക്കുക. അപ്പോൾ ആ സേവനം വഴി റെക്കോർഡ് ചെയ്യുന്ന എല്ലാ ആപ്പുകളും ഒഴിവാക്കപ്പെടും.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "ഇളവ് സമയത്ത് മുൻനിരയിലുള്ള ഒരു ആപ്പ് വീണ്ടും ഇടവേള മാറ്റിവച്ചാൽ, ആ ആപ്പ് ഇടവേള മാറ്റിവയ്ക്കുന്നത് നിർത്തുമ്പോൾ ഇളവ് സമയം വീണ്ടും ആദ്യം മുതൽ തുടങ്ങും. അവസാനമായി ഇടവേള മാറ്റിവച്ചത് ഒരു യോഗമാണെങ്കിൽ, ഉദാഹരണത്തിന് അപ്പോഴും തുടരുന്ന ഒരു കോൾ, പകരം യോഗത്തിനു ശേഷമുള്ള ഇളവ് സമയം ബാധകമാകും.";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Dock-ൽ ഐക്കൺ ഉള്ള ആപ്പിന് മാത്രമേ മുൻനിരയിലാകാൻ കഴിയൂ. അവിടെ ഐക്കൺ ഇല്ലാത്ത ആപ്പ്, ഉദാഹരണത്തിന് മെനു ബാറിലെ ആപ്പോ Raycast ലോഞ്ചറോ, ഇവിടെ ചേർത്താലും ഇടവേളകളെ ഒരിക്കലും മാറ്റിവയ്ക്കില്ല.";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "ഇളവ് സമയത്ത് ഒരു ആപ്പ് വീണ്ടും ഇടവേള മാറ്റിവച്ചാൽ, ആ ആപ്പ് ഇടവേള മാറ്റിവയ്ക്കുന്നത് നിർത്തുമ്പോൾ ഇളവ് സമയം വീണ്ടും ആദ്യം മുതൽ തുടങ്ങും. അവസാനമായി ഇടവേള മാറ്റിവച്ചത് ഒരു യോഗമാണെങ്കിൽ, ഉദാഹരണത്തിന് അപ്പോഴും തുടരുന്ന ഒരു കോൾ, പകരം യോഗത്തിനു ശേഷമുള്ള ഇളവ് സമയം ബാധകമാകും.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "Dock-ൽ ഐക്കൺ ഉള്ള ആപ്പിന് മാത്രമേ മുൻനിരയിലാകാൻ കഴിയൂ. അവിടെ ഐക്കൺ ഇല്ലാത്ത ആപ്പ്, ഉദാഹരണത്തിന് മെനു ബാറിലെ ആപ്പോ Raycast ലോഞ്ചറോ, ഇവിടെ ചേർത്ത് മുകളിലുള്ള സ്വിച്ച് ഓണാക്കിയാൽ മാത്രമേ ഇടവേളകളെ മാറ്റിവയ്ക്കൂ.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "നിങ്ങൾ വിശ്രമിച്ചോ എന്ന് bradipo-യ്ക്ക് അറിയാനാവില്ല, അതിനാൽ ഓരോ ഇടവേളയും എങ്ങനെ അവസാനിച്ചു എന്നു മാത്രമാണ് ചരിത്രം പറയുന്നത്: അത് മുഴുവൻ ദൈർഘ്യവും നീണ്ടുനിന്നു, നിങ്ങൾ അത് അവസാനിപ്പിച്ചു അല്ലെങ്കിൽ മാറ്റിവച്ചു, അല്ലെങ്കിൽ സ്ക്രീൻ ലോക്ക് ചെയ്യുന്നതുപോലെ Mac-ൽ നിന്ന് അകന്നതുകൊണ്ട് അത് അവസാനിച്ചു. മാറ്റിവച്ച ഇടവേള ഒരു പ്രത്യേക ഇടവേളയായി വീണ്ടും വരും. അടുത്തത് നീണ്ട ഇടവേളയാണെങ്കിൽ, നിങ്ങൾ അകന്നിരുന്ന സമയം നീണ്ട ഇടവേളയായി കണക്കാക്കിയേക്കാം.";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "ഫുൾസ്‌ക്രീൻ";
 "Games" = "ഗെയിമുകൾ";
 "In front" = "മുൻനിരയിൽ";
+"Background" = "പശ്ചാത്തലത്തിൽ";
 "Icon" = "ചിഹ്നം";
 "Hide" = "മറയ്ക്കുക";
 "About bradipo" = "bradipo സംബന്ധിച്ച്";

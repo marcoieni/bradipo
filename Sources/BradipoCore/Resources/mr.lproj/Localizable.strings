@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ मायक्रोफोन वापरत आहे";
 "%@ is in front" = "%@ समोर आहे";
 "%@ is in full screen" = "%@ पूर्ण स्क्रीनवर आहे";
+"%@ is open" = "%@ उघडे आहे";
 "Outside working hours" = "कामाच्या वेळेबाहेर";
 "Outside working hours · Back at %@" = "कामाच्या वेळेबाहेर · %@ वाजता पुन्हा सुरू";
 "Outside working hours · Back tomorrow at %@" = "कामाच्या वेळेबाहेर · उद्या %@ वाजता पुन्हा सुरू";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "पूर्ण स्क्रीनवर विश्रांती पुढे ढकला";
 "A break that comes due waits while the app in front fills a screen." = "विश्रांतीची वेळ झाली तरी समोरच्या अ‍ॅपने संपूर्ण स्क्रीन व्यापलेली असेपर्यंत विश्रांती थांबून राहते.";
 "Grace period after an app" = "अ‍ॅपनंतरची सवलत वेळ";
-"Once an app in front stops holding a break, the break waits before it starts." = "समोरच्या अ‍ॅपने विश्रांती पुढे ढकलणे थांबवल्यावर, विश्रांती सुरू होण्यापूर्वी थांबून राहते.";
+"Once an app stops holding a break, the break waits before it starts." = "एखाद्या अ‍ॅपने विश्रांती पुढे ढकलणे थांबवल्यावर, विश्रांती सुरू होण्यापूर्वी थांबून राहते.";
+"Hold breaks while chosen apps are open" = "निवडलेली अ‍ॅप्स उघडी असताना विश्रांती पुढे ढकला";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "निवडलेले अ‍ॅप बॅकग्राउंडमध्ये असतानाही विश्रांती पुढे ढकलते. ते बंद केल्यावर विश्रांती सुरू होऊ शकते.";
 "Apps that hold breaks" = "विश्रांती पुढे ढकलणारी अ‍ॅप्स";
 "A break that comes due waits while one of them is in front." = "विश्रांतीची वेळ झाली असताना यांपैकी एखादे अ‍ॅप समोर असेल तर विश्रांती थांबून राहते.";
+"A break that comes due waits while one of them is open." = "विश्रांतीची वेळ झाली असताना यांपैकी एखादे अ‍ॅप उघडे असेल तर विश्रांती थांबून राहते.";
 "Keep a history of breaks" = "विश्रांतींचा इतिहास ठेवा";
 "Kept only on this Mac." = "फक्त याच Mac वर ठेवला जातो.";
 "The last 7 days" = "मागील 7 दिवस";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "आणीबाणीच्या वेळी स्क्रीन लॉक करा: Mac पासून दूर गेल्यावर विश्रांती नेहमी संपते. तुम्ही स्वतः सुरू केलेली विश्रांतीही कडक असते. विश्रांतीदरम्यान हे बदलल्यास ते पुढच्या विश्रांतीपासून लागू होते.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "फाइल चालवता येण्याजोगी असली पाहिजे आणि स्क्रिप्टची सुरुवात तिचा इंटरप्रिटर सांगणाऱ्या ओळीने झाली पाहिजे, उदा. `#!/bin/sh`. तिला दोन एन्व्हायर्नमेंट व्हेरिएबल्स मिळतात: `BRADIPO_EVENT` चे मूल्य `break-start` किंवा `break-end` असते आणि `BRADIPO_BREAK` चे मूल्य `short` किंवा `long` असते.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "शॉर्टकटला इनपुट म्हणून एक डिक्शनरी मिळते: `event` चे मूल्य `break-start` किंवा `break-end` असते आणि `break` चे मूल्य `short` किंवा `long` असते.";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "सवलत वेळेत बैठकीने विश्रांती पुन्हा पुढे ढकलल्यास, बैठक संपल्यावर सवलत वेळ पुन्हा सुरुवातीपासून सुरू होते. शेवटी विश्रांती समोरच्या अ‍ॅपने पुढे ढकलली असल्यास, त्याऐवजी अ‍ॅपनंतरची सवलत वेळ लागू होते.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "सवलत वेळेत बैठकीने विश्रांती पुन्हा पुढे ढकलल्यास, बैठक संपल्यावर सवलत वेळ पुन्हा सुरुवातीपासून सुरू होते. शेवटी विश्रांती एखाद्या अ‍ॅपने पुढे ढकलली असल्यास, त्याऐवजी अ‍ॅपनंतरची सवलत वेळ लागू होते.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "काही अ‍ॅप्स macOS च्या सामायिक सेवेमार्फत रेकॉर्ड करतात, जसे Safari `com.apple.WebKit.GPU` मार्फत करते. अशा अ‍ॅपकडे दुर्लक्ष करण्यासाठी, ते अ‍ॅप मायक्रोफोन वापरत असताना ती सेवा येथे चालू करा. त्यामुळे त्या सेवेमार्फत रेकॉर्ड करणाऱ्या सर्व अ‍ॅप्सकडे दुर्लक्ष केले जाते.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "सवलत वेळेत समोरच्या अ‍ॅपने विश्रांती पुन्हा पुढे ढकलल्यास, ते अ‍ॅप विश्रांती पुढे ढकलणे थांबवते तेव्हा सवलत वेळ पुन्हा सुरुवातीपासून सुरू होते. शेवटी विश्रांती बैठकीने पुढे ढकलली असल्यास, जसे की तेव्हाही सुरू असलेला कॉल, त्याऐवजी बैठकीनंतरची सवलत वेळ लागू होते.";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "फक्त Dock मध्ये आयकॉन असलेले अ‍ॅप समोर असू शकते. आयकॉन नसलेले अ‍ॅप, जसे की मेन्यू बारमधील अ‍ॅप किंवा Raycast लाँचर, कधीही विश्रांती पुढे ढकलत नाही, तुम्ही ते इथे जोडले तरीही.";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "सवलत वेळेत एखाद्या अ‍ॅपने विश्रांती पुन्हा पुढे ढकलल्यास, ते अ‍ॅप विश्रांती पुढे ढकलणे थांबवते तेव्हा सवलत वेळ पुन्हा सुरुवातीपासून सुरू होते. शेवटी विश्रांती बैठकीने पुढे ढकलली असल्यास, जसे की तेव्हाही सुरू असलेला कॉल, त्याऐवजी बैठकीनंतरची सवलत वेळ लागू होते.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "फक्त Dock मध्ये आयकॉन असलेले अ‍ॅप समोर असू शकते. आयकॉन नसलेले अ‍ॅप, जसे की मेन्यू बारमधील अ‍ॅप किंवा Raycast लाँचर, तुम्ही ते इथे जोडून वरचा स्विच चालू केला तरच विश्रांती पुढे ढकलते.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "तुम्ही आराम केला की नाही हे bradipo ला कळू शकत नाही, म्हणून इतिहासात फक्त प्रत्येक विश्रांती कशी संपली ते दिसते: तिचा पूर्ण कालावधी संपला, तुम्ही ती संपवली किंवा पुढे ढकलली, किंवा Mac पासून दूर असल्यामुळे, उदा. स्क्रीन लॉक केल्यामुळे, ती संपली. पुढे ढकललेली विश्रांती स्वतंत्र विश्रांती म्हणून परत येते. पुढची विश्रांती मोठी असताना, Mac पासून दूर असलेला वेळ मोठी विश्रांती म्हणून धरला जाऊ शकतो.";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "फुलस्क्रीन";
 "Games" = "खेळ";
 "In front" = "समोर";
+"Background" = "बॅकग्राउंडमध्ये";
 "Icon" = "चिन्ह";
 "Hide" = "लपवा";
 "About bradipo" = "bradipo बद्दल";

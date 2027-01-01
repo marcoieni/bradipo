@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ از میکروفون استفاده می‌کند";
 "%@ is in front" = "%@ در پیش‌زمینه است";
 "%@ is in full screen" = "%@ در حالت تمام‌صفحه است";
+"%@ is open" = "%@ باز است";
 "Outside working hours" = "خارج از ساعت کاری";
 "Outside working hours · Back at %@" = "خارج از ساعت کاری · شروع دوباره ساعت %@";
 "Outside working hours · Back tomorrow at %@" = "خارج از ساعت کاری · شروع دوباره فردا ساعت %@";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "تعویق استراحت‌ها در حالت تمام‌صفحه";
 "A break that comes due waits while the app in front fills a screen." = "اگر زمان استراحت برسد، تا وقتی برنامهٔ پیش‌زمینه تمام صفحه را پوشانده است، استراحت به تعویق می‌افتد.";
 "Grace period after an app" = "مهلت پس از برنامه";
-"Once an app in front stops holding a break, the break waits before it starts." = "وقتی برنامه‌ای که در پیش‌زمینه است دیگر استراحت را به تعویق نمی‌اندازد، استراحت پیش از شروع صبر می‌کند.";
+"Once an app stops holding a break, the break waits before it starts." = "وقتی یک برنامه به تعویق انداختن استراحت را متوقف می‌کند، استراحت پیش از شروع صبر می‌کند.";
+"Hold breaks while chosen apps are open" = "تعویق استراحت‌ها تا وقتی برنامه‌های انتخاب‌شده باز هستند";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "برنامه‌ای که انتخاب کرده‌اید در پس‌زمینه هم استراحت را به تعویق می‌اندازد. با خروج از آن، استراحت می‌تواند شروع شود.";
 "Apps that hold breaks" = "برنامه‌هایی که استراحت را به تعویق می‌اندازند";
 "A break that comes due waits while one of them is in front." = "اگر یکی از این برنامه‌ها در پیش‌زمینه باشد، استراحتِ موعدرسیده به تعویق می‌افتد.";
+"A break that comes due waits while one of them is open." = "اگر یکی از این برنامه‌ها باز باشد، استراحتِ موعدرسیده به تعویق می‌افتد.";
 "Keep a history of breaks" = "نگه‌داشتن تاریخچهٔ استراحت‌ها";
 "Kept only on this Mac." = "فقط روی همین مک نگه داشته می‌شود.";
 "The last 7 days" = "7 روز گذشته";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "در مواقع اضطراری، صفحه را قفل کنید: دوری از مک همیشه استراحت را پایان می‌دهد. استراحت‌هایی که خودتان شروع می‌کنید نیز سخت‌گیرانه‌اند. اگر این گزینه را هنگام استراحت تغییر دهید، از استراحت بعدی اعمال می‌شود.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "فایل باید قابل اجرا باشد و اسکریپت باید با خطی آغاز شود که مفسر آن را مشخص می‌کند، مانند ‎`#!/bin/sh`. دو متغیر محیطی دریافت می‌کند: مقدار `BRADIPO_EVENT` برابر `break-start` یا `break-end` است و مقدار `BRADIPO_BREAK` برابر `short` یا `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "میان‌بر یک دیکشنری به‌عنوان ورودی دریافت می‌کند: مقدار `event` برابر `break-start` یا `break-end` است و مقدار `break` برابر `short` یا `long`.";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "اگر در طول مهلت، جلسه دوباره استراحت را به تعویق بیندازد، مهلت پس از پایان جلسه از نو شروع می‌شود. اگر آخرین بار برنامه‌ای که در پیش‌زمینه است استراحت را به تعویق انداخته باشد، به‌جای آن مهلت پس از برنامه اعمال می‌شود.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "اگر در طول مهلت، جلسه دوباره استراحت را به تعویق بیندازد، مهلت پس از پایان جلسه از نو شروع می‌شود. اگر آخرین بار یک برنامه استراحت را به تعویق انداخته باشد، به‌جای آن مهلت پس از برنامه اعمال می‌شود.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "برخی برنامه‌ها از راه یک سرویس مشترک macOS صدا ضبط می‌کنند، مانند Safari که از `com.apple.WebKit.GPU` استفاده می‌کند. برای نادیده گرفتن چنین برنامه‌ای، وقتی برنامه از میکروفون استفاده می‌کند همان سرویس را اینجا روشن کنید. با این کار همهٔ برنامه‌هایی که از راه آن سرویس ضبط می‌کنند نادیده گرفته می‌شوند.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "اگر در طول مهلت، برنامه‌ای که در پیش‌زمینه است دوباره استراحت را به تعویق بیندازد، وقتی برنامه دیگر استراحت را به تعویق نیندازد مهلت از نو شروع می‌شود. اگر آخرین بار جلسه‌ای استراحت را به تعویق انداخته باشد، مثلاً تماسی که تا آن موقع هنوز ادامه دارد، به‌جای آن مهلت پس از جلسه اعمال می‌شود.";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "فقط برنامه‌ای که در Dock نماد دارد می‌تواند در پیش‌زمینه باشد. برنامه‌ای که آنجا نماد ندارد، مانند برنامه‌های نوار منو یا راه‌انداز Raycast، هرگز استراحت را به تعویق نمی‌اندازد، حتی اگر آن را اینجا اضافه کنید.";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "اگر در طول مهلت، یک برنامه دوباره استراحت را به تعویق بیندازد، وقتی برنامه دیگر استراحت را به تعویق نیندازد مهلت از نو شروع می‌شود. اگر آخرین بار جلسه‌ای استراحت را به تعویق انداخته باشد، مثلاً تماسی که تا آن موقع هنوز ادامه دارد، به‌جای آن مهلت پس از جلسه اعمال می‌شود.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "فقط برنامه‌ای که در Dock نماد دارد می‌تواند در پیش‌زمینه باشد. برنامه‌ای که آنجا نماد ندارد، مانند برنامه‌های نوار منو یا راه‌انداز Raycast، فقط وقتی استراحت را به تعویق می‌اندازد که آن را اینجا اضافه و کلید بالا را روشن کنید.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo نمی‌تواند بفهمد که استراحت کرده‌اید یا نه، پس تاریخچه فقط می‌گوید هر استراحت چطور به پایان رسید: به پایان زمان تعیین‌شده رسید، شما آن را پایان دادید یا به تعویق انداختید، یا دوری از مک، مثلاً قفل کردن صفحه، آن را پایان داد. استراحت به‌تعویق‌افتاده به‌صورت استراحتی جداگانه برمی‌گردد. وقتی نوبت استراحت طولانی باشد، دوری از مک می‌تواند به‌جای آن حساب شود.";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "تمام صفحه";
 "Games" = "بازی‌ها";
 "In front" = "در پیش‌زمینه";
+"Background" = "در پس‌زمینه";
 "Icon" = "نماد";
 "Hide" = "پنهان کردن";
 "About bradipo" = "دربارهٔ bradipo";

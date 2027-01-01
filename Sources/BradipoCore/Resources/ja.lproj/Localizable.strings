@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@がマイクを使用中";
 "%@ is in front" = "%@が最前面にあります";
 "%@ is in full screen" = "%@がフルスクリーンで表示されています";
+"%@ is open" = "%@が開いています";
 "Outside working hours" = "勤務時間外";
 "Outside working hours · Back at %@" = "勤務時間外 · %@に再開";
 "Outside working hours · Back tomorrow at %@" = "勤務時間外 · 明日の%@に再開";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "フルスクリーン中は休憩を保留";
 "A break that comes due waits while the app in front fills a screen." = "最前面のアプリが画面全体を占めている間は、休憩時間になっても待機します。";
 "Grace period after an app" = "アプリ後の猶予時間";
-"Once an app in front stops holding a break, the break waits before it starts." = "最前面のアプリが休憩を保留しなくなっても、休憩はすぐには始まらず待機します。";
+"Once an app stops holding a break, the break waits before it starts." = "アプリが休憩を保留しなくなっても、休憩はすぐには始まらず待機します。";
+"Hold breaks while chosen apps are open" = "選択したアプリが開いている間は休憩を保留";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "選択したアプリは、バックグラウンドでも休憩を保留します。そのアプリを終了すると、休憩を開始できるようになります。";
 "Apps that hold breaks" = "休憩を保留するアプリ";
 "A break that comes due waits while one of them is in front." = "これらのアプリが最前面にある間は、休憩時間になっても待機します。";
+"A break that comes due waits while one of them is open." = "これらのアプリのいずれかが開いている間は、休憩時間になっても待機します。";
 "Keep a history of breaks" = "休憩の履歴を記録";
 "Kept only on this Mac." = "この Mac にのみ保存されます。";
 "The last 7 days" = "過去7日間";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "緊急時は画面をロックしてください。離席すると休憩は必ず終了します。手動で開始した休憩も厳格な休憩になります。休憩中に変更した場合は、次の休憩から適用されます。";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "ファイルには実行権限が必要です。スクリプトの場合は、`#!/bin/sh` のようにインタプリタを指定する行で始めてください。スクリプトには 2 つの環境変数が渡されます。`BRADIPO_EVENT` は `break-start` または `break-end`、`BRADIPO_BREAK` は `short` または `long` です。";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "ショートカットには入力として辞書が渡されます。`event` は `break-start` または `break-end`、`break` は `short` または `long` です。";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "猶予時間中に会議が再び休憩を保留した場合は、会議が終わったときに猶予時間が最初からやり直しになります。最後に休憩を保留したのが最前面のアプリの場合は、代わりにアプリ後の猶予時間が適用されます。";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "猶予時間中に会議が再び休憩を保留した場合は、会議が終わったときに猶予時間が最初からやり直しになります。最後に休憩を保留したのがアプリの場合は、代わりにアプリ後の猶予時間が適用されます。";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "macOS の共有サービスを通じて録音するアプリがあります。たとえば Safari は `com.apple.WebKit.GPU` を使います。こうしたアプリを対象外にするには、アプリがマイクを使用している間に、ここでそのサービスをオンにしてください。そのサービスを通じて録音するすべてのアプリが対象外になります。";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "猶予時間中に最前面のアプリが再び休憩を保留した場合は、そのアプリによる保留が解除されたときに猶予時間が最初からやり直しになります。その時点でまだ続いている通話など、最後に休憩を保留したのが会議の場合は、代わりに会議後の猶予時間が適用されます。";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "最前面になれるのは、Dock にアイコンがあるアプリだけです。メニューバーのアプリやランチャーの Raycast など、Dock にアイコンがないアプリは、ここに追加しても休憩を保留しません。";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "猶予時間中にアプリが再び休憩を保留した場合は、そのアプリによる保留が解除されたときに猶予時間が最初からやり直しになります。その時点でまだ続いている通話など、最後に休憩を保留したのが会議の場合は、代わりに会議後の猶予時間が適用されます。";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "最前面になれるのは、Dock にアイコンがあるアプリだけです。メニューバーのアプリやランチャーの Raycast など、Dock にアイコンがないアプリは、ここに追加して上のスイッチをオンにした場合にのみ休憩を保留します。";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipoには実際に休めたかどうかがわからないため、履歴には各休憩がどう終わったかだけを残します。設定した時間が経過したか、手動で終了または延期したか、画面のロックなどの離席によって終了したかです。延期した休憩は、あとで別の休憩として戻ってきます。次が長い休憩のときは、離席が長い休憩として扱われることがあります。";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "全画面";
 "Games" = "ゲーム";
 "In front" = "最前面";
+"Background" = "バックグラウンド";
 "Icon" = "アイコン";
 "Hide" = "非表示";
 "About bradipo" = "bradipoについて";

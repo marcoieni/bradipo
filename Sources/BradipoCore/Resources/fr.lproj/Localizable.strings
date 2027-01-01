@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ utilise le micro";
 "%@ is in front" = "%@ est au premier plan";
 "%@ is in full screen" = "%@ est en plein écran";
+"%@ is open" = "%@ est ouverte";
 "Outside working hours" = "En dehors des heures de travail";
 "Outside working hours · Back at %@" = "En dehors des heures de travail · Reprise à %@";
 "Outside working hours · Back tomorrow at %@" = "En dehors des heures de travail · Reprise demain à %@";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "Différer les pauses en plein écran";
 "A break that comes due waits while the app in front fills a screen." = "Une pause prévue reste en attente tant que l’app au premier plan occupe tout l’écran.";
 "Grace period after an app" = "Délai de grâce après une app";
-"Once an app in front stops holding a break, the break waits before it starts." = "Quand une app au premier plan cesse de différer une pause, la pause attend avant de commencer.";
+"Once an app stops holding a break, the break waits before it starts." = "Quand une app cesse de différer une pause, la pause attend avant de commencer.";
+"Hold breaks while chosen apps are open" = "Différer les pauses tant que les apps choisies sont ouvertes";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "Une app choisie diffère aussi les pauses en arrière-plan. Quand vous la quittez, la pause peut commencer.";
 "Apps that hold breaks" = "Apps qui diffèrent les pauses";
 "A break that comes due waits while one of them is in front." = "Une pause prévue reste en attente tant qu’une de ces apps est au premier plan.";
+"A break that comes due waits while one of them is open." = "Une pause prévue reste en attente tant qu’une de ces apps est ouverte.";
 "Keep a history of breaks" = "Conserver l’historique des pauses";
 "Kept only on this Mac." = "Conservé uniquement sur ce Mac.";
 "The last 7 days" = "Les 7 derniers jours";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "En cas d’urgence, verrouillez l’écran : votre absence met toujours fin à la pause. Les pauses que vous démarrez vous-même sont strictes aussi. Si vous modifiez ce réglage pendant une pause, il s’applique à partir de la suivante.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Le fichier doit être exécutable, et un script doit commencer par une ligne qui indique son interpréteur, par exemple `#!/bin/sh`. Il reçoit deux variables d’environnement : `BRADIPO_EVENT` vaut `break-start` ou `break-end`, et `BRADIPO_BREAK` vaut `short` ou `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Le raccourci reçoit un dictionnaire en entrée : `event` vaut `break-start` ou `break-end`, et `break` vaut `short` ou `long`.";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Si une réunion diffère de nouveau la pause pendant le délai de grâce, celui-ci recommence quand la réunion prend fin. Si c’est une app au premier plan qui a différé la pause en dernier, c’est plutôt le délai de grâce après une app qui s’applique.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "Si une réunion diffère de nouveau la pause pendant le délai de grâce, celui-ci recommence quand la réunion prend fin. Si c’est une app qui a différé la pause en dernier, c’est plutôt le délai de grâce après une app qui s’applique.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Certaines apps enregistrent via un service macOS partagé, comme Safari avec `com.apple.WebKit.GPU`. Pour en ignorer une, activez ici ce service pendant que l’app utilise le micro. Toutes les apps qui enregistrent via ce service sont alors ignorées.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Si une app au premier plan diffère de nouveau la pause pendant le délai de grâce, celui-ci recommence quand l’app cesse de différer la pause. Si c’est une réunion qui a différé la pause en dernier, comme un appel toujours en cours à ce moment-là, c’est plutôt le délai de grâce après une réunion qui s’applique.";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Seule une app dont l’icône figure dans le Dock peut être au premier plan. Une app qui n’y figure pas, comme une app de la barre des menus ou le lanceur Raycast, ne diffère jamais les pauses, même si vous l’ajoutez ici.";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Si une app diffère de nouveau la pause pendant le délai de grâce, celui-ci recommence quand l’app cesse de différer la pause. Si c’est une réunion qui a différé la pause en dernier, comme un appel toujours en cours à ce moment-là, c’est plutôt le délai de grâce après une réunion qui s’applique.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "Seule une app dont l’icône figure dans le Dock peut être au premier plan. Une app qui n’y figure pas, comme une app de la barre des menus ou le lanceur Raycast, ne diffère les pauses que si vous l’ajoutez ici et activez le réglage ci-dessus.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo ne peut pas savoir si vous vous reposez. L’historique indique donc seulement comment chaque pause a pris fin : elle est allée jusqu’à son terme, vous l’avez terminée ou reportée, ou elle a pris fin en votre absence, par exemple parce que vous avez verrouillé l’écran. Une pause reportée revient comme une pause à part entière. Quand la pause longue est la prochaine, votre absence peut compter comme pause longue.";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "Plein écran";
 "Games" = "Jeux";
 "In front" = "Au premier plan";
+"Background" = "En arrière-plan";
 "Icon" = "Icône";
 "Hide" = "Masquer";
 "About bradipo" = "À propos de bradipo";

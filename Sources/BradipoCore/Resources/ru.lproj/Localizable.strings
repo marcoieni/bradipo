@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ использует микрофон";
 "%@ is in front" = "%@ на переднем плане";
 "%@ is in full screen" = "%@ в полноэкранном режиме";
+"%@ is open" = "Приложение %@ открыто";
 "Outside working hours" = "Вне рабочего времени";
 "Outside working hours · Back at %@" = "Вне рабочего времени · Начало в %@";
 "Outside working hours · Back tomorrow at %@" = "Вне рабочего времени · Начало завтра в %@";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "Откладывать перерывы в полноэкранном режиме";
 "A break that comes due waits while the app in front fills a screen." = "Запланированный перерыв подождёт, пока приложение на переднем плане занимает весь экран.";
 "Grace period after an app" = "Ожидание после приложения";
-"Once an app in front stops holding a break, the break waits before it starts." = "Когда приложение на переднем плане перестаёт откладывать перерыв, перерыв ещё ждёт, прежде чем начаться.";
+"Once an app stops holding a break, the break waits before it starts." = "Когда приложение перестаёт откладывать перерыв, перерыв ещё ждёт, прежде чем начаться.";
+"Hold breaks while chosen apps are open" = "Откладывать перерывы, пока открыты выбранные приложения";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "Выбранное приложение откладывает перерывы и в фоновом режиме. Когда вы его завершите, перерыв сможет начаться.";
 "Apps that hold breaks" = "Приложения, откладывающие перерывы";
 "A break that comes due waits while one of them is in front." = "Запланированный перерыв подождёт, пока одно из этих приложений на переднем плане.";
+"A break that comes due waits while one of them is open." = "Запланированный перерыв подождёт, пока открыто одно из этих приложений.";
 "Keep a history of breaks" = "Вести историю перерывов";
 "Kept only on this Mac." = "Хранится только на этом Mac.";
 "The last 7 days" = "Последние 7 дней";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "В экстренном случае заблокируйте экран: перерыв всегда заканчивается, когда вас нет. Перерывы, которые вы начинаете вручную, тоже строгие. Если изменить этот параметр во время перерыва, он подействует со следующего.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Файл должен быть исполняемым, а скрипт должен начинаться со строки, указывающей его интерпретатор, например `#!/bin/sh`. Он получает две переменные окружения: `BRADIPO_EVENT` принимает значение `break-start` или `break-end`, а `BRADIPO_BREAK` — `short` или `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Быстрая команда получает на входе словарь: `event` принимает значение `break-start` или `break-end`, а `break` — `short` или `long`.";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Если во время ожидания встреча снова откладывает перерыв, ожидание начинается заново, когда встреча заканчивается. Если последним перерыв откладывало приложение на переднем плане, вместо этого действует ожидание после приложения.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "Если во время ожидания встреча снова откладывает перерыв, ожидание начинается заново, когда встреча заканчивается. Если последним перерыв откладывало приложение, вместо этого действует ожидание после приложения.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Некоторые приложения записывают звук через общую службу macOS, как Safari через `com.apple.WebKit.GPU`. Чтобы игнорировать такое приложение, включите здесь эту службу, пока приложение использует микрофон. Тогда игнорируются все приложения, которые записывают через эту службу.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Если во время ожидания приложение на переднем плане снова откладывает перерыв, ожидание начинается заново, когда приложение перестаёт откладывать перерыв. Если последней перерыв откладывала встреча, например звонок, который к тому времени ещё идёт, вместо этого действует ожидание после встречи.";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "На переднем плане может быть только приложение со значком в Dock. Приложение без значка в Dock, например приложение из строки меню или лаунчер Raycast, никогда не откладывает перерывы, даже если добавить его сюда.";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Если во время ожидания приложение снова откладывает перерыв, ожидание начинается заново, когда приложение перестаёт откладывать перерыв. Если последней перерыв откладывала встреча, например звонок, который к тому времени ещё идёт, вместо этого действует ожидание после встречи.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "На переднем плане может быть только приложение со значком в Dock. Приложение без значка в Dock, например приложение из строки меню или лаунчер Raycast, откладывает перерывы, только если добавить его сюда и включить переключатель выше.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo не может знать, отдохнули ли вы, поэтому в истории указано только, как закончился каждый перерыв: он продлился до конца, вы закончили или отложили его либо он закончился, пока вас не было, например когда вы заблокировали экран. Отложенный перерыв возвращается как отдельный перерыв. Если следующим идёт длинный перерыв, отсутствие может засчитываться как длинный перерыв.";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "На весь экран";
 "Games" = "Игры";
 "In front" = "На переднем плане";
+"Background" = "В фоновом режиме";
 "Icon" = "Значок";
 "Hide" = "Скрыть";
 "About bradipo" = "О bradipo";

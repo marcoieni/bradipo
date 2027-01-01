@@ -284,6 +284,11 @@ func searchFindsTheStrictBreaksByWhatOtherAppsCallThem(query: String) {
     #expect(SettingsSearch.results(for: "in front").settings.map(\.place.setting) == [.appsHoldingBreaks])
 }
 
+@Test(arguments: ["app open", "background"])
+func searchFindsTheSwitchForAppsThatAreOnlyOpen(query: String) {
+    #expect(SettingsSearch.results(for: query).settings.map(\.place.setting) == [.holdWhileAppsAreOpen])
+}
+
 @Test func searchFindsTheAppListsByTheirButton() {
     // Someone looking to add an app that isn't open or using the microphone looks for what the button says.
     #expect(SettingsSearch.results(for: "add app").settings.map(\.place.setting) == [.ignoredApps, .appsHoldingBreaks])

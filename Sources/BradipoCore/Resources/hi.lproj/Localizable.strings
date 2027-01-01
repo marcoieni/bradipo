@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ माइक्रोफ़ोन का इस्तेमाल कर रहा है";
 "%@ is in front" = "%@ अग्रभूमि में है";
 "%@ is in full screen" = "%@ फ़ुल स्क्रीन में है";
+"%@ is open" = "%@ खुला है";
 "Outside working hours" = "काम के समय से बाहर";
 "Outside working hours · Back at %@" = "काम के समय से बाहर · %@ बजे वापसी";
 "Outside working hours · Back tomorrow at %@" = "काम के समय से बाहर · कल %@ बजे वापसी";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "फ़ुल स्क्रीन में ब्रेक टालें";
 "A break that comes due waits while the app in front fills a screen." = "ब्रेक का समय आने पर, जब तक सामने वाला ऐप पूरी स्क्रीन घेरता है, ब्रेक टला रहता है।";
 "Grace period after an app" = "ऐप के बाद मोहलत";
-"Once an app in front stops holding a break, the break waits before it starts." = "जब अग्रभूमि वाला कोई ऐप ब्रेक टालना बंद कर देता है, तो ब्रेक शुरू होने से पहले इंतज़ार करता है।";
+"Once an app stops holding a break, the break waits before it starts." = "जब कोई ऐप ब्रेक टालना बंद कर देता है, तो ब्रेक शुरू होने से पहले इंतज़ार करता है।";
+"Hold breaks while chosen apps are open" = "चुने गए ऐप्स के खुले रहने पर ब्रेक टालें";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "चुना गया ऐप बैकग्राउंड में भी ब्रेक टालता है। उसे बंद करने पर ब्रेक शुरू हो सकता है।";
 "Apps that hold breaks" = "ब्रेक टालने वाले ऐप्स";
 "A break that comes due waits while one of them is in front." = "ब्रेक का समय आने पर, जब तक इनमें से कोई ऐप अग्रभूमि में है, ब्रेक टला रहता है।";
+"A break that comes due waits while one of them is open." = "ब्रेक का समय आने पर, जब तक इनमें से कोई ऐप खुला है, ब्रेक टला रहता है।";
 "Keep a history of breaks" = "ब्रेक का इतिहास रखें";
 "Kept only on this Mac." = "केवल इसी Mac पर रखा जाता है।";
 "The last 7 days" = "पिछले 7 दिन";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "आपात स्थिति में स्क्रीन लॉक करें: Mac से दूर रहने पर ब्रेक हमेशा खत्म हो जाता है। आपके खुद शुरू किए गए ब्रेक भी सख्त होते हैं। अगर आप इसे ब्रेक के दौरान बदलते हैं, तो यह अगले ब्रेक से लागू होगा।";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "फ़ाइल को चलाने की अनुमति होनी चाहिए, और स्क्रिप्ट ऐसी पंक्ति से शुरू होनी चाहिए जो उसका इंटरप्रेटर बताए, जैसे `#!/bin/sh`। उसे दो एनवायरनमेंट वेरिएबल मिलते हैं: `BRADIPO_EVENT` का मान `break-start` या `break-end` होता है, और `BRADIPO_BREAK` का मान `short` या `long`।";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "शॉर्टकट को इनपुट के रूप में एक शब्दकोश मिलता है: `event` का मान `break-start` या `break-end` होता है, और `break` का मान `short` या `long`।";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "अगर मोहलत के दौरान कोई मीटिंग ब्रेक को फिर से टाल देती है, तो मीटिंग ख़त्म होने पर मोहलत फिर से शुरू होती है। अगर ब्रेक को आख़िरी बार अग्रभूमि वाले किसी ऐप ने टाला हो, तो इसके बजाय ऐप के बाद मोहलत लागू होती है।";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "अगर मोहलत के दौरान कोई मीटिंग ब्रेक को फिर से टाल देती है, तो मीटिंग ख़त्म होने पर मोहलत फिर से शुरू होती है। अगर ब्रेक को आख़िरी बार किसी ऐप ने टाला हो, तो इसके बजाय ऐप के बाद मोहलत लागू होती है।";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "कुछ ऐप्स macOS की एक साझा सेवा के ज़रिए रिकॉर्ड करते हैं, जैसे Safari `com.apple.WebKit.GPU` के ज़रिए। ऐसे ऐप को अनदेखा करने के लिए, जब ऐप माइक्रोफ़ोन इस्तेमाल कर रहा हो तब यहाँ उस सेवा को चालू करें। इससे उस सेवा के ज़रिए रिकॉर्ड करने वाले सभी ऐप्स अनदेखे हो जाते हैं।";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "अगर मोहलत के दौरान अग्रभूमि वाला कोई ऐप ब्रेक को फिर से टाल देता है, तो ऐप के ब्रेक को टालना बंद करते ही मोहलत फिर से शुरू होती है। अगर ब्रेक को आख़िरी बार किसी मीटिंग ने टाला हो, जैसे कोई कॉल जो तब भी चल रही हो, तो इसके बजाय मीटिंग के बाद मोहलत लागू होती है।";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "सिर्फ़ वही ऐप अग्रभूमि में हो सकता है जिसका Dock में आइकन हो। जिस ऐप का आइकन वहाँ नहीं है, जैसे मेनू बार का ऐप या Raycast लॉन्चर, वह कभी ब्रेक नहीं टालता, भले ही आप उसे यहाँ जोड़ दें।";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "अगर मोहलत के दौरान कोई ऐप ब्रेक को फिर से टाल देता है, तो ऐप के ब्रेक को टालना बंद करते ही मोहलत फिर से शुरू होती है। अगर ब्रेक को आख़िरी बार किसी मीटिंग ने टाला हो, जैसे कोई कॉल जो तब भी चल रही हो, तो इसके बजाय मीटिंग के बाद मोहलत लागू होती है।";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "सिर्फ़ वही ऐप अग्रभूमि में हो सकता है जिसका Dock में आइकन हो। जिस ऐप का आइकन वहाँ नहीं है, जैसे मेनू बार का ऐप या Raycast लॉन्चर, वह तभी ब्रेक टालता है, जब आप उसे यहाँ जोड़ें और ऊपर वाला स्विच चालू करें।";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo यह नहीं जान सकता कि आपने आराम किया या नहीं, इसलिए इतिहास केवल यह बताता है कि हर ब्रेक कैसे खत्म हुआ: वह अपनी पूरी अवधि तक चला, आपने उसे खत्म किया या टाला, या Mac से दूर रहने के कारण, जैसे स्क्रीन लॉक करने पर, वह खत्म हुआ। टाला गया ब्रेक एक अलग ब्रेक के रूप में फिर आता है। जब अगला ब्रेक लंबा ब्रेक हो, तो Mac से दूरी लंबा ब्रेक मानी जा सकती है।";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "फुलस्क्रीन";
 "Games" = "गेम";
 "In front" = "अग्रभूमि में";
+"Background" = "बैकग्राउंड में";
 "Icon" = "आइकॉन";
 "Hide" = "छिपाएँ";
 "About bradipo" = "bradipo का परिचय";

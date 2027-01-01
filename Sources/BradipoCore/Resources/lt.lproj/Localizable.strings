@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ naudoja mikrofoną";
 "%@ is in front" = "Pirmame plane: %@";
 "%@ is in full screen" = "%@ veikia viso ekrano režimu";
+"%@ is open" = "Atidaryta: %@";
 "Outside working hours" = "Ne darbo valandomis";
 "Outside working hours · Back at %@" = "Ne darbo valandomis · pradžia %@";
 "Outside working hours · Back tomorrow at %@" = "Ne darbo valandomis · pradžia rytoj %@";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "Atidėti pertraukas viso ekrano režimu";
 "A break that comes due waits while the app in front fills a screen." = "Atėjus pertraukos laikui palaukiama, kol pirmame plane esanti programa nebeužims viso ekrano.";
 "Grace period after an app" = "Lengvatinis laikotarpis po programos";
-"Once an app in front stops holding a break, the break waits before it starts." = "Kai pirmame plane esanti programa nebeatideda pertraukos, pertrauka dar palaukia prieš prasidėdama.";
+"Once an app stops holding a break, the break waits before it starts." = "Kai programa nebeatideda pertraukos, pertrauka dar palaukia prieš prasidėdama.";
+"Hold breaks while chosen apps are open" = "Atidėti pertraukas, kol pasirinktos programos atidarytos";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "Pasirinkta programa atideda pertraukas ir veikdama fone. Kai baigsite darbą su ja, pertrauka galės prasidėti.";
 "Apps that hold breaks" = "Pertraukas atidedančios programos";
 "A break that comes due waits while one of them is in front." = "Atėjus pertraukos laikui palaukiama, jei kuri nors iš šių programų yra pirmame plane.";
+"A break that comes due waits while one of them is open." = "Atėjus pertraukos laikui palaukiama, jei kuri nors iš šių programų yra atidaryta.";
 "Keep a history of breaks" = "Saugoti pertraukų istoriją";
 "Kept only on this Mac." = "Saugoma tik šiame „Mac“.";
 "The last 7 days" = "Paskutinės 7 dienos";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "Kritiniu atveju užrakinkite ekraną: jums pasitraukus nuo kompiuterio, pertrauka visada baigiasi. Griežtos ir tos pertraukos, kurias pradedate patys. Jei tai pakeisite per pertrauką, pakeitimas galios nuo kitos pertraukos.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Failas turi būti vykdomasis, o scenarijus turi prasidėti eilute, nurodančia jo interpretatorių, pavyzdžiui, `#!/bin/sh`. Jis gauna du aplinkos kintamuosius: `BRADIPO_EVENT` yra `break-start` arba `break-end`, o `BRADIPO_BREAK` yra `short` arba `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Sparčioji komanda kaip įvestį gauna žodyną: `event` yra `break-start` arba `break-end`, o `break` yra `short` arba `long`.";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Jei per lengvatinį laikotarpį susitikimas vėl atideda pertrauką, lengvatinis laikotarpis prasideda iš naujo, kai susitikimas baigiasi. Jei pertrauką paskutinė atidėjo pirmame plane esanti programa, vietoj jo taikomas lengvatinis laikotarpis po programos.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "Jei per lengvatinį laikotarpį susitikimas vėl atideda pertrauką, lengvatinis laikotarpis prasideda iš naujo, kai susitikimas baigiasi. Jei pertrauką paskutinė atidėjo programa, vietoj jo taikomas lengvatinis laikotarpis po programos.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Kai kurios programos įrašo per bendrą „macOS“ tarnybą, pavyzdžiui, „Safari“ – per `com.apple.WebKit.GPU`. Jei norite nepaisyti tokios programos, įjunkite čia šią tarnybą, kol programa naudoja mikrofoną. Tada nepaisoma visų programų, kurios įrašo per šią tarnybą.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Jei per lengvatinį laikotarpį pirmame plane esanti programa vėl atideda pertrauką, lengvatinis laikotarpis prasideda iš naujo, kai programa nebeatideda pertraukos. Jei pertrauką paskutinis atidėjo susitikimas, pavyzdžiui, tuo metu dar vykstantis skambutis, vietoj jo taikomas lengvatinis laikotarpis po susitikimo.";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Pirmame plane gali būti tik programa, turinti piktogramą „Dock“ juostoje. Programa be piktogramos, pavyzdžiui, meniu juostos programa arba paleidyklė „Raycast“, niekada neatideda pertraukų, net jei ją čia pridėsite.";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Jei per lengvatinį laikotarpį programa vėl atideda pertrauką, lengvatinis laikotarpis prasideda iš naujo, kai programa nebeatideda pertraukos. Jei pertrauką paskutinis atidėjo susitikimas, pavyzdžiui, tuo metu dar vykstantis skambutis, vietoj jo taikomas lengvatinis laikotarpis po susitikimo.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "Pirmame plane gali būti tik programa, turinti piktogramą „Dock“ juostoje. Programa be piktogramos, pavyzdžiui, meniu juostos programa arba paleidyklė „Raycast“, atideda pertraukas, tik jei ją čia pridėsite ir įjungsite aukščiau esantį jungiklį.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "„bradipo“ negali žinoti, ar pailsėjote, todėl istorijoje rodoma tik tai, kaip baigėsi kiekviena pertrauka: ji truko visą nustatytą laiką, jūs ją baigėte ar atidėjote arba ji baigėsi jums pasitraukus nuo kompiuterio, pavyzdžiui, užrakinus ekraną. Atidėta pertrauka grįžta kaip atskira pertrauka. Kai kita pertrauka yra ilgoji, pasitraukimo laikas gali būti įskaitytas kaip ilgoji pertrauka.";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "Visas ekranas";
 "Games" = "Žaidimai";
 "In front" = "Pirmame plane";
+"Background" = "Fone";
 "Icon" = "Piktograma";
 "Hide" = "Slėpti";
 "About bradipo" = "Apie „bradipo“";

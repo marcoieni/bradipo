@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ używa mikrofonu";
 "%@ is in front" = "%@ na pierwszym planie";
 "%@ is in full screen" = "%@ w trybie pełnoekranowym";
+"%@ is open" = "Aplikacja %@ jest otwarta";
 "Outside working hours" = "Poza godzinami pracy";
 "Outside working hours · Back at %@" = "Poza godzinami pracy · Powrót o %@";
 "Outside working hours · Back tomorrow at %@" = "Poza godzinami pracy · Powrót jutro o %@";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "Odkładaj przerwy w trybie pełnoekranowym";
 "A break that comes due waits while the app in front fills a screen." = "Przerwa poczeka, dopóki aplikacja na pierwszym planie zajmuje cały ekran.";
 "Grace period after an app" = "Czas oczekiwania po aplikacji";
-"Once an app in front stops holding a break, the break waits before it starts." = "Gdy aplikacja na pierwszym planie przestaje wstrzymywać przerwę, przerwa czeka, zanim się zacznie.";
+"Once an app stops holding a break, the break waits before it starts." = "Gdy aplikacja przestaje wstrzymywać przerwę, przerwa czeka, zanim się zacznie.";
+"Hold breaks while chosen apps are open" = "Odkładaj przerwy, gdy wybrane aplikacje są otwarte";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "Wybrana aplikacja wstrzymuje przerwy także w tle. Gdy ją zakończysz, przerwa może się zacząć.";
 "Apps that hold breaks" = "Aplikacje wstrzymujące przerwy";
 "A break that comes due waits while one of them is in front." = "Przerwa poczeka, dopóki jedna z tych aplikacji jest na pierwszym planie.";
+"A break that comes due waits while one of them is open." = "Przerwa poczeka, dopóki jedna z tych aplikacji jest otwarta.";
 "Keep a history of breaks" = "Zapisuj historię przerw";
 "Kept only on this Mac." = "Przechowywana tylko na tym Macu.";
 "The last 7 days" = "Ostatnie 7 dni";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "W nagłym wypadku zablokuj ekran: nieobecność zawsze kończy przerwę. Przerwy rozpoczynane samodzielnie też są rygorystyczne. Zmiana tego ustawienia podczas przerwy działa od następnej.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Plik musi być wykonywalny, a skrypt musi zaczynać się od wiersza wskazującego interpreter, na przykład `#!/bin/sh`. Otrzymuje dwie zmienne środowiskowe: `BRADIPO_EVENT` ma wartość `break-start` lub `break-end`, a `BRADIPO_BREAK` ma wartość `short` lub `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Skrót otrzymuje na wejściu słownik: `event` ma wartość `break-start` lub `break-end`, a `break` ma wartość `short` lub `long`.";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Jeśli spotkanie ponownie wstrzyma przerwę w czasie oczekiwania, czas oczekiwania zacznie się od nowa, gdy spotkanie się skończy. Jeśli przerwę jako ostatnia wstrzymała aplikacja na pierwszym planie, obowiązuje zamiast tego czas oczekiwania po aplikacji.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "Jeśli spotkanie ponownie wstrzyma przerwę w czasie oczekiwania, czas oczekiwania zacznie się od nowa, gdy spotkanie się skończy. Jeśli przerwę jako ostatnia wstrzymała aplikacja, obowiązuje zamiast tego czas oczekiwania po aplikacji.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Niektóre aplikacje nagrywają przez współdzieloną usługę macOS, tak jak Safari przez `com.apple.WebKit.GPU`. Aby zignorować taką aplikację, włącz tutaj tę usługę, gdy aplikacja używa mikrofonu. Ignorowane są wtedy wszystkie aplikacje, które nagrywają przez tę usługę.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Jeśli aplikacja na pierwszym planie ponownie wstrzyma przerwę w czasie oczekiwania, czas oczekiwania zacznie się od nowa, gdy aplikacja przestanie wstrzymywać przerwę. Jeśli przerwę jako ostatnie wstrzymało spotkanie, na przykład rozmowa, która wtedy jeszcze trwa, obowiązuje zamiast tego czas oczekiwania po spotkaniu.";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Na pierwszym planie może być tylko aplikacja, która ma ikonę w Docku. Aplikacja bez ikony w Docku, na przykład aplikacja z paska menu albo launcher Raycast, nigdy nie wstrzymuje przerw, nawet jeśli ją tutaj dodasz.";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Jeśli aplikacja ponownie wstrzyma przerwę w czasie oczekiwania, czas oczekiwania zacznie się od nowa, gdy aplikacja przestanie wstrzymywać przerwę. Jeśli przerwę jako ostatnie wstrzymało spotkanie, na przykład rozmowa, która wtedy jeszcze trwa, obowiązuje zamiast tego czas oczekiwania po spotkaniu.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "Na pierwszym planie może być tylko aplikacja, która ma ikonę w Docku. Aplikacja bez ikony w Docku, na przykład aplikacja z paska menu albo launcher Raycast, wstrzymuje przerwy tylko wtedy, gdy ją tutaj dodasz i włączysz przełącznik powyżej.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo nie wie, czy rzeczywiście odpoczywasz, więc historia pokazuje tylko, jak skończyła się każda przerwa: trwała cały ustawiony czas, została zakończona lub odłożona albo skończyła się podczas nieobecności, na przykład po zablokowaniu ekranu. Odłożona przerwa wraca jako osobna przerwa. Gdy następna jest długa przerwa, nieobecność może liczyć się jako długa przerwa.";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "Pełny ekran";
 "Games" = "Gry";
 "In front" = "Na pierwszym planie";
+"Background" = "W tle";
 "Icon" = "Ikona";
 "Hide" = "Ukryj";
 "About bradipo" = "O bradipo";

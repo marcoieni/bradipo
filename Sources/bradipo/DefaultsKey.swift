@@ -45,10 +45,12 @@ enum DefaultsKey {
     /// starts then.
     static let meetingGracePeriodSeconds = "meetingGracePeriodSeconds"
     static let deferBreaksInFullScreen = "deferBreaksInFullScreen"
-    /// As `meetingGracePeriodSeconds`, for a break that an app in front held.
+    /// As `meetingGracePeriodSeconds`, for a break that an app held.
     static let appGracePeriodSeconds = "appGracePeriodSeconds"
     /// The apps that hold a due break while they're in front, as names by identifier.
     static let appsHoldingBreaks = "appsHoldingBreaks"
+    /// Whether those apps hold it for as long as they're open, in front or not.
+    static let holdBreaksWhileAppsAreOpen = "holdBreaksWhileAppsAreOpen"
     static let workingHoursOnly = "workingHoursOnly"
     /// The raw value of `WorkingHours`.
     static let workingHours = "workingHours"
@@ -92,6 +94,7 @@ enum DefaultsKey {
         breakStartShortcutName: "", breakEndShortcutName: "",
         deferBreaksDuringMeetings: true, cameraHoldsBreaks: true, ignoredMeetingApps: [:], appsHoldingBreaks: [:],
         meetingGracePeriodSeconds: 0, deferBreaksInFullScreen: false, appGracePeriodSeconds: 0,
+        holdBreaksWhileAppsAreOpen: false,
         menuBarCountdown: MenuBarCountdown.default.rawValue,
         keepBreakHistory: true,
     ]
@@ -172,6 +175,7 @@ enum DefaultsKey {
         breakStartSound, breakEndSound, breakStartSoundName, breakEndSoundName, menuBarCountdown,
         // What holds breaks, or doesn't: conditions, not times.
         deferBreaksDuringMeetings, cameraHoldsBreaks, deferBreaksInFullScreen, appsHoldingBreaks, ignoredMeetingApps,
+        holdBreaksWhileAppsAreOpen,
         // Whether a break can be ended early: no time either.
         strictBreaks,
         // The history's switch, which has a sentence of its own.

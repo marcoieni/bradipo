@@ -150,6 +150,16 @@ func theGracePeriodRowSaysTheLongestInTheLanguageOfTheWindow(setting: Setting) {
     #expect(Setting.showBannerDetail(glowIntensity: 0.26, in: english) == nil)
 }
 
+@Test func theRowOfTheAppsThatHoldBreaksSaysWhenTheyDo() {
+    // The switch above the row decides it, so the detail follows the switch.
+    #expect(Setting.appsHoldingBreaks.detail(in: english)
+        == "A break that comes due waits while one of them is in front.")
+    #expect(Setting.appsHoldingBreaksWhileOpenDetail(in: english)
+        == "A break that comes due waits while one of them is open.")
+    // The info of the row says where the switch is.
+    #expect(SettingsSection.apps.groups.contains([.holdWhileAppsAreOpen, .appsHoldingBreaks]))
+}
+
 @Test func theLongBreaksSwitchIsInAnotherSectionThanTheirPhrases() {
     // Which is why the greyed-out phrases say where the switch is, while every other row that greys out sits under its
     // switch.

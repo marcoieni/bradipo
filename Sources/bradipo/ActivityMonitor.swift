@@ -12,9 +12,20 @@ final class ActivityMonitor {
     var ignoredMicrophoneApps: Set<String> = []
     /// Identifiers of the apps that hold a due break while they're in front.
     var appsHoldingBreaks: Set<String> = [] {
-        // The first choice can be the app already in front. Watch for it quitting from then on.
-        didSet { if appsHoldingBreaks.isEmpty != oldValue.isEmpty { observeAppInFront() } }
+        didSet {
+            // The first choice can be the app already in front. Watch for it quitting from then on.
+            if appsHoldingBreaks.isEmpty != oldValue.isEmpty { observeAppInFront() }
+            if appsHoldingBreaks != oldValue { observeOpenApps() }
+        }
     }
+    /// Whether those apps also hold a due break while they're open without being in front.
+    var holdsBreaksWhileAppsAreOpen = false {
+        didSet { if holdsBreaksWhileAppsAreOpen != oldValue { observeOpenApps() } }
+    }
+    /// The apps that hold breaks by being open, with an entry for each copy that's running, so that a break waits for
+    /// the last one to quit. They needn't have an icon in the Dock.
+    private var openAppsHoldingBreaks: [NSRunningApplication] = []
+    private var openAppsObservation: NSKeyValueObservation?
     /// The app in front, which is the regular app that was activated last. Launchers such as Raycast, and menu-bar
     /// apps such as bradipo, are accessory apps: one that opens over an app leaves that app in front, and it's the
     /// app that gets the keyboard back after a link.
@@ -31,6 +42,7 @@ final class ActivityMonitor {
         position: .unspecified
     )
     private var observers: [(center: NotificationCenter, token: NSObjectProtocol)] = []
+    private let runningApps: NSWorkspace
     private let isInFullScreen: @MainActor (pid_t) -> Bool
     private let readMicrophone: @MainActor (Set<String>) -> MeetingCause?
     private var systemAsleep = false
@@ -41,11 +53,14 @@ final class ActivityMonitor {
     private var screenSaverRunning = false
 
     /// - Parameters:
+    ///   - runningApps: Lists the open apps, and reports a change to them by KVO.
     ///   - isInFullScreen: Whether a window of the given process fills a display.
     ///   - readMicrophone: Finds a meeting on the microphone, given the identifiers of the ignored apps.
     init(workspace: NotificationCenter = NSWorkspace.shared.notificationCenter,
+         runningApps: NSWorkspace = .shared,
          isInFullScreen: @escaping @MainActor (pid_t) -> Bool = ActivityMonitor.hasFullScreenWindow,
          readMicrophone: @escaping @MainActor (Set<String>) -> MeetingCause? = MicrophoneMonitor().meetingCause) {
+        self.runningApps = runningApps
         self.isInFullScreen = isInFullScreen
         self.readMicrophone = readMicrophone
         observe(NSWorkspace.willSleepNotification, in: workspace) { $0.systemAsleep = true }
@@ -113,7 +128,11 @@ final class ActivityMonitor {
                 return .fullScreen(name)
             }
         }
-        guard detectMeetings, pollForHolds else { return .active }
+        // An app that's only open comes last. Full screen and a meeting also keep a break from starting by hand, which
+        // it doesn't, so reporting it in their place would let one start during a call.
+        let openApp = openAppsHoldingBreaks.lazy.filter { !$0.isTerminated }.compactMap(NamedApp.init).first
+        let withoutMeeting = openApp.map { ActivityState.appOpen($0.name) } ?? .active
+        guard detectMeetings, pollForHolds else { return withoutMeeting }
         // The camera check is cheap once its session is set up, so let it skip the Core Audio reads behind the
         // microphone check.
         // There's no public way to learn which app uses the camera, so ignoring an app can't cover it.
@@ -122,7 +141,7 @@ final class ActivityMonitor {
         } else {
             meetingCause = readMicrophone(ignoredMicrophoneApps)
         }
-        return meetingCause == nil ? .active : .meeting
+        return meetingCause == nil ? withoutMeeting : .meeting
     }
 
     /// AppKit's system presentation options can omit full screen even for a native full-screen window.
@@ -212,6 +231,36 @@ final class ActivityMonitor {
         appInFrontObservation = app?.observe(\.isTerminated) { [weak self] _, _ in
             // KVO reports a change on the thread that made it, which needn't be the main one.
             Task { @MainActor in self?.onChange?() }
+        }
+    }
+
+    /// Keeps track of the open apps that hold breaks, and ticks as one opens or quits. The workspace's list of running
+    /// apps also changes for those that macOS posts no notification for: an app without an icon in the Dock, or one
+    /// that has given it up by the time it quits. Nothing is observed unless breaks wait for open apps and one is
+    /// chosen.
+    private func observeOpenApps() {
+        guard holdsBreaksWhileAppsAreOpen, !appsHoldingBreaks.isEmpty else {
+            openAppsObservation = nil
+            openAppsHoldingBreaks = []
+            return
+        }
+        // Observed before they're read, so a change in between still arrives.
+        openAppsObservation = openAppsObservation ?? runningApps.observe(\.runningApplications) { [weak self] _, _ in
+            // KVO reports a change on the thread that made it, which needn't be the main one.
+            Task { @MainActor in
+                guard let self else { return }
+                let before = self.openAppsHoldingBreaks
+                self.readOpenApps()
+                // Other apps come and go without a say in the break.
+                if self.openAppsHoldingBreaks != before { self.onChange?() }
+            }
+        }
+        readOpenApps()
+    }
+
+    private func readOpenApps() {
+        openAppsHoldingBreaks = runningApps.runningApplications.filter { app in
+            NamedApp(app).map { appsHoldingBreaks.contains($0.id) } ?? false
         }
     }
 

@@ -14,6 +14,7 @@
 "%@ is using the mic" = "A mikrofont használja: %@";
 "%@ is in front" = "Előtérben: %@";
 "%@ is in full screen" = "%@ teljes képernyős módban van";
+"%@ is open" = "Megnyitva: %@";
 "Outside working hours" = "Munkaidőn kívül";
 "Outside working hours · Back at %@" = "Munkaidőn kívül · Folytatás ekkor: %@";
 "Outside working hours · Back tomorrow at %@" = "Munkaidőn kívül · Folytatás holnap ekkor: %@";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "Szünetek elhalasztása teljes képernyős módban";
 "A break that comes due waits while the app in front fills a screen." = "Az esedékes szünet vár, amíg az előtérben lévő app egy teljes képernyőt kitölt.";
 "Grace period after an app" = "Türelmi idő app után";
-"Once an app in front stops holding a break, the break waits before it starts." = "Amikor egy előtérben lévő app már nem késlelteti a szünetet, a szünet még vár, mielőtt elkezdődik.";
+"Once an app stops holding a break, the break waits before it starts." = "Amikor egy app már nem késlelteti a szünetet, a szünet még vár, mielőtt elkezdődik.";
+"Hold breaks while chosen apps are open" = "Szünetek elhalasztása, amíg a kiválasztott appok meg vannak nyitva";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "A kiválasztott app a háttérben is késlelteti a szüneteket. Ha kilép belőle, a szünet elkezdődhet.";
 "Apps that hold breaks" = "Szüneteket késleltető appok";
 "A break that comes due waits while one of them is in front." = "Az esedékes szünet vár, amíg valamelyikük az előtérben van.";
+"A break that comes due waits while one of them is open." = "Az esedékes szünet vár, amíg valamelyikük meg van nyitva.";
 "Keep a history of breaks" = "Szünetelőzmények megőrzése";
 "Kept only on this Mac." = "Csak ezen a Macen tárolódik.";
 "The last 7 days" = "Az elmúlt 7 nap";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "Vészhelyzetben zárolja a képernyőt: a távollét mindig véget vet a szünetnek. A kézzel indított szünetek is szigorúak. Ha szünet közben módosítja, a változás a következő szünettől érvényes.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "A fájlnak futtathatónak kell lennie, a szkriptnek pedig olyan sorral kell kezdődnie, amely megadja az értelmezőjét, például `#!/bin/sh`. Két környezeti változót kap: a `BRADIPO_EVENT` értéke `break-start` vagy `break-end`, a `BRADIPO_BREAK` értéke `short` vagy `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "A parancs bemenetként egy szótárat kap: az `event` értéke `break-start` vagy `break-end`, a `break` értéke `short` vagy `long`.";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Ha egy értekezlet a türelmi idő alatt újra késlelteti a szünetet, a türelmi idő elölről kezdődik, amikor az értekezlet véget ér. Ha utoljára egy előtérben lévő app késleltette a szünetet, helyette az app utáni türelmi idő érvényes.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "Ha egy értekezlet a türelmi idő alatt újra késlelteti a szünetet, a türelmi idő elölről kezdődik, amikor az értekezlet véget ér. Ha utoljára egy app késleltette a szünetet, helyette az app utáni türelmi idő érvényes.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Egyes appok egy megosztott macOS-szolgáltatáson keresztül rögzítenek hangot, ahogy a Safari a `com.apple.WebKit.GPU` szolgáltatáson keresztül. Ha figyelmen kívül szeretne hagyni egy ilyen appot, kapcsolja be itt ezt a szolgáltatást, amíg az app használja a mikrofont. Ezzel minden olyan app figyelmen kívül marad, amely ezen a szolgáltatáson keresztül rögzít.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Ha egy előtérben lévő app a türelmi idő alatt újra késlelteti a szünetet, a türelmi idő elölről kezdődik, amikor az app már nem késlelteti a szünetet. Ha utoljára egy értekezlet késleltette a szünetet, például egy akkor még tartó hívás, helyette az értekezlet utáni türelmi idő érvényes.";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Csak olyan app lehet az előtérben, amelynek van ikonja a Dockban. Az olyan app, amelynek nincs, például egy menüsoron futó app vagy a Raycast indító, soha nem késlelteti a szüneteket, akkor sem, ha hozzáadja ide.";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Ha egy app a türelmi idő alatt újra késlelteti a szünetet, a türelmi idő elölről kezdődik, amikor az app már nem késlelteti a szünetet. Ha utoljára egy értekezlet késleltette a szünetet, például egy akkor még tartó hívás, helyette az értekezlet utáni türelmi idő érvényes.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "Csak olyan app lehet az előtérben, amelynek van ikonja a Dockban. Az olyan app, amelynek nincs, például egy menüsoron futó app vagy a Raycast indító, csak akkor késlelteti a szüneteket, ha hozzáadja ide, és bekapcsolja a fenti kapcsolót.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "A bradipo nem tudhatja, hogy pihent-e, ezért az előzmények csak azt mutatják, hogyan ért véget egy-egy szünet: a teljes időtartamig tartott, befejezte vagy elhalasztotta, vagy a távolléte vetett véget neki, például mert zárolta a képernyőt. Az elhalasztott szünet külön szünetként tér vissza. Ha a hosszú szünet következik, a távollét hosszú szünetnek számíthat.";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "Teljes képernyő";
 "Games" = "Játékok";
 "In front" = "Előtérben";
+"Background" = "Háttérben";
 "Icon" = "Ikon";
 "Hide" = "Elrejtés";
 "About bradipo" = "A bradipo névjegye";
