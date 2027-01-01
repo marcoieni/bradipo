@@ -38,6 +38,7 @@
 "Stop Short Break" = "Lopeta lyhyt tauko";
 "Stop Long Break" = "Lopeta pitkä tauko";
 "Long break next" = "Seuraava tauko on pitkä";
+"Strict breaks can't be stopped" = "Tiukkoja taukoja ei voi lopettaa kesken";
 "Snooze Short Break" = "Siirrä lyhyttä taukoa";
 "Snooze Long Break" = "Siirrä pitkää taukoa";
 "Restart Timer" = "Käynnistä ajastin uudelleen";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Lyhyitä taukoja ennen pitkää taukoa";
 "Warn before a break" = "Ilmoita ennen taukoa";
 "Shows a small notice on every display. Your clicks go through it." = "Näyttää pienen ilmoituksen kaikissa näytöissä. Klikkaukset menevät sen läpi.";
+"Strict breaks" = "Tiukat tauot";
+"You can't stop, snooze or shorten a break once it starts." = "Kun tauko on alkanut, et voi lopettaa, siirtää tai lyhentää sitä.";
 "Snooze length" = "Lykkäyksen kesto";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Lykättyä taukoa ei lasketa mukaan pitkää taukoa edeltäviin taukoihin. Näin pitkän ajan kuluttua alkaa samantyyppinen tauko.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Työjakso on lyhyempi, joten lykkäys kestää enintään %@.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Jos seuraavana on pitkä tauko ja olet poissa Macin ääreltä vähintään tämän ajan, poissaolo lasketaan pitkäksi tauoksi ja uusi jakso alkaa. Olet poissa, kun näyttö on lukittu, näytönsäästäjä on päällä, Mac tai sen näyttö on lepotilassa tai Macissa on vaihdettu toiseen käyttäjään.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "Lukitse näyttö hätätilanteessa: poissaolo päättää tauon aina. Myös itse aloittamasi tauot ovat tiukkoja. Jos muutat tätä tauon aikana, muutos tulee voimaan seuraavasta tauosta.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Tiedoston on oltava suoritettava, ja skriptin on alettava rivillä, joka kertoo sen tulkin, esimerkiksi `#!/bin/sh`. Se saa kaksi ympäristömuuttujaa: `BRADIPO_EVENT` on `break-start` tai `break-end`, ja `BRADIPO_BREAK` on `short` tai `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Pikakomento saa syötteenä sanakirjan: `event` on `break-start` tai `break-end`, ja `break` on `short` tai `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Jos kokous siirtää taukoa uudelleen odotusajan aikana, odotusaika alkaa alusta, kun kokous päättyy. Jos taukoa siirsi viimeksi etualalla oleva appi, käytetään sen sijaan apin jälkeistä odotusaikaa.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Pitkien taukojen tiheys";
 "Advance warning" = "Ennakkovaroitus";
 "Notification" = "Ilmoitus";
+"Strict mode" = "Tiukka tila";
+"Skip" = "Ohita";
 "Postpone" = "Siirrä";
 "Delay" = "Lykkää";
 "Later" = "Myöhemmin";

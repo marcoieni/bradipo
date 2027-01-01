@@ -38,6 +38,7 @@
 "Stop Short Break" = "إنهاء الاستراحة القصيرة";
 "Stop Long Break" = "إنهاء الاستراحة الطويلة";
 "Long break next" = "الاستراحة التالية طويلة";
+"Strict breaks can't be stopped" = "لا يمكن إنهاء الاستراحات الصارمة مبكرًا";
 "Snooze Short Break" = "تأجيل الاستراحة القصيرة";
 "Snooze Long Break" = "تأجيل الاستراحة الطويلة";
 "Restart Timer" = "إعادة تشغيل المؤقت";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "عدد الاستراحات القصيرة قبل استراحة طويلة";
 "Warn before a break" = "التنبيه قبل الاستراحة";
 "Shows a small notice on every display. Your clicks go through it." = "يعرض إشعارًا صغيرًا على كل شاشة. وتمر نقراتك من خلاله.";
+"Strict breaks" = "الاستراحات الصارمة";
+"You can't stop, snooze or shorten a break once it starts." = "بعد أن تبدأ الاستراحة، لا يمكنك إنهاؤها أو تأجيلها أو تقصيرها.";
 "Snooze length" = "مدة التأجيل";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "لا تُحتسب الاستراحة المؤجلة ضمن الاستراحات التي تسبق الاستراحة الطويلة. وبعد هذه المدة تعود استراحة من النوع نفسه.";
 "The work interval is shorter, so a snooze lasts at most %@." = "فترة العمل أقصر، لذا لا يتجاوز التأجيل %@.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "إذا كانت الاستراحة الطويلة هي التالية وابتعدت عن جهاز Mac لهذه المدة على الأقل، يُحتسب ابتعادك استراحةً طويلة وتبدأ دورة جديدة. تُعدّ مبتعدًا ما دامت الشاشة مقفلة أو شاشة التوقف تعمل أو كان جهاز Mac أو شاشته في وضع الإسبات أو انتقل جهاز Mac إلى مستخدم آخر.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "في حالة الطوارئ، اقفل الشاشة: ابتعادك عن الجهاز ينهي الاستراحة دائمًا. والاستراحات التي تبدؤها بنفسك صارمة أيضًا. وإذا غيّرت هذا الخيار أثناء استراحة، فسيسري بدءًا من الاستراحة التالية.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "يجب أن يكون الملف قابلًا للتنفيذ، وأن يبدأ البرنامج النصي بسطر يحدد مفسّره، مثل ‎`#!/bin/sh`. يتلقى متغيّري بيئة: قيمة `BRADIPO_EVENT` هي `break-start` أو `break-end`، وقيمة `BRADIPO_BREAK` هي `short` أو `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "يتلقى الاختصار قاموسًا كمُدخل: قيمة `event` هي `break-start` أو `break-end`، وقيمة `break` هي `short` أو `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "إذا أجّل اجتماع الاستراحة مجددًا خلال المهلة، تبدأ المهلة من جديد عند انتهاء الاجتماع. وإذا كان تطبيق في الواجهة آخر ما أجّل الاستراحة، فتُطبَّق بدلًا منها المهلة بعد التطبيق.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "تكرار الاستراحات الطويلة";
 "Advance warning" = "تنبيه مسبق";
 "Notification" = "إشعار";
+"Strict mode" = "الوضع الصارم";
+"Skip" = "تخطي";
 "Postpone" = "تأجيل";
 "Delay" = "تأخير";
 "Later" = "لاحقًا";

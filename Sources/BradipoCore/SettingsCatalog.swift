@@ -26,6 +26,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
         case .rhythm:
             [[.workInterval, .shortBreakLength], [.longBreaks, .longBreakLength, .longBreakFrequency],
              [.breakWarning],
+             [.strictBreaks],
              [.snoozeLength]]
         case .workingHours: [[.workingHoursOnly], [.workingHours]]
         // The preview comes first, as it shows what the settings below it do.
@@ -50,6 +51,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
 public enum Setting: CaseIterable, Hashable, Sendable {
     case workInterval, shortBreakLength, longBreaks, longBreakLength, longBreakFrequency, snoozeLength
     case breakWarning
+    case strictBreaks
     case workingHoursOnly, workingHours
     case previewBreak, showBanner, bannerPlacement, shortBreakPhrases, longBreakPhrases, accentColor, glowIntensity
     case screenSharing
@@ -70,6 +72,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .longBreakLength: "Long break length"
         case .longBreakFrequency: "Short breaks before a long break"
         case .breakWarning: "Warn before a break"
+        case .strictBreaks: "Strict breaks"
         case .snoozeLength: "Snooze length"
         case .workingHoursOnly: "Remind only during working hours"
         case .workingHours: "Days and hours"
@@ -135,6 +138,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .longBreakFrequency: ["Long break after", "Long break frequency"]
         // What other apps call it, and Custom as for the other lengths. No "Countdown", which finds the menu bar's.
         case .breakWarning: ["Advance warning", "Notification", "Custom"]
+        // What other apps call it, and what it keeps someone from doing.
+        case .strictBreaks: ["Strict mode", "Skip"]
         // No "Duration": as a whole keyword, it would open ahead of the breaks' lengths, which it more likely means.
         case .snoozeLength: ["Postpone", "Delay", "Later", "Custom"]
         case .workingHoursOnly: ["Schedule"]
@@ -199,6 +204,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         let detail: String.LocalizationValue? = switch self {
         case .longBreaks: "Turn off to take only short breaks."
         case .breakWarning: "Shows a small notice on every display. Your clicks go through it."
+        case .strictBreaks: "You can't stop, snooze or shorten a break once it starts."
         // The break that comes back counts toward the long break as any other does. A snooze can last less than the
         // length set, which `delayNote` adds.
         case .snoozeLength:
@@ -299,6 +305,11 @@ public enum Setting: CaseIterable, Hashable, Sendable {
             If the long break is next and you're away from the Mac for at least this long, the time away counts as \
             the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, \
             the Mac or its display is asleep, or the Mac is switched to another user.
+            """
+        case .strictBreaks:
+            """
+            In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict \
+            too. If you change this during a break, it applies from the next one.
             """
         case .startScript, .endScript:
             """

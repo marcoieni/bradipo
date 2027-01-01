@@ -38,6 +38,7 @@
 "Stop Short Break" = "短い休憩を終了";
 "Stop Long Break" = "長い休憩を終了";
 "Long break next" = "次は長い休憩";
+"Strict breaks can't be stopped" = "厳格な休憩は途中で終了できません";
 "Snooze Short Break" = "短い休憩を延期";
 "Snooze Long Break" = "長い休憩を延期";
 "Restart Timer" = "タイマーを再スタート";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "長い休憩までの短い休憩の回数";
 "Warn before a break" = "休憩の前に予告";
 "Shows a small notice on every display. Your clicks go through it." = "すべてのディスプレイに小さな予告を表示します。クリックは予告を通り抜けます。";
+"Strict breaks" = "厳格な休憩";
+"You can't stop, snooze or shorten a break once it starts." = "休憩が始まると、終了、延期、短縮はできません。";
 "Snooze length" = "延期する時間";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "延期した休憩は、長い休憩までの回数に含まれません。この時間が経つと、同じ種類の休憩がまた始まります。";
 "The work interval is shorter, so a snooze lasts at most %@." = "作業時間が延期する時間より短いため、延期できるのは最長%@です。";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "次が長い休憩のときに、この長さ以上 Mac から離れていると、その離席が長い休憩として扱われ、新しいサイクルが始まります。画面がロックされている間、スクリーンセーバが動作している間、Mac またはディスプレイがスリープしている間、ほかのユーザに切り替わっている間は、離席中と見なされます。";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "緊急時は画面をロックしてください。離席すると休憩は必ず終了します。手動で開始した休憩も厳格な休憩になります。休憩中に変更した場合は、次の休憩から適用されます。";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "ファイルには実行権限が必要です。スクリプトの場合は、`#!/bin/sh` のようにインタプリタを指定する行で始めてください。スクリプトには 2 つの環境変数が渡されます。`BRADIPO_EVENT` は `break-start` または `break-end`、`BRADIPO_BREAK` は `short` または `long` です。";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "ショートカットには入力として辞書が渡されます。`event` は `break-start` または `break-end`、`break` は `short` または `long` です。";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "猶予時間中に会議が再び休憩を保留した場合は、会議が終わったときに猶予時間が最初からやり直しになります。最後に休憩を保留したのが最前面のアプリの場合は、代わりにアプリ後の猶予時間が適用されます。";
@@ -290,6 +294,8 @@
 "Long break frequency" = "長い休憩の頻度";
 "Advance warning" = "事前の警告";
 "Notification" = "通知";
+"Strict mode" = "厳格モード";
+"Skip" = "スキップ";
 "Postpone" = "先送り";
 "Delay" = "延期";
 "Later" = "あとで";

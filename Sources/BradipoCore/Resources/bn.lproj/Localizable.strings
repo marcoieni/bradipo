@@ -38,6 +38,7 @@
 "Stop Short Break" = "ছোট বিরতি শেষ করুন";
 "Stop Long Break" = "দীর্ঘ বিরতি শেষ করুন";
 "Long break next" = "এরপর দীর্ঘ বিরতি";
+"Strict breaks can't be stopped" = "কঠোর বিরতি আগেভাগে শেষ করা যায় না";
 "Snooze Short Break" = "ছোট বিরতি পিছিয়ে দিন";
 "Snooze Long Break" = "দীর্ঘ বিরতি পিছিয়ে দিন";
 "Restart Timer" = "টাইমার আবার শুরু করুন";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "দীর্ঘ বিরতির আগে ছোট বিরতির সংখ্যা";
 "Warn before a break" = "বিরতির আগে জানান";
 "Shows a small notice on every display. Your clicks go through it." = "সব পর্দায় একটি ছোট বিজ্ঞপ্তি দেখায়। আপনার ক্লিক এর ভেতর দিয়ে চলে যায়।";
+"Strict breaks" = "কঠোর বিরতি";
+"You can't stop, snooze or shorten a break once it starts." = "বিরতি শুরু হয়ে গেলে আপনি তা শেষ করতে, পিছিয়ে দিতে বা ছোট করতে পারবেন না।";
 "Snooze length" = "কতক্ষণ পেছাবেন";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "পিছিয়ে দেওয়া বিরতি দীর্ঘ বিরতির আগের গণনায় ধরা হয় না। এতক্ষণ পরে একই ধরনের বিরতি ফিরে আসে।";
 "The work interval is shorter, so a snooze lasts at most %@." = "কাজের সময় এর চেয়ে কম, তাই বিরতি সর্বোচ্চ %@ পেছানো যায়।";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "পরের বিরতিটি দীর্ঘ বিরতি হলে এবং আপনি অন্তত এতক্ষণ Mac থেকে দূরে থাকলে, সেই সময়টিকে দীর্ঘ বিরতি হিসেবে ধরা হয় এবং নতুন চক্র শুরু হয়। স্ক্রিন লক থাকলে, স্ক্রিন সেভার চালু থাকলে, Mac বা তার ডিসপ্লে স্লিপে থাকলে অথবা Mac অন্য ব্যবহারকারীতে সুইচ করা থাকলে আপনাকে দূরে ধরা হয়।";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "জরুরি অবস্থায় স্ক্রিন লক করুন: আপনি সরে গেলে বিরতি সব সময় শেষ হয়ে যায়। আপনি নিজে যে বিরতি শুরু করেন, সেগুলোও কঠোর। বিরতির মধ্যে এটি বদলালে তা পরের বিরতি থেকে কার্যকর হবে।";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "ফাইলটি চালানোর উপযোগী হতে হবে, আর স্ক্রিপ্ট এমন একটি লাইন দিয়ে শুরু হতে হবে যা তার ইন্টারপ্রেটার জানায়, যেমন `#!/bin/sh`। এটি দুটি এনভায়রনমেন্ট ভেরিয়েবল পায়: `BRADIPO_EVENT`-এর মান `break-start` বা `break-end`, আর `BRADIPO_BREAK`-এর মান `short` বা `long`।";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "শর্টকাটটি ইনপুট হিসেবে একটি ডিকশনারি পায়: `event`-এর মান `break-start` বা `break-end`, আর `break`-এর মান `short` বা `long`।";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "বাড়তি সময়ের মধ্যে মিটিং আবার বিরতি পেছালে, মিটিং শেষ হলে বাড়তি সময় আবার গোড়া থেকে শুরু হয়। শেষবার যদি সামনে থাকা কোনো অ্যাপ বিরতি পিছিয়ে থাকে, তাহলে এর বদলে অ্যাপের পরে বাড়তি সময় প্রযোজ্য হয়।";
@@ -290,6 +294,8 @@
 "Long break frequency" = "দীর্ঘ বিরতি কত ঘন ঘন হবে";
 "Advance warning" = "আগাম সতর্কতা";
 "Notification" = "বিজ্ঞপ্তি";
+"Strict mode" = "কঠোর মোড";
+"Skip" = "বাদ দিন";
 "Postpone" = "পিছিয়ে দিন";
 "Delay" = "বিলম্ব";
 "Later" = "পরে";

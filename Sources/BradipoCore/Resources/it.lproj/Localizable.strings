@@ -54,6 +54,7 @@
 "Stop Long Break" = "Interrompi pausa lunga";
 /* Under the break action, during the last short break of a cycle. */
 "Long break next" = "Poi la pausa lunga";
+"Strict breaks can't be stopped" = "Le pause rigorose non si possono interrompere";
 /* VoiceOver's name for the menu's snooze button, which takes the pause button's place during a break. */
 "Snooze Short Break" = "Posticipa pausa breve";
 "Snooze Long Break" = "Posticipa pausa lunga";
@@ -181,6 +182,8 @@
 "Short breaks before a long break" = "Pause brevi prima di una pausa lunga";
 "Warn before a break" = "Avvisa prima di una pausa";
 "Shows a small notice on every display. Your clicks go through it." = "Mostra un piccolo avviso su ogni schermo. I clic lo attraversano.";
+"Strict breaks" = "Pause rigorose";
+"You can't stop, snooze or shorten a break once it starts." = "Una volta iniziata una pausa, non puoi interromperla, posticiparla o accorciarla.";
 "Snooze length" = "Durata del posticipo";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Una pausa posticipata non conta ai fini della pausa lunga. Dopo questo tempo ne torna una dello stesso tipo.";
 /* Under the snooze length while the work interval is shorter: the longest a snooze lasts then, such as "5 min". */
@@ -267,6 +270,7 @@
 
 /* Long break length. */
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Se la prossima pausa è quella lunga e ti allontani dal Mac per almeno questa durata, l’assenza vale come pausa lunga e inizia un nuovo ciclo. Sei assente quando lo schermo è bloccato, il salvaschermo è attivo, il Mac o il suo schermo è in stop oppure il Mac è passato a un altro utente.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "In caso di emergenza, blocca lo schermo: l’assenza conclude sempre la pausa. Anche le pause che avvii tu sono rigorose. Se cambi questa impostazione durante una pausa, vale dalla successiva.";
 /* The script that runs when a break starts, and the one that runs when it ends. */
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Il file deve essere eseguibile e uno script deve iniziare con una riga che ne indica l’interprete, come `#!/bin/sh`. Riceve due variabili d’ambiente: `BRADIPO_EVENT` vale `break-start` o `break-end` e `BRADIPO_BREAK` vale `short` o `long`.";
 /* The shortcut that runs when a break starts, and the one that runs when it ends. */
@@ -400,6 +404,8 @@
 /* Other words for the warning before a break: one given ahead of time, and a message on screen. */
 "Advance warning" = "Preavviso";
 "Notification" = "Notifica";
+"Strict mode" = "Modalità rigorosa";
+"Skip" = "Salta";
 "Postpone" = "Posticipa";
 "Delay" = "Ritarda";
 "Later" = "Più tardi";

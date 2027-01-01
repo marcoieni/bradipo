@@ -38,6 +38,7 @@
 "Stop Short Break" = "Tamatkan rehat pendek";
 "Stop Long Break" = "Tamatkan rehat panjang";
 "Long break next" = "Rehat panjang selepas ini";
+"Strict breaks can't be stopped" = "Rehat ketat tidak boleh ditamatkan awal";
 "Snooze Short Break" = "Tangguhkan rehat pendek";
 "Snooze Long Break" = "Tangguhkan rehat panjang";
 "Restart Timer" = "Mulakan semula pemasa";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Bilangan rehat pendek sebelum rehat panjang";
 "Warn before a break" = "Beri amaran sebelum rehat";
 "Shows a small notice on every display. Your clicks go through it." = "Menunjukkan pemberitahuan kecil pada semua paparan. Klik anda menembusinya.";
+"Strict breaks" = "Rehat ketat";
+"You can't stop, snooze or shorten a break once it starts." = "Selepas rehat bermula, anda tidak boleh menamatkan, menangguhkan atau memendekkannya.";
 "Snooze length" = "Tempoh tangguh";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Rehat yang ditangguhkan tidak dikira ke arah rehat panjang. Selepas tempoh ini, rehat daripada jenis yang sama akan kembali.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Sesi kerja lebih singkat, jadi rehat boleh ditangguhkan paling lama %@.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Jika rehat seterusnya ialah rehat panjang dan anda tiada di Mac sekurang-kurangnya selama tempoh ini, masa tersebut dikira sebagai rehat panjang dan kitaran baharu bermula. Anda dianggap tiada semasa skrin dikunci, penyelamat skrin aktif, Mac atau paparannya sedang tidur, atau Mac ditukar kepada pengguna lain.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "Semasa kecemasan, kunci skrin: rehat sentiasa tamat apabila anda tiada. Rehat yang anda mulakan sendiri juga ketat. Jika anda mengubah tetapan ini semasa rehat, perubahan berkuat kuasa mulai rehat seterusnya.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Fail mesti boleh dilaksanakan, dan skrip mesti bermula dengan baris yang menyatakan pentafsirnya, contohnya `#!/bin/sh`. Skrip menerima dua pemboleh ubah persekitaran: `BRADIPO_EVENT` bernilai `break-start` atau `break-end`, dan `BRADIPO_BREAK` bernilai `short` atau `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Pintasan menerima kamus sebagai input: `event` bernilai `break-start` atau `break-end`, dan `break` bernilai `short` atau `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Jika mesyuarat menangguhkan rehat lagi semasa tempoh tenggang, tempoh tenggang bermula semula apabila mesyuarat tamat. Jika yang terakhir menangguhkan rehat ialah app di hadapan, tempoh tenggang selepas app yang digunakan.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Kekerapan rehat panjang";
 "Advance warning" = "Amaran awal";
 "Notification" = "Pemberitahuan";
+"Strict mode" = "Mod ketat";
+"Skip" = "Langkau";
 "Postpone" = "Tangguh";
 "Delay" = "Lengah";
 "Later" = "Kemudian";

@@ -38,6 +38,7 @@
 "Stop Short Break" = "Tapusin ang maikling pahinga";
 "Stop Long Break" = "Tapusin ang mahabang pahinga";
 "Long break next" = "Mahabang pahinga ang susunod";
+"Strict breaks can't be stopped" = "Hindi puwedeng tapusin nang maaga ang mahihigpit na pahinga";
 "Snooze Short Break" = "Ipagpaliban ang maikling pahinga";
 "Snooze Long Break" = "Ipagpaliban ang mahabang pahinga";
 "Restart Timer" = "Simulang muli ang timer";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Maiikling pahinga bago ang mahabang pahinga";
 "Warn before a break" = "Magbabala bago magpahinga";
 "Shows a small notice on every display. Your clicks go through it." = "Nagpapakita ng maliit na abiso sa lahat ng screen. Tumatagos dito ang mga pag-click mo.";
+"Strict breaks" = "Mahihigpit na pahinga";
+"You can't stop, snooze or shorten a break once it starts." = "Kapag nagsimula na ang pahinga, hindi mo na ito puwedeng tapusin, ipagpaliban, o paikliin.";
 "Snooze length" = "Tagal ng pagpapaliban";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Hindi binibilang ang ipinagpalibang pahinga para sa mahabang pahinga. Babalik ang parehong uri ng pahinga pagkalipas ng ganitong tagal.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Mas maikli ang tagal ng trabaho, kaya hanggang %@ lang ang pagpapaliban.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Kung mahabang pahinga ang susunod at malayo ka sa Mac nang kahit ganito katagal, ibibilang ang panahong iyon bilang mahabang pahinga at magsisimula ang bagong siklo. Itinuturing kang malayo habang naka-lock ang screen, naka-on ang screen saver, naka-sleep ang Mac o ang display nito, o nakalipat ang Mac sa ibang user.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "Sa emergency, i-lock ang screen: laging natatapos ang pahinga kapag lumayo ka sa Mac. Mahigpit din ang mga pahingang ikaw ang nagsimula. Kung babaguhin mo ito habang nagpapahinga, sa susunod na pahinga ito magkakabisa.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Dapat puwedeng patakbuhin ang file, at dapat magsimula ang script sa linyang tumutukoy sa interpreter nito, gaya ng `#!/bin/sh`. Tumatanggap ito ng dalawang environment variable: `break-start` o `break-end` ang `BRADIPO_EVENT`, at `short` o `long` ang `BRADIPO_BREAK`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Tumatanggap ang shortcut ng dictionary bilang input: `break-start` o `break-end` ang `event`, at `short` o `long` ang `break`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Kung muling ipagpaliban ng pulong ang pahinga habang may palugit, magsisimula ulit ang palugit kapag natapos ang pulong. Kung app sa harapan ang huling nagpaliban ng pahinga, ang palugit pagkatapos ng app ang masusunod sa halip.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Dalas ng mahabang pahinga";
 "Advance warning" = "Paunang babala";
 "Notification" = "Abiso";
+"Strict mode" = "Mahigpit na mode";
+"Skip" = "Laktawan";
 "Postpone" = "Ipagpaliban";
 "Delay" = "Antalahin";
 "Later" = "Mamaya";

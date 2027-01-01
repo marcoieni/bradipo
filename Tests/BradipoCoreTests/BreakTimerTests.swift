@@ -788,6 +788,108 @@ func unavailableMacWaitsForWakeBeforeSchedulingMoreTicks(manuallyPaused: Bool) {
     #expect(timer.remainingSeconds == 15)
 }
 
+/// A 2-minute strict break that came due at 0, after a 1-minute work interval.
+private func strictBreak() -> BreakTimer {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 120, snoozeDuration: 20, now: -60)
+    timer.strictBreaks = true
+    timer.tick(at: 0, activity: .active)
+    return timer
+}
+
+@Test func aStrictBreakCannotBeStoppedSnoozedPausedOrMadeShorter() {
+    var timer = strictBreak()
+    #expect(timer.phase == .resting)
+    #expect(!timer.canStopBreak)
+    #expect(!timer.canSnooze)
+    #expect(!timer.hasSnoozeChoice)
+    #expect(!timer.canMoveCountdown(by: -60))
+
+    timer.endBreak(at: 10)
+    timer.snoozeBreak(at: 10)
+    timer.snoozeBreak(for: 60, at: 10)
+    timer.pause(until: nil, at: 10)
+    let moved = timer.moveCountdown(by: -60, at: 10)
+    #expect(!moved)
+
+    // The break goes on as if none of them had been asked for, and runs its full length.
+    timer.tick(at: 10, activity: .active)
+    #expect(timer.phase == .resting)
+    #expect(timer.remainingSeconds == 110)
+    #expect(!timer.isManuallyPaused)
+    #expect(timer.tick(at: 120, activity: .active) == .finished)
+    #expect(!timer.isSnoozed)
+}
+
+@Test func aStrictBreakCanStillBeMadeLongerAndStartOver() {
+    var timer = strictBreak()
+    #expect(timer.canMoveCountdown(by: 60))
+    timer.moveCountdown(by: 60, at: 10)
+    #expect(timer.remainingSeconds == 170)
+    timer.restart(at: 20)
+    #expect(timer.remainingSeconds == 180)
+    // Nor can the minute added be taken back.
+    #expect(!timer.canMoveCountdown(by: -60))
+}
+
+@Test func timeAwayEndsAStrictBreak() {
+    var timer = strictBreak()
+    // Locking the screen is the way out in an emergency.
+    timer.tick(at: 10, activity: .unavailable)
+    #expect(timer.phase == .working)
+    timer.tick(at: 15, activity: .active)
+    #expect(timer.phase == .working)
+    #expect(timer.remainingSeconds == 60)
+}
+
+@Test func aBreakStartedByHandIsStrictToo() {
+    var timer = BreakTimer(workDuration: 60, breakDuration: 120, now: 0)
+    timer.strictBreaks = true
+    timer.startBreak(.long, at: 5, activity: .active)
+    #expect(timer.breakKind == .long)
+    #expect(!timer.canStopBreak)
+    timer.endBreak(at: 6)
+    #expect(timer.phase == .resting)
+}
+
+@Test func strictBreaksLeaveTheWorkIntervalAlone() {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
+    timer.strictBreaks = true
+    // Only a break that has started is strict. Until then, it can be put off or brought closer as usual.
+    timer.moveCountdown(by: -60, at: 0)
+    #expect(timer.remainingSeconds == 19 * 60)
+    timer.pause(until: nil, at: 0)
+    #expect(timer.pauseReason == .manual)
+}
+
+@Test func aBreakStaysAsStrictAsItStarted() {
+    var timer = strictBreak()
+    // Turning the setting off, as Restore Defaults does too, is no way out of the break that's running.
+    timer.strictBreaks = false
+    timer.endBreak(at: 10)
+    #expect(timer.phase == .resting)
+    #expect(timer.tick(at: 120, activity: .active) == .finished)
+
+    // The next break isn't strict, and turning the setting on during it doesn't make it so.
+    timer.tick(at: 180, activity: .active)
+    timer.strictBreaks = true
+    #expect(timer.canStopBreak)
+    timer.snoozeBreak(at: 190)
+    #expect(timer.isSnoozed)
+    // Once it comes back from the snooze, it's a new break, which is.
+    timer.tick(at: 210, activity: .active)
+    #expect(timer.phase == .resting)
+    #expect(!timer.canStopBreak)
+}
+
+@Test func remindersCanBePausedOnceAStrictBreakHasRunOut() {
+    var timer = strictBreak()
+    // The app lets the tick finish a break that has run out before it pauses again.
+    timer.pause(until: nil, at: 120)
+    #expect(timer.tick(at: 120, activity: .active) == .finished)
+    timer.pause(until: nil, at: 120)
+    #expect(timer.pauseReason == .manual)
+}
+
 @Test func restartDuringAMeetingClearsThePendingBreak() {
     var timer = BreakTimer(workDuration: 120, breakDuration: 20, now: 0)
     timer.tick(at: 120, activity: .meeting)

@@ -38,6 +38,7 @@
 "Stop Short Break" = "Završi kratku stanku";
 "Stop Long Break" = "Završi dugu stanku";
 "Long break next" = "Slijedi duga stanka";
+"Strict breaks can't be stopped" = "Stroge stanke ne mogu se završiti prije vremena";
 "Snooze Short Break" = "Odgodi kratku stanku";
 "Snooze Long Break" = "Odgodi dugu stanku";
 "Restart Timer" = "Ponovno pokreni odbrojavanje";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Broj kratkih stanki prije duge";
 "Warn before a break" = "Upozori prije stanke";
 "Shows a small notice on every display. Your clicks go through it." = "Prikazuje malu obavijest na svim zaslonima. Klikovi prolaze kroz nju.";
+"Strict breaks" = "Stroge stanke";
+"You can't stop, snooze or shorten a break once it starts." = "Kad stanka započne, ne možete je završiti, odgoditi ni skratiti.";
 "Snooze length" = "Trajanje odgode";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Odgođena stanka ne ubraja se u stanke prije duge stanke. Nakon tog vremena vraća se stanka iste vrste.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Radno razdoblje je kraće, pa odgoda traje najviše %@.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Ako je sljedeća duga stanka i odsutni ste od Maca barem toliko dugo, odsutnost se računa kao duga stanka i započinje novi ciklus. Odsutni ste dok je zaslon zaključan, dok je uključen čuvar zaslona, dok je Mac ili njegov zaslon u stanju mirovanja ili dok je Mac prebačen na drugog korisnika.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "U hitnom slučaju zaključajte zaslon: odsutnost uvijek završava stanku. Stroge su i stanke koje sami započnete. Ako ovo promijenite tijekom stanke, vrijedi od sljedeće.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Datoteka mora biti izvršna, a skripta mora započeti retkom koji navodi njezin interpreter, na primjer `#!/bin/sh`. Dobiva dvije varijable okruženja: `BRADIPO_EVENT` je `break-start` ili `break-end`, a `BRADIPO_BREAK` je `short` ili `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Prečac kao ulaz dobiva rječnik: `event` je `break-start` ili `break-end`, a `break` je `short` ili `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Ako sastanak ponovno odgodi stanku tijekom razdoblja čekanja, razdoblje čekanja počinje ispočetka kad sastanak završi. Ako je stanku posljednja odgodila aplikacija u prvom planu, umjesto toga vrijedi razdoblje čekanja nakon aplikacije.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Učestalost dugih stanki";
 "Advance warning" = "Prethodno upozorenje";
 "Notification" = "Obavijest";
+"Strict mode" = "Strogi način";
+"Skip" = "Preskoči";
 "Postpone" = "Odgodi";
 "Delay" = "Odgoda";
 "Later" = "Kasnije";

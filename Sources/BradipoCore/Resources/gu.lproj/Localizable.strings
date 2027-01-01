@@ -38,6 +38,7 @@
 "Stop Short Break" = "ટૂંકો વિરામ પૂરો કરો";
 "Stop Long Break" = "લાંબો વિરામ પૂરો કરો";
 "Long break next" = "હવે પછી લાંબો વિરામ";
+"Strict breaks can't be stopped" = "કડક વિરામ વહેલો પૂરો કરી શકાતો નથી";
 "Snooze Short Break" = "ટૂંકો વિરામ મુલતવી રાખો";
 "Snooze Long Break" = "લાંબો વિરામ મુલતવી રાખો";
 "Restart Timer" = "ટાઇમર ફરી શરૂ કરો";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "લાંબા વિરામ પહેલાં ટૂંકા વિરામની સંખ્યા";
 "Warn before a break" = "વિરામ પહેલાં ચેતવો";
 "Shows a small notice on every display. Your clicks go through it." = "દરેક ડિસ્પ્લે પર એક નાની સૂચના બતાવે છે. તમારી ક્લિક તેની આરપાર જાય છે.";
+"Strict breaks" = "કડક વિરામ";
+"You can't stop, snooze or shorten a break once it starts." = "વિરામ શરૂ થઈ જાય પછી તમે તેને પૂરો કરી, મુલતવી રાખી કે ટૂંકાવી શકતા નથી.";
 "Snooze length" = "મુલતવી રાખવાનો સમયગાળો";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "મુલતવી રાખેલો વિરામ લાંબા વિરામ પહેલાંની ગણતરીમાં ગણાતો નથી. આટલા સમય પછી એ જ પ્રકારનો વિરામ પાછો આવે છે.";
 "The work interval is shorter, so a snooze lasts at most %@." = "કામનો સમયગાળો ટૂંકો છે, તેથી વિરામ વધુમાં વધુ %@ માટે મુલતવી રહે છે.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "જો પછીનો વિરામ લાંબો હોય અને તમે ઓછામાં ઓછા આટલા સમય સુધી Macથી દૂર રહો, તો તે સમય લાંબા વિરામ તરીકે ગણાય છે અને નવું ચક્ર શરૂ થાય છે. સ્ક્રીન લૉક હોય, સ્ક્રીન સેવર ચાલુ હોય, Mac કે તેનું ડિસ્પ્લે સ્લીપમાં હોય અથવા Mac બીજા વપરાશકર્તા પર સ્વિચ થયેલું હોય ત્યાં સુધી તમે દૂર ગણાઓ છો.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "કટોકટીમાં સ્ક્રીન લૉક કરો: Macથી દૂર જવાથી વિરામ હંમેશાં પૂરો થાય છે. તમે જાતે શરૂ કરેલા વિરામ પણ કડક હોય છે. વિરામ દરમિયાન આ બદલો, તો તે પછીના વિરામથી લાગુ થાય છે.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "ફાઇલ ચલાવી શકાય તેવી હોવી જોઈએ, અને સ્ક્રિપ્ટ તેનો ઇન્ટરપ્રિટર જણાવતી લીટીથી શરૂ થવી જોઈએ, જેમ કે `#!/bin/sh`. તેને બે એન્વાયર્નમેન્ટ વેરિએબલ મળે છે: `BRADIPO_EVENT`નું મૂલ્ય `break-start` અથવા `break-end` હોય છે, અને `BRADIPO_BREAK`નું મૂલ્ય `short` અથવા `long` હોય છે.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "શૉર્ટકટને ઇનપુટ તરીકે એક ડિક્શનરી મળે છે: `event`નું મૂલ્ય `break-start` અથવા `break-end` હોય છે, અને `break`નું મૂલ્ય `short` અથવા `long` હોય છે.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "વધારાના સમય દરમિયાન મીટિંગ ફરી વિરામ મુલતવી રાખે, તો મીટિંગ પૂરી થાય ત્યારે વધારાનો સમય ફરીથી શરૂ થાય છે. જો છેલ્લે સામેની ઍપે વિરામ મુલતવી રાખ્યો હોય, તો તેના બદલે ઍપ પછીનો વધારાનો સમય લાગુ પડે છે.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "લાંબા વિરામની આવર્તન સંખ્યા";
 "Advance warning" = "આગોતરી ચેતવણી";
 "Notification" = "સૂચના";
+"Strict mode" = "કડક મોડ";
+"Skip" = "છોડો";
 "Postpone" = "મુલતવી રાખો";
 "Delay" = "વિલંબ";
 "Later" = "પછી";

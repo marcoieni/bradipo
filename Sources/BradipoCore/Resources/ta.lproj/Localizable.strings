@@ -38,6 +38,7 @@
 "Stop Short Break" = "சிறிய இடைவேளையை முடிக்கவும்";
 "Stop Long Break" = "நீண்ட இடைவேளையை முடிக்கவும்";
 "Long break next" = "அடுத்து நீண்ட இடைவேளை";
+"Strict breaks can't be stopped" = "கண்டிப்பான இடைவேளைகளை முன்கூட்டியே முடிக்க முடியாது";
 "Snooze Short Break" = "சிறிய இடைவேளையை ஒத்திவைக்கவும்";
 "Snooze Long Break" = "நீண்ட இடைவேளையை ஒத்திவைக்கவும்";
 "Restart Timer" = "டைமரை மீண்டும் தொடங்கவும்";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "நீண்ட இடைவேளைக்கு முன் சிறிய இடைவேளைகள்";
 "Warn before a break" = "இடைவேளைக்கு முன் எச்சரி";
 "Shows a small notice on every display. Your clicks go through it." = "எல்லாத் திரைகளிலும் ஒரு சிறிய அறிவிப்பைக் காட்டும். உங்கள் கிளிக்குகள் அதன் வழியாகச் செல்லும்.";
+"Strict breaks" = "கண்டிப்பான இடைவேளைகள்";
+"You can't stop, snooze or shorten a break once it starts." = "இடைவேளை தொடங்கிய பிறகு அதை முடிக்கவோ, ஒத்திவைக்கவோ, குறைக்கவோ முடியாது.";
 "Snooze length" = "ஒத்திவைக்கும் காலம்";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "ஒத்திவைத்த இடைவேளை நீண்ட இடைவேளைக்கு முந்தைய கணக்கில் சேராது. இவ்வளவு நேரம் கழித்து அதே வகை இடைவேளை மீண்டும் வரும்.";
 "The work interval is shorter, so a snooze lasts at most %@." = "வேலை நேரம் இதைவிடக் குறைவு என்பதால், இடைவேளையை அதிகபட்சம் %@ மட்டுமே ஒத்திவைக்கலாம்.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "அடுத்தது நீண்ட இடைவேளையாக இருந்து, நீங்கள் குறைந்தது இவ்வளவு நேரம் Mac-ஐ விட்டு விலகியிருந்தால், அந்த நேரம் நீண்ட இடைவேளையாகக் கணக்கிடப்பட்டு புதிய சுற்று தொடங்கும். திரை பூட்டப்பட்டிருக்கும்போதும், ஸ்கிரீன் சேவர் இயங்கும்போதும், Mac அல்லது அதன் டிஸ்ப்ளே உறக்கநிலையில் இருக்கும்போதும், Mac வேறொரு பயனருக்கு மாறியிருக்கும்போதும் நீங்கள் விலகியிருப்பதாகக் கருதப்படும்.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "அவசர நிலையில் திரையைப் பூட்டவும்: நீங்கள் விலகிச் சென்றால் இடைவேளை எப்போதும் முடிந்துவிடும். நீங்களே தொடங்கும் இடைவேளைகளும் கண்டிப்பானவை. இடைவேளையின்போது இதை மாற்றினால், அடுத்த இடைவேளையிலிருந்து பொருந்தும்.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "கோப்பு இயக்கக்கூடியதாக இருக்க வேண்டும்; ஸ்கிரிப்ட் அதன் இன்டர்ப்ரெட்டரைக் குறிப்பிடும் வரியுடன் தொடங்க வேண்டும், எடுத்துக்காட்டாக `#!/bin/sh`. அதற்கு இரண்டு சூழல் மாறிகள் கிடைக்கும்: `BRADIPO_EVENT` என்பது `break-start` அல்லது `break-end`, `BRADIPO_BREAK` என்பது `short` அல்லது `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "குறுக்குவழிக்கு உள்ளீடாக ஒரு டிக்ஷனரி கிடைக்கும்: `event` என்பது `break-start` அல்லது `break-end`, `break` என்பது `short` அல்லது `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "சலுகை நேரத்தில் சந்திப்பு மீண்டும் இடைவேளையை ஒத்திவைத்தால், சந்திப்பு முடிந்ததும் சலுகை நேரம் மீண்டும் முதலிலிருந்து தொடங்கும். கடைசியாக இடைவேளையை ஒத்திவைத்தது முன்புலத்தில் உள்ள செயலி என்றால், அதற்குப் பதிலாக செயலிக்குப் பின் சலுகை நேரம் பொருந்தும்.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "நீண்ட இடைவேளைகளின் இடைவெளி";
 "Advance warning" = "முன்னெச்சரிக்கை";
 "Notification" = "அறிவிப்பு";
+"Strict mode" = "கண்டிப்பான பயன்முறை";
+"Skip" = "தவிர்";
 "Postpone" = "ஒத்திவை";
 "Delay" = "தாமதம்";
 "Later" = "பிறகு";

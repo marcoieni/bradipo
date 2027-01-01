@@ -38,6 +38,7 @@
 "Stop Short Break" = "Zakończ krótką przerwę";
 "Stop Long Break" = "Zakończ długą przerwę";
 "Long break next" = "Następna przerwa będzie długa";
+"Strict breaks can't be stopped" = "Rygorystycznej przerwy nie można zakończyć wcześniej";
 "Snooze Short Break" = "Odłóż krótką przerwę";
 "Snooze Long Break" = "Odłóż długą przerwę";
 "Restart Timer" = "Uruchom minutnik od nowa";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Krótkie przerwy przed długą przerwą";
 "Warn before a break" = "Powiadamiaj przed przerwą";
 "Shows a small notice on every display. Your clicks go through it." = "Pokazuje małe powiadomienie na każdym ekranie. Kliknięcia przechodzą przez nie.";
+"Strict breaks" = "Rygorystyczne przerwy";
+"You can't stop, snooze or shorten a break once it starts." = "Gdy przerwa się zacznie, nie można jej zakończyć, odłożyć ani skrócić.";
 "Snooze length" = "Czas odroczenia";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Odłożona przerwa nie wlicza się do przerw przed długą przerwą. Po tym czasie wróci przerwa tego samego rodzaju.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Czas pracy jest krótszy, więc odroczenie trwa najwyżej %@.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Jeśli następna jest długa przerwa, a nieobecność przy Macu trwa co najmniej tyle, liczy się ona jako długa przerwa i zaczyna się nowy cykl. Nieobecność trwa, gdy ekran jest zablokowany, działa wygaszacz ekranu, Mac lub jego wyświetlacz jest uśpiony albo Mac został przełączony na innego użytkownika.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "W nagłym wypadku zablokuj ekran: nieobecność zawsze kończy przerwę. Przerwy rozpoczynane samodzielnie też są rygorystyczne. Zmiana tego ustawienia podczas przerwy działa od następnej.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Plik musi być wykonywalny, a skrypt musi zaczynać się od wiersza wskazującego interpreter, na przykład `#!/bin/sh`. Otrzymuje dwie zmienne środowiskowe: `BRADIPO_EVENT` ma wartość `break-start` lub `break-end`, a `BRADIPO_BREAK` ma wartość `short` lub `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Skrót otrzymuje na wejściu słownik: `event` ma wartość `break-start` lub `break-end`, a `break` ma wartość `short` lub `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Jeśli spotkanie ponownie wstrzyma przerwę w czasie oczekiwania, czas oczekiwania zacznie się od nowa, gdy spotkanie się skończy. Jeśli przerwę jako ostatnia wstrzymała aplikacja na pierwszym planie, obowiązuje zamiast tego czas oczekiwania po aplikacji.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Częstotliwość długich przerw";
 "Advance warning" = "Wcześniejsze ostrzeżenie";
 "Notification" = "Powiadomienie";
+"Strict mode" = "Tryb rygorystyczny";
+"Skip" = "Pomiń";
 "Postpone" = "Odłóż";
 "Delay" = "Opóźnij";
 "Later" = "Później";

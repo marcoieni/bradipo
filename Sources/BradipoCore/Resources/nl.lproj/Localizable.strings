@@ -38,6 +38,7 @@
 "Stop Short Break" = "Beëindig korte pauze";
 "Stop Long Break" = "Beëindig lange pauze";
 "Long break next" = "Hierna een lange pauze";
+"Strict breaks can't be stopped" = "Strikte pauzes kun je niet voortijdig beëindigen";
 "Snooze Short Break" = "Stel korte pauze uit";
 "Snooze Long Break" = "Stel lange pauze uit";
 "Restart Timer" = "Start timer opnieuw";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Korte pauzes vóór een lange pauze";
 "Warn before a break" = "Waarschuw vóór een pauze";
 "Shows a small notice on every display. Your clicks go through it." = "Toont een kleine melding op elk scherm. Je klikken gaan erdoorheen.";
+"Strict breaks" = "Strikte pauzes";
+"You can't stop, snooze or shorten a break once it starts." = "Zodra een pauze begint, kun je die niet beëindigen, uitstellen of inkorten.";
 "Snooze length" = "Uitstelduur";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Een uitgestelde pauze telt niet mee voor de lange pauze. Na zo lang komt er een pauze van dezelfde soort terug.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Het werkinterval is korter, dus uitstel duurt hooguit %@.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Als de lange pauze de volgende is en je minstens zo lang weg bent van de Mac, telt die afwezigheid als de lange pauze en begint er een nieuwe cyclus. Je bent weg zolang het scherm vergrendeld is, de schermbeveiliging actief is, de Mac of het beeldscherm in de sluimerstand staat of er naar een andere gebruiker is overgeschakeld.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "Vergrendel in noodgevallen het scherm: afwezigheid beëindigt een pauze altijd. Ook pauzes die je zelf start, zijn strikt. Als je dit tijdens een pauze wijzigt, geldt het vanaf de volgende.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Het bestand moet uitvoerbaar zijn, en een script moet beginnen met een regel die de interpreter aangeeft, zoals `#!/bin/sh`. Het krijgt twee omgevingsvariabelen: `BRADIPO_EVENT` is `break-start` of `break-end`, en `BRADIPO_BREAK` is `short` of `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "De opdracht krijgt een woordenboek als invoer: `event` is `break-start` of `break-end`, en `break` is `short` of `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Als een vergadering de pauze tijdens de wachttijd opnieuw uitstelt, begint de wachttijd opnieuw zodra de vergadering eindigt. Als een app op de voorgrond de pauze als laatste uitstelde, geldt in plaats daarvan de wachttijd na een app.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Frequentie van lange pauzes";
 "Advance warning" = "Waarschuwing vooraf";
 "Notification" = "Melding";
+"Strict mode" = "Strikte modus";
+"Skip" = "Overslaan";
 "Postpone" = "Uitstellen";
 "Delay" = "Vertragen";
 "Later" = "Later";

@@ -38,6 +38,7 @@
 "Stop Short Break" = "Lõpeta lühike paus";
 "Stop Long Break" = "Lõpeta pikk paus";
 "Long break next" = "Järgmisena pikk paus";
+"Strict breaks can't be stopped" = "Rangeid pause ei saa enneaegselt lõpetada";
 "Snooze Short Break" = "Lükka lühike paus edasi";
 "Snooze Long Break" = "Lükka pikk paus edasi";
 "Restart Timer" = "Käivita taimer uuesti";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Lühikesi pause enne pikka pausi";
 "Warn before a break" = "Hoiata enne pausi";
 "Shows a small notice on every display. Your clicks go through it." = "Näitab kõigil ekraanidel väikest teadet. Sinu klõpsud lähevad sellest läbi.";
+"Strict breaks" = "Ranged pausid";
+"You can't stop, snooze or shorten a break once it starts." = "Kui paus on alanud, ei saa sa seda lõpetada, edasi lükata ega lühendada.";
 "Snooze length" = "Edasilükkamise kestus";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Edasilükatud paus ei lähe pika pausi eelsete pauside arvestusse. Selle aja möödudes tuleb tagasi sama liiki paus.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Tööaeg pauside vahel on lühem, seega kestab edasilükkamine kuni %@.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Kui järgmine on pikk paus ja oled Macist eemal vähemalt nii kaua, loetakse eemalolek pikaks pausiks ja algab uus tsükkel. Oled eemal, kui ekraan on lukus, ekraanisäästja töötab, Mac või selle ekraan on unerežiimis või Mac on lülitatud teisele kasutajale.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "Hädaolukorras lukusta ekraan: arvutist eemalolek lõpetab pausi alati. Ranged on ka pausid, mida alustad ise. Kui muudad seda pausi ajal, kehtib muudatus alates järgmisest pausist.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Fail peab olema käivitatav ja skript peab algama reaga, mis määrab selle interpretaatori, näiteks `#!/bin/sh`. Skript saab kaks keskkonnamuutujat: `BRADIPO_EVENT` on `break-start` või `break-end` ning `BRADIPO_BREAK` on `short` või `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Otsetee saab sisendiks sõnastiku: `event` on `break-start` või `break-end` ning `break` on `short` või `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Kui koosolek lükkab pausi ooteaja jooksul uuesti edasi, algab ooteaeg otsast peale, kui koosolek lõpeb. Kui pausi lükkas viimasena edasi esiplaanil olev rakendus, kehtib selle asemel ooteaeg pärast rakendust.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Pikkade pauside sagedus";
 "Advance warning" = "Eelhoiatus";
 "Notification" = "Teavitus";
+"Strict mode" = "Range režiim";
+"Skip" = "Jäta vahele";
 "Postpone" = "Lükka edasi";
 "Delay" = "Viivitus";
 "Later" = "Hiljem";

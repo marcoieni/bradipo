@@ -38,6 +38,7 @@
 "Stop Short Break" = "लहान विश्रांती संपवा";
 "Stop Long Break" = "मोठी विश्रांती संपवा";
 "Long break next" = "पुढची विश्रांती मोठी असेल";
+"Strict breaks can't be stopped" = "कडक विश्रांती वेळेआधी संपवता येत नाही";
 "Snooze Short Break" = "लहान विश्रांती पुढे ढकला";
 "Snooze Long Break" = "मोठी विश्रांती पुढे ढकला";
 "Restart Timer" = "टायमर पुन्हा सुरू करा";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "मोठ्या विश्रांतीपूर्वी लहान विश्रांतींची संख्या";
 "Warn before a break" = "विश्रांतीपूर्वी इशारा द्या";
 "Shows a small notice on every display. Your clicks go through it." = "प्रत्येक डिस्प्लेवर एक छोटी सूचना दाखवते. तुमचे क्लिक तिच्यातून आरपार जातात.";
+"Strict breaks" = "कडक विश्रांती";
+"You can't stop, snooze or shorten a break once it starts." = "विश्रांती सुरू झाल्यावर तुम्ही ती संपवू, पुढे ढकलू किंवा कमी करू शकत नाही.";
 "Snooze length" = "पुढे ढकलण्याचा कालावधी";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "पुढे ढकललेली विश्रांती मोठ्या विश्रांतीपूर्वीच्या मोजणीत धरली जात नाही. इतक्या वेळानंतर त्याच प्रकारची विश्रांती पुन्हा येते.";
 "The work interval is shorter, so a snooze lasts at most %@." = "कामाचा कालावधी यापेक्षा कमी आहे, म्हणून विश्रांती जास्तीत जास्त %@ पुढे ढकलता येते.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "पुढची विश्रांती मोठी असेल आणि तुम्ही किमान एवढा वेळ Mac पासून दूर असाल, तर तो वेळ मोठी विश्रांती म्हणून धरला जातो आणि नवीन चक्र सुरू होते. स्क्रीन लॉक असताना, स्क्रीन सेव्हर चालू असताना, Mac अथवा त्याचा डिस्प्ले स्लीपमध्ये असताना किंवा Mac दुसऱ्या वापरकर्त्याकडे स्विच केलेला असताना तुम्ही दूर आहात असे मानले जाते.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "आणीबाणीच्या वेळी स्क्रीन लॉक करा: Mac पासून दूर गेल्यावर विश्रांती नेहमी संपते. तुम्ही स्वतः सुरू केलेली विश्रांतीही कडक असते. विश्रांतीदरम्यान हे बदलल्यास ते पुढच्या विश्रांतीपासून लागू होते.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "फाइल चालवता येण्याजोगी असली पाहिजे आणि स्क्रिप्टची सुरुवात तिचा इंटरप्रिटर सांगणाऱ्या ओळीने झाली पाहिजे, उदा. `#!/bin/sh`. तिला दोन एन्व्हायर्नमेंट व्हेरिएबल्स मिळतात: `BRADIPO_EVENT` चे मूल्य `break-start` किंवा `break-end` असते आणि `BRADIPO_BREAK` चे मूल्य `short` किंवा `long` असते.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "शॉर्टकटला इनपुट म्हणून एक डिक्शनरी मिळते: `event` चे मूल्य `break-start` किंवा `break-end` असते आणि `break` चे मूल्य `short` किंवा `long` असते.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "सवलत वेळेत बैठकीने विश्रांती पुन्हा पुढे ढकलल्यास, बैठक संपल्यावर सवलत वेळ पुन्हा सुरुवातीपासून सुरू होते. शेवटी विश्रांती समोरच्या अ‍ॅपने पुढे ढकलली असल्यास, त्याऐवजी अ‍ॅपनंतरची सवलत वेळ लागू होते.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "मोठ्या विश्रांतीची वारंवारता";
 "Advance warning" = "पूर्वसूचना";
 "Notification" = "नोटिफिकेशन";
+"Strict mode" = "कडक मोड";
+"Skip" = "वगळा";
 "Postpone" = "पुढे ढकला";
 "Delay" = "विलंब";
 "Later" = "नंतर";

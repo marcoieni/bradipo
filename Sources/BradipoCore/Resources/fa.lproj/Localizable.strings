@@ -38,6 +38,7 @@
 "Stop Short Break" = "پایان استراحت کوتاه";
 "Stop Long Break" = "پایان استراحت طولانی";
 "Long break next" = "استراحت بعدی طولانی است";
+"Strict breaks can't be stopped" = "استراحت‌های سخت‌گیرانه را نمی‌توان زودتر پایان داد";
 "Snooze Short Break" = "تعویق استراحت کوتاه";
 "Snooze Long Break" = "تعویق استراحت طولانی";
 "Restart Timer" = "شروع دوبارهٔ زمان‌سنج";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "تعداد استراحت‌های کوتاه پیش از استراحت طولانی";
 "Warn before a break" = "هشدار پیش از استراحت";
 "Shows a small notice on every display. Your clicks go through it." = "اعلان کوچکی روی همهٔ نمایشگرها نشان می‌دهد. کلیک‌های شما از آن عبور می‌کنند.";
+"Strict breaks" = "استراحت‌های سخت‌گیرانه";
+"You can't stop, snooze or shorten a break once it starts." = "وقتی استراحتی شروع شود، نمی‌توانید آن را پایان دهید، به تعویق بیندازید یا کوتاه کنید.";
 "Snooze length" = "مدت تعویق";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "استراحت به‌تعویق‌افتاده جزو استراحت‌های پیش از استراحت طولانی شمرده نمی‌شود. پس از این مدت، استراحتی از همان نوع برمی‌گردد.";
 "The work interval is shorter, so a snooze lasts at most %@." = "بازهٔ کار کوتاه‌تر است، پس تعویق حداکثر %@ طول می‌کشد.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "اگر نوبت استراحت طولانی باشد و دست‌کم به همین مدت از مک دور باشید، این دوری به‌جای استراحت طولانی حساب می‌شود و چرخهٔ تازه‌ای آغاز می‌شود. تا وقتی صفحه قفل است، محافظ صفحه روشن است، مک یا نمایشگرش در حالت خواب است یا مک به کاربر دیگری تغییر کرده است، دور از مک به شمار می‌آیید.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "در مواقع اضطراری، صفحه را قفل کنید: دوری از مک همیشه استراحت را پایان می‌دهد. استراحت‌هایی که خودتان شروع می‌کنید نیز سخت‌گیرانه‌اند. اگر این گزینه را هنگام استراحت تغییر دهید، از استراحت بعدی اعمال می‌شود.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "فایل باید قابل اجرا باشد و اسکریپت باید با خطی آغاز شود که مفسر آن را مشخص می‌کند، مانند ‎`#!/bin/sh`. دو متغیر محیطی دریافت می‌کند: مقدار `BRADIPO_EVENT` برابر `break-start` یا `break-end` است و مقدار `BRADIPO_BREAK` برابر `short` یا `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "میان‌بر یک دیکشنری به‌عنوان ورودی دریافت می‌کند: مقدار `event` برابر `break-start` یا `break-end` است و مقدار `break` برابر `short` یا `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "اگر در طول مهلت، جلسه دوباره استراحت را به تعویق بیندازد، مهلت پس از پایان جلسه از نو شروع می‌شود. اگر آخرین بار برنامه‌ای که در پیش‌زمینه است استراحت را به تعویق انداخته باشد، به‌جای آن مهلت پس از برنامه اعمال می‌شود.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "بسامد استراحت طولانی";
 "Advance warning" = "هشدار قبلی";
 "Notification" = "اعلان";
+"Strict mode" = "حالت سخت‌گیرانه";
+"Skip" = "رد کردن";
 "Postpone" = "به تعویق انداختن";
 "Delay" = "تأخیر";
 "Later" = "بعداً";

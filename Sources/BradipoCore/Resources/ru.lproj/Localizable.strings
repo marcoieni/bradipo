@@ -38,6 +38,7 @@
 "Stop Short Break" = "Закончить короткий перерыв";
 "Stop Long Break" = "Закончить длинный перерыв";
 "Long break next" = "Следующий перерыв будет длинным";
+"Strict breaks can't be stopped" = "Строгий перерыв нельзя закончить досрочно";
 "Snooze Short Break" = "Отложить короткий перерыв";
 "Snooze Long Break" = "Отложить длинный перерыв";
 "Restart Timer" = "Перезапустить таймер";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Коротких перерывов перед длинным";
 "Warn before a break" = "Предупреждать перед перерывом";
 "Shows a small notice on every display. Your clicks go through it." = "Показывает небольшое уведомление на всех экранах. Щелчки проходят сквозь него.";
+"Strict breaks" = "Строгие перерывы";
+"You can't stop, snooze or shorten a break once it starts." = "Когда перерыв начался, его нельзя закончить, отложить или сократить.";
 "Snooze length" = "На сколько отложить";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Отложенный перерыв не идёт в счёт перерывов перед длинным. Через это время снова начнётся перерыв того же типа.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Рабочий интервал короче, поэтому отсрочка длится не больше %@.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Если следующим идёт длинный перерыв и вас нет за Mac хотя бы столько же времени, отсутствие засчитывается как длинный перерыв и начинается новый цикл. Считается, что вас нет, пока экран заблокирован, работает заставка, Mac или его дисплей находится в режиме сна либо Mac переключён на другого пользователя.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "В экстренном случае заблокируйте экран: перерыв всегда заканчивается, когда вас нет. Перерывы, которые вы начинаете вручную, тоже строгие. Если изменить этот параметр во время перерыва, он подействует со следующего.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Файл должен быть исполняемым, а скрипт должен начинаться со строки, указывающей его интерпретатор, например `#!/bin/sh`. Он получает две переменные окружения: `BRADIPO_EVENT` принимает значение `break-start` или `break-end`, а `BRADIPO_BREAK` — `short` или `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Быстрая команда получает на входе словарь: `event` принимает значение `break-start` или `break-end`, а `break` — `short` или `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Если во время ожидания встреча снова откладывает перерыв, ожидание начинается заново, когда встреча заканчивается. Если последним перерыв откладывало приложение на переднем плане, вместо этого действует ожидание после приложения.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Частота длинных перерывов";
 "Advance warning" = "Предварительное предупреждение";
 "Notification" = "Уведомление";
+"Strict mode" = "Строгий режим";
+"Skip" = "Пропустить";
 "Postpone" = "Отложить";
 "Delay" = "Отсрочка";
 "Later" = "Позже";

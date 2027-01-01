@@ -38,6 +38,7 @@
 "Stop Short Break" = "Ukončiť krátku prestávku";
 "Stop Long Break" = "Ukončiť dlhú prestávku";
 "Long break next" = "Nasleduje dlhá prestávka";
+"Strict breaks can't be stopped" = "Prísne prestávky nemožno ukončiť predčasne";
 "Snooze Short Break" = "Odložiť krátku prestávku";
 "Snooze Long Break" = "Odložiť dlhú prestávku";
 "Restart Timer" = "Reštartovať časovač";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Počet krátkych prestávok pred dlhou";
 "Warn before a break" = "Upozorniť pred prestávkou";
 "Shows a small notice on every display. Your clicks go through it." = "Zobrazí malé upozornenie na všetkých displejoch. Kliknutia ním prechádzajú.";
+"Strict breaks" = "Prísne prestávky";
+"You can't stop, snooze or shorten a break once it starts." = "Keď sa prestávka začne, nemôžete ju ukončiť, odložiť ani skrátiť.";
 "Snooze length" = "Dĺžka odkladu";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Odložená prestávka sa nezapočítava do počtu pred dlhou prestávkou. Po tomto čase sa vráti prestávka rovnakého typu.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Pracovný interval je kratší, preto odklad trvá najviac %@.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Ak je na rade dlhá prestávka a ste od Macu preč aspoň takto dlho, neprítomnosť sa počíta ako dlhá prestávka a začne sa nový cyklus. Neprítomní ste, keď je obrazovka zamknutá, beží šetrič obrazovky, je Mac či jeho displej uspatý alebo je Mac prepnutý na iného užívateľa.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "V naliehavom prípade zamknite obrazovku: neprítomnosť prestávku vždy ukončí. Prísne sú aj prestávky, ktoré spustíte ručne. Ak toto nastavenie zmeníte počas prestávky, použije sa až od ďalšej.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Súbor musí byť spustiteľný a skript sa musí začínať riadkom, ktorý určuje jeho interpreter, napríklad `#!/bin/sh`. Dostane dve premenné prostredia: `BRADIPO_EVENT` je `break-start` alebo `break-end` a `BRADIPO_BREAK` je `short` alebo `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Skratka dostane ako vstup slovník: `event` je `break-start` alebo `break-end` a `break` je `short` alebo `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Ak stretnutie počas ochrannej lehoty prestávku znova odloží, ochranná lehota začne odznova, keď sa stretnutie skončí. Ak prestávku naposledy odložila apka v popredí, platí namiesto toho ochranná lehota po apke.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Frekvencia dlhých prestávok";
 "Advance warning" = "Predbežné varovanie";
 "Notification" = "Oznámenie";
+"Strict mode" = "Prísny režim";
+"Skip" = "Preskočiť";
 "Postpone" = "Odložiť";
 "Delay" = "Odklad";
 "Later" = "Neskôr";

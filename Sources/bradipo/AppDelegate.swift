@@ -890,6 +890,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if clock.phase == .resting {
             tick()
             clock.pause(until: end, at: now)
+            // It also turns them down during a strict break, which goes on. That one can start while the list of pause
+            // lengths or the chooser is open.
+            if clock.phase == .resting { NSSound.beep() }
         }
         tick()
     }
@@ -970,8 +973,9 @@ extension BreakTimer {
         configure(savedIn: defaults, at: now)
     }
 
-    /// Applies the lengths and the cycle saved in Settings.
+    /// Applies the lengths, the cycle and whether breaks are strict, as saved in Settings.
     mutating func configure(savedIn defaults: UserDefaults, at now: TimeInterval) {
+        strictBreaks = defaults.bool(forKey: DefaultsKey.strictBreaks)
         configure(workDuration: defaults.duration(forKey: DefaultsKey.workSeconds),
                   breakDuration: defaults.duration(forKey: DefaultsKey.breakSeconds),
                   longBreakDuration: defaults.duration(forKey: DefaultsKey.longBreakSeconds),
@@ -1126,6 +1130,7 @@ struct BreakActionItems {
         // comes or goes, which would clip the item or leave a gap under it.
         shown.setTitle(text.breakActionTitle, subtitle: text.breakActionSubtitle)
         take.isEnabled = timer.canStartBreak
+        stop.isEnabled = timer.canStopBreak
         if let menu = replaced.menu {
             let index = menu.index(of: replaced)
             menu.removeItem(at: index)

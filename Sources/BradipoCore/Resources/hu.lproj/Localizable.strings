@@ -38,6 +38,7 @@
 "Stop Short Break" = "Rövid szünet befejezése";
 "Stop Long Break" = "Hosszú szünet befejezése";
 "Long break next" = "Hosszú szünet következik";
+"Strict breaks can't be stopped" = "A szigorú szünet nem fejezhető be idő előtt";
 "Snooze Short Break" = "Rövid szünet elhalasztása";
 "Snooze Long Break" = "Hosszú szünet elhalasztása";
 "Restart Timer" = "Időzítő újraindítása";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Rövid szünetek száma hosszú szünet előtt";
 "Warn before a break" = "Figyelmeztetés szünet előtt";
 "Shows a small notice on every display. Your clicks go through it." = "Kis értesítést jelenít meg az összes kijelzőn. A kattintások átmennek rajta.";
+"Strict breaks" = "Szigorú szünetek";
+"You can't stop, snooze or shorten a break once it starts." = "Ha egy szünet elkezdődött, nem fejezheti be, nem halaszthatja el és nem rövidítheti le.";
 "Snooze length" = "Halasztás hossza";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Az elhalasztott szünet nem számít bele a hosszú szünetig tartó ciklusba. Ennyi idő múlva azonos típusú szünet következik.";
 "The work interval is shorter, so a snooze lasts at most %@." = "A munkaszakasz rövidebb, ezért a halasztás időtartama legfeljebb %@.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Ha a hosszú szünet következik, és legalább ennyi ideig távol van a Mactől, a távollét hosszú szünetnek számít, és új ciklus indul. Távollétnek számít, amíg a képernyő zárolva van, a képernyővédő fut, a Mac, illetve a kijelzője alvó állapotban van, vagy a Mac másik felhasználóra váltott.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "Vészhelyzetben zárolja a képernyőt: a távollét mindig véget vet a szünetnek. A kézzel indított szünetek is szigorúak. Ha szünet közben módosítja, a változás a következő szünettől érvényes.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "A fájlnak futtathatónak kell lennie, a szkriptnek pedig olyan sorral kell kezdődnie, amely megadja az értelmezőjét, például `#!/bin/sh`. Két környezeti változót kap: a `BRADIPO_EVENT` értéke `break-start` vagy `break-end`, a `BRADIPO_BREAK` értéke `short` vagy `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "A parancs bemenetként egy szótárat kap: az `event` értéke `break-start` vagy `break-end`, a `break` értéke `short` vagy `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Ha egy értekezlet a türelmi idő alatt újra késlelteti a szünetet, a türelmi idő elölről kezdődik, amikor az értekezlet véget ér. Ha utoljára egy előtérben lévő app késleltette a szünetet, helyette az app utáni türelmi idő érvényes.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Hosszú szünetek gyakorisága";
 "Advance warning" = "Előzetes figyelmeztetés";
 "Notification" = "Értesítés";
+"Strict mode" = "Szigorú mód";
+"Skip" = "Kihagyás";
 "Postpone" = "Halasztás";
 "Delay" = "Késleltetés";
 "Later" = "Később";

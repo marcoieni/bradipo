@@ -377,6 +377,25 @@ private var paused: BreakTimer {
     #expect(RemoteCommand.togglePause(until: halfPastTwo).action(for: resting) == .pause(until: halfPastTwo))
 }
 
+private var strictlyResting: BreakTimer {
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 5 * 60, now: 0)
+    timer.strictBreaks = true
+    timer.startBreak(at: 0, activity: .active)
+    return timer
+}
+
+@Test(arguments: [RemoteCommand.stopBreak, .snoozeBreak, .pause(until: nil), .pause(until: halfPastTwo),
+                  .togglePause(until: nil), .togglePause(until: halfPastTwo), .removeTime(minutes: 1)])
+func linksThatCutABreakShortDoNothingDuringAStrictOne(command: RemoteCommand) {
+    // The menu greys out what they'd do. Each of them works during any other break, as the other tests check.
+    #expect(command.action(for: strictlyResting) == nil)
+}
+
+@Test func linksThatMakeABreakLongerWorkDuringAStrictOne() {
+    #expect(RemoteCommand.addTime(minutes: 1).action(for: strictlyResting) == .moveCountdown(by: 60))
+    #expect(RemoteCommand.restartTimer.action(for: strictlyResting) == .restartTimer)
+}
+
 @Test func takeBreakStartsOneWhileWorking() {
     #expect(RemoteCommand.takeBreak.action(for: working) == .takeBreak)
 }

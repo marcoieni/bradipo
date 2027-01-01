@@ -38,6 +38,7 @@
 "Stop Short Break" = "Прекрати кратката почивка";
 "Stop Long Break" = "Прекрати дългата почивка";
 "Long break next" = "Следва дълга почивка";
+"Strict breaks can't be stopped" = "Строгите почивки не могат да се прекратят по-рано";
 "Snooze Short Break" = "Отложи кратката почивка";
 "Snooze Long Break" = "Отложи дългата почивка";
 "Restart Timer" = "Рестартирай таймера";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "Кратки почивки преди дълга";
 "Warn before a break" = "Предупреждавай преди почивка";
 "Shows a small notice on every display. Your clicks go through it." = "Показва малко известие на всички екрани. Щракванията ви минават през него.";
+"Strict breaks" = "Строги почивки";
+"You can't stop, snooze or shorten a break once it starts." = "След като почивката започне, не можете да я прекратите, отложите или скъсите.";
 "Snooze length" = "Време за отлагане";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Отложената почивка не се брои към почивките преди дългата. След толкова време се връща почивка от същия вид.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Работният интервал е по-кратък, затова отлагането трае най-много %@.";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Ако следва дългата почивка и не сте пред Mac поне толкова време, отсъствието се зачита за дългата почивка и започва нов цикъл. Отсъствате, докато екранът е заключен, скрийнсейвърът е включен, Mac или дисплеят му е в режим на сън или Mac е превключен към друг потребител.";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "При спешност заключете екрана: отсъствието винаги слага край на почивката. Почивките, които започвате сами, също са строги. Ако промените това по време на почивка, промяната важи от следващата.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Файлът трябва да е изпълним, а скриптът трябва да започва с ред, който посочва интерпретатора му, например `#!/bin/sh`. Той получава две променливи на средата: `BRADIPO_EVENT` е `break-start` или `break-end`, а `BRADIPO_BREAK` е `short` или `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Бързата команда получава речник като входни данни: `event` е `break-start` или `break-end`, а `break` е `short` или `long`.";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Ако среща отново отложи почивката по време на изчакването, изчакването започва отначало, когато срещата приключи. Ако последно я е отложило приложение на преден план, вместо това важи изчакването след приложение.";
@@ -290,6 +294,8 @@
 "Long break frequency" = "Честота на дългите почивки";
 "Advance warning" = "Предварително предупреждение";
 "Notification" = "Известие";
+"Strict mode" = "Строг режим";
+"Skip" = "Пропускане";
 "Postpone" = "Отложи";
 "Delay" = "Забавяне";
 "Later" = "По-късно";
