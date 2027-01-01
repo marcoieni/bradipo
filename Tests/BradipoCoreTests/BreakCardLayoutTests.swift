@@ -159,9 +159,9 @@ func thePhraseAndTheButtonsFitNoSmallerThanAtTheDefaultSize(parts: BreakCardLayo
     }
 }
 
-/// Each of these takes two lines that are narrower than the buttons. The first fits on one that's a fifth smaller, and
-/// the second doesn't.
-private let almostOneLine = parts(phrase: 440, shown: 325, buttons: 350)
+/// Each of these takes two lines that are narrower than the buttons. The first fits on one that's exactly a fifth
+/// smaller, and the second doesn't.
+private let almostOneLine = parts(phrase: 437.5, shown: 325, buttons: 350)
 private let tooLongForOneLine = parts(phrase: 527, shown: 325)
 
 /// The places that the buttons of a banner go through as it's resized through `sizes`, each as they get there.
@@ -180,6 +180,14 @@ func aBannerResizedAPointAtATimeNeverGoesBackToAPlace(parts: BreakCardLayout.Par
     for width in [481, 620, 779, 800, 960, 1100, 1400, 2000] as [CGFloat] {
         let taller = places(parts, (44...400).map { CGSize(width: width, height: CGFloat($0)) })
         #expect(taller.count == Set(taller).count, "\(width) points wide, made taller: \(taller)")
+    }
+}
+
+@Test func aPhraseThatFitsOnOneLineAFifthSmallerKeepsItsButtonsAsTheBannerIsMadeWider() {
+    // The phrase has exactly the least of its size that it may for a while, where rounding could cost it the buttons.
+    for width in 630...1000 {
+        let layout = BreakCardLayout(of: almostOneLine, in: CGSize(width: CGFloat(width), height: 80))
+        #expect(layout?.place == .belowPhrase, "\(width) points wide")
     }
 }
 

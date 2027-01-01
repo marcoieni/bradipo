@@ -91,11 +91,13 @@ public struct BreakCardLayout: Equatable, Sendable {
     /// more room. That's for a phrase that fits by giving up no more of its size than it may. A longer one would only
     /// fit in a wide banner, where the buttons would go from beside it to below it and back as the banner is widened.
     private init?(below parts: Parts, in size: CGSize, scale: CGFloat, phraseLines: Int) {
-        let takesTwoLines = parts.phraseWidth < parts.phraseLine.width
         let fitsOnOneLine = parts.phraseLine.width * Self.smallestPhrase <= max(parts.phraseWidth, parts.buttons.width)
-        guard phraseLines == 1 ? fitsOnOneLine : takesTwoLines else { return nil }
+        guard phraseLines == 2 || fitsOnOneLine else { return nil }
         let room = size.width - parts.surroundings * scale
-        let largest = phraseLines == 1 ? min(scale, room / parts.phraseLine.width) : scale
+        // A phrase that fits on one line has room for the least of its size, which the division can round to just
+        // below. The buttons would then come and go as the banner is resized.
+        let oneLine = min(scale, max(room / parts.phraseLine.width, scale * Self.smallestPhrase))
+        let largest = phraseLines == 1 ? oneLine : scale
         // The buttons come with the space between them and the phrase, and above and below the two.
         guard let scales = Self.share(size.height, phrase: CGFloat(phraseLines) * parts.phraseLine.height,
                                       buttons: parts.buttons.height + 18, scale: scale, largest: largest)
