@@ -15,11 +15,14 @@ commit=
 if [ -e .git ]; then
     commit=$(git rev-parse --verify 'HEAD^{commit}')
 fi
+# One app for both Apple silicon and Intel Macs, so that there's a single disk
+# image and a single archive, whose name Check for Updates relies on.
+swift_build() { swift build -c release --arch arm64 --arch x86_64 "$@"; }
 # Pass the SDK to Clang when linking so AppKit can enable behavior for apps built
 # with that SDK. Otherwise SwiftPM records the deployment target as the SDK too.
-swift build -c release --product bradipo \
+swift_build --product bradipo \
     -Xswiftc -Xclang-linker -Xswiftc "-isysroot$(xcrun --sdk macosx --show-sdk-path)"
-bin_dir=$(swift build -c release --show-bin-path)
+bin_dir=$(swift_build --show-bin-path)
 app=.build/bradipo.app
 contents="$app/Contents"
 # Start from an empty bundle, so that files left by an earlier build aren't
@@ -32,14 +35,14 @@ mkdir -p "$contents/MacOS" "$contents/Resources"
 # sections that strip leaves alone. Only the bundle's copy is stripped. Crash
 # reports get function names and lines from the dSYM that swift build writes
 # next to the unstripped executable, .build/release/bradipo.dSYM, which
-# release.yml keeps. Symbolication only uses a dSYM with the app's UUID, so the
-# dSYM must be there and have it.
+# release.yml keeps. Symbolication only uses a dSYM with the app's UUID, and
+# each architecture has its own, so the dSYM must be there and have both.
 strip -N -o "$contents/MacOS/bradipo" "$bin_dir/bradipo"
-uuid() { dwarfdump --uuid "$1" | cut -d' ' -f2,3; }
-dsym=$(uuid "$bin_dir/bradipo.dSYM")
-expected=$(uuid "$contents/MacOS/bradipo")
+uuids() { dwarfdump --uuid "$1" | cut -d' ' -f2,3 | sort; }
+dsym=$(uuids .build/release/bradipo.dSYM)
+expected=$(uuids "$contents/MacOS/bradipo")
 if [ -z "$dsym" ] || [ "$dsym" != "$expected" ]; then
-    echo "$bin_dir/bradipo.dSYM has UUID ${dsym:-(none)}, expected ${expected:-(none)}" >&2
+    echo ".build/release/bradipo.dSYM has UUIDs ${dsym:-(none)}, expected ${expected:-(none)}" >&2
     exit 1
 fi
 cp Resources/Info.plist "$contents/"

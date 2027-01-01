@@ -11,6 +11,8 @@ open .build/bradipo.app
 
 To install it, drag the built `bradipo.app` into Applications.
 
+The script builds one app for both Apple silicon and Intel Macs. `swift build` and `swift test` on their own build only for the Mac they run on.
+
 ## Test
 
 Run `swift test` with Xcode selected. With the standalone Command Line Tools, supply the bundled Swift Testing plug-in path:
@@ -48,6 +50,7 @@ git push origin v0.2.0
 The release workflow runs the tests, builds bradipo with the tag's version, and publishes `bradipo-0.2.0.dmg` and `bradipo.tar.gz` on a GitHub release for the tag. You don't need to edit `Resources/Info.plist`: its version only applies to local builds.
 
 - **Checks.** Before publishing, the workflow checks the signature, version, commit and identifier of the app in both files, that the app has the strings table of each language and the layered icon, and the disk image's shortcut to Applications.
+- **Apple silicon and Intel.** Both files hold the same app, which runs on either. The workflow checks that it's built for both. CI also runs a break with it on an Intel Mac, for pull requests and pushes to `main`, but neither merging nor a release waits for that.
 - **Archive.** `bradipo.tar.gz` is for the Terminal command in the README's [Install](../README.md#install) section and for **Check for Updates…**, so its name stays the same in every release.
 - **Debug symbols.** The app ships without them. For function names and lines in a crash report from a release, download the `bradipo-v0.2.0-dSYM` artifact of its workflow run. GitHub keeps it for the repository's artifact retention period, 90 days by default. A local build writes the symbols to `.build/release/bradipo.dSYM`.
 - **Signing.** Releases are signed ad hoc and not notarized, which is why users of the disk image need the Gatekeeper step in [Install from the disk image](../README.md#install-from-the-disk-image). Notarizing requires a paid Apple Developer ID.
