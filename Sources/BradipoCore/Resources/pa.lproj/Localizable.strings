@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ ਵੱਲੋਂ ਮਾਈਕ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ";
 "%@ is in front" = "%@ ਸਾਹਮਣੇ ਹੈ";
 "%@ is in full screen" = "%@ ਪੂਰੀ ਸਕ੍ਰੀਨ ’ਤੇ ਹੈ";
+"%@ is open" = "%@ ਖੁੱਲ੍ਹੀ ਹੈ";
 "Outside working hours" = "ਕੰਮ ਦੇ ਸਮੇਂ ਤੋਂ ਬਾਹਰ";
 "Outside working hours · Back at %@" = "ਕੰਮ ਦੇ ਸਮੇਂ ਤੋਂ ਬਾਹਰ · %@ ਵਜੇ ਵਾਪਸੀ";
 "Outside working hours · Back tomorrow at %@" = "ਕੰਮ ਦੇ ਸਮੇਂ ਤੋਂ ਬਾਹਰ · ਭਲਕੇ %@ ਵਜੇ ਵਾਪਸੀ";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "ਪੂਰੀ ਸਕ੍ਰੀਨ ਵਿੱਚ ਬ੍ਰੇਕ ਟਾਲੋ";
 "A break that comes due waits while the app in front fills a screen." = "ਬ੍ਰੇਕ ਦਾ ਸਮਾਂ ਹੋਣ ’ਤੇ, ਜਦੋਂ ਤੱਕ ਸਾਹਮਣੇ ਵਾਲੀ ਐਪ ਪੂਰੀ ਸਕ੍ਰੀਨ ’ਤੇ ਹੈ, ਬ੍ਰੇਕ ਉਡੀਕ ਕਰਦਾ ਹੈ।";
 "Grace period after an app" = "ਐਪ ਤੋਂ ਬਾਅਦ ਰਿਆਇਤੀ ਸਮਾਂ";
-"Once an app in front stops holding a break, the break waits before it starts." = "ਜਦੋਂ ਸਾਹਮਣੇ ਵਾਲੀ ਐਪ ਬ੍ਰੇਕ ਨੂੰ ਟਾਲਣਾ ਬੰਦ ਕਰਦੀ ਹੈ, ਤਾਂ ਬ੍ਰੇਕ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਇੰਨੀ ਦੇਰ ਉਡੀਕ ਕਰਦਾ ਹੈ।";
+"Once an app stops holding a break, the break waits before it starts." = "ਜਦੋਂ ਕੋਈ ਐਪ ਬ੍ਰੇਕ ਨੂੰ ਟਾਲਣਾ ਬੰਦ ਕਰਦੀ ਹੈ, ਤਾਂ ਬ੍ਰੇਕ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਇੰਨੀ ਦੇਰ ਉਡੀਕ ਕਰਦਾ ਹੈ।";
+"Hold breaks while chosen apps are open" = "ਚੁਣੀਆਂ ਹੋਈਆਂ ਐਪਾਂ ਖੁੱਲ੍ਹੀਆਂ ਹੋਣ ਤੱਕ ਬ੍ਰੇਕ ਟਾਲੋ";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "ਚੁਣੀ ਹੋਈ ਐਪ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਵੀ ਬ੍ਰੇਕ ਟਾਲਦੀ ਹੈ। ਉਸਨੂੰ ਬੰਦ ਕਰਨ ’ਤੇ ਬ੍ਰੇਕ ਸ਼ੁਰੂ ਹੋ ਸਕਦਾ ਹੈ।";
 "Apps that hold breaks" = "ਬ੍ਰੇਕ ਟਾਲਣ ਵਾਲੀਆਂ ਐਪਾਂ";
 "A break that comes due waits while one of them is in front." = "ਬ੍ਰੇਕ ਦਾ ਸਮਾਂ ਹੋਣ ’ਤੇ, ਜਦੋਂ ਤੱਕ ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੋਈ ਐਪ ਸਾਹਮਣੇ ਹੈ, ਬ੍ਰੇਕ ਉਡੀਕ ਕਰਦਾ ਹੈ।";
+"A break that comes due waits while one of them is open." = "ਬ੍ਰੇਕ ਦਾ ਸਮਾਂ ਹੋਣ ’ਤੇ, ਜਦੋਂ ਤੱਕ ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੋਈ ਐਪ ਖੁੱਲ੍ਹੀ ਹੈ, ਬ੍ਰੇਕ ਉਡੀਕ ਕਰਦਾ ਹੈ।";
 "Keep a history of breaks" = "ਬ੍ਰੇਕਾਂ ਦਾ ਇਤਿਹਾਸ ਰੱਖੋ";
 "Kept only on this Mac." = "ਸਿਰਫ਼ ਇਸ Mac ’ਤੇ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ।";
 "The last 7 days" = "ਪਿਛਲੇ 7 ਦਿਨ";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "ਐਮਰਜੈਂਸੀ ਵਿੱਚ ਸਕ੍ਰੀਨ ਲਾਕ ਕਰੋ: ਤੁਹਾਡੇ ਦੂਰ ਰਹਿਣ ਨਾਲ ਬ੍ਰੇਕ ਹਮੇਸ਼ਾਂ ਖਤਮ ਹੋ ਜਾਂਦਾ ਹੈ। ਤੁਹਾਡੇ ਖੁਦ ਸ਼ੁਰੂ ਕੀਤੇ ਬ੍ਰੇਕ ਵੀ ਸਖਤ ਹੁੰਦੇ ਹਨ। ਜੇ ਤੁਸੀਂ ਇਸਨੂੰ ਬ੍ਰੇਕ ਦੌਰਾਨ ਬਦਲਦੇ ਹੋ, ਤਾਂ ਇਹ ਅਗਲੇ ਬ੍ਰੇਕ ਤੋਂ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "ਫ਼ਾਈਲ ਚਲਾਉਣਯੋਗ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ, ਅਤੇ ਸਕ੍ਰਿਪਟ ਅਜਿਹੀ ਲਾਈਨ ਨਾਲ ਸ਼ੁਰੂ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ ਜੋ ਇਸਦੇ ਇੰਟਰਪ੍ਰੈਟਰ ਦਾ ਨਾਮ ਦੱਸੇ, ਜਿਵੇਂ ਕਿ `#!/bin/sh`। ਇਸਨੂੰ ਦੋ ਇਨਵਾਇਰਨਮੈਂਟ ਵੇਰੀਏਬਲ ਮਿਲਦੇ ਹਨ: `BRADIPO_EVENT` ਦਾ ਮੁੱਲ `break-start` ਜਾਂ `break-end` ਹੁੰਦਾ ਹੈ, ਅਤੇ `BRADIPO_BREAK` ਦਾ ਮੁੱਲ `short` ਜਾਂ `long`।";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "ਸ਼ਾਰਟਕੱਟ ਨੂੰ ਇਨਪੁੱਟ ਵਜੋਂ ਇੱਕ ਡਿਕਸ਼ਨਰੀ ਮਿਲਦੀ ਹੈ: `event` ਦਾ ਮੁੱਲ `break-start` ਜਾਂ `break-end` ਹੁੰਦਾ ਹੈ, ਅਤੇ `break` ਦਾ ਮੁੱਲ `short` ਜਾਂ `long`।";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "ਜੇ ਰਿਆਇਤੀ ਸਮੇਂ ਦੌਰਾਨ ਕੋਈ ਮੀਟਿੰਗ ਬ੍ਰੇਕ ਨੂੰ ਦੁਬਾਰਾ ਟਾਲ ਦਿੰਦੀ ਹੈ, ਤਾਂ ਮੀਟਿੰਗ ਖਤਮ ਹੋਣ ’ਤੇ ਰਿਆਇਤੀ ਸਮਾਂ ਨਵੇਂ ਸਿਰੇ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ। ਜੇ ਬ੍ਰੇਕ ਨੂੰ ਆਖਰੀ ਵਾਰ ਸਾਹਮਣੇ ਵਾਲੀ ਐਪ ਨੇ ਟਾਲਿਆ ਹੋਵੇ, ਤਾਂ ਇਸਦੀ ਬਜਾਏ ਐਪ ਤੋਂ ਬਾਅਦ ਵਾਲਾ ਰਿਆਇਤੀ ਸਮਾਂ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "ਜੇ ਰਿਆਇਤੀ ਸਮੇਂ ਦੌਰਾਨ ਕੋਈ ਮੀਟਿੰਗ ਬ੍ਰੇਕ ਨੂੰ ਦੁਬਾਰਾ ਟਾਲ ਦਿੰਦੀ ਹੈ, ਤਾਂ ਮੀਟਿੰਗ ਖਤਮ ਹੋਣ ’ਤੇ ਰਿਆਇਤੀ ਸਮਾਂ ਨਵੇਂ ਸਿਰੇ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ। ਜੇ ਬ੍ਰੇਕ ਨੂੰ ਆਖਰੀ ਵਾਰ ਕਿਸੇ ਐਪ ਨੇ ਟਾਲਿਆ ਹੋਵੇ, ਤਾਂ ਇਸਦੀ ਬਜਾਏ ਐਪ ਤੋਂ ਬਾਅਦ ਵਾਲਾ ਰਿਆਇਤੀ ਸਮਾਂ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "ਕੁਝ ਐਪਾਂ macOS ਦੀ ਇੱਕ ਸਾਂਝੀ ਸੇਵਾ ਰਾਹੀਂ ਰਿਕਾਰਡ ਕਰਦੀਆਂ ਹਨ, ਜਿਵੇਂ ਕਿ Safari `com.apple.WebKit.GPU` ਰਾਹੀਂ। ਅਜਿਹੀ ਐਪ ਨੂੰ ਅਣਡਿੱਠ ਕਰਨ ਲਈ, ਜਦੋਂ ਐਪ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਵਰਤ ਰਹੀ ਹੋਵੇ, ਉਦੋਂ ਇੱਥੇ ਉਸ ਸੇਵਾ ਨੂੰ ਚਾਲੂ ਕਰੋ। ਇਸ ਨਾਲ ਉਸ ਸੇਵਾ ਰਾਹੀਂ ਰਿਕਾਰਡ ਕਰਨ ਵਾਲੀਆਂ ਸਾਰੀਆਂ ਐਪਾਂ ਅਣਡਿੱਠ ਹੋ ਜਾਂਦੀਆਂ ਹਨ।";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "ਜੇ ਰਿਆਇਤੀ ਸਮੇਂ ਦੌਰਾਨ ਸਾਹਮਣੇ ਵਾਲੀ ਐਪ ਬ੍ਰੇਕ ਨੂੰ ਦੁਬਾਰਾ ਟਾਲ ਦਿੰਦੀ ਹੈ, ਤਾਂ ਐਪ ਦੇ ਬ੍ਰੇਕ ਨੂੰ ਟਾਲਣਾ ਬੰਦ ਕਰਨ ’ਤੇ ਰਿਆਇਤੀ ਸਮਾਂ ਨਵੇਂ ਸਿਰੇ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ। ਜੇ ਬ੍ਰੇਕ ਨੂੰ ਆਖਰੀ ਵਾਰ ਕਿਸੇ ਮੀਟਿੰਗ ਨੇ ਟਾਲਿਆ ਹੋਵੇ, ਜਿਵੇਂ ਕਿ ਕੋਈ ਕਾਲ ਜੋ ਉਦੋਂ ਵੀ ਚੱਲ ਰਹੀ ਹੋਵੇ, ਤਾਂ ਇਸਦੀ ਬਜਾਏ ਮੀਟਿੰਗ ਤੋਂ ਬਾਅਦ ਵਾਲਾ ਰਿਆਇਤੀ ਸਮਾਂ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "ਸਿਰਫ਼ ਉਹੀ ਐਪ ਸਾਹਮਣੇ ਹੋ ਸਕਦੀ ਹੈ ਜਿਸਦਾ Dock ਵਿੱਚ ਪ੍ਰਤੀਕ ਹੋਵੇ। ਜਿਸ ਐਪ ਦਾ ਉੱਥੇ ਪ੍ਰਤੀਕ ਨਹੀਂ ਹੈ, ਜਿਵੇਂ ਕਿ ਮੀਨੂ ਬਾਰ ਦੀ ਐਪ ਜਾਂ Raycast ਲਾਂਚਰ, ਉਹ ਕਦੇ ਬ੍ਰੇਕ ਨਹੀਂ ਟਾਲਦੀ, ਭਾਵੇਂ ਤੁਸੀਂ ਉਸਨੂੰ ਇੱਥੇ ਸ਼ਾਮਲ ਕਰ ਦਿਓ।";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "ਜੇ ਰਿਆਇਤੀ ਸਮੇਂ ਦੌਰਾਨ ਕੋਈ ਐਪ ਬ੍ਰੇਕ ਨੂੰ ਦੁਬਾਰਾ ਟਾਲ ਦਿੰਦੀ ਹੈ, ਤਾਂ ਐਪ ਦੇ ਬ੍ਰੇਕ ਨੂੰ ਟਾਲਣਾ ਬੰਦ ਕਰਨ ’ਤੇ ਰਿਆਇਤੀ ਸਮਾਂ ਨਵੇਂ ਸਿਰੇ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ। ਜੇ ਬ੍ਰੇਕ ਨੂੰ ਆਖਰੀ ਵਾਰ ਕਿਸੇ ਮੀਟਿੰਗ ਨੇ ਟਾਲਿਆ ਹੋਵੇ, ਜਿਵੇਂ ਕਿ ਕੋਈ ਕਾਲ ਜੋ ਉਦੋਂ ਵੀ ਚੱਲ ਰਹੀ ਹੋਵੇ, ਤਾਂ ਇਸਦੀ ਬਜਾਏ ਮੀਟਿੰਗ ਤੋਂ ਬਾਅਦ ਵਾਲਾ ਰਿਆਇਤੀ ਸਮਾਂ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "ਸਿਰਫ਼ ਉਹੀ ਐਪ ਸਾਹਮਣੇ ਹੋ ਸਕਦੀ ਹੈ ਜਿਸਦਾ Dock ਵਿੱਚ ਪ੍ਰਤੀਕ ਹੋਵੇ। ਜਿਸ ਐਪ ਦਾ ਉੱਥੇ ਪ੍ਰਤੀਕ ਨਹੀਂ ਹੈ, ਜਿਵੇਂ ਕਿ ਮੀਨੂ ਬਾਰ ਦੀ ਐਪ ਜਾਂ Raycast ਲਾਂਚਰ, ਉਹ ਤਾਂ ਹੀ ਬ੍ਰੇਕ ਟਾਲਦੀ ਹੈ ਜੇ ਤੁਸੀਂ ਉਸਨੂੰ ਇੱਥੇ ਸ਼ਾਮਲ ਕਰੋ ਅਤੇ ਉੱਪਰਲਾ ਸਵਿੱਚ ਚਾਲੂ ਕਰੋ।";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo ਇਹ ਨਹੀਂ ਜਾਣ ਸਕਦਾ ਕਿ ਤੁਸੀਂ ਆਰਾਮ ਕੀਤਾ ਜਾਂ ਨਹੀਂ, ਇਸ ਲਈ ਇਤਿਹਾਸ ਸਿਰਫ਼ ਇਹ ਦੱਸਦਾ ਹੈ ਕਿ ਹਰ ਬ੍ਰੇਕ ਕਿਵੇਂ ਖਤਮ ਹੋਇਆ: ਉਹ ਪੂਰੀ ਮਿਆਦ ਤੱਕ ਚੱਲਿਆ, ਤੁਸੀਂ ਉਸਨੂੰ ਖਤਮ ਜਾਂ ਸਨੂਜ਼ ਕੀਤਾ, ਜਾਂ ਉਹ ਤੁਹਾਡੇ ਦੂਰ ਰਹਿਣ ਕਰਕੇ ਖਤਮ ਹੋਇਆ, ਜਿਵੇਂ ਕਿ ਸਕ੍ਰੀਨ ਲਾਕ ਕਰਨ ’ਤੇ। ਸਨੂਜ਼ ਕੀਤਾ ਬ੍ਰੇਕ ਇੱਕ ਵੱਖਰੇ ਬ੍ਰੇਕ ਵਜੋਂ ਵਾਪਸ ਆਉਂਦਾ ਹੈ। ਜਦੋਂ ਅਗਲਾ ਬ੍ਰੇਕ ਲੰਮਾ ਹੋਵੇ, ਤਾਂ ਦੂਰ ਰਹਿਣ ਦਾ ਸਮਾਂ ਲੰਮਾ ਬ੍ਰੇਕ ਗਿਣਿਆ ਜਾ ਸਕਦਾ ਹੈ।";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "ਫੁੱਲ ਸਕ੍ਰੀਨ";
 "Games" = "ਗੇਮਾਂ";
 "In front" = "ਸਾਹਮਣੇ";
+"Background" = "ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ";
 "Icon" = "ਪ੍ਰਤੀਕ";
 "Hide" = "ਲੁਕਾਓ";
 "About bradipo" = "bradipo ਬਾਰੇ";
