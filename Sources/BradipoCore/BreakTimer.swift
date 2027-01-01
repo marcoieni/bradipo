@@ -227,7 +227,7 @@ public struct BreakTimer: Sendable {
     ///
     /// Outside working hours the countdown stands still, but the open menu ticks every second all the same: a break
     /// can be started by hand then, so its actions follow a call starting or ending or an app entering or leaving
-    /// full screen. A pause by hand, time away, or an observed app that holds breaks keeps them off regardless.
+    /// full screen. A pause by hand, time away, or a chosen app in front keeps them off regardless.
     ///
     /// - Parameters:
     ///   - showsBreakBanner: Whether a break shows its remaining time on the banner.

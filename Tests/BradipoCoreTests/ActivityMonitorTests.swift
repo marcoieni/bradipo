@@ -193,6 +193,8 @@ private func queuedTicks() async {
     let monitor = ActivityMonitor(workspace: workspace, runningApps: apps)
     workspace.post(name: NSWorkspace.screensDidWakeNotification, object: nil)
     monitor.notePersonPresent()
+    // The app really in front of the Mac running the tests could quit meanwhile, which ticks too.
+    RegularApp().activate(in: workspace)
     func sample() -> ActivityState {
         monitor.sample(detectMeetings: false, includingCamera: false, detectFullScreen: false, pollForHolds: false)
     }
@@ -235,6 +237,23 @@ private func queuedTicks() async {
     apps.set([])
     await queuedTicks()
     #expect(ticks == 4)
+}
+
+@MainActor @Test func turningTheSwitchOffLetsGoOfAnAppThatJustOpened() async {
+    let workspace = NotificationCenter()
+    let apps = RunningApps()
+    let monitor = ActivityMonitor(workspace: workspace, runningApps: apps)
+    workspace.post(name: NSWorkspace.screensDidWakeNotification, object: nil)
+    monitor.notePersonPresent()
+    monitor.appsHoldingBreaks = ["example.recorder"]
+    monitor.holdsBreaksWhileAppsAreOpen = true
+
+    apps.set([OtherApp("example.recorder")])
+    monitor.holdsBreaksWhileAppsAreOpen = false
+    // The app's tick was queued before the switch went off, and nothing would notice the app quitting after it.
+    await queuedTicks()
+    #expect(monitor.sample(detectMeetings: false, includingCamera: false, detectFullScreen: false,
+                           pollForHolds: false) == .active)
 }
 
 @MainActor @Test func whatKeepsABreakFromStartingByHandIsReportedBeforeAnOpenApp() {

@@ -248,7 +248,8 @@ final class ActivityMonitor {
         openAppsObservation = openAppsObservation ?? runningApps.observe(\.runningApplications) { [weak self] _, _ in
             // KVO reports a change on the thread that made it, which needn't be the main one.
             Task { @MainActor in
-                guard let self else { return }
+                // A change from before the switch went off can arrive after it, when nothing notices the app quit.
+                guard let self, self.openAppsObservation != nil else { return }
                 let before = self.openAppsHoldingBreaks
                 self.readOpenApps()
                 // Other apps come and go without a say in the break.
