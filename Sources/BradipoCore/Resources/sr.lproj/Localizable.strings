@@ -137,7 +137,7 @@
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Одложена пауза се не рачуна у паузе пре дуге. После овог времена враћа се пауза исте врсте.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Радни интервал је краћи, па одлагање траје највише %@.";
 "Remind only during working hours" = "Подсећај само током радног времена";
-"Outside them, no break comes due, and the countdown waits at its full length." = "Ван радног времена нема пауза, а одбројавање чека на пуном трајању.";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Ван радног времена паузе не почињу аутоматски, а одбројавање чека на пуном трајању.";
 "Days and hours" = "Дани и сати";
 "Preview a break" = "Преглед паузе";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Приказује сјај ивица и банер као кратка пауза. Не рачуна се као пауза.";
@@ -147,9 +147,9 @@
 "Banner size and position" = "Величина и положај банера";
 "Drag the banner during a break or a preview to move or resize it." = "Превуците банер током паузе или прегледа да бисте га преместили или му променили величину.";
 "Short break phrases" = "Поруке за кратке паузе";
-"One per line. Each short break shows one of them at random in the banner." = "Једна по реду. Свака кратка пауза на банеру приказује насумично изабрану поруку.";
+"One per line. Each short break shows one of them at random in the banner." = "По једна у сваком реду. Свака кратка пауза на банеру приказује насумично изабрану поруку.";
 "Long break phrases" = "Поруке за дуге паузе";
-"One per line. Each long break shows one of them at random in the banner." = "Једна по реду. Свака дуга пауза на банеру приказује насумично изабрану поруку.";
+"One per line. Each long break shows one of them at random in the banner." = "По једна у сваком реду. Свака дуга пауза на банеру приказује насумично изабрану поруку.";
 "Turn on %@ in %@ to edit them." = "Да бисте их мењали, укључите „%@” у одељку „%@”.";
 "Accent color" = "Боја за истицање";
 "Colors the border glow and the banner." = "Одређује боју сјаја ивица и банера.";
@@ -167,7 +167,7 @@
 "Run a shortcut when a break ends" = "Покрени пречицу на крају паузе";
 "Also when you start the break yourself." = "И када сами започнете паузу.";
 "Also when you stop or snooze the break, or time away ends it." = "И када прекинете или одложите паузу, или када се она заврши због одсуства.";
-"Defer breaks during meetings" = "Одложи паузе током састанака";
+"Defer breaks during meetings" = "Задржавај паузе током састанака";
 "A break that comes due waits while another app uses the microphone." = "Када дође време за паузу, она чека док друга апликација користи микрофон.";
 "Camera holds breaks" = "Камера задржава паузе";
 "Turn off if a virtual camera or Desk View keeps the camera on all day." = "Искључите ако виртуелна камера или Desk View држи камеру укљученом цео дан.";
@@ -176,7 +176,7 @@
 "The work interval is shorter, so the grace period lasts at most %@." = "Радни интервал је краћи, па чекање траје највише %@.";
 "Ignored apps" = "Занемарене апликације";
 "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Занемарена апликација може да користи микрофон, а да не задржава паузе. То не важи за камеру.";
-"Defer breaks in full screen" = "Одложи паузе у режиму целог екрана";
+"Defer breaks in full screen" = "Задржавај паузе у режиму целог екрана";
 "A break that comes due waits while the app in front fills a screen." = "Када дође време за паузу, она чека док апликација у првом плану заузима цео екран.";
 "Grace period after an app" = "Чекање после апликације";
 "Once an app in front stops holding a break, the break waits before it starts." = "Када апликација у првом плану престане да задржава паузу, пауза још сачека пре него што почне.";
@@ -253,7 +253,7 @@
 "Add" = "Додај";
 "Using the microphone" = "Користи микрофон";
 "No apps are using the microphone" = "Ниједна апликација не користи микрофон";
-"Approve in System Settings…" = "Одобри у системским подешавањима…";
+"Approve in System Settings…" = "Одобри у System Settings…";
 "Sloth" = "Лењивац";
 "Countdown" = "Одбројавање";
 "Check for Updates…" = "Провери ажурирања…";
@@ -312,11 +312,11 @@
 "Play Sound When Breaks End" = "Звук на крају паузе";
 "Shell" = "Шкољка";
 "Command" = "Команда";
-"Program" = "Програм";
+"Program" = "Програм или скрипта";
 "Executable" = "Извршна датотека";
 "Hook" = "Хук";
 "Shortcuts" = "Пречице";
-"Siri Shortcuts" = "Siri Shortcuts";
+"Siri Shortcuts" = "Siri Shortcuts пречица";
 "Automator" = "Automator";
 "Microphone" = "Микрофон";
 "Camera" = "Камера";
@@ -327,7 +327,7 @@
 "Wait" = "Сачекај";
 "Fullscreen" = "Цео екран";
 "Games" = "Игре";
-"In front" = "У првом плану";
+"In front" = "Апликација у првом плану";
 "Icon" = "Икона";
 "Hide" = "Сакриј";
 "About bradipo" = "О апликацији bradipo";
