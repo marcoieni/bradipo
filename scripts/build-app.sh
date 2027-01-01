@@ -39,10 +39,10 @@ mkdir -p "$contents/MacOS" "$contents/Resources"
 # each architecture has its own, so the dSYM must be there and have both.
 strip -N -o "$contents/MacOS/bradipo" "$bin_dir/bradipo"
 uuids() { dwarfdump --uuid "$1" | cut -d' ' -f2,3 | sort; }
-dsym=$(uuids "$bin_dir/bradipo.dSYM")
+dsym=$(uuids .build/release/bradipo.dSYM)
 expected=$(uuids "$contents/MacOS/bradipo")
 if [ -z "$dsym" ] || [ "$dsym" != "$expected" ]; then
-    echo "$bin_dir/bradipo.dSYM has UUIDs ${dsym:-(none)}, expected ${expected:-(none)}" >&2
+    echo ".build/release/bradipo.dSYM has UUIDs ${dsym:-(none)}, expected ${expected:-(none)}" >&2
     exit 1
 fi
 cp Resources/Info.plist "$contents/"

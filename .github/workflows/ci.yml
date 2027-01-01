@@ -49,7 +49,8 @@ jobs:
           name: bradipo
           path: .build/bradipo.tar.gz
           if-no-files-found: error
-          retention-days: 1
+          # Enough for the Intel job to be run again a few days later.
+          retention-days: 7
       # The README's Terminal command only avoids the Gatekeeper block if curl's
       # downloads aren't quarantined, and must leave the installed app in place
       # when the download is bad or /Applications isn't writable.
