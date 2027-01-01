@@ -48,7 +48,6 @@ public struct BreakCardLayout: Equatable, Sendable {
     public let scale: CGFloat
     public let phraseScale: CGFloat
     public let buttonScale: CGFloat
-    public let phraseLines: Int
     /// The space between the phrase and the buttons.
     public let spacing: CGFloat
     /// How wide the buttons are beside the phrase. Below it, they spread over all the room there, as in its place. Nil
@@ -61,14 +60,12 @@ public struct BreakCardLayout: Equatable, Sendable {
     public init?(of parts: Parts, in size: CGSize) {
         // How large the banner draws everything when it shows only one of the two.
         let scale = min(size.width / parts.card.width, size.height / parts.card.height)
-        // A phrase too long for one line can also be drawn on one that's a little smaller, which leaves the buttons
-        // more room.
         let layouts = [Self(beside: parts, in: size, scale: scale),
                        Self(below: parts, in: size, scale: scale, phraseLines: 1),
                        Self(below: parts, in: size, scale: scale, phraseLines: 2)].compactMap { $0 }
-        // The buttons are never larger than the phrase, so the layout with the larger buttons has the larger of the
-        // smallest text. Between two with the same, it's the one with the larger phrase.
-        guard let largest = layouts.max(by: { ($0.buttonScale, $0.phraseScale) < ($1.buttonScale, $1.phraseScale) })
+        // The one with the larger phrase and buttons, taken together. Going by either alone, a little more of it could
+        // cost a lot of the other.
+        guard let largest = layouts.max(by: { $0.phraseScale * $0.buttonScale < $1.phraseScale * $1.buttonScale })
         else { return nil }
         self = largest
     }
@@ -87,12 +84,16 @@ public struct BreakCardLayout: Equatable, Sendable {
         self.buttonsWidth = buttonsWidth
         let others = parts.surroundings * phraseScale + self.spacing + buttonsWidth
         // A phrase of two lines takes what the others leave, up to all it needs for one.
-        let line = parts.phraseLine.width * phraseScale
-        phraseLines = others + line <= size.width || parts.phraseWidth == parts.phraseLine.width ? 1 : 2
-        width = min(others + line, size.width)
+        width = min(others + parts.phraseLine.width * phraseScale, size.width)
     }
 
+    /// A phrase that takes two lines at the natural size can also go on one that's smaller, which leaves the buttons
+    /// more room. That's for a phrase that fits by giving up no more of its size than it may. A longer one would only
+    /// fit in a wide banner, where the buttons would go from beside it to below it and back as the banner is widened.
     private init?(below parts: Parts, in size: CGSize, scale: CGFloat, phraseLines: Int) {
+        let takesTwoLines = parts.phraseWidth < parts.phraseLine.width
+        let fitsOnOneLine = parts.phraseLine.width * Self.smallestPhrase <= max(parts.phraseWidth, parts.buttons.width)
+        guard phraseLines == 1 ? fitsOnOneLine : takesTwoLines else { return nil }
         let room = size.width - parts.surroundings * scale
         let largest = phraseLines == 1 ? min(scale, room / parts.phraseLine.width) : scale
         // The buttons come with the space between them and the phrase, and above and below the two.
@@ -103,7 +104,6 @@ public struct BreakCardLayout: Equatable, Sendable {
         self.scale = scale
         phraseScale = scales.phrase
         buttonScale = scales.buttons
-        self.phraseLines = phraseLines
         spacing = 4 * buttonScale
         buttonsWidth = nil
         // The sloth and the time stay where they are with only one of the two, unless the phrase needs more.
@@ -111,18 +111,23 @@ public struct BreakCardLayout: Equatable, Sendable {
         width = min(max(parts.card.width * scale, parts.surroundings * scale + line), size.width)
     }
 
+    /// The least of the size it has alone that the phrase keeps to make room for the buttons.
+    ///
+    /// Less would be a lot to lose for someone who reads the banner from afar. With any more, a banner with room for
+    /// its buttons beside a phrase of one line would lose them as it's made taller, until there's room below.
+    private static let smallestPhrase: CGFloat = 0.8
+
     /// How large the phrase and the buttons are if they share `length`, of which they take `phrase` and `buttons` at
     /// their default size. The phrase comes first, as large as it can be with the buttons at their default size. What
     /// it then leaves makes the buttons larger, up to the phrase's size. Nil if the phrase would be smaller than its
-    /// default size, or than four fifths of `scale`, which it has without the buttons.
-    ///
-    /// More than a fifth would be a lot to lose for someone who reads the banner from afar. With any less, a banner
-    /// with room for its buttons beside a phrase of one line would lose them as it's made taller, until there's room
-    /// below.
+    /// default size, or than `smallestPhrase` of `scale`, which it has without the buttons.
     private static func share(_ length: CGFloat, phrase: CGFloat, buttons: CGFloat, scale: CGFloat,
                               largest: CGFloat) -> (phrase: CGFloat, buttons: CGFloat)? {
-        let phraseScale = min(largest, (length - buttons) / phrase)
-        guard phraseScale >= max(1, scale * 0.8) else { return nil }
-        return (phraseScale, max(1, min(phraseScale, (length - phrase * phraseScale) / buttons)))
+        let fitting = (length - buttons) / phrase
+        guard min(largest, fitting) >= max(1, scale * smallestPhrase) else { return nil }
+        // Exactly 1, rather than what's left divided by what they take. That can round to a little more, and then a
+        // banner that's being resized would go back and forth between two layouts whose buttons have the same size.
+        guard fitting > largest else { return (fitting, 1) }
+        return (largest, max(1, min(largest, (length - phrase * largest) / buttons)))
     }
 }

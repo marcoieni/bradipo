@@ -815,6 +815,11 @@ private final class CardHostingView: NSHostingView<BreakCard> {
         grab = Grab(pointer: window.convertPoint(toScreen: point), frame: dragStart(in: window), handle: handle)
         isDragging = false
         updatePointer { state, frames in
+            // A press can come with no move before it, as from a touch screen or by remote control. Where the buttons
+            // always show, it's meant for the one it's on, unless the pointer is still where the banner came up.
+            if rootView.showsPhraseAndButtons(in: bounds.size) {
+                state.moved(to: cardPoint(local), onScreen: window.convertPoint(toScreen: point), over: frames)
+            }
             state.pressBegan(at: cardPoint(local), onResizeHandle: handle != nil, repeatsClick: event.clickCount > 1,
                              over: frames)
         }
@@ -970,6 +975,9 @@ private struct BreakCard: View {
     /// What the card and its parts measure at its natural size. Nil until they're measured, for the card to have that
     /// size then.
     var parts: BreakCardLayout.Parts?
+    /// For `measure`, which needs the size of the buttons alone. They read the card's environment, which it only has as
+    /// a view of its own.
+    var showsOnlyButtons = false
 
     private static let sloth = NSImage(named: "Sloth.svg")
     /// The coordinate space that buttons are measured in: the whole card's, whatever scale the label is drawn at.
@@ -1017,6 +1025,8 @@ private struct BreakCard: View {
                     .frame(width: both?.width)
                     .frame(width: area.size.width, height: area.size.height)
                 }
+            } else if showsOnlyButtons {
+                buttons(scale: 1, areShown: true).fixedSize()
             } else {
                 label(scale: 1, phraseWidth: Self.phraseLimit).fixedSize()
             }
@@ -1069,7 +1079,7 @@ private struct BreakCard: View {
             // with room for both, they're always there, beside the phrase or below it.
             arrangement {
                 WidthLimit(width: phraseWidth) {
-                    phrase(scale: both?.phraseScale ?? scale).lineLimit(both?.phraseLines ?? 2)
+                    phrase(scale: both?.phraseScale ?? scale).lineLimit(2)
                 }
                 // Text that's offered a fraction of a point less than the height of its lines drops one.
                 .fixedSize(horizontal: false, vertical: both != nil)
@@ -1102,20 +1112,25 @@ private struct BreakCard: View {
             .foregroundStyle(cream)
     }
 
+    /// Whether a card of `size` has room for the phrase and the buttons at once, so that both always show.
+    func showsPhraseAndButtons(in size: CGSize) -> Bool {
+        parts.flatMap { BreakCardLayout(of: $0, in: size) } != nil
+    }
+
     /// Measures the parts of a card whose natural size is `size`. It's only done as its banner is made, so the banner
     /// has the same layout for as long as it keeps its size.
     func measure(card size: CGSize) -> BreakCardLayout.Parts {
         // The buttons measured here say where they are too, so it takes a pointer that no banner's view reads.
-        let card = BreakCard(countdown: countdown, pointer: CardPointer(), act: act)
+        let buttons = BreakCard(countdown: countdown, pointer: CardPointer(), act: act, showsOnlyButtons: true)
         func measured(_ view: some View) -> CGSize { NSHostingView(rootView: view.fixedSize()).fittingSize }
-        let line = measured(card.phrase(scale: 1).lineLimit(1))
-        let shown = measured(WidthLimit(width: Self.phraseLimit) { card.phrase(scale: 1).lineLimit(2) })
+        let line = measured(phrase(scale: 1).lineLimit(1))
+        let shown = measured(WidthLimit(width: Self.phraseLimit) { phrase(scale: 1).lineLimit(2) })
         let whole = shown.width < line.width
             ? max(shown.width, measured(TwoLineWidth(text: countdown.phrase)
                 .font(.system(size: 16, weight: .semibold, design: .rounded))).width)
             : line.width
         return BreakCardLayout.Parts(card: size, phraseLine: line, phraseWidth: shown.width, wholePhraseWidth: whole,
-                                     buttons: measured(card.buttons(scale: 1, areShown: true)))
+                                     buttons: measured(buttons))
     }
 
     /// - Parameter areShown: Whether they're drawn. VoiceOver finds them either way.

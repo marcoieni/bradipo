@@ -241,6 +241,35 @@ private var onBanner: BreakCardPointer {
     #expect(pointer.pressEnded(at: onStop, over: frames) == nil)
 }
 
+// Where the buttons always show, the banner's view says where each press is before it begins.
+@Test func aPressWithNoMoveBeforeItPressesAButtonThatAlwaysShows() {
+    var pointer = BreakCardPointer()
+    // The banner came up with the pointer somewhere else, which then presses Stop without a move, as a touch does.
+    pointer.appears(withPointerAt: offBanner)
+    pointer.moved(to: onStop)
+    pointer.pressBegan(at: onStop)
+    #expect(pointer.pressed == .stop)
+    #expect(pointer.pressEnded(at: onStop, over: frames) == .stop)
+}
+
+@Test func aPressUnderAPointerAtRestPressesNoButtonThatAlwaysShows() {
+    var pointer = BreakCardPointer()
+    // The banner came up under the pointer, right where Stop shows. A double-click there was meant for what was under
+    // the pointer before, also though the view says where each press is.
+    pointer.appears(withPointerAt: onScreen(onStop))
+    pointer.moved(to: onStop)
+    pointer.pressBegan(at: onStop)
+    #expect(pointer.pressed == nil)
+    #expect(pointer.pressEnded(at: onStop, over: frames) == nil)
+    pointer.moved(to: onStop)
+    pointer.pressBegan(at: onStop, onResizeHandle: false, repeatsClick: true, over: frames)
+    #expect(pointer.pressEnded(at: onStop, over: frames) == nil)
+    // The next click of its own is Stop's.
+    pointer.moved(to: onStop)
+    pointer.pressBegan(at: onStop)
+    #expect(pointer.pressEnded(at: onStop, over: frames) == .stop)
+}
+
 @Test func aPressOnABannerThatCameUpUnderAPointerAtRestEndsTheRest() {
     var pointer = BreakCardPointer()
     // The banner came up under a pointer at rest on Stop. A click there brings up the buttons.

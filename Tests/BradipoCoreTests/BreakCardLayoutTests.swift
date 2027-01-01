@@ -48,7 +48,6 @@ func aBannerOfItsDefaultSizeOrSmallerHasRoomForThePhraseOrTheButtons(parts: Brea
     #expect(layout.phraseScale == 1)
     #expect(layout.buttonScale == 1)
     #expect(layout.buttonsWidth == 330)
-    #expect(layout.phraseLines == 1)
     #expect(layout.width == 779)
     // Wider still, they stay together in the middle, as large as the banner's height allows.
     let wider = try #require(BreakCardLayout(of: blink, in: CGSize(width: 1200, height: 58)))
@@ -97,10 +96,10 @@ func aBannerOfItsDefaultSizeOrSmallerHasRoomForThePhraseOrTheButtons(parts: Brea
     #expect(BreakCardLayout(of: twoLines, in: CGSize(width: 952, height: 58)) == nil)
     let layout = try #require(BreakCardLayout(of: twoLines, in: CGSize(width: 953, height: 58)))
     #expect(layout.place == .besidePhrase)
-    #expect(layout.phraseLines == 2)
+    // The phrase has all that the buttons leave, which isn't enough for one line.
+    #expect(layout.width == 953)
     // With room for it, the phrase goes on one line.
     let wide = try #require(BreakCardLayout(of: twoLines, in: CGSize(width: 1400, height: 58)))
-    #expect(wide.phraseLines == 1)
     // 151 + 880 + 12 + 330.
     #expect(wide.width == 1373)
 }
@@ -116,12 +115,10 @@ func aBannerOfItsDefaultSizeOrSmallerHasRoomForThePhraseOrTheButtons(parts: Brea
     #expect(BreakCardLayout(of: twoLines, in: CGSize(width: 611, height: 89)) == nil)
     let tall = try #require(BreakCardLayout(of: twoLines, in: CGSize(width: 611, height: 90)))
     #expect(tall.place == .belowPhrase)
-    #expect(tall.phraseLines == 2)
     #expect(tall.phraseScale == 1)
     // Enlarged by a corner, two lines would have to give up more than a fifth of their size at first.
     #expect(layout(twoLines, 1.8, 1.8) == nil)
     let large = try #require(layout(twoLines, 1.9, 1.9))
-    #expect(large.phraseLines == 2)
     #expect(large.phraseScale >= 1.9 * 0.8)
 }
 
@@ -129,8 +126,8 @@ func aBannerOfItsDefaultSizeOrSmallerHasRoomForThePhraseOrTheButtons(parts: Brea
     // At nine tenths of its size rather than on two lines, it leaves the buttons as much room as a shorter one does.
     let layout = try #require(layout(chanson, 1.4, 1.4))
     #expect(layout.place == .belowPhrase)
-    #expect(layout.phraseLines == 1)
     #expect(layout.phraseScale > 1.4 * 0.8)
+    #expect(529 * layout.phraseScale <= layout.width - 151 * layout.scale)
 }
 
 /// From the smallest banner to one four times its natural size, a twentieth of that size at a time.
@@ -147,13 +144,42 @@ func thePhraseAndTheButtonsFitNoSmallerThanAtTheDefaultSize(parts: BreakCardLayo
             // The phrase gives up at most a fifth of the size it has alone.
             #expect(layout.phraseScale >= min(width, height) * 0.8)
             #expect(layout.width <= size.width)
-            let phraseHeight = CGFloat(layout.phraseLines) * 19 * layout.phraseScale
+            // The phrase takes a second line if what the rest leaves of the width is too narrow for one, by more than a
+            // rounding error.
+            let besidePhrase = layout.buttonsWidth.map { $0 + layout.spacing } ?? 0
+            let room = layout.width - 151 * layout.scale - besidePhrase
+            let lines: CGFloat = parts.phraseLine.width * layout.phraseScale > room + 0.001 ? 2 : 1
+            let phraseHeight = lines * 19 * layout.phraseScale
             let buttonsHeight = 34 * layout.buttonScale
             switch layout.place {
             case .besidePhrase: #expect(max(phraseHeight, buttonsHeight) < size.height)
             case .belowPhrase: #expect(phraseHeight + layout.spacing + buttonsHeight < size.height)
             }
         }
+    }
+}
+
+/// Each of these takes two lines that are narrower than the buttons. The first fits on one that's a fifth smaller, and
+/// the second doesn't.
+private let almostOneLine = parts(phrase: 440, shown: 325, buttons: 350)
+private let tooLongForOneLine = parts(phrase: 527, shown: 325)
+
+/// The places that the buttons of a banner go through as it's resized through `sizes`, each as they get there.
+private func places(_ parts: BreakCardLayout.Parts, _ sizes: [CGSize]) -> [BreakCardLayout.Place] {
+    sizes.compactMap { BreakCardLayout(of: parts, in: $0)?.place }.reduce(into: []) { places, place in
+        if places.last != place { places.append(place) }
+    }
+}
+
+@Test(arguments: all + [almostOneLine, tooLongForOneLine])
+func aBannerResizedAPointAtATimeNeverGoesBackToAPlace(parts: BreakCardLayout.Parts) {
+    for height in [58, 64, 72, 80, 93, 100, 116, 174] as [CGFloat] {
+        let wider = places(parts, (360...2400).map { CGSize(width: CGFloat($0), height: height) })
+        #expect(wider.count == Set(wider).count, "\(height) points tall, made wider: \(wider)")
+    }
+    for width in [481, 620, 779, 800, 960, 1100, 1400, 2000] as [CGFloat] {
+        let taller = places(parts, (44...400).map { CGSize(width: width, height: CGFloat($0)) })
+        #expect(taller.count == Set(taller).count, "\(width) points wide, made taller: \(taller)")
     }
 }
 
