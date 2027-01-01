@@ -151,7 +151,7 @@ final class ActivityMonitor {
         guard let windows = CGWindowListCopyWindowInfo(.optionOnScreenOnly, kCGNullWindowID) as? [NSDictionary]
         else { return false }
         let screens = NSScreen.screens.compactMap { screen in
-            screen.cgDirectDisplayID.map {
+            screen.displayID.map {
                 (bounds: CGDisplayBounds($0), topInset: screen.safeAreaInsets.top,
                  menuBarHeight: screen.frame.maxY - screen.visibleFrame.maxY)
             }
@@ -308,6 +308,13 @@ struct SessionSwitches {
     /// console, so another switch away still isn't from it.
     mutating func notePersonPresent() {
         isAway = false
+    }
+}
+
+extension NSScreen {
+    /// AppKit's own `cgDirectDisplayID` needs macOS 26.
+    var displayID: CGDirectDisplayID? {
+        deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID
     }
 }
 

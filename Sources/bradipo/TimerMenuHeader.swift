@@ -273,6 +273,9 @@ final class TimerMenuHeader: NSMenuItem, NSMenuDelegate {
 
     /// With `dimmed`, the countdown is dimmed, as the menu bar's is behind its state symbol.
     func update(timer: BreakTimer, text: StatusText, dimmed: Bool) {
+        // On macOS 15, a menu has a vibrant appearance. Painted in its grays, the capsules' hairlines and highlight
+        // come out the same gray as the capsule, so the row takes the app's own appearance, which newer menus have.
+        if #unavailable(macOS 26) { row.appearance = NSApp.effectiveAppearance }
         countdown.stringValue = timer.formattedRemainingTime
         // The tertiary color is about as dim as the menu bar's digits, and follows the menu's appearance.
         countdown.textColor = dimmed ? .tertiaryLabelColor : .labelColor
@@ -474,6 +477,16 @@ private final class TimerMenuButton: NSButton {
     // A button disabled under the pointer, such as + at its limit, loses its highlight.
     override var isEnabled: Bool {
         didSet { if isEnabled != oldValue { superview?.needsDisplay = true } }
+    }
+
+    // On macOS 15, a button that changes while the menu is closed, such as from pause to play, would show as gray as a
+    // disabled one the next time the menu opens. Setting it again in the window gives it its color back.
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        if #available(macOS 26, *) { return }
+        guard window != nil else { return }
+        let enabled = isEnabled
+        isEnabled = enabled
     }
 
     // Each segment is clickable to its edges, regardless of the symbol's alignment insets.

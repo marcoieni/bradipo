@@ -19,7 +19,7 @@ https://github.com/user-attachments/assets/0c9a9d9a-5a5a-4b4a-ba2b-9d2f74ea320c
 - **Time away.** The countdown runs on while you read or watch a video. It stops while the screen is locked or the Mac is asleep, and goes on from there when you return. If you were away for at least the length of a short break, a fresh work interval starts instead, and if the long break was next and you were away for at least its length, the time away counts as it.
 - **Working hours.** Reminders can keep to the days and hours you work.
 - **History.** Settings shows, for each of the last 7 days, how many breaks ran their full length, how many you stopped or snoozed, and how many time away ended. bradipo keeps no more than those 7 days, only on your Mac, and you can turn the history off or clear it.
-- **Automation.** bradipo can run a script or a shortcut when a break starts or ends, and other apps can control it with `bradipo://` links, for example from a Shortcuts automation that pauses reminders while a Focus is on.
+- **Automation.** bradipo can run a script or a shortcut when a break starts or ends, and other apps can control it with `bradipo://` links, for example from a Shortcuts automation, on macOS 26 or later, that pauses reminders while a Focus is on.
 
 Change any of it in **Settings…** in the menu, where each row says what it does. bradipo comes in 52 languages, and uses your Mac's unless you choose another for it in **System Settings > General > Language & Region > Applications**.
 
@@ -33,7 +33,7 @@ Change any of it in **Settings…** in the menu, where each row says what it doe
 
 ## Install
 
-bradipo runs on macOS 26 or later.
+bradipo runs on macOS 15 or later.
 
 The same app works on Macs with Apple silicon and on Intel Macs.
 
@@ -71,7 +71,7 @@ Paste this into a coding agent, such as Claude Code or Codex, on the Mac where y
 
 ```text
 Install bradipo, a macOS menu-bar app, on this Mac.
-1. Check that this Mac has macOS 26 or later. Stop if it doesn't.
+1. Check that this Mac has macOS 15 or later. Stop if it doesn't.
 2. Fetch https://raw.githubusercontent.com/marcoieni/bradipo/main/README.md with curl.
 3. If Homebrew is installed, run the command under "Install with Homebrew (recommended)".
    Otherwise, run the command under "Install without Homebrew".

@@ -26,8 +26,8 @@ extension String {
         // Text whose key isn't in the English table, such as one with a typo, or new text that the table doesn't have
         // yet, would read in English in every language. Only a debug build, such as the tests', checks, as `assert`
         // doesn't run in a release.
-        assert(Bundle.module.localizedString(forKey: resource.key, value: "\u{0}", table: nil,
-                                             localizations: [Locale.Language(identifier: "en")]) != "\u{0}",
+        assert((Bundle.module.path(forResource: "en", ofType: "lproj").flatMap(Bundle.init(path:))?
+                    .localizedString(forKey: resource.key, value: "\u{0}", table: nil) ?? "\u{0}") != "\u{0}",
                "No string in en.lproj has the key \"\(resource.key)\"")
         self.init(localized: resource)
     }

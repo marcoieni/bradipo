@@ -77,7 +77,7 @@ For the other way around, to have bradipo run a shortcut when a break starts or 
 
 ### Pause reminders during a Focus
 
-bradipo can't tell when a Focus is on, but an automation in the Shortcuts app can pause reminders while one is. Make an automation for when the Focus you choose turns on, with the **Open URLs** action and `bradipo://pause`. Make a second one for when that Focus turns off, with `bradipo://resume`. Set both to run without asking you first, with **Run Immediately** or by turning off **Confirm Before Run**.
+bradipo can't tell when a Focus is on, but on macOS 26 or later, an automation in the Shortcuts app can pause reminders while one is. Make an automation for when the Focus you choose turns on, with the **Open URLs** action and `bradipo://pause`. Make a second one for when that Focus turns off, with `bradipo://resume`. Set both to run without asking you first, with **Run Immediately** or by turning off **Confirm Before Run**.
 
 - If the Focus turns on during a break, the link snoozes the current break, then pauses reminders. So if your [start shortcut](automation.md#when-they-run) turns on that Focus, each break is snoozed as soon as it starts. Have the shortcut turn on a different Focus instead.
 - If the Focus turns on during a strict break, the link does nothing, so reminders aren't paused. Pause them in the menu once the break is over.
