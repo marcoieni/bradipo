@@ -70,6 +70,8 @@
 "End long break" = "দীর্ঘ বিরতি শেষ করুন";
 "Snooze for %@" = "%@ সময়ের জন্য পেছান";
 "Snooze until working hours" = "কাজের সময় পর্যন্ত পেছান";
+"Short break in %@" = "%@ পরে ছোট বিরতি";
+"Long break in %@" = "%@ পরে দীর্ঘ বিরতি";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "শুধু ছোট বিরতি নিতে এটি বন্ধ করুন।";
 "Long break length" = "দীর্ঘ বিরতির দৈর্ঘ্য";
 "Short breaks before a long break" = "দীর্ঘ বিরতির আগে ছোট বিরতির সংখ্যা";
+"Warn before a break" = "বিরতির আগে জানান";
+"Shows a small notice on every display. Your clicks go through it." = "সব পর্দায় একটি ছোট বিজ্ঞপ্তি দেখায়। আপনার ক্লিক এর ভেতর দিয়ে চলে যায়।";
 "Snooze length" = "কতক্ষণ পেছাবেন";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "পিছিয়ে দেওয়া বিরতি দীর্ঘ বিরতির আগের গণনায় ধরা হয় না। এতক্ষণ পরে একই ধরনের বিরতি ফিরে আসে।";
 "The work interval is shorter, so a snooze lasts at most %@." = "কাজের সময় এর চেয়ে কম, তাই বিরতি সর্বোচ্চ %@ পেছানো যায়।";
@@ -284,6 +288,8 @@
 "Break duration" = "বিরতির সময়কাল";
 "Long break after" = "যতক্ষণ পরে দীর্ঘ বিরতি";
 "Long break frequency" = "দীর্ঘ বিরতি কত ঘন ঘন হবে";
+"Advance warning" = "আগাম সতর্কতা";
+"Notification" = "বিজ্ঞপ্তি";
 "Postpone" = "পিছিয়ে দিন";
 "Delay" = "বিলম্ব";
 "Later" = "পরে";

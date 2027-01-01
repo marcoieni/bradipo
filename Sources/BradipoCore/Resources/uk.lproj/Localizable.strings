@@ -70,6 +70,8 @@
 "End long break" = "Завершити довгу перерву";
 "Snooze for %@" = "Відкласти на %@";
 "Snooze until working hours" = "Відкласти до початку робочого часу";
+"Short break in %@" = "Коротка перерва через %@";
+"Long break in %@" = "Довга перерва через %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Вимкніть, щоб робити лише короткі перерви.";
 "Long break length" = "Тривалість довгої перерви";
 "Short breaks before a long break" = "Коротких перерв до довгої";
+"Warn before a break" = "Попереджати перед перервою";
+"Shows a small notice on every display. Your clicks go through it." = "Показує невелике сповіщення на всіх дисплеях. Клацання проходять крізь нього.";
 "Snooze length" = "Час відкладення";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Відкладена перерва не зараховується до перерв перед довгою. Через цей час знову настане перерва того самого типу.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Інтервал роботи коротший, тому відкладення триває не довше ніж %@.";
@@ -284,6 +288,8 @@
 "Break duration" = "Скільки триває перерва";
 "Long break after" = "Довга перерва після";
 "Long break frequency" = "Частота довгих перерв";
+"Advance warning" = "Завчасне попередження";
+"Notification" = "Сповіщення";
 "Postpone" = "Відкласти";
 "Delay" = "Затримка";
 "Later" = "Пізніше";

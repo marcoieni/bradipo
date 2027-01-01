@@ -1,5 +1,13 @@
 import SwiftUI
 
+extension Color {
+    /// The cream of the sloth's face, which the text and the edges of the banner and the warning have too.
+    static let cream = Color(red: 0.97, green: 0.96, blue: 0.89)
+    /// The blue behind the sloth in the app icon, as in scripts/make-icon.swift. The sloth's face is cream, so it would
+    /// fade into a cream circle.
+    static let sky = Color(red: 142 / 255, green: 210 / 255, blue: 253 / 255)
+}
+
 struct BreakAccent: RawRepresentable, Equatable {
     static let mistBlue = Self(rawValue: 0x92B4CA)
     let rawValue: Int

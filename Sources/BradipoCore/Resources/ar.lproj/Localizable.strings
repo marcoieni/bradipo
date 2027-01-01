@@ -70,6 +70,8 @@
 "End long break" = "إنهاء الاستراحة الطويلة";
 "Snooze for %@" = "تأجيل لمدة %@";
 "Snooze until working hours" = "تأجيل حتى بدء ساعات العمل";
+"Short break in %@" = "استراحة قصيرة بعد %@";
+"Long break in %@" = "استراحة طويلة بعد %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "أوقف هذا الخيار للاكتفاء بالاستراحات القصيرة.";
 "Long break length" = "مدة الاستراحة الطويلة";
 "Short breaks before a long break" = "عدد الاستراحات القصيرة قبل استراحة طويلة";
+"Warn before a break" = "التنبيه قبل الاستراحة";
+"Shows a small notice on every display. Your clicks go through it." = "يعرض إشعارًا صغيرًا على كل شاشة. وتمر نقراتك من خلاله.";
 "Snooze length" = "مدة التأجيل";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "لا تُحتسب الاستراحة المؤجلة ضمن الاستراحات التي تسبق الاستراحة الطويلة. وبعد هذه المدة تعود استراحة من النوع نفسه.";
 "The work interval is shorter, so a snooze lasts at most %@." = "فترة العمل أقصر، لذا لا يتجاوز التأجيل %@.";
@@ -284,6 +288,8 @@
 "Break duration" = "مدة الاستراحات";
 "Long break after" = "استراحة طويلة بعد";
 "Long break frequency" = "تكرار الاستراحات الطويلة";
+"Advance warning" = "تنبيه مسبق";
+"Notification" = "إشعار";
 "Postpone" = "تأجيل";
 "Delay" = "تأخير";
 "Later" = "لاحقًا";

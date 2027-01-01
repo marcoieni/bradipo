@@ -178,7 +178,8 @@ public struct BreakTimer: Sendable {
         return Self.formatted(seconds: Int(ceil(duration)), duration: duration)
     }
 
-    private static func formatted(seconds: Int, duration: TimeInterval) -> String {
+    /// The minutes take as many digits as those of `duration`, where the countdown starts, so that it keeps its width.
+    static func formatted(seconds: Int, duration: TimeInterval) -> String {
         let format = ceil(duration) < 10 * 60 ? "%d:%02d" : "%02d:%02d"
         return String(format: format, seconds / 60, seconds % 60)
     }
@@ -205,17 +206,21 @@ public struct BreakTimer: Sendable {
     /// pointer, then get the time left as of the last wake. The grace period after a hold ticks with each second
     /// regardless, as it rechecks for a call or an app in full screen.
     ///
+    /// With a `warning`, the app also wakes as it comes due, and then with each second, both for the time that the
+    /// notice shows and, while a call or an app in full screen keeps the notice off the screen, to recheck for it.
+    ///
     /// Outside working hours the countdown stands still, but the open menu ticks every second all the same: a break
     /// can be started by hand then, so its actions follow a call starting or ending or an app entering or leaving
     /// full screen. A pause by hand, time away, or an observed app that holds breaks keeps them off regardless.
     ///
     /// - Parameters:
     ///   - showsBreakBanner: Whether a break shows its remaining time on the banner.
+    ///   - warning: The warning of the next break, if it's on.
     ///   - date: The moment the wall clock read for the tick, which working hours and a timed pause go by.
     ///   - nextWorkingHoursBoundary: As for `StatusText`. It's only read when the app can wake for it. A tick every
     ///     second already notices the hours begin or end.
     public func timeUntilNextTick(menuBarCountdown: MenuBarCountdown, menuIsOpen: Bool, voiceOverIsRunning: Bool,
-                                  showsBreakBanner: Bool = true,
+                                  showsBreakBanner: Bool = true, warning: BreakWarning = .off,
                                   at date: Date, nextWorkingHoursBoundary: @autoclosure () -> Date?) -> TimeInterval? {
         switch pauseReason {
         case .manual, .unavailable: break
@@ -234,12 +239,14 @@ public struct BreakTimer: Sendable {
             // break would start less than the grace period after it. So the grace period rechecks every second too, at
             // each second the countdown shows, which also wakes the app as it ends.
             if (phase == .resting && showsBreakBanner) || menuIsOpen || voiceOverIsRunning
-                || menuBarCountdown.isShown(for: self) || isInGracePeriod {
+                || menuBarCountdown.isShown(for: self) || isInGracePeriod || warning.isDue(for: self) {
                 return timeUntilNextDisplayedSecond
             }
             let countdownComesIn = menuBarCountdown == .nearBreaks
                 ? remaining - TimeInterval(MenuBarCountdown.nearBreaksLead) : nil
-            return [remaining, countdownComesIn, nextWorkingHoursBoundary()?.timeIntervalSince(date)]
+            // During a break, what's left of it says nothing of the next one.
+            let warningComesIn = warning.lead > 0 && phase == .working ? remaining - TimeInterval(warning.lead) : nil
+            return [remaining, countdownComesIn, warningComesIn, nextWorkingHoursBoundary()?.timeIntervalSince(date)]
                 .compactMap(\.self).min()
         }
         // Resuming from the menu ticks, and notifications report the end of each away state. An app chosen to hold
@@ -250,7 +257,7 @@ public struct BreakTimer: Sendable {
     /// What the Mac was doing as sampled for the last tick, or as a break was started by hand. A meeting or an app in
     /// front that holds breaks keeps a break from starting by hand, as `canStartBreak` says, also before one is due,
     /// and holds one that's due, as `pauseReason` says. A tick checks for meetings and full screen only when a break
-    /// is due or the menu is open, so `.active` doesn't rule either out.
+    /// or its warning is due or the menu is open, so `.active` doesn't rule either out.
     private(set) var activity: ActivityState = .active
     public var pauseReason: PauseReason? {
         guard phase == .working else { return nil }

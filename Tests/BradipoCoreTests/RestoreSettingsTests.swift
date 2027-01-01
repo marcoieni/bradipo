@@ -129,6 +129,21 @@ private extension DefaultsKey {
     #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
 }
 
+@MainActor @Test func theWarningBeforeABreakIsOffUntilALengthIsChosen() throws {
+    let (defaults, suite) = try registeredDefaults()
+    defer { defaults.removePersistentDomain(forName: suite) }
+    #expect(defaults.integer(forKey: DefaultsKey.breakWarningSeconds) == 0)
+
+    // Choosing a length is a change that restoring settings undoes.
+    defaults.set(30, forKey: DefaultsKey.breakWarningSeconds)
+    #expect(DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
+    DefaultsKey.restoreSettings(in: defaults)
+    #expect(defaults.integer(forKey: DefaultsKey.breakWarningSeconds) == 0)
+    // A negative length, which only an edit by hand saves, shows as Off, as for the grace periods.
+    defaults.set(-5, forKey: DefaultsKey.breakWarningSeconds)
+    #expect(!DefaultsKey.hasCustomSettings(in: defaults, domain: suite))
+}
+
 @MainActor @Test func onlySettingsAndBannerPlacementsSavedByThisAppCanBeRestored() throws {
     let (defaults, suite) = try registeredDefaults()
     let (inherited, inheritedSuite) = try emptyDefaults()
@@ -411,6 +426,7 @@ private extension DefaultsKey {
 @MainActor @Test(arguments: [
     (DefaultsKey.longBreaksEnabled, false, true),
     (DefaultsKey.snoozeSeconds, 5 * 60, true),
+    (DefaultsKey.breakWarningSeconds, 30, true),
     (DefaultsKey.workingHoursOnly, true, true),
     (DefaultsKey.workingHours, WorkingHours(start: 8 * 60, end: 16 * 60, days: .mondayToFriday).rawValue, true),
     (DefaultsKey.meetingGracePeriodSeconds, 2 * 60, true),

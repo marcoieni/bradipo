@@ -70,6 +70,8 @@
 "End long break" = "סיום ההפסקה הארוכה";
 "Snooze for %@" = "דחייה למשך %@";
 "Snooze until working hours" = "דחייה עד תחילת שעות העבודה";
+"Short break in %@" = "הפסקה קצרה בעוד %@";
+"Long break in %@" = "הפסקה ארוכה בעוד %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "יש לכבות אפשרות זו כדי לקבל הפסקות קצרות בלבד.";
 "Long break length" = "משך הפסקה ארוכה";
 "Short breaks before a long break" = "מספר ההפסקות הקצרות לפני הפסקה ארוכה";
+"Warn before a break" = "התראה לפני הפסקה";
+"Shows a small notice on every display. Your clicks go through it." = "מציגה הודעה קטנה בכל הצגים. הלחיצות שלך עוברות דרכה.";
 "Snooze length" = "משך הדחייה";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "הפסקה שנדחתה אינה נספרת במניין ההפסקות שלפני ההפסקה הארוכה. בתום הזמן הזה תחזור הפסקה מאותו סוג.";
 "The work interval is shorter, so a snooze lasts at most %@." = "פרק העבודה קצר יותר, ולכן דחייה נמשכת לכל היותר %@.";
@@ -284,6 +288,8 @@
 "Break duration" = "אורך ההפסקה";
 "Long break after" = "הפסקה ארוכה אחרי";
 "Long break frequency" = "תדירות הפסקות ארוכות";
+"Advance warning" = "אזהרה מראש";
+"Notification" = "התראות";
 "Postpone" = "דחייה";
 "Delay" = "השהיה";
 "Later" = "אחר כך";

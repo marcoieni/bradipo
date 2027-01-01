@@ -70,6 +70,8 @@
 "End long break" = "Lopeta pitkä tauko";
 "Snooze for %@" = "Siirrä taukoa: %@";
 "Snooze until working hours" = "Siirrä työajan alkuun";
+"Short break in %@" = "Lyhyt tauko %@ kuluttua";
+"Long break in %@" = "Pitkä tauko %@ kuluttua";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Poista käytöstä, jos haluat pitää vain lyhyitä taukoja.";
 "Long break length" = "Pitkän tauon kesto";
 "Short breaks before a long break" = "Lyhyitä taukoja ennen pitkää taukoa";
+"Warn before a break" = "Ilmoita ennen taukoa";
+"Shows a small notice on every display. Your clicks go through it." = "Näyttää pienen ilmoituksen kaikissa näytöissä. Klikkaukset menevät sen läpi.";
 "Snooze length" = "Lykkäyksen kesto";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Lykättyä taukoa ei lasketa mukaan pitkää taukoa edeltäviin taukoihin. Näin pitkän ajan kuluttua alkaa samantyyppinen tauko.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Työjakso on lyhyempi, joten lykkäys kestää enintään %@.";
@@ -284,6 +288,8 @@
 "Break duration" = "Taukojen pituus";
 "Long break after" = "Pitkä tauko tämän jälkeen";
 "Long break frequency" = "Pitkien taukojen tiheys";
+"Advance warning" = "Ennakkovaroitus";
+"Notification" = "Ilmoitus";
 "Postpone" = "Siirrä";
 "Delay" = "Lykkää";
 "Later" = "Myöhemmin";

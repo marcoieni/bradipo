@@ -25,6 +25,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
         switch self {
         case .rhythm:
             [[.workInterval, .shortBreakLength], [.longBreaks, .longBreakLength, .longBreakFrequency],
+             [.breakWarning],
              [.snoozeLength]]
         case .workingHours: [[.workingHoursOnly], [.workingHours]]
         // The preview comes first, as it shows what the settings below it do.
@@ -48,6 +49,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
 /// A row of the settings window. The window takes each row's words and its place from here.
 public enum Setting: CaseIterable, Hashable, Sendable {
     case workInterval, shortBreakLength, longBreaks, longBreakLength, longBreakFrequency, snoozeLength
+    case breakWarning
     case workingHoursOnly, workingHours
     case previewBreak, showBanner, bannerPlacement, shortBreakPhrases, longBreakPhrases, accentColor, glowIntensity
     case screenSharing
@@ -67,6 +69,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .longBreaks: "Long breaks"
         case .longBreakLength: "Long break length"
         case .longBreakFrequency: "Short breaks before a long break"
+        case .breakWarning: "Warn before a break"
         case .snoozeLength: "Snooze length"
         case .workingHoursOnly: "Remind only during working hours"
         case .workingHours: "Days and hours"
@@ -130,6 +133,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         // search for it opens them first.
         case .shortBreakLength, .longBreakLength: ["Custom", "Break time", "Break duration"]
         case .longBreakFrequency: ["Long break after", "Long break frequency"]
+        // What other apps call it, and Custom as for the other lengths. No "Countdown", which finds the menu bar's.
+        case .breakWarning: ["Advance warning", "Notification", "Custom"]
         // No "Duration": as a whole keyword, it would open ahead of the breaks' lengths, which it more likely means.
         case .snoozeLength: ["Postpone", "Delay", "Later", "Custom"]
         case .workingHoursOnly: ["Schedule"]
@@ -193,6 +198,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     public func detail(in locale: Locale = .interface) -> String? {
         let detail: String.LocalizationValue? = switch self {
         case .longBreaks: "Turn off to take only short breaks."
+        case .breakWarning: "Shows a small notice on every display. Your clicks go through it."
         // The break that comes back counts toward the long break as any other does. A snooze can last less than the
         // length set, which `delayNote` adds.
         case .snoozeLength:

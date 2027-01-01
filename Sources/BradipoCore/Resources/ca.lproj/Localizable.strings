@@ -70,6 +70,8 @@
 "End long break" = "Acaba la pausa llarga";
 "Snooze for %@" = "Ajorna durant %@";
 "Snooze until working hours" = "Ajorna fins a l’horari laboral";
+"Short break in %@" = "Pausa curta d’aquí a %@";
+"Long break in %@" = "Pausa llarga d’aquí a %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Desactiva-ho per fer només pauses curtes.";
 "Long break length" = "Durada de la pausa llarga";
 "Short breaks before a long break" = "Pauses curtes abans d’una de llarga";
+"Warn before a break" = "Avisa abans d’una pausa";
+"Shows a small notice on every display. Your clicks go through it." = "Mostra un petit avís a totes les pantalles. Els clics el travessen.";
 "Snooze length" = "Durada de l’ajornament";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Una pausa ajornada no compta per a la pausa llarga. Passat aquest temps, torna una pausa del mateix tipus.";
 "The work interval is shorter, so a snooze lasts at most %@." = "L’interval de feina és més curt, així que un ajornament dura com a màxim %@.";
@@ -284,6 +288,8 @@
 "Break duration" = "Durada de les pauses";
 "Long break after" = "Pausa llarga després de";
 "Long break frequency" = "Freqüència de les pauses llargues";
+"Advance warning" = "Avís previ";
+"Notification" = "Notificació";
 "Postpone" = "Ajorna";
 "Delay" = "Retarda";
 "Later" = "Més tard";

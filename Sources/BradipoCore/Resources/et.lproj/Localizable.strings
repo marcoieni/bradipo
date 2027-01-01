@@ -70,6 +70,8 @@
 "End long break" = "Lõpeta pikk paus";
 "Snooze for %@" = "Lükka edasi %@";
 "Snooze until working hours" = "Lükka edasi tööaja alguseni";
+"Short break in %@" = "Lühike paus %@ pärast";
+"Long break in %@" = "Pikk paus %@ pärast";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Kui soovid ainult lühikesi pause, lülita see välja.";
 "Long break length" = "Pika pausi kestus";
 "Short breaks before a long break" = "Lühikesi pause enne pikka pausi";
+"Warn before a break" = "Hoiata enne pausi";
+"Shows a small notice on every display. Your clicks go through it." = "Näitab kõigil ekraanidel väikest teadet. Sinu klõpsud lähevad sellest läbi.";
 "Snooze length" = "Edasilükkamise kestus";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Edasilükatud paus ei lähe pika pausi eelsete pauside arvestusse. Selle aja möödudes tuleb tagasi sama liiki paus.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Tööaeg pauside vahel on lühem, seega kestab edasilükkamine kuni %@.";
@@ -284,6 +288,8 @@
 "Break duration" = "Pauside kestus";
 "Long break after" = "Pikk paus pärast";
 "Long break frequency" = "Pikkade pauside sagedus";
+"Advance warning" = "Eelhoiatus";
+"Notification" = "Teavitus";
 "Postpone" = "Lükka edasi";
 "Delay" = "Viivitus";
 "Later" = "Hiljem";

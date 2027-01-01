@@ -37,6 +37,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                                             onSnoozeBreak: { [weak self] in self?.snoozeBreak(for: $0) },
                                             onMoveCountdown: { [weak self] in self?.moveCountdown(by: $0) },
                                             onRestart: { [weak self] in self?.restartBreak() })
+    private let notice = WarningNotice()
     private let activity = ActivityMonitor()
     private var timer: Timer?
     /// Ticks as VoiceOver starts or stops, which decides whether a countdown with the sloth in its place ticks every
@@ -89,6 +90,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// Without the sloth's image the countdown always shows, as an empty status item would leave no way to the menu.
     private var menuBarCountdown: MenuBarCountdown {
         slothIcon == nil ? .always : MenuBarCountdown(saved: defaults.string(forKey: DefaultsKey.menuBarCountdown))
+    }
+    private var warning: BreakWarning {
+        BreakWarning(lead: ScheduleLimits.seconds(defaults.integer(forKey: DefaultsKey.breakWarningSeconds),
+                                                  canBeOff: true))
     }
     /// Names by identifier, so Settings can list ignored apps that aren't running.
     private var ignoredApps: [String: String] {
@@ -224,8 +229,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 MainActor.assumeIsolated { self?.tick() }
             }
         }
-        // The tick follows a restart, so it can't start a break.
-        let state = sampleActivity(pollForHolds: false)
+        // The tick follows a restart, so it can't start a break, but it can bring up a warning that's no shorter than
+        // the work interval.
+        let state = sampleActivity(pollForHolds: warning.isDue(fromStartOf: clock.workDuration))
         let start = now
         let date = Date()
         clock.restart(at: start)
@@ -483,9 +489,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         overlay.refreshBannerCursor()
     }
 
-    /// Reads windows, camera and microphone only if a break is due, including during the grace period, or the menu
-    /// is open. Other ticks need neither a list of windows nor a scan of every audio process, which an ignored
-    /// app that keeps the microphone running all day can cost on each read.
+    /// Reads windows, camera and microphone only if a break is due, including during the grace period, if its warning
+    /// is, or if the menu is open. Other ticks need neither a list of windows nor a scan of every audio process, which
+    /// an ignored app that keeps the microphone running all day can cost on each read.
     @objc private func tick() {
         // Use one timestamp, so the tick that starts a break is the one whose sample checked what could hold it.
         let time = now
@@ -499,7 +505,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let hours = workingHours
         let within = hours?.contains(date, in: calendar) ?? true
         let isBreakDue = clock.isBreakDue(at: time, withinWorkingHours: within, continuousTime: continuousTime)
-        let state = sampleActivity(pollForHolds: isBreakDue || isOpeningOrTrackingMenu)
+        let isWarningDue = warning.isDue(for: clock, at: time, withinWorkingHours: within,
+                                         continuousTime: continuousTime)
+        let state = sampleActivity(pollForHolds: isBreakDue || isWarningDue || isOpeningOrTrackingMenu)
         // The break that the tick starts or finishes. Once a break finishes, `breakKind` is the next one. The tick that
         // ends time away can start a new cycle, but then it never starts or finishes a break.
         let kind = clock.breakKind
@@ -554,6 +562,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             takeLongBreak.isHidden = resting || !clock.longBreaksEnabled || clock.breakKind == .long
             takeLongBreak.isEnabled = clock.canStartBreak
         }
+        // VoiceOver reads the time left as the notice comes up, rather than each second of it. It's read before what a
+        // tick or an action announces after its render, such as the end of a break, which then cuts it off.
+        let warning = self.warning
+        if !warning.isShown(for: clock) {
+            notice.hide()
+        } else if notice.show(warning, for: clock) {
+            NSApp.announce(text.menuAccessibilityLabel)
+        }
         if resting {
             overlay.show(timer: clock)
         } else {
@@ -568,7 +584,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard let delay = clock.timeUntilNextTick(
             menuBarCountdown: menuBarCountdown, menuIsOpen: isOpeningOrTrackingMenu,
             voiceOverIsRunning: NSWorkspace.shared.isVoiceOverEnabled,
-            showsBreakBanner: defaults.bool(forKey: DefaultsKey.showBreakBanner), at: date,
+            showsBreakBanner: defaults.bool(forKey: DefaultsKey.showBreakBanner), warning: warning, at: date,
             nextWorkingHoursBoundary: boundary
         ) else {
             timer = nil

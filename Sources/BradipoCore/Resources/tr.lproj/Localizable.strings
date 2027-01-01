@@ -70,6 +70,8 @@
 "End long break" = "Uzun molayı bitir";
 "Snooze for %@" = "%@ süreyle ertele";
 "Snooze until working hours" = "Çalışma saatlerine kadar ertele";
+"Short break in %@" = "%@ sonra kısa mola";
+"Long break in %@" = "%@ sonra uzun mola";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Yalnızca kısa molalar vermek için kapatın.";
 "Long break length" = "Uzun mola süresi";
 "Short breaks before a long break" = "Uzun moladan önceki kısa mola sayısı";
+"Warn before a break" = "Moladan önce uyar";
+"Shows a small notice on every display. Your clicks go through it." = "Her ekranda küçük bir bildirim gösterir. Tıklamalarınız içinden geçer.";
 "Snooze length" = "Erteleme süresi";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Ertelenen mola, uzun molaya kadarki sayıma dahil edilmez. Bu süre dolunca aynı tür mola geri gelir.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Çalışma süresi daha kısa olduğundan erteleme en fazla %@ sürer.";
@@ -284,6 +288,8 @@
 "Break duration" = "Mola süreleri";
 "Long break after" = "Uzun mola öncesi";
 "Long break frequency" = "Uzun mola sıklığı";
+"Advance warning" = "Ön uyarı";
+"Notification" = "Bildirim";
 "Postpone" = "Ertele";
 "Delay" = "Geciktir";
 "Later" = "Daha sonra";

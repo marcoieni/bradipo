@@ -70,6 +70,8 @@
 "End long break" = "긴 휴식 종료";
 "Snooze for %@" = "%@ 동안 미루기";
 "Snooze until working hours" = "근무 시간까지 미루기";
+"Short break in %@" = "%@ 후 짧은 휴식";
+"Long break in %@" = "%@ 후 긴 휴식";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "끄면 짧은 휴식만 취합니다.";
 "Long break length" = "긴 휴식 시간";
 "Short breaks before a long break" = "긴 휴식 전 짧은 휴식 횟수";
+"Warn before a break" = "휴식 전에 알리기";
+"Shows a small notice on every display. Your clicks go through it." = "모든 디스플레이에 작은 알림을 표시합니다. 클릭은 알림을 통과합니다.";
 "Snooze length" = "미루는 시간";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "미룬 휴식은 긴 휴식 전까지의 횟수에 포함되지 않습니다. 이 시간이 지나면 같은 종류의 휴식이 다시 시작됩니다.";
 "The work interval is shorter, so a snooze lasts at most %@." = "작업 시간이 미루는 시간보다 짧아서 최대 %@까지만 미룰 수 있습니다.";
@@ -284,6 +288,8 @@
 "Break duration" = "휴식시간 길이";
 "Long break after" = "긴 휴식까지 남은 횟수";
 "Long break frequency" = "긴 휴식 빈도";
+"Advance warning" = "사전 경고";
+"Notification" = "알림";
 "Postpone" = "미루기";
 "Delay" = "연기";
 "Later" = "나중에";

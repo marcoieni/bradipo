@@ -70,6 +70,8 @@
 "End long break" = "Beëindig lange pauze";
 "Snooze for %@" = "Stel uit met %@";
 "Snooze until working hours" = "Stel uit tot werktijd";
+"Short break in %@" = "Korte pauze over %@";
+"Long break in %@" = "Lange pauze over %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Schakel dit uit om alleen korte pauzes te nemen.";
 "Long break length" = "Duur van lange pauzes";
 "Short breaks before a long break" = "Korte pauzes vóór een lange pauze";
+"Warn before a break" = "Waarschuw vóór een pauze";
+"Shows a small notice on every display. Your clicks go through it." = "Toont een kleine melding op elk scherm. Je klikken gaan erdoorheen.";
 "Snooze length" = "Uitstelduur";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Een uitgestelde pauze telt niet mee voor de lange pauze. Na zo lang komt er een pauze van dezelfde soort terug.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Het werkinterval is korter, dus uitstel duurt hooguit %@.";
@@ -284,6 +288,8 @@
 "Break duration" = "Pauzeduur";
 "Long break after" = "Lange pauze na";
 "Long break frequency" = "Frequentie van lange pauzes";
+"Advance warning" = "Waarschuwing vooraf";
+"Notification" = "Melding";
 "Postpone" = "Uitstellen";
 "Delay" = "Vertragen";
 "Later" = "Later";

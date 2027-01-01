@@ -70,6 +70,8 @@
 "End long break" = "நீண்ட இடைவேளையை முடிக்கவும்";
 "Snooze for %@" = "%@ ஒத்திவைக்கவும்";
 "Snooze until working hours" = "வேலை நேரம் வரை ஒத்திவைக்கவும்";
+"Short break in %@" = "%@ கழித்து சிறிய இடைவேளை";
+"Long break in %@" = "%@ கழித்து நீண்ட இடைவேளை";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "சிறிய இடைவேளைகளை மட்டும் எடுக்க இதை அணைக்கவும்.";
 "Long break length" = "நீண்ட இடைவேளையின் நீளம்";
 "Short breaks before a long break" = "நீண்ட இடைவேளைக்கு முன் சிறிய இடைவேளைகள்";
+"Warn before a break" = "இடைவேளைக்கு முன் எச்சரி";
+"Shows a small notice on every display. Your clicks go through it." = "எல்லாத் திரைகளிலும் ஒரு சிறிய அறிவிப்பைக் காட்டும். உங்கள் கிளிக்குகள் அதன் வழியாகச் செல்லும்.";
 "Snooze length" = "ஒத்திவைக்கும் காலம்";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "ஒத்திவைத்த இடைவேளை நீண்ட இடைவேளைக்கு முந்தைய கணக்கில் சேராது. இவ்வளவு நேரம் கழித்து அதே வகை இடைவேளை மீண்டும் வரும்.";
 "The work interval is shorter, so a snooze lasts at most %@." = "வேலை நேரம் இதைவிடக் குறைவு என்பதால், இடைவேளையை அதிகபட்சம் %@ மட்டுமே ஒத்திவைக்கலாம்.";
@@ -284,6 +288,8 @@
 "Break duration" = "இடைவேளையின் கால அளவு";
 "Long break after" = "நீண்ட இடைவேளை வருவதற்கு முன்";
 "Long break frequency" = "நீண்ட இடைவேளைகளின் இடைவெளி";
+"Advance warning" = "முன்னெச்சரிக்கை";
+"Notification" = "அறிவிப்பு";
 "Postpone" = "ஒத்திவை";
 "Delay" = "தாமதம்";
 "Later" = "பிறகு";

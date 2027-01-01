@@ -70,6 +70,8 @@
 "End long break" = "จบการพักยาว";
 "Snooze for %@" = "เลื่อนเป็นเวลา %@";
 "Snooze until working hours" = "เลื่อนจนถึงเวลาทำงาน";
+"Short break in %@" = "พักสั้นในอีก %@";
+"Long break in %@" = "พักยาวในอีก %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "ปิดเพื่อพักสั้นเท่านั้น";
 "Long break length" = "ระยะเวลาพักยาว";
 "Short breaks before a long break" = "จำนวนครั้งที่พักสั้นก่อนพักยาว";
+"Warn before a break" = "เตือนก่อนพัก";
+"Shows a small notice on every display. Your clicks go through it." = "แสดงข้อความแจ้งขนาดเล็กบนจอภาพทุกจอ การคลิกของคุณจะทะลุผ่านไป";
 "Snooze length" = "ระยะเวลาเลื่อน";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "การพักที่เลื่อนจะไม่นับรวมในรอบก่อนพักยาว เมื่อครบเวลานี้จะมีการพักประเภทเดิมกลับมา";
 "The work interval is shorter, so a snooze lasts at most %@." = "ช่วงทำงานสั้นกว่า การเลื่อนจึงนานได้ไม่เกิน %@";
@@ -284,6 +288,8 @@
 "Break duration" = "ระยะเวลาการพัก";
 "Long break after" = "พักยาวหลังจาก";
 "Long break frequency" = "ความถี่ของการพักยาว";
+"Advance warning" = "คำเตือนล่วงหน้า";
+"Notification" = "การแจ้งเตือน";
 "Postpone" = "เลื่อน";
 "Delay" = "หน่วงเวลา";
 "Later" = "ภายหลัง";

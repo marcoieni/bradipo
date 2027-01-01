@@ -70,6 +70,8 @@
 "End long break" = "Finalizar pausa larga";
 "Snooze for %@" = "Posponer durante %@";
 "Snooze until working hours" = "Posponer hasta el horario de trabajo";
+"Short break in %@" = "Pausa corta en %@";
+"Long break in %@" = "Pausa larga en %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Desactiva esta opción para tomar solo pausas cortas.";
 "Long break length" = "Duración de la pausa larga";
 "Short breaks before a long break" = "Pausas cortas antes de una larga";
+"Warn before a break" = "Avisar antes de una pausa";
+"Shows a small notice on every display. Your clicks go through it." = "Muestra un pequeño mensaje en todas las pantallas. Los clics lo atraviesan.";
 "Snooze length" = "Tiempo de aplazamiento";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Una pausa pospuesta no cuenta para la pausa larga. Pasado este tiempo, vuelve una pausa del mismo tipo.";
 "The work interval is shorter, so a snooze lasts at most %@." = "El intervalo de trabajo es más corto, así que un aplazamiento dura como máximo %@.";
@@ -284,6 +288,8 @@
 "Break duration" = "Duración de las pausas";
 "Long break after" = "Pausa larga después de";
 "Long break frequency" = "Frecuencia de las pausas largas";
+"Advance warning" = "Advertencia previa";
+"Notification" = "Notificación";
 "Postpone" = "Posponer";
 "Delay" = "Retrasar";
 "Later" = "Más tarde";

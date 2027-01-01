@@ -26,6 +26,9 @@ struct SettingRow: View {
             }
         case .longBreakFrequency:
             DependentRow(on: DefaultsKey.longBreaksEnabled) { ShortBreakCount(apply: host.apply) }
+        case .breakWarning:
+            DurationPicker(setting: setting, key: DefaultsKey.breakWarningSeconds, presets: [5, 10, 20, 30, 60],
+                           canBeOff: true, apply: host.apply)
         case .snoozeLength:
             BreakDelayPicker(setting: setting, key: DefaultsKey.snoozeSeconds, apply: host.apply)
         case .workingHoursOnly:
@@ -796,7 +799,7 @@ struct DurationPicker: View {
             HStack {
                 if isEditing {
                     HStack(spacing: 4) {
-                        // Five rows have these fields, and VoiceOver can read a field's label without its row's.
+                        // Several rows have these fields, and VoiceOver can read a field's label without its row's.
                         field(String(bradipo: "\(setting.title()), minutes"), text: $draft.minutes, focus: .minutes)
                         unit(String(bradipo: "min"))
                         field(String(bradipo: "\(setting.title()), seconds"), text: $draft.seconds, focus: .seconds)

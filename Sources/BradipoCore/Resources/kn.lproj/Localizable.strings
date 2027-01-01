@@ -70,6 +70,8 @@
 "End long break" = "ದೀರ್ಘ ವಿರಾಮ ಮುಗಿಸಿ";
 "Snooze for %@" = "%@ ಕಾಲ ಮುಂದೂಡಿ";
 "Snooze until working hours" = "ಕೆಲಸದ ಸಮಯದವರೆಗೆ ಮುಂದೂಡಿ";
+"Short break in %@" = "%@ ನಂತರ ಸಣ್ಣ ವಿರಾಮ";
+"Long break in %@" = "%@ ನಂತರ ದೀರ್ಘ ವಿರಾಮ";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "ಸಣ್ಣ ವಿರಾಮಗಳನ್ನು ಮಾತ್ರ ತೆಗೆದುಕೊಳ್ಳಲು ಇದನ್ನು ಆಫ್ ಮಾಡಿ.";
 "Long break length" = "ದೀರ್ಘ ವಿರಾಮದ ಅವಧಿ";
 "Short breaks before a long break" = "ದೀರ್ಘ ವಿರಾಮಕ್ಕೂ ಮುಂಚಿನ ಸಣ್ಣ ವಿರಾಮಗಳ ಸಂಖ್ಯೆ";
+"Warn before a break" = "ವಿರಾಮದ ಮುಂಚೆ ಎಚ್ಚರಿಸಿ";
+"Shows a small notice on every display. Your clicks go through it." = "ಪ್ರತಿ ಪರದೆಯಲ್ಲೂ ಒಂದು ಸಣ್ಣ ಸೂಚನೆಯನ್ನು ತೋರಿಸುತ್ತದೆ. ನಿಮ್ಮ ಕ್ಲಿಕ್‌ಗಳು ಅದರ ಮೂಲಕ ಹಾದುಹೋಗುತ್ತವೆ.";
 "Snooze length" = "ಮುಂದೂಡುವ ಅವಧಿ";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "ಮುಂದೂಡಿದ ವಿರಾಮವನ್ನು ದೀರ್ಘ ವಿರಾಮದ ಮುಂಚಿನ ಎಣಿಕೆಗೆ ಸೇರಿಸಲಾಗುವುದಿಲ್ಲ. ಇಷ್ಟು ಸಮಯದ ನಂತರ ಅದೇ ರೀತಿಯ ವಿರಾಮ ಮತ್ತೆ ಬರುತ್ತದೆ.";
 "The work interval is shorter, so a snooze lasts at most %@." = "ಕೆಲಸದ ಅವಧಿ ಇದಕ್ಕಿಂತ ಕಡಿಮೆ ಇರುವುದರಿಂದ, ವಿರಾಮವನ್ನು ಗರಿಷ್ಠ %@ ಮುಂದೂಡಬಹುದು.";
@@ -284,6 +288,8 @@
 "Break duration" = "ವಿರಾಮದ ಕಾಲಾವಧಿ";
 "Long break after" = "ದೀರ್ಘ ವಿರಾಮಕ್ಕೂ ಮುನ್ನ";
 "Long break frequency" = "ದೀರ್ಘ ವಿರಾಮದ ಆವರ್ತನ";
+"Advance warning" = "ಮುನ್ನೆಚ್ಚರಿಕೆ";
+"Notification" = "ಅಧಿಸೂಚನೆ";
 "Postpone" = "ಮುಂದೂಡಿ";
 "Delay" = "ವಿಳಂಬ";
 "Later" = "ನಂತರ";

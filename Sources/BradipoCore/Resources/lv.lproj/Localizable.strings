@@ -70,6 +70,8 @@
 "End long break" = "Beigt garo pārtraukumu";
 "Snooze for %@" = "Atlikt uz %@";
 "Snooze until working hours" = "Atlikt līdz darba laika sākumam";
+"Short break in %@" = "Īsais pārtraukums pēc %@";
+"Long break in %@" = "Garais pārtraukums pēc %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Izslēdziet, ja vēlaties tikai īsos pārtraukumus.";
 "Long break length" = "Garā pārtraukuma ilgums";
 "Short breaks before a long break" = "Īso pārtraukumu skaits pirms garā";
+"Warn before a break" = "Brīdināt pirms pārtraukuma";
+"Shows a small notice on every display. Your clicks go through it." = "Rāda nelielu paziņojumu visos ekrānos. Klikšķi iet tam cauri.";
 "Snooze length" = "Atlikšanas ilgums";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Atlikts pārtraukums netiek ieskaitīts pārtraukumos līdz garajam. Pēc tik ilga laika atkal pienāk tāda paša veida pārtraukums.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Darba posms ir īsāks, tāpēc atlikšana ilgst ne vairāk kā %@.";
@@ -284,6 +288,8 @@
 "Break duration" = "Pārtraukumu ilgums";
 "Long break after" = "Garais pārtraukums pēc";
 "Long break frequency" = "Garo pārtraukumu biežums";
+"Advance warning" = "Iepriekšējs brīdinājums";
+"Notification" = "Paziņojums";
 "Postpone" = "Atlikt";
 "Delay" = "Aizkavēt";
 "Later" = "Vēlāk";

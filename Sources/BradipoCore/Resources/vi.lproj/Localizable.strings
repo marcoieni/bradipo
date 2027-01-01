@@ -70,6 +70,8 @@
 "End long break" = "Kết thúc giờ nghỉ dài";
 "Snooze for %@" = "Hoãn trong %@";
 "Snooze until working hours" = "Hoãn đến giờ làm việc";
+"Short break in %@" = "Nghỉ ngắn sau %@";
+"Long break in %@" = "Nghỉ dài sau %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Tắt để chỉ nghỉ ngắn.";
 "Long break length" = "Thời lượng nghỉ dài";
 "Short breaks before a long break" = "Số lần nghỉ ngắn trước khi nghỉ dài";
+"Warn before a break" = "Báo trước giờ nghỉ";
+"Shows a small notice on every display. Your clicks go through it." = "Hiển thị một thông báo nhỏ trên mọi màn hình. Cú bấm chuột của bạn sẽ đi xuyên qua thông báo.";
 "Snooze length" = "Thời gian hoãn";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Lần nghỉ bị hoãn không được tính vào số lần trước khi nghỉ dài. Sau khoảng thời gian này, bạn sẽ được nhắc nghỉ cùng loại.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Phiên làm việc ngắn hơn nên thời gian hoãn tối đa là %@.";
@@ -284,6 +288,8 @@
 "Break duration" = "Nghỉ bao lâu";
 "Long break after" = "Nghỉ dài sau";
 "Long break frequency" = "Tần suất nghỉ dài";
+"Advance warning" = "Cảnh báo sớm";
+"Notification" = "Thông báo";
 "Postpone" = "Hoãn";
 "Delay" = "Trì hoãn";
 "Later" = "Để sau";

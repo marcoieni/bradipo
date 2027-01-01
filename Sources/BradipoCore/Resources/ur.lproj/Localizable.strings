@@ -70,6 +70,8 @@
 "End long break" = "طویل وقفہ ختم کریں";
 "Snooze for %@" = "%@ کے لیے ملتوی کریں";
 "Snooze until working hours" = "اوقاتِ کار تک ملتوی کریں";
+"Short break in %@" = "%@ میں مختصر وقفہ";
+"Long break in %@" = "%@ میں طویل وقفہ";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "صرف مختصر وقفے لینے کے لیے اسے بند کریں۔";
 "Long break length" = "طویل وقفے کا دورانیہ";
 "Short breaks before a long break" = "طویل وقفے سے پہلے مختصر وقفوں کی تعداد";
+"Warn before a break" = "وقفے سے پہلے خبردار کریں";
+"Shows a small notice on every display. Your clicks go through it." = "ہر ڈسپلے پر ایک چھوٹی اطلاع دکھاتا ہے۔ آپ کے کلک اس کے آر پار گزر جاتے ہیں۔";
 "Snooze length" = "التوا کا دورانیہ";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "ملتوی کیا گیا وقفہ طویل وقفے سے پہلے کی گنتی میں شامل نہیں ہوتا۔ اتنی دیر بعد اسی قسم کا وقفہ واپس آتا ہے۔";
 "The work interval is shorter, so a snooze lasts at most %@." = "کام کا دورانیہ اس سے کم ہے، اس لیے التوا زیادہ سے زیادہ %@ کا ہوتا ہے۔";
@@ -284,6 +288,8 @@
 "Break duration" = "وقفے کی مدت";
 "Long break after" = "طویل وقفہ کتنے وقفوں کے بعد";
 "Long break frequency" = "طویل وقفے کی تکرار";
+"Advance warning" = "پیشگی انتباہ";
+"Notification" = "اطلاع";
 "Postpone" = "ملتوی کریں";
 "Delay" = "تاخیر";
 "Later" = "بعد میں";

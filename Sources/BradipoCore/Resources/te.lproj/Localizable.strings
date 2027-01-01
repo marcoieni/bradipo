@@ -70,6 +70,8 @@
 "End long break" = "సుదీర్ఘ విరామాన్ని ముగించు";
 "Snooze for %@" = "%@ పాటు వాయిదా వేయి";
 "Snooze until working hours" = "పని వేళల వరకు వాయిదా వేయి";
+"Short break in %@" = "%@ తర్వాత చిన్న విరామం";
+"Long break in %@" = "%@ తర్వాత సుదీర్ఘ విరామం";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "చిన్న విరామాలు మాత్రమే తీసుకోవాలంటే దీన్ని ఆఫ్ చేయండి.";
 "Long break length" = "సుదీర్ఘ విరామం వ్యవధి";
 "Short breaks before a long break" = "సుదీర్ఘ విరామానికి ముందున్న చిన్న విరామాల సంఖ్య";
+"Warn before a break" = "విరామానికి ముందు హెచ్చరించు";
+"Shows a small notice on every display. Your clicks go through it." = "అన్ని తెరలపైనా ఒక చిన్న నోటీసును చూపుతుంది. మీ క్లిక్‌లు దాని గుండా వెళ్తాయి.";
 "Snooze length" = "వాయిదా వ్యవధి";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "వాయిదా వేసిన విరామం సుదీర్ఘ విరామానికి ముందున్న లెక్కలోకి రాదు. ఇంత సమయం తర్వాత అదే రకమైన విరామం మళ్లీ వస్తుంది.";
 "The work interval is shorter, so a snooze lasts at most %@." = "పని వ్యవధి దీనికంటే తక్కువ కాబట్టి, విరామాన్ని గరిష్ఠంగా %@ మాత్రమే వాయిదా వేయవచ్చు.";
@@ -284,6 +288,8 @@
 "Break duration" = "విరామ నిడివి";
 "Long break after" = "ఇన్ని విరామాల తర్వాత సుదీర్ఘ విరామం";
 "Long break frequency" = "సుదీర్ఘ విరామం ఎంత తరచుగా";
+"Advance warning" = "ముందస్తు హెచ్చరిక";
+"Notification" = "నోటిఫికేషన్";
 "Postpone" = "వాయిదా వేయి";
 "Delay" = "ఆలస్యం";
 "Later" = "తర్వాత";

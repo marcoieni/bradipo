@@ -70,6 +70,8 @@
 "End long break" = "Прекрати дългата почивка";
 "Snooze for %@" = "Отложи с %@";
 "Snooze until working hours" = "Отложи до началото на работното време";
+"Short break in %@" = "Кратка почивка след %@";
+"Long break in %@" = "Дълга почивка след %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Изключете, ако искате само кратки почивки.";
 "Long break length" = "Продължителност на дългата почивка";
 "Short breaks before a long break" = "Кратки почивки преди дълга";
+"Warn before a break" = "Предупреждавай преди почивка";
+"Shows a small notice on every display. Your clicks go through it." = "Показва малко известие на всички екрани. Щракванията ви минават през него.";
 "Snooze length" = "Време за отлагане";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Отложената почивка не се брои към почивките преди дългата. След толкова време се връща почивка от същия вид.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Работният интервал е по-кратък, затова отлагането трае най-много %@.";
@@ -284,6 +288,8 @@
 "Break duration" = "Продължителност на почивките";
 "Long break after" = "Дълга почивка след";
 "Long break frequency" = "Честота на дългите почивки";
+"Advance warning" = "Предварително предупреждение";
+"Notification" = "Известие";
 "Postpone" = "Отложи";
 "Delay" = "Забавяне";
 "Later" = "По-късно";

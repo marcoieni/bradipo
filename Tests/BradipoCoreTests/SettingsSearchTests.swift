@@ -826,6 +826,12 @@ func searchFindsTheFullScreenSwitch(query: String) {
     #expect(SettingsSearch.results(for: "postpone").settings.map(\.place.setting) == [.snoozeLength])
 }
 
+@Test func searchFindsTheWarningBeforeABreakByWhatOtherAppsCallIt() {
+    #expect(SettingsSearch.results(for: "warning").settings.map(\.place.setting) == [.breakWarning])
+    #expect(SettingsSearch.results(for: "advance").settings.map(\.place.setting) == [.breakWarning])
+    #expect(SettingsSearch.results(for: "notification").settings.map(\.place.setting) == [.breakWarning])
+}
+
 @Test func searchFindsTheGracePeriodsByWhatTheBreakDoesMeanwhile() {
     // Someone who doesn't want a break the moment a call ends might look for a wait or a delay, not a grace period.
     #expect(SettingsSearch.results(for: "wait").settings.map(\.place.setting) == [.meetingGracePeriod, .appGracePeriod])
