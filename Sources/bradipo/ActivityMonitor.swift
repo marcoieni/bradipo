@@ -146,6 +146,17 @@ final class ActivityMonitor {
         }
     }
 
+    /// Whether the given process shows a window above a break that covers the screen.
+    static func hasWindowAboveBreakCover(
+        _ pid: pid_t,
+        windows: [NSDictionary]? = CGWindowListCopyWindowInfo(.optionOnScreenOnly, kCGNullWindowID) as? [NSDictionary]
+    ) -> Bool {
+        windows?.contains {
+            visibleWindowBounds($0, for: pid) != nil
+                && $0[kCGWindowLayer] as? Int ?? 0 > NSWindow.Level.breakCover.rawValue
+        } ?? false
+    }
+
     /// Games can put a full-screen window above the menu bar. Only exclude layers below ordinary windows.
     static func visibleWindowBounds(_ window: NSDictionary, for pid: pid_t) -> CGRect? {
         guard window[kCGWindowOwnerPID] as? pid_t == pid,

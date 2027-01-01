@@ -26,6 +26,41 @@ private func keyDown(_ keyCode: Int, _ modifiers: NSEvent.ModifierFlags = [], is
     #expect(NSWindow.Level.aboveBreakCover(.floating) > .aboveBreakCover(.normal))
 }
 
+@MainActor @Test func aWindowIsRaisedAgainAfterItsLevelIsResetAndGoesBackToItsFirstOne() {
+    var raised = RaisedWindows()
+    let window = NSWindow()
+    window.level = .modalPanel
+    raised.raise(window)
+    #expect(window.level > .breakCover)
+    // As `runModal()` does to a window that already has the keyboard.
+    window.level = .floating
+    raised.raise(window)
+    #expect(window.level > .breakCover)
+    raised.raise(window)
+
+    raised.lower()
+    #expect(window.level == .modalPanel)
+    // The next break finds nothing of this one.
+    window.level = .normal
+    raised.lower()
+    #expect(window.level == .normal)
+}
+
+/// AppKit gives a sheet the level of its window and keeps it so. If the raised level were noted as the sheet's own, the
+/// sheet would stay above every app after the break.
+@MainActor @Test func aSheetOnARaisedWindowGoesBackWithIt() {
+    var raised = RaisedWindows()
+    let (window, sheet) = (NSWindow(), NSWindow())
+    raised.raise(window)
+    sheet.level = window.level
+    raised.raise(sheet)
+    // As AppKit does once its window is lowered.
+    sheet.level = .normal
+    raised.lower()
+    #expect(window.level == .normal)
+    #expect(sheet.level == .normal)
+}
+
 /// A click on a cover must not reach the app under it, while one on the glow must.
 @MainActor @Test func theCoverTakesTheClicksAndTheGlowDoesNot() {
     #expect(!panel(.cover).ignoresMouseEvents)

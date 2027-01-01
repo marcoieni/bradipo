@@ -12,9 +12,8 @@ final class BreakOverlay: NSObject {
     /// What hides the apps on every display during a break, or a preview of one, while Settings has breaks cover the
     /// screen. The glow is drawn on them then, rather than on panels of its own.
     private var covers: [ReminderPanel] = []
-    /// bradipo's own windows brought above the covers, such as Settings chosen from the menu, with the level that each
-    /// goes back to.
-    private var raisedWindows: [(window: NSWindow, level: NSWindow.Level)] = []
+    /// bradipo's own windows brought above the covers, such as Settings chosen from the menu.
+    private var raisedWindows = RaisedWindows()
     /// As a banner that has the keyboard goes, AppKit gives the keyboard to another window of bradipo's, such as
     /// Settings under the cover, which nobody asked to see.
     private var isDismissingBanners = false
@@ -49,7 +48,8 @@ final class BreakOverlay: NSObject {
     private var countdown: BreakCountdown? {
         didSet {
             breakScreen.showing = countdown.map { $0.isPreview ? .preview : .break }
-            keyboardDue = BreakTimer.now + Self.fadeDuration
+            // A break that takes over from a preview finds the cover already up.
+            if covers.isEmpty { keyboardDue = BreakTimer.now + Self.fadeDuration }
         }
     }
     /// The next tick of a preview, which runs on a timer of its own: the app ticks only its own timer, and with the
@@ -347,51 +347,54 @@ final class BreakOverlay: NSObject {
     /// Takes the covers away, and puts the windows that were above them back at their own levels.
     private func uncover() {
         dismiss(&covers)
-        for (window, level) in raisedWindows { window.level = level }
-        raisedWindows.removeAll()
+        raisedWindows.lower()
     }
 
     /// Anything of bradipo's that takes the keyboard while the screen is covered, such as Settings or an alert, comes
     /// above the cover, as it would be typed into unseen. A window that was already open as the cover came up is
-    /// covered like any other app's, until it's asked for again.
+    /// covered like any other app's, until it's asked for again. It's raised on the run loop's next turn, as
+    /// `runModal()` sets its window's level after giving it the keyboard.
     @objc private func windowBecameKey(_ notification: Notification) {
         guard !covers.isEmpty, !isDismissingBanners, let window = notification.object as? NSWindow,
               !(window is ReminderPanel) else { return }
-        raise(window)
+        perform(#selector(raise), with: window, afterDelay: 0, inModes: [.default, .modalPanel])
     }
 
-    private func raise(_ window: NSWindow) {
+    @objc private func raise(_ window: NSWindow) {
+        guard !covers.isEmpty else { return }
         // A sheet shows over its window. The Colors panel, which the accent color's well opens, doesn't take the
         // keyboard as it opens, so it's raised ahead of that.
         for window in [window.sheetParent, window, window is SettingsWindow ? NSColorPanel.shared : nil] {
-            guard let window, !raisedWindows.contains(where: { $0.window === window }) else { continue }
-            raisedWindows.append((window, window.level))
-            window.level = .aboveBreakCover(window.level)
+            if let window { raisedWindows.raise(window) }
         }
     }
 
-    /// An app that comes to the front while the screen is covered, as with Command-Tab, takes the keyboard. bradipo and
-    /// other accessory apps don't count: their windows can be above the cover.
+    /// An app that comes to the front while the screen is covered, as with Command-Tab, takes the keyboard. So does a
+    /// menu bar app that opens a window.
     @objc private func appActivated(_ notification: Notification) {
         let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
-        if app?.activationPolicy == .regular { takeKeyboardSoon() }
+        if app != .current { takeKeyboardSoon() }
     }
 
     /// Has a banner take the keyboard while the screen is covered, once the break has faded in and an app being
-    /// activated has settled, as its window would otherwise take the keyboard right back. It waits for an open menu to
-    /// close. Does nothing while the screen isn't covered.
-    func takeKeyboardSoon() {
+    /// activated has had `settling` to finish, as its window would otherwise take the keyboard right back. It waits for
+    /// an open menu to close. Does nothing while the screen isn't covered.
+    func takeKeyboardSoon(settling: TimeInterval = 0.1) {
         NSObject.cancelPreviousPerformRequests(withTarget: self, selector: #selector(takeKeyboard), object: nil)
         guard !covers.isEmpty else { return }
-        perform(#selector(takeKeyboard), with: nil, afterDelay: max(0.1, keyboardDue - BreakTimer.now),
+        perform(#selector(takeKeyboard), with: nil, afterDelay: max(settling, keyboardDue - BreakTimer.now),
                 inModes: [.default, .modalPanel])
     }
 
     /// Gives the keyboard to the banner on the active display, so that nobody types into an app they can't see, Esc
     /// stops the break, and VoiceOver finds the banner. The app in front stays in front, and macOS gives it the
-    /// keyboard back as the banner goes. A window of bradipo's above the cover keeps the keyboard.
+    /// keyboard back as the banner goes. A window above the cover keeps the keyboard: one of bradipo's, or one of the
+    /// app in front, such as a launcher, a password prompt or a game that covers even the menu bar.
     @objc private func takeKeyboard() {
-        guard !covers.isEmpty, !raisedWindows.contains(where: { $0.window.isKeyWindow }) else { return }
+        guard !covers.isEmpty else { return }
+        if let window = NSApp.keyWindow, !(window is ReminderPanel), window.level > .breakCover { return }
+        if let app = NSWorkspace.shared.frontmostApplication, app != .current,
+           ActivityMonitor.hasWindowAboveBreakCover(app.processIdentifier) { return }
         (banners.first { $0.screen == NSScreen.main } ?? banners.first)?.makeKey()
     }
 
@@ -466,7 +469,7 @@ final class BreakOverlay: NSObject {
         } else {
             refreshBannerCursor()
         }
-        takeKeyboardSoon()
+        takeKeyboardSoon(settling: 0)
     }
 
     /// What a banner's button asks of the break or the preview it shows.
@@ -684,6 +687,25 @@ extension NSWindow.Level {
     /// alerts above Settings, and stay below the menu bar.
     static func aboveBreakCover(_ level: Self) -> Self {
         Self(min(breakCover.rawValue + 1 + level.rawValue, mainMenu.rawValue - 1))
+    }
+}
+
+/// bradipo's own windows brought above a break that covers the screen, with the level that each goes back to.
+@MainActor
+struct RaisedWindows {
+    private var levels: [(window: NSWindow, level: NSWindow.Level)] = []
+
+    /// The window's level says whether it's above the cover, not whether it was raised before: `runModal()` can set it
+    /// back. A sheet has the level of its window, and AppKit keeps it so, which leaves nothing to put back.
+    mutating func raise(_ window: NSWindow) {
+        guard window.level <= .breakCover else { return }
+        if !levels.contains(where: { $0.window === window }) { levels.append((window, window.level)) }
+        window.level = .aboveBreakCover(window.level)
+    }
+
+    mutating func lower() {
+        for (window, level) in levels { window.level = level }
+        levels.removeAll()
     }
 }
 
