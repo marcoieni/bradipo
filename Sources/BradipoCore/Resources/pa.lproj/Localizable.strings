@@ -38,6 +38,7 @@
 "Stop Short Break" = "ਛੋਟਾ ਬ੍ਰੇਕ ਖਤਮ ਕਰੋ";
 "Stop Long Break" = "ਲੰਮਾ ਬ੍ਰੇਕ ਖਤਮ ਕਰੋ";
 "Long break next" = "ਅਗਲਾ ਬ੍ਰੇਕ ਲੰਮਾ ਹੋਵੇਗਾ";
+"Strict breaks can't be stopped" = "ਸਖਤ ਬ੍ਰੇਕ ਖਤਮ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ";
 "Snooze Short Break" = "ਛੋਟਾ ਬ੍ਰੇਕ ਸਨੂਜ਼ ਕਰੋ";
 "Snooze Long Break" = "ਲੰਮਾ ਬ੍ਰੇਕ ਸਨੂਜ਼ ਕਰੋ";
 "Restart Timer" = "ਟਾਈਮਰ ਨਵੇਂ ਸਿਰੇ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ";
@@ -137,6 +138,8 @@
 "Short breaks before a long break" = "ਲੰਮੇ ਬ੍ਰੇਕ ਤੋਂ ਪਹਿਲਾਂ ਛੋਟੇ ਬ੍ਰੇਕਾਂ ਦੀ ਗਿਣਤੀ";
 "Warn before a break" = "ਬ੍ਰੇਕ ਤੋਂ ਪਹਿਲਾਂ ਚਿਤਾਵਨੀ ਦਿਓ";
 "Shows a small notice on every display. Your clicks go through it." = "ਹਰ ਡਿਸਪਲੇ ’ਤੇ ਇੱਕ ਛੋਟੀ ਸੂਚਨਾ ਦਿਖਾਉਂਦਾ ਹੈ। ਤੁਹਾਡੇ ਕਲਿੱਕ ਇਸਦੇ ਆਰ-ਪਾਰ ਚਲੇ ਜਾਂਦੇ ਹਨ।";
+"Strict breaks" = "ਸਖਤ ਬ੍ਰੇਕ";
+"You can't stop, snooze or shorten a break once it starts." = "ਬ੍ਰੇਕ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਤੁਸੀਂ ਇਸਨੂੰ ਖਤਮ, ਸਨੂਜ਼ ਜਾਂ ਛੋਟਾ ਨਹੀਂ ਕਰ ਸਕਦੇ।";
 "Snooze length" = "ਸਨੂਜ਼ ਦੀ ਮਿਆਦ";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "ਸਨੂਜ਼ ਕੀਤਾ ਬ੍ਰੇਕ ਲੰਮੇ ਬ੍ਰੇਕ ਤੋਂ ਪਹਿਲਾਂ ਦੀ ਗਿਣਤੀ ਵਿੱਚ ਨਹੀਂ ਜੁੜਦਾ। ਇੰਨੇ ਸਮੇਂ ਬਾਅਦ ਉਸੇ ਕਿਸਮ ਦਾ ਬ੍ਰੇਕ ਵਾਪਸ ਆਉਂਦਾ ਹੈ।";
 "The work interval is shorter, so a snooze lasts at most %@." = "ਕੰਮ ਦਾ ਅੰਤਰਾਲ ਇਸ ਤੋਂ ਛੋਟਾ ਹੈ, ਇਸ ਲਈ ਸਨੂਜ਼ ਵੱਧ ਤੋਂ ਵੱਧ %@ ਚੱਲਦਾ ਹੈ।";
@@ -209,6 +212,7 @@
 /* More about a setting, which the button after its title shows */
 
 "If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "ਜੇ ਅਗਲਾ ਬ੍ਰੇਕ ਲੰਮਾ ਹੈ ਅਤੇ ਤੁਸੀਂ ਘੱਟੋ-ਘੱਟ ਇੰਨੀ ਦੇਰ Mac ਤੋਂ ਦੂਰ ਰਹਿੰਦੇ ਹੋ, ਤਾਂ ਦੂਰ ਰਹਿਣ ਦਾ ਸਮਾਂ ਲੰਮਾ ਬ੍ਰੇਕ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਨਵਾਂ ਚੱਕਰ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ। ਤੁਹਾਨੂੰ ਉਦੋਂ ਦੂਰ ਮੰਨਿਆ ਜਾਂਦਾ ਹੈ ਜਦੋਂ ਸਕ੍ਰੀਨ ਲਾਕ ਹੋਵੇ, ਸਕ੍ਰੀਨ ਸੇਵਰ ਚਾਲੂ ਹੋਵੇ, Mac ਜਾਂ ਇਸਦਾ ਡਿਸਪਲੇ ਸਲੀਪ ਵਿੱਚ ਹੋਵੇ, ਜਾਂ Mac ਕਿਸੇ ਹੋਰ ਵਰਤੋਂਕਾਰ ’ਤੇ ਬਦਲਿਆ ਹੋਵੇ।";
+"In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "ਐਮਰਜੈਂਸੀ ਵਿੱਚ ਸਕ੍ਰੀਨ ਲਾਕ ਕਰੋ: ਤੁਹਾਡੇ ਦੂਰ ਰਹਿਣ ਨਾਲ ਬ੍ਰੇਕ ਹਮੇਸ਼ਾਂ ਖਤਮ ਹੋ ਜਾਂਦਾ ਹੈ। ਤੁਹਾਡੇ ਖੁਦ ਸ਼ੁਰੂ ਕੀਤੇ ਬ੍ਰੇਕ ਵੀ ਸਖਤ ਹੁੰਦੇ ਹਨ। ਜੇ ਤੁਸੀਂ ਇਸਨੂੰ ਬ੍ਰੇਕ ਦੌਰਾਨ ਬਦਲਦੇ ਹੋ, ਤਾਂ ਇਹ ਅਗਲੇ ਬ੍ਰੇਕ ਤੋਂ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "ਫ਼ਾਈਲ ਚਲਾਉਣਯੋਗ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ, ਅਤੇ ਸਕ੍ਰਿਪਟ ਅਜਿਹੀ ਲਾਈਨ ਨਾਲ ਸ਼ੁਰੂ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ ਜੋ ਇਸਦੇ ਇੰਟਰਪ੍ਰੈਟਰ ਦਾ ਨਾਮ ਦੱਸੇ, ਜਿਵੇਂ ਕਿ `#!/bin/sh`। ਇਸਨੂੰ ਦੋ ਇਨਵਾਇਰਨਮੈਂਟ ਵੇਰੀਏਬਲ ਮਿਲਦੇ ਹਨ: `BRADIPO_EVENT` ਦਾ ਮੁੱਲ `break-start` ਜਾਂ `break-end` ਹੁੰਦਾ ਹੈ, ਅਤੇ `BRADIPO_BREAK` ਦਾ ਮੁੱਲ `short` ਜਾਂ `long`।";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "ਸ਼ਾਰਟਕੱਟ ਨੂੰ ਇਨਪੁੱਟ ਵਜੋਂ ਇੱਕ ਡਿਕਸ਼ਨਰੀ ਮਿਲਦੀ ਹੈ: `event` ਦਾ ਮੁੱਲ `break-start` ਜਾਂ `break-end` ਹੁੰਦਾ ਹੈ, ਅਤੇ `break` ਦਾ ਮੁੱਲ `short` ਜਾਂ `long`।";
 "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "ਜੇ ਰਿਆਇਤੀ ਸਮੇਂ ਦੌਰਾਨ ਕੋਈ ਮੀਟਿੰਗ ਬ੍ਰੇਕ ਨੂੰ ਦੁਬਾਰਾ ਟਾਲ ਦਿੰਦੀ ਹੈ, ਤਾਂ ਮੀਟਿੰਗ ਖਤਮ ਹੋਣ ’ਤੇ ਰਿਆਇਤੀ ਸਮਾਂ ਨਵੇਂ ਸਿਰੇ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ। ਜੇ ਬ੍ਰੇਕ ਨੂੰ ਆਖਰੀ ਵਾਰ ਸਾਹਮਣੇ ਵਾਲੀ ਐਪ ਨੇ ਟਾਲਿਆ ਹੋਵੇ, ਤਾਂ ਇਸਦੀ ਬਜਾਏ ਐਪ ਤੋਂ ਬਾਅਦ ਵਾਲਾ ਰਿਆਇਤੀ ਸਮਾਂ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।";
@@ -290,6 +294,8 @@
 "Long break frequency" = "ਲੰਮੇ ਬ੍ਰੇਕਾਂ ਦੀ ਬਾਰੰਬਾਰਤਾ";
 "Advance warning" = "ਅਗਾਊਂ ਚਿਤਾਵਨੀ";
 "Notification" = "ਸੂਚਨਾ";
+"Strict mode" = "ਸਖਤ ਮੋਡ";
+"Skip" = "ਛੱਡੋ";
 "Postpone" = "ਮੁਲਤਵੀ ਕਰੋ";
 "Delay" = "ਦੇਰੀ";
 "Later" = "ਬਾਅਦ ਵਿੱਚ";
