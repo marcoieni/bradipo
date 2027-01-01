@@ -1,0 +1,373 @@
+/* The menu of the countdown in the menu bar */
+
+"Until short break" = "ਛੋਟੇ ਬ੍ਰੇਕ ਤੱਕ";
+"Until long break" = "ਲੰਮੇ ਬ੍ਰੇਕ ਤੱਕ";
+"Short break" = "ਛੋਟਾ ਬ੍ਰੇਕ";
+"Long break" = "ਲੰਮਾ ਬ੍ਰੇਕ";
+"Short break snoozed" = "ਛੋਟਾ ਬ੍ਰੇਕ ਸਨੂਜ਼ ਕੀਤਾ ਗਿਆ";
+"Long break snoozed" = "ਲੰਮਾ ਬ੍ਰੇਕ ਸਨੂਜ਼ ਕੀਤਾ ਗਿਆ";
+"Short break due · %@" = "ਛੋਟੇ ਬ੍ਰੇਕ ਦਾ ਸਮਾਂ ਹੋ ਗਿਆ · %@";
+"Long break due · %@" = "ਲੰਮੇ ਬ੍ਰੇਕ ਦਾ ਸਮਾਂ ਹੋ ਗਿਆ · %@";
+"Paused · Mac is away" = "ਰੁਕਿਆ ਹੋਇਆ ਹੈ · Mac ਵਰਤੋਂ ਵਿੱਚ ਨਹੀਂ ਹੈ";
+"Camera in use" = "ਕੈਮਰਾ ਵਰਤੋਂ ਵਿੱਚ ਹੈ";
+"Mic in use" = "ਮਾਈਕ ਵਰਤੋਂ ਵਿੱਚ ਹੈ";
+"%@ is using the mic" = "%@ ਵੱਲੋਂ ਮਾਈਕ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ";
+"%@ is in front" = "%@ ਸਾਹਮਣੇ ਹੈ";
+"%@ is in full screen" = "%@ ਪੂਰੀ ਸਕ੍ਰੀਨ ’ਤੇ ਹੈ";
+"Outside working hours" = "ਕੰਮ ਦੇ ਸਮੇਂ ਤੋਂ ਬਾਹਰ";
+"Outside working hours · Back at %@" = "ਕੰਮ ਦੇ ਸਮੇਂ ਤੋਂ ਬਾਹਰ · %@ ਵਜੇ ਵਾਪਸੀ";
+"Outside working hours · Back tomorrow at %@" = "ਕੰਮ ਦੇ ਸਮੇਂ ਤੋਂ ਬਾਹਰ · ਭਲਕੇ %@ ਵਜੇ ਵਾਪਸੀ";
+"Outside working hours · Back %@ at %@" = "ਕੰਮ ਦੇ ਸਮੇਂ ਤੋਂ ਬਾਹਰ · %@ ਨੂੰ %@ ਵਜੇ ਵਾਪਸੀ";
+"Outside working hours · Back %@ at %@ (date)" = "ਕੰਮ ਦੇ ਸਮੇਂ ਤੋਂ ਬਾਹਰ · %@ ਨੂੰ %@ ਵਜੇ ਵਾਪਸੀ";
+"Reminders paused" = "ਰਿਮਾਈਂਡਰ ਰੋਕੇ ਹੋਏ ਹਨ";
+"Reminders paused until %@" = "ਰਿਮਾਈਂਡਰ %@ ਵਜੇ ਤੱਕ ਰੋਕੇ ਹੋਏ ਹਨ";
+"Reminders paused until tomorrow at %@" = "ਰਿਮਾਈਂਡਰ ਭਲਕੇ %@ ਵਜੇ ਤੱਕ ਰੋਕੇ ਹੋਏ ਹਨ";
+"Reminders paused until %@ at %@" = "ਰਿਮਾਈਂਡਰ %@, %@ ਵਜੇ ਤੱਕ ਰੋਕੇ ਹੋਏ ਹਨ";
+"Reminders paused until %@ at %@ (date)" = "ਰਿਮਾਈਂਡਰ %@, %@ ਵਜੇ ਤੱਕ ਰੋਕੇ ਹੋਏ ਹਨ";
+"Resume Reminders" = "ਰਿਮਾਈਂਡਰ ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ";
+"Pause Reminders" = "ਰਿਮਾਈਂਡਰ ਰੋਕੋ";
+"Pause duration" = "ਰਿਮਾਈਂਡਰ ਰੋਕਣ ਦੀ ਮਿਆਦ";
+"For 30 Minutes" = "30 ਮਿੰਟਾਂ ਲਈ";
+"For 1 Hour" = "1 ਘੰਟੇ ਲਈ";
+"For 2 Hours" = "2 ਘੰਟਿਆਂ ਲਈ";
+"For 4 Hours" = "4 ਘੰਟਿਆਂ ਲਈ";
+"Until…" = "ਇਸ ਸਮੇਂ ਤੱਕ…";
+"Take a Short Break" = "ਛੋਟਾ ਬ੍ਰੇਕ ਲਓ";
+"Take a Long Break" = "ਲੰਮਾ ਬ੍ਰੇਕ ਲਓ";
+"Take a Long Break Early" = "ਸਮੇਂ ਤੋਂ ਪਹਿਲਾਂ ਲੰਮਾ ਬ੍ਰੇਕ ਲਓ";
+"Stop Short Break" = "ਛੋਟਾ ਬ੍ਰੇਕ ਖਤਮ ਕਰੋ";
+"Stop Long Break" = "ਲੰਮਾ ਬ੍ਰੇਕ ਖਤਮ ਕਰੋ";
+"Long break next" = "ਅਗਲਾ ਬ੍ਰੇਕ ਲੰਮਾ ਹੋਵੇਗਾ";
+"Snooze Short Break" = "ਛੋਟਾ ਬ੍ਰੇਕ ਸਨੂਜ਼ ਕਰੋ";
+"Snooze Long Break" = "ਲੰਮਾ ਬ੍ਰੇਕ ਸਨੂਜ਼ ਕਰੋ";
+"Restart Timer" = "ਟਾਈਮਰ ਨਵੇਂ ਸਿਰੇ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ";
+"Add a minute" = "ਇੱਕ ਮਿੰਟ ਜੋੜੋ";
+"Remove a minute" = "ਇੱਕ ਮਿੰਟ ਘਟਾਓ";
+"Settings…" = "ਸੈਟਿੰਗਾਂ…";
+"Quit bradipo" = "bradipo ਬੰਦ ਕਰੋ";
+"Starting…" = "ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ…";
+"%@ remaining" = "%@ ਬਾਕੀ";
+"Pause reminders until" = "ਇਸ ਸਮੇਂ ਤੱਕ ਰਿਮਾਈਂਡਰ ਰੋਕੋ";
+"Pause" = "ਰੋਕੋ";
+"Cancel" = "ਰੱਦ ਕਰੋ";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@। %@";
+"Short break over" = "ਛੋਟਾ ਬ੍ਰੇਕ ਖਤਮ ਹੋ ਗਿਆ";
+"Long break over" = "ਲੰਮਾ ਬ੍ਰੇਕ ਖਤਮ ਹੋ ਗਿਆ";
+
+/* The banner during a break */
+
+"Break reminder" = "ਬ੍ਰੇਕ ਦਾ ਰਿਮਾਈਂਡਰ";
+"Drag an edge or corner to resize. Drag the center to move." = "ਆਕਾਰ ਬਦਲਣ ਲਈ ਕਿਨਾਰੇ ਜਾਂ ਕੋਨੇ ਨੂੰ ਘਸੀਟੋ। ਥਾਂ ਬਦਲਣ ਲਈ ਵਿਚਕਾਰੋਂ ਘਸੀਟੋ।";
+"Snooze %@" = "%@ ਲਈ ਸਨੂਜ਼ ਕਰੋ";
+"Snooze" = "ਸਨੂਜ਼ ਕਰੋ";
+"Stop" = "ਖਤਮ ਕਰੋ";
+"Snooze for another length" = "ਕਿਸੇ ਹੋਰ ਮਿਆਦ ਲਈ ਸਨੂਜ਼ ਕਰੋ";
+"Snooze for" = "ਇੰਨੇ ਸਮੇਂ ਲਈ ਸਨੂਜ਼ ਕਰੋ";
+"End short break" = "ਛੋਟਾ ਬ੍ਰੇਕ ਖਤਮ ਕਰੋ";
+"End long break" = "ਲੰਮਾ ਬ੍ਰੇਕ ਖਤਮ ਕਰੋ";
+"Snooze for %@" = "%@ ਲਈ ਸਨੂਜ਼ ਕਰੋ";
+"Snooze until working hours" = "ਕੰਮ ਦਾ ਸਮਾਂ ਸ਼ੁਰੂ ਹੋਣ ਤੱਕ ਸਨੂਜ਼ ਕਰੋ";
+
+/* Lengths */
+
+"%@ sec" = "%@ ਸਕਿੰਟ";
+"%@ min" = "%@ ਮਿੰਟ";
+"%@ min %@ sec" = "%@ ਮਿੰਟ %@ ਸਕਿੰਟ";
+"min" = "ਮਿੰਟ";
+"sec" = "ਸਕਿੰਟ";
+"Enter a length from 0:01 to 99:59." = "0:01 ਤੋਂ 99:59 ਤੱਕ ਦੀ ਮਿਆਦ ਦਾਖਲ ਕਰੋ।";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "ਕਮਰੇ ਵਿੱਚ ਥੋੜ੍ਹਾ ਟਹਿਲੋ";
+"Look into the distance and blink slowly" = "ਦੂਰ ਦੇਖੋ ਅਤੇ ਹੌਲੀ-ਹੌਲੀ ਅੱਖਾਂ ਝਪਕੋ";
+"March in place at a comfortable pace" = "ਆਪਣੀ ਥਾਂ ’ਤੇ ਆਰਾਮਦਾਇਕ ਰਫ਼ਤਾਰ ਨਾਲ ਕਦਮਤਾਲ ਕਰੋ";
+"Lift one knee at a time while seated" = "ਬੈਠੇ-ਬੈਠੇ ਵਾਰੀ-ਵਾਰੀ ਗੋਡੇ ਚੁੱਕੋ";
+"Take an easy walk away from your desk" = "ਆਪਣੇ ਡੈਸਕ ਤੋਂ ਉੱਠੋ ਅਤੇ ਆਰਾਮ ਨਾਲ ਟਹਿਲੋ";
+"Walk down the hall and back" = "ਗਲਿਆਰੇ ਦੇ ਅੰਤ ਤੱਕ ਜਾ ਕੇ ਵਾਪਸ ਆਓ";
+"Head outside for a short walk" = "ਬਾਹਰ ਜਾ ਕੇ ਥੋੜ੍ਹੀ ਸੈਰ ਕਰੋ";
+"Move your arms and legs to a favorite song" = "ਆਪਣੇ ਮਨਪਸੰਦ ਗੀਤ ’ਤੇ ਹੱਥ-ਪੈਰ ਹਿਲਾਓ";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "ਸੈਟਿੰਗਾਂ";
+"Search" = "ਖੋਜੋ";
+"No Results for “%@”" = "“%@” ਲਈ ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ";
+"Check the spelling or try a new search." = "ਸ਼ਬਦ-ਜੋੜ ਜਾਂਚੋ ਜਾਂ ਨਵੀਂ ਖੋਜ ਕਰੋ।";
+"Rhythm" = "ਲੈਅ";
+"Working Hours" = "ਕੰਮ ਦਾ ਸਮਾਂ";
+"Break Screen" = "ਬ੍ਰੇਕ ਸਕ੍ਰੀਨ";
+"Sounds" = "ਧੁਨੀਆਂ";
+"Automation" = "ਆਟੋਮੇਸ਼ਨ";
+"Meetings" = "ਮੀਟਿੰਗਾਂ";
+"Apps" = "ਐਪਾਂ";
+"History" = "ਇਤਿਹਾਸ";
+"General" = "ਆਮ";
+
+/* The settings, and the line under some of them */
+
+"The cycle takes %@, then repeats." = "ਇਹ ਚੱਕਰ %@ ਚੱਲਦਾ ਹੈ, ਫਿਰ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ।";
+"Work interval" = "ਕੰਮ ਦਾ ਅੰਤਰਾਲ";
+"Short break length" = "ਛੋਟੇ ਬ੍ਰੇਕ ਦੀ ਮਿਆਦ";
+"Long breaks" = "ਲੰਮੇ ਬ੍ਰੇਕ";
+"Turn off to take only short breaks." = "ਸਿਰਫ਼ ਛੋਟੇ ਬ੍ਰੇਕ ਲੈਣ ਲਈ ਇਸਨੂੰ ਬੰਦ ਕਰੋ।";
+"Long break length" = "ਲੰਮੇ ਬ੍ਰੇਕ ਦੀ ਮਿਆਦ";
+"Short breaks before a long break" = "ਲੰਮੇ ਬ੍ਰੇਕ ਤੋਂ ਪਹਿਲਾਂ ਛੋਟੇ ਬ੍ਰੇਕਾਂ ਦੀ ਗਿਣਤੀ";
+"Snooze length" = "ਸਨੂਜ਼ ਦੀ ਮਿਆਦ";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "ਸਨੂਜ਼ ਕੀਤਾ ਬ੍ਰੇਕ ਲੰਮੇ ਬ੍ਰੇਕ ਤੋਂ ਪਹਿਲਾਂ ਦੀ ਗਿਣਤੀ ਵਿੱਚ ਨਹੀਂ ਜੁੜਦਾ। ਇੰਨੇ ਸਮੇਂ ਬਾਅਦ ਉਸੇ ਕਿਸਮ ਦਾ ਬ੍ਰੇਕ ਵਾਪਸ ਆਉਂਦਾ ਹੈ।";
+"The work interval is shorter, so a snooze lasts at most %@." = "ਕੰਮ ਦਾ ਅੰਤਰਾਲ ਇਸ ਤੋਂ ਛੋਟਾ ਹੈ, ਇਸ ਲਈ ਸਨੂਜ਼ ਵੱਧ ਤੋਂ ਵੱਧ %@ ਚੱਲਦਾ ਹੈ।";
+"Remind only during working hours" = "ਸਿਰਫ਼ ਕੰਮ ਦੇ ਸਮੇਂ ਦੌਰਾਨ ਯਾਦ ਕਰਵਾਓ";
+"Outside them, no break comes due, and the countdown waits at its full length." = "ਇਸ ਤੋਂ ਬਾਹਰ ਕਿਸੇ ਬ੍ਰੇਕ ਦਾ ਸਮਾਂ ਨਹੀਂ ਆਉਂਦਾ ਅਤੇ ਕਾਊਂਟਡਾਊਨ ਆਪਣੀ ਪੂਰੀ ਮਿਆਦ ’ਤੇ ਰੁਕਿਆ ਰਹਿੰਦਾ ਹੈ।";
+"Days and hours" = "ਦਿਨ ਅਤੇ ਘੰਟੇ";
+"Preview a break" = "ਬ੍ਰੇਕ ਦੀ ਪੂਰਵ-ਝਲਕ";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "ਛੋਟੇ ਬ੍ਰੇਕ ਵਾਂਗ ਕਿਨਾਰਿਆਂ ਦੀ ਚਮਕ ਅਤੇ ਬੈਨਰ ਦਿਖਾਉਂਦੀ ਹੈ। ਇਸਨੂੰ ਬ੍ਰੇਕ ਨਹੀਂ ਗਿਣਿਆ ਜਾਂਦਾ।";
+"Show the break banner" = "ਬ੍ਰੇਕ ਦਾ ਬੈਨਰ ਦਿਖਾਓ";
+"Without it, a break shows only the border glow." = "ਇਸ ਤੋਂ ਬਿਨਾਂ, ਬ੍ਰੇਕ ਦੌਰਾਨ ਸਿਰਫ਼ ਕਿਨਾਰਿਆਂ ਦੀ ਚਮਕ ਦਿਸਦੀ ਹੈ।";
+"The border glow is at 0%, so without the banner a break shows nothing." = "ਕਿਨਾਰਿਆਂ ਦੀ ਚਮਕ 0% ’ਤੇ ਹੈ, ਇਸ ਲਈ ਬੈਨਰ ਤੋਂ ਬਿਨਾਂ ਬ੍ਰੇਕ ਦੌਰਾਨ ਕੁਝ ਨਹੀਂ ਦਿਸਦਾ।";
+"Banner size and position" = "ਬੈਨਰ ਦਾ ਆਕਾਰ ਅਤੇ ਥਾਂ";
+"Drag the banner during a break or a preview to move or resize it." = "ਬੈਨਰ ਦੀ ਥਾਂ ਜਾਂ ਆਕਾਰ ਬਦਲਣ ਲਈ ਬ੍ਰੇਕ ਜਾਂ ਪੂਰਵ-ਝਲਕ ਦੌਰਾਨ ਇਸਨੂੰ ਘਸੀਟੋ।";
+"Short break phrases" = "ਛੋਟੇ ਬ੍ਰੇਕਾਂ ਦੇ ਸੁਨੇਹੇ";
+"One per line. Each short break shows one of them at random in the banner." = "ਹਰ ਲਾਈਨ ਵਿੱਚ ਇੱਕ। ਹਰ ਛੋਟੇ ਬ੍ਰੇਕ ਵਿੱਚ ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੋਈ ਇੱਕ ਸੁਨੇਹਾ ਬੈਨਰ ’ਤੇ ਦਿਸਦਾ ਹੈ।";
+"Long break phrases" = "ਲੰਮੇ ਬ੍ਰੇਕਾਂ ਦੇ ਸੁਨੇਹੇ";
+"One per line. Each long break shows one of them at random in the banner." = "ਹਰ ਲਾਈਨ ਵਿੱਚ ਇੱਕ। ਹਰ ਲੰਮੇ ਬ੍ਰੇਕ ਵਿੱਚ ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੋਈ ਇੱਕ ਸੁਨੇਹਾ ਬੈਨਰ ’ਤੇ ਦਿਸਦਾ ਹੈ।";
+"Turn on %@ in %@ to edit them." = "ਇਹਨਾਂ ਨੂੰ ਸੋਧਣ ਲਈ “%2$@” ਵਿੱਚ “%1$@” ਚਾਲੂ ਕਰੋ।";
+"Accent color" = "ਐਕਸੈਂਟ ਰੰਗ";
+"Colors the border glow and the banner." = "ਕਿਨਾਰਿਆਂ ਦੀ ਚਮਕ ਅਤੇ ਬੈਨਰ ਦਾ ਰੰਗ ਤੈਅ ਕਰਦਾ ਹੈ।";
+"Border glow intensity" = "ਕਿਨਾਰਿਆਂ ਦੀ ਚਮਕ ਦੀ ਤੀਬਰਤਾ";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "ਤੀਬਰਤਾ ਬਦਲਣ ਵੇਲੇ ਚਮਕ ਹਰ ਡਿਸਪਲੇ ’ਤੇ ਦਿਸਦੀ ਹੈ। 0% ’ਤੇ ਚਮਕ ਗਾਇਬ ਹੋ ਜਾਂਦੀ ਹੈ।";
+"Show breaks in screen sharing" = "ਸਕ੍ਰੀਨ ਸਾਂਝੀ ਕਰਨ ਵੇਲੇ ਬ੍ਰੇਕ ਦਿਖਾਓ";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "ਰਿਕਾਰਡਿੰਗਾਂ ਅਤੇ ਸਕ੍ਰੀਨਸ਼ਾਟਾਂ ਵਿੱਚ ਵੀ। ਕੁਝ ਕੈਪਚਰ ਐਪਾਂ ਫਿਰ ਵੀ ਬ੍ਰੇਕ ਦਿਖਾ ਸਕਦੀਆਂ ਹਨ।";
+"Play a sound when a break starts" = "ਬ੍ਰੇਕ ਸ਼ੁਰੂ ਹੋਣ ’ਤੇ ਧੁਨੀ ਚਲਾਓ";
+"Not when you start the break yourself." = "ਜਦੋਂ ਤੁਸੀਂ ਖੁਦ ਬ੍ਰੇਕ ਸ਼ੁਰੂ ਕਰਦੇ ਹੋ, ਉਦੋਂ ਨਹੀਂ।";
+"Play a sound when a break ends" = "ਬ੍ਰੇਕ ਖਤਮ ਹੋਣ ’ਤੇ ਧੁਨੀ ਚਲਾਓ";
+"Only after a break that runs its full length." = "ਸਿਰਫ਼ ਉਸ ਬ੍ਰੇਕ ਤੋਂ ਬਾਅਦ ਜੋ ਪੂਰੀ ਮਿਆਦ ਤੱਕ ਚੱਲੇ।";
+"Run a script when a break starts" = "ਬ੍ਰੇਕ ਸ਼ੁਰੂ ਹੋਣ ’ਤੇ ਸਕ੍ਰਿਪਟ ਚਲਾਓ";
+"Run a script when a break ends" = "ਬ੍ਰੇਕ ਖਤਮ ਹੋਣ ’ਤੇ ਸਕ੍ਰਿਪਟ ਚਲਾਓ";
+"Run a shortcut when a break starts" = "ਬ੍ਰੇਕ ਸ਼ੁਰੂ ਹੋਣ ’ਤੇ ਸ਼ਾਰਟਕੱਟ ਚਲਾਓ";
+"Run a shortcut when a break ends" = "ਬ੍ਰੇਕ ਖਤਮ ਹੋਣ ’ਤੇ ਸ਼ਾਰਟਕੱਟ ਚਲਾਓ";
+"Also when you start the break yourself." = "ਉਦੋਂ ਵੀ ਜਦੋਂ ਤੁਸੀਂ ਖੁਦ ਬ੍ਰੇਕ ਸ਼ੁਰੂ ਕਰਦੇ ਹੋ।";
+"Also when you stop or snooze the break, or time away ends it." = "ਉਦੋਂ ਵੀ ਜਦੋਂ ਤੁਸੀਂ ਬ੍ਰੇਕ ਖਤਮ ਜਾਂ ਸਨੂਜ਼ ਕਰਦੇ ਹੋ, ਜਾਂ ਇਹ ਤੁਹਾਡੇ ਦੂਰ ਰਹਿਣ ਕਰਕੇ ਖਤਮ ਹੁੰਦਾ ਹੈ।";
+"Defer breaks during meetings" = "ਮੀਟਿੰਗਾਂ ਦੌਰਾਨ ਬ੍ਰੇਕ ਟਾਲੋ";
+"A break that comes due waits while another app uses the microphone." = "ਬ੍ਰੇਕ ਦਾ ਸਮਾਂ ਹੋਣ ’ਤੇ, ਜਦੋਂ ਤੱਕ ਕੋਈ ਹੋਰ ਐਪ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਵਰਤਦੀ ਹੈ, ਬ੍ਰੇਕ ਉਡੀਕ ਕਰਦਾ ਹੈ।";
+"Camera holds breaks" = "ਕੈਮਰਾ ਵਰਤੋਂ ਵਿੱਚ ਹੋਣ ’ਤੇ ਬ੍ਰੇਕ ਟਾਲੋ";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "ਜੇ ਕੋਈ ਵਰਚੁਅਲ ਕੈਮਰਾ ਜਾਂ Desk View ਕੈਮਰੇ ਨੂੰ ਸਾਰਾ ਦਿਨ ਚਾਲੂ ਰੱਖਦਾ ਹੈ, ਤਾਂ ਇਸਨੂੰ ਬੰਦ ਕਰੋ।";
+"Grace period after a meeting" = "ਮੀਟਿੰਗ ਤੋਂ ਬਾਅਦ ਰਿਆਇਤੀ ਸਮਾਂ";
+"Once a meeting stops holding a break, the break waits before it starts." = "ਜਦੋਂ ਕੋਈ ਮੀਟਿੰਗ ਬ੍ਰੇਕ ਨੂੰ ਟਾਲਣਾ ਬੰਦ ਕਰਦੀ ਹੈ, ਤਾਂ ਬ੍ਰੇਕ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਇੰਨੀ ਦੇਰ ਉਡੀਕ ਕਰਦਾ ਹੈ।";
+"The work interval is shorter, so the grace period lasts at most %@." = "ਕੰਮ ਦਾ ਅੰਤਰਾਲ ਇਸ ਤੋਂ ਛੋਟਾ ਹੈ, ਇਸ ਲਈ ਰਿਆਇਤੀ ਸਮਾਂ ਵੱਧ ਤੋਂ ਵੱਧ %@ ਦਾ ਹੁੰਦਾ ਹੈ।";
+"Ignored apps" = "ਅਣਡਿੱਠ ਕੀਤੀਆਂ ਐਪਾਂ";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "ਅਣਡਿੱਠ ਕੀਤੀ ਐਪ ਬ੍ਰੇਕ ਟਾਲੇ ਬਿਨਾਂ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਵਰਤ ਸਕਦੀ ਹੈ। ਇਹ ਛੋਟ ਕੈਮਰੇ ’ਤੇ ਲਾਗੂ ਨਹੀਂ ਹੁੰਦੀ।";
+"Defer breaks in full screen" = "ਪੂਰੀ ਸਕ੍ਰੀਨ ਵਿੱਚ ਬ੍ਰੇਕ ਟਾਲੋ";
+"A break that comes due waits while the app in front fills a screen." = "ਬ੍ਰੇਕ ਦਾ ਸਮਾਂ ਹੋਣ ’ਤੇ, ਜਦੋਂ ਤੱਕ ਸਾਹਮਣੇ ਵਾਲੀ ਐਪ ਪੂਰੀ ਸਕ੍ਰੀਨ ’ਤੇ ਹੈ, ਬ੍ਰੇਕ ਉਡੀਕ ਕਰਦਾ ਹੈ।";
+"Grace period after an app" = "ਐਪ ਤੋਂ ਬਾਅਦ ਰਿਆਇਤੀ ਸਮਾਂ";
+"Once an app in front stops holding a break, the break waits before it starts." = "ਜਦੋਂ ਸਾਹਮਣੇ ਵਾਲੀ ਐਪ ਬ੍ਰੇਕ ਨੂੰ ਟਾਲਣਾ ਬੰਦ ਕਰਦੀ ਹੈ, ਤਾਂ ਬ੍ਰੇਕ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਇੰਨੀ ਦੇਰ ਉਡੀਕ ਕਰਦਾ ਹੈ।";
+"Apps that hold breaks" = "ਬ੍ਰੇਕ ਟਾਲਣ ਵਾਲੀਆਂ ਐਪਾਂ";
+"A break that comes due waits while one of them is in front." = "ਬ੍ਰੇਕ ਦਾ ਸਮਾਂ ਹੋਣ ’ਤੇ, ਜਦੋਂ ਤੱਕ ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੋਈ ਐਪ ਸਾਹਮਣੇ ਹੈ, ਬ੍ਰੇਕ ਉਡੀਕ ਕਰਦਾ ਹੈ।";
+"Keep a history of breaks" = "ਬ੍ਰੇਕਾਂ ਦਾ ਇਤਿਹਾਸ ਰੱਖੋ";
+"Kept only on this Mac." = "ਸਿਰਫ਼ ਇਸ Mac ’ਤੇ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ।";
+"The last 7 days" = "ਪਿਛਲੇ 7 ਦਿਨ";
+"Clear all history" = "ਸਾਰਾ ਇਤਿਹਾਸ ਮਿਟਾਓ";
+"Launch at login" = "ਲੌਗਇਨ ਕਰਨ ’ਤੇ ਖੋਲ੍ਹੋ";
+"Menu bar while working" = "ਕੰਮ ਦੌਰਾਨ ਮੀਨੂ ਬਾਰ";
+"Menu bar in the minute before a break" = "ਬ੍ਰੇਕ ਤੋਂ ਪਹਿਲਾਂ ਵਾਲੇ ਮਿੰਟ ਵਿੱਚ ਮੀਨੂ ਬਾਰ";
+"Menu bar during a break" = "ਬ੍ਰੇਕ ਦੌਰਾਨ ਮੀਨੂ ਬਾਰ";
+"Selecting the countdown in one row also selects it in the rows below." = "ਇੱਕ ਕਤਾਰ ਵਿੱਚ ਕਾਊਂਟਡਾਊਨ ਚੁਣਨ ਨਾਲ ਇਹ ਹੇਠਲੀਆਂ ਕਤਾਰਾਂ ਵਿੱਚ ਵੀ ਚੁਣਿਆ ਜਾਂਦਾ ਹੈ।";
+"Version" = "ਵਰਜਨ";
+"Updates" = "ਅੱਪਡੇਟ";
+"bradipo never checks on its own." = "bradipo ਕਦੇ ਵੀ ਆਪਣੇ-ਆਪ ਅੱਪਡੇਟਾਂ ਦੀ ਜਾਂਚ ਨਹੀਂ ਕਰਦਾ।";
+"Source code" = "ਸਰੋਤ ਕੋਡ";
+"Reset all settings" = "ਸਾਰੀਆਂ ਸੈਟਿੰਗਾਂ ਰੀਸੈੱਟ ਕਰੋ";
+"Restore Defaults" = "ਡਿਫਾਲਟ ਸੈਟਿੰਗਾਂ ਬਹਾਲ ਕਰੋ";
+"Restore all settings to their defaults?" = "ਕੀ ਸਾਰੀਆਂ ਸੈਟਿੰਗਾਂ ਨੂੰ ਡਿਫਾਲਟ ’ਤੇ ਬਹਾਲ ਕਰਨਾ ਹੈ?";
+"Your custom schedules, break phrases, and automation choices will be cleared." = "ਤੁਹਾਡੀਆਂ ਵਿਉਂਤੀਆਂ ਸਮਾਂ-ਸੂਚੀਆਂ, ਬ੍ਰੇਕ ਦੇ ਸੁਨੇਹੇ ਅਤੇ ਆਟੋਮੇਸ਼ਨ ਦੀਆਂ ਚੋਣਾਂ ਮਿਟਾ ਦਿੱਤੀਆਂ ਜਾਣਗੀਆਂ।";
+"The history will be turned on again." = "ਇਤਿਹਾਸ ਮੁੜ ਚਾਲੂ ਹੋ ਜਾਵੇਗਾ।";
+"Launch at login will be turned off." = "ਲੌਗਇਨ ਕਰਨ ’ਤੇ ਖੁੱਲ੍ਹਣਾ ਬੰਦ ਹੋ ਜਾਵੇਗਾ।";
+
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "ਜੇ ਅਗਲਾ ਬ੍ਰੇਕ ਲੰਮਾ ਹੈ ਅਤੇ ਤੁਸੀਂ ਘੱਟੋ-ਘੱਟ ਇੰਨੀ ਦੇਰ Mac ਤੋਂ ਦੂਰ ਰਹਿੰਦੇ ਹੋ, ਤਾਂ ਦੂਰ ਰਹਿਣ ਦਾ ਸਮਾਂ ਲੰਮਾ ਬ੍ਰੇਕ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਨਵਾਂ ਚੱਕਰ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ। ਤੁਹਾਨੂੰ ਉਦੋਂ ਦੂਰ ਮੰਨਿਆ ਜਾਂਦਾ ਹੈ ਜਦੋਂ ਸਕ੍ਰੀਨ ਲਾਕ ਹੋਵੇ, ਸਕ੍ਰੀਨ ਸੇਵਰ ਚਾਲੂ ਹੋਵੇ, Mac ਜਾਂ ਇਸਦਾ ਡਿਸਪਲੇ ਸਲੀਪ ਵਿੱਚ ਹੋਵੇ, ਜਾਂ Mac ਕਿਸੇ ਹੋਰ ਵਰਤੋਂਕਾਰ ’ਤੇ ਬਦਲਿਆ ਹੋਵੇ।";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "ਫ਼ਾਈਲ ਚਲਾਉਣਯੋਗ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ, ਅਤੇ ਸਕ੍ਰਿਪਟ ਅਜਿਹੀ ਲਾਈਨ ਨਾਲ ਸ਼ੁਰੂ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ ਜੋ ਇਸਦੇ ਇੰਟਰਪ੍ਰੈਟਰ ਦਾ ਨਾਮ ਦੱਸੇ, ਜਿਵੇਂ ਕਿ `#!/bin/sh`। ਇਸਨੂੰ ਦੋ ਇਨਵਾਇਰਨਮੈਂਟ ਵੇਰੀਏਬਲ ਮਿਲਦੇ ਹਨ: `BRADIPO_EVENT` ਦਾ ਮੁੱਲ `break-start` ਜਾਂ `break-end` ਹੁੰਦਾ ਹੈ, ਅਤੇ `BRADIPO_BREAK` ਦਾ ਮੁੱਲ `short` ਜਾਂ `long`।";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "ਸ਼ਾਰਟਕੱਟ ਨੂੰ ਇਨਪੁੱਟ ਵਜੋਂ ਇੱਕ ਡਿਕਸ਼ਨਰੀ ਮਿਲਦੀ ਹੈ: `event` ਦਾ ਮੁੱਲ `break-start` ਜਾਂ `break-end` ਹੁੰਦਾ ਹੈ, ਅਤੇ `break` ਦਾ ਮੁੱਲ `short` ਜਾਂ `long`।";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "ਜੇ ਰਿਆਇਤੀ ਸਮੇਂ ਦੌਰਾਨ ਕੋਈ ਮੀਟਿੰਗ ਬ੍ਰੇਕ ਨੂੰ ਦੁਬਾਰਾ ਟਾਲ ਦਿੰਦੀ ਹੈ, ਤਾਂ ਮੀਟਿੰਗ ਖਤਮ ਹੋਣ ’ਤੇ ਰਿਆਇਤੀ ਸਮਾਂ ਨਵੇਂ ਸਿਰੇ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ। ਜੇ ਬ੍ਰੇਕ ਨੂੰ ਆਖਰੀ ਵਾਰ ਸਾਹਮਣੇ ਵਾਲੀ ਐਪ ਨੇ ਟਾਲਿਆ ਹੋਵੇ, ਤਾਂ ਇਸਦੀ ਬਜਾਏ ਐਪ ਤੋਂ ਬਾਅਦ ਵਾਲਾ ਰਿਆਇਤੀ ਸਮਾਂ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "ਕੁਝ ਐਪਾਂ macOS ਦੀ ਇੱਕ ਸਾਂਝੀ ਸੇਵਾ ਰਾਹੀਂ ਰਿਕਾਰਡ ਕਰਦੀਆਂ ਹਨ, ਜਿਵੇਂ ਕਿ Safari `com.apple.WebKit.GPU` ਰਾਹੀਂ। ਅਜਿਹੀ ਐਪ ਨੂੰ ਅਣਡਿੱਠ ਕਰਨ ਲਈ, ਜਦੋਂ ਐਪ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਵਰਤ ਰਹੀ ਹੋਵੇ, ਉਦੋਂ ਇੱਥੇ ਉਸ ਸੇਵਾ ਨੂੰ ਚਾਲੂ ਕਰੋ। ਇਸ ਨਾਲ ਉਸ ਸੇਵਾ ਰਾਹੀਂ ਰਿਕਾਰਡ ਕਰਨ ਵਾਲੀਆਂ ਸਾਰੀਆਂ ਐਪਾਂ ਅਣਡਿੱਠ ਹੋ ਜਾਂਦੀਆਂ ਹਨ।";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "ਜੇ ਰਿਆਇਤੀ ਸਮੇਂ ਦੌਰਾਨ ਸਾਹਮਣੇ ਵਾਲੀ ਐਪ ਬ੍ਰੇਕ ਨੂੰ ਦੁਬਾਰਾ ਟਾਲ ਦਿੰਦੀ ਹੈ, ਤਾਂ ਐਪ ਦੇ ਬ੍ਰੇਕ ਨੂੰ ਟਾਲਣਾ ਬੰਦ ਕਰਨ ’ਤੇ ਰਿਆਇਤੀ ਸਮਾਂ ਨਵੇਂ ਸਿਰੇ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ। ਜੇ ਬ੍ਰੇਕ ਨੂੰ ਆਖਰੀ ਵਾਰ ਕਿਸੇ ਮੀਟਿੰਗ ਨੇ ਟਾਲਿਆ ਹੋਵੇ, ਜਿਵੇਂ ਕਿ ਕੋਈ ਕਾਲ ਜੋ ਉਦੋਂ ਵੀ ਚੱਲ ਰਹੀ ਹੋਵੇ, ਤਾਂ ਇਸਦੀ ਬਜਾਏ ਮੀਟਿੰਗ ਤੋਂ ਬਾਅਦ ਵਾਲਾ ਰਿਆਇਤੀ ਸਮਾਂ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "ਸਿਰਫ਼ ਉਹੀ ਐਪ ਸਾਹਮਣੇ ਹੋ ਸਕਦੀ ਹੈ ਜਿਸਦਾ Dock ਵਿੱਚ ਪ੍ਰਤੀਕ ਹੋਵੇ। ਜਿਸ ਐਪ ਦਾ ਉੱਥੇ ਪ੍ਰਤੀਕ ਨਹੀਂ ਹੈ, ਜਿਵੇਂ ਕਿ ਮੀਨੂ ਬਾਰ ਦੀ ਐਪ ਜਾਂ Raycast ਲਾਂਚਰ, ਉਹ ਕਦੇ ਬ੍ਰੇਕ ਨਹੀਂ ਟਾਲਦੀ, ਭਾਵੇਂ ਤੁਸੀਂ ਉਸਨੂੰ ਇੱਥੇ ਸ਼ਾਮਲ ਕਰ ਦਿਓ।";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo ਇਹ ਨਹੀਂ ਜਾਣ ਸਕਦਾ ਕਿ ਤੁਸੀਂ ਆਰਾਮ ਕੀਤਾ ਜਾਂ ਨਹੀਂ, ਇਸ ਲਈ ਇਤਿਹਾਸ ਸਿਰਫ਼ ਇਹ ਦੱਸਦਾ ਹੈ ਕਿ ਹਰ ਬ੍ਰੇਕ ਕਿਵੇਂ ਖਤਮ ਹੋਇਆ: ਉਹ ਪੂਰੀ ਮਿਆਦ ਤੱਕ ਚੱਲਿਆ, ਤੁਸੀਂ ਉਸਨੂੰ ਖਤਮ ਜਾਂ ਸਨੂਜ਼ ਕੀਤਾ, ਜਾਂ ਉਹ ਤੁਹਾਡੇ ਦੂਰ ਰਹਿਣ ਕਰਕੇ ਖਤਮ ਹੋਇਆ, ਜਿਵੇਂ ਕਿ ਸਕ੍ਰੀਨ ਲਾਕ ਕਰਨ ’ਤੇ। ਸਨੂਜ਼ ਕੀਤਾ ਬ੍ਰੇਕ ਇੱਕ ਵੱਖਰੇ ਬ੍ਰੇਕ ਵਜੋਂ ਵਾਪਸ ਆਉਂਦਾ ਹੈ। ਜਦੋਂ ਅਗਲਾ ਬ੍ਰੇਕ ਲੰਮਾ ਹੋਵੇ, ਤਾਂ ਦੂਰ ਰਹਿਣ ਦਾ ਸਮਾਂ ਲੰਮਾ ਬ੍ਰੇਕ ਗਿਣਿਆ ਜਾ ਸਕਦਾ ਹੈ।";
+
+/* The controls of the settings */
+
+"%@, more information" = "%@, ਹੋਰ ਜਾਣਕਾਰੀ";
+"Custom" = "ਵਿਉਂਤੀ";
+"Off" = "ਬੰਦ";
+"%@, minutes" = "%@, ਮਿੰਟ";
+"%@, seconds" = "%@, ਸਕਿੰਟ";
+"Day off" = "ਛੁੱਟੀ ਦਾ ਦਿਨ";
+"Add hours to %@" = "%@ ਲਈ ਘੰਟੇ ਸ਼ਾਮਲ ਕਰੋ";
+"Add hours" = "ਘੰਟੇ ਸ਼ਾਮਲ ਕਰੋ";
+"%@, block %@, start" = "%@, ਬਲਾਕ %@, ਸ਼ੁਰੂਆਤ";
+"%@, block %@, end" = "%@, ਬਲਾਕ %@, ਅੰਤ";
+"Remove %@ block %@" = "%1$@ ਦਾ ਬਲਾਕ %2$@ ਹਟਾਓ";
+"Remove these hours" = "ਇਹ ਘੰਟੇ ਹਟਾਓ";
+"to" = "ਤੋਂ";
+"Lasts 24 hours." = "24 ਘੰਟੇ ਚੱਲਦਾ ਹੈ।";
+"Ends the next day." = "ਅਗਲੇ ਦਿਨ ਖਤਮ ਹੁੰਦਾ ਹੈ।";
+"Until %@" = "%@ ਵਜੇ ਤੱਕ";
+"Preview" = "ਪੂਰਵ-ਝਲਕ";
+"End Preview" = "ਪੂਰਵ-ਝਲਕ ਖਤਮ ਕਰੋ";
+"Reset on All Displays" = "ਸਾਰੇ ਡਿਸਪਲੇਆਂ ’ਤੇ ਰੀਸੈੱਟ ਕਰੋ";
+"Restore Default" = "ਡਿਫਾਲਟ ਬਹਾਲ ਕਰੋ";
+"%@, restore the defaults" = "%@, ਡਿਫਾਲਟ ਬਹਾਲ ਕਰੋ";
+"%@, restore the default" = "%@, ਡਿਫਾਲਟ ਬਹਾਲ ਕਰੋ";
+"%@, sound" = "%@, ਧੁਨੀ";
+"Choose…" = "ਚੁਣੋ…";
+"%@, choose a file" = "%@, ਫ਼ਾਈਲ ਚੁਣੋ";
+"%@, remove the file" = "%@, ਫ਼ਾਈਲ ਹਟਾਓ";
+"Remove the file" = "ਫ਼ਾਈਲ ਹਟਾਓ";
+"Choose" = "ਚੁਣੋ";
+"The file is missing." = "ਫ਼ਾਈਲ ਨਹੀਂ ਮਿਲੀ।";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "ਫ਼ਾਈਲ ਚਲਾਉਣਯੋਗ ਨਹੀਂ ਹੈ। ਟਰਮੀਨਲ ਵਿੱਚ ਇਸ ਫ਼ਾਈਲ ’ਤੇ `chmod +x` ਚਲਾਓ।";
+"%@, shortcut" = "%@, ਸ਼ਾਰਟਕੱਟ";
+"None" = "ਕੋਈ ਨਹੀਂ";
+"The shortcut is missing." = "ਸ਼ਾਰਟਕੱਟ ਨਹੀਂ ਮਿਲਿਆ।";
+"Add App…" = "ਐਪ ਸ਼ਾਮਲ ਕਰੋ…";
+"Add App to %@" = "“%@” ਵਿੱਚ ਐਪ ਸ਼ਾਮਲ ਕਰੋ";
+"Add" = "ਸ਼ਾਮਲ ਕਰੋ";
+"Using the microphone" = "ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਵਰਤ ਰਹੀ ਹੈ";
+"No apps are using the microphone" = "ਕੋਈ ਐਪ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਨਹੀਂ ਵਰਤ ਰਹੀ";
+"Approve in System Settings…" = "ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਮਨਜ਼ੂਰੀ ਦਿਓ…";
+"Sloth" = "ਸਲੌਥ";
+"Countdown" = "ਕਾਊਂਟਡਾਊਨ";
+"Check for Updates…" = "ਅੱਪਡੇਟਾਂ ਦੀ ਜਾਂਚ ਕਰੋ…";
+"Commit" = "ਕਮਿਟ";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "ਅੱਜ";
+"Yesterday" = "ਬੀਤਿਆ ਕੱਲ੍ਹ";
+"No breaks" = "ਕੋਈ ਬ੍ਰੇਕ ਨਹੀਂ";
+"Ran their full length" = "ਪੂਰੀ ਮਿਆਦ ਤੱਕ ਚੱਲੇ";
+"Stopped" = "ਸਮੇਂ ਤੋਂ ਪਹਿਲਾਂ ਖਤਮ ਕੀਤੇ ਗਏ";
+"Snoozed" = "ਸਨੂਜ਼ ਕੀਤੇ ਗਏ";
+"Ended by time away" = "ਦੂਰ ਰਹਿਣ ਕਰਕੇ ਖਤਮ ਹੋਏ";
+"Long breaks counted from time away" = "ਦੂਰ ਰਹਿਣ ਕਰਕੇ ਗਿਣੇ ਗਏ ਲੰਮੇ ਬ੍ਰੇਕ";
+"Clear History" = "ਇਤਿਹਾਸ ਮਿਟਾਓ";
+"Clear all history?" = "ਕੀ ਸਾਰਾ ਇਤਿਹਾਸ ਮਿਟਾਉਣਾ ਹੈ?";
+"Every break in it will be deleted from this Mac." = "ਇਸ ਵਿਚਲਾ ਹਰ ਬ੍ਰੇਕ ਇਸ Mac ਤੋਂ ਮਿਟਾ ਦਿੱਤਾ ਜਾਵੇਗਾ।";
+
+/* Other words that find a setting in a search of Settings */
+
+"Break interval" = "ਬ੍ਰੇਕ ਦਾ ਅੰਤਰਾਲ";
+"Break frequency" = "ਬ੍ਰੇਕ ਦੀ ਬਾਰੰਬਾਰਤਾ";
+"Time between breaks" = "ਬ੍ਰੇਕਾਂ ਵਿਚਕਾਰ ਸਮਾਂ";
+"How often" = "ਕਿੰਨੀ ਵਾਰ";
+"Break time" = "ਬ੍ਰੇਕ ਦਾ ਸਮਾਂ";
+"Break duration" = "ਬ੍ਰੇਕਾਂ ਦੀ ਅਵਧੀ";
+"Long break after" = "ਇੰਨੇ ਬ੍ਰੇਕਾਂ ਤੋਂ ਬਾਅਦ ਲੰਮਾ ਬ੍ਰੇਕ";
+"Long break frequency" = "ਲੰਮੇ ਬ੍ਰੇਕਾਂ ਦੀ ਬਾਰੰਬਾਰਤਾ";
+"Postpone" = "ਮੁਲਤਵੀ ਕਰੋ";
+"Delay" = "ਦੇਰੀ";
+"Later" = "ਬਾਅਦ ਵਿੱਚ";
+"Schedule" = "ਸਮਾਂ-ਸੂਚੀ";
+"Blocks" = "ਬਲਾਕ";
+"Start" = "ਸ਼ੁਰੂਆਤ";
+"End" = "ਅੰਤ";
+"Time" = "ਸਮਾਂ";
+"Weekdays" = "ਕੰਮਕਾਜੀ ਦਿਨ";
+"Weekends" = "ਵੀਕਐਂਡ";
+"Test" = "ਟੈਸਟ";
+"Try" = "ਅਜ਼ਮਾਓ";
+"Demo" = "ਡੈਮੋ";
+"Banner text" = "ਬੈਨਰ ਦੀ ਲਿਖਤ";
+"Message" = "ਸੁਨੇਹਾ";
+"Suggestions" = "ਸੁਝਾਅ";
+"Ideas" = "ਵਿਚਾਰ";
+"Exercises" = "ਕਸਰਤਾਂ";
+"Default color" = "ਡਿਫਾਲਟ ਰੰਗ";
+"Screenshot" = "ਸਕ੍ਰੀਨਸ਼ਾਟ";
+"Screenshots" = "ਸਕ੍ਰੀਨਸ਼ਾਟਾਂ";
+"Recording" = "ਸਕ੍ਰੀਨ ਰਿਕਾਰਡਿੰਗ";
+"Recordings" = "ਰਿਕਾਰਡਿੰਗਾਂ";
+"Capture" = "ਸਕ੍ਰੀਨ ਕੈਪਚਰ";
+"Play Sound When Breaks Start" = "ਬ੍ਰੇਕ ਸ਼ੁਰੂ ਹੋਣ ’ਤੇ ਧੁਨੀ ਚਲਾਓ";
+"Play Sound When Breaks End" = "ਬ੍ਰੇਕ ਖਤਮ ਹੋਣ ’ਤੇ ਧੁਨੀ ਚਲਾਓ";
+"Shell" = "ਸ਼ੈੱਲ";
+"Command" = "ਕਮਾਂਡ";
+"Program" = "ਪ੍ਰੋਗਰਾਮ";
+"Executable" = "ਚਲਾਉਣਯੋਗ ਫ਼ਾਈਲ";
+"Hook" = "ਹੁੱਕ";
+"Shortcuts" = "ਸ਼ਾਰਟਕੱਟਾਂ";
+"Siri Shortcuts" = "Siri Shortcuts";
+"Automator" = "Automator";
+"Microphone" = "ਮਾਈਕ੍ਰੋਫ਼ੋਨ";
+"Camera" = "ਕੈਮਰਾ";
+"Desk View" = "Desk View";
+"Virtual camera" = "ਵਰਚੁਅਲ ਕੈਮਰਾ";
+"Webcam" = "ਵੈੱਬਕੈਮ";
+"Microphone only" = "ਸਿਰਫ਼ ਮਾਈਕ੍ਰੋਫ਼ੋਨ";
+"Wait" = "ਉਡੀਕ";
+"Fullscreen" = "ਫੁੱਲ ਸਕ੍ਰੀਨ";
+"Games" = "ਗੇਮਾਂ";
+"In front" = "ਸਾਹਮਣੇ";
+"Icon" = "ਪ੍ਰਤੀਕ";
+"Hide" = "ਲੁਕਾਓ";
+"About bradipo" = "bradipo ਬਾਰੇ";
+"GitHub" = "GitHub";
+"Statistics" = "ਅੰਕੜੇ";
+"Stats" = "ਅੰਕੜੇ";
+"Log" = "ਲੌਗ";
+
+/* Updates */
+
+"Checking for Updates…" = "ਅੱਪਡੇਟਾਂ ਦੀ ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…";
+"bradipo %@ is available" = "bradipo %@ ਉਪਲਬਧ ਹੈ";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "ਤੁਹਾਡੇ ਕੋਲ ਵਰਜਨ %@ ਹੈ। ਦੁਬਾਰਾ ਖੋਲ੍ਹਣ ’ਤੇ ਟਾਈਮਰ ਨਵੇਂ ਸਿਰੇ ਤੋਂ ਸ਼ੁਰੂ ਹੋਵੇਗਾ ਅਤੇ ਅਣਮਿੱਥੇ ਸਮੇਂ ਲਈ ਰੋਕੇ ਰਿਮਾਈਂਡਰ ਮੁੜ ਸ਼ੁਰੂ ਹੋ ਜਾਣਗੇ। ਤੈਅ ਸਮੇਂ ਤੱਕ ਰੋਕੇ ਰਿਮਾਈਂਡਰ ਉਦੋਂ ਤੱਕ ਰੁਕੇ ਰਹਿਣਗੇ।";
+"Install and Relaunch" = "ਸਥਾਪਤ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ";
+"Installing bradipo %@…" = "bradipo %@ ਸਥਾਪਤ ਹੋ ਰਿਹਾ ਹੈ…";
+"bradipo is up to date" = "bradipo ਅੱਪ-ਟੂ-ਡੇਟ ਹੈ";
+"You have version %@." = "ਤੁਹਾਡੇ ਕੋਲ ਵਰਜਨ %@ ਹੈ।";
+"OK" = "ਠੀਕ ਹੈ";
+"Update installed" = "ਅੱਪਡੇਟ ਸਥਾਪਤ ਹੋ ਗਿਆ";
+"Quit bradipo and open it again. %@" = "bradipo ਬੰਦ ਕਰੋ ਅਤੇ ਇਸਨੂੰ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ। %@";
+"Couldn’t update bradipo" = "bradipo ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕਿਆ";
+"Open Releases Page" = "ਰਿਲੀਜ਼ ਪੰਨਾ ਖੋਲ੍ਹੋ";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub ਤੋਂ HTTP ਸਥਿਤੀ %@ ਮਿਲੀ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।";
+"The latest release has an unexpected tag, “%@”." = "ਨਵੀਨਤਮ ਰਿਲੀਜ਼ ਦਾ ਟੈਗ “%@” ਉਮੀਦ ਮੁਤਾਬਕ ਨਹੀਂ ਹੈ।";
+"bradipo %@ is available, but you need to install it from the Releases page." = "bradipo %@ ਉਪਲਬਧ ਹੈ, ਪਰ ਤੁਹਾਨੂੰ ਇਸਨੂੰ ਰਿਲੀਜ਼ ਪੰਨੇ ਤੋਂ ਸਥਾਪਤ ਕਰਨਾ ਪਵੇਗਾ।";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "bradipo ਦੀ ਇਹ ਕਾਪੀ ਬਦਲੀ ਨਹੀਂ ਜਾ ਸਕਦੀ। ਇਸਨੂੰ ਬੰਦ ਕਰੋ, Finder ਦੀ ਮਦਦ ਨਾਲ ਇਸਨੂੰ ਅਜਿਹੇ ਫੋਲਡਰ ਵਿੱਚ ਕਾਪੀ ਕਰੋ ਜਿਸ ਵਿੱਚ ਤੁਸੀਂ ਤਬਦੀਲੀਆਂ ਕਰ ਸਕਦੇ ਹੋ, ਜਿਵੇਂ ਕਿ ਤੁਹਾਡੇ ਹੋਮ ਫੋਲਡਰ ਵਿਚਲਾ Applications, ਅਤੇ ਨਵੀਂ ਕਾਪੀ ਖੋਲ੍ਹੋ।";
+"The download is incomplete or damaged." = "ਡਾਊਨਲੋਡ ਅਧੂਰਾ ਜਾਂ ਖਰਾਬ ਹੈ।";
+"The downloaded archive couldn’t be extracted." = "ਡਾਊਨਲੋਡ ਕੀਤਾ ਆਰਕਾਈਵ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।";
+"The downloaded app’s code signature isn’t valid." = "ਡਾਊਨਲੋਡ ਕੀਤੀ ਐਪ ਦੇ ਕੋਡ ਦੇ ਦਸਤਖਤ ਵੈਧ ਨਹੀਂ ਹਨ।";
+"The downloaded app isn’t the expected version of bradipo." = "ਡਾਊਨਲੋਡ ਕੀਤੀ ਐਪ bradipo ਦਾ ਉਹ ਵਰਜਨ ਨਹੀਂ ਹੈ ਜਿਸਦੀ ਉਮੀਦ ਸੀ।";
+"The update requires macOS %@ or later." = "ਅੱਪਡੇਟ ਲਈ macOS %@ ਜਾਂ ਇਸ ਤੋਂ ਨਵਾਂ ਵਰਜਨ ਲੋੜੀਂਦਾ ਹੈ।";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ ਪਹਿਲਾਂ ਹੀ ਸਥਾਪਤ ਹੈ। bradipo ਬੰਦ ਕਰੋ ਅਤੇ ਇਸਨੂੰ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।";
+"macOS didn’t let bradipo replace itself: %@." = "macOS ਨੇ bradipo ਨੂੰ ਆਪਣੀ ਕਾਪੀ ਬਦਲਣ ਨਹੀਂ ਦਿੱਤੀ: %@।";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS ਨੇ bradipo ਨੂੰ ਆਪਣੀ ਕਾਪੀ ਬਦਲਣ ਨਹੀਂ ਦਿੱਤੀ: %@। ਜਾਂਚੋ ਕਿ System Settings > Privacy & Security > App Management ਵਿੱਚ bradipo ਨੂੰ ਇਜਾਜ਼ਤ ਹੈ।";
+
+/* Launch at login */
+
+"bradipo is in the menu bar" = "bradipo ਮੀਨੂ ਬਾਰ ਵਿੱਚ ਹੈ";
+"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac. You can change this in Settings." = "ਰਿਮਾਈਂਡਰ ਰੋਕਣ, ਬ੍ਰੇਕ ਲੈਣ ਜਾਂ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹਣ ਲਈ ਸਲੌਥ ’ਤੇ ਕਲਿੱਕ ਕਰੋ। Mac ਨੂੰ ਮੁੜ-ਚਾਲੂ ਕਰਨ ਤੋਂ ਬਾਅਦ ਵੀ ਰਿਮਾਈਂਡਰ ਮਿਲਦੇ ਰਹਿਣ, ਇਸ ਲਈ ਲੌਗਇਨ ਕਰਨ ’ਤੇ bradipo ਖੋਲ੍ਹੋ। ਤੁਸੀਂ ਇਸਨੂੰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹੋ।";
+"Open at Login" = "ਲੌਗਇਨ ਕਰਨ ’ਤੇ ਖੋਲ੍ਹੋ";
+"Not Now" = "ਹੁਣੇ ਨਹੀਂ";
+"Couldn’t change Launch at Login" = "ਲੌਗਇਨ ਕਰਨ ’ਤੇ ਖੋਲ੍ਹਣ ਦੀ ਸੈਟਿੰਗ ਬਦਲੀ ਨਹੀਂ ਜਾ ਸਕੀ";
+"Open Login Items…" = "ਲੌਗਇਨ ਆਈਟਮਾਂ ਖੋਲ੍ਹੋ…";

@@ -68,6 +68,9 @@ extension Locale {
         // region would be written as a keyword, as in "rg=dezzzz", which can't hold a number such as Latin America's
         // 419: dates would then lose their spaces, and times would be empty.
         language.region = tableRegion ?? current.region
+        // A region can bring another script than the strings table's. Serbian is written in Latin letters in
+        // Montenegro, and Punjabi in Arabic ones in Pakistan, which would also turn the app's layout right to left.
+        if Language(components: language).script != selected.script { language.script = selected.script }
         var components = Components(locale: current)
         components.languageComponents = language
         // English in Canada has a 12-hour clock where French there has a 24-hour one, and a locale without a region,

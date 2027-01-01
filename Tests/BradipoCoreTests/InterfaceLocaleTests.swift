@@ -164,6 +164,31 @@ func aClockThatComesFromTheLanguageCarriesOver() {
     #expect(dates == brazil)
 }
 
+@Test func datesKeepTheScriptOfTheTextWhereTheRegionHasAnother() {
+    // Serbian in Montenegro is in Latin letters by default, so a date would read "petak" among Cyrillic words.
+    for current in ["en_ME", "sr_ME", "sr-Cyrl_ME", "sr-Latn_ME"] {
+        let serbian = Locale.interface(current: Locale(identifier: current), localization: "sr", forDates: true)
+        #expect(whenFriday(from: wednesdayEvening, in: serbian).day == .weekday("петак"), "\(current)")
+        #expect(String(bradipo: "Settings", locale: serbian) == "Подешавања", "\(current)")
+    }
+    // Punjabi in Pakistan is in Arabic letters, which would also turn the app's layout right to left.
+    for current in ["en_PK", "ur_PK", "pa_PK", "pa-Arab_PK"] {
+        let punjabi = Locale.interface(current: Locale(identifier: current), localization: "pa", forDates: true)
+        #expect(whenFriday(from: wednesdayEvening, in: punjabi).day == .weekday("ਸ਼ੁੱਕਰਵਾਰ"), "\(current)")
+        #expect(punjabi.language.characterDirection == .leftToRight, "\(current)")
+        #expect(String(bradipo: "Settings", locale: punjabi) == "ਸੈਟਿੰਗਾਂ", "\(current)")
+    }
+}
+
+@Test func aMacInLatinSerbianCanHaveTheAppInCyrillic() {
+    // Someone who reads Serbian in Latin letters gets English unless they choose Serbian for bradipo. Then macOS gives
+    // it "sr_RS", and the dates are in Cyrillic as the text is, while the controls keep the person's own script.
+    let current = Locale(identifier: "sr_RS")
+    let locale = Locale.interface(current: current, own: "sr-Latn_RS", localization: "sr", forDates: true)
+    #expect(whenFriday(from: wednesdayEvening, in: locale).day == .weekday("петак"))
+    #expect(Locale.own(current: current, own: "sr-Latn_RS").language.script == "Latn")
+}
+
 @Test func anItalianReaderElsewhereGetsItalianNamesInTheirRegionsClock() {
     // Italian in the US, as when bradipo is chosen to be Italian on a Mac set to English in the US.
     let locale = Locale.interface(current: Locale(identifier: "en_US"), localization: "it")
