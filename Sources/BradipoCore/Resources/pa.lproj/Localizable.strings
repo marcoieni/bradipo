@@ -70,6 +70,8 @@
 "End long break" = "ਲੰਮਾ ਬ੍ਰੇਕ ਖਤਮ ਕਰੋ";
 "Snooze for %@" = "%@ ਲਈ ਸਨੂਜ਼ ਕਰੋ";
 "Snooze until working hours" = "ਕੰਮ ਦਾ ਸਮਾਂ ਸ਼ੁਰੂ ਹੋਣ ਤੱਕ ਸਨੂਜ਼ ਕਰੋ";
+"Short break in %@" = "%@ ਵਿੱਚ ਛੋਟਾ ਬ੍ਰੇਕ";
+"Long break in %@" = "%@ ਵਿੱਚ ਲੰਮਾ ਬ੍ਰੇਕ";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "ਸਿਰਫ਼ ਛੋਟੇ ਬ੍ਰੇਕ ਲੈਣ ਲਈ ਇਸਨੂੰ ਬੰਦ ਕਰੋ।";
 "Long break length" = "ਲੰਮੇ ਬ੍ਰੇਕ ਦੀ ਮਿਆਦ";
 "Short breaks before a long break" = "ਲੰਮੇ ਬ੍ਰੇਕ ਤੋਂ ਪਹਿਲਾਂ ਛੋਟੇ ਬ੍ਰੇਕਾਂ ਦੀ ਗਿਣਤੀ";
+"Warn before a break" = "ਬ੍ਰੇਕ ਤੋਂ ਪਹਿਲਾਂ ਚਿਤਾਵਨੀ ਦਿਓ";
+"Shows a small notice on every display. Your clicks go through it." = "ਹਰ ਡਿਸਪਲੇ ’ਤੇ ਇੱਕ ਛੋਟੀ ਸੂਚਨਾ ਦਿਖਾਉਂਦਾ ਹੈ। ਤੁਹਾਡੇ ਕਲਿੱਕ ਇਸਦੇ ਆਰ-ਪਾਰ ਚਲੇ ਜਾਂਦੇ ਹਨ।";
 "Snooze length" = "ਸਨੂਜ਼ ਦੀ ਮਿਆਦ";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "ਸਨੂਜ਼ ਕੀਤਾ ਬ੍ਰੇਕ ਲੰਮੇ ਬ੍ਰੇਕ ਤੋਂ ਪਹਿਲਾਂ ਦੀ ਗਿਣਤੀ ਵਿੱਚ ਨਹੀਂ ਜੁੜਦਾ। ਇੰਨੇ ਸਮੇਂ ਬਾਅਦ ਉਸੇ ਕਿਸਮ ਦਾ ਬ੍ਰੇਕ ਵਾਪਸ ਆਉਂਦਾ ਹੈ।";
 "The work interval is shorter, so a snooze lasts at most %@." = "ਕੰਮ ਦਾ ਅੰਤਰਾਲ ਇਸ ਤੋਂ ਛੋਟਾ ਹੈ, ਇਸ ਲਈ ਸਨੂਜ਼ ਵੱਧ ਤੋਂ ਵੱਧ %@ ਚੱਲਦਾ ਹੈ।";
@@ -284,6 +288,8 @@
 "Break duration" = "ਬ੍ਰੇਕਾਂ ਦੀ ਅਵਧੀ";
 "Long break after" = "ਇੰਨੇ ਬ੍ਰੇਕਾਂ ਤੋਂ ਬਾਅਦ ਲੰਮਾ ਬ੍ਰੇਕ";
 "Long break frequency" = "ਲੰਮੇ ਬ੍ਰੇਕਾਂ ਦੀ ਬਾਰੰਬਾਰਤਾ";
+"Advance warning" = "ਅਗਾਊਂ ਚਿਤਾਵਨੀ";
+"Notification" = "ਸੂਚਨਾ";
 "Postpone" = "ਮੁਲਤਵੀ ਕਰੋ";
 "Delay" = "ਦੇਰੀ";
 "Later" = "ਬਾਅਦ ਵਿੱਚ";
