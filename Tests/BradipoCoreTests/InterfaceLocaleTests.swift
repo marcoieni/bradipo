@@ -164,12 +164,20 @@ func aClockThatComesFromTheLanguageCarriesOver() {
     #expect(dates == brazil)
 }
 
+/// A locale that names its script, as `Locale.current` does on a Mac set to "sr-Cyrl_ME", where one made from that
+/// identifier would lose it. `region` is the one chosen apart from the language, if any.
+private func locale(_ code: Locale.LanguageCode, _ script: Locale.Script, _ languageRegion: Locale.Region,
+                    region: Locale.Region? = nil) -> Locale {
+    var components = Locale.Components(languageCode: code, script: script, languageRegion: languageRegion)
+    components.region = region
+    return Locale(components: components)
+}
+
 @Test(arguments: [false, true])
 func wordsKeepTheScriptOfTheTextWhereTheRegionHasAnother(forDates: Bool) {
     // Serbian in Montenegro is in Latin letters by default, so Monday would be "ponedeljak" among Cyrillic words.
-    // An identifier loses the script that a Mac set to "sr-Cyrl_ME" has in `Locale.current`, so components name it.
     let montenegro = ["en_ME", "sr_ME", "sr-Latn_ME", "en_US@rg=mezzzz"].map(Locale.init(identifier:))
-        + [Locale(languageCode: .serbian, script: .cyrillic, languageRegion: .montenegro)]
+        + [locale(.serbian, .cyrillic, .montenegro), locale(.serbian, .cyrillic, .montenegro, region: .serbia)]
     for current in montenegro {
         let serbian = Locale.interface(current: current, localization: "sr", forDates: forDates)
         #expect(String(bradipo: "Settings", locale: serbian) == "Подешавања", "\(current)")
@@ -180,7 +188,7 @@ func wordsKeepTheScriptOfTheTextWhereTheRegionHasAnother(forDates: Bool) {
     }
     // Punjabi in Pakistan is in Arabic letters, which would also turn the app's layout right to left.
     let pakistan = ["en_PK", "ur_PK", "pa_PK", "pa-Aran_PK", "pa_IN@rg=pkzzzz"].map(Locale.init(identifier:))
-        + [Locale(languageCode: .punjabi, script: .gurmukhi, languageRegion: .pakistan)]
+        + [locale(.punjabi, .gurmukhi, .pakistan), locale(.punjabi, .gurmukhi, .pakistan, region: .india)]
     for current in pakistan {
         let punjabi = Locale.interface(current: current, localization: "pa", forDates: forDates)
         #expect(String(bradipo: "Settings", locale: punjabi) == "ਸੈਟਿੰਗਾਂ", "\(current)")
