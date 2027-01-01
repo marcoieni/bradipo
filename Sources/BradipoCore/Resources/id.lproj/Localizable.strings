@@ -70,6 +70,8 @@
 "End long break" = "Akhiri istirahat panjang";
 "Snooze for %@" = "Tunda selama %@";
 "Snooze until working hours" = "Tunda hingga jam kerja";
+"Short break in %@" = "Istirahat singkat dalam %@";
+"Long break in %@" = "Istirahat panjang dalam %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Matikan untuk mengambil istirahat singkat saja.";
 "Long break length" = "Durasi istirahat panjang";
 "Short breaks before a long break" = "Jumlah istirahat singkat sebelum istirahat panjang";
+"Warn before a break" = "Ingatkan sebelum istirahat";
+"Shows a small notice on every display. Your clicks go through it." = "Menampilkan pemberitahuan kecil di setiap layar. Klik Anda akan menembusnya.";
 "Snooze length" = "Durasi penundaan";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Istirahat yang ditunda tidak dihitung dalam jumlah istirahat sebelum istirahat panjang. Setelah waktu tunda ini habis, istirahat dengan jenis yang sama akan kembali.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Sesi kerja lebih singkat, jadi istirahat paling lama ditunda %@.";
@@ -284,6 +288,8 @@
 "Break duration" = "Lamanya istirahat";
 "Long break after" = "Istirahat panjang setelah";
 "Long break frequency" = "Frekuensi istirahat panjang";
+"Advance warning" = "Peringatan awal";
+"Notification" = "Pemberitahuan";
 "Postpone" = "Tunda";
 "Delay" = "Tangguhkan";
 "Later" = "Nanti";

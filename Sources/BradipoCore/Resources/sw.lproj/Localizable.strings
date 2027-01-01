@@ -70,6 +70,8 @@
 "End long break" = "Maliza mapumziko marefu";
 "Snooze for %@" = "Ahirisha kwa %@";
 "Snooze until working hours" = "Ahirisha hadi saa za kazi";
+"Short break in %@" = "Mapumziko mafupi baada ya %@";
+"Long break in %@" = "Mapumziko marefu baada ya %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Zima ili uwe na mapumziko mafupi pekee.";
 "Long break length" = "Muda wa mapumziko marefu";
 "Short breaks before a long break" = "Idadi ya mapumziko mafupi kabla ya marefu";
+"Warn before a break" = "Onya kabla ya mapumziko";
+"Shows a small notice on every display. Your clicks go through it." = "Huonyesha arifa ndogo kwenye kila skrini. Mibofyo yako hupita ndani yake.";
 "Snooze length" = "Muda wa kuahirisha";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Mapumziko yaliyoahirishwa hayahesabiwi katika idadi ya mapumziko kabla ya marefu. Baada ya muda huu, mapumziko ya aina ileile yatarudi.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Kikomo cha kuahirisha ni %@, kwa kuwa muda wa kazi ni mfupi zaidi.";
@@ -284,6 +288,8 @@
 "Break duration" = "Muda wa kupumzika";
 "Long break after" = "Mapumziko marefu baada ya";
 "Long break frequency" = "Marudio ya mapumziko marefu";
+"Advance warning" = "Onyo la mapema";
+"Notification" = "Arifa";
 "Postpone" = "Ahirisha";
 "Delay" = "Chelewesha";
 "Later" = "Baadaye";

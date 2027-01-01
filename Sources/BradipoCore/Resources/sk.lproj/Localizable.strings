@@ -70,6 +70,8 @@
 "End long break" = "Ukončiť dlhú prestávku";
 "Snooze for %@" = "Odložiť o %@";
 "Snooze until working hours" = "Odložiť na začiatok pracovného času";
+"Short break in %@" = "Do krátkej prestávky %@";
+"Long break in %@" = "Do dlhej prestávky %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Vypnite, ak chcete mať len krátke prestávky.";
 "Long break length" = "Dĺžka dlhej prestávky";
 "Short breaks before a long break" = "Počet krátkych prestávok pred dlhou";
+"Warn before a break" = "Upozorniť pred prestávkou";
+"Shows a small notice on every display. Your clicks go through it." = "Zobrazí malé upozornenie na všetkých displejoch. Kliknutia ním prechádzajú.";
 "Snooze length" = "Dĺžka odkladu";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Odložená prestávka sa nezapočítava do počtu pred dlhou prestávkou. Po tomto čase sa vráti prestávka rovnakého typu.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Pracovný interval je kratší, preto odklad trvá najviac %@.";
@@ -284,6 +288,8 @@
 "Break duration" = "Trvanie prestávok";
 "Long break after" = "Dlhá prestávka po";
 "Long break frequency" = "Frekvencia dlhých prestávok";
+"Advance warning" = "Predbežné varovanie";
+"Notification" = "Oznámenie";
 "Postpone" = "Odložiť";
 "Delay" = "Odklad";
 "Later" = "Neskôr";

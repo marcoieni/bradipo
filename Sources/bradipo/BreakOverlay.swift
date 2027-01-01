@@ -567,7 +567,8 @@ private extension NSScreen {
     }
 }
 
-private final class ReminderPanel: NSPanel {
+/// A panel of the glow, a banner or a break's warning, which floats over every app and never takes the keyboard.
+final class ReminderPanel: NSPanel {
     override var canBecomeKey: Bool { false }
     override var canBecomeMain: Bool { false }
 
@@ -976,10 +977,7 @@ private struct BreakCard: View {
     private static let phraseLimit: CGFloat = 480
     @AppStorage(DefaultsKey.accentColor) private var accent = BreakAccent.mistBlue
     @Environment(\.colorSchemeContrast) private var contrast
-    private let cream = Color(red: 0.97, green: 0.96, blue: 0.89)
-    /// The blue behind the sloth in the app icon, as in scripts/make-icon.swift. The sloth's face is cream, so it would
-    /// fade into a cream circle.
-    private let sky = Color(red: 142 / 255, green: 210 / 255, blue: 253 / 255)
+    private let cream = Color.cream
     private let shape = RoundedRectangle(cornerRadius: 29)
 
     var body: some View {
@@ -1044,7 +1042,7 @@ private struct BreakCard: View {
                     .scaledToFit()
                     .frame(width: 36 * scale, height: 36 * scale)
                     .frame(width: 42 * scale, height: 42 * scale)
-                    .background(sky, in: Circle())
+                    .background(Color.sky, in: Circle())
                     .accessibilityHidden(true)
             }
             // The buttons take the phrase's place once the pointer has moved onto the banner. The banner is as wide

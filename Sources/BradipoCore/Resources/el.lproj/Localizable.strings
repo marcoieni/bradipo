@@ -70,6 +70,8 @@
 "End long break" = "Τερματισμός μεγάλου διαλείμματος";
 "Snooze for %@" = "Αναβολή για %@";
 "Snooze until working hours" = "Αναβολή μέχρι το ωράριο εργασίας";
+"Short break in %@" = "Σύντομο διάλειμμα σε %@";
+"Long break in %@" = "Μεγάλο διάλειμμα σε %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Απενεργοποιήστε το για να κάνετε μόνο σύντομα διαλείμματα.";
 "Long break length" = "Διάρκεια μεγάλου διαλείμματος";
 "Short breaks before a long break" = "Σύντομα διαλείμματα πριν από το μεγάλο";
+"Warn before a break" = "Προειδοποίηση πριν από ένα διάλειμμα";
+"Shows a small notice on every display. Your clicks go through it." = "Εμφανίζει μια μικρή ειδοποίηση σε όλες τις οθόνες. Τα κλικ σας περνούν μέσα από αυτήν.";
 "Snooze length" = "Διάρκεια αναβολής";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Ένα διάλειμμα που αναβάλλεται δεν προσμετράται στα διαλείμματα πριν από το μεγάλο. Μετά από τόσο χρόνο επιστρέφει διάλειμμα του ίδιου τύπου.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Η αναβολή διαρκεί το πολύ %@, αφού η περίοδος εργασίας είναι μικρότερη.";
@@ -284,6 +288,8 @@
 "Break duration" = "Διάρκεια διαλειμμάτων";
 "Long break after" = "Μεγάλο διάλειμμα μετά από";
 "Long break frequency" = "Συχνότητα μεγάλων διαλειμμάτων";
+"Advance warning" = "Έγκαιρη προειδοποίηση";
+"Notification" = "Ειδοποίηση";
 "Postpone" = "Αναβολή";
 "Delay" = "Καθυστέρηση";
 "Later" = "Αργότερα";

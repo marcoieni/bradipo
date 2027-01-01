@@ -70,6 +70,8 @@
 "End long break" = "Încheie pauza lungă";
 "Snooze for %@" = "Amână cu %@";
 "Snooze until working hours" = "Amână până la începerea programului";
+"Short break in %@" = "Pauză scurtă peste %@";
+"Long break in %@" = "Pauză lungă peste %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Dezactivează pentru a lua doar pauze scurte.";
 "Long break length" = "Durata pauzei lungi";
 "Short breaks before a long break" = "Pauze scurte înaintea unei pauze lungi";
+"Warn before a break" = "Avertizează înaintea unei pauze";
+"Shows a small notice on every display. Your clicks go through it." = "Afișează o mică notificare pe toate ecranele. Clicurile trec prin ea.";
 "Snooze length" = "Durata amânării";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "O pauză amânată nu se ia în calcul pentru pauza lungă. După acest timp revine o pauză de același fel.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Intervalul de lucru e mai scurt, așa că o amânare durează cel mult %@.";
@@ -284,6 +288,8 @@
 "Break duration" = "Durata pauzelor";
 "Long break after" = "Pauză lungă după";
 "Long break frequency" = "Frecvența pauzelor lungi";
+"Advance warning" = "Avertizare prealabilă";
+"Notification" = "Notificare";
 "Postpone" = "Amână";
 "Delay" = "Întârziere";
 "Later" = "Mai târziu";

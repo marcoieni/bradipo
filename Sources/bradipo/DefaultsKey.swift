@@ -9,6 +9,8 @@ enum DefaultsKey {
     static let longBreakSeconds = "longBreakSeconds"
     static let shortBreaksBeforeLongBreak = "shortBreaksBeforeLongBreak"
     static let snoozeSeconds = "snoozeSeconds"
+    /// How many seconds before a break its warning comes up. At 0, which Settings shows as Off, there's none.
+    static let breakWarningSeconds = "breakWarningSeconds"
     static let showBreakBanner = "showBreakBanner"
     /// The phrases the banner can show for a kind of break, as typed: one on each line. Until the list is edited,
     /// they're `BreakPhrases.initialText(for:)`. Saved empty, they leave the banner saying which kind of break it is.
@@ -75,6 +77,7 @@ enum DefaultsKey {
         longBreaksEnabled: true, longBreakSeconds: Int(BreakTimer.defaultLongBreakDuration),
         shortBreaksBeforeLongBreak: BreakTimer.defaultShortBreaksBeforeLongBreak,
         snoozeSeconds: Int(BreakTimer.defaultSnoozeDuration),
+        breakWarningSeconds: 0,
         workingHoursOnly: false, workingHours: WorkingHours.default.rawValue,
         showBreakBanner: true,
         // Registered rather than saved so unedited phrases follow the app's language on its next launch.
@@ -144,6 +147,7 @@ enum DefaultsKey {
                 ScheduleLimits.seconds(defaults.integer(forKey: key))
             case meetingGracePeriodSeconds, appGracePeriodSeconds:
                 ScheduleLimits.seconds(defaults.integer(forKey: key), canBeOff: true)
+            case breakWarningSeconds: ScheduleLimits.seconds(defaults.integer(forKey: key), canBeOff: true)
             case shortBreaksBeforeLongBreak: ScheduleLimits.shortBreaks(defaults.integer(forKey: key))
             default:
                 if initial is Bool { defaults.bool(forKey: key) } else { defaults.string(forKey: key) ?? "" }

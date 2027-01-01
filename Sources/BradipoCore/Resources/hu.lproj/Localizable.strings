@@ -70,6 +70,8 @@
 "End long break" = "Hosszú szünet befejezése";
 "Snooze for %@" = "Halasztás ennyivel: %@";
 "Snooze until working hours" = "Halasztás a munkaidő kezdetéig";
+"Short break in %@" = "Rövid szünet %@ múlva";
+"Long break in %@" = "Hosszú szünet %@ múlva";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Kapcsolja ki, ha csak rövid szüneteket szeretne.";
 "Long break length" = "Hosszú szünet hossza";
 "Short breaks before a long break" = "Rövid szünetek száma hosszú szünet előtt";
+"Warn before a break" = "Figyelmeztetés szünet előtt";
+"Shows a small notice on every display. Your clicks go through it." = "Kis értesítést jelenít meg az összes kijelzőn. A kattintások átmennek rajta.";
 "Snooze length" = "Halasztás hossza";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Az elhalasztott szünet nem számít bele a hosszú szünetig tartó ciklusba. Ennyi idő múlva azonos típusú szünet következik.";
 "The work interval is shorter, so a snooze lasts at most %@." = "A munkaszakasz rövidebb, ezért a halasztás időtartama legfeljebb %@.";
@@ -284,6 +288,8 @@
 "Break duration" = "Szünetek hossza";
 "Long break after" = "Hosszú szünet ennyi után";
 "Long break frequency" = "Hosszú szünetek gyakorisága";
+"Advance warning" = "Előzetes figyelmeztetés";
+"Notification" = "Értesítés";
 "Postpone" = "Halasztás";
 "Delay" = "Késleltetés";
 "Later" = "Később";

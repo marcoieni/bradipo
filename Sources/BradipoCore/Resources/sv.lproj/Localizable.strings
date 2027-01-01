@@ -70,6 +70,8 @@
 "End long break" = "Avsluta lång paus";
 "Snooze for %@" = "Skjut upp med %@";
 "Snooze until working hours" = "Skjut upp till arbetstid";
+"Short break in %@" = "Kort paus om %@";
+"Long break in %@" = "Lång paus om %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Stäng av för att bara ta korta pauser.";
 "Long break length" = "Längd på lång paus";
 "Short breaks before a long break" = "Korta pauser före en lång paus";
+"Warn before a break" = "Förvarna om en paus";
+"Shows a small notice on every display. Your clicks go through it." = "Visar ett litet meddelande på alla skärmar. Dina klick går igenom det.";
 "Snooze length" = "Uppskovets längd";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "En uppskjuten paus räknas inte in bland pauserna före den långa. Efter så lång tid kommer en paus av samma slag tillbaka.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Arbetspasset är kortare, så ett uppskov varar högst %@.";
@@ -284,6 +288,8 @@
 "Break duration" = "Pausens varaktighet";
 "Long break after" = "Lång paus efter";
 "Long break frequency" = "Hur ofta långa pauser tas";
+"Advance warning" = "Förvarning";
+"Notification" = "Notis";
 "Postpone" = "Skjut upp";
 "Delay" = "Fördröj";
 "Later" = "Senare";

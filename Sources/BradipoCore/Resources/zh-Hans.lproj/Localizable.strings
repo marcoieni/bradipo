@@ -70,6 +70,8 @@
 "End long break" = "结束长休息";
 "Snooze for %@" = "推迟%@";
 "Snooze until working hours" = "推迟至工作时间";
+"Short break in %@" = "%@ 后短休息";
+"Long break in %@" = "%@ 后长休息";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "关闭后只安排短休息。";
 "Long break length" = "长休息时长";
 "Short breaks before a long break" = "长休息前的短休息次数";
+"Warn before a break" = "休息前提醒";
+"Shows a small notice on every display. Your clicks go through it." = "在所有显示器上显示一个小提示。点按会穿透该提示。";
 "Snooze length" = "推迟时长";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "推迟的休息不计入长休息前的次数。经过这段时间后，会再次安排同一类型的休息。";
 "The work interval is shorter, so a snooze lasts at most %@." = "工作时段短于推迟时长，因此最多只能推迟%@。";
@@ -284,6 +288,8 @@
 "Break duration" = "休息长度";
 "Long break after" = "多久后长休息";
 "Long break frequency" = "长休息频率";
+"Advance warning" = "提前警告";
+"Notification" = "通知";
 "Postpone" = "推迟";
 "Delay" = "延迟";
 "Later" = "稍后";

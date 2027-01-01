@@ -103,6 +103,9 @@
 "Snooze for %@" = "Posticipa di %@";
 /* The same name outside working hours, which is also the tooltip of the menu's snooze button then. */
 "Snooze until working hours" = "Posticipa fino all’orario di lavoro";
+/* The notice that warns before a break starts, with the time left, such as "0:30". */
+"Short break in %@" = "Pausa breve tra %@";
+"Long break in %@" = "Pausa lunga tra %@";
 
 
 /* Lengths */
@@ -176,6 +179,8 @@
 "Turn off to take only short breaks." = "Disattiva per fare solo pause brevi.";
 "Long break length" = "Durata della pausa lunga";
 "Short breaks before a long break" = "Pause brevi prima di una pausa lunga";
+"Warn before a break" = "Avvisa prima di una pausa";
+"Shows a small notice on every display. Your clicks go through it." = "Mostra un piccolo avviso su ogni schermo. I clic lo attraversano.";
 "Snooze length" = "Durata del posticipo";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Una pausa posticipata non conta ai fini della pausa lunga. Dopo questo tempo ne torna una dello stesso tipo.";
 /* Under the snooze length while the work interval is shorter: the longest a snooze lasts then, such as "5 min". */
@@ -392,6 +397,9 @@
 "Break duration" = "Durata delle pause";
 "Long break after" = "Pausa lunga dopo";
 "Long break frequency" = "Frequenza della pausa lunga";
+/* Other words for the warning before a break: one given ahead of time, and a message on screen. */
+"Advance warning" = "Preavviso";
+"Notification" = "Notifica";
 "Postpone" = "Posticipa";
 "Delay" = "Ritarda";
 "Later" = "Più tardi";

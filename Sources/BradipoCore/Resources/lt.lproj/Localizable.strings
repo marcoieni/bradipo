@@ -70,6 +70,8 @@
 "End long break" = "Baigti ilgą pertrauką";
 "Snooze for %@" = "Atidėti šiam laikui: %@";
 "Snooze until working hours" = "Atidėti iki darbo pradžios";
+"Short break in %@" = "Trumpa pertrauka po %@";
+"Long break in %@" = "Ilga pertrauka po %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Išjunkite, jei norite tik trumpų pertraukų.";
 "Long break length" = "Ilgos pertraukos trukmė";
 "Short breaks before a long break" = "Trumpų pertraukų skaičius prieš ilgąją";
+"Warn before a break" = "Įspėti prieš pertrauką";
+"Shows a small notice on every display. Your clicks go through it." = "Rodo nedidelį pranešimą visuose ekranuose. Spustelėjimai eina kiaurai pro jį.";
 "Snooze length" = "Atidėjimo trukmė";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Atidėta pertrauka neįskaičiuojama į pertraukas iki ilgosios. Po tiek laiko vėl prasidės tos pačios rūšies pertrauka.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Atidėjimas trunka ne ilgiau kaip %@, nes darbo tarpsnis trumpesnis.";
@@ -284,6 +288,8 @@
 "Break duration" = "Pertraukų trukmė";
 "Long break after" = "Ilga pertrauka po";
 "Long break frequency" = "Ilgų pertraukų dažnis";
+"Advance warning" = "Išankstinis įspėjimas";
+"Notification" = "Pranešimas";
 "Postpone" = "Atidėti";
 "Delay" = "Uždelsti";
 "Later" = "Vėliau";

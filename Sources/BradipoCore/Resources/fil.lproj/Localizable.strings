@@ -70,6 +70,8 @@
 "End long break" = "Tapusin ang mahabang pahinga";
 "Snooze for %@" = "Ipagpaliban nang %@";
 "Snooze until working hours" = "Ipagpaliban hanggang oras ng trabaho";
+"Short break in %@" = "Maikling pahinga pagkalipas ng %@";
+"Long break in %@" = "Mahabang pahinga pagkalipas ng %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "I-off kung gusto mo lang ng maiikling pahinga.";
 "Long break length" = "Tagal ng mahabang pahinga";
 "Short breaks before a long break" = "Maiikling pahinga bago ang mahabang pahinga";
+"Warn before a break" = "Magbabala bago magpahinga";
+"Shows a small notice on every display. Your clicks go through it." = "Nagpapakita ng maliit na abiso sa lahat ng screen. Tumatagos dito ang mga pag-click mo.";
 "Snooze length" = "Tagal ng pagpapaliban";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Hindi binibilang ang ipinagpalibang pahinga para sa mahabang pahinga. Babalik ang parehong uri ng pahinga pagkalipas ng ganitong tagal.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Mas maikli ang tagal ng trabaho, kaya hanggang %@ lang ang pagpapaliban.";
@@ -284,6 +288,8 @@
 "Break duration" = "Tagal ng mga pahinga";
 "Long break after" = "Mahabang pahinga pagkatapos ng";
 "Long break frequency" = "Dalas ng mahabang pahinga";
+"Advance warning" = "Paunang babala";
+"Notification" = "Abiso";
 "Postpone" = "Ipagpaliban";
 "Delay" = "Antalahin";
 "Later" = "Mamaya";

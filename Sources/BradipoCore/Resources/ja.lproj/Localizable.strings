@@ -70,6 +70,8 @@
 "End long break" = "長い休憩を終了";
 "Snooze for %@" = "%@延期する";
 "Snooze until working hours" = "勤務時間まで延期";
+"Short break in %@" = "あと%@で短い休憩";
+"Long break in %@" = "あと%@で長い休憩";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "オフにすると短い休憩のみになります。";
 "Long break length" = "長い休憩の長さ";
 "Short breaks before a long break" = "長い休憩までの短い休憩の回数";
+"Warn before a break" = "休憩の前に予告";
+"Shows a small notice on every display. Your clicks go through it." = "すべてのディスプレイに小さな予告を表示します。クリックは予告を通り抜けます。";
 "Snooze length" = "延期する時間";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "延期した休憩は、長い休憩までの回数に含まれません。この時間が経つと、同じ種類の休憩がまた始まります。";
 "The work interval is shorter, so a snooze lasts at most %@." = "作業時間が延期する時間より短いため、延期できるのは最長%@です。";
@@ -284,6 +288,8 @@
 "Break duration" = "休憩時間の長さ";
 "Long break after" = "長い休憩までの回数";
 "Long break frequency" = "長い休憩の頻度";
+"Advance warning" = "事前の警告";
+"Notification" = "通知";
 "Postpone" = "先送り";
 "Delay" = "延期";
 "Later" = "あとで";

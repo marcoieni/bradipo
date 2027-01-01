@@ -70,6 +70,8 @@
 "End long break" = "Končaj dolg odmor";
 "Snooze for %@" = "Preloži za %@";
 "Snooze until working hours" = "Preloži do začetka delovnega časa";
+"Short break in %@" = "Kratek odmor čez %@";
+"Long break in %@" = "Dolg odmor čez %@";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "Izklopite, če želite samo kratke odmore.";
 "Long break length" = "Trajanje dolgega odmora";
 "Short breaks before a long break" = "Število kratkih odmorov pred dolgim";
+"Warn before a break" = "Opozori pred odmorom";
+"Shows a small notice on every display. Your clicks go through it." = "Prikaže majhno obvestilo na vseh zaslonih. Kliki gredo skozenj.";
 "Snooze length" = "Trajanje odloga";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Preložen odmor se ne šteje med odmore pred dolgim odmorom. Po tem času se vrne enaka vrsta odmora.";
 "The work interval is shorter, so a snooze lasts at most %@." = "Delovni interval je krajši, zato odlog traja največ %@.";
@@ -284,6 +288,8 @@
 "Break duration" = "Dolžina odmorov";
 "Long break after" = "Dolg odmor po";
 "Long break frequency" = "Pogostost dolgih odmorov";
+"Advance warning" = "Vnaprejšnje opozorilo";
+"Notification" = "Obvestilo";
 "Postpone" = "Preloži";
 "Delay" = "Zamik";
 "Later" = "Pozneje";

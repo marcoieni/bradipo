@@ -10,10 +10,11 @@ import Testing
 /// A time it's compared with is written `as TimeInterval` when it's a product such as `15 * 60`: `#expect` would
 /// otherwise compute it as an `Int`, which never equals the optional `TimeInterval`.
 func timeUntilNextTick(of timer: BreakTimer, countdown: MenuBarCountdown, menuIsOpen: Bool = false,
-                       voiceOverIsRunning: Bool = false, showsBreakBanner: Bool = true, at date: Date = mondayAfternoon,
-                       boundary: Date? = nil) -> TimeInterval? {
+                       voiceOverIsRunning: Bool = false, showsBreakBanner: Bool = true, warning: BreakWarning = .off,
+                       at date: Date = mondayAfternoon, boundary: Date? = nil) -> TimeInterval? {
     timer.timeUntilNextTick(menuBarCountdown: countdown, menuIsOpen: menuIsOpen, voiceOverIsRunning: voiceOverIsRunning,
-                            showsBreakBanner: showsBreakBanner, at: date, nextWorkingHoursBoundary: boundary)
+                            showsBreakBanner: showsBreakBanner, warning: warning, at: date,
+                            nextWorkingHoursBoundary: boundary)
 }
 
 @Test func alwaysTheCountdownTicksWithEachSecondItShows() {
@@ -185,6 +186,37 @@ func timeUntilNextTick(of timer: BreakTimer, countdown: MenuBarCountdown, menuIs
     #expect(timer.tick(at: 20 * 60 + 40.25, activity: .active) == .started)
 }
 
+@Test func neverTheAppWakesForTheWarningAndThenTicksWithEachSecondItCounts() {
+    let warning = BreakWarning(lead: 30)
+    var timer = workInterval(left: 15 * 60)
+    #expect(timeUntilNextTick(of: timer, countdown: .never, warning: warning) == 14 * 60 + 30 as TimeInterval)
+    // The countdown in the menu bar comes in before the warning.
+    #expect(timeUntilNextTick(of: timer, countdown: .nearBreaks, warning: warning) == 14 * 60 as TimeInterval)
+    // With 30.25 seconds left, the notice would read 0:31, so the app waits for the last quarter of it.
+    timer.tick(at: 20 * 60 - 30.25, activity: .active)
+    #expect(timeUntilNextTick(of: timer, countdown: .never, warning: warning) == 0.25)
+    // The timer can fire up to 0.1 s late. The notice then reads 0:30 until the end of that second.
+    timer.tick(at: 20 * 60 - 29.75, activity: .active)
+    #expect(timeUntilNextTick(of: timer, countdown: .never, warning: warning) == 0.75)
+}
+
+@Test func neverTheWarningsSecondsRecheckForACallThatKeepsItOffTheScreen() {
+    let warning = BreakWarning(lead: 30)
+    var timer = workInterval(left: 60)
+    timer.tick(at: 20 * 60 - 30, activity: .meeting)
+    #expect(timeUntilNextTick(of: timer, countdown: .never, warning: warning) == 1)
+}
+
+@Test func aBreakWithItsCountdownHiddenSleepsThroughTheLeadOfTheNextBreaksWarning() {
+    // The warning is for the work countdown. The last seconds of a break mean nothing to it.
+    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 60, now: 0)
+    timer.startBreak(at: 0, activity: .active)
+    let warning = BreakWarning(lead: 30)
+    #expect(timeUntilNextTick(of: timer, countdown: .never, showsBreakBanner: false, warning: warning) == 60)
+    timer.tick(at: 50, activity: .active)
+    #expect(timeUntilNextTick(of: timer, countdown: .never, showsBreakBanner: false, warning: warning) == 10)
+}
+
 @Test func neverTheEndOfWorkingHoursWakesTheAppWhenItComesBeforeTheBreak() {
     // At 16:55, with the hours ending at 17:00, the countdown starts over 5 minutes from now rather than run out in 15.
     #expect(timeUntilNextTick(of: workInterval(left: 15 * 60), countdown: .never,
@@ -323,7 +355,7 @@ func timeUntilNextTick(of timer: BreakTimer, countdown: MenuBarCountdown, menuIs
 /// Ticks bradipo's first 20-minute work interval and its 2-minute break as the app does, with the menu closed and
 /// VoiceOver off, at each moment that `timeUntilNextTick` asks for. It stops as the break runs its full length, and
 /// returns how many times the app woke for a tick, and when the break started.
-private func wakesForAWorkIntervalAndItsBreak(countdown: MenuBarCountdown)
+private func wakesForAWorkIntervalAndItsBreak(countdown: MenuBarCountdown, warning: BreakWarning = .off)
     -> (wakes: Int, breakStart: TimeInterval?) {
     var timer = BreakTimer(workDuration: BreakTimer.defaultWorkDuration,
                            breakDuration: BreakTimer.defaultShortBreakDuration, now: 0)
@@ -333,7 +365,7 @@ private func wakesForAWorkIntervalAndItsBreak(countdown: MenuBarCountdown)
     var breakStart: TimeInterval?
     // Far more wakes than a tick every second would take, so a schedule that stalls fails rather than hangs.
     for wakes in 1...10_000 {
-        guard let delay = timeUntilNextTick(of: timer, countdown: countdown) else { break }
+        guard let delay = timeUntilNextTick(of: timer, countdown: countdown, warning: warning) else { break }
         now += delay
         switch timer.tick(at: now, activity: .active) {
         case .started: breakStart = now
@@ -373,4 +405,12 @@ private func wakesForAWorkIntervalAndItsBreak(countdown: MenuBarCountdown)
     #expect(never.wakes == 121)
     // The break isn't late for the long sleep before it.
     #expect(never.breakStart == 20 * 60 as TimeInterval)
+}
+
+@Test func neverTheWarningWakesTheAppOnlyForItsOwnSeconds() {
+    // One wake as the warning comes up, 30 for its seconds, the last of which starts the break, and 120 for the break.
+    let warned = wakesForAWorkIntervalAndItsBreak(countdown: .never, warning: BreakWarning(lead: 30))
+    #expect(warned.wakes == 151)
+    // The warning doesn't put the break off.
+    #expect(warned.breakStart == 20 * 60 as TimeInterval)
 }

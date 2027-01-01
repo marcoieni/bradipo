@@ -70,6 +70,8 @@
 "End long break" = "നീണ്ട ഇടവേള അവസാനിപ്പിക്കുക";
 "Snooze for %@" = "%@ നേരത്തേക്ക് മാറ്റിവയ്ക്കുക";
 "Snooze until working hours" = "ജോലിസമയം വരെ മാറ്റിവയ്ക്കുക";
+"Short break in %@" = "%@ കഴിഞ്ഞാൽ ചെറിയ ഇടവേള";
+"Long break in %@" = "%@ കഴിഞ്ഞാൽ നീണ്ട ഇടവേള";
 
 /* Lengths */
 
@@ -133,6 +135,8 @@
 "Turn off to take only short breaks." = "ചെറിയ ഇടവേളകൾ മാത്രം മതിയെങ്കിൽ ഇത് ഓഫാക്കുക.";
 "Long break length" = "നീണ്ട ഇടവേളയുടെ ദൈർഘ്യം";
 "Short breaks before a long break" = "നീണ്ട ഇടവേളയ്ക്കു മുമ്പുള്ള ചെറിയ ഇടവേളകളുടെ എണ്ണം";
+"Warn before a break" = "ഇടവേളയ്ക്കു മുമ്പ് മുന്നറിയിപ്പ് നൽകുക";
+"Shows a small notice on every display. Your clicks go through it." = "എല്ലാ ഡിസ്പ്ലേകളിലും ഒരു ചെറിയ അറിയിപ്പ് കാണിക്കും. നിങ്ങളുടെ ക്ലിക്കുകൾ അതിലൂടെ കടന്നുപോകും.";
 "Snooze length" = "മാറ്റിവയ്ക്കുന്ന ദൈർഘ്യം";
 "A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "മാറ്റിവച്ച ഇടവേള നീണ്ട ഇടവേളയ്ക്കു മുമ്പുള്ള എണ്ണത്തിൽ ഉൾപ്പെടില്ല. ഇത്രയും സമയം കഴിഞ്ഞാൽ അതേ തരത്തിലുള്ള ഇടവേള വീണ്ടും വരും.";
 "The work interval is shorter, so a snooze lasts at most %@." = "ജോലി സമയം ഇതിലും കുറവായതിനാൽ ഇടവേള പരമാവധി %@ മാത്രമേ മാറ്റിവയ്ക്കാനാകൂ.";
@@ -284,6 +288,8 @@
 "Break duration" = "ഇടവേളയുടെ സമയദൈർഘ്യം";
 "Long break after" = "ഇത്ര കഴിഞ്ഞ് നീണ്ട ഇടവേള";
 "Long break frequency" = "നീണ്ട ഇടവേള എത്ര തവണ";
+"Advance warning" = "മുൻകൂർ മുന്നറിയിപ്പ്";
+"Notification" = "അറിയിപ്പ്";
 "Postpone" = "മാറ്റിവയ്ക്കുക";
 "Delay" = "വൈകിക്കുക";
 "Later" = "പിന്നീട്";
