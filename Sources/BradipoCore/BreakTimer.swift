@@ -126,11 +126,12 @@ public struct BreakTimer: Sendable {
     /// that starts over, as after time away as long as a short break, ends the snooze, and so does a break that starts.
     public private(set) var isSnoozed = false
     /// Whether the breaks to come are strict: once one starts, it can't be stopped, snoozed or made shorter by hand,
-    /// however it started. It can still be made longer or start over, and time away still ends it. A break that's
-    /// running stays as it started when this changes, so turning it off is no way out of a strict break.
+    /// however it started. It can still be made longer, have the time added taken back, or start over, and time away
+    /// still ends it. A break that's running stays as it started when this changes, so turning it off is no way out of
+    /// a strict break.
     public var strictBreaks = false
     /// Whether the running break started as a strict one (see `strictBreaks`).
-    private var isStrictBreak: Bool { activeBreak?.isStrict == true }
+    private var isStrictBreak: Bool { activeBreak?.shortestDuration != nil }
     /// Whether the menu, the banner and links offer to stop the break, which they do during one that isn't strict.
     public var canStopBreak: Bool { phase == .resting && !isStrictBreak }
     /// Whether they offer to snooze it. A snooze ends the break too, so it's whenever they offer to stop it.
@@ -303,10 +304,11 @@ public struct BreakTimer: Sendable {
     /// past a lowered `shortBreaksBeforeLongBreak`. Snoozing it puts that count back. A long break loses it once long
     /// breaks are turned off, as turning them on again starts a new cycle, so snoozing it then leaves every short
     /// break of that cycle to come. A short break has none: snoozing one takes it off the count as it is then.
-    /// `start` is how the break started, and `isStrict` is `strictBreaks` as it did. A break ends only through
+    /// `start` is how the break started. `shortestDuration` is the length that a strict break started with, which
+    /// `duration` never goes below, or nil if `strictBreaks` was off as the break started. A break ends only through
     /// `endActiveBreak(as:)`, which notes how.
     private var activeBreak: (kind: BreakKind, duration: TimeInterval, cycleEnd: Int?, start: BreakStart,
-                              isStrict: Bool)?
+                              shortestDuration: TimeInterval?)?
     private func length(of kind: BreakKind) -> TimeInterval { kind == .long ? longBreakDuration : breakDuration }
     private var remaining: TimeInterval
     private var lastTick: TimeInterval
@@ -522,7 +524,8 @@ public struct BreakTimer: Sendable {
     /// holds at zero has nothing to take, but time can be added to it: it runs again, and the break comes due once more
     /// when it runs out. Time can't be added or taken outside working hours, when each tick starts the work countdown
     /// over, nor during time away, which can start it over once the Mac is back, nor once a break has run out, which
-    /// the next tick finishes. Time can't be taken from a strict break. A move of no time is no move.
+    /// the next tick finishes. A strict break gives back only time that was added to it: it never gets shorter than it
+    /// started. A move of no time is no move.
     public func canMoveCountdown(by seconds: TimeInterval) -> Bool {
         canMoveCountdown(by: seconds, at: lastTick)
     }
@@ -538,7 +541,12 @@ public struct BreakTimer: Sendable {
             left = breakLeft(at: now)
             guard left > 0 else { return false }
         }
-        if seconds < 0 { return !isStrictBreak && left + seconds > 0 }
+        if seconds < 0 {
+            if let activeBreak, let shortest = activeBreak.shortestDuration, activeBreak.duration + seconds < shortest {
+                return false
+            }
+            return left + seconds > 0
+        }
         // A break's length is never less than what's left of it.
         return (activeBreak?.duration ?? left) + seconds <= TimeInterval(ScheduleLimits.longestSeconds)
     }
@@ -699,7 +707,7 @@ public struct BreakTimer: Sendable {
         let duration = length(of: kind)
         let start: BreakStart = byHand ? .byHand : isSnoozed ? .afterSnooze : .due
         activeBreak = (kind, duration, kind == .long ? max(shortBreaksTaken, shortBreaksBeforeLongBreak) : nil, start,
-                       strictBreaks)
+                       strictBreaks ? duration : nil)
         shortBreaksTaken = kind == .short && longBreaksEnabled ? shortBreaksTaken + 1 : 0
         remaining = duration
         lastTick = now

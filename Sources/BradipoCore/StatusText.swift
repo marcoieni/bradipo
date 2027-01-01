@@ -55,9 +55,10 @@ public struct StatusText: Sendable {
     /// takes the long break early. That item has nothing under its title, as the same thing holds both and this line,
     /// right above it, already says what, so the menu says it once.
     ///
-    /// During a strict break, it says why the item that stops the break is greyed out.
+    /// During a strict break, it says why the item that stops the break is greyed out, in the setting's own words.
+    /// They're short, as an open menu doesn't get wider when the break starts.
     public var breakActionSubtitle: String? {
-        if timer.phase == .resting, !timer.canStopBreak { return Self.strictBreakNote(in: locale) }
+        if timer.phase == .resting, !timer.canStopBreak { return Setting.strictBreaks.title(in: locale) }
         // A pause by hand keeps a break from starting whatever the activity, and during a break the action stops it.
         if timer.phase == .working, !timer.isManuallyPaused, let activityStatus { return activityStatus }
         return Self.breakActionSubtitle(for: timer, locale: locale)
@@ -130,8 +131,7 @@ public struct StatusText: Sendable {
         String(bradipo: "Snooze \(DurationDraft.title(Int(length), in: locale))", locale: locale)
     }
 
-    /// Why a strict break can't be stopped, or snoozed: under the menu's greyed-out item that stops a break, and on the
-    /// banner in place of its Snooze and Stop buttons.
+    /// Why a strict break can't be stopped, or snoozed: on the banner, in place of its Snooze and Stop buttons.
     public static func strictBreakNote(in locale: Locale = .interface) -> String {
         String(bradipo: "Strict breaks can't be stopped", locale: locale)
     }

@@ -827,8 +827,68 @@ private func strictBreak() -> BreakTimer {
     #expect(timer.remainingSeconds == 170)
     timer.restart(at: 20)
     #expect(timer.remainingSeconds == 180)
-    // Nor can the minute added be taken back.
+}
+
+@Test func timeAddedToAStrictBreakCanBeTakenBackButNoMore() {
+    var timer = strictBreak()
+    timer.moveCountdown(by: 60, at: 10)
+    timer.moveCountdown(by: 120, at: 10)
+    #expect(timer.remainingSeconds == 290)
+    // More than was added is turned down whole rather than in part.
+    #expect(!timer.canMoveCountdown(by: -240))
+    let movedTooFar = timer.moveCountdown(by: -240, at: 10)
+    #expect(!movedTooFar)
+    #expect(timer.remainingSeconds == 290)
+
+    for left in [230, 170, 110] {
+        #expect(timer.canMoveCountdown(by: -60))
+        timer.moveCountdown(by: -60, at: 10)
+        #expect(timer.remainingSeconds == left)
+    }
+    // It's as long as it started, so not even a second can go.
     #expect(!timer.canMoveCountdown(by: -60))
+    #expect(!timer.canMoveCountdown(by: -1))
+    // Time can be added and taken back again.
+    timer.moveCountdown(by: 60, at: 10)
+    timer.moveCountdown(by: -60, at: 10)
+    #expect(!timer.canMoveCountdown(by: -1))
+    #expect(timer.tick(at: 119, activity: .active) == nil)
+    #expect(timer.tick(at: 120, activity: .active) == .finished)
+}
+
+@Test func takingBackTimeNeverEndsAStrictBreak() {
+    var timer = strictBreak()
+    timer.moveCountdown(by: 60, at: 0)
+    // With 50 seconds to go, the break has already run into the minute that was added.
+    timer.tick(at: 130, activity: .active)
+    #expect(!timer.canMoveCountdown(by: -60))
+    let moved = timer.moveCountdown(by: -60, at: 130)
+    #expect(!moved)
+    #expect(timer.phase == .resting)
+}
+
+@Test func startingAStrictBreakOverLeavesItsShortestLength() {
+    var timer = strictBreak()
+    timer.moveCountdown(by: 60, at: 10)
+    // It starts over with the minute that was added, which can still be taken back, but nothing else.
+    timer.restart(at: 100)
+    #expect(timer.remainingSeconds == 180)
+    timer.moveCountdown(by: -60, at: 100)
+    #expect(timer.remainingSeconds == 120)
+    #expect(!timer.canMoveCountdown(by: -1))
+    timer.restart(at: 110)
+    #expect(timer.remainingSeconds == 120)
+    #expect(!timer.canMoveCountdown(by: -1))
+}
+
+@Test func aNewLengthInSettingsLeavesAStrictBreaksShortestLength() {
+    var timer = strictBreak()
+    timer.configure(workDuration: 60, breakDuration: 30, at: 10)
+    #expect(!timer.canMoveCountdown(by: -60))
+    timer.moveCountdown(by: 60, at: 10)
+    timer.moveCountdown(by: -60, at: 10)
+    #expect(timer.remainingSeconds == 110)
+    #expect(!timer.canMoveCountdown(by: -1))
 }
 
 @Test func timeAwayEndsAStrictBreak() {

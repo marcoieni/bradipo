@@ -24,7 +24,7 @@ With the menu open, press **⌘P** to pause or resume reminders, **⌘R** to res
 
 An action that the menu doesn't offer at the moment does nothing, such as taking a break while reminders are paused, or snoozing between breaks.
 
-With **Strict breaks** on in Settings, `stop-break`, `snooze-break`, `pause`, `toggle-pause` and `remove-time` do nothing during a break. `add-time` and `restart-timer` still work, as they only make it longer.
+During a strict break, `stop-break`, `snooze-break`, `pause` and `toggle-pause` do nothing, and `remove-time` can only take back time that was added to the break. `add-time` and `restart-timer` still work. A break is strict if **Strict breaks** was on in Settings when it started, so turning the setting on or off applies from the next break.
 
 During a break, `pause` and `toggle-pause` snooze the current break, then pause reminders. The end script and shortcut run, and **History** counts the break as snoozed.
 
@@ -80,7 +80,7 @@ For the other way around, to have bradipo run a shortcut when a break starts or 
 bradipo can't tell when a Focus is on, but an automation in the Shortcuts app can pause reminders while one is. Make an automation for when the Focus you choose turns on, with the **Open URLs** action and `bradipo://pause`. Make a second one for when that Focus turns off, with `bradipo://resume`. Set both to run without asking you first, with **Run Immediately** or by turning off **Confirm Before Run**.
 
 - If the Focus turns on during a break, the link snoozes the current break, then pauses reminders. So if your [start shortcut](automation.md#when-they-run) turns on that Focus, each break is snoozed as soon as it starts. Have the shortcut turn on a different Focus instead.
-- If the Focus turns on during a break with **Strict breaks** on, the link does nothing, so reminders aren't paused. Pause them in the menu once the break is over.
+- If the Focus turns on during a strict break, the link does nothing, so reminders aren't paused. Pause them in the menu once the break is over.
 - A pause with no end isn't kept when bradipo relaunches, such as after an update or a restart of the Mac, so reminders come back even if the Focus is still on. Pause them in the menu then.
 - bradipo has only one pause. So turning the Focus on drops the end you chose for a pause, and turning it off resumes reminders even if you paused them yourself.
 - When reminders resume, the countdown goes on from where it stopped, unless time away or the end of working hours started it over.

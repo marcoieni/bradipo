@@ -93,7 +93,7 @@ private let breakActionIndex = 1
     show(timer, in: items)
     let stop = breakAction(in: menu)
     #expect(stop.title == "Stop Short Break")
-    #expect(stop.subtitle == "Strict breaks can't be stopped")
+    #expect(stop.subtitle == "Strict breaks")
     #expect(!stop.isEnabled)
 
     // The next break isn't strict, so the same item stops it.

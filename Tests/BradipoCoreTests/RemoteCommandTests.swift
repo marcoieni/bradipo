@@ -396,6 +396,15 @@ func linksThatCutABreakShortDoNothingDuringAStrictOne(command: RemoteCommand) {
     #expect(RemoteCommand.restartTimer.action(for: strictlyResting) == .restartTimer)
 }
 
+@Test func removeTimeTakesBackOnlyWhatWasAddedToAStrictBreak() {
+    var timer = strictlyResting
+    timer.moveCountdown(by: 2 * 60, at: 0)
+    #expect(RemoteCommand.removeTime(minutes: 3).action(for: timer) == nil)
+    #expect(RemoteCommand.removeTime(minutes: 2).action(for: timer) == .moveCountdown(by: -2 * 60))
+    timer.moveCountdown(by: -2 * 60, at: 0)
+    #expect(RemoteCommand.removeTime(minutes: 1).action(for: timer) == nil)
+}
+
 @Test func takeBreakStartsOneWhileWorking() {
     #expect(RemoteCommand.takeBreak.action(for: working) == .takeBreak)
 }

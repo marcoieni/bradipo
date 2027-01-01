@@ -1186,7 +1186,7 @@ private struct BreakCard: View {
 
     /// The button that takes a minute from the break, or the one that adds a minute to it. It's dimmed while the timer
     /// won't move the countdown its way, such as with a minute or less left to take from, or for − during a strict
-    /// break.
+    /// break that no minute was added to.
     @ViewBuilder
     private func minuteButton(_ button: BreakCardPointer.Button, scale: CGFloat) -> some View {
         if let step = button.countdownStep {

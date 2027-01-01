@@ -213,6 +213,15 @@ private var resting: BreakTimer {
     #expect(shortcutWorks("+") == true)
     #expect(shortcutWorks("r") == true)
 
+    // A minute that was added can be taken back.
+    timer.moveCountdown(by: 60, at: 0)
+    show(timer, in: header)
+    #expect(try #require(button(named: "Remove a minute", in: header)).isEnabled)
+    #expect(shortcutWorks("-") == true)
+    timer.moveCountdown(by: -60, at: 0)
+    show(timer, in: header)
+    #expect(try #require(button(named: "Remove a minute", in: header)).isEnabled == false)
+
     // Once the break is over, reminders can be paused again.
     timer.tick(at: 5 * 60, activity: .active)
     show(timer, in: header)

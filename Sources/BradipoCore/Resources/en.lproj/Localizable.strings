@@ -57,8 +57,7 @@
 "Stop Long Break" = "Stop Long Break";
 /* Under the break action, during the last short break of a cycle. */
 "Long break next" = "Long break next";
-/* Under the greyed-out Stop Short Break or Stop Long Break while Strict breaks is on, and on the banner in place of
-   its Snooze and Stop buttons. */
+/* On the banner during a strict break, in place of its Snooze and Stop buttons. */
 "Strict breaks can't be stopped" = "Strict breaks can't be stopped";
 /* VoiceOver's name for the menu's snooze button, which takes the pause button's place during a break. */
 "Snooze Short Break" = "Snooze Short Break";
@@ -187,6 +186,7 @@
 "Short breaks before a long break" = "Short breaks before a long break";
 "Warn before a break" = "Warn before a break";
 "Shows a small notice on every display. Your clicks go through it." = "Shows a small notice on every display. Your clicks go through it.";
+/* A setting, and during a strict break also what's under the menu's greyed-out Stop Short Break or Stop Long Break. */
 "Strict breaks" = "Strict breaks";
 "You can't stop, snooze or shorten a break once it starts." = "You can't stop, snooze or shorten a break once it starts.";
 "Snooze length" = "Snooze length";
