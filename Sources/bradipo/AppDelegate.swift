@@ -473,6 +473,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // Settings presents its restore confirmation as a sheet on the window.
         if let waiting = NSApp.modalWindow ?? NSApp.windows.first(where: { $0.isVisible && $0.attachedSheet != nil }) {
             waiting.presentFromMenuBar()
+            overlay.raise(waiting)
             return
         }
         guard let button = statusItem.button else { return }
@@ -840,6 +841,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func presentSettings() {
         settings.presentFromMenuBar()
+        overlay.raise(settings)
     }
 
     @objc private func resumeReminders() {

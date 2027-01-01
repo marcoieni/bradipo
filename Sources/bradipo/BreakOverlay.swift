@@ -334,12 +334,23 @@ final class BreakOverlay: NSObject {
         perform(#selector(raise), with: window, afterDelay: 0, inModes: [.default, .modalPanel])
     }
 
-    @objc private func raise(_ window: NSWindow) {
+    /// Brings a window of bradipo's above the cover, or does nothing without one. Call it for a window that someone
+    /// asks for too, as macOS can leave the keyboard with the app in front.
+    @objc func raise(_ window: NSWindow) {
         guard !covers.isEmpty else { return }
         // A sheet shows over its window. The Colors panel, which the accent color's well opens, doesn't take the
         // keyboard as it opens, so it's raised ahead of that.
         for window in [window.sheetParent, window, window is SettingsWindow ? NSColorPanel.shared : nil] {
             if let window { raisedWindows.raise(window) }
+        }
+        putBannersUnderAlert()
+    }
+
+    /// An alert raised above the cover has the banners' level, and a banner could be on its buttons.
+    private func putBannersUnderAlert() {
+        guard let alert = NSApp.modalWindow else { return }
+        for banner in banners where banner.level == alert.level {
+            banner.order(.below, relativeTo: alert.windowNumber)
         }
     }
 
@@ -402,6 +413,7 @@ final class BreakOverlay: NSObject {
                 panel.orderFrontRegardless()
             }
         }
+        putBannersUnderAlert()
         if animated {
             NSAnimationContext.runAnimationGroup { context in
                 context.duration = 0.55

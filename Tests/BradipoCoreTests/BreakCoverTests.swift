@@ -54,6 +54,18 @@ import Testing
     #expect(sheet.level == .normal)
 }
 
+/// Settings and a waiting alert are raised each time someone asks for them, whether or not a break covers the screen.
+@MainActor @Test func aWindowStaysAtItsLevelWithoutACover() throws {
+    let (defaults, suite) = try registeredDefaults()
+    defer { defaults.removePersistentDomain(forName: suite) }
+    defaults.set(true, forKey: DefaultsKey.coverScreen)
+    let overlay = BreakOverlay(defaults: defaults, onEndBreak: {}, onSnoozeBreak: { _ in }, onMoveCountdown: { _ in },
+                               onRestart: {})
+    let window = NSWindow()
+    overlay.raise(window)
+    #expect(window.level == .normal)
+}
+
 /// A click on a cover must not reach the app under it, while one on the glow must.
 @MainActor @Test func theCoverTakesTheClicksAndTheGlowDoesNot() {
     #expect(!panel(.cover).ignoresMouseEvents)
