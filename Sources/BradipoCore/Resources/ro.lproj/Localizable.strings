@@ -141,9 +141,13 @@
 "Days and hours" = "Zile și ore";
 "Preview a break" = "Previzualizează o pauză";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Afișează marginea luminoasă și bannerul așa cum ar face-o o pauză scurtă. Nu contează ca pauză.";
+"Cover the screen during breaks" = "Acoperă ecranul în timpul pauzelor";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Ascunde aplicațiile până la sfârșitul pauzei. Ca s-o oprești mai devreme, apasă Esc sau dă clic pe „Oprește” în banner.";
 "Show the break banner" = "Afișează bannerul de pauză";
 "Without it, a break shows only the border glow." = "Fără banner, în timpul pauzei se luminează doar marginea ecranului.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Lumina de pe margine e la 0%, așa că fără banner o pauză nu afișează nimic.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "Când pauzele acoperă ecranul, bannerul apare întotdeauna.";
 "Banner size and position" = "Dimensiunea și poziția bannerului";
 "Drag the banner during a break or a preview to move or resize it." = "Trage de banner în timpul unei pauze sau al unei previzualizări pentru a-l muta sau redimensiona.";
 "Short break phrases" = "Mesaje pentru pauze scurte";
@@ -326,6 +330,7 @@
 "Microphone only" = "Doar microfonul";
 "Wait" = "Așteaptă";
 "Fullscreen" = "Ecran întreg";
+"Fullscreen breaks" = "Pauze pe tot ecranul";
 "Games" = "Jocuri";
 "In front" = "În prim-plan";
 "Icon" = "Pictogramă";

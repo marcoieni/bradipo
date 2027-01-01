@@ -141,9 +141,13 @@
 "Days and hours" = "Dnevi in ure";
 "Preview a break" = "Predogled odmora";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Prikaže sij ob robu in pasico, kot ju prikaže kratek odmor. Ne šteje se kot odmor.";
+"Cover the screen during breaks" = "Prekrij zaslon med odmori";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Skrije aplikacije do konca odmora. Če ga želite končati prej, pritisnite Esc ali kliknite »Končaj« na pasici.";
 "Show the break banner" = "Prikaži pasico za odmor";
 "Without it, a break shows only the border glow." = "Brez pasice med odmorom sveti samo rob zaslona.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Sij ob robu je na 0 %, zato brez pasice odmor ne prikaže ničesar.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "Kadar odmori prekrijejo zaslon, je pasica vedno prikazana.";
 "Banner size and position" = "Velikost in položaj pasice";
 "Drag the banner during a break or a preview to move or resize it." = "Med odmorom ali predogledom povlecite pasico, da jo premaknete ali ji spremenite velikost.";
 "Short break phrases" = "Besedila za kratke odmore";
@@ -326,6 +330,7 @@
 "Microphone only" = "Samo mikrofon";
 "Wait" = "Počakaj";
 "Fullscreen" = "Cel zaslon";
+"Fullscreen breaks" = "Celozaslonski odmori";
 "Games" = "Igre";
 "In front" = "V ospredju";
 "Icon" = "Ikona";

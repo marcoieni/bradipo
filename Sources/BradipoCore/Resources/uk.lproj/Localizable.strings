@@ -141,9 +141,13 @@
 "Days and hours" = "Дні й години";
 "Preview a break" = "Попередній перегляд перерви";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Показує підсвічування країв і банер так, як коротка перерва. Не зараховується як перерва.";
+"Cover the screen during breaks" = "Закривати екран під час перерв";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Приховує програми до кінця перерви. Щоб завершити її раніше, натисніть Esc або «Завершити» на банері.";
 "Show the break banner" = "Показувати банер перерви";
 "Without it, a break shows only the border glow." = "Якщо вимкнути, під час перерви світитимуться лише краї екрана.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Підсвічування країв на 0%, тож без банера під час перерви нічого не видно.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "Коли перерви закривають екран, банер показується завжди.";
 "Banner size and position" = "Розмір і положення банера";
 "Drag the banner during a break or a preview to move or resize it." = "Під час перерви чи попереднього перегляду перетягніть банер, щоб перемістити його чи змінити розмір.";
 "Short break phrases" = "Фрази для коротких перерв";
@@ -326,6 +330,7 @@
 "Microphone only" = "Лише мікрофон";
 "Wait" = "Чекати";
 "Fullscreen" = "На весь екран";
+"Fullscreen breaks" = "Повноекранні перерви";
 "Games" = "Ігри";
 "In front" = "На передньому плані";
 "Icon" = "Іконка";

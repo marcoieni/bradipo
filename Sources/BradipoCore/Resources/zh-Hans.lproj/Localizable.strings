@@ -141,9 +141,13 @@
 "Days and hours" = "日期和时段";
 "Preview a break" = "预览休息";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "像短休息一样显示屏幕边缘的光效和横幅。不计为休息。";
+"Cover the screen during breaks" = "休息时遮盖屏幕";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "在休息结束前隐藏你的 App。若要提前结束，请按 Esc 或点按横幅上的“结束”。";
 "Show the break banner" = "显示休息横幅";
 "Without it, a break shows only the border glow." = "关闭后，休息时只有屏幕边缘发光。";
 "The border glow is at 0%, so without the banner a break shows nothing." = "边缘发光强度为 0%，因此没有横幅时，休息期间不会显示任何内容。";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "休息遮盖屏幕时，横幅始终显示。";
 "Banner size and position" = "横幅大小和位置";
 "Drag the banner during a break or a preview to move or resize it." = "休息或预览期间可拖动横幅来移动它或调整大小。";
 "Short break phrases" = "短休息提示语";
@@ -326,6 +330,7 @@
 "Microphone only" = "仅麦克风";
 "Wait" = "等待";
 "Fullscreen" = "全屏幕";
+"Fullscreen breaks" = "全屏休息";
 "Games" = "游戏";
 "In front" = "前台";
 "Icon" = "图标";

@@ -141,9 +141,13 @@
 "Days and hours" = "دن اور اوقات";
 "Preview a break" = "وقفے کا پیش نظارہ";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "مختصر وقفے کی طرح کنارے کی روشنی اور بینر دکھاتا ہے۔ اسے وقفہ شمار نہیں کیا جاتا۔";
+"Cover the screen during breaks" = "وقفوں کے دوران اسکرین ڈھانپیں";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "وقفہ ختم ہونے تک آپ کی ایپس چھپی رہتی ہیں۔ اسے جلد ختم کرنے کے لیے Esc دبائیں یا بینر پر ”ختم کریں“ پر کلک کریں۔";
 "Show the break banner" = "وقفے کا بینر دکھائیں";
 "Without it, a break shows only the border glow." = "اسے بند کرنے پر وقفے کے دوران صرف کنارے کی روشنی دکھائی دیتی ہے۔";
 "The border glow is at 0%, so without the banner a break shows nothing." = "کنارے کی روشنی ۰٪ پر ہے، اس لیے بینر کے بغیر وقفے میں کچھ دکھائی نہیں دیتا۔";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "جب وقفے اسکرین ڈھانپتے ہیں تو بینر ہمیشہ دکھائی دیتا ہے۔";
 "Banner size and position" = "بینر کا سائز اور جگہ";
 "Drag the banner during a break or a preview to move or resize it." = "وقفے یا پیش نظارے کے دوران بینر کو کھینچ کر اس کی جگہ یا سائز بدلیں۔";
 "Short break phrases" = "مختصر وقفے کے جملے";
@@ -326,6 +330,7 @@
 "Microphone only" = "صرف مائیکروفون";
 "Wait" = "انتظار";
 "Fullscreen" = "پوری اسکرین";
+"Fullscreen breaks" = "فل اسکرین وقفے";
 "Games" = "گیمز";
 "In front" = "سامنے";
 "Icon" = "آئیکن";

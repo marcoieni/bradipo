@@ -361,11 +361,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard NSApp.isActive, !showsKeyWindow, let app = activity.appInFront, !app.isTerminated else { return }
         NSApp.yieldActivation(to: app)
         app.activate(from: .current, options: [])
+        // The app is in front again, but a break that covers it keeps the keyboard.
+        overlay.takeKeyboardSoon()
     }
 
-    /// The break overlay's panels can't become key, so they don't count.
+    /// The break overlay's panels don't count: one only takes the keyboard from an app that a break covers.
     private var showsKeyWindow: Bool {
-        NSApp.windows.contains { $0.isVisible && $0.canBecomeKey }
+        NSApp.windows.contains { $0.isVisible && $0.canBecomeKey && !($0 is ReminderPanel) }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
@@ -568,7 +570,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard let delay = clock.timeUntilNextTick(
             menuBarCountdown: menuBarCountdown, menuIsOpen: isOpeningOrTrackingMenu,
             voiceOverIsRunning: NSWorkspace.shared.isVoiceOverEnabled,
-            showsBreakBanner: defaults.bool(forKey: DefaultsKey.showBreakBanner), at: date,
+            showsBreakBanner: overlay.showsBanner, at: date,
             nextWorkingHoursBoundary: boundary
         ) else {
             timer = nil
@@ -645,12 +647,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         dimmedCountdown.image = .template(of: digits, in: titleRect, size: button.bounds.size)
     }
 
-    /// The banner never takes VoiceOver's focus and the sounds are off by default, so this is how VoiceOver tells
-    /// someone that a break has begun or run its full length. It follows the render, which picks the phrase of a break
-    /// that begins. It marks the changes `BreakTimer.tick` reports, as the sounds do, and a break that a link starts or
-    /// stops (see `announceBreakByHand(since:)`, which says a link's snooze itself). A break started from the menu
-    /// isn't announced as it begins: VoiceOver has just read the item that started it. One stopped or snoozed from the
-    /// menu or the banner, or ended by time away, isn't announced as it ends.
+    /// The banner takes VoiceOver's focus only on a break that covers the screen, and the sounds are off by default, so
+    /// this is how VoiceOver tells someone that a break has begun or run its full length. It follows the render, which
+    /// picks the phrase of a break that begins. It marks the changes `BreakTimer.tick` reports, as the sounds do, and
+    /// a break that a link starts or stops (see `announceBreakByHand(since:)`, which says a link's snooze itself). A
+    /// break started from the menu isn't announced as it begins: VoiceOver has just read the item that started it. One stopped
+    /// or snoozed from the menu or the banner, or ended by time away, isn't announced as it ends.
     private func announce(_ transition: BreakTransition, of kind: BreakKind) {
         let title = kind.title()
         let text = switch transition {

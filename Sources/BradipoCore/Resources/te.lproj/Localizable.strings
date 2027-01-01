@@ -141,9 +141,13 @@
 "Days and hours" = "రోజులు, వేళలు";
 "Preview a break" = "విరామం ప్రివ్యూ";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "చిన్న విరామంలాగే అంచుల వెలుగును, బ్యానర్‌ను చూపుతుంది. దీన్ని విరామంగా లెక్కించరు.";
+"Cover the screen during breaks" = "విరామాల్లో స్క్రీన్‌ను కప్పు";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "విరామం ముగిసే వరకు మీ యాప్‌లను దాచిపెడుతుంది. ముందుగానే ముగించడానికి Esc నొక్కండి లేదా బ్యానర్‌లో “ముగించు” క్లిక్ చేయండి.";
 "Show the break banner" = "విరామ బ్యానర్ చూపు";
 "Without it, a break shows only the border glow." = "దీన్ని ఆఫ్ చేస్తే విరామంలో అంచుల వెలుగు మాత్రమే కనిపిస్తుంది.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "అంచుల వెలుగు 0% వద్ద ఉంది, కాబట్టి బ్యానర్ లేకుంటే విరామంలో ఏమీ కనిపించదు.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "విరామాలు స్క్రీన్‌ను కప్పినప్పుడు బ్యానర్ ఎప్పుడూ కనిపిస్తుంది.";
 "Banner size and position" = "బ్యానర్ పరిమాణం, స్థానం";
 "Drag the banner during a break or a preview to move or resize it." = "స్థానం లేదా పరిమాణం మార్చడానికి విరామంలో లేదా ప్రివ్యూలో బ్యానర్‌ను లాగండి.";
 "Short break phrases" = "చిన్న విరామం కోసం వాక్యాలు";
@@ -326,6 +330,7 @@
 "Microphone only" = "మైక్రోఫోన్ మాత్రమే";
 "Wait" = "వేచి ఉండు";
 "Fullscreen" = "ఫుల్‌స్క్రీన్";
+"Fullscreen breaks" = "ఫుల్‌స్క్రీన్ విరామాలు";
 "Games" = "గేమ్‌లు";
 "In front" = "ముందుభాగంలో";
 "Icon" = "చిహ్నం";

@@ -141,9 +141,13 @@
 "Days and hours" = "Siku na saa";
 "Preview a break" = "Onyesho la awali la mapumziko";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Huonyesha mwangaza wa ukingo na bango kama mapumziko mafupi. Halihesabiwi kama mapumziko.";
+"Cover the screen during breaks" = "Funika skrini wakati wa mapumziko";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Huficha programu zako hadi mapumziko yaishe. Ili kuyamaliza mapema, bonyeza Esc au bofya “Maliza” kwenye bango.";
 "Show the break banner" = "Onyesha bango la mapumziko";
 "Without it, a break shows only the border glow." = "Ukizima bango, utaona mwangaza wa ukingo pekee wakati wa mapumziko.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Mwangaza wa ukingo uko kwenye 0%, kwa hivyo bila bango, mapumziko hayaonyeshi chochote.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "Mapumziko yanapofunika skrini, bango huonekana kila wakati.";
 "Banner size and position" = "Ukubwa na mahali pa bango";
 "Drag the banner during a break or a preview to move or resize it." = "Buruta bango wakati wa mapumziko au onyesho la awali ili kulihamisha au kubadili ukubwa wake.";
 "Short break phrases" = "Ujumbe wa mapumziko mafupi";
@@ -326,6 +330,7 @@
 "Microphone only" = "Maikrofoni pekee";
 "Wait" = "Subiri";
 "Fullscreen" = "Skrini nzima";
+"Fullscreen breaks" = "Mapumziko ya skrini nzima";
 "Games" = "Michezo";
 "In front" = "Mbele";
 "Icon" = "Ikoni";

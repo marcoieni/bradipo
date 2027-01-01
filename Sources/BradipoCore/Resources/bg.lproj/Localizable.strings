@@ -141,9 +141,13 @@
 "Days and hours" = "Дни и часове";
 "Preview a break" = "Преглед на почивка";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Показва сиянието по края на екрана и банера, както при кратка почивка. Не се брои за почивка.";
+"Cover the screen during breaks" = "Закривай екрана по време на почивките";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Скрива приложенията до края на почивката. За да я приключите по-рано, натиснете Esc или щракнете върху „Приключи“ в банера.";
 "Show the break banner" = "Показвай банера за почивка";
 "Without it, a break shows only the border glow." = "Без банера се вижда само сиянието по края на екрана.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Сиянието по ръба е на 0%, затова без банера по време на почивка не се вижда нищо.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "Когато почивките закриват екрана, банерът се показва винаги.";
 "Banner size and position" = "Размер и позиция на банера";
 "Drag the banner during a break or a preview to move or resize it." = "По време на почивка или преглед плъзнете банера, за да го преместите или преоразмерите.";
 "Short break phrases" = "Послания за кратките почивки";
@@ -326,6 +330,7 @@
 "Microphone only" = "Само микрофон";
 "Wait" = "Чакане";
 "Fullscreen" = "Пълен екран";
+"Fullscreen breaks" = "Почивки на цял екран";
 "Games" = "Игри";
 "In front" = "На преден план";
 "Icon" = "Икона";

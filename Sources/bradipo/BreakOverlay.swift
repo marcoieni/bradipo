@@ -1,5 +1,6 @@
 import AppKit
 import BradipoCore
+import Carbon.HIToolbox
 import ColorSync
 import Observation
 import SwiftUI
@@ -8,6 +9,20 @@ import SwiftUI
 final class BreakOverlay: NSObject {
     private var glows: [ReminderPanel] = []
     private var banners: [ReminderPanel] = []
+    /// What hides the apps on every display during a break, or a preview of one, while Settings has breaks cover the
+    /// screen. The glow is drawn on them then, rather than on panels of its own.
+    private var covers: [ReminderPanel] = []
+    /// bradipo's own windows brought above the covers, such as Settings chosen from the menu, with the level that each
+    /// goes back to.
+    private var raisedWindows: [(window: NSWindow, level: NSWindow.Level)] = []
+    /// As a banner that has the keyboard goes, AppKit gives the keyboard to another window of bradipo's, such as
+    /// Settings under the cover, which nobody asked to see.
+    private var isDismissingBanners = false
+    /// When a banner over a cover can take the keyboard, on the clock of `BreakTimer.now`: once the break has faded
+    /// in, so that an Esc or a key meant for an app as the break comes up still goes there. It's as long with Reduce
+    /// Motion, which shows the break at once.
+    private var keyboardDue: TimeInterval = 0
+    private static let fadeDuration: TimeInterval = 0.55
     /// A drag of the glow's slider in Settings holds its preview until the drag ends.
     private var isHoldingGlowPreview = false
     /// Hides the glow a second after `previewGlowBriefly()` was last called. After a change made with the mouse button
@@ -19,8 +34,11 @@ final class BreakOverlay: NSObject {
     /// Where the overlay reads and saves its settings and the banners' placements: the app's own, except in the tests.
     /// The banner and the glow read the accent color from the app's own settings even then.
     private let defaults: UserDefaults
-    private var showsBanner: Bool { defaults.bool(forKey: DefaultsKey.showBreakBanner) }
-    /// Off until turned on, so people watching a screen share or recording don't see the glow or the banner.
+    private var coversScreen: Bool { defaults.bool(forKey: DefaultsKey.coverScreen) }
+    /// A cover always has the banner on it, whatever the banner's own switch says: without it, there would be no
+    /// phrase, no time left, and no button to stop the break.
+    var showsBanner: Bool { coversScreen || defaults.bool(forKey: DefaultsKey.showBreakBanner) }
+    /// Off until turned on, so people watching a screen share or recording don't see the glow, the banner or the cover.
     private var sharingType: NSWindow.SharingType {
         defaults.bool(forKey: DefaultsKey.showBreaksInScreenSharing) ? .readOnly : .none
     }
@@ -29,7 +47,10 @@ final class BreakOverlay: NSObject {
     let breakScreen = BreakScreen()
     /// The break on screen, or the preview of one. It's set only as one starts or ends: a tick changes its timer.
     private var countdown: BreakCountdown? {
-        didSet { breakScreen.showing = countdown.map { $0.isPreview ? .preview : .break } }
+        didSet {
+            breakScreen.showing = countdown.map { $0.isPreview ? .preview : .break }
+            keyboardDue = BreakTimer.now + Self.fadeDuration
+        }
     }
     /// The next tick of a preview, which runs on a timer of its own: the app ticks only its own timer, and with the
     /// sloth in the countdown's place, its ticks can be 20 minutes apart. Nil while there's no preview.
@@ -67,6 +88,18 @@ final class BreakOverlay: NSObject {
             self,
             selector: #selector(systemWillSleep),
             name: NSWorkspace.willSleepNotification,
+            object: nil
+        )
+        NSWorkspace.shared.notificationCenter.addObserver(
+            self,
+            selector: #selector(appActivated),
+            name: NSWorkspace.didActivateApplicationNotification,
+            object: nil
+        )
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(windowBecameKey),
+            name: NSWindow.didBecomeKeyNotification,
             object: nil
         )
     }
@@ -247,6 +280,7 @@ final class BreakOverlay: NSObject {
     /// whichever is on screen. A preview of a break takes the lengths saved too, as the app's timer does for a break,
     /// such as for the snooze button.
     func applySettings() {
+        let wasCovered = !covers.isEmpty
         intensity.value = BorderGlowIntensity.savedValue(in: defaults)
         if let countdown, countdown.isPreview {
             var timer = countdown.timer
@@ -256,7 +290,9 @@ final class BreakOverlay: NSObject {
             runPreview(countdown, on: timer)
         }
         updatePanels()
-        for panel in glows + banners { panel.sharingType = sharingType }
+        // Settings stays in view when it's where the cover was just turned on.
+        if !wasCovered, !covers.isEmpty, let window = NSApp.keyWindow { raise(window) }
+        for panel in glows + covers + banners { panel.sharingType = sharingType }
     }
 
     func setGlowIntensity(_ value: Double) {
@@ -267,7 +303,7 @@ final class BreakOverlay: NSObject {
         if wasOff || value == 0 { updatePanels() }
         // The slider tracks the mouse in a nested run loop. Flush the other
         // windows' SwiftUI layout and layer updates before the next drag event.
-        for panel in glows {
+        for panel in glows + covers {
             panel.contentView?.layoutSubtreeIfNeeded()
             panel.displayIfNeeded()
         }
@@ -287,6 +323,7 @@ final class BreakOverlay: NSObject {
 
     @objc private func displaysChanged() {
         dismiss(&glows)
+        dismiss(&covers)
         dismissBanners()
         updatePanels()
     }
@@ -302,22 +339,86 @@ final class BreakOverlay: NSObject {
     /// Closes the menu of snooze lengths too, which opens from a banner.
     private func dismissBanners() {
         snoozeMenu?.cancelTrackingWithoutAnimation()
+        isDismissingBanners = true
         dismiss(&banners)
+        isDismissingBanners = false
+    }
+
+    /// Takes the covers away, and puts the windows that were above them back at their own levels.
+    private func uncover() {
+        dismiss(&covers)
+        for (window, level) in raisedWindows { window.level = level }
+        raisedWindows.removeAll()
+    }
+
+    /// Anything of bradipo's that takes the keyboard while the screen is covered, such as Settings or an alert, comes
+    /// above the cover, as it would be typed into unseen. A window that was already open as the cover came up is
+    /// covered like any other app's, until it's asked for again.
+    @objc private func windowBecameKey(_ notification: Notification) {
+        guard !covers.isEmpty, !isDismissingBanners, let window = notification.object as? NSWindow,
+              !(window is ReminderPanel) else { return }
+        raise(window)
+    }
+
+    private func raise(_ window: NSWindow) {
+        // A sheet shows over its window. The Colors panel, which the accent color's well opens, doesn't take the
+        // keyboard as it opens, so it's raised ahead of that.
+        for window in [window.sheetParent, window, window is SettingsWindow ? NSColorPanel.shared : nil] {
+            guard let window, !raisedWindows.contains(where: { $0.window === window }) else { continue }
+            raisedWindows.append((window, window.level))
+            window.level = .aboveBreakCover(window.level)
+        }
+    }
+
+    /// An app that comes to the front while the screen is covered, as with Command-Tab, takes the keyboard. bradipo and
+    /// other accessory apps don't count: their windows can be above the cover.
+    @objc private func appActivated(_ notification: Notification) {
+        let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+        if app?.activationPolicy == .regular { takeKeyboardSoon() }
+    }
+
+    /// Has a banner take the keyboard while the screen is covered, once the break has faded in and an app being
+    /// activated has settled, as its window would otherwise take the keyboard right back. It waits for an open menu to
+    /// close. Does nothing while the screen isn't covered.
+    func takeKeyboardSoon() {
+        NSObject.cancelPreviousPerformRequests(withTarget: self, selector: #selector(takeKeyboard), object: nil)
+        guard !covers.isEmpty else { return }
+        perform(#selector(takeKeyboard), with: nil, afterDelay: max(0.1, keyboardDue - BreakTimer.now),
+                inModes: [.default, .modalPanel])
+    }
+
+    /// Gives the keyboard to the banner on the active display, so that nobody types into an app they can't see, Esc
+    /// stops the break, and VoiceOver finds the banner. The app in front stays in front, and macOS gives it the
+    /// keyboard back as the banner goes. A window of bradipo's above the cover keeps the keyboard.
+    @objc private func takeKeyboard() {
+        guard !covers.isEmpty, !raisedWindows.contains(where: { $0.window.isKeyWindow }) else { return }
+        (banners.first { $0.screen == NSScreen.main } ?? banners.first)?.makeKey()
     }
 
     private func dismiss(_ panels: inout [ReminderPanel]) {
+        // One that has the keyboard would otherwise hand it to the next.
+        panels.forEach { $0.takesKeyboard = false }
         panels.forEach { $0.orderOut(nil) }
         panels.removeAll()
     }
 
     private func updatePanels(animated: Bool = false) {
         var added: [ReminderPanel] = []
-        if intensity.value == 0 || (countdown == nil && !isPreviewingGlow) {
+        if !coversScreen || countdown == nil {
+            uncover()
+        } else if covers.isEmpty {
+            covers = NSScreen.screens.map { screen in
+                ReminderPanel(content: GlowHostingView(rootView: ScreenGlow(intensity: intensity, coversScreen: true)),
+                              frame: screen.frame, role: .cover)
+            }
+            added += covers
+        }
+        if intensity.value == 0 || !covers.isEmpty || (countdown == nil && !isPreviewingGlow) {
             dismiss(&glows)
         } else if glows.isEmpty {
             glows = NSScreen.screens.map { screen in
                 ReminderPanel(content: GlowHostingView(rootView: ScreenGlow(intensity: intensity)),
-                              frame: screen.frame, receivesClicks: false)
+                              frame: screen.frame, role: .glow)
             }
             added += glows
         }
@@ -334,6 +435,10 @@ final class BreakOverlay: NSObject {
             }
         } else {
             dismissBanners()
+        }
+        for banner in banners {
+            banner.level = covers.isEmpty ? .floating : .aboveBreakCover(.floating)
+            banner.takesKeyboard = !covers.isEmpty
         }
         guard !added.isEmpty else { return }
         // AppKit lists visible windows front to back on the active Space.
@@ -353,7 +458,7 @@ final class BreakOverlay: NSObject {
         }
         if animated {
             NSAnimationContext.runAnimationGroup { context in
-                context.duration = 0.55
+                context.duration = Self.fadeDuration
                 added.forEach { $0.animator().alphaValue = 1 }
             } completionHandler: { [weak self] in
                 Task { @MainActor in self?.refreshBannerCursor() }
@@ -361,6 +466,7 @@ final class BreakOverlay: NSObject {
         } else {
             refreshBannerCursor()
         }
+        takeKeyboardSoon()
     }
 
     /// What a banner's button asks of the break or the preview it shows.
@@ -519,7 +625,9 @@ final class BreakOverlay: NSObject {
         card.placement = placement
         card.sizingOptions = []
         card.rootView.naturalSize = size
-        return ReminderPanel(content: card, frame: placement.savedFrame, receivesClicks: true)
+        let panel = ReminderPanel(content: card, frame: placement.savedFrame, role: .banner)
+        panel.onEscape = { [weak card] in card?.rootView.act(.stop) }
+        return panel
     }
 
     /// The card of a banner that shows `countdown`. What VoiceOver presses goes where a click does, to the break or to
@@ -567,9 +675,47 @@ private extension NSScreen {
     }
 }
 
-private final class ReminderPanel: NSPanel {
-    override var canBecomeKey: Bool { false }
+extension NSWindow.Level {
+    /// Hides every app and the Dock, but never the menu bar: with it, bradipo's menu is always there to end a break or
+    /// quit bradipo from, whatever else happens.
+    static let breakCover = Self(Int(CGWindowLevelForKey(.dockWindow)) + 1)
+
+    /// The level above the cover for a window usually at `level`. Windows keep their order there, with the banner and
+    /// alerts above Settings, and stay below the menu bar.
+    static func aboveBreakCover(_ level: Self) -> Self {
+        Self(min(breakCover.rawValue + 1 + level.rawValue, mainMenu.rawValue - 1))
+    }
+}
+
+/// A panel of a break on one display, which never brings bradipo to the front.
+final class ReminderPanel: NSPanel {
+    enum Role { case glow, cover, banner }
+
+    /// Whether the panel can have the keyboard, as a banner does over a cover. Otherwise it's left to the app in use.
+    var takesKeyboard = false
+    /// What Esc does while the panel has the keyboard. Every other key does nothing.
+    var onEscape: (() -> Void)?
+
+    override var canBecomeKey: Bool { takesKeyboard }
     override var canBecomeMain: Bool { false }
+
+    override func sendEvent(_ event: NSEvent) {
+        if event.type == .keyDown { press(event) } else { super.sendEvent(event) }
+    }
+
+    /// Shortcuts, such as Command-Q, come here before the main menu, which would otherwise quit bradipo with its
+    /// Settings open under the cover. They're meant for an app that can't be seen, so they do nothing either.
+    override func performKeyEquivalent(with event: NSEvent) -> Bool {
+        guard takesKeyboard else { return super.performKeyEquivalent(with: event) }
+        press(event)
+        return true
+    }
+
+    /// An Esc held down since before the panel had the keyboard was meant for an app.
+    private func press(_ event: NSEvent) {
+        let modifiers = event.modifierFlags.intersection([.command, .control, .option, .shift])
+        if event.keyCode == UInt16(kVK_Escape), modifiers.isEmpty, !event.isARepeat { onEscape?() }
+    }
 
     override func orderOut(_ sender: Any?) {
         let card = contentView as? CardHostingView
@@ -578,25 +724,26 @@ private final class ReminderPanel: NSPanel {
         super.orderOut(sender)
     }
 
-    init(content: NSView, frame: NSRect, receivesClicks: Bool) {
+    init(content: NSView, frame: NSRect, role: Role) {
         super.init(contentRect: frame, styleMask: [.borderless, .nonactivatingPanel],
                    backing: .buffered, defer: false)
         isOpaque = false
         backgroundColor = .clear
-        hasShadow = receivesClicks
+        hasShadow = role == .banner
         hidesOnDeactivate = false
-        ignoresMouseEvents = !receivesClicks
-        acceptsMouseMovedEvents = receivesClicks
+        // A cover takes the clicks, so that they don't reach what it hides, and does nothing with them.
+        ignoresMouseEvents = role == .glow
+        acceptsMouseMovedEvents = role == .banner
         // While an alert or a file chooser waits for an answer, AppKit drops the clicks on bradipo's other windows.
         // The banner takes them anyway, so that its buttons work and it can be dragged then too.
-        worksWhenModal = receivesClicks
-        if receivesClicks {
+        worksWhenModal = role == .banner
+        if role == .banner {
             setAccessibilityLabel(String(bradipo: "Break reminder"))
         } else {
             setAccessibilityElement(false)
         }
         animationBehavior = .none
-        level = .floating
+        level = role == .cover ? .breakCover : .floating
         collectionBehavior = [
             .canJoinAllSpaces, .canJoinAllApplications, .fullScreenAuxiliary,
             .stationary, .ignoresCycle,
@@ -686,7 +833,7 @@ private final class CardHostingView: NSHostingView<BreakCard> {
 
     override func updateTrackingAreas() {
         super.updateTrackingAreas()
-        // The break panel never becomes key, even when the pointer is over it.
+        // The break panel isn't key, even when the pointer is over it, unless it's over a cover.
         if !trackingAreas.contains(hoverArea) { addTrackingArea(hoverArea) }
     }
 
@@ -939,20 +1086,23 @@ final class BreakCountdown {
 private struct ScreenGlow: View {
     @AppStorage(DefaultsKey.accentColor) private var accent = BreakAccent.mistBlue
     let intensity: BorderGlowIntensity
+    /// Whether it's drawn on an opaque color, which hides what's on the display.
+    var coversScreen = false
 
     var body: some View {
         RoundedRectangle(cornerRadius: 18, style: .continuous)
             .stroke(accent.glow.opacity(intensity.opacity), lineWidth: intensity.lineWidth)
             .blur(radius: intensity.blurRadius)
+            .background(coversScreen ? accent.cover : .clear)
             .ignoresSafeArea()
             .allowsHitTesting(false)
             .accessibilityHidden(true)
     }
 }
 
-/// The glow's panel is left out for VoiceOver, but a hosting view is an element even when all it shows is hidden. It
-/// would take the panel's place among bradipo's windows, as an empty group as large as the screen. A hosting view
-/// ignores `setAccessibilityElement(false)`, so this overrides `isAccessibilityElement()` instead.
+/// The glow's panel is left out for VoiceOver, and so is the cover's, but a hosting view is an element even when all it
+/// shows is hidden. It would take the panel's place among bradipo's windows, as an empty group as large as the screen.
+/// A hosting view ignores `setAccessibilityElement(false)`, so this overrides `isAccessibilityElement()` instead.
 private final class GlowHostingView: NSHostingView<ScreenGlow> {
     override func isAccessibilityElement() -> Bool { false }
 }

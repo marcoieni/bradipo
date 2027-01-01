@@ -141,9 +141,13 @@
 "Days and hours" = "ದಿನಗಳು ಮತ್ತು ಸಮಯ";
 "Preview a break" = "ವಿರಾಮದ ಮುನ್ನೋಟ";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "ಸಣ್ಣ ವಿರಾಮದಂತೆಯೇ ಅಂಚಿನ ಹೊಳಪು ಮತ್ತು ಬ್ಯಾನರ್ ತೋರಿಸುತ್ತದೆ. ಇದನ್ನು ವಿರಾಮವೆಂದು ಎಣಿಸಲಾಗುವುದಿಲ್ಲ.";
+"Cover the screen during breaks" = "ವಿರಾಮಗಳಲ್ಲಿ ಪರದೆಯನ್ನು ಮುಚ್ಚಿ";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "ವಿರಾಮ ಮುಗಿಯುವವರೆಗೆ ನಿಮ್ಮ ಆ್ಯಪ್‌ಗಳನ್ನು ಮರೆಮಾಡುತ್ತದೆ. ಬೇಗ ಮುಗಿಸಲು Esc ಒತ್ತಿ ಅಥವಾ ಬ್ಯಾನರ್‌ನಲ್ಲಿ “ಮುಗಿಸಿ” ಕ್ಲಿಕ್ ಮಾಡಿ.";
 "Show the break banner" = "ವಿರಾಮದ ಬ್ಯಾನರ್ ತೋರಿಸಿ";
 "Without it, a break shows only the border glow." = "ಇದನ್ನು ಆಫ್ ಮಾಡಿದರೆ ವಿರಾಮದಲ್ಲಿ ಅಂಚಿನ ಹೊಳಪು ಮಾತ್ರ ಕಾಣಿಸುತ್ತದೆ.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "ಅಂಚಿನ ಹೊಳಪು 0% ಇದೆ, ಆದ್ದರಿಂದ ಬ್ಯಾನರ್ ಇಲ್ಲದೆ ವಿರಾಮದಲ್ಲಿ ಏನೂ ಕಾಣಿಸುವುದಿಲ್ಲ.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "ವಿರಾಮಗಳು ಪರದೆಯನ್ನು ಮುಚ್ಚುವಾಗ ಬ್ಯಾನರ್ ಯಾವಾಗಲೂ ಕಾಣಿಸುತ್ತದೆ.";
 "Banner size and position" = "ಬ್ಯಾನರ್ ಗಾತ್ರ ಮತ್ತು ಸ್ಥಾನ";
 "Drag the banner during a break or a preview to move or resize it." = "ವಿರಾಮ ಅಥವಾ ಮುನ್ನೋಟದ ವೇಳೆ ಬ್ಯಾನರ್ ಎಳೆದು ಅದರ ಸ್ಥಾನ ಅಥವಾ ಗಾತ್ರವನ್ನು ಬದಲಿಸಿ.";
 "Short break phrases" = "ಸಣ್ಣ ವಿರಾಮದ ಸಂದೇಶಗಳು";
@@ -326,6 +330,7 @@
 "Microphone only" = "ಮೈಕ್ರೊಫೋನ್ ಮಾತ್ರ";
 "Wait" = "ಕಾಯಿರಿ";
 "Fullscreen" = "ಫುಲ್‌ಸ್ಕ್ರೀನ್";
+"Fullscreen breaks" = "ಫುಲ್‌ಸ್ಕ್ರೀನ್ ವಿರಾಮಗಳು";
 "Games" = "ಆಟಗಳು";
 "In front" = "ಮುನ್ನೆಲೆಯಲ್ಲಿ";
 "Icon" = "ಚಿಹ್ನೆ";

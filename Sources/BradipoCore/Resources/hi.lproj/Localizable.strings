@@ -141,9 +141,13 @@
 "Days and hours" = "दिन और समय";
 "Preview a break" = "ब्रेक का प्रीव्यू देखें";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "छोटे ब्रेक की तरह किनारों की चमक और बैनर दिखाता है। इसे ब्रेक नहीं गिना जाता।";
+"Cover the screen during breaks" = "ब्रेक के दौरान स्क्रीन ढकें";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "ब्रेक खत्म होने तक आपके ऐप छिपे रहते हैं। इसे पहले समाप्त करने के लिए Esc दबाएँ या बैनर पर “समाप्त करें” पर क्लिक करें।";
 "Show the break banner" = "ब्रेक का बैनर दिखाएँ";
 "Without it, a break shows only the border glow." = "इसे बंद करने पर ब्रेक के दौरान सिर्फ़ स्क्रीन के किनारे चमकते हैं।";
 "The border glow is at 0%, so without the banner a break shows nothing." = "किनारों की चमक 0% पर है, इसलिए बैनर के बिना ब्रेक में कुछ भी नहीं दिखता।";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "जब ब्रेक स्क्रीन को ढकते हैं, तो बैनर हमेशा दिखता है।";
 "Banner size and position" = "बैनर का आकार और जगह";
 "Drag the banner during a break or a preview to move or resize it." = "ब्रेक या प्रीव्यू के दौरान बैनर को खींचकर उसकी जगह या आकार बदलें।";
 "Short break phrases" = "छोटे ब्रेक के संदेश";
@@ -326,6 +330,7 @@
 "Microphone only" = "केवल माइक्रोफ़ोन";
 "Wait" = "इंतज़ार";
 "Fullscreen" = "फुलस्क्रीन";
+"Fullscreen breaks" = "फुलस्क्रीन ब्रेक";
 "Games" = "गेम";
 "In front" = "अग्रभूमि में";
 "Icon" = "आइकॉन";

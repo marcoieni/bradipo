@@ -34,17 +34,20 @@ struct SettingRow: View {
             DependentRow(on: DefaultsKey.workingHoursOnly) { WorkingWeek(apply: host.apply) }
         case .previewBreak:
             PreviewBreak(overlay: host.overlay)
+        case .coverScreen:
+            SavedToggle(setting: setting, key: DefaultsKey.coverScreen, apply: host.apply)
         case .showBanner:
-            // The glow's slider sets the overlay's intensity as it moves, so the detail follows it.
-            SavedToggle(setting: setting, key: DefaultsKey.showBreakBanner,
-                        detail: Setting.showBannerDetail(glowIntensity: host.overlay.intensity.value),
-                        apply: host.apply)
+            BannerSwitch(host: host)
         case .bannerPlacement:
             BannerReset(host: host)
         case .shortBreakPhrases:
-            DependentRow(on: DefaultsKey.showBreakBanner) { PhrasesEditor(setting: setting, kind: .short) }
+            DependentRow(on: DefaultsKey.showBreakBanner, or: DefaultsKey.coverScreen) {
+                PhrasesEditor(setting: setting, kind: .short)
+            }
         case .longBreakPhrases:
-            DependentRow(on: DefaultsKey.showBreakBanner) { LongBreakPhrases(setting: setting) }
+            DependentRow(on: DefaultsKey.showBreakBanner, or: DefaultsKey.coverScreen) {
+                LongBreakPhrases(setting: setting)
+            }
         case .accentColor:
             AccentPicker(overlay: host.overlay)
         case .glowIntensity:
@@ -440,18 +443,20 @@ private enum About {
     }
 }
 
-/// Greys out a row that only matters while the switch saved under a key is on.
+/// Greys out a row that only matters while the switch saved under a key is on, or the one under another key, if given.
 private struct DependentRow<Content: View>: View {
     let content: Content
     @AppStorage private var isOn: Bool
+    @AppStorage private var otherIsOn: Bool
 
-    init(on key: String, @ViewBuilder content: () -> Content) {
+    init(on key: String, or otherKey: String? = nil, @ViewBuilder content: () -> Content) {
         self.content = content()
         _isOn = AppStorage(wrappedValue: false, key)
+        _otherIsOn = AppStorage(wrappedValue: false, otherKey ?? key)
     }
 
     var body: some View {
-        content.disabled(!isOn)
+        content.disabled(!isOn && !otherIsOn)
     }
 }
 
@@ -1200,6 +1205,19 @@ private struct PreviewBreak: View {
         } label: {
             RowLabel(.previewBreak)
         }
+    }
+}
+
+private struct BannerSwitch: View {
+    let host: SettingsHost
+    @AppStorage(DefaultsKey.coverScreen) private var coversScreen = false
+
+    var body: some View {
+        // The glow's slider sets the overlay's intensity as it moves, so the detail follows it.
+        SavedToggle(setting: .showBanner, key: DefaultsKey.showBreakBanner,
+                    detail: Setting.showBannerDetail(glowIntensity: host.overlay.intensity.value,
+                                                     coversScreen: coversScreen),
+                    apply: host.apply)
     }
 }
 

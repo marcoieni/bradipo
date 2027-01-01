@@ -141,9 +141,13 @@
 "Days and hours" = "ימים ושעות";
 "Preview a break" = "תצוגה מקדימה של הפסקה";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "מציגה את הזוהר בשולי המסך ואת הכרזה כמו בהפסקה קצרה. היא לא נחשבת להפסקה.";
+"Cover the screen during breaks" = "כיסוי המסך בזמן הפסקות";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "היישומים מוסתרים עד סוף ההפסקה. כדי לסיים אותה מוקדם יותר, יש להקיש על Esc או ללחוץ על ״סיום״ בכרזה.";
 "Show the break banner" = "הצגת כרזת ההפסקה";
 "Without it, a break shows only the border glow." = "בלעדיה, בזמן ההפסקה יופיע רק הזוהר בשולי המסך.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "עוצמת הזוהר בשולי המסך היא 0%, ולכן בלי הכרזה לא יוצג דבר בזמן ההפסקה.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "כשההפסקות מכסות את המסך, הכרזה מוצגת תמיד.";
 "Banner size and position" = "גודל הכרזה ומיקומה";
 "Drag the banner during a break or a preview to move or resize it." = "כדי להזיז את הכרזה או לשנות את גודלה, יש לגרור אותה בזמן הפסקה או תצוגה מקדימה.";
 "Short break phrases" = "משפטים להפסקות קצרות";
@@ -326,6 +330,7 @@
 "Microphone only" = "מיקרופון בלבד";
 "Wait" = "המתנה";
 "Fullscreen" = "מסך מלא";
+"Fullscreen breaks" = "הפסקות במסך מלא";
 "Games" = "משחקים";
 "In front" = "בחזית";
 "Icon" = "צלמית";

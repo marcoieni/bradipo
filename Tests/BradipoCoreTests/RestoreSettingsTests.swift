@@ -112,6 +112,19 @@ private extension DefaultsKey {
     #expect(!defaults.bool(forKey: DefaultsKey.deferBreaksInFullScreen))
 }
 
+@MainActor @Test func breaksOnlyCoverTheScreenWhenTurnedOn() throws {
+    let (defaults, suite) = try registeredDefaults()
+    defer { defaults.removePersistentDomain(forName: suite) }
+    #expect(!defaults.bool(forKey: DefaultsKey.coverScreen))
+    defaults.set(true, forKey: DefaultsKey.coverScreen)
+    let changed = DefaultsKey.customSettings(in: defaults, domain: suite)
+    #expect(changed == [DefaultsKey.coverScreen])
+    // How breaks look isn't among what the alert warns about.
+    #expect(DefaultsKey.restoreDefaultsMessage(changedKeys: changed, launchesAtLogin: false).isEmpty)
+    DefaultsKey.restoreSettings(in: defaults)
+    #expect(!defaults.bool(forKey: DefaultsKey.coverScreen))
+}
+
 @MainActor @Test func theGracePeriodAfterAnAppIsOffUntilALengthIsChosen() throws {
     let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }

@@ -141,9 +141,13 @@
 "Days and hours" = "দিন ও সময়";
 "Preview a break" = "বিরতির প্রিভিউ দেখুন";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "ছোট বিরতির মতোই পর্দার ধারের আভা ও ব্যানার দেখায়। এটি বিরতি হিসেবে গণ্য হয় না।";
+"Cover the screen during breaks" = "বিরতির সময় স্ক্রিন ঢেকে দিন";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "বিরতি শেষ না হওয়া পর্যন্ত আপনার অ্যাপগুলো আড়ালে থাকে। আগে শেষ করতে Esc চাপুন বা ব্যানারে “শেষ করুন”-এ ক্লিক করুন।";
 "Show the break banner" = "বিরতির ব্যানার দেখান";
 "Without it, a break shows only the border glow." = "এটি বন্ধ থাকলে বিরতির সময় শুধু পর্দার ধারে আভা দেখা যায়।";
 "The border glow is at 0%, so without the banner a break shows nothing." = "ধারের আভার তীব্রতা 0%, তাই ব্যানার ছাড়া বিরতির সময় কিছুই দেখা যায় না।";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "বিরতি স্ক্রিন ঢেকে রাখলে ব্যানার সবসময় দেখা যায়।";
 "Banner size and position" = "ব্যানারের আকার ও অবস্থান";
 "Drag the banner during a break or a preview to move or resize it." = "বিরতি বা প্রিভিউর সময় ব্যানারটি টেনে সরান বা তার আকার বদলান।";
 "Short break phrases" = "ছোট বিরতির বার্তা";
@@ -326,6 +330,7 @@
 "Microphone only" = "শুধু মাইক্রোফোন";
 "Wait" = "অপেক্ষা";
 "Fullscreen" = "ফুলস্ক্রিন";
+"Fullscreen breaks" = "ফুলস্ক্রিন বিরতি";
 "Games" = "গেম";
 "In front" = "সামনে খোলা";
 "Icon" = "আইকন";

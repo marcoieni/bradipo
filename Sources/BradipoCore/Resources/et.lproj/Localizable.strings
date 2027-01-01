@@ -141,9 +141,13 @@
 "Days and hours" = "Päevad ja kellaajad";
 "Preview a break" = "Pausi eelvaade";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Näitab helendavaid servi ja pausiriba nagu lühike paus. Seda ei loeta pausiks.";
+"Cover the screen during breaks" = "Kata ekraan pauside ajal";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Peidab rakendused pausi lõpuni. Varem lõpetamiseks vajuta Esc või klõpsa ribal „Lõpeta“.";
 "Show the break banner" = "Näita pausiriba";
 "Without it, a break shows only the border glow." = "Kui see on välja lülitatud, helendavad pausi ajal ainult ekraani servad.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Servade helendus on 0%, seega ilma pausiribata ei näita paus midagi.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "Kui pausid katavad ekraani, on riba alati näha.";
 "Banner size and position" = "Pausiriba suurus ja asukoht";
 "Drag the banner during a break or a preview to move or resize it." = "Riba liigutamiseks või suuruse muutmiseks lohista seda pausi või eelvaate ajal.";
 "Short break phrases" = "Lühikese pausi sõnumid";
@@ -326,6 +330,7 @@
 "Microphone only" = "Ainult mikrofon";
 "Wait" = "Oota";
 "Fullscreen" = "Täisekraan";
+"Fullscreen breaks" = "Täisekraanil pausid";
 "Games" = "Mängud";
 "In front" = "Esiplaanil";
 "Icon" = "Ikoon";

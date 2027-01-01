@@ -141,9 +141,13 @@
 "Days and hours" = "Días y horas";
 "Preview a break" = "Vista previa de una pausa";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Muestra el borde iluminado y el aviso como lo haría una pausa corta. No cuenta como pausa.";
+"Cover the screen during breaks" = "Cubrir la pantalla durante las pausas";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Oculta las apps hasta que termina la pausa. Para finalizarla antes, pulsa Esc o haz clic en «Finalizar» en el aviso.";
 "Show the break banner" = "Mostrar el aviso de pausa";
 "Without it, a break shows only the border glow." = "Si se desactiva, solo se ilumina el borde de la pantalla durante la pausa.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "El brillo del borde está al 0 %, así que sin el aviso una pausa no muestra nada.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "Cuando las pausas cubren la pantalla, el aviso se muestra siempre.";
 "Banner size and position" = "Tamaño y posición del aviso";
 "Drag the banner during a break or a preview to move or resize it." = "Arrastra el aviso durante una pausa o una vista previa para moverlo o cambiar su tamaño.";
 "Short break phrases" = "Frases para pausas cortas";
@@ -326,6 +330,7 @@
 "Microphone only" = "Solo micrófono";
 "Wait" = "Esperar";
 "Fullscreen" = "Pantalla completa";
+"Fullscreen breaks" = "Pausas a pantalla completa";
 "Games" = "Juegos";
 "In front" = "En primer plano";
 "Icon" = "Icono";

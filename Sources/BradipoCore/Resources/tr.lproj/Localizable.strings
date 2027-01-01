@@ -141,9 +141,13 @@
 "Days and hours" = "Günler ve saatler";
 "Preview a break" = "Molayı önizle";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Kenar parıltısını ve başlığı kısa bir molada olduğu gibi gösterir. Mola olarak sayılmaz.";
+"Cover the screen during breaks" = "Molalarda ekranı kapla";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Mola bitene kadar uygulamalarınızı gizler. Erken bitirmek için Esc tuşuna basın veya başlıktaki “Bitir” düğmesini tıklayın.";
 "Show the break banner" = "Mola başlığını göster";
 "Without it, a break shows only the border glow." = "Kapalıyken molalarda yalnızca ekran kenarları parlar.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Kenar parıltısı %0 düzeyinde, bu yüzden başlık olmadan molada hiçbir şey görünmez.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "Molalar ekranı kapladığında başlık her zaman gösterilir.";
 "Banner size and position" = "Başlık boyutu ve konumu";
 "Drag the banner during a break or a preview to move or resize it." = "Taşımak veya boyutunu değiştirmek için mola ya da önizleme sırasında başlığı sürükleyin.";
 "Short break phrases" = "Kısa mola iletileri";
@@ -326,6 +330,7 @@
 "Microphone only" = "Yalnızca mikrofon";
 "Wait" = "Bekle";
 "Fullscreen" = "Tam ekran";
+"Fullscreen breaks" = "Tam ekran molalar";
 "Games" = "Oyunlar";
 "In front" = "Ön planda";
 "Icon" = "Simge";

@@ -141,9 +141,13 @@
 "Days and hours" = "Päivät ja kellonajat";
 "Preview a break" = "Esikatsele taukoa";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Näyttää reunan hohteen ja palkin kuten lyhyt tauko. Sitä ei lasketa tauoksi.";
+"Cover the screen during breaks" = "Peitä näyttö taukojen ajaksi";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Piilottaa apit tauon loppuun asti. Voit lopettaa tauon aiemmin painamalla Esc-näppäintä tai klikkaamalla palkissa ”Lopeta”.";
 "Show the break banner" = "Näytä taukopalkki";
 "Without it, a break shows only the border glow." = "Muuten tauon aikana näkyy vain näytön reunan hohde.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Reunan hohde on 0 %, joten ilman taukopalkkia tauko ei näytä mitään.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "Kun tauot peittävät näytön, taukopalkki näkyy aina.";
 "Banner size and position" = "Palkin koko ja sijainti";
 "Drag the banner during a break or a preview to move or resize it." = "Siirrä palkkia tai muuta sen kokoa vetämällä tauon tai esikatselun aikana.";
 "Short break phrases" = "Lyhyen tauon tekstit";
@@ -326,6 +330,7 @@
 "Microphone only" = "Vain mikrofoni";
 "Wait" = "Odota";
 "Fullscreen" = "Koko näyttö";
+"Fullscreen breaks" = "Koko näytön tauot";
 "Games" = "Pelit";
 "In front" = "Etualalla";
 "Icon" = "Kuvake";

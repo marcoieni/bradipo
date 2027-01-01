@@ -28,6 +28,12 @@ struct BreakAccent: RawRepresentable, Equatable {
         glow.mix(with: .black, by: self == .mistBlue ? 0.60 : 0.80)
     }
 
+    /// What hides the screen during a break: dark enough to rest the eyes on, and lighter than the banner's background,
+    /// so that the banner stands out on it.
+    var cover: Color {
+        glow.mix(with: .black, by: 0.50)
+    }
+
     var divider: Color {
         glow.mix(with: .white, by: 0.40)
     }

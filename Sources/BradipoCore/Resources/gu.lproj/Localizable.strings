@@ -141,9 +141,13 @@
 "Days and hours" = "દિવસો અને સમય";
 "Preview a break" = "વિરામનું પૂર્વાવલોકન";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "ટૂંકા વિરામની જેમ જ કિનારીનો પ્રકાશ અને બૅનર બતાવે છે. તેને વિરામ તરીકે ગણવામાં આવતો નથી.";
+"Cover the screen during breaks" = "વિરામ દરમિયાન સ્ક્રીન ઢાંકો";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "વિરામ પૂરો થાય ત્યાં સુધી તમારી ઍપ છુપાવે છે. તેને વહેલો પૂરો કરવા Esc દબાવો અથવા બૅનર પર “પૂરો કરો” ક્લિક કરો.";
 "Show the break banner" = "વિરામનું બૅનર બતાવો";
 "Without it, a break shows only the border glow." = "આ બંધ હોય ત્યારે વિરામ દરમિયાન ફક્ત કિનારીનો પ્રકાશ દેખાય છે.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "કિનારીના પ્રકાશની તીવ્રતા ૦% છે, તેથી બૅનર વિના વિરામ દરમિયાન કંઈ દેખાતું નથી.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "વિરામ સ્ક્રીન ઢાંકે ત્યારે બૅનર હંમેશાં દેખાય છે.";
 "Banner size and position" = "બૅનરનું કદ અને સ્થાન";
 "Drag the banner during a break or a preview to move or resize it." = "વિરામ કે પૂર્વાવલોકન દરમિયાન બૅનર ખેંચીને તેનું સ્થાન કે કદ બદલો.";
 "Short break phrases" = "ટૂંકા વિરામનાં વાક્યો";
@@ -326,6 +330,7 @@
 "Microphone only" = "ફક્ત માઇક્રોફોન";
 "Wait" = "રાહ જુઓ";
 "Fullscreen" = "ફુલસ્ક્રીન";
+"Fullscreen breaks" = "ફુલસ્ક્રીન વિરામ";
 "Games" = "રમતો";
 "In front" = "સામે";
 "Icon" = "ચિહ્ન";

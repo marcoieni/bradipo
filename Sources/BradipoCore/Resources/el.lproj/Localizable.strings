@@ -141,9 +141,13 @@
 "Days and hours" = "Ημέρες και ώρες";
 "Preview a break" = "Προεπισκόπηση διαλείμματος";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Εμφανίζει το φωτεινό περίγραμμα και το πλαίσιο όπως ένα σύντομο διάλειμμα. Δεν μετράει ως διάλειμμα.";
+"Cover the screen during breaks" = "Κάλυψη της οθόνης στα διαλείμματα";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Κρύβει τις εφαρμογές μέχρι να τελειώσει το διάλειμμα. Για να το τελειώσετε νωρίτερα, πατήστε Esc ή κάντε κλικ στο «Τέλος» στο πλαίσιο.";
 "Show the break banner" = "Εμφάνιση πλαισίου διαλείμματος";
 "Without it, a break shows only the border glow." = "Χωρίς αυτό, στο διάλειμμα φωτίζεται μόνο το περίγραμμα της οθόνης.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Ο φωτισμός περιγράμματος είναι στο 0%, οπότε χωρίς το πλαίσιο ένα διάλειμμα δεν δείχνει τίποτα.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "Όταν τα διαλείμματα καλύπτουν την οθόνη, το πλαίσιο εμφανίζεται πάντα.";
 "Banner size and position" = "Μέγεθος και θέση πλαισίου";
 "Drag the banner during a break or a preview to move or resize it." = "Σύρετε το πλαίσιο στη διάρκεια ενός διαλείμματος ή μιας προεπισκόπησης για μετακίνηση ή αλλαγή μεγέθους.";
 "Short break phrases" = "Φράσεις σύντομων διαλειμμάτων";
@@ -326,6 +330,7 @@
 "Microphone only" = "Μόνο μικρόφωνο";
 "Wait" = "Αναμονή";
 "Fullscreen" = "Πλήρης οθόνη";
+"Fullscreen breaks" = "Διαλείμματα σε πλήρη οθόνη";
 "Games" = "Παιχνίδια";
 "In front" = "Στο προσκήνιο";
 "Icon" = "Εικονίδιο";

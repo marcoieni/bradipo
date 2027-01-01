@@ -141,9 +141,13 @@
 "Days and hours" = "Hari dan waktu";
 "Preview a break" = "Pratonton rehat";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Menunjukkan cahaya tepi dan sepanduk seperti rehat pendek. Ia tidak dikira sebagai rehat.";
+"Cover the screen during breaks" = "Litupi skrin semasa rehat";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Menyembunyikan app anda sehingga rehat tamat. Untuk menamatkannya lebih awal, tekan Esc atau klik “Tamatkan” pada sepanduk.";
 "Show the break banner" = "Tunjukkan sepanduk rehat";
 "Without it, a break shows only the border glow." = "Tanpanya, hanya cahaya di tepi skrin kelihatan semasa rehat.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Cahaya tepi berada pada 0%, jadi tanpa sepanduk, rehat tidak menunjukkan apa-apa.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "Apabila rehat melitupi skrin, sepanduk sentiasa ditunjukkan.";
 "Banner size and position" = "Saiz dan kedudukan sepanduk";
 "Drag the banner during a break or a preview to move or resize it." = "Seret sepanduk semasa rehat atau pratonton untuk mengalih atau mengubah saiznya.";
 "Short break phrases" = "Frasa rehat pendek";
@@ -326,6 +330,7 @@
 "Microphone only" = "Mikrofon sahaja";
 "Wait" = "Tunggu";
 "Fullscreen" = "Skrin penuh";
+"Fullscreen breaks" = "Rehat skrin penuh";
 "Games" = "Permainan";
 "In front" = "Di hadapan";
 "Icon" = "Ikon";

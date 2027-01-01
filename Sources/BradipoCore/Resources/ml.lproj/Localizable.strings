@@ -141,9 +141,13 @@
 "Days and hours" = "ദിവസങ്ങളും സമയവും";
 "Preview a break" = "ഇടവേളയുടെ പ്രിവ്യൂ";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "ചെറിയ ഇടവേളയിലെപ്പോലെ അരികിലെ തിളക്കവും ബാനറും കാണിക്കും. ഇത് ഇടവേളയായി കണക്കാക്കില്ല.";
+"Cover the screen during breaks" = "ഇടവേളകളിൽ സ്ക്രീൻ മറയ്ക്കുക";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "ഇടവേള തീരുന്നതുവരെ നിങ്ങളുടെ ആപ്പുകൾ മറയ്ക്കുന്നു. നേരത്തെ അവസാനിപ്പിക്കാൻ Esc അമർത്തുക അല്ലെങ്കിൽ ബാനറിൽ “അവസാനിപ്പിക്കുക” ക്ലിക്ക് ചെയ്യുക.";
 "Show the break banner" = "ഇടവേളാ ബാനർ കാണിക്കുക";
 "Without it, a break shows only the border glow." = "ഇത് ഓഫാക്കിയാൽ ഇടവേളയിൽ അരികിലെ തിളക്കം മാത്രം കാണും.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "അരികിലെ തിളക്കം 0% ആണ്, അതിനാൽ ബാനർ ഇല്ലെങ്കിൽ ഇടവേളയിൽ ഒന്നും കാണില്ല.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "ഇടവേളകൾ സ്ക്രീൻ മറയ്ക്കുമ്പോൾ ബാനർ എപ്പോഴും കാണിക്കും.";
 "Banner size and position" = "ബാനറിന്റെ വലുപ്പവും സ്ഥാനവും";
 "Drag the banner during a break or a preview to move or resize it." = "ഇടവേളയിലോ പ്രിവ്യൂവിലോ ബാനർ വലിച്ച് അതിന്റെ സ്ഥാനമോ വലുപ്പമോ മാറ്റാം.";
 "Short break phrases" = "ചെറിയ ഇടവേളയിലെ വാക്യങ്ങൾ";
@@ -326,6 +330,7 @@
 "Microphone only" = "മൈക്രോഫോൺ മാത്രം";
 "Wait" = "കാത്തിരിക്കുക";
 "Fullscreen" = "ഫുൾസ്‌ക്രീൻ";
+"Fullscreen breaks" = "ഫുൾസ്‌ക്രീൻ ഇടവേളകൾ";
 "Games" = "ഗെയിമുകൾ";
 "In front" = "മുൻനിരയിൽ";
 "Icon" = "ചിഹ്നം";

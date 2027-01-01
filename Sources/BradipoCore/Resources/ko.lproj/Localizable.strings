@@ -141,9 +141,13 @@
 "Days and hours" = "요일 및 시간";
 "Preview a break" = "휴식 미리 보기";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "짧은 휴식처럼 테두리의 빛과 배너를 표시합니다. 휴식으로 계산되지 않습니다.";
+"Cover the screen during breaks" = "휴식 중에 화면 가리기";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "휴식이 끝날 때까지 앱을 가립니다. 일찍 끝내려면 Esc 키를 누르거나 배너에서 ‘종료’를 클릭하세요.";
 "Show the break banner" = "휴식 배너 표시";
 "Without it, a break shows only the border glow." = "끄면 휴식 중에 화면 테두리만 빛납니다.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "테두리 밝기가 0%이므로 배너가 없으면 휴식 중에 아무것도 표시되지 않습니다.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "휴식이 화면을 가릴 때는 배너가 항상 표시됩니다.";
 "Banner size and position" = "배너 크기 및 위치";
 "Drag the banner during a break or a preview to move or resize it." = "휴식 또는 미리 보기 중에 배너를 드래그하여 위치나 크기를 변경하세요.";
 "Short break phrases" = "짧은 휴식 문구";
@@ -326,6 +330,7 @@
 "Microphone only" = "마이크만";
 "Wait" = "대기";
 "Fullscreen" = "전체화면";
+"Fullscreen breaks" = "전체화면 휴식";
 "Games" = "게임";
 "In front" = "맨 앞";
 "Icon" = "아이콘";

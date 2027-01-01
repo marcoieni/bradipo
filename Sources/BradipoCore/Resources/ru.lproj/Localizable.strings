@@ -141,9 +141,13 @@
 "Days and hours" = "Дни и часы";
 "Preview a break" = "Предпросмотр перерыва";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Показывает подсветку краёв и баннер так же, как короткий перерыв. Не засчитывается как перерыв.";
+"Cover the screen during breaks" = "Закрывать экран во время перерывов";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Скрывает приложения до конца перерыва. Чтобы закончить его раньше, нажмите Esc или «Закончить» на баннере.";
 "Show the break banner" = "Показывать баннер перерыва";
 "Without it, a break shows only the border glow." = "Без баннера во время перерыва видна только подсветка краёв экрана.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Подсветка краёв на 0 %, поэтому без баннера во время перерыва ничего не видно.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "Когда перерывы закрывают экран, баннер показывается всегда.";
 "Banner size and position" = "Размер и положение баннера";
 "Drag the banner during a break or a preview to move or resize it." = "Во время перерыва или предпросмотра перетащите баннер, чтобы переместить его или изменить размер.";
 "Short break phrases" = "Фразы для коротких перерывов";
@@ -326,6 +330,7 @@
 "Microphone only" = "Только микрофон";
 "Wait" = "Ждать";
 "Fullscreen" = "На весь экран";
+"Fullscreen breaks" = "Полноэкранные перерывы";
 "Games" = "Игры";
 "In front" = "На переднем плане";
 "Icon" = "Значок";

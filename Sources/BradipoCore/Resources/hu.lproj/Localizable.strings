@@ -141,9 +141,13 @@
 "Days and hours" = "Napok és órák";
 "Preview a break" = "Szünet előnézete";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Úgy jeleníti meg a szegélyfényt és a sávot, ahogy egy rövid szünet. Nem számít szünetnek.";
+"Cover the screen during breaks" = "Képernyő eltakarása szünet közben";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "A szünet végéig elrejti az appokat. Ha előbb befejezné, nyomja meg az Esc billentyűt, vagy kattintson a „Befejezés” gombra a sávon.";
 "Show the break banner" = "Szünetjelző sáv megjelenítése";
 "Without it, a break shows only the border glow." = "Enélkül a szünetet csak a képernyő szélének fénye jelzi.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "A szegélyfény 0%-on áll, így szünetjelző sáv nélkül a szünet alatt semmi sem látszik.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "Ha a szünetek eltakarják a képernyőt, a szünetjelző sáv mindig látható.";
 "Banner size and position" = "A sáv mérete és helyzete";
 "Drag the banner during a break or a preview to move or resize it." = "A sáv húzással mozgatható vagy méretezhető a szünet vagy az előnézet alatt.";
 "Short break phrases" = "Rövid szünetek üzenetei";
@@ -326,6 +330,7 @@
 "Microphone only" = "Csak mikrofon";
 "Wait" = "Várakozás";
 "Fullscreen" = "Teljes képernyő";
+"Fullscreen breaks" = "Teljes képernyős szünetek";
 "Games" = "Játékok";
 "In front" = "Előtérben";
 "Icon" = "Ikon";

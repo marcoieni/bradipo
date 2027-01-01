@@ -273,6 +273,21 @@ func searchFindsTheFullScreenSwitch(query: String) {
     #expect(SettingsSearch.results(for: query).preview == .init(section: .apps, setting: .deferInFullScreen))
 }
 
+@Test(arguments: ["full screen", "fullscreen", "cover"])
+func searchFindsTheSwitchThatCoversTheScreen(query: String) {
+    // Other apps call them full-screen breaks.
+    #expect(SettingsSearch.results(for: query).settings.contains { $0.place.setting == .coverScreen })
+}
+
+@Test func aSearchForFullScreenOpensTheSwitchThatDefersBreaksInEachLanguage() throws {
+    // The breaks that cover the screen have a keyword of their own with the word in it.
+    for language in try languages() {
+        let word = try #require(try strings(in: language)["Fullscreen"])
+        #expect(SettingsSearch.results(for: word, in: Locale(identifier: language)).preview?.setting
+            == .deferInFullScreen, "\(language): \(word)")
+    }
+}
+
 @Test func searchFindsTheAppsThatHoldBreaksByWhatTheyAreAndWhereTheyHoldThem() {
     // Someone who doesn't want a break over a game looks for games, or for the app in front, rather than for holding.
     #expect(SettingsSearch.results(for: "game").settings.map(\.place.setting) == [.appsHoldingBreaks])

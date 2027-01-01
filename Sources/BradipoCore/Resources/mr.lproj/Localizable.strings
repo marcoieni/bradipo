@@ -141,9 +141,13 @@
 "Days and hours" = "दिवस आणि वेळा";
 "Preview a break" = "विश्रांतीचे पूर्वावलोकन";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "लहान विश्रांतीप्रमाणेच कडेचा प्रकाश आणि बॅनर दिसतात. हे पूर्वावलोकन विश्रांती म्हणून मोजले जात नाही.";
+"Cover the screen during breaks" = "विश्रांतीदरम्यान स्क्रीन झाका";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "विश्रांती संपेपर्यंत तुमची अ‍ॅप्स लपवते. ती लवकर संपवण्यासाठी Esc दाबा किंवा बॅनरवर “संपवा” वर क्लिक करा.";
 "Show the break banner" = "विश्रांतीचा बॅनर दाखवा";
 "Without it, a break shows only the border glow." = "हे बंद केल्यास विश्रांतीत फक्त कडेचा प्रकाश दिसतो.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "कडेच्या प्रकाशाची तीव्रता ०% आहे, म्हणून बॅनरशिवाय विश्रांतीत काहीही दिसत नाही.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "विश्रांती स्क्रीन झाकते तेव्हा बॅनर नेहमी दिसतो.";
 "Banner size and position" = "बॅनरचा आकार आणि जागा";
 "Drag the banner during a break or a preview to move or resize it." = "विश्रांती किंवा पूर्वावलोकनादरम्यान बॅनर ओढून त्याची जागा किंवा आकार बदला.";
 "Short break phrases" = "लहान विश्रांतीसाठी वाक्ये";
@@ -326,6 +330,7 @@
 "Microphone only" = "फक्त मायक्रोफोन";
 "Wait" = "प्रतीक्षा";
 "Fullscreen" = "फुलस्क्रीन";
+"Fullscreen breaks" = "फुलस्क्रीन विश्रांती";
 "Games" = "खेळ";
 "In front" = "समोर";
 "Icon" = "चिन्ह";

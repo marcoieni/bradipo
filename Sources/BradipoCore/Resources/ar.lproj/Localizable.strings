@@ -141,9 +141,13 @@
 "Days and hours" = "الأيام والساعات";
 "Preview a break" = "معاينة استراحة";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "يعرض توهج الحواف واللافتة كما تعرضهما الاستراحة القصيرة. ولا تُحتسب المعاينة استراحة.";
+"Cover the screen during breaks" = "تغطية الشاشة أثناء الاستراحات";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "تُخفى تطبيقاتك حتى تنتهي الاستراحة. لإنهائها مبكرًا، اضغط على Esc أو انقر على «إنهاء» في اللافتة.";
 "Show the break banner" = "إظهار لافتة الاستراحة";
 "Without it, a break shows only the border glow." = "عند إيقافها يظهر أثناء الاستراحة توهج الحواف فقط.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "توهج الحواف عند 0%، لذا لا يظهر شيء أثناء الاستراحة من دون اللافتة.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "ما دامت الاستراحات تغطي الشاشة، تظهر اللافتة دائمًا.";
 "Banner size and position" = "حجم اللافتة وموضعها";
 "Drag the banner during a break or a preview to move or resize it." = "اسحب اللافتة أثناء الاستراحة أو المعاينة لتحريكها أو تغيير حجمها.";
 "Short break phrases" = "عبارات الاستراحة القصيرة";
@@ -326,6 +330,7 @@
 "Microphone only" = "الميكروفون فقط";
 "Wait" = "انتظار";
 "Fullscreen" = "شاشة كاملة";
+"Fullscreen breaks" = "استراحات بملء الشاشة";
 "Games" = "ألعاب";
 "In front" = "في الواجهة";
 "Icon" = "أيقونة";

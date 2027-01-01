@@ -141,9 +141,13 @@
 "Days and hours" = "Dani i sati";
 "Preview a break" = "Pretpregled stanke";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Prikazuje sjaj ruba i natpis kao što bi to učinila kratka stanka. Ne računa se kao stanka.";
+"Cover the screen during breaks" = "Prekrij zaslon tijekom stanki";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Skriva aplikacije do kraja stanke. Da biste je završili ranije, pritisnite Esc ili kliknite „Završi” na natpisu.";
 "Show the break banner" = "Prikaži natpis za stanku";
 "Without it, a break shows only the border glow." = "Bez natpisa tijekom stanke svijetli samo rub zaslona.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Sjaj ruba je na 0 %, pa bez natpisa stanka ne prikazuje ništa.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "Kad stanke prekrivaju zaslon, natpis se uvijek prikazuje.";
 "Banner size and position" = "Veličina i položaj natpisa";
 "Drag the banner during a break or a preview to move or resize it." = "Povucite natpis tijekom stanke ili pretpregleda kako biste ga premjestili ili mu promijenili veličinu.";
 "Short break phrases" = "Poruke za kratke stanke";
@@ -326,6 +330,7 @@
 "Microphone only" = "Samo mikrofon";
 "Wait" = "Pričekaj";
 "Fullscreen" = "Cijeli zaslon";
+"Fullscreen breaks" = "Stanke preko cijelog zaslona";
 "Games" = "Igre";
 "In front" = "U prvom planu";
 "Icon" = "Ikona";

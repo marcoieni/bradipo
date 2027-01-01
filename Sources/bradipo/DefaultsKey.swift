@@ -9,6 +9,8 @@ enum DefaultsKey {
     static let longBreakSeconds = "longBreakSeconds"
     static let shortBreaksBeforeLongBreak = "shortBreaksBeforeLongBreak"
     static let snoozeSeconds = "snoozeSeconds"
+    /// Whether a break hides the apps on every display.
+    static let coverScreen = "coversScreenDuringBreaks"
     static let showBreakBanner = "showBreakBanner"
     /// The phrases the banner can show for a kind of break, as typed: one on each line. Until the list is edited,
     /// they're `BreakPhrases.initialText(for:)`. Saved empty, they leave the banner saying which kind of break it is.
@@ -76,6 +78,7 @@ enum DefaultsKey {
         shortBreaksBeforeLongBreak: BreakTimer.defaultShortBreaksBeforeLongBreak,
         snoozeSeconds: Int(BreakTimer.defaultSnoozeDuration),
         workingHoursOnly: false, workingHours: WorkingHours.default.rawValue,
+        coverScreen: false,
         showBreakBanner: true,
         // Registered rather than saved so unedited phrases follow the app's language on its next launch.
         shortBreakPhrases: BreakPhrases.initialText(for: .short), longBreakPhrases: BreakPhrases.initialText(for: .long),
@@ -163,6 +166,7 @@ enum DefaultsKey {
     private static let settingsLeftOutOfRestoreMessage: Set<String> = [
         // How breaks look and sound, and the menu bar's countdown.
         showBreakBanner, accentColor, borderGlowIntensity, showBreaksInScreenSharing,
+        coverScreen,
         breakStartSound, breakEndSound, breakStartSoundName, breakEndSoundName, menuBarCountdown,
         // What holds breaks, or doesn't: conditions, not times.
         deferBreaksDuringMeetings, cameraHoldsBreaks, deferBreaksInFullScreen, appsHoldingBreaks, ignoredMeetingApps,

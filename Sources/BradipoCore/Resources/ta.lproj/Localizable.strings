@@ -141,9 +141,13 @@
 "Days and hours" = "நாட்களும் நேரங்களும்";
 "Preview a break" = "இடைவேளையின் முன்னோட்டம்";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "சிறிய இடைவேளையைப் போலவே விளிம்பின் ஒளியையும் பட்டையையும் காட்டும். இது இடைவேளையாகக் கணக்கிடப்படாது.";
+"Cover the screen during breaks" = "இடைவேளைகளின் போது திரையை மறை";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "இடைவேளை முடியும் வரை உங்கள் செயலிகளை மறைக்கும். முன்னதாக முடிக்க, Esc-ஐ அழுத்தவும் அல்லது பட்டையில் “முடி” என்பதைக் கிளிக் செய்யவும்.";
 "Show the break banner" = "இடைவேளைப் பட்டையைக் காட்டு";
 "Without it, a break shows only the border glow." = "இதை அணைத்தால் இடைவேளையின் போது திரையின் விளிம்பில் மட்டும் ஒளி தெரியும்.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "விளிம்பு ஒளி 0% இல் உள்ளது, எனவே பட்டை இல்லாமல் இடைவேளையில் எதுவும் தெரியாது.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "இடைவேளைகள் திரையை மறைக்கும்போது, பட்டை எப்போதும் தெரியும்.";
 "Banner size and position" = "பட்டையின் அளவும் இடமும்";
 "Drag the banner during a break or a preview to move or resize it." = "இடைவேளை அல்லது முன்னோட்டத்தின் போது பட்டையை இழுத்து நகர்த்தலாம் அல்லது அதன் அளவை மாற்றலாம்.";
 "Short break phrases" = "சிறிய இடைவேளைச் செய்திகள்";
@@ -326,6 +330,7 @@
 "Microphone only" = "மைக்ரோஃபோன் மட்டும்";
 "Wait" = "காத்திரு";
 "Fullscreen" = "முழுத்திரை";
+"Fullscreen breaks" = "முழுத்திரை இடைவேளைகள்";
 "Games" = "விளையாட்டுகள்";
 "In front" = "முன்புலத்தில்";
 "Icon" = "சின்னம்";

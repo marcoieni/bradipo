@@ -141,9 +141,13 @@
 "Days and hours" = "روزها و ساعت‌ها";
 "Preview a break" = "پیش‌نمایش استراحت";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "حاشیهٔ نورانی و نوار یادآور را همان‌طور که در استراحت کوتاه دیده می‌شوند نشان می‌دهد. استراحت به حساب نمی‌آید.";
+"Cover the screen during breaks" = "پوشاندن صفحه هنگام استراحت";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "برنامه‌هایتان را تا پایان استراحت پنهان می‌کند. برای پایان دادن زودتر، Esc را فشار دهید یا در نوار یادآور روی «پایان» کلیک کنید.";
 "Show the break banner" = "نمایش نوار یادآور استراحت";
 "Without it, a break shows only the border glow." = "با خاموش کردن این گزینه، هنگام استراحت فقط حاشیهٔ نورانی دیده می‌شود.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "شدت نور حاشیه ۰٪ است، پس بدون نوار یادآور، هنگام استراحت چیزی نمایش داده نمی‌شود.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "وقتی استراحت‌ها صفحه را می‌پوشانند، نوار یادآور همیشه نمایش داده می‌شود.";
 "Banner size and position" = "اندازه و جای نوار یادآور";
 "Drag the banner during a break or a preview to move or resize it." = "هنگام استراحت یا پیش‌نمایش، نوار را بکشید تا جایش یا اندازه‌اش را تغییر دهید.";
 "Short break phrases" = "عبارت‌های استراحت کوتاه";
@@ -326,6 +330,7 @@
 "Microphone only" = "فقط میکروفون";
 "Wait" = "انتظار";
 "Fullscreen" = "تمام صفحه";
+"Fullscreen breaks" = "استراحت‌های تمام‌صفحه";
 "Games" = "بازی‌ها";
 "In front" = "در پیش‌زمینه";
 "Icon" = "نماد";

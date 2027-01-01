@@ -185,10 +185,14 @@
 "Days and hours" = "Giorni e orari";
 "Preview a break" = "Anteprima di una pausa";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Mostra il bagliore del bordo e il banner come farebbe una pausa breve. Non conta come pausa.";
+"Cover the screen during breaks" = "Copri lo schermo durante le pause";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Nasconde le app fino alla fine della pausa. Per interromperla prima, premi Esc o fai clic su “Interrompi” nel banner.";
 "Show the break banner" = "Mostra il banner della pausa";
 "Without it, a break shows only the border glow." = "Senza banner, la pausa mostra solo il bagliore del bordo.";
 /* In place of the detail of the banner's switch while the border glow is at 0%, whether the switch is on or off. */
 "The border glow is at 0%, so without the banner a break shows nothing." = "Il bagliore del bordo è allo 0%, quindi senza banner la pausa non mostra nulla.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "Quando le pause coprono lo schermo, il banner appare sempre.";
 "Banner size and position" = "Dimensioni e posizione del banner";
 "Drag the banner during a break or a preview to move or resize it." = "Trascina il banner durante una pausa o un’anteprima per spostarlo o ridimensionarlo.";
 "Short break phrases" = "Frasi delle pause brevi";
@@ -436,6 +440,7 @@
 "Microphone only" = "Solo microfono";
 "Wait" = "Attendi";
 "Fullscreen" = "Schermo intero";
+"Fullscreen breaks" = "Pause a schermo intero";
 "Games" = "Giochi";
 "In front" = "In primo piano";
 "Icon" = "Icona";

@@ -29,7 +29,8 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
         case .workingHours: [[.workingHoursOnly], [.workingHours]]
         // The preview comes first, as it shows what the settings below it do.
         case .breakScreen:
-            [[.previewBreak], [.showBanner, .bannerPlacement], [.shortBreakPhrases, .longBreakPhrases],
+            [[.previewBreak], [.coverScreen],
+             [.showBanner, .bannerPlacement], [.shortBreakPhrases, .longBreakPhrases],
              [.accentColor, .glowIntensity], [.screenSharing]]
         case .sounds: [[.startSound, .endSound]]
         case .automation: [[.startScript, .endScript], [.startShortcut, .endShortcut]]
@@ -51,6 +52,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     case workingHoursOnly, workingHours
     case previewBreak, showBanner, bannerPlacement, shortBreakPhrases, longBreakPhrases, accentColor, glowIntensity
     case screenSharing
+    case coverScreen
     case startSound, endSound
     case startScript, endScript, startShortcut, endShortcut
     case deferDuringMeetings, cameraHoldsBreaks, meetingGracePeriod, ignoredApps
@@ -71,6 +73,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .workingHoursOnly: "Remind only during working hours"
         case .workingHours: "Days and hours"
         case .previewBreak: "Preview a break"
+        case .coverScreen: "Cover the screen during breaks"
         case .showBanner: "Show the break banner"
         case .bannerPlacement: "Banner size and position"
         case .shortBreakPhrases: "Short break phrases"
@@ -139,6 +142,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         // What the button says, also while it ends a preview, and what else someone who wants to see a break might
         // call it.
         case .previewBreak: ["Preview", "End Preview", "Test", "Try", "Demo"]
+        // What other apps call it. As one word, "full screen" finds it too, with the title's "screen", while a search
+        // for either spelling opens Defer breaks in full screen first.
+        case .coverScreen: ["Fullscreen breaks"]
         case .bannerPlacement: ["Reset on All Displays"]
         // Other words for the phrases, and what the button says.
         case .shortBreakPhrases, .longBreakPhrases:
@@ -200,6 +206,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .workingHoursOnly: "Outside them, no break comes due, and the countdown waits at its full length."
         // The preview is a short break, as most are. Nothing but the screen knows of it.
         case .previewBreak: "Shows the border glow and the banner as a short break would. It doesn't count as a break."
+        case .coverScreen: "Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner."
         case .showBanner: "Without it, a break shows only the border glow."
         // A preview's banner is the one to drag without waiting for a break.
         case .bannerPlacement: "Drag the banner during a break or a preview to move or resize it."
@@ -248,11 +255,15 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         }
     }
 
-    /// What the banner's row says in place of its detail, in the language of `locale`, while the border glow's
-    /// `glowIntensity`, from 0 to 1, is 0: that without the banner a break shows nothing, rather than only the glow as
-    /// the detail says. Nil while there's a glow, even one the slider rounds to 0%, since the overlay draws any glow
-    /// above 0.
-    public static func showBannerDetail(glowIntensity: Double, in locale: Locale = .interface) -> String? {
+    /// What the banner's row says in place of its detail, in the language of `locale`. While breaks cover the screen,
+    /// it's that the banner shows whatever the switch says. While the border glow's `glowIntensity`, from 0 to 1, is 0,
+    /// it's that without the banner a break shows nothing, rather than only the glow as the detail says. Nil while
+    /// there's a glow, even one the slider rounds to 0%, since the overlay draws any glow above 0.
+    public static func showBannerDetail(glowIntensity: Double, coversScreen: Bool = false,
+                                        in locale: Locale = .interface) -> String? {
+        if coversScreen {
+            return String(bradipo: "While breaks cover the screen, the banner always shows.", locale: locale)
+        }
         guard glowIntensity == 0 else { return nil }
         return String(bradipo: "The border glow is at 0%, so without the banner a break shows nothing.",
                       locale: locale)

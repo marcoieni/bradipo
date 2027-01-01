@@ -150,6 +150,13 @@ func theGracePeriodRowSaysTheLongestInTheLanguageOfTheWindow(setting: Setting) {
     #expect(Setting.showBannerDetail(glowIntensity: 0.26, in: english) == nil)
 }
 
+@Test(arguments: [0, 0.26])
+func theBannerRowSaysThatABreakThatCoversTheScreenAlwaysShowsIt(glowIntensity: Double) {
+    // Turning the banner off changes nothing then, whatever glow there is.
+    #expect(Setting.showBannerDetail(glowIntensity: glowIntensity, coversScreen: true, in: english)
+        == "While breaks cover the screen, the banner always shows.")
+}
+
 @Test func theLongBreaksSwitchIsInAnotherSectionThanTheirPhrases() {
     // Which is why the greyed-out phrases say where the switch is, while every other row that greys out sits under its
     // switch.

@@ -141,9 +141,13 @@
 "Days and hours" = "Dny a časy";
 "Preview a break" = "Náhled přestávky";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Zobrazí svítící okraj a banner jako krátká přestávka. Nezapočítává se jako přestávka.";
+"Cover the screen during breaks" = "Zakrývat obrazovku během přestávek";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Skryje aplikace až do konce přestávky. Chcete-li ji ukončit dřív, stiskněte Esc nebo klikněte na „Ukončit“ v banneru.";
 "Show the break banner" = "Zobrazovat banner přestávky";
 "Without it, a break shows only the border glow." = "Bez banneru během přestávky svítí jen okraj obrazovky.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Záře okraje je na 0 %, takže bez banneru přestávka nic nezobrazí.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "Když přestávky zakrývají obrazovku, banner se zobrazuje vždy.";
 "Banner size and position" = "Velikost a poloha banneru";
 "Drag the banner during a break or a preview to move or resize it." = "Tažením za banner během přestávky nebo náhledu změníte jeho polohu nebo velikost.";
 "Short break phrases" = "Texty krátkých přestávek";
@@ -326,6 +330,7 @@
 "Microphone only" = "Pouze mikrofon";
 "Wait" = "Počkat";
 "Fullscreen" = "Celá obrazovka";
+"Fullscreen breaks" = "Přestávky na celou obrazovku";
 "Games" = "Hry";
 "In front" = "V popředí";
 "Icon" = "Ikona";

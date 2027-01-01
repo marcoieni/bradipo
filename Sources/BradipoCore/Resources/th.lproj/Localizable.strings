@@ -141,9 +141,13 @@
 "Days and hours" = "วันและเวลา";
 "Preview a break" = "ดูตัวอย่างการพัก";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "แสดงแสงที่ขอบหน้าจอและแบนเนอร์เหมือนการพักสั้น โดยไม่นับเป็นการพัก";
+"Cover the screen during breaks" = "บังหน้าจอขณะพัก";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "ซ่อนแอปของคุณจนกว่าการพักจะสิ้นสุด หากต้องการจบก่อน ให้กด Esc หรือคลิก “จบ” บนแบนเนอร์";
 "Show the break banner" = "แสดงแบนเนอร์พัก";
 "Without it, a break shows only the border glow." = "เมื่อปิด จะแสดงเพียงแสงเรืองที่ขอบหน้าจอขณะพัก";
 "The border glow is at 0%, so without the banner a break shows nothing." = "แสงที่ขอบหน้าจออยู่ที่ 0% ดังนั้นหากไม่มีแบนเนอร์ จะไม่มีอะไรแสดงขณะพัก";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "เมื่อการพักบังหน้าจอ แบนเนอร์จะแสดงเสมอ";
 "Banner size and position" = "ขนาดและตำแหน่งแบนเนอร์";
 "Drag the banner during a break or a preview to move or resize it." = "ลากแบนเนอร์ขณะพักหรือขณะดูตัวอย่างเพื่อย้ายหรือปรับขนาด";
 "Short break phrases" = "ข้อความสำหรับการพักสั้น";
@@ -326,6 +330,7 @@
 "Microphone only" = "เฉพาะไมโครโฟน";
 "Wait" = "รอ";
 "Fullscreen" = "เต็มจอ";
+"Fullscreen breaks" = "การพักแบบเต็มจอ";
 "Games" = "เกม";
 "In front" = "เบื้องหน้า";
 "Icon" = "ไอคอน";

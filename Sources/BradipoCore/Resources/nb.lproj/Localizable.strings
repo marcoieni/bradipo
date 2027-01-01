@@ -141,9 +141,13 @@
 "Days and hours" = "Dager og klokkeslett";
 "Preview a break" = "Forhåndsvis en pause";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Viser kantlyset og banneret slik en kort pause ville gjort. Det teller ikke som en pause.";
+"Cover the screen during breaks" = "Dekk skjermen i pauser";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Skjuler appene dine til pausen er over. Trykk på Esc eller klikk på «Avslutt» i banneret for å avslutte den tidligere.";
 "Show the break banner" = "Vis pausebanneret";
 "Without it, a break shows only the border glow." = "Uten banneret vises bare lyset langs skjermkanten i pausen.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Kantlyset står på 0 %, så uten banneret viser en pause ingenting.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "Når pauser dekker skjermen, vises banneret alltid.";
 "Banner size and position" = "Bannerets størrelse og plassering";
 "Drag the banner during a break or a preview to move or resize it." = "Dra i banneret i en pause eller en forhåndsvisning for å flytte det eller endre størrelsen.";
 "Short break phrases" = "Tekster for korte pauser";
@@ -326,6 +330,7 @@
 "Microphone only" = "Bare mikrofon";
 "Wait" = "Vent";
 "Fullscreen" = "Full skjerm";
+"Fullscreen breaks" = "Pauser i fullskjerm";
 "Games" = "Spill";
 "In front" = "I forgrunnen";
 "Icon" = "Symbol";

@@ -141,9 +141,13 @@
 "Days and hours" = "Dies i hores";
 "Preview a break" = "Previsualitza una pausa";
 "Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Mostra la vora il·luminada i el bàner com ho faria una pausa curta. No compta com a pausa.";
+"Cover the screen during breaks" = "Cobreix la pantalla durant les pauses";
+"Hides your apps until the break ends. To end it early, press Esc or click Stop on the banner." = "Amaga les apps fins que acaba la pausa. Per acabar-la abans, prem Esc o fes clic a «Acaba» al bàner.";
 "Show the break banner" = "Mostra el bàner de pausa";
 "Without it, a break shows only the border glow." = "Sense el bàner, durant la pausa només s’il·lumina la vora de la pantalla.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "La vora il·luminada és al 0 %, així que sense el bàner una pausa no mostra res.";
+/* In place of the detail of the same switch while breaks cover the screen, whether the switch is on or off. */
+"While breaks cover the screen, the banner always shows." = "Quan les pauses cobreixen la pantalla, el bàner es mostra sempre.";
 "Banner size and position" = "Mida i posició del bàner";
 "Drag the banner during a break or a preview to move or resize it." = "Arrossega el bàner durant una pausa o una previsualització per moure’l o canviar-ne la mida.";
 "Short break phrases" = "Frases per a pauses curtes";
@@ -326,6 +330,7 @@
 "Microphone only" = "Només micròfon";
 "Wait" = "Espera";
 "Fullscreen" = "Pantalla sencera";
+"Fullscreen breaks" = "Pauses a pantalla completa";
 "Games" = "Jocs";
 "In front" = "En primer pla";
 "Icon" = "Icona";
