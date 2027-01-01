@@ -33,6 +33,8 @@ Change any of it in **Settings…** in the menu, where each row says what it doe
 
 bradipo runs on macOS 26 or later.
 
+The same app works on Macs with Apple silicon and on Intel Macs.
+
 Once it's installed, click the sloth and turn on **Launch at login** in **Settings > General** to have bradipo start whenever you log in.
 
 ### Install with Homebrew (recommended)
@@ -67,7 +69,7 @@ Paste this into a coding agent, such as Claude Code or Codex, on the Mac where y
 
 ```text
 Install bradipo, a macOS menu-bar app, on this Mac.
-1. Check that this Mac has Apple silicon and macOS 26 or later. Stop if it doesn't.
+1. Check that this Mac has macOS 26 or later. Stop if it doesn't.
 2. Fetch https://raw.githubusercontent.com/marcoieni/bradipo/main/README.md with curl.
 3. If Homebrew is installed, run the command under "Install with Homebrew (recommended)".
    Otherwise, run the command under "Install without Homebrew".

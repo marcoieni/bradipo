@@ -37,6 +37,15 @@ check_app() {
         echo "The program in $payload isn't executable" >&2
         exit 1
     fi
+    # Apple silicon and Intel Macs install the same files, and the signature of
+    # an app built for only one of them is valid too. lipo in Xcode 27 fails when
+    # given more than one architecture to verify.
+    for arch in arm64 x86_64; do
+        if ! lipo "$app/Contents/MacOS/bradipo" -verify_arch "$arch"; then
+            echo "The program in $payload isn't built for $arch" >&2
+            exit 1
+        fi
+    done
     check_key CFBundleShortVersionString version "$version"
     # Settings links to this commit, and an app left from another build has another.
     check_key BradipoGitCommit commit "$commit"

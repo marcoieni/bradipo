@@ -44,6 +44,12 @@ jobs:
       - run: ./scripts/package-dmg.sh
       - run: ./scripts/package-tarball.sh
       - run: ./scripts/verify-archive.sh 0.0.0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bradipo
+          path: .build/bradipo.tar.gz
+          if-no-files-found: error
+          retention-days: 1
       # The README's Terminal command only avoids the Gatekeeper block if curl's
       # downloads aren't quarantined, and must leave the installed app in place
       # when the download is bad or /Applications isn't writable.
@@ -111,3 +117,36 @@ jobs:
           sudo chmod "$mode" /Applications
           install_from "file://$PWD/.build/bradipo.tar.gz"
           codesign --verify --strict /Applications/bradipo.app
+
+  intel:
+    name: Run a break on an Intel Mac
+    # The build job runs on Apple silicon, so it builds the app's Intel code but never runs it.
+    needs: build
+    runs-on: macos-26-intel
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bradipo
+      - name: Launch the app and wait for a break to end
+        run: |
+          tar -xzf bradipo.tar.gz -C /Applications
+          events=$RUNNER_TEMP/events
+          script=$RUNNER_TEMP/note-event
+          printf '#!/bin/sh\necho "$BRADIPO_EVENT" >> "%s"\n' "$events" > "$script"
+          chmod +x "$script"
+          # Without the question about launching at login, which would wait for an answer.
+          defaults write com.marcoieni.bradipo asksToLaunchAtLogin -bool NO
+          open /Applications/bradipo.app --args -workSeconds 5 -breakSeconds 5 \
+            -breakStartScript "$script" -breakEndScript "$script"
+          for _ in $(seq 60); do
+            if grep -qx break-end "$events" 2>/dev/null; then
+              # A crash as the break ends would come after the script started.
+              sleep 2
+              pgrep -x bradipo
+              exit
+            fi
+            sleep 1
+          done
+          echo "::error::bradipo didn't finish a break within a minute"
+          exit 1
