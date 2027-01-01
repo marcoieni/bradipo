@@ -164,6 +164,79 @@ func aClockThatComesFromTheLanguageCarriesOver() {
     #expect(dates == brazil)
 }
 
+/// A locale that names its script, as `Locale.current` does on a Mac set to "sr-Cyrl_ME", where one made from that
+/// identifier would lose it. `region` is the one chosen apart from the language, if any.
+private func locale(_ code: Locale.LanguageCode, _ script: Locale.Script, _ languageRegion: Locale.Region,
+                    region: Locale.Region? = nil) -> Locale {
+    var components = Locale.Components(languageCode: code, script: script, languageRegion: languageRegion)
+    components.region = region
+    return Locale(components: components)
+}
+
+@Test(arguments: [false, true])
+func wordsKeepTheScriptOfTheTextWhereTheRegionHasAnother(forDates: Bool) {
+    // Serbian in Montenegro is in Latin letters by default, so Monday would be "ponedeljak" among Cyrillic words.
+    let montenegro = ["en_ME", "sr_ME", "sr-Latn_ME", "en_US@rg=mezzzz"].map(Locale.init(identifier:))
+        + [locale(.serbian, .cyrillic, .montenegro), locale(.serbian, .cyrillic, .montenegro, region: .serbia)]
+    for current in montenegro {
+        let serbian = Locale.interface(current: current, localization: "sr", forDates: forDates)
+        #expect(String(bradipo: "Settings", locale: serbian) == "Подешавања", "\(current)")
+        #expect(whenFriday(from: wednesdayEvening, in: serbian).day == .weekday("петак"), "\(current)")
+        #expect(rome.weekdayNames(in: serbian)[1] == "понедељак", "\(current)")
+        #expect(rome.weekdayNames(in: serbian, short: true)[1] == "пон", "\(current)")
+        #expect(BreakTimer.spoken(seconds: 287, locale: serbian) == "4 минута и 47 секунди", "\(current)")
+    }
+    // Punjabi in Pakistan is in Arabic letters, which would also turn the app's layout right to left.
+    let pakistan = ["en_PK", "ur_PK", "pa_PK", "pa-Aran_PK", "pa_IN@rg=pkzzzz"].map(Locale.init(identifier:))
+        + [locale(.punjabi, .gurmukhi, .pakistan), locale(.punjabi, .gurmukhi, .pakistan, region: .india)]
+    for current in pakistan {
+        let punjabi = Locale.interface(current: current, localization: "pa", forDates: forDates)
+        #expect(String(bradipo: "Settings", locale: punjabi) == "ਸੈਟਿੰਗਾਂ", "\(current)")
+        #expect(punjabi.language.characterDirection == .leftToRight, "\(current)")
+        #expect(whenFriday(from: wednesdayEvening, in: punjabi).day == .weekday("ਸ਼ੁੱਕਰਵਾਰ"), "\(current)")
+        #expect(rome.weekdayNames(in: punjabi)[1] == "ਸੋਮਵਾਰ", "\(current)")
+        #expect(rome.weekdayNames(in: punjabi, short: true)[1] == "ਸੋਮ", "\(current)")
+        #expect(BreakTimer.spoken(seconds: 287, locale: punjabi) == "4 ਮਿੰਟ, 47 ਸਕਿੰਟ", "\(current)")
+    }
+}
+
+@Test func theClockStaysWhereTheLanguageGoesWithoutItsRegion() {
+    // Montenegro has a 24-hour clock, which the person can change in System Settings.
+    for (current, time) in [("en_ME", "21:00"), ("en_ME@hours=h12", "9:00\u{202F}PM")] {
+        let serbian = Locale.interface(current: Locale(identifier: current), localization: "sr", forDates: true)
+        #expect(DayAndTime(of: fridayEvening, from: wednesdayEvening, in: rome, locale: serbian).time == time)
+    }
+}
+
+@Test func punjabiInArabicLettersLeavesTheChoiceToTheNextLanguage() {
+    func picked(_ languages: String...) -> String {
+        Locale.localization(from: ["ar", "en", "it", "pa", "sr", "ur", "zh-Hans", "zh-Hant"], for: languages)
+    }
+    // macOS matches "pa-Aran-PK" with "pa", whose Gurmukhi the person may not read.
+    #expect(picked("pa-Aran-PK", "ur-PK") == "ur")
+    #expect(picked("pa-Arab-PK", "ur-PK") == "ur")
+    #expect(picked("pa-Aran-PK", "en-PK", "ur-PK") == "en")
+    #expect(picked("pa-Aran-PK") == "en")
+    // Gurmukhi, which macOS writes as "pa-PK" in Pakistan, and Punjabi chosen for bradipo alone, which comes first.
+    #expect(picked("pa-IN", "en-IN") == "pa")
+    #expect(picked("pa-PK", "ur-PK") == "pa")
+    #expect(picked("pa", "pa-Aran-PK", "ur-PK") == "pa")
+    // Other languages are picked as macOS does, by their script too.
+    #expect(picked("it-IT", "en-US") == "it")
+    #expect(picked("zh-Hant-HK", "en-HK") == "zh-Hant")
+    #expect(picked("sr-Latn-RS", "it-RS") == "it")
+    #expect(picked("tlh") == "en")
+}
+
+@Test func aMacInLatinSerbianCanHaveTheAppInCyrillic() {
+    // Someone who reads Serbian in Latin letters gets English unless they choose Serbian for bradipo. Then macOS gives
+    // it "sr_RS", and the dates are in Cyrillic as the text is, while the controls keep the person's own script.
+    let current = Locale(identifier: "sr_RS")
+    let locale = Locale.interface(current: current, own: "sr-Latn_RS", localization: "sr", forDates: true)
+    #expect(whenFriday(from: wednesdayEvening, in: locale).day == .weekday("петак"))
+    #expect(Locale.own(current: current, own: "sr-Latn_RS").language.script == "Latn")
+}
+
 @Test func anItalianReaderElsewhereGetsItalianNamesInTheirRegionsClock() {
     // Italian in the US, as when bradipo is chosen to be Italian on a Mac set to English in the US.
     let locale = Locale.interface(current: Locale(identifier: "en_US"), localization: "it")

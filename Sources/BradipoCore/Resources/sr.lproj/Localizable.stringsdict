@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%@ before the long break</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Још %#@breaks@ до дуге паузе</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ кратка</string>
+			<key>few</key>
+			<string>%@ кратке</string>
+			<key>other</key>
+			<string>%@ кратких</string>
+		</dict>
+	</dict>
+	<key>Next cycle · %@ short breaks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Следећи циклус · %#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ кратка пауза</string>
+			<key>few</key>
+			<string>%@ кратке паузе</string>
+			<key>other</key>
+			<string>%@ кратких пауза</string>
+		</dict>
+	</dict>
+	<key>%@ ran their full length</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ је трајала до краја</string>
+			<key>few</key>
+			<string>%@ су трајале до краја</string>
+			<key>other</key>
+			<string>%@ је трајало до краја</string>
+		</dict>
+	</dict>
+	<key>%@ stopped</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ прекинута</string>
+			<key>few</key>
+			<string>%@ прекинуте</string>
+			<key>other</key>
+			<string>%@ прекинутих</string>
+		</dict>
+	</dict>
+	<key>%@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ одложена</string>
+			<key>few</key>
+			<string>%@ одложене</string>
+			<key>other</key>
+			<string>%@ одложених</string>
+		</dict>
+	</dict>
+	<key>%@ ended by time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ завршена због одсуства</string>
+			<key>few</key>
+			<string>%@ завршене због одсуства</string>
+			<key>other</key>
+			<string>%@ завршених због одсуства</string>
+		</dict>
+	</dict>
+	<key>%@ long breaks counted from time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ одсуство урачунато као дуга пауза</string>
+			<key>few</key>
+			<string>%@ одсуства урачуната као дуге паузе</string>
+			<key>other</key>
+			<string>%@ одсустава урачунатих као дуге паузе</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

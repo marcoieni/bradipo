@@ -1,0 +1,373 @@
+/* The menu of the countdown in the menu bar */
+
+"Until short break" = "До кратке паузе";
+"Until long break" = "До дуге паузе";
+"Short break" = "Кратка пауза";
+"Long break" = "Дуга пауза";
+"Short break snoozed" = "Кратка пауза одложена";
+"Long break snoozed" = "Дуга пауза одложена";
+"Short break due · %@" = "Време је за кратку паузу · %@";
+"Long break due · %@" = "Време је за дугу паузу · %@";
+"Paused · Mac is away" = "Паузирано · Mac се не користи";
+"Camera in use" = "Камера се користи";
+"Mic in use" = "Микрофон се користи";
+"%@ is using the mic" = "%@ користи микрофон";
+"%@ is in front" = "%@ је у првом плану";
+"%@ is in full screen" = "%@ је преко целог екрана";
+"Outside working hours" = "Ван радног времена";
+"Outside working hours · Back at %@" = "Ван радног времена · Наставак у %@";
+"Outside working hours · Back tomorrow at %@" = "Ван радног времена · Наставак сутра у %@";
+"Outside working hours · Back %@ at %@" = "Ван радног времена · Наставак: %@ у %@";
+"Outside working hours · Back %@ at %@ (date)" = "Ван радног времена · Наставак: %@ у %@";
+"Reminders paused" = "Подсетници су паузирани";
+"Reminders paused until %@" = "Подсетници су паузирани до %@";
+"Reminders paused until tomorrow at %@" = "Подсетници су паузирани до сутра у %@";
+"Reminders paused until %@ at %@" = "Подсетници су паузирани · Наставак: %@ у %@";
+"Reminders paused until %@ at %@ (date)" = "Подсетници су паузирани · Наставак: %@ у %@";
+"Resume Reminders" = "Настави подсетнике";
+"Pause Reminders" = "Паузирај подсетнике";
+"Pause duration" = "Трајање паузирања подсетника";
+"For 30 Minutes" = "На 30 минута";
+"For 1 Hour" = "На 1 сат";
+"For 2 Hours" = "На 2 сата";
+"For 4 Hours" = "На 4 сата";
+"Until…" = "До…";
+"Take a Short Break" = "Направи кратку паузу";
+"Take a Long Break" = "Направи дугу паузу";
+"Take a Long Break Early" = "Направи дугу паузу раније";
+"Stop Short Break" = "Прекини кратку паузу";
+"Stop Long Break" = "Прекини дугу паузу";
+"Long break next" = "Следи дуга пауза";
+"Snooze Short Break" = "Одложи кратку паузу";
+"Snooze Long Break" = "Одложи дугу паузу";
+"Restart Timer" = "Поново покрени тајмер";
+"Add a minute" = "Додај минут";
+"Remove a minute" = "Одузми минут";
+"Settings…" = "Подешавања…";
+"Quit bradipo" = "Затвори bradipo";
+"Starting…" = "Покретање…";
+"%@ remaining" = "још %@";
+"Pause reminders until" = "Паузирај подсетнике до";
+"Pause" = "Паузирај";
+"Cancel" = "Откажи";
+
+/* VoiceOver announcements */
+
+"%@. %@" = "%@. %@";
+"Short break over" = "Кратка пауза је завршена";
+"Long break over" = "Дуга пауза је завршена";
+
+/* The banner during a break */
+
+"Break reminder" = "Подсетник за паузу";
+"Drag an edge or corner to resize. Drag the center to move." = "Превуците ивицу или угао да бисте променили величину. Превуците средину да бисте преместили банер.";
+"Snooze %@" = "Одложи за %@";
+"Snooze" = "Одложи";
+"Stop" = "Прекини";
+"Snooze for another length" = "Изабери друго трајање одлагања";
+"Snooze for" = "Одложи за";
+"End short break" = "Прекини кратку паузу";
+"End long break" = "Прекини дугу паузу";
+"Snooze for %@" = "Одложи за %@";
+"Snooze until working hours" = "Одложи до почетка радног времена";
+
+/* Lengths */
+
+"%@ sec" = "%@ сек";
+"%@ min" = "%@ мин";
+"%@ min %@ sec" = "%@ мин %@ сек";
+"min" = "мин";
+"sec" = "сек";
+"Enter a length from 0:01 to 99:59." = "Унесите трајање од 0:01 до 99:59.";
+
+/* The phrases that a break's banner can show, until the list is edited in Settings */
+
+"Walk around the room" = "Прошетајте по соби";
+"Look into the distance and blink slowly" = "Погледајте у даљину и полако трепћите";
+"March in place at a comfortable pace" = "Марширајте у месту лаганим темпом";
+"Lift one knee at a time while seated" = "Седећи подижите једно по једно колено";
+"Take an easy walk away from your desk" = "Удаљите се од стола и лагано прошетајте";
+"Walk down the hall and back" = "Прошетајте ходником и вратите се";
+"Head outside for a short walk" = "Изађите напоље у кратку шетњу";
+"Move your arms and legs to a favorite song" = "Покрећите руке и ноге уз омиљену песму";
+
+/* The macOS alert sounds, by the names that System Settings gives them in this language */
+
+"Boop" = "Boop";
+"Breeze" = "Breeze";
+"Bubble" = "Bubble";
+"Crystal" = "Crystal";
+"Funky" = "Funky";
+"Heroine" = "Heroine";
+"Jump" = "Jump";
+"Mezzo" = "Mezzo";
+"Pebble" = "Pebble";
+"Pluck" = "Pluck";
+"Pong" = "Pong";
+"Sonar" = "Sonar";
+"Sonumi" = "Sonumi";
+"Submerge" = "Submerge";
+
+/* The sections of Settings */
+
+"Settings" = "Подешавања";
+"Search" = "Претражи";
+"No Results for “%@”" = "Нема резултата за „%@”";
+"Check the spelling or try a new search." = "Проверите правопис или покушајте нову претрагу.";
+"Rhythm" = "Ритам";
+"Working Hours" = "Радно време";
+"Break Screen" = "Екран паузе";
+"Sounds" = "Звукови";
+"Automation" = "Аутоматизација";
+"Meetings" = "Састанци";
+"Apps" = "Апликације";
+"History" = "Историја";
+"General" = "Опште";
+
+/* The settings, and the line under some of them */
+
+"The cycle takes %@, then repeats." = "Циклус траје %@, а затим се понавља.";
+"Work interval" = "Радни интервал";
+"Short break length" = "Трајање кратке паузе";
+"Long breaks" = "Дуге паузе";
+"Turn off to take only short breaks." = "Искључите ако желите само кратке паузе.";
+"Long break length" = "Трајање дуге паузе";
+"Short breaks before a long break" = "Број кратких пауза пре дуге";
+"Snooze length" = "Трајање одлагања";
+"A snoozed break doesn't count toward the long break. A break of the same kind comes back after this long." = "Одложена пауза се не рачуна у паузе пре дуге. После овог времена враћа се пауза исте врсте.";
+"The work interval is shorter, so a snooze lasts at most %@." = "Радни интервал је краћи, па одлагање траје највише %@.";
+"Remind only during working hours" = "Подсећај само током радног времена";
+"Outside them, no break comes due, and the countdown waits at its full length." = "Ван радног времена паузе не почињу аутоматски, а одбројавање чека на пуном трајању.";
+"Days and hours" = "Дани и сати";
+"Preview a break" = "Преглед паузе";
+"Shows the border glow and the banner as a short break would. It doesn't count as a break." = "Приказује сјај ивица и банер као кратка пауза. Не рачуна се као пауза.";
+"Show the break banner" = "Прикажи банер паузе";
+"Without it, a break shows only the border glow." = "Без њега пауза приказује само сјај ивица.";
+"The border glow is at 0%, so without the banner a break shows nothing." = "Сјај ивица је на 0%, па без банера пауза не приказује ништа.";
+"Banner size and position" = "Величина и положај банера";
+"Drag the banner during a break or a preview to move or resize it." = "Превуците банер током паузе или прегледа да бисте га преместили или му променили величину.";
+"Short break phrases" = "Поруке за кратке паузе";
+"One per line. Each short break shows one of them at random in the banner." = "По једна у сваком реду. Свака кратка пауза на банеру приказује насумично изабрану поруку.";
+"Long break phrases" = "Поруке за дуге паузе";
+"One per line. Each long break shows one of them at random in the banner." = "По једна у сваком реду. Свака дуга пауза на банеру приказује насумично изабрану поруку.";
+"Turn on %@ in %@ to edit them." = "Да бисте их мењали, укључите „%@” у одељку „%@”.";
+"Accent color" = "Боја за истицање";
+"Colors the border glow and the banner." = "Одређује боју сјаја ивица и банера.";
+"Border glow intensity" = "Јачина сјаја ивица";
+"Adjust the intensity to preview the glow on every display. At 0% the border disappears." = "Док мењате јачину, сјај се приказује на свим екранима. На 0% сјај нестаје.";
+"Show breaks in screen sharing" = "Приказуј паузе при дељењу екрана";
+"Also in recordings and screenshots. Some capture apps might show breaks anyway." = "Важи и за снимања и снимке екрана. Неке апликације за снимање ипак могу приказати паузе.";
+"Play a sound when a break starts" = "Пусти звук на почетку паузе";
+"Not when you start the break yourself." = "Не и када сами започнете паузу.";
+"Play a sound when a break ends" = "Пусти звук на крају паузе";
+"Only after a break that runs its full length." = "Само после паузе која траје до краја.";
+"Run a script when a break starts" = "Покрени скрипту на почетку паузе";
+"Run a script when a break ends" = "Покрени скрипту на крају паузе";
+"Run a shortcut when a break starts" = "Покрени пречицу на почетку паузе";
+"Run a shortcut when a break ends" = "Покрени пречицу на крају паузе";
+"Also when you start the break yourself." = "И када сами започнете паузу.";
+"Also when you stop or snooze the break, or time away ends it." = "И када прекинете или одложите паузу, или када се она заврши због одсуства.";
+"Defer breaks during meetings" = "Задржавај паузе током састанака";
+"A break that comes due waits while another app uses the microphone." = "Када дође време за паузу, она чека док друга апликација користи микрофон.";
+"Camera holds breaks" = "Камера задржава паузе";
+"Turn off if a virtual camera or Desk View keeps the camera on all day." = "Искључите ако виртуелна камера или Desk View држи камеру укљученом цео дан.";
+"Grace period after a meeting" = "Чекање после састанка";
+"Once a meeting stops holding a break, the break waits before it starts." = "Када састанак престане да задржава паузу, пауза још сачека пре него што почне.";
+"The work interval is shorter, so the grace period lasts at most %@." = "Радни интервал је краћи, па чекање траје највише %@.";
+"Ignored apps" = "Занемарене апликације";
+"An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera." = "Занемарена апликација може да користи микрофон, а да не задржава паузе. То не важи за камеру.";
+"Defer breaks in full screen" = "Задржавај паузе у режиму целог екрана";
+"A break that comes due waits while the app in front fills a screen." = "Када дође време за паузу, она чека док апликација у првом плану заузима цео екран.";
+"Grace period after an app" = "Чекање после апликације";
+"Once an app in front stops holding a break, the break waits before it starts." = "Када апликација у првом плану престане да задржава паузу, пауза још сачека пре него што почне.";
+"Apps that hold breaks" = "Апликације које задржавају паузе";
+"A break that comes due waits while one of them is in front." = "Када дође време за паузу, она чека док је једна од њих у првом плану.";
+"Keep a history of breaks" = "Води историју пауза";
+"Kept only on this Mac." = "Чува се само на овом Mac-у.";
+"The last 7 days" = "Последњих 7 дана";
+"Clear all history" = "Обриши целу историју";
+"Launch at login" = "Отвори при пријављивању";
+"Menu bar while working" = "Трака менија током рада";
+"Menu bar in the minute before a break" = "Трака менија у минуту пре паузе";
+"Menu bar during a break" = "Трака менија током паузе";
+"Selecting the countdown in one row also selects it in the rows below." = "Ако у једном реду изаберете одбројавање, биће изабрано и у редовима испод.";
+"Version" = "Верзија";
+"Updates" = "Ажурирања";
+"bradipo never checks on its own." = "bradipo никада не проверава ажурирања самостално.";
+"Source code" = "Изворни код";
+"Reset all settings" = "Ресетуј сва подешавања";
+"Restore Defaults" = "Врати подразумевана подешавања";
+"Restore all settings to their defaults?" = "Вратити сва подешавања на подразумеване вредности?";
+"Your custom schedules, break phrases, and automation choices will be cleared." = "Ваши прилагођени распореди, поруке за паузе и избори за аутоматизацију биће обрисани.";
+"The history will be turned on again." = "Историја ће поново бити укључена.";
+"Launch at login will be turned off." = "Отварање при пријављивању биће искључено.";
+
+/* More about a setting, which the button after its title shows */
+
+"If the long break is next and you're away from the Mac for at least this long, the time away counts as the long break and a new cycle starts. You're away while the screen is locked, the screen saver is on, the Mac or its display is asleep, or the Mac is switched to another user." = "Ако је следећа дуга пауза, а одсутни сте од Mac-а бар оволико, одсуство се рачуна као дуга пауза и почиње нови циклус. Одсутни сте док је екран закључан, док је укључен чувар екрана, док је Mac или његов екран у стању спавања или док је Mac пребачен на другог корисника.";
+"The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Датотека мора бити извршна, а скрипта мора почињати редом који наводи њен интерпретер, на пример `#!/bin/sh`. Добија две променљиве окружења: `BRADIPO_EVENT` је `break-start` или `break-end`, а `BRADIPO_BREAK` је `short` или `long`.";
+"The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Пречица као улаз добија речник: `event` је `break-start` или `break-end`, а `break` је `short` или `long`.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Ако састанак поново задржи паузу током чекања, чекање почиње испочетка када се састанак заврши. Ако је паузу последња задржала апликација у првом плану, уместо тога важи чекање после апликације.";
+"Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Неке апликације снимају преко заједничке услуге система macOS, као што Safari то чини преко `com.apple.WebKit.GPU`. Да бисте занемарили такву апликацију, овде укључите ту услугу док апликација користи микрофон. Тиме се занемарују све апликације које снимају преко те услуге.";
+"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Ако апликација у првом плану поново задржи паузу током чекања, чекање почиње испочетка када апликација престане да је задржава. Ако је паузу последњи задржао састанак, на пример позив који тада још траје, уместо тога важи чекање после састанка.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "У првом плану може бити само апликација која има икону у Dock-у. Апликација без ње, на пример апликација из траке менија или покретач Raycast, никада не задржава паузе, чак ни ако је овде додате.";
+"bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo не може да зна да ли сте се одморили, па историја говори само како се свака пауза завршила: трајала је до краја, прекинули сте је или одложили, или се завршила због одсуства, на пример када закључате екран. Одложена пауза се враћа као засебна пауза. Када је следећа дуга пауза, одсуство може да се рачуна као она.";
+
+/* The controls of the settings */
+
+"%@, more information" = "%@, више информација";
+"Custom" = "Прилагођено";
+"Off" = "Искључено";
+"%@, minutes" = "%@, минути";
+"%@, seconds" = "%@, секунде";
+"Day off" = "Слободан дан";
+"Add hours to %@" = "Додај радно време: %@";
+"Add hours" = "Додај радно време";
+"%@, block %@, start" = "%@, блок %@, почетак";
+"%@, block %@, end" = "%@, блок %@, крај";
+"Remove %@ block %@" = "%@, уклони блок %@";
+"Remove these hours" = "Уклони ово радно време";
+"to" = "до";
+"Lasts 24 hours." = "Траје 24 сата.";
+"Ends the next day." = "Завршава се следећег дана.";
+"Until %@" = "До %@";
+"Preview" = "Преглед";
+"End Preview" = "Заврши преглед";
+"Reset on All Displays" = "Ресетуј на свим екранима";
+"Restore Default" = "Врати подразумевано";
+"%@, restore the defaults" = "%@, врати подразумевано";
+"%@, restore the default" = "%@, врати подразумевано";
+"%@, sound" = "%@, звук";
+"Choose…" = "Изабери…";
+"%@, choose a file" = "%@, изабери датотеку";
+"%@, remove the file" = "%@, уклони датотеку";
+"Remove the file" = "Уклони датотеку";
+"Choose" = "Изабери";
+"The file is missing." = "Датотека недостаје.";
+"The file isn't executable. Run `chmod +x` on it in Terminal." = "Датотека није извршна. Покрените `chmod +x` за њу у Терминалу.";
+"%@, shortcut" = "%@, пречица";
+"None" = "Ниједна";
+"The shortcut is missing." = "Пречица недостаје.";
+"Add App…" = "Додај апликацију…";
+"Add App to %@" = "Додај апликацију на списак „%@”";
+"Add" = "Додај";
+"Using the microphone" = "Користи микрофон";
+"No apps are using the microphone" = "Ниједна апликација не користи микрофон";
+"Approve in System Settings…" = "Одобри у System Settings…";
+"Sloth" = "Лењивац";
+"Countdown" = "Одбројавање";
+"Check for Updates…" = "Провери ажурирања…";
+"Commit" = "Комит";
+
+
+/* The break history in Settings, which says what the reminder did with each break, never whether someone rested */
+
+"Today" = "Данас";
+"Yesterday" = "Јуче";
+"No breaks" = "Нема пауза";
+"Ran their full length" = "Трајале до краја";
+"Stopped" = "Прекинуте";
+"Snoozed" = "Одложене";
+"Ended by time away" = "Завршене због одсуства";
+"Long breaks counted from time away" = "Одсуства урачуната као дуге паузе";
+"Clear History" = "Обриши историју";
+"Clear all history?" = "Обрисати целу историју?";
+"Every break in it will be deleted from this Mac." = "Све паузе у њој биће обрисане са овог Mac-а.";
+
+/* Other words that find a setting in a search of Settings */
+
+"Break interval" = "Размак између пауза";
+"Break frequency" = "Учесталост пауза";
+"Time between breaks" = "Време између пауза";
+"How often" = "Колико често";
+"Break time" = "Време паузе";
+"Break duration" = "Дужина пауза";
+"Long break after" = "Дуга пауза после";
+"Long break frequency" = "Учесталост дугих пауза";
+"Postpone" = "Одложи";
+"Delay" = "Одлагање";
+"Later" = "Касније";
+"Schedule" = "Распоред";
+"Blocks" = "Блокови";
+"Start" = "Почетак";
+"End" = "Крај";
+"Time" = "Време";
+"Weekdays" = "Радни дани";
+"Weekends" = "Викенди";
+"Test" = "Тест";
+"Try" = "Испробај";
+"Demo" = "Демо";
+"Banner text" = "Текст банера";
+"Message" = "Порука";
+"Suggestions" = "Предлози";
+"Ideas" = "Идеје";
+"Exercises" = "Вежбе";
+"Default color" = "Подразумевана боја";
+"Screenshot" = "Снимак екрана";
+"Screenshots" = "Снимци екрана";
+"Recording" = "Снимање екрана";
+"Recordings" = "Снимања екрана";
+"Capture" = "Скриншотови";
+"Play Sound When Breaks Start" = "Звук на почетку паузе";
+"Play Sound When Breaks End" = "Звук на крају паузе";
+"Shell" = "Шкољка";
+"Command" = "Команда";
+"Program" = "Програм или скрипта";
+"Executable" = "Извршна датотека";
+"Hook" = "Хук";
+"Shortcuts" = "Пречице";
+"Siri Shortcuts" = "Siri Shortcuts пречица";
+"Automator" = "Automator";
+"Microphone" = "Микрофон";
+"Camera" = "Камера";
+"Desk View" = "Desk View";
+"Virtual camera" = "Виртуелна камера";
+"Webcam" = "Веб-камера";
+"Microphone only" = "Само микрофон";
+"Wait" = "Сачекај";
+"Fullscreen" = "Цео екран";
+"Games" = "Игре";
+"In front" = "Апликација у првом плану";
+"Icon" = "Икона";
+"Hide" = "Сакриј";
+"About bradipo" = "О апликацији bradipo";
+"GitHub" = "GitHub";
+"Statistics" = "Статистика";
+"Stats" = "Статистике";
+"Log" = "Дневник";
+
+/* Updates */
+
+"Checking for Updates…" = "Провера ажурирања…";
+"bradipo %@ is available" = "Доступан је bradipo %@";
+"You have version %@. Relaunching restarts the timer and resumes reminders paused indefinitely. A timed pause continues." = "Имате верзију %@. Поновно отварање покреће тајмер испочетка и наставља подсетнике паузиране на неодређено време. Подсетници паузирани до одређеног времена остају паузирани до тада.";
+"Install and Relaunch" = "Инсталирај и поново отвори";
+"Installing bradipo %@…" = "Инсталирање апликације bradipo %@…";
+"bradipo is up to date" = "bradipo је ажуран";
+"You have version %@." = "Имате верзију %@.";
+"OK" = "У реду";
+"Update installed" = "Ажурирање је инсталирано";
+"Quit bradipo and open it again. %@" = "Затворите bradipo и поново га отворите. %@";
+"Couldn’t update bradipo" = "Ажурирање апликације bradipo није успело";
+"Open Releases Page" = "Отвори страницу са издањима";
+"GitHub answered with HTTP status %@. Try again later." = "GitHub је вратио HTTP статус %@. Покушајте поново касније.";
+"The latest release has an unexpected tag, “%@”." = "Најновије издање има неочекивану ознаку „%@”.";
+"bradipo %@ is available, but you need to install it from the Releases page." = "Доступан је bradipo %@, али морате да га инсталирате са странице са издањима.";
+"This copy of bradipo can’t be replaced. Quit it, use Finder to copy it to a folder you can change, such as Applications in your home folder, and open the new copy." = "Ова копија апликације bradipo не може да се замени. Затворите је, у Finder-у је копирајте у фасциклу коју можете да мењате, на пример Applications у својој почетној фасцикли, и отворите нову копију.";
+"The download is incomplete or damaged." = "Преузета датотека је непотпуна или оштећена.";
+"The downloaded archive couldn’t be extracted." = "Преузета архива није могла да се распакује.";
+"The downloaded app’s code signature isn’t valid." = "Потпис кода преузете апликације није важећи.";
+"The downloaded app isn’t the expected version of bradipo." = "Преузета апликација није очекивана верзија апликације bradipo.";
+"The update requires macOS %@ or later." = "За ажурирање је потребан macOS %@ или новији.";
+"bradipo %@ is already installed. Quit bradipo and open it again." = "bradipo %@ је већ инсталиран. Затворите bradipo и поново га отворите.";
+"macOS didn’t let bradipo replace itself: %@." = "macOS није дозволио апликацији bradipo да замени саму себе: %@.";
+"macOS didn’t let bradipo replace itself: %@. Check that System Settings > Privacy & Security > App Management allows bradipo." = "macOS није дозволио апликацији bradipo да замени саму себе: %@. Проверите да ли је bradipo дозвољен у System Settings > Privacy & Security > App Management.";
+
+/* Launch at login */
+
+"bradipo is in the menu bar" = "bradipo је у траци менија";
+"Click the sloth to pause reminders, take a break, or open Settings. Open bradipo at login to keep reminders coming after you restart your Mac. You can change this in Settings." = "Кликните на лењивца да бисте паузирали подсетнике, направили паузу или отворили подешавања. Нека се bradipo отвара при пријављивању да би подсетници стизали и када поново покренете Mac. То можете променити у подешавањима.";
+"Open at Login" = "Отвори при пријављивању";
+"Not Now" = "Не сада";
+"Couldn’t change Launch at Login" = "Промена отварања при пријављивању није успела";
+"Open Login Items…" = "Отвори ставке за пријављивање…";

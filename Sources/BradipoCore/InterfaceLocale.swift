@@ -5,16 +5,24 @@ extension Locale {
     /// keeps for every app.
     private static let ownLocaleKey = "AppleLocale"
 
+    /// The language of bradipo's text, picked once, at launch. After a change of language in System Settings, text
+    /// looked up from then on would otherwise come in the new one, in the layout direction of the old one, and beside
+    /// a menu that keeps the words it first opened with. Outside the app, as in the tests, the main bundle lists no
+    /// languages, and English is what it offers.
+    private static let appLocalization = localization(from: Bundle.main.localizations, for: preferredLanguages)
+
     /// The locale for bradipo's own text, and for words that it writes into the text, such as the names of days and
     /// months, or a length that VoiceOver reads. Its language picks the strings table that the text comes from (see
     /// `String(bradipo:locale:)`).
     ///
     /// The language is the one that macOS picks for the app among those its Info.plist lists, which are the languages
     /// of the strings tables: one chosen for bradipo alone in System Settings, or else the first of them among the
-    /// person's languages, or else English. macOS gives `Locale.current` that language too, but the text is in it
-    /// whatever `Locale.current` says, so a date in another language can't make the menu read "Back Freitag at 9:00".
+    /// person's languages, or else English, except for Punjabi in Arabic letters (see `localization(from:for:)`).
+    /// macOS gives `Locale.current` that language too, but the text is in it whatever `Locale.current` says, so a
+    /// date in another language can't make the menu read "Back Freitag at 9:00".
     /// The person's own language and region come from "AppleLocale", where System Settings keeps them for every app.
-    /// This is worked out again at each use, so it follows changes to those settings.
+    /// The region and the clock are worked out again at each use, so they follow changes to those settings, while the
+    /// language stays the one picked at launch.
     public static var interface: Locale {
         interface(forDates: false)
     }
@@ -23,9 +31,23 @@ extension Locale {
     public static var interfaceDates: Locale { interface(forDates: true) }
 
     private static func interface(forDates: Bool) -> Locale {
-        // Outside the app, as in the tests, the main bundle lists no languages, and English is what it offers.
         interface(current: .current, own: UserDefaults.standard.string(forKey: ownLocaleKey),
-                  localization: Bundle.main.preferredLocalizations.first ?? "en", forDates: forDates)
+                  localization: appLocalization, forDates: forDates)
+    }
+
+    /// The one of `localizations` that macOS picks for someone whose languages are `languages`, in their order, or
+    /// else English.
+    ///
+    /// macOS would also pick Punjabi, which bradipo has in Gurmukhi, for someone who reads it in Arabic letters, who
+    /// may not read Gurmukhi. So their Punjabi doesn't count, and their next language does. Only an entry that names
+    /// the script is theirs, such as "pa-Aran-PK": macOS writes Gurmukhi in Pakistan as "pa-PK", although the region
+    /// alone implies Arabic letters.
+    public static func localization(from localizations: [String], for languages: [String]) -> String {
+        let readable = languages.filter {
+            let language = Language.Components(identifier: $0)
+            return language.languageCode != .punjabi || language.script != .arabic && language.script != "Aran"
+        }
+        return Bundle.preferredLocalizations(from: localizations, forPreferences: readable).first ?? "en"
     }
 
     /// The person's own locale: their language and region, with the 12- or 24-hour clock that they chose in System
@@ -53,22 +75,36 @@ extension Locale {
     public static func interface(current: Locale, own: String? = nil, localization: String,
                                  forDates: Bool = false) -> Locale {
         let current = Locale.own(current: current, own: own)
-        // Someone who reads that language already keeps their own variant of it, such as "9:00 am" in Australian
-        // English. A per-app choice of Traditional Chinese still takes effect on a Simplified Chinese Mac.
         let selected = Language(identifier: localization)
         // A regional translation such as pt-PT must select that table even on a Mac in Brazil. Dates still use
         // the person's region. A language-only table such as en allows any regional variant.
         var language = Language.Components(identifier: localization)
         let tableRegion = forDates ? nil : language.region
-        if current.language.languageCode == selected.languageCode, current.language.script == selected.script,
-           tableRegion == nil || current.language.region == tableRegion {
-            return current
-        }
         // In the language, as in "en_DE", the region brings the form that English has for it. Set on its own, the
         // region would be written as a keyword, as in "rg=dezzzz", which can't hold a number such as Latin America's
         // 419: dates would then lose their spaces, and times would be empty.
         language.region = tableRegion ?? current.region
         var components = Components(locale: current)
+        // A region can bring another script than the text's: Serbian is in Latin letters in Montenegro, and Punjabi in
+        // Arabic ones in Pakistan, which would also turn the layout right to left. Naming the script isn't enough, as
+        // the days' names and VoiceOver's lengths would still come in the region's. So the language goes without its
+        // region there, and without one chosen apart from it, which would bring Pakistan's digits.
+        func keepsScript(in region: Region?) -> Bool {
+            var regional = language
+            regional.region = region
+            return Language(components: regional).script == selected.script
+        }
+        if !keepsScript(in: language.region) {
+            language.region = nil
+            components.region = nil
+        } else if current.language.languageCode == selected.languageCode, current.language.script == selected.script,
+                  tableRegion == nil || current.language.region == tableRegion,
+                  keepsScript(in: current.language.region) {
+            // Someone who reads that language already keeps their own variant of it, such as "9:00 am" in Australian
+            // English. A per-app choice of Traditional Chinese still takes effect on a Simplified Chinese Mac. The
+            // region of their language can differ from the one they chose, as in "sr-Cyrl_ME@rg=rszzzz".
+            return current
+        }
         components.languageComponents = language
         // English in Canada has a 12-hour clock where French there has a 24-hour one, and a locale without a region,
         // such as "de", would get the 12-hour clock of English in the US.

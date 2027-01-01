@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%@ before the long break</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>ਲੰਮੇ ਬ੍ਰੇਕ ਤੋਂ ਪਹਿਲਾਂ %#@breaks@ ਹੋਰ</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@</string>
+			<key>other</key>
+			<string>%@</string>
+		</dict>
+	</dict>
+	<key>Next cycle · %@ short breaks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>ਅਗਲਾ ਚੱਕਰ · %#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ ਛੋਟਾ ਬ੍ਰੇਕ</string>
+			<key>other</key>
+			<string>%@ ਛੋਟੇ ਬ੍ਰੇਕ</string>
+		</dict>
+	</dict>
+	<key>%@ ran their full length</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ ਪੂਰੀ ਮਿਆਦ ਤੱਕ ਚੱਲਿਆ</string>
+			<key>other</key>
+			<string>%@ ਪੂਰੀ ਮਿਆਦ ਤੱਕ ਚੱਲੇ</string>
+		</dict>
+	</dict>
+	<key>%@ stopped</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ ਸਮੇਂ ਤੋਂ ਪਹਿਲਾਂ ਖਤਮ ਕੀਤਾ ਗਿਆ</string>
+			<key>other</key>
+			<string>%@ ਸਮੇਂ ਤੋਂ ਪਹਿਲਾਂ ਖਤਮ ਕੀਤੇ ਗਏ</string>
+		</dict>
+	</dict>
+	<key>%@ snoozed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ ਸਨੂਜ਼ ਕੀਤਾ ਗਿਆ</string>
+			<key>other</key>
+			<string>%@ ਸਨੂਜ਼ ਕੀਤੇ ਗਏ</string>
+		</dict>
+	</dict>
+	<key>%@ ended by time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ ਦੂਰ ਰਹਿਣ ਕਰਕੇ ਖਤਮ ਹੋਇਆ</string>
+			<key>other</key>
+			<string>%@ ਦੂਰ ਰਹਿਣ ਕਰਕੇ ਖਤਮ ਹੋਏ</string>
+		</dict>
+	</dict>
+	<key>%@ long breaks counted from time away</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@breaks@</string>
+		<key>breaks</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>@</string>
+			<key>one</key>
+			<string>%@ ਲੰਮਾ ਬ੍ਰੇਕ ਦੂਰ ਰਹਿਣ ਕਰਕੇ ਗਿਣਿਆ ਗਿਆ</string>
+			<key>other</key>
+			<string>%@ ਲੰਮੇ ਬ੍ਰੇਕ ਦੂਰ ਰਹਿਣ ਕਰਕੇ ਗਿਣੇ ਗਏ</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

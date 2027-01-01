@@ -280,6 +280,20 @@ private func isBlank(_ text: String) -> Bool {
     #expect(nextCycle(102) == "Naslednji cikel · 102 kratka odmora")
 }
 
+@Test func serbianBreakCountsFollowTheLastDigits() {
+    let locale = Locale(identifier: "sr_RS")
+    func nextCycle(_ count: Int) -> String {
+        String(bradipo: "Next cycle · \(number: count) short breaks", locale: locale)
+    }
+    #expect(nextCycle(1) == "Следећи циклус · 1 кратка пауза")
+    #expect(nextCycle(2) == "Следећи циклус · 2 кратке паузе")
+    #expect(nextCycle(5) == "Следећи циклус · 5 кратких пауза")
+    #expect(nextCycle(12) == "Следећи циклус · 12 кратких пауза")
+    #expect(nextCycle(22) == "Следећи циклус · 22 кратке паузе")
+    // The count before the long break names the short breaks, as a bare number would read as minutes.
+    #expect(String(bradipo: "\(number: 2) before the long break", locale: locale) == "Још 2 кратке до дуге паузе")
+}
+
 @Test func lithuanianBreakCountsDistinguishTeensFromOtherNumbersEndingInOneOrTwo() {
     let locale = Locale(identifier: "lt_LT")
     func nextCycle(_ count: Int) -> String {
