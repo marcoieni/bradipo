@@ -153,7 +153,7 @@
 "Without it, a break shows only the border glow." = "Ukizima bango, utaona mwangaza wa ukingo pekee wakati wa mapumziko.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Mwangaza wa ukingo uko kwenye 0%, kwa hivyo bila bango, mapumziko hayaonyeshi chochote.";
 "Banner size and position" = "Ukubwa na mahali pa bango";
-"Drag the banner during a break or a preview to move or resize it." = "Buruta bango wakati wa mapumziko au onyesho la awali ili kulihamisha au kubadili ukubwa wake.";
+"Drag the banner during a break or a preview to move or resize it. Make it larger to keep its buttons in view." = "Buruta bango wakati wa mapumziko au onyesho la awali ili kulihamisha au kubadili ukubwa wake. Liongeze ukubwa ili vitufe vyake vionekane kila wakati.";
 "Short break phrases" = "Ujumbe wa mapumziko mafupi";
 "One per line. Each short break shows one of them at random in the banner." = "Weka ujumbe mmoja kwa kila mstari. Kwa kila mapumziko mafupi, bango huonyesha mmoja uliochaguliwa bila mpangilio.";
 "Long break phrases" = "Ujumbe wa mapumziko marefu";

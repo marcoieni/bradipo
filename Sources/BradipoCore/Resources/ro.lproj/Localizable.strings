@@ -153,7 +153,7 @@
 "Without it, a break shows only the border glow." = "Fără banner, în timpul pauzei se luminează doar marginea ecranului.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Lumina de pe margine e la 0%, așa că fără banner o pauză nu afișează nimic.";
 "Banner size and position" = "Dimensiunea și poziția bannerului";
-"Drag the banner during a break or a preview to move or resize it." = "Trage de banner în timpul unei pauze sau al unei previzualizări pentru a-l muta sau redimensiona.";
+"Drag the banner during a break or a preview to move or resize it. Make it larger to keep its buttons in view." = "Trage de banner în timpul unei pauze sau al unei previzualizări pentru a-l muta sau redimensiona. Mărește-l ca să-i vezi mereu butoanele.";
 "Short break phrases" = "Mesaje pentru pauze scurte";
 "One per line. Each short break shows one of them at random in the banner." = "Câte unul pe rând. La fiecare pauză scurtă, bannerul afișează un mesaj ales aleatoriu.";
 "Long break phrases" = "Mesaje pentru pauze lungi";

@@ -153,7 +153,7 @@
 "Without it, a break shows only the border glow." = "끄면 휴식 중에 화면 테두리만 빛납니다.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "테두리 밝기가 0%이므로 배너가 없으면 휴식 중에 아무것도 표시되지 않습니다.";
 "Banner size and position" = "배너 크기 및 위치";
-"Drag the banner during a break or a preview to move or resize it." = "휴식 또는 미리 보기 중에 배너를 드래그하여 위치나 크기를 변경하세요.";
+"Drag the banner during a break or a preview to move or resize it. Make it larger to keep its buttons in view." = "휴식 또는 미리 보기 중에 배너를 드래그하여 위치나 크기를 변경하세요. 크게 하면 버튼이 항상 보입니다.";
 "Short break phrases" = "짧은 휴식 문구";
 "One per line. Each short break shows one of them at random in the banner." = "한 줄에 하나씩 입력하세요. 짧은 휴식마다 임의의 문구 하나가 배너에 표시됩니다.";
 "Long break phrases" = "긴 휴식 문구";

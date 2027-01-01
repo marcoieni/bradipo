@@ -520,7 +520,7 @@ final class BreakOverlay: NSObject {
                                            cardSize: size, defaults: defaults)
         card.placement = placement
         card.sizingOptions = []
-        card.rootView.naturalSize = size
+        card.rootView.parts = card.rootView.measure(card: size)
         return ReminderPanel(content: card, frame: placement.savedFrame, receivesClicks: true)
     }
 
@@ -815,6 +815,11 @@ private final class CardHostingView: NSHostingView<BreakCard> {
         grab = Grab(pointer: window.convertPoint(toScreen: point), frame: dragStart(in: window), handle: handle)
         isDragging = false
         updatePointer { state, frames in
+            // A press can come with no move before it, as from a touch screen or by remote control. Where the buttons
+            // always show, it's meant for the one it's on, unless the pointer is still where the banner came up.
+            if rootView.showsPhraseAndButtons(in: bounds.size) {
+                state.moved(to: cardPoint(local), onScreen: window.convertPoint(toScreen: point), over: frames)
+            }
             state.pressBegan(at: cardPoint(local), onResizeHandle: handle != nil, repeatsClick: event.clickCount > 1,
                              over: frames)
         }
@@ -967,7 +972,12 @@ private struct BreakCard: View {
     /// What the card's buttons do, pressed by VoiceOver here or clicked, which the banner's view tracks and hands on to
     /// it, as each length of the snooze arrow's menu does.
     let act: (BreakOverlay.BannerAction) -> Void
-    var naturalSize: CGSize?
+    /// What the card and its parts measure at its natural size. Nil until they're measured, for the card to have that
+    /// size then.
+    var parts: BreakCardLayout.Parts?
+    /// For `measure`, which needs the size of the buttons alone. They read the card's environment, which it only has as
+    /// a view of its own.
+    var showsOnlyButtons = false
 
     private static let sloth = NSImage(named: "Sloth.svg")
     /// The coordinate space that buttons are measured in: the whole card's, whatever scale the label is drawn at.
@@ -985,7 +995,8 @@ private struct BreakCard: View {
 
     var body: some View {
         Group {
-            if let naturalSize {
+            if let parts {
+                let naturalSize = parts.card
                 GeometryReader { area in
                     let widthScale = area.size.width / naturalSize.width
                     let heightScale = area.size.height / naturalSize.height
@@ -1005,11 +1016,17 @@ private struct BreakCard: View {
                     // phrase, the sloth and the time would then sit a quarter of a point in from their places.
                     // Unstretched, that's the banner's width, given as such: the natural width scaled can come
                     // out a rounding error short of it, which would have the label measured at every tick.
-                    PreferredWidth(minimum: stretched ? naturalSize.width * scale : area.size.width) {
-                        label(scale: scale, phraseWidth: phraseWidth)
+                    // A banner with room for the phrase and the buttons at once has a width worked out for its label.
+                    let both = BreakCardLayout(of: parts, in: area.size)
+                    PreferredWidth(minimum: both?.width ?? (stretched ? naturalSize.width * scale : area.size.width)) {
+                        label(scale: both?.scale ?? scale, phraseWidth: both == nil ? phraseWidth : .infinity,
+                              both: both)
                     }
+                    .frame(width: both?.width)
                     .frame(width: area.size.width, height: area.size.height)
                 }
+            } else if showsOnlyButtons {
+                buttons(scale: 1, areShown: true).fixedSize()
             } else {
                 label(scale: 1, phraseWidth: Self.phraseLimit).fixedSize()
             }
@@ -1037,8 +1054,16 @@ private struct BreakCard: View {
     /// - Parameters:
     ///   - scale: The displayed size as a multiple of the label's natural size.
     ///   - phraseWidth: The widest the phrase can be.
-    private func label(scale: CGFloat, phraseWidth: CGFloat) -> some View {
-        HStack(spacing: 12 * scale) {
+    ///   - both: Where the phrase and the buttons go in a banner that has room for both at once.
+    private func label(scale: CGFloat, phraseWidth: CGFloat, both: BreakCardLayout? = nil) -> some View {
+        // One layout for the phrase and the buttons, whichever it is, so that they stay the same views as the banner
+        // is resized. New buttons would say where they are before the old ones go, which forgets it.
+        let arrangement = switch both?.place {
+        case nil: AnyLayout(ZStackLayout(alignment: .leading))
+        case .besidePhrase: AnyLayout(HStackLayout(spacing: both?.spacing))
+        case .belowPhrase: AnyLayout(VStackLayout(alignment: .leading, spacing: both?.spacing))
+        }
+        return HStack(spacing: 12 * scale) {
             if let sloth = Self.sloth {
                 Image(nsImage: sloth)
                     .resizable()
@@ -1050,18 +1075,22 @@ private struct BreakCard: View {
             }
             // The buttons take the phrase's place once the pointer has moved onto the banner. The banner is as wide
             // as the wider of the two needs, so that it's the same size with either. They fade in place: the banner's
-            // view finds the button at the pointer by where each is drawn, which mustn't move meanwhile.
-            ZStack(alignment: .leading) {
+            // view finds the button at the pointer by where each is drawn, which mustn't move meanwhile. In a banner
+            // with room for both, they're always there, beside the phrase or below it.
+            arrangement {
                 WidthLimit(width: phraseWidth) {
-                    Text(verbatim: countdown.phrase)
-                        .font(.system(size: 16 * scale, weight: .semibold, design: .rounded))
-                        .foregroundStyle(cream)
-                        .lineLimit(2)
+                    phrase(scale: both?.phraseScale ?? scale).lineLimit(2)
                 }
-                .opacity(pointer.state.isOver ? 0 : 1)
+                // Text that's offered a fraction of a point less than the height of its lines drops one.
+                .fixedSize(horizontal: false, vertical: both != nil)
+                .frame(maxWidth: both == nil ? nil : .infinity, alignment: .leading)
+                .opacity(both == nil && pointer.state.isOver ? 0 : 1)
                 .accessibilityHidden(true)
-                buttons(scale: scale)
+                buttons(scale: both?.buttonScale ?? scale, areShown: both != nil || pointer.state.isOver)
+                    .frame(width: both?.buttonsWidth)
             }
+            // The phrase's line has some space of its own above it, so the two look centered with as much below them.
+            .padding(.bottom, both?.place == .belowPhrase ? both?.spacing ?? 0 : 0)
             .frame(maxWidth: .infinity, alignment: .leading)
             .animation(.easeOut(duration: 0.18), value: pointer.state.isOver)
             Rectangle()
@@ -1074,10 +1103,38 @@ private struct BreakCard: View {
         }
         .padding(.leading, (Self.sloth == nil ? 20 : 8) * scale)
         .padding(.trailing, 20 * scale)
-        .frame(height: 58 * scale)
+        .frame(height: both?.place == .belowPhrase ? nil : 58 * scale)
     }
 
-    private func buttons(scale: CGFloat) -> some View {
+    private func phrase(scale: CGFloat) -> some View {
+        Text(verbatim: countdown.phrase)
+            .font(.system(size: 16 * scale, weight: .semibold, design: .rounded))
+            .foregroundStyle(cream)
+    }
+
+    /// Whether a card of `size` has room for the phrase and the buttons at once, so that both always show.
+    func showsPhraseAndButtons(in size: CGSize) -> Bool {
+        parts.flatMap { BreakCardLayout(of: $0, in: size) } != nil
+    }
+
+    /// Measures the parts of a card whose natural size is `size`. It's only done as its banner is made, so the banner
+    /// has the same layout for as long as it keeps its size.
+    func measure(card size: CGSize) -> BreakCardLayout.Parts {
+        // The buttons measured here say where they are too, so it takes a pointer that no banner's view reads.
+        let buttons = BreakCard(countdown: countdown, pointer: CardPointer(), act: act, showsOnlyButtons: true)
+        func measured(_ view: some View) -> CGSize { NSHostingView(rootView: view.fixedSize()).fittingSize }
+        let line = measured(phrase(scale: 1).lineLimit(1))
+        let shown = measured(WidthLimit(width: Self.phraseLimit) { phrase(scale: 1).lineLimit(2) })
+        let whole = shown.width < line.width
+            ? max(shown.width, measured(TwoLineWidth(text: countdown.phrase)
+                .font(.system(size: 16, weight: .semibold, design: .rounded))).width)
+            : line.width
+        return BreakCardLayout.Parts(card: size, phraseLine: line, phraseWidth: shown.width, wholePhraseWidth: whole,
+                                     buttons: measured(buttons))
+    }
+
+    /// - Parameter areShown: Whether they're drawn. VoiceOver finds them either way.
+    private func buttons(scale: CGFloat, areShown: Bool) -> some View {
         let buttons = countdown.buttons
         let snooze = String(bradipo: "Snooze")
         let timedSnooze = buttons.snoozeLength.map { StatusText.snoozeTitle(lasting: $0) }
@@ -1088,7 +1145,7 @@ private struct BreakCard: View {
         let restartArrow = "arrow.counterclockwise"
         return HStack(spacing: 6 * scale) {
             if buttons.canStopBreak {
-                capsule(scale: scale) {
+                capsule(scale: scale, isShown: areShown) {
                     button(.snooze, scale: scale) {
                         HStack(spacing: 6 * scale) {
                             Image(systemName: "zzz").font(.system(size: 11 * scale, weight: .bold))
@@ -1124,7 +1181,7 @@ private struct BreakCard: View {
                 button(.stop, scale: scale) { Text(verbatim: stop).padding(.horizontal, 13 * scale) }
                     .clipShape(Capsule())
                     .overlay { Capsule().strokeBorder(cream.opacity(increasesContrast ? 1 : 0.26), lineWidth: scale) }
-                    .opacity(pointer.state.isOver ? 1 : 0)
+                    .opacity(areShown ? 1 : 0)
                     .accessibilityRepresentation {
                         Button(end) { act(.stop) }
                             .accessibilityInputLabels([Text(verbatim: stop), Text(verbatim: end)])
@@ -1134,13 +1191,13 @@ private struct BreakCard: View {
                 Text(verbatim: StatusText.strictBreakNote())
                     .foregroundStyle(cream)
                     .padding(.leading, 6 * scale)
-                    .opacity(pointer.state.isOver ? 1 : 0)
+                    .opacity(areShown ? 1 : 0)
                     .accessibilityRepresentation { Text(verbatim: StatusText.strictBreakNote()) }
             }
             // After Stop, as the parts of one capsule like Snooze and its arrow: − and +, then restart, which sets the
             // countdown too, back to the break's full length. As in the menu, the capsule is beside the time it sets,
             // so any room the buttons don't need, such as in a long phrase's place, goes between Stop and it.
-            capsule(scale: scale) {
+            capsule(scale: scale, isShown: areShown) {
                 minuteButton(.removeMinute, scale: scale)
                 capsuleDivider(scale: scale)
                 minuteButton(.addMinute, scale: scale)
@@ -1167,15 +1224,14 @@ private struct BreakCard: View {
         .minimumScaleFactor(0.75)
     }
 
-    /// Buttons that are the parts of one control, on the capsule they share. Like every button, it shows once the
-    /// pointer has moved onto the banner.
-    private func capsule(scale: CGFloat, @ViewBuilder parts: () -> some View) -> some View {
+    /// Buttons that are the parts of one control, on the capsule they share.
+    private func capsule(scale: CGFloat, isShown: Bool, @ViewBuilder parts: () -> some View) -> some View {
         HStack(spacing: 0, content: parts)
             .background(cream.opacity(0.11))
             .clipShape(Capsule())
             // With Increase Contrast, the edges are solid cream, as faint ones don't stand out from the banner.
             .overlay { if increasesContrast { Capsule().strokeBorder(cream, lineWidth: scale) } }
-            .opacity(pointer.state.isOver ? 1 : 0)
+            .opacity(isShown ? 1 : 0)
     }
 
     /// The hairline between two parts of a capsule.

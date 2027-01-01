@@ -153,7 +153,7 @@
 "Without it, a break shows only the border glow." = "Utan banderollen syns bara ljuset längs skärmkanten under pausen.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Kantljuset står på 0 %, så utan banderollen visar en paus ingenting.";
 "Banner size and position" = "Banderollens storlek och placering";
-"Drag the banner during a break or a preview to move or resize it." = "Dra i banderollen under en paus eller en förhandsvisning för att flytta den eller ändra storlek.";
+"Drag the banner during a break or a preview to move or resize it. Make it larger to keep its buttons in view." = "Dra i banderollen under en paus eller en förhandsvisning för att flytta den eller ändra storlek. Gör den större för att alltid se knapparna.";
 "Short break phrases" = "Texter för korta pauser";
 "One per line. Each short break shows one of them at random in the banner." = "En per rad. Vid varje kort paus visas en slumpmässigt vald text i banderollen.";
 "Long break phrases" = "Texter för långa pauser";

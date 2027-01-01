@@ -217,7 +217,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .previewBreak: "Shows the border glow and the banner as a short break would. It doesn't count as a break."
         case .showBanner: "Without it, a break shows only the border glow."
         // A preview's banner is the one to drag without waiting for a break.
-        case .bannerPlacement: "Drag the banner during a break or a preview to move or resize it."
+        case .bannerPlacement:
+            "Drag the banner during a break or a preview to move or resize it. Make it larger to keep its buttons in view."
         case .shortBreakPhrases: "One per line. Each short break shows one of them at random in the banner."
         case .longBreakPhrases: "One per line. Each long break shows one of them at random in the banner."
         case .accentColor: "Colors the border glow and the banner."

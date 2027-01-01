@@ -153,7 +153,7 @@
 "Without it, a break shows only the border glow." = "इसे बंद करने पर ब्रेक के दौरान सिर्फ़ स्क्रीन के किनारे चमकते हैं।";
 "The border glow is at 0%, so without the banner a break shows nothing." = "किनारों की चमक 0% पर है, इसलिए बैनर के बिना ब्रेक में कुछ भी नहीं दिखता।";
 "Banner size and position" = "बैनर का आकार और जगह";
-"Drag the banner during a break or a preview to move or resize it." = "ब्रेक या प्रीव्यू के दौरान बैनर को खींचकर उसकी जगह या आकार बदलें।";
+"Drag the banner during a break or a preview to move or resize it. Make it larger to keep its buttons in view." = "ब्रेक या प्रीव्यू के दौरान बैनर को खींचकर उसकी जगह या आकार बदलें। उसके बटन हमेशा दिखते रहें, इसके लिए उसे बड़ा करें।";
 "Short break phrases" = "छोटे ब्रेक के संदेश";
 "One per line. Each short break shows one of them at random in the banner." = "हर पंक्ति में एक संदेश लिखें। हर छोटे ब्रेक में इनमें से कोई एक संदेश बैनर पर दिखता है।";
 "Long break phrases" = "लंबे ब्रेक के संदेश";

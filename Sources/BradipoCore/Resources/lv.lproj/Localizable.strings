@@ -153,7 +153,7 @@
 "Without it, a break shows only the border glow." = "Ja josla ir izslēgta, pārtraukuma laikā redzams tikai mirdzums gar ekrāna malām.";
 "The border glow is at 0%, so without the banner a break shows nothing." = "Malu mirdzums ir 0%, tāpēc bez joslas pārtraukuma laikā nekas nav redzams.";
 "Banner size and position" = "Joslas izmērs un novietojums";
-"Drag the banner during a break or a preview to move or resize it." = "Pārtraukuma vai priekšskatījuma laikā velciet joslu, lai to pārvietotu vai mainītu tās izmēru.";
+"Drag the banner during a break or a preview to move or resize it. Make it larger to keep its buttons in view." = "Pārtraukuma vai priekšskatījuma laikā velciet joslu, lai to pārvietotu vai mainītu tās izmēru. Palieliniet to, lai tās pogas vienmēr būtu redzamas.";
 "Short break phrases" = "Īso pārtraukumu teksti";
 "One per line. Each short break shows one of them at random in the banner." = "Viens teksts katrā rindā. Katrā īsajā pārtraukumā joslā parādās nejauši izvēlēts teksts.";
 "Long break phrases" = "Garo pārtraukumu teksti";
