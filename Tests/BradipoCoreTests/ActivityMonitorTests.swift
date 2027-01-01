@@ -129,6 +129,14 @@ private final class OtherApp: NSRunningApplication, @unchecked Sendable {
     #expect(reads.count == 3)
 }
 
+// Without its ID, a display would never count as filled, and its banner would lose the place saved for it.
+@MainActor @Test func eachDisplayHasTheIDThatAppKitGivesIt() {
+    for screen in NSScreen.screens {
+        #expect(screen.displayID != nil)
+        if #available(macOS 26, *) { #expect(screen.displayID == screen.cgDirectDisplayID) }
+    }
+}
+
 @MainActor @Test func fullScreenChecksVisibleWindowsOfTheAppInFrontEvenAboveTheMenuBar() {
     let display = CGRect(x: 0, y: 0, width: 1920, height: 1080)
     func bounds(layer: Int, owner: pid_t = 123, alpha: Double = 1) -> CGRect? {

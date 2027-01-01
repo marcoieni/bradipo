@@ -564,7 +564,7 @@ extension Notification.Name {
 
 private extension NSScreen {
     var bannerDisplayID: String {
-        cgDirectDisplayID.flatMap { CGDisplayCreateUUIDFromDisplayID($0) }
+        displayID.flatMap { CGDisplayCreateUUIDFromDisplayID($0) }
             .map { CFUUIDCreateString(nil, $0.takeRetainedValue()) as String } ?? localizedName
     }
 }
