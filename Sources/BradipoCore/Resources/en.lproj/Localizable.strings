@@ -24,6 +24,8 @@
 /* The name of an app that holds breaks while it's in front, such as a game. */
 "%@ is in front" = "%@ is in front";
 "%@ is in full screen" = "%@ is in full screen";
+/* The name of an app that holds breaks for as long as it's open, also behind other apps. */
+"%@ is open" = "%@ is open";
 "Outside working hours" = "Outside working hours";
 /* A time such as "9:00", later the same day. */
 "Outside working hours · Back at %@" = "Outside working hours · Back at %@";
@@ -242,9 +244,14 @@
 "Defer breaks in full screen" = "Defer breaks in full screen";
 "A break that comes due waits while the app in front fills a screen." = "A break that comes due waits while the app in front fills a screen.";
 "Grace period after an app" = "Grace period after an app";
-"Once an app in front stops holding a break, the break waits before it starts." = "Once an app in front stops holding a break, the break waits before it starts.";
+"Once an app stops holding a break, the break waits before it starts." = "Once an app stops holding a break, the break waits before it starts.";
+/* A switch above the list of the apps that hold breaks, which a "chosen app" is one of. */
+"Hold breaks while chosen apps are open" = "Hold breaks while chosen apps are open";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "A chosen app holds breaks in the background too. Quitting it lets the break start.";
 "Apps that hold breaks" = "Apps that hold breaks";
 "A break that comes due waits while one of them is in front." = "A break that comes due waits while one of them is in front.";
+/* In place of the line above while the switch above the list is on. */
+"A break that comes due waits while one of them is open." = "A break that comes due waits while one of them is open.";
 "Keep a history of breaks" = "Keep a history of breaks";
 "Kept only on this Mac." = "Kept only on this Mac.";
 /* Above the table of today and the six days before it, with what their breaks did. */
@@ -286,13 +293,13 @@
 /* The shortcut that runs when a break starts, and the one that runs when it ends. */
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`.";
 /* Grace period after a meeting. */
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead.";
 /* Ignored apps. */
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service.";
 /* Grace period after an app. */
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead.";
-/* Apps that hold breaks. */
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here.";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead.";
+/* Apps that hold breaks. The switch above is Hold breaks while chosen apps are open. */
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above.";
 /* The last 7 days. */
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it.";
 
@@ -468,6 +475,7 @@
 "Fullscreen" = "Fullscreen";
 "Games" = "Games";
 "In front" = "In front";
+"Background" = "Background";
 "Icon" = "Icon";
 "Hide" = "Hide";
 "About bradipo" = "About bradipo";

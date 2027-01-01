@@ -115,7 +115,7 @@ func theLaunchChecksForHoldsIfItsFirstTickCouldBringUpTheWarning(lead: Int) {
     #expect(halfAMinute.text(for: timer, in: english) == "Short break in 0:10")
 }
 
-@Test(arguments: [ActivityState.meeting, .appInFront("Factorio"), .fullScreen("Safari")])
+@Test(arguments: [ActivityState.meeting, .appInFront("Factorio"), .fullScreen("Safari"), .appOpen("Factorio")])
 func whatWouldHoldTheBreakKeepsTheWarningOffTheScreen(hold: ActivityState) {
     var timer = workInterval(left: 40)
     timer.tick(at: 20 * 60 - 30, activity: hold)

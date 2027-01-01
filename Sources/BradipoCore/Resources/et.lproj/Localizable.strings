@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ kasutab mikrofoni";
 "%@ is in front" = "%@ on esiplaanil";
 "%@ is in full screen" = "%@ on täisekraanil";
+"%@ is open" = "%@ on avatud";
 "Outside working hours" = "Väljaspool tööaega";
 "Outside working hours · Back at %@" = "Väljaspool tööaega · jätkub kell %@";
 "Outside working hours · Back tomorrow at %@" = "Väljaspool tööaega · jätkub homme kell %@";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "Lükka pausid täisekraanirežiimis edasi";
 "A break that comes due waits while the app in front fills a screen." = "Kui on pausi aeg ja esiplaanil olev rakendus täidab kogu ekraani, jääb paus ootele.";
 "Grace period after an app" = "Ooteaeg pärast rakendust";
-"Once an app in front stops holding a break, the break waits before it starts." = "Kui esiplaanil olev rakendus enam pausi edasi ei lükka, ootab paus enne algamist.";
+"Once an app stops holding a break, the break waits before it starts." = "Kui rakendus enam pausi edasi ei lükka, ootab paus enne algamist.";
+"Hold breaks while chosen apps are open" = "Lükka pausid edasi, kuni valitud rakendused on avatud";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "Valitud rakendus lükkab pause edasi ka taustal. Kui selle suled, võib paus alata.";
 "Apps that hold breaks" = "Pause edasi lükkavad rakendused";
 "A break that comes due waits while one of them is in front." = "Kui on pausi aeg ja üks neist rakendustest on esiplaanil, jääb paus ootele.";
+"A break that comes due waits while one of them is open." = "Kui on pausi aeg ja üks neist rakendustest on avatud, jääb paus ootele.";
 "Keep a history of breaks" = "Salvesta pauside ajalugu";
 "Kept only on this Mac." = "Hoitakse ainult selles Macis.";
 "The last 7 days" = "Viimased 7 päeva";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "Hädaolukorras lukusta ekraan: arvutist eemalolek lõpetab pausi alati. Ranged on ka pausid, mida alustad ise. Kui muudad seda pausi ajal, kehtib muudatus alates järgmisest pausist.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Fail peab olema käivitatav ja skript peab algama reaga, mis määrab selle interpretaatori, näiteks `#!/bin/sh`. Skript saab kaks keskkonnamuutujat: `BRADIPO_EVENT` on `break-start` või `break-end` ning `BRADIPO_BREAK` on `short` või `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Otsetee saab sisendiks sõnastiku: `event` on `break-start` või `break-end` ning `break` on `short` või `long`.";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Kui koosolek lükkab pausi ooteaja jooksul uuesti edasi, algab ooteaeg otsast peale, kui koosolek lõpeb. Kui pausi lükkas viimasena edasi esiplaanil olev rakendus, kehtib selle asemel ooteaeg pärast rakendust.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "Kui koosolek lükkab pausi ooteaja jooksul uuesti edasi, algab ooteaeg otsast peale, kui koosolek lõpeb. Kui pausi lükkas viimasena edasi rakendus, kehtib selle asemel ooteaeg pärast rakendust.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Mõni rakendus salvestab jagatud macOS-i teenuse kaudu, nagu Safari teenuse `com.apple.WebKit.GPU` kaudu. Sellise rakenduse eiramiseks lülita siin see teenus sisse ajal, mil rakendus kasutab mikrofoni. Nii eiratakse kõiki rakendusi, mis salvestavad selle teenuse kaudu.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Kui esiplaanil olev rakendus lükkab pausi ooteaja jooksul uuesti edasi, algab ooteaeg otsast peale, kui rakendus ei lükka enam pausi edasi. Kui pausi lükkas viimasena edasi koosolek, näiteks kõne, mis selleks ajaks veel kestab, kehtib selle asemel ooteaeg pärast koosolekut.";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Esiplaanil saab olla ainult rakendus, millel on Dockis ikoon. Ilma ikoonita rakendus, näiteks menüüriba rakendus või käivitaja Raycast, ei lükka pause kunagi edasi, isegi kui lisad selle siia.";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Kui rakendus lükkab pausi ooteaja jooksul uuesti edasi, algab ooteaeg otsast peale, kui rakendus ei lükka enam pausi edasi. Kui pausi lükkas viimasena edasi koosolek, näiteks kõne, mis selleks ajaks veel kestab, kehtib selle asemel ooteaeg pärast koosolekut.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "Esiplaanil saab olla ainult rakendus, millel on Dockis ikoon. Ilma ikoonita rakendus, näiteks menüüriba rakendus või käivitaja Raycast, lükkab pause edasi ainult siis, kui lisad selle siia ja lülitad ülaloleva lüliti sisse.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo ei saa teada, kas sa puhkasid, seega näitab ajalugu ainult seda, kuidas iga paus lõppes: see kestis lõpuni, sa lõpetasid selle või lükkasid selle edasi või see lõppes arvutist eemaloleku tõttu, näiteks kui lukustasid ekraani. Edasilükatud paus tuleb tagasi eraldi pausina. Kui järgmine on pikk paus, võidakse eemalolek lugeda pikaks pausiks.";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "Täisekraan";
 "Games" = "Mängud";
 "In front" = "Esiplaanil";
+"Background" = "Taustal";
 "Icon" = "Ikoon";
 "Hide" = "Peida";
 "About bradipo" = "Teave bradipo kohta";

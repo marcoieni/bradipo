@@ -112,6 +112,15 @@ private extension DefaultsKey {
     #expect(!defaults.bool(forKey: DefaultsKey.deferBreaksInFullScreen))
 }
 
+@MainActor @Test func appsOnlyHoldBreaksWhileOpenWhenTurnedOn() throws {
+    let (defaults, suite) = try registeredDefaults()
+    defer { defaults.removePersistentDomain(forName: suite) }
+    #expect(!defaults.bool(forKey: DefaultsKey.holdBreaksWhileAppsAreOpen))
+    defaults.set(true, forKey: DefaultsKey.holdBreaksWhileAppsAreOpen)
+    DefaultsKey.restoreSettings(in: defaults)
+    #expect(!defaults.bool(forKey: DefaultsKey.holdBreaksWhileAppsAreOpen))
+}
+
 @MainActor @Test func theGracePeriodAfterAnAppIsOffUntilALengthIsChosen() throws {
     let (defaults, suite) = try registeredDefaults()
     defer { defaults.removePersistentDomain(forName: suite) }
@@ -438,6 +447,7 @@ private extension DefaultsKey {
     (DefaultsKey.cameraHoldsBreaks, false, false),
     (DefaultsKey.deferBreaksInFullScreen, true, false),
     (DefaultsKey.appsHoldingBreaks, ["com.example.game": "Example Game"], false),
+    (DefaultsKey.holdBreaksWhileAppsAreOpen, true, false),
     (DefaultsKey.ignoredMeetingApps, ["com.example.call": "Example Call"], false),
     (DefaultsKey.strictBreaks, true, false),
     (DefaultsKey.breakStartSound, true, false),

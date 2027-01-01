@@ -30,8 +30,9 @@ public enum MenuBarCountdown: String, CaseIterable, Sendable {
             switch timer.pauseReason {
             // A countdown that stands still isn't on its way to a break, however little it has left.
             case .manual, .outsideWorkingHours, .unavailable: false
-            // A meeting or an app in front holds the countdown at zero, with its break due.
-            case .meeting, .appInFront, nil: timer.phase == .resting || timer.remainingSeconds <= Self.nearBreaksLead
+            // A meeting or an app holds the countdown at zero, with its break due.
+            case .meeting, .appInFront, .appOpen, nil:
+                timer.phase == .resting || timer.remainingSeconds <= Self.nearBreaksLead
             }
         }
     }

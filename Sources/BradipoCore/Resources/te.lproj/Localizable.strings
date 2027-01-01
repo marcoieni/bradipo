@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ మైక్రోఫోన్‌ను ఉపయోగిస్తోంది";
 "%@ is in front" = "%@ ముందుభాగంలో ఉంది";
 "%@ is in full screen" = "%@ పూర్తి స్క్రీన్‌లో ఉంది";
+"%@ is open" = "%@ తెరిచి ఉంది";
 "Outside working hours" = "పని వేళలకు వెలుపల";
 "Outside working hours · Back at %@" = "పని వేళలకు వెలుపల · %@కి మళ్లీ మొదలవుతుంది";
 "Outside working hours · Back tomorrow at %@" = "పని వేళలకు వెలుపల · రేపు %@కి మళ్లీ మొదలవుతుంది";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "పూర్తి స్క్రీన్‌లో విరామాలు వాయిదా వేయి";
 "A break that comes due waits while the app in front fills a screen." = "విరామానికి సమయమైనా ముందుభాగంలో ఉన్న యాప్ స్క్రీన్ మొత్తాన్ని ఆక్రమించి ఉన్నంత వరకు విరామం వేచి ఉంటుంది.";
 "Grace period after an app" = "యాప్ తర్వాత అదనపు సమయం";
-"Once an app in front stops holding a break, the break waits before it starts." = "ముందుభాగంలోని యాప్ విరామాన్ని వాయిదా వేయడం ఆపినప్పుడు, విరామం మొదలయ్యే ముందు వేచి ఉంటుంది.";
+"Once an app stops holding a break, the break waits before it starts." = "ఏదైనా యాప్ విరామాన్ని వాయిదా వేయడం ఆపినప్పుడు, విరామం మొదలయ్యే ముందు వేచి ఉంటుంది.";
+"Hold breaks while chosen apps are open" = "ఎంచుకున్న యాప్‌లు తెరిచి ఉన్నప్పుడు విరామాలు వాయిదా వేయి";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "ఎంచుకున్న యాప్ బ్యాక్‌గ్రౌండ్‌లో ఉన్నా విరామాలను వాయిదా వేస్తుంది. దాని నుండి నిష్క్రమిస్తే విరామం మొదలుకావచ్చు.";
 "Apps that hold breaks" = "విరామాలను వాయిదా వేసే యాప్‌లు";
 "A break that comes due waits while one of them is in front." = "విరామానికి సమయమైనప్పుడు వీటిలో ఏదైనా యాప్ ముందుభాగంలో ఉంటే విరామం వేచి ఉంటుంది.";
+"A break that comes due waits while one of them is open." = "విరామానికి సమయమైనప్పుడు వీటిలో ఏదైనా యాప్ తెరిచి ఉంటే విరామం వేచి ఉంటుంది.";
 "Keep a history of breaks" = "విరామాల చరిత్రను భద్రపరచు";
 "Kept only on this Mac." = "ఈ Macలో మాత్రమే భద్రపరచబడుతుంది.";
 "The last 7 days" = "గత 7 రోజులు";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "అత్యవసర పరిస్థితిలో స్క్రీన్‌ను లాక్ చేయండి: Macకి దూరంగా వెళ్తే విరామం ఎప్పుడూ ముగుస్తుంది. మీరే మొదలుపెట్టే విరామాలు కూడా కఠినమైనవే. విరామం సమయంలో దీన్ని మారిస్తే, అది తదుపరి విరామం నుండి వర్తిస్తుంది.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "ఫైల్ అమలు చేయగలిగేదై ఉండాలి, స్క్రిప్ట్ దాని ఇంటర్‌ప్రెటర్‌ను సూచించే లైన్‌తో మొదలవ్వాలి, ఉదాహరణకు `#!/bin/sh`. దానికి రెండు ఎన్విరాన్‌మెంట్ వేరియబుల్‌లు అందుతాయి: `BRADIPO_EVENT` విలువ `break-start` లేదా `break-end`, `BRADIPO_BREAK` విలువ `short` లేదా `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "షార్ట్‌కట్‌కు ఇన్‌పుట్‌గా ఒక డిక్షనరీ అందుతుంది: `event` విలువ `break-start` లేదా `break-end`, `break` విలువ `short` లేదా `long`.";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "అదనపు సమయంలో సమావేశం మళ్లీ విరామాన్ని వాయిదా వేస్తే, సమావేశం ముగిసినప్పుడు అదనపు సమయం మళ్లీ మొదటి నుంచి మొదలవుతుంది. చివరిగా విరామాన్ని వాయిదా వేసింది ముందుభాగంలోని యాప్ అయితే, బదులుగా యాప్ తర్వాత అదనపు సమయం వర్తిస్తుంది.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "అదనపు సమయంలో సమావేశం మళ్లీ విరామాన్ని వాయిదా వేస్తే, సమావేశం ముగిసినప్పుడు అదనపు సమయం మళ్లీ మొదటి నుంచి మొదలవుతుంది. చివరిగా విరామాన్ని వాయిదా వేసింది యాప్ అయితే, బదులుగా యాప్ తర్వాత అదనపు సమయం వర్తిస్తుంది.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "కొన్ని యాప్‌లు macOS షేర్డ్ సర్వీస్ ద్వారా రికార్డ్ చేస్తాయి, ఉదాహరణకు Safari `com.apple.WebKit.GPU` ద్వారా. అలాంటి యాప్‌ను విస్మరించడానికి, ఆ యాప్ మైక్రోఫోన్‌ను ఉపయోగిస్తున్నప్పుడు ఇక్కడ ఆ సర్వీస్‌ను ఆన్ చేయండి. అప్పుడు ఆ సర్వీస్ ద్వారా రికార్డ్ చేసే అన్ని యాప్‌లు విస్మరించబడతాయి.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "అదనపు సమయంలో ముందుభాగంలోని యాప్ మళ్లీ విరామాన్ని వాయిదా వేస్తే, ఆ యాప్ విరామాన్ని వాయిదా వేయడం ఆపినప్పుడు అదనపు సమయం మళ్లీ మొదటి నుంచి మొదలవుతుంది. చివరిగా విరామాన్ని వాయిదా వేసింది సమావేశం అయితే, ఉదాహరణకు అప్పటికీ కొనసాగుతున్న కాల్, బదులుగా సమావేశం తర్వాత అదనపు సమయం వర్తిస్తుంది.";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Dock‌లో ఐకాన్ ఉన్న యాప్ మాత్రమే ముందుభాగంలో ఉండగలదు. అక్కడ ఐకాన్ లేని యాప్, ఉదాహరణకు మెనూ బార్ యాప్ లేదా Raycast లాంచర్, ఇక్కడ జోడించినా విరామాలను ఎప్పుడూ వాయిదా వేయదు.";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "అదనపు సమయంలో ఏదైనా యాప్ మళ్లీ విరామాన్ని వాయిదా వేస్తే, ఆ యాప్ విరామాన్ని వాయిదా వేయడం ఆపినప్పుడు అదనపు సమయం మళ్లీ మొదటి నుంచి మొదలవుతుంది. చివరిగా విరామాన్ని వాయిదా వేసింది సమావేశం అయితే, ఉదాహరణకు అప్పటికీ కొనసాగుతున్న కాల్, బదులుగా సమావేశం తర్వాత అదనపు సమయం వర్తిస్తుంది.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "Dock‌లో ఐకాన్ ఉన్న యాప్ మాత్రమే ముందుభాగంలో ఉండగలదు. అక్కడ ఐకాన్ లేని యాప్, ఉదాహరణకు మెనూ బార్ యాప్ లేదా Raycast లాంచర్, ఇక్కడ జోడించి, పైన ఉన్న స్విచ్ ఆన్ చేస్తేనే విరామాలను వాయిదా వేస్తుంది.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "మీరు విశ్రాంతి తీసుకున్నారో లేదో bradipo తెలుసుకోలేదు, కాబట్టి ప్రతి విరామం ఎలా ముగిసిందో మాత్రమే చరిత్ర చెబుతుంది: అది పూర్తి వ్యవధి సాగింది, మీరు దాన్ని ముగించారు లేదా వాయిదా వేశారు, లేదా స్క్రీన్‌ను లాక్ చేయడం వంటి కారణాలతో మీరు Macకి దూరంగా ఉన్నందున అది ముగిసింది. వాయిదా వేసిన విరామం మళ్లీ ఒక ప్రత్యేక విరామంగా వస్తుంది. తదుపరిది సుదీర్ఘ విరామం అయితే, మీరు దూరంగా ఉన్న సమయం సుదీర్ఘ విరామంగా లెక్కించబడవచ్చు.";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "ఫుల్‌స్క్రీన్";
 "Games" = "గేమ్‌లు";
 "In front" = "ముందుభాగంలో";
+"Background" = "బ్యాక్‌గ్రౌండ్‌లో";
 "Icon" = "చిహ్నం";
 "Hide" = "దాచు";
 "About bradipo" = "bradipo గురించి";

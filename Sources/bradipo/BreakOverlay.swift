@@ -106,7 +106,7 @@ final class BreakOverlay: NSObject {
         var timer = BreakTimer(savedIn: defaults, now: now)
         // A preview can always be ended.
         timer.strictBreaks = false
-        // Nothing holds it, as a pause, a meeting, an app in front, time away or working hours would hold a break.
+        // Nothing holds it, as a pause, a meeting, an app, time away or working hours would hold a break.
         // Within working hours, as the break that comes due is, the snooze button names its length.
         timer.startBreak(.short, at: now, activity: .active)
         countdown = BreakCountdown(timer: timer, phrase: pickPhrase(for: .short), isPreview: true)

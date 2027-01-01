@@ -12,7 +12,7 @@ public struct StatusText: Sendable {
     ///
     /// While something holds the countdown, its reason is what matters. The time it holds would read as how long that
     /// lasts, as in "until 15:30, 12 minutes remaining", and outside working hours, during a meeting or while an app
-    /// in front holds a break it's only the full interval or zero.
+    /// holds a break it's only the full interval or zero.
     public let accessibilityLabel: String
     /// What VoiceOver reads for the countdown at the top of the menu, such as "Short break, 1 minute, 57 seconds
     /// remaining" or "Reminders paused until 15:30": the same as `accessibilityLabel` without the app's name, as the
@@ -53,14 +53,16 @@ public struct StatusText: Sendable {
     /// "Discord is using the mic", "Camera in use" or "Factorio is in front". The item is greyed out then, also before
     /// a break is due or outside working hours, when the timer's status doesn't say why. So is the item below it that
     /// takes the long break early. That item has nothing under its title, as the same thing holds both and this line,
-    /// right above it, already says what, so the menu says it once.
+    /// right above it, already says what, so the menu says it once. An app that's only open greys out neither.
     ///
     /// During a strict break, it says why the item that stops the break is greyed out, in the setting's own words.
     /// They're short, as an open menu doesn't get wider when the break starts.
     public var breakActionSubtitle: String? {
         if timer.phase == .resting, !timer.canStopBreak { return Setting.strictBreaks.title(in: locale) }
         // A pause by hand keeps a break from starting whatever the activity, and during a break the action stops it.
-        if timer.phase == .working, !timer.isManuallyPaused, let activityStatus { return activityStatus }
+        if timer.phase == .working, !timer.isManuallyPaused, !timer.canStartBreak, let activityStatus {
+            return activityStatus
+        }
         return Self.breakActionSubtitle(for: timer, locale: locale)
     }
 
@@ -99,7 +101,7 @@ public struct StatusText: Sendable {
         func forKind(_ short: String.LocalizationValue, _ long: String.LocalizationValue) -> String {
             String(bradipo: kind == .short ? short : long, locale: locale)
         }
-        // The meeting or the app in front that holds breaks, if the last sample found one.
+        // The meeting or the app that holds breaks, if the last sample found one.
         activityStatus = Self.activityDescription(timer.activity, meetingCause: meetingCause, locale: locale)
         func dayAndTime(_ moment: Date) -> DayAndTime {
             DayAndTime(of: moment, from: date, in: calendar, locale: suppliedLocale ?? .interfaceDates)
@@ -110,7 +112,7 @@ public struct StatusText: Sendable {
         case .outsideWorkingHours: Self.outsideWorkingHoursDescription(back: nextWorkingHoursBoundary().map(dayAndTime),
                                                                        locale: locale)
         // The timer's activity is what holds the due break.
-        case .meeting, .appInFront:
+        case .meeting, .appInFront, .appOpen:
             activityStatus.map { forKind("Short break due · \($0)", "Long break due · \($0)") }
         case .unavailable: String(bradipo: "Paused · Mac is away", locale: locale)
         case nil: nil
@@ -136,15 +138,16 @@ public struct StatusText: Sendable {
         String(bradipo: "Strict breaks can't be stopped", locale: locale)
     }
 
-    /// What a meeting or an app in front that holds breaks is doing, such as "Discord is using the mic", "Mic in use",
-    /// "Camera in use" or "Factorio is in front", which the timer's status says of a break it holds and the break
-    /// action says while it keeps the break actions from starting one. Nil for any other activity.
+    /// What a meeting or an app that holds breaks is doing, such as "Discord is using the mic", "Mic in use",
+    /// "Camera in use", "Factorio is in front" or "Factorio is open", which the timer's status says of a break it holds
+    /// and the break action says while it keeps the break actions from starting one. Nil for any other activity.
     private static func activityDescription(_ activity: ActivityState, meetingCause: MeetingCause?,
                                             locale: Locale) -> String? {
         switch activity {
         case .meeting: meetingDescription(meetingCause, locale: locale)
         case .appInFront(let name): String(bradipo: "\(name) is in front", locale: locale)
         case .fullScreen(let name): String(bradipo: "\(name) is in full screen", locale: locale)
+        case .appOpen(let name): String(bradipo: "\(name) is open", locale: locale)
         case .active, .unavailable: nil
         }
     }

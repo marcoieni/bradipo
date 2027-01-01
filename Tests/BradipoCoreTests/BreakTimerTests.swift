@@ -289,6 +289,93 @@ func meetingDuringBreakPreservesItsDeadline(activityAtEnd: ActivityState) {
     #expect(timer.tick(at: 30.05, activity: .active) == .started)
 }
 
+@Test func anOpenAppHoldsABreakThatsDueUntilItQuits() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 15, appGracePeriod: 10, now: 0)
+    timer.tick(at: 19, activity: .appOpen("Factorio"))
+    // The countdown runs on while the app is open.
+    #expect(timer.pauseReason == nil)
+    #expect(timer.remainingSeconds == 1)
+    #expect(timer.tick(at: 20, activity: .appOpen("Factorio")) == nil)
+    #expect(timer.pauseReason == .appOpen("Factorio"))
+    // Coming to the front and leaving it again changes what the hold is called, not the hold.
+    #expect(timer.tick(at: 30, activity: .appInFront("Factorio")) == nil)
+    #expect(timer.pauseReason == .appInFront("Factorio"))
+    #expect(timer.tick(at: 3600, activity: .appOpen("Factorio")) == nil)
+    #expect(timer.remainingSeconds == 0)
+    // The app quits, and the break waits out the grace period after an app, not the one after a meeting.
+    #expect(timer.tick(at: 3620, activity: .active) == nil)
+    #expect(timer.remainingSeconds == 10)
+    #expect(timer.tick(at: 3630, activity: .active) == .started)
+    #expect(timer.remainingSeconds == 5)
+}
+
+@Test func anOpenAppLetsABreakStartByHand() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, longBreakDuration: 9, now: 0)
+    timer.tick(at: 4, activity: .appOpen("Factorio"))
+    #expect(timer.canStartBreak)
+    timer.startBreak(at: 5, activity: .appOpen("Factorio"))
+    #expect(timer.phase == .resting)
+    // The app doesn't end a break that's running, which finishes on schedule.
+    #expect(timer.tick(at: 10, activity: .appOpen("Factorio")) == .finished)
+    // Nor does it keep one that it holds from starting by hand, of either kind.
+    timer.tick(at: 30, activity: .appOpen("Factorio"))
+    #expect(timer.pauseReason == .appOpen("Factorio"))
+    #expect(timer.canStartBreak)
+    timer.startBreak(.long, at: 40, activity: .appOpen("Factorio"))
+    #expect(timer.phase == .resting)
+    #expect(timer.breakKind == .long)
+}
+
+@Test func aBreakTakenByHandRightAtTheDeadlineStartsWhileAnAppIsOpen() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, longBreakDuration: 9, now: 0)
+    timer.tick(at: 19, activity: .appOpen("Factorio"))
+    timer.startBreak(.long, at: 20, activity: .appOpen("Factorio"))
+    #expect(timer.phase == .resting)
+    #expect(timer.breakKind == .long)
+}
+
+@Test func aCallKeepsABreakFromStartingByHandWhileAnAppIsOpen() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
+    timer.tick(at: 4, activity: .appOpen("Factorio"))
+    // The sample for the break finds a call, which it reports before an app that's only open.
+    timer.startBreak(at: 5, activity: .meeting)
+    #expect(timer.phase == .working)
+    #expect(!timer.canStartBreak)
+}
+
+@Test func anAppThatOpensDuringTheGracePeriodHoldsTheBreakAgain() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 15, appGracePeriod: 10, now: 0)
+    timer.tick(at: 20, activity: .meeting)
+    #expect(timer.tick(at: 30, activity: .active) == nil)
+    #expect(timer.remainingSeconds == 15)
+    #expect(timer.tick(at: 35, activity: .appOpen("Factorio")) == nil)
+    #expect(timer.pauseReason == .appOpen("Factorio"))
+    #expect(timer.remainingSeconds == 0)
+    // The app held the break last, so its own grace period follows, in full.
+    #expect(timer.tick(at: 50, activity: .active) == nil)
+    #expect(timer.remainingSeconds == 10)
+    #expect(timer.tick(at: 60, activity: .active) == .started)
+}
+
+@Test func anOpenAppGoesOnHoldingABreakOnceACallEnds() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 15, appGracePeriod: 10, now: 0)
+    timer.tick(at: 20, activity: .meeting)
+    #expect(timer.pauseReason == .meeting)
+    #expect(timer.tick(at: 30, activity: .appOpen("Factorio")) == nil)
+    #expect(timer.pauseReason == .appOpen("Factorio"))
+    #expect(timer.tick(at: 40, activity: .active) == nil)
+    #expect(timer.remainingSeconds == 10)
+}
+
+@Test func anOpenAppThatQuitsJustAfterTheDeadlineHeldTheBreakUntilThen() {
+    var timer = BreakTimer(workDuration: 20, breakDuration: 5, meetingGracePeriod: 15, appGracePeriod: 10, now: 0)
+    timer.tick(at: 5, activity: .appOpen("Factorio"))
+    // Quitting ticks at once, which can come before the late tick for the deadline, as leaving an app in front can.
+    #expect(timer.tick(at: 20.05, activity: .active) == nil)
+    #expect(timer.remainingSeconds == 10)
+    #expect(timer.tick(at: 30.05, activity: .active) == .started)
+}
+
 @Test func aPauseByHandJustAfterTheDeadlineKeepsTheHoldOfAnAppInFront() {
     // A break that nothing is known to have held waits out the longer grace period, here the one after a meeting, so
     // waiting out the shorter one after an app shows that the pause kept the app's hold.
@@ -2198,7 +2285,7 @@ func timeAwayAsLongAsAShortBreakStartsAFreshWorkInterval(length: TimeInterval, s
     #expect(timer.remainingSeconds == 60)
 }
 
-@Test(arguments: [ActivityState.meeting, .appInFront("Factorio"), .fullScreen("Safari")])
+@Test(arguments: [ActivityState.meeting, .appInFront("Factorio"), .fullScreen("Safari"), .appOpen("Factorio")])
 func aBreakHeldBeforeAShortAbsenceIsStillDueAfterIt(holding: ActivityState) {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 20, activity: holding)
@@ -2363,8 +2450,8 @@ func theEndOfWorkingHoursDuringAShortAbsenceStartsTheCountdownOver(ticksAtTheEnd
     #expect(timeUntilNextTick(of: timer, countdown: .always) == nil)
 }
 
-@Test(arguments: [ActivityState.meeting, .appInFront("Factorio"), .fullScreen("Safari")])
-func aBreakThatAMeetingOrAnAppInFrontHoldsAsWorkingHoursEndIsDropped(holding: ActivityState) {
+@Test(arguments: [ActivityState.meeting, .appInFront("Factorio"), .fullScreen("Safari"), .appOpen("Factorio")])
+func aBreakThatAMeetingOrAnAppHoldsAsWorkingHoursEndIsDropped(holding: ActivityState) {
     var timer = BreakTimer(workDuration: 20, breakDuration: 5, now: 0)
     timer.tick(at: 20, activity: holding)
     #expect(timer.pauseReason != nil)

@@ -14,6 +14,7 @@
 "%@ is using the mic" = "يستخدم %@ الميكروفون";
 "%@ is in front" = "%@ في الواجهة";
 "%@ is in full screen" = "%@ في وضع ملء الشاشة";
+"%@ is open" = "%@ مفتوح";
 "Outside working hours" = "خارج ساعات العمل";
 "Outside working hours · Back at %@" = "خارج ساعات العمل · العودة الساعة %@";
 "Outside working hours · Back tomorrow at %@" = "خارج ساعات العمل · العودة غدًا الساعة %@";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "تأجيل الاستراحات في وضع ملء الشاشة";
 "A break that comes due waits while the app in front fills a screen." = "إذا حان موعد الاستراحة، فإنها تنتظر ما دام التطبيق في الواجهة يملأ الشاشة.";
 "Grace period after an app" = "مهلة بعد التطبيق";
-"Once an app in front stops holding a break, the break waits before it starts." = "عندما يتوقف تطبيق في الواجهة عن تأجيل الاستراحة، تنتظر الاستراحة قبل أن تبدأ.";
+"Once an app stops holding a break, the break waits before it starts." = "عندما يتوقف تطبيق عن تأجيل الاستراحة، تنتظر الاستراحة قبل أن تبدأ.";
+"Hold breaks while chosen apps are open" = "تأجيل الاستراحات ما دامت التطبيقات المختارة مفتوحة";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "التطبيق المختار يؤجل الاستراحات في الخلفية أيضًا. وعند إنهائه يمكن أن تبدأ الاستراحة.";
 "Apps that hold breaks" = "تطبيقات تؤجل الاستراحات";
 "A break that comes due waits while one of them is in front." = "إذا حان موعد الاستراحة، فإنها تنتظر ما دام أحد هذه التطبيقات في الواجهة.";
+"A break that comes due waits while one of them is open." = "إذا حان موعد الاستراحة، فإنها تنتظر ما دام أحد هذه التطبيقات مفتوحًا.";
 "Keep a history of breaks" = "الاحتفاظ بسجل الاستراحات";
 "Kept only on this Mac." = "يُحفظ على جهاز Mac هذا فقط.";
 "The last 7 days" = "آخر 7 أيام";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "في حالة الطوارئ، اقفل الشاشة: ابتعادك عن الجهاز ينهي الاستراحة دائمًا. والاستراحات التي تبدؤها بنفسك صارمة أيضًا. وإذا غيّرت هذا الخيار أثناء استراحة، فسيسري بدءًا من الاستراحة التالية.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "يجب أن يكون الملف قابلًا للتنفيذ، وأن يبدأ البرنامج النصي بسطر يحدد مفسّره، مثل ‎`#!/bin/sh`. يتلقى متغيّري بيئة: قيمة `BRADIPO_EVENT` هي `break-start` أو `break-end`، وقيمة `BRADIPO_BREAK` هي `short` أو `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "يتلقى الاختصار قاموسًا كمُدخل: قيمة `event` هي `break-start` أو `break-end`، وقيمة `break` هي `short` أو `long`.";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "إذا أجّل اجتماع الاستراحة مجددًا خلال المهلة، تبدأ المهلة من جديد عند انتهاء الاجتماع. وإذا كان تطبيق في الواجهة آخر ما أجّل الاستراحة، فتُطبَّق بدلًا منها المهلة بعد التطبيق.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "إذا أجّل اجتماع الاستراحة مجددًا خلال المهلة، تبدأ المهلة من جديد عند انتهاء الاجتماع. وإذا كان آخر ما أجّل الاستراحة تطبيقًا، فتُطبَّق بدلًا منها المهلة بعد التطبيق.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "تسجّل بعض التطبيقات الصوت عبر خدمة مشتركة في macOS، كما يفعل Safari عبر `com.apple.WebKit.GPU`. لاستثناء تطبيق كهذا، شغّل تلك الخدمة هنا أثناء استخدام التطبيق للميكروفون. يستثني ذلك كل التطبيقات التي تسجّل عبر هذه الخدمة.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "إذا أجّل تطبيق في الواجهة الاستراحة مجددًا خلال المهلة، تبدأ المهلة من جديد عندما يتوقف التطبيق عن تأجيلها. وإذا كان اجتماع آخر ما أجّل الاستراحة، كمكالمة لا تزال جارية حينها، فتُطبَّق بدلًا منها المهلة بعد الاجتماع.";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "لا يكون في الواجهة إلا تطبيق له أيقونة في Dock. التطبيق الذي ليست له أيقونة هناك، مثل تطبيقات شريط القائمة أو مشغّل Raycast، لا يؤجل الاستراحات أبدًا حتى لو أضفته هنا.";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "إذا أجّل تطبيق الاستراحة مجددًا خلال المهلة، تبدأ المهلة من جديد عندما يتوقف التطبيق عن تأجيلها. وإذا كان اجتماع آخر ما أجّل الاستراحة، كمكالمة لا تزال جارية حينها، فتُطبَّق بدلًا منها المهلة بعد الاجتماع.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "لا يكون في الواجهة إلا تطبيق له أيقونة في Dock. التطبيق الذي ليست له أيقونة هناك، مثل تطبيقات شريط القائمة أو مشغّل Raycast، لا يؤجل الاستراحات إلا إذا أضفته هنا وشغّلت الخيار أعلاه.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "لا يستطيع bradipo معرفة ما إذا كنت قد استرحت، لذلك لا يذكر السجل إلا كيف انتهت كل استراحة: استمرت حتى نهاية مدتها، أو أنهيتها أو أجّلتها، أو أنهاها ابتعادك عن الجهاز، كأن تقفل الشاشة. تعود الاستراحة المؤجلة استراحةً مستقلة. وعندما تكون الاستراحة الطويلة هي التالية، يمكن أن يُحتسب ابتعادك استراحةً طويلة.";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "شاشة كاملة";
 "Games" = "ألعاب";
 "In front" = "في الواجهة";
+"Background" = "في الخلفية";
 "Icon" = "أيقونة";
 "Hide" = "إخفاء";
 "About bradipo" = "حول bradipo";

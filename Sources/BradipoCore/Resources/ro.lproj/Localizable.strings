@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ utilizează microfonul";
 "%@ is in front" = "%@ este în prim-plan";
 "%@ is in full screen" = "%@ este în modul ecran complet";
+"%@ is open" = "%@ este deschisă";
 "Outside working hours" = "În afara programului de lucru";
 "Outside working hours · Back at %@" = "În afara programului · Se reia la %@";
 "Outside working hours · Back tomorrow at %@" = "În afara programului · Se reia mâine la %@";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "Amână pauzele în modul ecran complet";
 "A break that comes due waits while the app in front fills a screen." = "Pauza programată așteaptă cât timp aplicația din prim-plan ocupă tot ecranul.";
 "Grace period after an app" = "Perioadă de grație după o aplicație";
-"Once an app in front stops holding a break, the break waits before it starts." = "Când o aplicație din prim-plan nu mai amână o pauză, pauza așteaptă înainte să înceapă.";
+"Once an app stops holding a break, the break waits before it starts." = "Când o aplicație nu mai amână o pauză, pauza așteaptă înainte să înceapă.";
+"Hold breaks while chosen apps are open" = "Amână pauzele cât timp aplicațiile alese sunt deschise";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "O aplicație aleasă amână pauzele și în fundal. După ce o închizi, pauza poate începe.";
 "Apps that hold breaks" = "Aplicații care amână pauzele";
 "A break that comes due waits while one of them is in front." = "Pauza programată așteaptă cât timp una dintre ele este în prim-plan.";
+"A break that comes due waits while one of them is open." = "Pauza programată așteaptă cât timp una dintre ele este deschisă.";
 "Keep a history of breaks" = "Păstrează un istoric al pauzelor";
 "Kept only on this Mac." = "Păstrat doar pe acest Mac.";
 "The last 7 days" = "Ultimele 7 zile";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "În caz de urgență, blochează ecranul: absența încheie întotdeauna pauza. Și pauzele pe care le începi manual sunt stricte. Dacă modifici opțiunea în timpul unei pauze, schimbarea se aplică de la următoarea.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Fișierul trebuie să fie executabil, iar un script trebuie să înceapă cu o linie care îi indică interpretorul, de exemplu `#!/bin/sh`. Primește două variabile de mediu: `BRADIPO_EVENT` este `break-start` sau `break-end`, iar `BRADIPO_BREAK` este `short` sau `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Scurtătura primește un dicționar ca intrare: `event` este `break-start` sau `break-end`, iar `break` este `short` sau `long`.";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Dacă o întâlnire amână din nou pauza în perioada de grație, perioada de grație reîncepe când se termină întâlnirea. Dacă ultima care a amânat pauza este o aplicație din prim-plan, se aplică în schimb perioada de grație după o aplicație.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "Dacă o întâlnire amână din nou pauza în perioada de grație, perioada de grație reîncepe când se termină întâlnirea. Dacă ultima care a amânat pauza este o aplicație, se aplică în schimb perioada de grație după o aplicație.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Unele aplicații înregistrează printr-un serviciu macOS partajat, așa cum face Safari prin `com.apple.WebKit.GPU`. Pentru a ignora o astfel de aplicație, activează aici acel serviciu cât timp aplicația utilizează microfonul. Astfel sunt ignorate toate aplicațiile care înregistrează prin acel serviciu.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Dacă o aplicație din prim-plan amână din nou pauza în perioada de grație, perioada de grație reîncepe când aplicația nu mai amână pauza. Dacă ultima care a amânat pauza este o întâlnire, de pildă un apel încă în desfășurare atunci, se aplică în schimb perioada de grație după o întâlnire.";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Doar o aplicație cu pictogramă în Dock poate fi în prim-plan. O aplicație fără pictogramă în Dock, cum ar fi o aplicație din bara de meniu sau lansatorul Raycast, nu amână niciodată pauzele, chiar dacă o adaugi aici.";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Dacă o aplicație amână din nou pauza în perioada de grație, perioada de grație reîncepe când aplicația nu mai amână pauza. Dacă ultima care a amânat pauza este o întâlnire, de pildă un apel încă în desfășurare atunci, se aplică în schimb perioada de grație după o întâlnire.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "Doar o aplicație cu pictogramă în Dock poate fi în prim-plan. O aplicație fără pictogramă în Dock, cum ar fi o aplicație din bara de meniu sau lansatorul Raycast, amână pauzele numai dacă o adaugi aici și activezi comutatorul de mai sus.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo nu poate ști dacă te-ai odihnit, așa că istoricul arată doar cum s-a încheiat fiecare pauză: a durat până la capăt, ai încheiat-o sau ai amânat-o, ori s-a terminat în lipsa ta, de exemplu când ai blocat ecranul. O pauză amânată revine ca o pauză separată. Când urmează pauza lungă, absența poate conta drept pauza lungă.";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "Ecran întreg";
 "Games" = "Jocuri";
 "In front" = "În prim-plan";
+"Background" = "În fundal";
 "Icon" = "Pictogramă";
 "Hide" = "Ascunde";
 "About bradipo" = "Despre bradipo";

@@ -15,15 +15,15 @@ public struct BreakWarning: Equatable, Sendable {
         self.lead = lead
     }
 
-    /// Whether the countdown of `timer` runs within the lead, so that only a meeting or an app in front can keep the
-    /// notice off the screen. Either can end without a notification, so the app rechecks every second meanwhile (see
+    /// Whether the countdown of `timer` runs within the lead, so that only a meeting or an app can keep the notice
+    /// off the screen. Either can end without a notification, so the app rechecks every second meanwhile (see
     /// `BreakTimer.timeUntilNextTick`).
     func isDue(for timer: BreakTimer) -> Bool {
         lead > 0 && timer.phase == .working && timer.pauseReason == nil && timer.remainingSeconds <= lead
     }
 
-    /// Whether a tick of `timer` at `now` would bring up the notice or keep it up, unless a meeting or an app in front
-    /// would hold the break, so the activity sampled for that tick decides it. The arguments are as for
+    /// Whether a tick of `timer` at `now` would bring up the notice or keep it up, unless a meeting or an app would
+    /// hold the break, so the activity sampled for that tick decides it. The arguments are as for
     /// `BreakTimer.isBreakDue`, which this is for the time before the break is due.
     public func isDue(for timer: BreakTimer, at now: TimeInterval, withinWorkingHours: Bool = true,
                       continuousTime: TimeInterval? = nil) -> Bool {
@@ -40,8 +40,8 @@ public struct BreakWarning: Equatable, Sendable {
         lead > 0 && TimeInterval(lead) >= workDuration
     }
 
-    /// Whether the notice shows. A meeting or an app in front that would hold the break keeps it off the screen, as it
-    /// would count down to a break that doesn't come then, in the middle of a call or a game.
+    /// Whether the notice shows. A meeting or an app that would hold the break keeps it off the screen, as it would
+    /// count down to a break that doesn't come then, in the middle of a call or a game.
     public func isShown(for timer: BreakTimer) -> Bool {
         isDue(for: timer) && timer.activity == .active
     }

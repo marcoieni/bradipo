@@ -25,6 +25,29 @@ private final class RegularApp: NSRunningApplication, @unchecked Sendable {
     }
 }
 
+/// A workspace whose apps open and quit as the tests say.
+private final class RunningApps: NSWorkspace, @unchecked Sendable {
+    private var apps: [NSRunningApplication] = []
+    override dynamic var runningApplications: [NSRunningApplication] { apps }
+
+    func set(_ apps: [NSRunningApplication]) {
+        willChangeValue(for: \.runningApplications)
+        self.apps = apps
+        didChangeValue(for: \.runningApplications)
+    }
+}
+
+/// An app that's never in front, as one without an icon in the Dock.
+private final class OtherApp: NSRunningApplication, @unchecked Sendable {
+    private let id: String
+    override var activationPolicy: NSApplication.ActivationPolicy { .accessory }
+    override var bundleIdentifier: String? { id }
+    override var localizedName: String? { id }
+    override var isTerminated: Bool { false }
+
+    init(_ id: String) { self.id = id }
+}
+
 @MainActor @Test func switchingAppsOnlyTicksWhileAppsCanHoldBreaks() {
     let workspace = NotificationCenter()
     let monitor = ActivityMonitor(workspace: workspace)
@@ -155,6 +178,115 @@ private func desktopIcons(on display: CGRect) -> NSDictionary {
     #expect(!fills(CGRect(x: -1920, y: -267, width: 1920, height: 1047), windows: [other]))
 }
 
+/// Lets the ticks that an app opening or quitting queued on the main actor run.
+private func queuedTicks() async {
+    await withCheckedContinuation { done in DispatchQueue.main.async { done.resume() } }
+}
+
+@MainActor @Test func aChosenAppHoldsBreaksFromOpeningToTheLastCopyQuitting() async {
+    let workspace = NotificationCenter()
+    let apps = RunningApps()
+    // Open before bradipo is.
+    let other = OtherApp("example.editor")
+    let (first, second) = (OtherApp("example.recorder"), OtherApp("example.recorder"))
+    apps.set([other, first])
+    let monitor = ActivityMonitor(workspace: workspace, runningApps: apps)
+    workspace.post(name: NSWorkspace.screensDidWakeNotification, object: nil)
+    monitor.notePersonPresent()
+    // The app really in front of the Mac running the tests could quit meanwhile, which ticks too.
+    RegularApp().activate(in: workspace)
+    func sample() -> ActivityState {
+        monitor.sample(detectMeetings: false, includingCamera: false, detectFullScreen: false, pollForHolds: false)
+    }
+    var ticks = 0
+    monitor.onChange = { ticks += 1 }
+
+    // Neither the switch nor a choice holds a break without the other, or watches apps open and quit.
+    monitor.appsHoldingBreaks = ["example.recorder"]
+    #expect(sample() == .active)
+    monitor.appsHoldingBreaks = []
+    monitor.holdsBreaksWhileAppsAreOpen = true
+    #expect(sample() == .active)
+    apps.set([other, first])
+    await queuedTicks()
+    #expect(ticks == 0)
+
+    monitor.appsHoldingBreaks = ["example.recorder"]
+    #expect(sample() == .appOpen("example.recorder"))
+    // Each copy that opens or quits ticks, and the last one lets go of the break. Other apps do neither.
+    apps.set([other, first, second])
+    await queuedTicks()
+    #expect(ticks == 1)
+    apps.set([first, second])
+    await queuedTicks()
+    #expect(ticks == 1)
+    apps.set([second])
+    await queuedTicks()
+    #expect(ticks == 2)
+    #expect(sample() == .appOpen("example.recorder"))
+    apps.set([])
+    await queuedTicks()
+    #expect(ticks == 3)
+    #expect(sample() == .active)
+
+    apps.set([first])
+    await queuedTicks()
+    #expect(sample() == .appOpen("example.recorder"))
+    monitor.holdsBreaksWhileAppsAreOpen = false
+    #expect(sample() == .active)
+    apps.set([])
+    await queuedTicks()
+    #expect(ticks == 4)
+}
+
+@MainActor @Test func turningTheSwitchOffLetsGoOfAnAppThatJustOpened() async {
+    let workspace = NotificationCenter()
+    let apps = RunningApps()
+    let monitor = ActivityMonitor(workspace: workspace, runningApps: apps)
+    workspace.post(name: NSWorkspace.screensDidWakeNotification, object: nil)
+    monitor.notePersonPresent()
+    monitor.appsHoldingBreaks = ["example.recorder"]
+    monitor.holdsBreaksWhileAppsAreOpen = true
+
+    apps.set([OtherApp("example.recorder")])
+    monitor.holdsBreaksWhileAppsAreOpen = false
+    // The app's tick was queued before the switch went off, and nothing would notice the app quitting after it.
+    await queuedTicks()
+    #expect(monitor.sample(detectMeetings: false, includingCamera: false, detectFullScreen: false,
+                           pollForHolds: false) == .active)
+}
+
+@MainActor @Test func whatKeepsABreakFromStartingByHandIsReportedBeforeAnOpenApp() {
+    let workspace = NotificationCenter()
+    let apps = RunningApps()
+    let game = RegularApp()
+    apps.set([OtherApp("example.recorder"), game])
+    // Ignoring the app on the microphone ends the meeting.
+    let monitor = ActivityMonitor(workspace: workspace, runningApps: apps, isInFullScreen: { _ in game.isInFullScreen },
+                                  readMicrophone: { $0.isEmpty ? .microphone(nil) : nil })
+    workspace.post(name: NSWorkspace.screensDidWakeNotification, object: nil)
+    monitor.notePersonPresent()
+    game.activate(in: workspace)
+    monitor.appsHoldingBreaks = ["example.recorder"]
+    monitor.holdsBreaksWhileAppsAreOpen = true
+    func sample(poll: Bool = true) -> ActivityState {
+        monitor.sample(detectMeetings: true, includingCamera: false, detectFullScreen: true, pollForHolds: poll)
+    }
+
+    #expect(sample() == .fullScreen("Game"))
+    game.isInFullScreen = false
+    #expect(sample() == .meeting)
+    monitor.ignoredMicrophoneApps = ["example.call"]
+    #expect(sample() == .appOpen("example.recorder"))
+    // An open app needs no poll, so a tick before the deadline knows of it too.
+    #expect(sample(poll: false) == .appOpen("example.recorder"))
+    // A chosen app that's in front is more than open.
+    monitor.appsHoldingBreaks = ["example.recorder", "example.game"]
+    #expect(sample() == .appInFront("Game"))
+    workspace.post(name: NSWorkspace.willSleepNotification, object: nil)
+    #expect(sample() == .unavailable)
+}
+
 @MainActor @Test(arguments: [false, true])
 func choosingTheFirstAppAndClearingTheListUpdateTheQuitWatch(clearBeforeQuit: Bool) async {
     let workspace = NotificationCenter()
@@ -168,7 +300,7 @@ func choosingTheFirstAppAndClearingTheListUpdateTheQuitWatch(clearBeforeQuit: Bo
     monitor.onChange = { ticks += 1 }
     app.quit()
     // The quit observer queues its tick on the main actor.
-    await withCheckedContinuation { done in DispatchQueue.main.async { done.resume() } }
+    await queuedTicks()
     monitor.onChange = nil
     #expect(ticks == (clearBeforeQuit ? 0 : 1))
 }

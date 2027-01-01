@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ 正在使用麥克風";
 "%@ is in front" = "%@ 位於最前方";
 "%@ is in full screen" = "%@ 正以全螢幕顯示";
+"%@ is open" = "%@ 已開啟";
 "Outside working hours" = "非工作時間";
 "Outside working hours · Back at %@" = "非工作時間 · %@ 恢復";
 "Outside working hours · Back tomorrow at %@" = "非工作時間 · 明天 %@ 恢復";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "全螢幕時暫緩休息";
 "A break that comes due waits while the app in front fills a screen." = "最前方的 App 佔滿整個螢幕時，已到時間的休息會暫緩開始。";
 "Grace period after an app" = "App 後的寬限時間";
-"Once an app in front stops holding a break, the break waits before it starts." = "最前方的 App 不再暫緩休息後，休息仍會等待一段時間再開始。";
+"Once an app stops holding a break, the break waits before it starts." = "App 不再暫緩休息後，休息仍會等待一段時間再開始。";
+"Hold breaks while chosen apps are open" = "所選 App 開啟時暫緩休息";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "所選 App 在背景時也會暫緩休息。結束該 App 後，休息即可開始。";
 "Apps that hold breaks" = "暫緩休息的 App";
 "A break that comes due waits while one of them is in front." = "這些 App 中有一個位於最前方時，已到時間的休息會暫緩開始。";
+"A break that comes due waits while one of them is open." = "這些 App 中有一個處於開啟狀態時，已到時間的休息會暫緩開始。";
 "Keep a history of breaks" = "保留休息歷史記錄";
 "Kept only on this Mac." = "只會儲存在這台 Mac 上。";
 "The last 7 days" = "最近 7 天";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "緊急情況下，請鎖定螢幕：離開電腦一律會結束休息。手動開始的休息同樣嚴格。如果在休息期間更改此設定，會從下次休息起生效。";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "檔案必須具有執行權限，指令稿還必須以指定直譯器的一行開頭，例如 `#!/bin/sh`。指令稿會收到兩個環境變數：`BRADIPO_EVENT` 為 `break-start` 或 `break-end`，`BRADIPO_BREAK` 為 `short` 或 `long`。";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "捷徑會收到一個辭典作為輸入：`event` 為 `break-start` 或 `break-end`，`break` 為 `short` 或 `long`。";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "如果會議在寬限時間內再次暫緩休息，寬限時間會在會議結束後重新開始。如果最後暫緩休息的是最前方的 App，則改用 App 後的寬限時間。";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "如果會議在寬限時間內再次暫緩休息，寬限時間會在會議結束後重新開始。如果最後暫緩休息的是 App，則改用 App 後的寬限時間。";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "部分 App 透過共享的 macOS 服務錄音，例如 Safari 透過 `com.apple.WebKit.GPU`。若要略過這類 App，請在該 App 使用麥克風時於此處開啟這項服務。這樣會略過所有透過該服務錄音的 App。";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "如果最前方的 App 在寬限時間內再次暫緩休息，寬限時間會在該 App 不再暫緩休息後重新開始。如果最後暫緩休息的是會議，例如屆時仍在進行的通話，則改用會議後的寬限時間。";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "只有在 Dock 中有圖像的 App 才能位於最前方。在 Dock 中沒有圖像的 App（例如選單列 App 或啟動器 Raycast）即使加到這裡，也不會暫緩休息。";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "如果 App 在寬限時間內再次暫緩休息，寬限時間會在該 App 不再暫緩休息後重新開始。如果最後暫緩休息的是會議，例如屆時仍在進行的通話，則改用會議後的寬限時間。";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "只有在 Dock 中有圖像的 App 才能位於最前方。在 Dock 中沒有圖像的 App（例如選單列 App 或啟動器 Raycast）只有加到這裡並開啟上方的開關，才會暫緩休息。";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo 無法判斷你是否有休息，因此歷史記錄只會說明每次休息是怎麼結束的：休息時間自然結束、你手動結束或延後了休息，或因離開電腦（例如鎖定螢幕）而結束。延後的休息會以另一次獨立的休息再次出現。如果接下來是長休息，離開時間可以算作長休息。";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "全螢幕模式";
 "Games" = "遊戲";
 "In front" = "最前方";
+"Background" = "背景";
 "Icon" = "圖像";
 "Hide" = "隱藏";
 "About bradipo" = "關於 bradipo";

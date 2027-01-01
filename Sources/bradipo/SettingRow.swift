@@ -93,10 +93,10 @@ struct SettingRow: View {
             SavedToggle(setting: setting, key: DefaultsKey.deferBreaksInFullScreen, apply: host.apply)
         case .appGracePeriod:
             BreakDelayPicker(setting: setting, key: DefaultsKey.appGracePeriodSeconds, apply: host.apply)
+        case .holdWhileAppsAreOpen:
+            SavedToggle(setting: setting, key: DefaultsKey.holdBreaksWhileAppsAreOpen, apply: host.apply)
         case .appsHoldingBreaks:
-            // The apps that hold breaks, then the other open apps. An app inside another, such as Simulator inside
-            // Xcode, is in front as itself, so choosing it on disk adds it.
-            AppList(setting: setting, chosen: host.appsHoldingBreaks, readCandidates: ActivityMonitor.openApps)
+            AppsHoldingBreaks(chosen: host.appsHoldingBreaks)
         case .keepHistory:
             // Turning the history off only stops adding breaks to it: what it holds stays for Clear History. Applying
             // sets the timer, and the store reads the switch as the timer is set, so it forgets the break that's
@@ -1489,11 +1489,26 @@ private extension View {
     }
 }
 
+/// The apps that hold breaks, then the other open apps. The switch above them decides when they hold breaks, which the
+/// row says. An app inside another, such as Simulator inside Xcode, is in front and open as itself, so choosing it on
+/// disk adds it.
+private struct AppsHoldingBreaks: View {
+    let chosen: Binding<[String: String]>
+    @AppStorage(DefaultsKey.holdBreaksWhileAppsAreOpen) private var whileOpen = false
+
+    var body: some View {
+        AppList(setting: .appsHoldingBreaks, detail: whileOpen ? Setting.appsHoldingBreaksWhileOpenDetail() : nil,
+                chosen: chosen, readCandidates: ActivityMonitor.openApps)
+    }
+}
+
 /// The chosen apps and the ones to choose from, each with a switch that chooses it, and a button that chooses apps on
 /// disk. A greyed-out list reads no apps to choose from, as none of them could be chosen, so it doesn't say there are
 /// none either.
 struct AppList: View {
     let setting: Setting
+    /// What the row says in place of the catalog's detail, if anything.
+    var detail: String?
     /// The chosen apps, as names by identifier.
     @Binding var chosen: [String: String]
     /// Lists the apps to choose from before the chosen ones, rather than after them.
@@ -1524,7 +1539,7 @@ struct AppList: View {
                 .accessibilityInputLabels([Text(verbatim: addTitle), Text(verbatim: addToList)])
                 .takesSearchFocus()
         } label: {
-            RowLabel(setting)
+            RowLabel(setting, detail: detail)
         }
         .onAppear(perform: refresh)
         .onReceive(windowFocus) { _ in refresh() }
@@ -1561,7 +1576,7 @@ struct AppList: View {
     /// it. Each is identified as the list identifies the apps to choose from, so it's the same app once it's open or
     /// recording. Choosing one can still do nothing: an app can record through another app or a shared service, as
     /// Safari does through `com.apple.WebKit.GPU`, which the microphone list names instead, and an app without an
-    /// icon in the Dock, such as a menu-bar app, is never in front.
+    /// icon in the Dock, such as a menu-bar app, is never in front, so it only holds breaks by being open.
     private func add() {
         let panel = NSOpenPanel()
         panel.message = setting.title()

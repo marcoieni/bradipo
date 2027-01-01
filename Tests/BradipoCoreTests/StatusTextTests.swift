@@ -479,6 +479,22 @@ private func workInterval(during activity: ActivityState, longBreaksEnabled: Boo
     #expect(status.menuAccessibilityLabel == status.statusLine)
 }
 
+@Test func anOpenAppIsNamedForTheBreakItHoldsAndLeavesTheBreakActionAsItIs() {
+    var timer = workInterval(during: .appOpen("Factorio"))
+    let subtitle = text(workInterval(during: .active)).breakActionSubtitle
+    #expect(subtitle != nil)
+    #expect(text(timer).breakActionSubtitle == subtitle)
+    timer.tick(at: 20 * 60, activity: .appOpen("Factorio"))
+    let held = text(timer)
+    #expect(held.statusLine == "Short break due · Factorio is open")
+    #expect(held.toolTip == "bradipo · Short break due · Factorio is open")
+    #expect(held.accessibilityLabel == "bradipo, Short break due · Factorio is open")
+    #expect(held.menuAccessibilityLabel == held.statusLine)
+    // The break can start by hand, so the item isn't greyed out and has nothing to explain.
+    #expect(timer.canStartBreak)
+    #expect(held.breakActionSubtitle == subtitle)
+}
+
 @Test func withLongBreaksOffTheBreakActionStillSaysWhatKeepsItFromStartingABreak() {
     // There's no cycle to count, but the greyed-out item still needs a reason.
     let status = text(workInterval(during: .meeting, longBreaksEnabled: false), meeting: .camera)

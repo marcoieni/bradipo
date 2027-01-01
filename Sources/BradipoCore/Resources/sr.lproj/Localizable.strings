@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ користи микрофон";
 "%@ is in front" = "%@ је у првом плану";
 "%@ is in full screen" = "%@ је преко целог екрана";
+"%@ is open" = "Апликација %@ је отворена";
 "Outside working hours" = "Ван радног времена";
 "Outside working hours · Back at %@" = "Ван радног времена · Наставак у %@";
 "Outside working hours · Back tomorrow at %@" = "Ван радног времена · Наставак сутра у %@";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "Задржавај паузе у режиму целог екрана";
 "A break that comes due waits while the app in front fills a screen." = "Када дође време за паузу, она чека док апликација у првом плану заузима цео екран.";
 "Grace period after an app" = "Чекање после апликације";
-"Once an app in front stops holding a break, the break waits before it starts." = "Када апликација у првом плану престане да задржава паузу, пауза још сачека пре него што почне.";
+"Once an app stops holding a break, the break waits before it starts." = "Када апликација престане да задржава паузу, пауза још сачека пре него што почне.";
+"Hold breaks while chosen apps are open" = "Задржавај паузе док су изабране апликације отворене";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "Изабрана апликација задржава паузе и у позадини. Када је затворите, пауза може да почне.";
 "Apps that hold breaks" = "Апликације које задржавају паузе";
 "A break that comes due waits while one of them is in front." = "Када дође време за паузу, она чека док је једна од њих у првом плану.";
+"A break that comes due waits while one of them is open." = "Када дође време за паузу, она чека док је једна од њих отворена.";
 "Keep a history of breaks" = "Води историју пауза";
 "Kept only on this Mac." = "Чува се само на овом Mac-у.";
 "The last 7 days" = "Последњих 7 дана";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "У хитном случају закључајте екран: одсуство увек завршава паузу. Строге су и паузе које сами започнете. Ако ово промените током паузе, важи од следеће.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Датотека мора бити извршна, а скрипта мора почињати редом који наводи њен интерпретер, на пример `#!/bin/sh`. Добија две променљиве окружења: `BRADIPO_EVENT` је `break-start` или `break-end`, а `BRADIPO_BREAK` је `short` или `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Пречица као улаз добија речник: `event` је `break-start` или `break-end`, а `break` је `short` или `long`.";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Ако састанак поново задржи паузу током чекања, чекање почиње испочетка када се састанак заврши. Ако је паузу последња задржала апликација у првом плану, уместо тога важи чекање после апликације.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "Ако састанак поново задржи паузу током чекања, чекање почиње испочетка када се састанак заврши. Ако је паузу последња задржала апликација, уместо тога важи чекање после апликације.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Неке апликације снимају преко заједничке услуге система macOS, као што Safari то чини преко `com.apple.WebKit.GPU`. Да бисте занемарили такву апликацију, овде укључите ту услугу док апликација користи микрофон. Тиме се занемарују све апликације које снимају преко те услуге.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Ако апликација у првом плану поново задржи паузу током чекања, чекање почиње испочетка када апликација престане да је задржава. Ако је паузу последњи задржао састанак, на пример позив који тада још траје, уместо тога важи чекање после састанка.";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "У првом плану може бити само апликација која има икону у Dock-у. Апликација без ње, на пример апликација из траке менија или покретач Raycast, никада не задржава паузе, чак ни ако је овде додате.";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Ако апликација поново задржи паузу током чекања, чекање почиње испочетка када апликација престане да је задржава. Ако је паузу последњи задржао састанак, на пример позив који тада још траје, уместо тога важи чекање после састанка.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "У првом плану може бити само апликација која има икону у Dock-у. Апликација без ње, на пример апликација из траке менија или покретач Raycast, задржава паузе само ако је овде додате и укључите прекидач изнад.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo не може да зна да ли сте се одморили, па историја говори само како се свака пауза завршила: трајала је до краја, прекинули сте је или одложили, или се завршила због одсуства, на пример када закључате екран. Одложена пауза се враћа као засебна пауза. Када је следећа дуга пауза, одсуство може да се рачуна као она.";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "Цео екран";
 "Games" = "Игре";
 "In front" = "Апликација у првом плану";
+"Background" = "У позадини";
 "Icon" = "Икона";
 "Hide" = "Сакриј";
 "About bradipo" = "О апликацији bradipo";

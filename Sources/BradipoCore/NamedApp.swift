@@ -2,7 +2,7 @@ import Foundation
 
 /// An app or another program, named the way the person knows it: Discord rather than the Discord Helper process that
 /// records for it. Settings lists the ones recording from the microphone, to ignore, and the open ones, to hold
-/// breaks while they're in front, and either list can add one chosen on disk.
+/// breaks while they're in front or open, and either list can add one chosen on disk.
 public struct NamedApp: Hashable, Sendable {
     /// A bundle identifier, or a path for a program without one. Choosing an app in Settings saves it with the name.
     public let id: String

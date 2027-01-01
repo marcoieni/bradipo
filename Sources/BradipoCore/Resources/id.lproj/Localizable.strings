@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ sedang menggunakan mikrofon";
 "%@ is in front" = "%@ di latar depan";
 "%@ is in full screen" = "%@ dalam mode layar penuh";
+"%@ is open" = "%@ terbuka";
 "Outside working hours" = "Di luar jam kerja";
 "Outside working hours · Back at %@" = "Di luar jam kerja · Kembali pukul %@";
 "Outside working hours · Back tomorrow at %@" = "Di luar jam kerja · Kembali besok pukul %@";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "Tunda istirahat dalam mode layar penuh";
 "A break that comes due waits while the app in front fills a screen." = "Jika tiba waktunya istirahat, istirahat akan ditunda selama app di latar depan memenuhi layar.";
 "Grace period after an app" = "Masa tenggang setelah app";
-"Once an app in front stops holding a break, the break waits before it starts." = "Setelah app di latar depan berhenti menunda istirahat, istirahat menunggu sebelum dimulai.";
+"Once an app stops holding a break, the break waits before it starts." = "Setelah app berhenti menunda istirahat, istirahat menunggu sebelum dimulai.";
+"Hold breaks while chosen apps are open" = "Tunda istirahat selama app yang dipilih terbuka";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "App yang dipilih juga menunda istirahat di latar belakang. Setelah Anda keluar dari app itu, istirahat dapat dimulai.";
 "Apps that hold breaks" = "App yang menunda istirahat";
 "A break that comes due waits while one of them is in front." = "Jika tiba waktunya istirahat saat salah satu app ini berada di latar depan, istirahat akan ditunda.";
+"A break that comes due waits while one of them is open." = "Jika tiba waktunya istirahat saat salah satu app ini terbuka, istirahat akan ditunda.";
 "Keep a history of breaks" = "Simpan riwayat istirahat";
 "Kept only on this Mac." = "Hanya disimpan di Mac ini.";
 "The last 7 days" = "7 hari terakhir";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "Dalam keadaan darurat, kunci layar: meninggalkan Mac selalu mengakhiri istirahat. Istirahat yang Anda mulai sendiri juga ketat. Jika Anda mengubah ini saat istirahat, perubahan berlaku mulai istirahat berikutnya.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "File harus dapat dieksekusi, dan skrip harus diawali dengan baris yang menyebutkan interpreternya, misalnya `#!/bin/sh`. Skrip menerima dua variabel lingkungan: `BRADIPO_EVENT` bernilai `break-start` atau `break-end`, dan `BRADIPO_BREAK` bernilai `short` atau `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Pintasan menerima kamus sebagai input: `event` bernilai `break-start` atau `break-end`, dan `break` bernilai `short` atau `long`.";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Jika rapat menunda istirahat lagi selama masa tenggang, masa tenggang dimulai ulang saat rapat berakhir. Jika yang terakhir menunda istirahat adalah app di latar depan, masa tenggang setelah app yang berlaku.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "Jika rapat menunda istirahat lagi selama masa tenggang, masa tenggang dimulai ulang saat rapat berakhir. Jika yang terakhir menunda istirahat adalah app, masa tenggang setelah app yang berlaku.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Beberapa app merekam melalui layanan bersama macOS, seperti Safari melalui `com.apple.WebKit.GPU`. Untuk mengabaikan app seperti itu, nyalakan layanan tersebut di sini saat app sedang menggunakan mikrofon. Dengan begitu, semua app yang merekam melalui layanan tersebut diabaikan.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Jika app di latar depan menunda istirahat lagi selama masa tenggang, masa tenggang dimulai ulang saat app tidak lagi menunda istirahat. Jika yang terakhir menunda istirahat adalah rapat, misalnya panggilan yang masih berlangsung saat itu, masa tenggang setelah rapat yang berlaku.";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "Hanya app dengan ikon di Dock yang dapat berada di latar depan. App tanpa ikon di sana, seperti app bar menu atau peluncur Raycast, tidak pernah menunda istirahat, meskipun Anda menambahkannya di sini.";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Jika app menunda istirahat lagi selama masa tenggang, masa tenggang dimulai ulang saat app tidak lagi menunda istirahat. Jika yang terakhir menunda istirahat adalah rapat, misalnya panggilan yang masih berlangsung saat itu, masa tenggang setelah rapat yang berlaku.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "Hanya app dengan ikon di Dock yang dapat berada di latar depan. App tanpa ikon di sana, seperti app bar menu atau peluncur Raycast, hanya menunda istirahat jika Anda menambahkannya di sini dan menyalakan sakelar di atas.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo tidak dapat mengetahui apakah Anda beristirahat, jadi riwayat hanya menunjukkan bagaimana setiap istirahat berakhir: berlangsung hingga waktunya habis, Anda akhiri atau tunda, atau berakhir karena Anda meninggalkan Mac, misalnya saat mengunci layar. Istirahat yang ditunda akan kembali sebagai istirahat tersendiri. Jika istirahat berikutnya adalah istirahat panjang, waktu saat Anda meninggalkan Mac dapat dihitung sebagai istirahat panjang.";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "Layar penuh";
 "Games" = "Game";
 "In front" = "Di latar depan";
+"Background" = "Di latar belakang";
 "Icon" = "Ikon";
 "Hide" = "Sembunyikan";
 "About bradipo" = "Mengenai bradipo";

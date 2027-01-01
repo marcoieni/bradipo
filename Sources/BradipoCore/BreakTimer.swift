@@ -8,6 +8,9 @@ public enum ActivityState: Equatable, Sendable {
     case appInFront(String)
     /// The app in front holds breaks only while in full screen. It can leave full screen without switching apps.
     case fullScreen(String)
+    /// The app of this name is open, and it's one that holds breaks for as long as it is, as chosen in Settings. It can
+    /// be open all day behind the app in use, so unlike one in front, it doesn't keep a break from starting by hand.
+    case appOpen(String)
     case unavailable
 }
 
@@ -15,6 +18,8 @@ public enum PauseReason: Equatable, Sendable {
     case manual, outsideWorkingHours, meeting, unavailable
     /// The app of this name is in front and holds a break that's due.
     case appInFront(String)
+    /// The app of this name is open, in front or not, and holds a break that's due.
+    case appOpen(String)
 }
 
 public enum BreakPhase: Equatable, Sendable {
@@ -34,8 +39,7 @@ public enum BreakKind: String, Sendable {
 
 /// A change that `BreakTimer.tick` makes as time passes, rather than one the caller asks for.
 public enum BreakTransition: Equatable, Sendable {
-    /// A break came due and began, possibly after a meeting or an app in front held it, and the grace period after
-    /// that.
+    /// A break came due and began, possibly after a meeting or an app held it, and the grace period after that.
     case started
     /// A break ran its full length. Time away also ends a break, but that isn't a finish.
     case finished
@@ -79,17 +83,19 @@ public struct BreakTimer: Sendable {
     public private(set) var snoozeDuration: TimeInterval
     /// How long a break that a meeting held waits once nothing holds it, so that it doesn't start the moment a call
     /// ends. `appGracePeriod` is the same after an app in front, so that it doesn't start the moment a game leaves the
-    /// front. At 0, as until Settings turns one on, the break starts then.
+    /// front, and after an open app, so that it doesn't start the moment one quits. At 0, as until Settings turns one
+    /// on, the break starts then.
     ///
     /// The countdown runs a grace period down to the break, like the end of a work interval, though for no longer than
     /// the work interval, so that the countdown in the menu bar keeps that width, as during a snooze. A meeting or an
-    /// app in front that holds the break again meanwhile holds it at zero, and once neither does, the grace period
-    /// after whichever held it last starts over. A sample that finds both reports the app in front, so a call that's
+    /// app that holds the break again meanwhile holds it at zero, and once neither does, the grace period after
+    /// whichever held it last starts over. A sample that finds both reports the app if it's in front, so a call that's
     /// still on once the app leaves the front holds the break next, and the grace period after a meeting follows it.
+    /// If the app is only open, the sample reports the call, and the app holds the break next if it's still open then.
     /// So the break starts only once a grace period has gone by without a hold, or once it's started by hand. A grace
     /// period that's running keeps its length when these change, as a snooze does.
     public private(set) var meetingGracePeriod: TimeInterval
-    /// How long a break that an app in front held waits once nothing holds it, as `meetingGracePeriod` says.
+    /// How long a break that an app held, in front or open, waits once nothing holds it, as `meetingGracePeriod` says.
     public private(set) var appGracePeriod: TimeInterval
     /// How long a break that's snoozed now stays away: the snooze length, but no longer than the work interval, so the
     /// countdown in the menu bar keeps the width of the work interval's.
@@ -221,7 +227,7 @@ public struct BreakTimer: Sendable {
     ///
     /// Outside working hours the countdown stands still, but the open menu ticks every second all the same: a break
     /// can be started by hand then, so its actions follow a call starting or ending or an app entering or leaving
-    /// full screen. A pause by hand, time away, or an observed app that holds breaks keeps them off regardless.
+    /// full screen. A pause by hand, time away, or a chosen app in front keeps them off regardless.
     ///
     /// - Parameters:
     ///   - showsBreakBanner: Whether a break shows its remaining time on the banner.
@@ -235,12 +241,15 @@ public struct BreakTimer: Sendable {
         switch pauseReason {
         case .manual, .unavailable: break
         case .outsideWorkingHours where !menuIsOpen: break
-        case .meeting, .appInFront, .outsideWorkingHours:
+        case .meeting, .appInFront, .appOpen, .outsideWorkingHours:
             // A call or full screen can end without an app switch. Recheck every second for a due break and for
             // the open menu's break actions outside working hours. Listening for the microphone to stop would miss
             // calls that use only the camera, or end while an ignored app keeps the microphone running.
             switch activity {
             case .active, .meeting, .fullScreen: return 1
+            // Apps are observed as they open and quit, so nothing needs a recheck to release the break. The open menu
+            // does, as a call that starts greys out its break actions, which an open app leaves alone.
+            case .appOpen: if menuIsOpen { return 1 }
             case .unavailable, .appInFront: break
             }
         case nil:
@@ -260,14 +269,15 @@ public struct BreakTimer: Sendable {
                 .compactMap(\.self).min()
         }
         // Resuming from the menu ticks, and notifications report the end of each away state. An app chosen to hold
-        // breaks is observed too, so switching apps or quitting ticks. The app also wakes for a working-hours
-        // boundary, which can reset a paused countdown, or when a pause reaches its end.
+        // breaks is observed too, so switching apps, opening one or quitting ticks. The app also wakes for a
+        // working-hours boundary, which can reset a paused countdown, or when a pause reaches its end.
         return [nextWorkingHoursBoundary(), pauseEnd].compactMap { $0?.timeIntervalSince(date) }.min()
     }
     /// What the Mac was doing as sampled for the last tick, or as a break was started by hand. A meeting or an app in
     /// front that holds breaks keeps a break from starting by hand, as `canStartBreak` says, also before one is due,
-    /// and holds one that's due, as `pauseReason` says. A tick checks for meetings and full screen only when a break
-    /// or its warning is due or the menu is open, so `.active` doesn't rule either out.
+    /// and holds one that's due, as `pauseReason` says. An app that's only open just holds one that's due. A tick
+    /// checks for meetings and full screen only when a break or its warning is due or the menu is open, so neither
+    /// `.active` nor `.appOpen` rules them out.
     private(set) var activity: ActivityState = .active
     public var pauseReason: PauseReason? {
         guard phase == .working else { return nil }
@@ -277,16 +287,22 @@ public struct BreakTimer: Sendable {
         case .active: nil
         case .meeting: remaining == 0 ? .meeting : nil
         case .appInFront(let name), .fullScreen(let name): remaining == 0 ? .appInFront(name) : nil
+        case .appOpen(let name): remaining == 0 ? .appOpen(name) : nil
         case .unavailable: .unavailable
         }
     }
 
-    /// Breaks can also start outside working hours, which only keep them from coming due.
+    /// Whether a break can start by hand. It can also outside working hours and while an app that holds breaks is open
+    /// without being in front, as either only keeps breaks from coming due.
     public var canStartBreak: Bool {
-        phase == .working && !isManuallyPaused && activity == .active
+        guard phase == .working, !isManuallyPaused else { return false }
+        return switch activity {
+        case .active, .appOpen: true
+        case .meeting, .appInFront, .fullScreen, .unavailable: false
+        }
     }
 
-    /// Whether a tick at `now` would start a break unless a meeting or an app in front holds it, so the activity
+    /// Whether a tick at `now` would start a break unless a meeting or an app holds it, so the activity
     /// sampled for that tick decides the break. A break that one of them holds stays due, and so does one that waits
     /// out the grace period after a hold, which one of them would hold again. `continuousTime` is as for `tick`.
     public func isBreakDue(at now: TimeInterval, withinWorkingHours: Bool = true,
@@ -315,19 +331,19 @@ public struct BreakTimer: Sendable {
     private var outsideWorkingHours = false
     /// When time away began, on the clock that `tick` measures it on. Nil while the Mac isn't away.
     private var awaySince: TimeInterval?
-    /// Whether the countdown runs down a grace period once neither a meeting nor an app in front holds the break.
+    /// Whether the countdown runs down a grace period once neither a meeting nor an app holds the break.
     /// A break that one of them holds needs no flag, as its countdown sits at zero. False from when the break starts,
     /// or the work countdown starts over or is moved.
     private var isInGracePeriod = false
     /// What can hold a break that's due, which decides the grace period that the break waits out once nothing does.
-    private enum Hold { case meeting, appInFront }
-    /// What held the break at zero at the last tick that found it held, or the app in front that a late tick for the
+    private enum Hold { case meeting, app }
+    /// What held the break at zero at the last tick that found it held, or the chosen app that a late tick for the
     /// deadline finds held it (see `tick`). When a break at zero waits out a grace period while it's nil, as nothing is
     /// known to have held the break, it waits out the longer one. The ticks while reminders are paused by hand leave it
     /// as it was: they read the camera and microphone only while the menu is open, so a call they miss can't change
     /// which grace period follows. A pause by hand during a grace period leaves it too, even one that stops the
     /// countdown at zero, as the grace period belongs to the hold that started it. A pause by hand that stops any other
-    /// work countdown that runs, which can stop it at zero, sets it to the app in front if the countdown ran out with
+    /// work countdown that runs, which can stop it at zero, sets it to the chosen app if the countdown ran out with
     /// one, as a late tick for the deadline would, or else to nil, as nothing is known to have held the break. Time
     /// away stops the countdown as a pause by hand does.
     private var lastHold: Hold?
@@ -357,7 +373,7 @@ public struct BreakTimer: Sendable {
 
     /// Supply monotonic timestamps and sample the environment before deciding a break is due.
     ///
-    /// A break that comes due while a meeting or an app in front holds it waits until neither does, and then for the
+    /// A break that comes due while a meeting or an app holds it waits until neither does, and then for the
     /// grace period after whichever held it last: `meetingGracePeriod` or `appGracePeriod`.
     ///
     /// Outside working hours no break comes due, and the work interval waits at its full length, so a fresh one
@@ -388,7 +404,7 @@ public struct BreakTimer: Sendable {
         if newActivity == .unavailable && phase == .working { stopWorkCountdown(at: now) }
         let wasPaused = pauseReason != nil
         // Read before this tick's sample and time replace the last tick's.
-        let appHeldTheBreak = appInFrontHeldTheBreak(at: now)
+        let appHeldTheBreak = chosenAppHeldTheBreak(at: now)
         let elapsed = max(0, now - lastTick)
         lastTick = max(lastTick, now)
         activity = newActivity
@@ -415,8 +431,8 @@ public struct BreakTimer: Sendable {
             if outsideWorkingHours {
                 resetWorkCountdown()
             } else if !isManuallyPaused && activity != .unavailable {
-                // A break that waits out its grace period was due already, so a meeting or an app in front holds it
-                // again at once.
+                // A break that waits out its grace period was due already, so a meeting or an app holds it again at
+                // once.
                 if activity != .active && isInGracePeriod {
                     remaining = 0
                     isInGracePeriod = false
@@ -427,19 +443,19 @@ public struct BreakTimer: Sendable {
                     // `lastHold` picks. So does time away that begins then, once the Mac is back.
                     var wasHeld = remaining == 0
                     if !wasPaused {
-                        // The tick for the deadline can fire late, and leaving an app that holds breaks ticks at once,
-                        // so a tick after the deadline, rather than at it, can be the first to find the app gone. The
-                        // chosen app was in front until then, so it held the break. A call or full screen, on the other
-                        // hand, can end long before without a tick.
+                        // The tick for the deadline can fire late, and leaving or quitting an app that holds breaks
+                        // ticks at once, so a tick after the deadline, rather than at it, can be the first to find the
+                        // app gone. It was in front or open until then, so it held the break. A call or full screen, on
+                        // the other hand, can end long before without a tick.
                         if appHeldTheBreak && activity == .active {
                             wasHeld = true
-                            lastHold = .appInFront
+                            lastHold = .app
                         }
                         remaining = max(0, remaining - elapsed)
                     }
                     let gracePeriod = switch lastHold {
                     case .meeting: meetingGracePeriod
-                    case .appInFront: appGracePeriod
+                    case .app: appGracePeriod
                     case nil: max(meetingGracePeriod, appGracePeriod)
                     }
                     if wasHeld && gracePeriod > 0 {
@@ -451,7 +467,7 @@ public struct BreakTimer: Sendable {
                 // What holds the break decides the grace period that follows once nothing does.
                 switch pauseReason {
                 case .meeting: lastHold = .meeting
-                case .appInFront: lastHold = .appInFront
+                case .appInFront, .appOpen: lastHold = .app
                 default: break
                 }
             }
@@ -495,7 +511,7 @@ public struct BreakTimer: Sendable {
     /// included, so that the banner's tide still drains from full to empty, and restarting the break starts it over
     /// at its new length. Either way, the next break's kind and length stay as they were, and so does a snooze or a
     /// pause. A grace period after a hold that's moved runs on as any other countdown: the break comes due as it runs
-    /// out, and only then can a meeting or an app in front hold it.
+    /// out, and only then can a meeting or an app hold it.
     ///
     /// Does nothing unless the countdown can move as `canMoveCountdown` says, at `now` rather than at the last tick.
     /// Returns whether it moved.
@@ -520,7 +536,7 @@ public struct BreakTimer: Sendable {
     /// Settings takes, so the countdown never needs a third digit of minutes. During a break, that's as long as the
     /// break can get, since restarting it starts it over at its length.
     ///
-    /// A paused work countdown moves either way, and waits at the new time. One that a meeting or an app in front
+    /// A paused work countdown moves either way, and waits at the new time. One that a meeting or an app
     /// holds at zero has nothing to take, but time can be added to it: it runs again, and the break comes due once more
     /// when it runs out. Time can't be added or taken outside working hours, when each tick starts the work countdown
     /// over, nor during time away, which can start it over once the Mac is back, nor once a break has run out, which
@@ -557,14 +573,16 @@ public struct BreakTimer: Sendable {
         pauseReason == nil ? max(0, remaining - max(0, now - lastTick)) : remaining
     }
 
-    /// Whether the chosen app that the last tick found held the break by `now`: whether the countdown ran out before
-    /// `now`. Leaving a chosen app ticks at once, so the app was still in front then. It means something
-    /// only for a work countdown that runs, so callers check `pauseReason` first. On a tick, a countdown that runs out
-    /// right at `now` is for the sample at `now` to decide. A pause has no sample, and time away's doesn't tell which
-    /// app is in front, so for either nothing is known to have held it.
-    private func appInFrontHeldTheBreak(at now: TimeInterval) -> Bool {
-        guard case .appInFront = activity else { return false }
-        return remaining < now - lastTick
+    /// Whether the chosen app that the last tick found, in front or open, held the break by `now`: whether the
+    /// countdown ran out before `now`. Leaving or quitting a chosen app ticks at once, so it still held breaks then. It
+    /// means something only for a work countdown that runs, so callers check `pauseReason` first. On a tick, a
+    /// countdown that runs out right at `now` is for the sample at `now` to decide. A pause has no sample, and time
+    /// away's doesn't tell which app is in front or open, so for either nothing is known to have held it.
+    private func chosenAppHeldTheBreak(at now: TimeInterval) -> Bool {
+        switch activity {
+        case .appInFront, .appOpen: remaining < now - lastTick
+        case .active, .meeting, .fullScreen, .unavailable: false
+        }
     }
 
     /// Ends the break, and once `snoozeLength` has gone by, a break of the same kind starts at its full length. A
@@ -579,7 +597,7 @@ public struct BreakTimer: Sendable {
     /// again, during the break or the snooze, starts a new cycle, so a short break comes then too.
     ///
     /// The countdown to it is the work countdown, so it's held as that is: by a pause, by time away, by a meeting or an
-    /// app in front once it runs out, and it starts over at the full work interval after time away as long as a short
+    /// app once it runs out, and it starts over at the full work interval after time away as long as a short
     /// break or at the end of working hours, with that kind of break still next. A snoozed long break is next like any
     /// other, so time away that counts as the long break (see `tick`) starts a new cycle instead. Like stopping a
     /// break, it reports no transition, as a snooze plays no sound.
@@ -609,7 +627,7 @@ public struct BreakTimer: Sendable {
     ///
     /// A countdown that runs stops where it is at `now`, so the time since the last tick counts toward it first: with
     /// the sloth in the countdown's place, that can be minutes, such as while the chooser for the pause's end is open.
-    /// One that's held already, by a meeting or an app in front with its break due, by time away or outside working
+    /// One that's held already, by a meeting or an app with its break due, by time away or outside working
     /// hours, stays where it is.
     public mutating func setManuallyPaused(_ paused: Bool, until end: Date? = nil, at now: TimeInterval) {
         guard phase == .working else { return }
@@ -626,7 +644,7 @@ public struct BreakTimer: Sendable {
         // A countdown that's held, or that runs down a grace period, keeps its hold. Otherwise stopping it sets it as
         // `lastHold` says.
         if pauseReason == nil && !isInGracePeriod {
-            lastHold = appInFrontHeldTheBreak(at: now) ? .appInFront : nil
+            lastHold = chosenAppHeldTheBreak(at: now) ? .app : nil
         }
         remaining = workLeft(at: now)
     }
@@ -679,8 +697,8 @@ public struct BreakTimer: Sendable {
     /// Starts a break by hand, of `kind` or else the scheduled one, and does nothing during a break. Otherwise the
     /// activity and working hours sampled for it apply first, as on a tick, and the kind asked for wins even if that
     /// sample reaches the deadline or ends the meeting that held a break. A meeting, an app in front that holds
-    /// breaks, time away or a pause by hand still keeps the break from starting, and a long break doesn't start while
-    /// long breaks are off.
+    /// breaks, time away or a pause by hand still keeps the break from starting, as `canStartBreak` says, and a long
+    /// break doesn't start while long breaks are off.
     ///
     /// Unlike a tick, it reports no transition, as a break started by hand plays no sound. `continuousTime` is as
     /// for `tick`.
@@ -703,7 +721,8 @@ public struct BreakTimer: Sendable {
 
     /// A break that isn't started by hand came due, or came back after a snooze if one was running.
     private mutating func start(_ kind: BreakKind, byHand: Bool, at now: TimeInterval) {
-        guard canStartBreak else { return }
+        // An app that's only open holds a break that comes due, and not one started by hand.
+        guard canStartBreak, byHand || activity == .active else { return }
         let duration = length(of: kind)
         let start: BreakStart = byHand ? .byHand : isSnoozed ? .afterSnooze : .due
         activeBreak = (kind, duration, kind == .long ? max(shortBreaksTaken, shortBreaksBeforeLongBreak) : nil, start,

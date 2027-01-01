@@ -37,7 +37,7 @@ public enum SettingsSection: CaseIterable, Hashable, Sendable {
         case .automation: [[.startScript, .endScript], [.startShortcut, .endShortcut]]
         case .meetings: [[.deferDuringMeetings, .cameraHoldsBreaks, .meetingGracePeriod], [.ignoredApps]]
         // The list shows every open app, so it comes last, where it can't push other controls out of view.
-        case .apps: [[.deferInFullScreen, .appGracePeriod], [.appsHoldingBreaks]]
+        case .apps: [[.deferInFullScreen, .appGracePeriod], [.holdWhileAppsAreOpen, .appsHoldingBreaks]]
         case .history: [[.keepHistory], [.recentDays], [.clearHistory]]
         // The menu bar's moments share a box, as choosing what one shows can change the others.
         case .general:
@@ -58,7 +58,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
     case startSound, endSound
     case startScript, endScript, startShortcut, endShortcut
     case deferDuringMeetings, cameraHoldsBreaks, meetingGracePeriod, ignoredApps
-    case deferInFullScreen, appGracePeriod, appsHoldingBreaks
+    case deferInFullScreen, appGracePeriod, holdWhileAppsAreOpen, appsHoldingBreaks
     case keepHistory, recentDays, clearHistory
     case launchAtLogin, menuBarWhileWorking, menuBarNearBreak, menuBarDuringBreak, version, updates, sourceCode
     case restoreDefaults
@@ -96,6 +96,7 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .ignoredApps: "Ignored apps"
         case .deferInFullScreen: "Defer breaks in full screen"
         case .appGracePeriod: "Grace period after an app"
+        case .holdWhileAppsAreOpen: "Hold breaks while chosen apps are open"
         case .appsHoldingBreaks: "Apps that hold breaks"
         case .keepHistory: "Keep a history of breaks"
         // As many days as `BreakHistory.dayCount`.
@@ -176,6 +177,8 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         // What the break does once the hold ends, and Custom as for the other lengths. Each title says what held the
         // break, so "meeting delay" and "app delay" each find their own.
         case .meetingGracePeriod, .appGracePeriod: ["Delay", "Wait", "Custom"]
+        // Where a chosen app holds breaks too with the switch on.
+        case .holdWhileAppsAreOpen: ["Background"]
         // What such an app is likely to be, where it holds breaks, and what the button says.
         case .appsHoldingBreaks: ["Games", "In front", "Add App…"]
         // What else someone might call a list of their breaks by day.
@@ -231,7 +234,9 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .meetingGracePeriod: "Once a meeting stops holding a break, the break waits before it starts."
         case .ignoredApps: "An ignored app can use the microphone without holding breaks. Ignoring doesn't cover the camera."
         case .deferInFullScreen: "A break that comes due waits while the app in front fills a screen."
-        case .appGracePeriod: "Once an app in front stops holding a break, the break waits before it starts."
+        case .appGracePeriod: "Once an app stops holding a break, the break waits before it starts."
+        // The list of the apps is right below the switch.
+        case .holdWhileAppsAreOpen: "A chosen app holds breaks in the background too. Quitting it lets the break start."
         case .appsHoldingBreaks: "A break that comes due waits while one of them is in front."
         case .keepHistory: "Kept only on this Mac."
         // Under the first of the menu bar's moments, as it speaks of the rows below, to say why choosing what one of
@@ -268,6 +273,12 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         guard glowIntensity == 0 else { return nil }
         return String(bradipo: "The border glow is at 0%, so without the banner a break shows nothing.",
                       locale: locale)
+    }
+
+    /// What the row of the apps that hold breaks says in place of its detail, in the language of `locale`, while they
+    /// hold breaks for as long as they're open, rather than only in front as the detail says.
+    public static func appsHoldingBreaksWhileOpenDetail(in locale: Locale = .interface) -> String {
+        String(bradipo: "A break that comes due waits while one of them is open.", locale: locale)
     }
 
     /// What the row of the long breaks' phrases says in place of its detail, in the language of `locale`, while long
@@ -332,20 +343,19 @@ public enum Setting: CaseIterable, Hashable, Sendable {
         case .meetingGracePeriod:
             """
             If a meeting holds the break again during the grace period, the grace period starts over when the \
-            meeting ends. If an app in front is the last to hold the break, the grace period after an app applies \
-            instead.
+            meeting ends. If an app is the last to hold the break, the grace period after an app applies instead.
             """
-        // A sample that finds both a call and an app holding the break reports the app first.
+        // A sample that finds both a call and an app in front holding the break reports the app first.
         case .appGracePeriod:
             """
-            If an app in front holds the break again during the grace period, the grace period starts over once the \
-            app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, \
-            the grace period after a meeting applies instead.
+            If an app holds the break again during the grace period, the grace period starts over once the app stops \
+            holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the \
+            grace period after a meeting applies instead.
             """
         case .appsHoldingBreaks:
             """
             Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or \
-            the Raycast launcher, never holds breaks, even if you add it here.
+            the Raycast launcher, holds breaks only if you add it here and turn on the switch above.
             """
         case .recentDays:
             """

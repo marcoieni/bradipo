@@ -14,6 +14,7 @@
 "%@ is using the mic" = "%@ používa mikrofón";
 "%@ is in front" = "%@ je v popredí";
 "%@ is in full screen" = "%@ je na celej obrazovke";
+"%@ is open" = "Apka %@ je otvorená";
 "Outside working hours" = "Mimo pracovného času";
 "Outside working hours · Back at %@" = "Mimo pracovného času · Začiatok o %@";
 "Outside working hours · Back tomorrow at %@" = "Mimo pracovného času · Začiatok zajtra o %@";
@@ -186,9 +187,12 @@
 "Defer breaks in full screen" = "Odkladať prestávky v režime celej obrazovky";
 "A break that comes due waits while the app in front fills a screen." = "Prestávka počká, kým aplikácia v popredí zaberá celú obrazovku.";
 "Grace period after an app" = "Ochranná lehota po apke";
-"Once an app in front stops holding a break, the break waits before it starts." = "Keď apka v popredí prestane odkladať prestávku, prestávka pred začatím ešte počká.";
+"Once an app stops holding a break, the break waits before it starts." = "Keď apka prestane odkladať prestávku, prestávka pred začatím ešte počká.";
+"Hold breaks while chosen apps are open" = "Odkladať prestávky, kým sú vybrané apky otvorené";
+"A chosen app holds breaks in the background too. Quitting it lets the break start." = "Vybraná apka odkladá prestávky aj na pozadí. Keď ju ukončíte, prestávka môže začať.";
 "Apps that hold breaks" = "Apky odkladajúce prestávky";
 "A break that comes due waits while one of them is in front." = "Prestávka počká, kým je niektorá z nich v popredí.";
+"A break that comes due waits while one of them is open." = "Prestávka počká, kým je niektorá z nich otvorená.";
 "Keep a history of breaks" = "Uchovávať históriu prestávok";
 "Kept only on this Mac." = "Uchováva sa len na tomto Macu.";
 "The last 7 days" = "Posledných 7 dní";
@@ -215,10 +219,10 @@
 "In an emergency, lock the screen: time away always ends a break. Breaks that you start yourself are strict too. If you change this during a break, it applies from the next one." = "V naliehavom prípade zamknite obrazovku: neprítomnosť prestávku vždy ukončí. Prísne sú aj prestávky, ktoré spustíte ručne. Ak toto nastavenie zmeníte počas prestávky, použije sa až od ďalšej.";
 "The file must be executable, and a script must start with a line that names its interpreter, such as `#!/bin/sh`. It gets two environment variables: `BRADIPO_EVENT` is `break-start` or `break-end`, and `BRADIPO_BREAK` is `short` or `long`." = "Súbor musí byť spustiteľný a skript sa musí začínať riadkom, ktorý určuje jeho interpreter, napríklad `#!/bin/sh`. Dostane dve premenné prostredia: `BRADIPO_EVENT` je `break-start` alebo `break-end` a `BRADIPO_BREAK` je `short` alebo `long`.";
 "The shortcut gets a dictionary as its input: `event` is `break-start` or `break-end`, and `break` is `short` or `long`." = "Skratka dostane ako vstup slovník: `event` je `break-start` alebo `break-end` a `break` je `short` alebo `long`.";
-"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app in front is the last to hold the break, the grace period after an app applies instead." = "Ak stretnutie počas ochrannej lehoty prestávku znova odloží, ochranná lehota začne odznova, keď sa stretnutie skončí. Ak prestávku naposledy odložila apka v popredí, platí namiesto toho ochranná lehota po apke.";
+"If a meeting holds the break again during the grace period, the grace period starts over when the meeting ends. If an app is the last to hold the break, the grace period after an app applies instead." = "Ak stretnutie počas ochrannej lehoty prestávku znova odloží, ochranná lehota začne odznova, keď sa stretnutie skončí. Ak prestávku naposledy odložila apka, platí namiesto toho ochranná lehota po apke.";
 "Some apps record through a shared macOS service, as Safari does through `com.apple.WebKit.GPU`. To ignore one, turn on that service here while the app uses the microphone. That ignores every app that records through the service." = "Niektoré apky nahrávajú cez zdieľanú službu macOS, ako Safari cez `com.apple.WebKit.GPU`. Ak chcete takú apku ignorovať, zapnite tu túto službu, kým apka používa mikrofón. Ignorujú sa potom všetky apky, ktoré cez túto službu nahrávajú.";
-"If an app in front holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Ak apka v popredí počas ochrannej lehoty prestávku znova odloží, ochranná lehota začne odznova, keď apka prestane prestávku odkladať. Ak prestávku naposledy odložilo stretnutie, napríklad hovor, ktorý vtedy ešte trvá, platí namiesto toho ochranná lehota po stretnutí.";
-"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, never holds breaks, even if you add it here." = "V popredí môže byť len apka, ktorá má ikonu v Docku. Apka bez nej, napríklad apka z lišty alebo spúšťač Raycast, prestávky nikdy neodkladá, ani keď ju sem pridáte.";
+"If an app holds the break again during the grace period, the grace period starts over once the app stops holding it. If a meeting is the last to hold the break, such as a call that's still on by then, the grace period after a meeting applies instead." = "Ak apka počas ochrannej lehoty prestávku znova odloží, ochranná lehota začne odznova, keď apka prestane prestávku odkladať. Ak prestávku naposledy odložilo stretnutie, napríklad hovor, ktorý vtedy ešte trvá, platí namiesto toho ochranná lehota po stretnutí.";
+"Only an app with an icon in the Dock can be in front. An app without one, such as a menu bar app or the Raycast launcher, holds breaks only if you add it here and turn on the switch above." = "V popredí môže byť len apka, ktorá má ikonu v Docku. Apka bez nej, napríklad apka z lišty alebo spúšťač Raycast, odkladá prestávky, len ak ju sem pridáte a zapnete prepínač vyššie.";
 "bradipo can't tell whether you rested, so the history says only how each break ended: it ran its full length, you stopped or snoozed it, or time away, such as locking the screen, ended it. A snoozed break comes back as a break of its own. When the long break is next, time away can count as it." = "bradipo nevie zistiť, či ste si oddýchli, preto história uvádza len to, ako sa ktorá prestávka skončila: trvala až do konca, ukončili ste ju či odložili alebo sa skončila počas vašej neprítomnosti, napríklad keď ste zamkli obrazovku. Odložená prestávka sa vráti ako samostatná prestávka. Keď je na rade dlhá prestávka, neprítomnosť sa môže počítať ako dlhá prestávka.";
 
 /* The controls of the settings */
@@ -340,6 +344,7 @@
 "Fullscreen" = "Celá obrazovka";
 "Games" = "Hry";
 "In front" = "V popredí";
+"Background" = "Na pozadí";
 "Icon" = "Ikona";
 "Hide" = "Skryť";
 "About bradipo" = "O apke bradipo";
