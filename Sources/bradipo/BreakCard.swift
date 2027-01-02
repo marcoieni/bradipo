@@ -335,8 +335,7 @@ final class BreakCard: NSView {
     private func otherSnoozes() -> [NSAccessibilityCustomAction] {
         countdown.buttons.otherSnoozeLengths.map { length in
             NSAccessibilityCustomAction(name: snoozeDescription(length)) { [weak self] in
-                self?.act(.snooze(for: length))
-                return true
+                self?.act(.snooze(for: length)) != nil
             }
         }
     }
