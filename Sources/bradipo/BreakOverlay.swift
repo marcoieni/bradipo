@@ -853,7 +853,7 @@ private final class BannerView: NSView {
         updatePointer { state, frames in
             // A press can come with no move before it, as from a touch screen or by remote control. Where the buttons
             // always show, it's meant for the one it's on, unless the pointer is still where the banner came up.
-            if card.showsPhraseAndButtons(in: bounds.size) {
+            if card.showsBoth {
                 state.moved(to: local, onScreen: window.convertPoint(toScreen: point), over: frames)
             }
             state.pressBegan(at: local, onResizeHandle: handle != nil, repeatsClick: event.clickCount > 1, over: frames)

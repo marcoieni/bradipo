@@ -1804,7 +1804,7 @@ struct TwoLineWidth: View {
     /// The text's words, each on a line of its own, so that together they're as wide as the widest of them. A word
     /// keeps the punctuation after it, as in "Sluttede,", since a line can't start with that. A language that doesn't
     /// put spaces between its words, such as Thai or Japanese, has them found by its dictionary.
-    fileprivate var words: String {
+    private var words: String {
         var words: [Substring] = []
         text.enumerateSubstrings(in: text.startIndex..<text.endIndex,
                                  options: [.byWords, .substringNotRequired]) { _, word, enclosing, _ in

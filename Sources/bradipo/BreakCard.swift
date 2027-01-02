@@ -45,8 +45,8 @@ final class BreakCard: NSView {
     /// another digit. The banner is measured once, so it keeps room for one from the start, beside the divider, and the
     /// buttons don't shrink or move as the digit comes.
     private var timeRoom = CGRect.zero
-    /// Whether the banner is large enough for the phrase and the buttons at once.
-    private var showsBoth = false
+    /// Whether the banner is large enough for the phrase and the buttons at once, so that both always show.
+    private(set) var showsBoth = false
 
     private let tide = TideView()
     private lazy var slothPart = CardPart { [unowned self] in drawSloth() }
@@ -287,7 +287,7 @@ final class BreakCard: NSView {
             let timedTitle = state.snoozeLength.map { StatusText.snoozeTitle(lasting: $0) }
             snooze.setAccessibilityLabel(title)
             snooze.setAccessibilityUserInputLabels([timedTitle, String(bradipo: "Snooze"), title].compactMap { $0 })
-            snooze.otherActions = { [unowned self] in otherSnoozes() }
+            snooze.otherActions = { [weak self] in self?.otherSnoozes() ?? [] }
             // VoiceOver has the lengths of the arrow's menu as actions of the snooze button, so it's only a tooltip.
             let arrow = NSView()
             arrow.toolTip = String(bradipo: "Snooze for another length")
@@ -343,11 +343,6 @@ final class BreakCard: NSView {
 
     private func snoozeDescription(_ length: TimeInterval) -> String {
         String(bradipo: "Snooze for \(BreakTimer.spoken(seconds: Int(length)))")
-    }
-
-    /// Whether a card of `size` has room for the phrase and the buttons at once, so that both always show.
-    func showsPhraseAndButtons(in size: CGSize) -> Bool {
-        BreakCardLayout(of: parts, in: size) != nil
     }
 }
 

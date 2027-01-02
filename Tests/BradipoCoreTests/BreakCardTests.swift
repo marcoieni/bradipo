@@ -108,6 +108,17 @@ func theButtonsStayOnTheCard(widened: CGFloat) {
     for frame in card.buttons.frames.values { #expect(card.bounds.contains(frame)) }
 }
 
+@MainActor @Test(arguments: [1, 3])
+func theButtonsTakeThePhrasesPlaceUnlessBothFit(widened: CGFloat) {
+    let card = card(countdown(phrase: longPhrase), widened: widened)
+    let hidden: CGFloat = widened == 1 ? 0 : 1
+    /// How much the phrase and the buttons show, which the card adds after the tide and the sloth.
+    func shown() -> [CGFloat] { card.subviews[2...3].map(\.alphaValue) }
+    #expect(shown() == [1, hidden])
+    card.pointer.moved(to: CGPoint(x: 100, y: 29), onScreen: .zero, over: card.buttons.frames)
+    #expect(shown() == [hidden, 1])
+}
+
 // MARK: - Colors
 
 /// A window on a display that isn't in color.
