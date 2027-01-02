@@ -1092,6 +1092,8 @@ final class TideView: NSView {
             move.toValue = 1
             move.duration = time
             move.beginTime = shade.convertTime(CACurrentMediaTime(), from: nil)
+            // A frame can still be drawn for a moment before that, and would show the banner drained.
+            move.fillMode = .backwards
             // About a frame for each pixel the edge moves, as often as the app used to draw it, so the edge still moves
             // about a pixel at a time, and a long break asks for fewer frames than a short one.
             let rate = Float(1 / interval)
