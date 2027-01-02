@@ -82,11 +82,14 @@ final class BreakOverlay: NSObject {
         }
     }
 
-    /// Draws the glow and the banners on screen as set by now: the accent color, the glow's intensity, and macOS's
-    /// contrast and motion.
+    /// Draws the glow and the banners on screen in the accent color, and with macOS's contrast and motion, set by now.
     @objc private func restyle() {
+        restyleGlows()
+        for panel in banners { (panel.contentView as? BannerView)?.card.restyle() }
+    }
+
+    private func restyleGlows() {
         for panel in glows { (panel.contentView as? GlowView)?.restyle() }
-        for panel in banners { (panel.contentView as? CardHostingView)?.rootView.restyle() }
     }
 
     func show(timer: BreakTimer) {
@@ -162,7 +165,7 @@ final class BreakOverlay: NSObject {
         // Another app can change the cursor without moving the pointer, so the banner that holds it checks it again.
         // The others don't need the tick: banners take the cursor as the pointer comes to one, as they appear or
         // move, and as the snooze menu or the menu bar menu closes.
-        CardHostingView.cursorOwner?.scheduleCursorUpdate()
+        BannerView.cursorOwner?.scheduleCursorUpdate()
     }
 
     /// Runs the preview on as the app's ticks run a break: its countdown and its tide move on, and it ends as it runs
@@ -276,7 +279,7 @@ final class BreakOverlay: NSObject {
             runPreview(countdown, on: timer)
         }
         updatePanels()
-        restyle()
+        restyleGlows()
         for panel in glows + banners { panel.sharingType = sharingType }
     }
 
@@ -286,7 +289,7 @@ final class BreakOverlay: NSObject {
         intensity.value = value
         defaults.set(value, forKey: DefaultsKey.borderGlowIntensity)
         if wasOff || value == 0 { updatePanels() }
-        for panel in glows { (panel.contentView as? GlowView)?.restyle() }
+        restyleGlows()
         // The slider tracks the mouse in a nested run loop. Flush the layer updates before the next drag event.
         CATransaction.flush()
     }
@@ -295,9 +298,9 @@ final class BreakOverlay: NSObject {
         BreakCardPlacement.resetAll(in: defaults)
         NotificationCenter.default.post(name: .bannerPlacementChanged, object: nil)
         for panel in banners {
-            if let card = panel.contentView as? CardHostingView, let placement = card.placement {
+            if let banner = panel.contentView as? BannerView, let placement = banner.placement {
                 panel.setFrame(placement.savedFrame, display: true)
-                card.scheduleCursorUpdate()
+                banner.scheduleCursorUpdate()
             }
         }
     }
@@ -363,7 +366,7 @@ final class BreakOverlay: NSObject {
             if let anchor, glows.contains(panel) {
                 panel.order(.below, relativeTo: anchor.intValue)
             } else {
-                (panel.contentView as? CardHostingView)?.appears()
+                (panel.contentView as? BannerView)?.appears()
                 panel.orderFrontRegardless()
             }
         }
@@ -410,14 +413,14 @@ final class BreakOverlay: NSObject {
 
     /// What the buttons of a banner of the break or the preview on screen do, as its card has them, for the tests,
     /// which press them as VoiceOver does without putting the banner on screen. Nil while neither is on screen.
-    var bannerActions: ((BannerAction) -> Void)? { countdown.map { makeCard(for: $0).rootView.act } }
+    var bannerActions: ((BannerAction) -> Void)? { countdown.map { makeView(for: $0).card.act } }
 
     /// What a click on each button of a banner of the break or the preview on screen does, as its card has it, for the
     /// tests, which click them without putting the banner on screen. Nil while neither is on screen.
     var bannerClick: ((BreakCardPointer.Button) -> Void)? {
         countdown.map { countdown in
-            let card = makeCard(for: countdown)
-            return { card.onClick?($0) }
+            let banner = makeView(for: countdown)
+            return { banner.onClick?($0) }
         }
     }
 
@@ -464,29 +467,29 @@ final class BreakOverlay: NSObject {
         }
     }
 
-    /// Does what a click on `card` asks, as VoiceOver's press of the same button would.
-    private func clicked(_ button: BreakCardPointer.Button, on card: CardHostingView) {
+    /// Does what a click on `banner` asks, as VoiceOver's press of the same button would.
+    private func clicked(_ button: BreakCardPointer.Button, on banner: BannerView) {
         switch button {
-        case .stop: card.rootView.act(.stop)
-        case .snooze: card.rootView.act(.snooze(for: nil))
+        case .stop: banner.card.act(.stop)
+        case .snooze: banner.card.act(.snooze(for: nil))
         case .removeMinute, .addMinute:
-            if let step = button.countdownStep { card.rootView.act(.moveCountdown(by: step)) }
-        case .restart: card.rootView.act(.restart)
+            if let step = button.countdownStep { banner.card.act(.moveCountdown(by: step)) }
+        case .restart: banner.card.act(.restart)
         // Return the click to macOS before entering menu tracking. While an alert or a file chooser waits for an
         // answer, the run loop runs only the modal panel mode. Queued in the default mode alone, the menu would open
         // by itself once the window is answered.
         case .snoozeFor:
-            perform(#selector(chooseSnoozeLength(on:)), with: card, afterDelay: 0, inModes: [.default, .modalPanel])
+            perform(#selector(chooseSnoozeLength(on:)), with: banner, afterDelay: 0, inModes: [.default, .modalPanel])
         }
     }
 
     /// Opens the menu of other lengths to snooze this break for, along the snooze button of the banner whose arrow was
     /// clicked. The snooze length set isn't among them: the snooze button uses that one, and Settings changes it.
-    @objc private func chooseSnoozeLength(on banner: NSView) {
+    @objc private func chooseSnoozeLength(on banner: BannerView) {
         // The break can have ended since the click, or the banner can have gone, as when a display is unplugged.
-        guard snoozeMenu == nil, let card = banner as? CardHostingView, card.window?.isVisible == true,
-              let button = card.snoozeButtonOnScreen, let placement = card.placement,
-              let menu = makeSnoozeMenu(from: card)
+        guard snoozeMenu == nil, banner.window?.isVisible == true,
+              let button = banner.snoozeButtonOnScreen, let placement = banner.placement,
+              let menu = makeSnoozeMenu(from: banner)
         else { return }
         let top = placement.menuTop(by: button, menuHeight: menu.size.height)
         snoozeMenu = menu
@@ -495,28 +498,28 @@ final class BreakOverlay: NSObject {
         snoozeMenu = nil
         // The menu takes the pointer's events while it's open, so the banners haven't seen where it went, or set the
         // cursor for it.
-        for panel in banners { (panel.contentView as? CardHostingView)?.pointerMoved() }
+        for panel in banners { (panel.contentView as? BannerView)?.pointerMoved() }
         refreshBannerCursor()
     }
 
-    /// The menu of the lengths other than the snooze length set, which `card`'s arrow opens. Each length goes to the
-    /// card, as its buttons do, so it snoozes only the break or the preview the card shows. Nil unless a break or a
-    /// preview that can be snoozed is on screen.
-    private func makeSnoozeMenu(from card: CardHostingView) -> NSMenu? {
+    /// The menu of the lengths other than the snooze length set, which `banner`'s arrow opens. Each length goes to
+    /// the banner's card, as its buttons do, so it snoozes only the break or the preview the card shows. Nil unless a
+    /// break or a preview that can be snoozed is on screen.
+    private func makeSnoozeMenu(from banner: BannerView) -> NSMenu? {
         guard let timer = countdown?.timer, timer.canSnooze else { return nil }
         let menu = NSMenu()
         menu.addSnoozeLengths(of: timer, action: #selector(snooze(for:)), target: self)
-        for item in menu.items { item.representedObject = card }
+        for item in menu.items { item.representedObject = banner }
         return menu
     }
 
     /// The menu of snooze lengths that the arrow of a banner of the break or the preview on screen opens, for the
     /// tests, which choose from it without putting the banner or the menu on screen. Nil unless a break or a preview
     /// that can be snoozed is on screen.
-    var snoozeLengthsMenu: NSMenu? { countdown.flatMap { makeSnoozeMenu(from: makeCard(for: $0)) } }
+    var snoozeLengthsMenu: NSMenu? { countdown.flatMap { makeSnoozeMenu(from: makeView(for: $0)) } }
 
     @objc private func snooze(for item: NSMenuItem) {
-        (item.representedObject as? CardHostingView)?.rootView.act(.snooze(for: TimeInterval(item.tag)))
+        (item.representedObject as? BannerView)?.card.act(.snooze(for: TimeInterval(item.tag)))
     }
 
     /// While an alert or a file chooser waits for an answer, AppKit greys out a menu item unless its target works then,
@@ -524,29 +527,29 @@ final class BreakOverlay: NSObject {
     @objc private var worksWhenModal: Bool { true }
 
     private func makeBanner(on screen: NSScreen, countdown: BreakCountdown) -> ReminderPanel {
-        let card = makeCard(for: countdown)
-        card.toolTip = String(bradipo: "Drag an edge or corner to resize. Drag the center to move.")
-        let size = card.rootView.parts.card
+        let banner = makeView(for: countdown)
+        banner.toolTip = String(bradipo: "Drag an edge or corner to resize. Drag the center to move.")
+        let size = banner.card.parts.card
         let placement = BreakCardPlacement(displayID: screen.bannerDisplayID, visibleFrame: screen.visibleFrame,
                                            cardSize: size, defaults: defaults)
-        card.placement = placement
-        return ReminderPanel(content: card, frame: placement.savedFrame, receivesClicks: true)
+        banner.placement = placement
+        return ReminderPanel(content: banner, frame: placement.savedFrame, receivesClicks: true)
     }
 
-    /// The card of a banner that shows `countdown`. What VoiceOver presses goes where a click does, to the break or to
+    /// The view of a banner that shows `countdown`. What VoiceOver presses goes where a click does, to the break or to
     /// the preview it shows.
-    private func makeCard(for countdown: BreakCountdown) -> CardHostingView {
-        let card = CardHostingView(rootView: BreakCard(countdown: countdown, act: actions(for: countdown)))
-        card.onClick = { [weak self, weak card] button in
-            if let card { self?.clicked(button, on: card) }
+    private func makeView(for countdown: BreakCountdown) -> BannerView {
+        let banner = BannerView(card: BreakCard(countdown: countdown, act: actions(for: countdown)))
+        banner.onClick = { [weak self, weak banner] button in
+            if let banner { self?.clicked(button, on: banner) }
         }
-        return card
+        return banner
     }
 
     /// Sets the cursor again for a pointer on a banner: once the banners have come up, as the foreground app can take
     /// the cursor back while they appear, and after a menu kept the pointer's events from them.
     func refreshBannerCursor() {
-        for panel in banners { (panel.contentView as? CardHostingView)?.scheduleCursorUpdate() }
+        for panel in banners { (panel.contentView as? BannerView)?.scheduleCursorUpdate() }
     }
 }
 
@@ -570,7 +573,7 @@ extension Notification.Name {
     static let bannerPlacementChanged = Notification.Name("bannerPlacementChanged")
 }
 
-private extension UserDefaults {
+extension UserDefaults {
     /// Named as its key, `DefaultsKey.accentColor`, to be observed.
     @objc dynamic var accentColor: Int { integer(forKey: DefaultsKey.accentColor) }
 }
@@ -588,9 +591,9 @@ final class ReminderPanel: NSPanel {
     override var canBecomeMain: Bool { false }
 
     override func orderOut(_ sender: Any?) {
-        let card = contentView as? CardHostingView
-        card?.endDrag()
-        card?.releaseCursor()
+        let banner = contentView as? BannerView
+        banner?.endDrag()
+        banner?.releaseCursor()
         super.orderOut(sender)
     }
 
@@ -622,7 +625,8 @@ final class ReminderPanel: NSPanel {
     }
 }
 
-private final class CardHostingView: NSView {
+/// What fills a banner's window: the card, and what the pointer does to it.
+private final class BannerView: NSView {
     private typealias ResizeHandle = BreakCardPlacement.ResizeHandle
     private struct Grab {
         let pointer: NSPoint
@@ -630,7 +634,7 @@ private final class CardHostingView: NSView {
         let handle: ResizeHandle?
     }
 
-    let rootView: BreakCard
+    let card: BreakCard
     var placement: BreakCardPlacement?
     var onClick: ((BreakCardPointer.Button) -> Void)?
     private var grab: Grab?
@@ -638,20 +642,20 @@ private final class CardHostingView: NSView {
     private var refreshPending = false
     /// The banner that set the cursor, until it finds the pointer gone from it, it goes away, or another banner takes
     /// it.
-    private(set) static weak var cursorOwner: CardHostingView?
+    private(set) static weak var cursorOwner: BannerView?
     private lazy var hoverArea = NSTrackingArea(
         rect: .zero, options: [.inVisibleRect, .activeAlways, .mouseEnteredAndExited, .mouseMoved],
         owner: self, userInfo: nil
     )
 
-    init(rootView: BreakCard) {
-        self.rootView = rootView
-        super.init(frame: rootView.frame)
+    init(card: BreakCard) {
+        self.card = card
+        super.init(frame: card.frame)
         wantsLayer = true
         // Give the window server a hit target even at the transparent-looking corners.
         layer?.backgroundColor = NSColor.black.withAlphaComponent(0.01).cgColor
-        rootView.autoresizingMask = [.width, .height]
-        addSubview(rootView)
+        card.autoresizingMask = [.width, .height]
+        addSubview(card)
         setAccessibilityElement(true)
         setAccessibilityRole(.group)
     }
@@ -660,6 +664,9 @@ private final class CardHostingView: NSView {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
+
+    /// Points are from the top-left corner, as the card measures them.
+    override var isFlipped: Bool { true }
 
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 
@@ -672,22 +679,15 @@ private final class CardHostingView: NSView {
     /// What VoiceOver finds at the pointer. AppKit would look for it with `hitTest`, and find this view.
     override func accessibilityHitTest(_ point: NSPoint) -> Any? {
         // AppKit asks on the main thread, without saying so in the method's declaration.
-        MainActor.assumeIsolated { rootView.element(onScreenAt: point) }
-    }
-
-    /// A point of this view as the card measures it, which is from its top-left corner.
-    private func cardPoint(_ point: NSPoint) -> CGPoint {
-        isFlipped ? point : CGPoint(x: point.x, y: bounds.height - point.y)
+        MainActor.assumeIsolated { card.element(onScreenAt: point) }
     }
 
     /// Where the snooze button is on screen, with its arrow, for the menu that opens along it.
     var snoozeButtonOnScreen: NSRect? {
-        let frames = rootView.buttons.frames
+        let frames = card.buttons.frames
         guard let window, let snooze = frames[.snooze] else { return nil }
         let drawn = frames[.snoozeFor].map(snooze.union) ?? snooze
-        let frame = isFlipped ? drawn : NSRect(x: drawn.minX, y: bounds.height - drawn.maxY,
-                                               width: drawn.width, height: drawn.height)
-        return window.convertToScreen(convert(frame, to: nil))
+        return window.convertToScreen(convert(drawn, to: nil))
     }
 
     /// Tells the card what the pointer did, and leaves the card alone if that changes nothing it draws: setting
@@ -695,9 +695,9 @@ private final class CardHostingView: NSView {
     @discardableResult
     private func updatePointer<Result>(_ change: (inout BreakCardPointer, [BreakCardPointer.Button: CGRect]) -> Result)
         -> Result {
-        var pointer = rootView.pointer
-        let result = change(&pointer, rootView.buttons.frames)
-        if pointer != rootView.pointer { rootView.pointer = pointer }
+        var pointer = card.pointer
+        let result = change(&pointer, card.buttons.frames)
+        if pointer != card.pointer { card.pointer = pointer }
         return result
     }
 
@@ -705,7 +705,7 @@ private final class CardHostingView: NSView {
         guard bounds.contains(point) else { return nil }
         let left = point.x - bounds.minX
         let right = bounds.maxX - point.x
-        let top = isFlipped ? point.y - bounds.minY : bounds.maxY - point.y
+        let top = point.y - bounds.minY
         let bottom = bounds.height - top
 
         // Leave a straight section of each edge available even on the smallest banner.
@@ -802,8 +802,8 @@ private final class CardHostingView: NSView {
             (grab.handle.map(resizeCursor) ?? .closedHand).set()
         } else if let handle = resizeHandle(at: local) {
             resizeCursor(for: handle).set()
-        } else if rootView.pointer.isOver,
-                  BreakCardPointer.button(at: cardPoint(local), in: rootView.buttons.frames) != nil {
+        } else if card.pointer.isOver,
+                  BreakCardPointer.button(at: local, in: card.buttons.frames) != nil {
             NSCursor.arrow.set()
         } else {
             NSCursor.openHand.set()
@@ -815,7 +815,7 @@ private final class CardHostingView: NSView {
     /// rest, and the card keeps showing its phrase then, until the pointer moves.
     func pointerMoved() {
         let location = NSEvent.mouseLocation
-        let point = pointOnBanner(location).map(cardPoint)
+        let point = pointOnBanner(location)
         updatePointer { state, frames in state.moved(to: point, onScreen: location, over: frames) }
     }
 
@@ -853,11 +853,10 @@ private final class CardHostingView: NSView {
         updatePointer { state, frames in
             // A press can come with no move before it, as from a touch screen or by remote control. Where the buttons
             // always show, it's meant for the one it's on, unless the pointer is still where the banner came up.
-            if rootView.showsPhraseAndButtons(in: bounds.size) {
-                state.moved(to: cardPoint(local), onScreen: window.convertPoint(toScreen: point), over: frames)
+            if card.showsPhraseAndButtons(in: bounds.size) {
+                state.moved(to: local, onScreen: window.convertPoint(toScreen: point), over: frames)
             }
-            state.pressBegan(at: cardPoint(local), onResizeHandle: handle != nil, repeatsClick: event.clickCount > 1,
-                             over: frames)
+            state.pressBegan(at: local, onResizeHandle: handle != nil, repeatsClick: event.clickCount > 1, over: frames)
         }
     }
 
@@ -903,7 +902,7 @@ private final class CardHostingView: NSView {
     func endDrag(at point: NSPoint? = nil) -> BreakCardPointer.Button? {
         guard grab != nil else { return nil }
         grab = nil
-        let place = point.flatMap { bounds.contains($0) ? cardPoint($0) : nil }
+        let place = point.flatMap { bounds.contains($0) ? $0 : nil }
         let clicked = updatePointer { state, frames in state.pressEnded(at: place, over: frames) }
         guard isDragging else { return clicked }
         isDragging = false

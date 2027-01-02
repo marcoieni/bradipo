@@ -51,7 +51,7 @@ final class BreakCard: NSView {
     private let tide = TideView()
     private lazy var slothPart = CardPart { [unowned self] in drawSloth() }
     private lazy var phrasePart = CardPart { [unowned self] in
-        phrase.draw(in: phraseFrame, color: Color.cream.fixed, rightToLeft: isRightToLeft)
+        phrase.draw(in: phraseFrame, color: Color.cream.fixed)
     }
     private lazy var buttonsPart = CardPart { [unowned self] in
         buttons.draw(pointer: pointer, accent: accent, rightToLeft: isRightToLeft)
@@ -68,7 +68,7 @@ final class BreakCard: NSView {
         self.countdown = countdown
         self.act = act
         phrase = BannerText(countdown.phrase, font: .rounded(16))
-        buttons = BannerButtonRow(countdown.buttons, scale: 1)
+        buttons = BannerButtonRow(countdown.buttons)
         let line = phrase.size()
         let shown = phrase.size(within: Self.phraseLimit, lines: 2).width
         let whole = shown < line.width ? max(shown, TwoLineWidth.narrowest(for: phrase)) : line.width
@@ -87,7 +87,8 @@ final class BreakCard: NSView {
         tide.layer?.backgroundColor = accent.background.fixed.cgColor
         for part in [tide, slothPart, phrasePart, buttonsPart, timePart] { addSubview(part) }
         addControls()
-        // The buttons are followed apart from the time, so that a tick only draws them again when one changes.
+        // The buttons are followed apart from the time, so that a tick only draws them again when one changes. That's −
+        // or +, as the overlay makes the banner again for another snooze length.
         follow { $0.showButtons() }
         follow { $0.showTime() }
     }
@@ -117,36 +118,29 @@ final class BreakCard: NSView {
     func restyle() {
         accent = .saved
         tide.layer?.backgroundColor = accent.background.fixed.cgColor
-        showButtons()
-        showTime()
+        buttonsPart.needsDisplay = true
+        timePart.needsDisplay = true
+        showTide()
     }
 
     private func showButtons() {
-        let state = countdown.buttons
-        buttons.state = state
-        // Another snooze length, as Settings can set during the break, renames Snooze, which changes its width.
-        needsLayout = true
+        buttons.state = countdown.buttons
+        buttonsPart.needsDisplay = true
         for (button, control) in controls where button.countdownStep != nil {
-            control.setAccessibilityEnabled(state.minuteButtonEnabled(button))
+            control.setAccessibilityEnabled(buttons.state.minuteButtonEnabled(button))
         }
-        guard let snooze = controls[.snooze] else { return }
-        let title = state.snoozeLength.map(snoozeDescription) ?? String(bradipo: "Snooze until working hours")
-        let timedTitle = state.snoozeLength.map { StatusText.snoozeTitle(lasting: $0) }
-        snooze.setAccessibilityLabel(title)
-        snooze.setAccessibilityUserInputLabels([timedTitle, String(bradipo: "Snooze"), title].compactMap { $0 })
-        snooze.setAccessibilityCustomActions(state.otherSnoozeLengths.map { length in
-            NSAccessibilityCustomAction(name: snoozeDescription(length)) { [weak self] in
-                self?.act(.snooze(for: length))
-                return true
-            }
-        })
     }
 
     private func showTime() {
-        if countdown.timer.formattedBreakTime != time.string {
-            placeTime(countdown.timer.formattedBreakTime, font: time.font)
+        let string = countdown.timer.formattedBreakTime
+        if string != time.string {
+            placeTime(string, font: time.font)
             NSAccessibility.post(element: spokenTime, notification: .valueChanged)
         }
+        showTide()
+    }
+
+    private func showTide() {
         tide.show(timer: countdown.timer, moving: !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion,
                   scale: window?.backingScaleFactor ?? 1, tint: accent.tide.fixed.cgColor)
     }
@@ -163,7 +157,7 @@ final class BreakCard: NSView {
     override func viewDidChangeBackingProperties() {
         super.viewDidChangeBackingProperties()
         needsLayout = true
-        showTime()
+        showTide()
     }
 
     /// Draws text and symbols at their displayed size so they stay sharp as the banner grows.
@@ -274,7 +268,7 @@ final class BreakCard: NSView {
     private func drawTime() {
         accent.divider.opacity(0.40).fixed.setFill()
         divider.aligned(to: pixel).fill(using: .sourceOver)
-        time.draw(in: spokenTime.frame, color: accent.countdown.fixed, rightToLeft: isRightToLeft)
+        time.draw(in: spokenTime.frame, color: accent.countdown.fixed)
     }
 
     /// Adds what VoiceOver reads and presses, and the tooltips of the buttons that show no words. They're clear views
@@ -288,8 +282,12 @@ final class BreakCard: NSView {
             return control
         }
         if state.canStopBreak {
-            // `showButtons` names it, as the snooze length can change.
-            _ = add(.snooze, .snooze(for: nil))
+            let snooze = add(.snooze, .snooze(for: nil))
+            let title = state.snoozeLength.map(snoozeDescription) ?? String(bradipo: "Snooze until working hours")
+            let timedTitle = state.snoozeLength.map { StatusText.snoozeTitle(lasting: $0) }
+            snooze.setAccessibilityLabel(title)
+            snooze.setAccessibilityUserInputLabels([timedTitle, String(bradipo: "Snooze"), title].compactMap { $0 })
+            snooze.otherActions = { [unowned self] in otherSnoozes() }
             // VoiceOver has the lengths of the arrow's menu as actions of the snooze button, so it's only a tooltip.
             let arrow = NSView()
             arrow.toolTip = String(bradipo: "Snooze for another length")
@@ -302,6 +300,7 @@ final class BreakCard: NSView {
         } else {
             let note = NSView()
             note.setAccessibilityElement(true)
+            note.setAccessibilityEnabled(true)
             note.setAccessibilityRole(.staticText)
             note.setAccessibilityValue(StatusText.strictBreakNote())
             strictNote = note
@@ -319,6 +318,7 @@ final class BreakCard: NSView {
         }
         addSubview(spokenTime)
         setAccessibilityElement(true)
+        setAccessibilityEnabled(true)
         setAccessibilityRole(.group)
         setAccessibilityLabel(state.breakKind.title())
         // VoiceOver reads what the break is about, and how long it has left, before the buttons, which are ahead of it.
@@ -329,6 +329,16 @@ final class BreakCard: NSView {
     /// The button or the text that VoiceOver finds at a point on screen, or else the card.
     func element(onScreenAt point: NSPoint) -> NSView {
         subviews.first { $0.isAccessibilityElement() && $0.accessibilityFrame().contains(point) } ?? self
+    }
+
+    /// The lengths of the snooze arrow's menu, which snooze the break from VoiceOver's list of actions.
+    private func otherSnoozes() -> [NSAccessibilityCustomAction] {
+        countdown.buttons.otherSnoozeLengths.map { length in
+            NSAccessibilityCustomAction(name: snoozeDescription(length)) { [weak self] in
+                self?.act(.snooze(for: length))
+                return true
+            }
+        }
     }
 
     private func snoozeDescription(_ length: TimeInterval) -> String {
@@ -370,7 +380,11 @@ private final class CardPart: NSView {
     override var wantsUpdateLayer: Bool { true }
 
     override func updateLayer() {
-        guard let window, let space = window.colorSpace?.cgColorSpace else { return }
+        guard let window else { return }
+        // A display can be grayscale, whose color space a bitmap of this format can't have.
+        let displaySpace = window.colorSpace?.cgColorSpace
+        guard let space = displaySpace?.model == .rgb ? displaySpace : CGColorSpace(name: CGColorSpace.sRGB)
+        else { return }
         let scale = window.backingScaleFactor
         let size = convertToBacking(bounds).size
         let format = CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
@@ -393,6 +407,9 @@ private final class CardPart: NSView {
 /// has none.
 private final class CardControl: NSView {
     private let action: () -> Void
+    /// What else the button offers VoiceOver. It's made as VoiceOver asks, since another work interval can change the
+    /// snooze lengths to choose from.
+    var otherActions: () -> [NSAccessibilityCustomAction] = { [] }
 
     init(action: @escaping () -> Void) {
         self.action = action
@@ -414,6 +431,8 @@ private final class CardControl: NSView {
         action()
         return true
     }
+
+    override func accessibilityCustomActions() -> [NSAccessibilityCustomAction]? { otherActions() }
 }
 
 /// The time left as VoiceOver reads it. It's only put in words when VoiceOver asks.
@@ -424,6 +443,7 @@ private final class SpokenTime: NSView {
         self.countdown = countdown
         super.init(frame: .zero)
         setAccessibilityElement(true)
+        setAccessibilityEnabled(true)
         setAccessibilityRole(.staticText)
     }
 
@@ -441,33 +461,51 @@ private final class SpokenTime: NSView {
 
 /// The banner's buttons at one size, in a row: Snooze, its arrow and Stop, or the note of a strict break in their
 /// place, then −, + and restart.
+@MainActor
 struct BannerButtonRow {
+    private struct Symbol {
+        let image: NSImage
+        /// The room that it takes, which can be less than the image has.
+        let width: CGFloat
+
+        init?(_ name: String, size: CGFloat, pixel: CGFloat) {
+            func symbol(at size: CGFloat) -> NSImage? {
+                NSImage(systemSymbolName: name, accessibilityDescription: nil)?
+                    .withSymbolConfiguration(.init(pointSize: size, weight: .bold))
+            }
+            guard let image = symbol(at: size) else { return nil }
+            self.image = image
+            let width = image.alignmentRect.width
+            // AppKit measures for the display that the app was launched on, which is to half a point for a Retina one.
+            // Where that's no whole pixel, it takes the true width, as measured at many times the size, rounded.
+            if pixel == 1, width != width.rounded(), let large = symbol(at: size * 64) {
+                self.width = (large.alignmentRect.width / 64).rounded()
+            } else {
+                self.width = width
+            }
+        }
+    }
+
     /// A button, or the note: what it shows, and the space around that.
+    @MainActor
     private struct Label {
         var button: BreakCardPointer.Button?
-        var symbol: NSImage?
+        var symbol: Symbol?
         var text: BannerText?
         let leading: CGFloat
         var spacing: CGFloat = 0
         let trailing: CGFloat
-        /// How wide the text can be, once the label was shrunk.
-        private(set) var textRoom: CGFloat?
         var frame = CGRect.zero
 
         var width: CGFloat {
-            leading + (symbol?.alignmentRect.width ?? 0) + spacing + textSize.width + trailing
+            leading + (symbol?.width ?? 0) + spacing + (text?.size().width ?? 0) + trailing
         }
 
-        private var textSize: CGSize {
-            text?.size(within: textRoom ?? 0, lines: textRoom == nil ? nil : 1) ?? .zero
-        }
-
-        /// Makes the text smaller for the label to be no wider than `width`, and cuts it off if that's not enough.
+        /// Makes the text smaller for the label to be no wider than `width`.
         mutating func shrink(to width: CGFloat) {
-            // Measuring text takes a width of 0 for no limit.
-            let room = max(width - (self.width - textSize.width), 1)
-            text?.shrink(to: room)
-            textRoom = room
+            guard var text else { return }
+            text.shrink(to: width - (self.width - text.size().width))
+            self.text = text
         }
 
         func draw(color: NSColor, pixel: CGFloat, rightToLeft: Bool) {
@@ -478,14 +516,17 @@ struct BannerButtonRow {
                        y: frame.midY - size.height / 2, width: size.width, height: size.height)
             }
             if let symbol {
-                let width = symbol.alignmentRect.width
+                let image = symbol.image
                 let solid = NSImage.SymbolConfiguration(paletteColors: [color.withAlphaComponent(1)])
-                symbol.withSymbolConfiguration(symbol.symbolConfiguration.applying(solid))?
-                    .draw(in: place(symbol.size, width: width).aligned(to: pixel), from: .zero, operation: .sourceOver,
-                          fraction: color.alphaComponent, respectFlipped: true, hints: nil)
-                start += width + spacing
+                image.withSymbolConfiguration(image.symbolConfiguration.applying(solid))?
+                    .draw(in: place(image.size, width: symbol.width).aligned(to: pixel), from: .zero,
+                          operation: .sourceOver, fraction: color.alphaComponent, respectFlipped: true, hints: nil)
+                start += symbol.width + spacing
             }
-            text?.draw(in: place(textSize, width: textSize.width), color: color, rightToLeft: rightToLeft)
+            if let text {
+                let size = text.size()
+                text.draw(in: place(size, width: size.width), color: color)
+            }
         }
     }
 
@@ -501,15 +542,14 @@ struct BannerButtonRow {
     /// Where the note of a strict break is.
     private(set) var noteFrame: CGRect?
 
-    init(_ state: BannerButtons, scale: CGFloat, pixel: CGFloat = 1) {
+    /// - Parameter pixel: How many points a pixel takes where the row is drawn. It's a whole one for a banner's natural
+    ///   size, which is then the same on every display.
+    init(_ state: BannerButtons, scale: CGFloat = 1, pixel: CGFloat = 1) {
         self.state = state
         self.scale = scale
         self.pixel = pixel
         func text(_ string: String) -> BannerText { BannerText(string, font: .rounded(13 * scale), pixel: pixel) }
-        func symbol(_ name: String, _ size: CGFloat) -> NSImage? {
-            NSImage(systemSymbolName: name, accessibilityDescription: nil)?
-                .withSymbolConfiguration(.init(pointSize: size * scale, weight: .bold))
-        }
+        func symbol(_ name: String, _ size: CGFloat) -> Symbol? { Symbol(name, size: size * scale, pixel: pixel) }
         func sign(_ button: BreakCardPointer.Button, _ name: String) -> Label {
             Label(button: button, symbol: symbol(name, 11), leading: 11 * scale, trailing: 11 * scale)
         }
@@ -622,6 +662,7 @@ struct BannerButtonRow {
 }
 
 /// A text of the banner's, as AppKit's string drawing measures and draws it.
+@MainActor
 struct BannerText {
     let string: String
     private(set) var font: NSFont
@@ -652,12 +693,12 @@ struct BannerText {
     }
 
     /// Draws the text from the top of `frame`, on the lines there's room for. One that needs more ends in an ellipsis.
-    func draw(in frame: CGRect, color: NSColor, rightToLeft: Bool = false) {
+    func draw(in frame: CGRect, color: NSColor) {
         // The edge that the text starts from goes on a whole pixel, and the width stays what the text was measured in.
         let aligned = frame.aligned(to: pixel)
-        let room = CGRect(x: rightToLeft ? aligned.maxX - frame.width : aligned.minX, y: aligned.minY,
+        let room = CGRect(x: isRightToLeft ? aligned.maxX - frame.width : aligned.minX, y: aligned.minY,
                           width: frame.width, height: frame.height + spare)
-        attributed(color: color, rightToLeft: rightToLeft).draw(with: room, options: Self.options)
+        attributed(color: color).draw(with: room, options: Self.options)
     }
 
     /// Less than a line, offered on top of the lines there's room for. Text drops a line that it's offered a fraction
@@ -666,9 +707,12 @@ struct BannerText {
 
     private static let options: NSString.DrawingOptions = [.usesLineFragmentOrigin, .truncatesLastVisibleLine]
 
-    private func attributed(color: NSColor = .black, rightToLeft: Bool = false) -> NSAttributedString {
+    private var isRightToLeft: Bool { NSApplication.shared.userInterfaceLayoutDirection == .rightToLeft }
+
+    private func attributed(color: NSColor = .black) -> NSAttributedString {
         let style = NSMutableParagraphStyle()
-        style.alignment = rightToLeft ? .right : .left
+        // It's measured this way too, as a line that starts from the right also takes the space that it breaks at.
+        style.alignment = isRightToLeft ? .right : .left
         // As the rest of the app's text, which doesn't leave a short word alone on its last line, and keeps the space
         // between its letters where it's cut off.
         style.lineBreakStrategy = .standard

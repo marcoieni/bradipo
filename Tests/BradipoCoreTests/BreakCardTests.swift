@@ -60,7 +60,7 @@ private let longPhrase = "Look out of the window at something far away, and let 
 func theButtonsSpreadOverTheirRow(isStrict: Bool) throws {
     let buttons = countdown(isStrict: isStrict).buttons
     let row = CGRect(x: 20, y: 12, width: 400, height: 34)
-    var leftToRight = BannerButtonRow(buttons, scale: 1)
+    var leftToRight = BannerButtonRow(buttons)
     leftToRight.place(in: row, rightToLeft: false)
     let order: [BreakCardPointer.Button] = (isStrict ? [] : [.snooze, .snoozeFor, .stop])
         + [.removeMinute, .addMinute, .restart]
@@ -69,7 +69,7 @@ func theButtonsSpreadOverTheirRow(isStrict: Bool) throws {
     #expect(first.minX == row.minX)
     #expect(try #require(leftToRight.frames[.restart]).maxX == row.maxX)
 
-    var rightToLeft = BannerButtonRow(buttons, scale: 1)
+    var rightToLeft = BannerButtonRow(buttons)
     rightToLeft.place(in: row, rightToLeft: true)
     for (button, frame) in leftToRight.frames {
         let mirrored = try #require(rightToLeft.frames[button])
@@ -79,18 +79,24 @@ func theButtonsSpreadOverTheirRow(isStrict: Bool) throws {
 }
 
 @MainActor @Test func theButtonsFitTheirNaturalWidthAndANarrowerOne() throws {
-    var natural = BannerButtonRow(countdown().buttons, scale: 1)
+    var natural = BannerButtonRow(countdown().buttons)
     let width = natural.width
     natural.place(in: CGRect(x: 0, y: 0, width: width, height: 34), rightToLeft: false)
     #expect(natural.width == width)
 
     // The texts shrink for the rest to keep its size, and no button goes over the next.
-    var narrow = BannerButtonRow(countdown().buttons, scale: 1)
+    var narrow = BannerButtonRow(countdown().buttons)
     narrow.place(in: CGRect(x: 0, y: 0, width: width - 15, height: 34), rightToLeft: false)
     #expect(narrow.width <= width - 15)
     #expect(narrow.frames[.restart]?.width == natural.frames[.restart]?.width)
     let frames = narrow.frames.values.sorted { $0.minX < $1.minX }
     for (button, next) in zip(frames, frames.dropFirst()) { #expect(button.maxX < next.minX) }
+}
+
+/// A Retina display measures symbols in half points, but a banner has the same natural size on every display.
+@MainActor @Test func theButtonsNaturalWidthIsInWholePoints() {
+    let width = BannerButtonRow(countdown().buttons).width
+    #expect(width == width.rounded())
 }
 
 /// The banner's view finds the button at the pointer where the card draws it, which is in the phrase's place, or beside
@@ -102,6 +108,32 @@ func theButtonsStayOnTheCard(widened: CGFloat) {
     for frame in card.buttons.frames.values { #expect(card.bounds.contains(frame)) }
 }
 
+// MARK: - Colors
+
+/// A window on a display that isn't in color.
+private final class GrayWindow: NSWindow {
+    override var colorSpace: NSColorSpace? {
+        get { .genericGamma22Gray }
+        set {}
+    }
+}
+
+@MainActor @Test func aGrayscaleDisplayShowsTheCardToo() {
+    let card = card(countdown())
+    let window = GrayWindow(contentRect: card.bounds, styleMask: .borderless, backing: .buffered, defer: false)
+    window.contentView = card
+    // A window that isn't on screen gives its views their layers, but doesn't ask them to draw.
+    window.displayIfNeeded()
+    card.subviews.forEach { $0.updateLayer() }
+    // The sloth, the phrase, the buttons and the time.
+    #expect(card.subviews.filter { $0.layer?.contents != nil }.count == 4)
+}
+
+/// The overlay observes the key by the name of a property, as KVO needs.
+@Test func theObservedAccentColorIsTheSavedOne() {
+    #expect(#keyPath(UserDefaults.accentColor) == DefaultsKey.accentColor)
+}
+
 // MARK: - VoiceOver
 
 @MainActor @Test func voiceOverReadsTheTimeBeforeTheButtons() throws {
@@ -111,6 +143,19 @@ func theButtonsStayOnTheCard(widened: CGFloat) {
     #expect(elements.first?.accessibilityValue() as? String == "Rest, 2 minutes remaining")
     #expect(elements.dropFirst().map { $0.accessibilityLabel() }
         == ["Snooze for 2 minutes", "End short break", "Remove a minute", "Add a minute", "Restart Timer"])
+    #expect(([card] + elements).allSatisfy { $0.isAccessibilityEnabled() })
+}
+
+/// Another work interval changes the lengths to choose from, on a banner that stays as it is for the rest.
+@MainActor @Test func voiceOverOffersTheOtherSnoozeLengths() throws {
+    let countdown = countdown()
+    let card = card(countdown)
+    let snooze = try #require(card.accessibilityChildrenInNavigationOrder()?.dropFirst().first as? NSView)
+    #expect(snooze.accessibilityCustomActions()?.map(\.name) == ["Snooze for 20 seconds", "Snooze for 1 minute",
+                                                                 "Snooze for 5 minutes", "Snooze for 10 minutes"])
+    countdown.timer.configure(workDuration: 5 * 60, breakDuration: 120, at: 0)
+    #expect(snooze.accessibilityCustomActions()?.map(\.name) == ["Snooze for 20 seconds", "Snooze for 1 minute",
+                                                                 "Snooze for 5 minutes"])
 }
 
 @MainActor @Test func aStrictBreakHasANoteForVoiceOver() throws {
@@ -118,6 +163,27 @@ func theButtonsStayOnTheCard(widened: CGFloat) {
     let elements = try #require(card.accessibilityChildrenInNavigationOrder() as? [NSView])
     #expect(elements.compactMap { $0.accessibilityValue() as? String }.contains(StatusText.strictBreakNote()))
     #expect(elements.compactMap { $0.accessibilityLabel() } == ["Remove a minute", "Add a minute", "Restart Timer"])
+    // − waits for a minute that was added.
+    #expect(elements.filter { !$0.isAccessibilityEnabled() }.map { $0.accessibilityLabel() } == ["Remove a minute"])
+}
+
+@MainActor @Test func voiceOverFindsWhatTheCardDrawsAtAPoint() throws {
+    let card = card(countdown())
+    let window = NSWindow(contentRect: card.bounds, styleMask: .borderless, backing: .buffered, defer: true)
+    window.contentView = card
+    func element(at point: CGPoint) -> NSView {
+        card.element(onScreenAt: window.convertPoint(toScreen: card.convert(point, to: nil)))
+    }
+    for (button, label) in [(BreakCardPointer.Button.snooze, "Snooze for 2 minutes"),
+                            // The arrow's lengths are actions of Snooze.
+                            (.snoozeFor, "Snooze for 2 minutes"), (.stop, "End short break"),
+                            (.addMinute, "Add a minute")] {
+        let frame = try #require(card.buttons.frames[button])
+        #expect(element(at: CGPoint(x: frame.midX, y: frame.midY)).accessibilityLabel() == label)
+    }
+    let time = try #require(card.accessibilityChildrenInNavigationOrder()?.first as? NSView)
+    #expect(element(at: CGPoint(x: time.frame.midX, y: time.frame.midY)) === time)
+    #expect(element(at: CGPoint(x: 29, y: 29)) === card)
 }
 
 // MARK: - Changes of the countdown
@@ -142,37 +208,6 @@ func theButtonsStayOnTheCard(widened: CGFloat) {
     #expect(removeMinute.isAccessibilityEnabled())
     #expect(removeMinute.accessibilityPerformPress())
     #expect(steps == [-60])
-}
-
-/// Settings can set another snooze length during a break.
-@MainActor @Test func anotherSnoozeLengthRenamesSnooze() async throws {
-    // The phrase leaves the buttons more room than they need.
-    let countdown = countdown(phrase: longPhrase)
-    let card = card(countdown)
-    let elements = try #require(card.accessibilityChildrenInNavigationOrder() as? [NSView])
-    let snooze = try #require(elements.first { $0.accessibilityLabel() == "Snooze for 2 minutes" })
-    let shorter = try #require(card.buttons.frames[.snooze]).width
-
-    countdown.timer.configure(workDuration: 20 * 60, breakDuration: 120, snoozeDuration: 15 * 60, at: 0)
-    await cardFollowsChanges()
-    card.layoutSubtreeIfNeeded()
-    #expect(snooze.accessibilityLabel() == "Snooze for 15 minutes")
-    #expect(snooze.accessibilityUserInputLabels() == ["Snooze 15 min", "Snooze", "Snooze for 15 minutes"])
-    #expect(try #require(card.buttons.frames[.snooze]).width > shorter)
-}
-
-/// A banner that came up outside working hours has no room for the snooze length and the arrow that come with them.
-@MainActor @Test func snoozeIsCutOffRatherThanOverStop() throws {
-    var timer = BreakTimer(workDuration: 20 * 60, breakDuration: 120, now: 0)
-    timer.startBreak(.short, at: 0, activity: .active, withinWorkingHours: false)
-    let width = BannerButtonRow(BannerButtons(timer), scale: 1).width
-    timer.tick(at: 1, activity: .active, withinWorkingHours: true)
-    var row = BannerButtonRow(BannerButtons(timer), scale: 1)
-    #expect(row.width > width + 30)
-    row.place(in: CGRect(x: 0, y: 0, width: width, height: 34), rightToLeft: false)
-    let arrow = try #require(row.frames[.snoozeFor]), stop = try #require(row.frames[.stop])
-    #expect(arrow.maxX < stop.minX)
-    #expect(try stop.maxX < #require(row.frames[.removeMinute]).minX)
 }
 
 @MainActor @Test func aTimeWithAnotherDigitMovesNothingElse() async throws {
