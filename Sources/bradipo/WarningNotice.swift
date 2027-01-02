@@ -131,7 +131,8 @@ private struct WarningPill: View {
 }
 
 /// The notice is left out for VoiceOver, whose pointer goes through it as clicks do: VoiceOver reads the time left as
-/// the notice comes up, and from the menu bar at any moment. A hosting view needs this for that, as the glow's does.
+/// the notice comes up, and from the menu bar at any moment. A hosting view ignores `setAccessibilityElement(false)`,
+/// so this overrides `isAccessibilityElement()` instead.
 private final class WarningHostingView: NSHostingView<WarningPill> {
     override func isAccessibilityElement() -> Bool { false }
 }
