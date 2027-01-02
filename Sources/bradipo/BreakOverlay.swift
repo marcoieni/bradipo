@@ -46,6 +46,7 @@ final class BreakOverlay: NSObject {
     private let onRestart: () -> Void
     /// The menu of snooze lengths while it's open, so that it closes with the banner it opened from.
     private var snoozeMenu: NSMenu?
+    private var accentObservation: NSKeyValueObservation?
 
     init(defaults: UserDefaults = .standard, onEndBreak: @escaping () -> Void,
          onSnoozeBreak: @escaping (TimeInterval?) -> Void, onMoveCountdown: @escaping (TimeInterval) -> Void,
@@ -69,6 +70,23 @@ final class BreakOverlay: NSObject {
             name: NSWorkspace.willSleepNotification,
             object: nil
         )
+        NSWorkspace.shared.notificationCenter.addObserver(
+            self,
+            selector: #selector(restyle),
+            name: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification,
+            object: nil
+        )
+        accentObservation = UserDefaults.standard.observe(\.accentColor) { [weak self] _, _ in
+            // KVO reports a change on the thread that made it, which needn't be the main one.
+            Task { @MainActor in self?.restyle() }
+        }
+    }
+
+    /// Draws the glow and the banners on screen as set by now: the accent color, the glow's intensity, and macOS's
+    /// contrast and motion.
+    @objc private func restyle() {
+        for panel in glows { (panel.contentView as? GlowView)?.restyle() }
+        for panel in banners { (panel.contentView as? CardHostingView)?.rootView.restyle() }
     }
 
     func show(timer: BreakTimer) {
@@ -258,6 +276,7 @@ final class BreakOverlay: NSObject {
             runPreview(countdown, on: timer)
         }
         updatePanels()
+        restyle()
         for panel in glows + banners { panel.sharingType = sharingType }
     }
 
@@ -267,12 +286,8 @@ final class BreakOverlay: NSObject {
         intensity.value = value
         defaults.set(value, forKey: DefaultsKey.borderGlowIntensity)
         if wasOff || value == 0 { updatePanels() }
-        // The slider tracks the mouse in a nested run loop. Flush the other
-        // windows' SwiftUI layout and layer updates before the next drag event.
-        for panel in glows {
-            panel.contentView?.layoutSubtreeIfNeeded()
-            panel.displayIfNeeded()
-        }
+        for panel in glows { (panel.contentView as? GlowView)?.restyle() }
+        // The slider tracks the mouse in a nested run loop. Flush the layer updates before the next drag event.
         CATransaction.flush()
     }
 
@@ -318,8 +333,7 @@ final class BreakOverlay: NSObject {
             dismiss(&glows)
         } else if glows.isEmpty {
             glows = NSScreen.screens.map { screen in
-                ReminderPanel(content: GlowHostingView(rootView: ScreenGlow(intensity: intensity)),
-                              frame: screen.frame, receivesClicks: false)
+                ReminderPanel(content: GlowView(intensity: intensity), frame: screen.frame, receivesClicks: false)
             }
             added += glows
         }
@@ -511,24 +525,18 @@ final class BreakOverlay: NSObject {
 
     private func makeBanner(on screen: NSScreen, countdown: BreakCountdown) -> ReminderPanel {
         let card = makeCard(for: countdown)
-        // AppKit's tooltip rather than SwiftUI's help on the card. SwiftUI makes the help of a group its role, so
-        // VoiceOver would call the banner "drag an edge or corner…" instead of a group. SwiftUI also gave the card's
-        // help, not a button's own, at the snooze arrow and at the buttons that take and add a minute or restart.
         card.toolTip = String(bradipo: "Drag an edge or corner to resize. Drag the center to move.")
-        let size = card.fittingSize
+        let size = card.rootView.parts.card
         let placement = BreakCardPlacement(displayID: screen.bannerDisplayID, visibleFrame: screen.visibleFrame,
                                            cardSize: size, defaults: defaults)
         card.placement = placement
-        card.sizingOptions = []
-        card.rootView.parts = card.rootView.measure(card: size)
         return ReminderPanel(content: card, frame: placement.savedFrame, receivesClicks: true)
     }
 
     /// The card of a banner that shows `countdown`. What VoiceOver presses goes where a click does, to the break or to
     /// the preview it shows.
     private func makeCard(for countdown: BreakCountdown) -> CardHostingView {
-        let card = CardHostingView(rootView: BreakCard(countdown: countdown, pointer: CardPointer(),
-                                                       act: actions(for: countdown)))
+        let card = CardHostingView(rootView: BreakCard(countdown: countdown, act: actions(for: countdown)))
         card.onClick = { [weak self, weak card] button in
             if let card { self?.clicked(button, on: card) }
         }
@@ -560,6 +568,11 @@ final class BreakScreen {
 extension Notification.Name {
     /// Posted after a banner's saved size or position changes: when a drag ends or is cut short, and after a reset.
     static let bannerPlacementChanged = Notification.Name("bannerPlacementChanged")
+}
+
+private extension UserDefaults {
+    /// Named as its key, `DefaultsKey.accentColor`, to be observed.
+    @objc dynamic var accentColor: Int { integer(forKey: DefaultsKey.accentColor) }
 }
 
 private extension NSScreen {
@@ -609,7 +622,7 @@ final class ReminderPanel: NSPanel {
     }
 }
 
-private final class CardHostingView: NSHostingView<BreakCard> {
+private final class CardHostingView: NSView {
     private typealias ResizeHandle = BreakCardPlacement.ResizeHandle
     private struct Grab {
         let pointer: NSPoint
@@ -617,6 +630,7 @@ private final class CardHostingView: NSHostingView<BreakCard> {
         let handle: ResizeHandle?
     }
 
+    let rootView: BreakCard
     var placement: BreakCardPlacement?
     var onClick: ((BreakCardPointer.Button) -> Void)?
     private var grab: Grab?
@@ -630,6 +644,23 @@ private final class CardHostingView: NSHostingView<BreakCard> {
         owner: self, userInfo: nil
     )
 
+    init(rootView: BreakCard) {
+        self.rootView = rootView
+        super.init(frame: rootView.frame)
+        wantsLayer = true
+        // Give the window server a hit target even at the transparent-looking corners.
+        layer?.backgroundColor = NSColor.black.withAlphaComponent(0.01).cgColor
+        rootView.autoresizingMask = [.width, .height]
+        addSubview(rootView)
+        setAccessibilityElement(true)
+        setAccessibilityRole(.group)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 
     // Route every click on the banner, buttons, label and resize border alike, to this view. A press on a button can
@@ -638,14 +669,20 @@ private final class CardHostingView: NSHostingView<BreakCard> {
         bounds.contains(convert(point, from: superview)) ? self : nil
     }
 
-    /// A point of this view as the card measures it, which is from its top-left corner, as SwiftUI does.
+    /// What VoiceOver finds at the pointer. AppKit would look for it with `hitTest`, and find this view.
+    override func accessibilityHitTest(_ point: NSPoint) -> Any? {
+        // AppKit asks on the main thread, without saying so in the method's declaration.
+        MainActor.assumeIsolated { rootView.element(onScreenAt: point) }
+    }
+
+    /// A point of this view as the card measures it, which is from its top-left corner.
     private func cardPoint(_ point: NSPoint) -> CGPoint {
         isFlipped ? point : CGPoint(x: point.x, y: bounds.height - point.y)
     }
 
     /// Where the snooze button is on screen, with its arrow, for the menu that opens along it.
     var snoozeButtonOnScreen: NSRect? {
-        let frames = rootView.pointer.frames
+        let frames = rootView.buttons.frames
         guard let window, let snooze = frames[.snooze] else { return nil }
         let drawn = frames[.snoozeFor].map(snooze.union) ?? snooze
         let frame = isFlipped ? drawn : NSRect(x: drawn.minX, y: bounds.height - drawn.maxY,
@@ -658,10 +695,9 @@ private final class CardHostingView: NSHostingView<BreakCard> {
     @discardableResult
     private func updatePointer<Result>(_ change: (inout BreakCardPointer, [BreakCardPointer.Button: CGRect]) -> Result)
         -> Result {
-        let pointer = rootView.pointer
-        var state = pointer.state
-        let result = change(&state, pointer.frames)
-        if state != pointer.state { pointer.state = state }
+        var pointer = rootView.pointer
+        let result = change(&pointer, rootView.buttons.frames)
+        if pointer != rootView.pointer { rootView.pointer = pointer }
         return result
     }
 
@@ -766,8 +802,8 @@ private final class CardHostingView: NSHostingView<BreakCard> {
             (grab.handle.map(resizeCursor) ?? .closedHand).set()
         } else if let handle = resizeHandle(at: local) {
             resizeCursor(for: handle).set()
-        } else if rootView.pointer.state.isOver,
-                  BreakCardPointer.button(at: cardPoint(local), in: rootView.pointer.frames) != nil {
+        } else if rootView.pointer.isOver,
+                  BreakCardPointer.button(at: cardPoint(local), in: rootView.buttons.frames) != nil {
             NSCursor.arrow.set()
         } else {
             NSCursor.openHand.set()
@@ -886,15 +922,6 @@ private final class CardHostingView: NSHostingView<BreakCard> {
     }
 }
 
-/// What the pointer is doing on one display's banner. The banner's view tracks it, and its card draws it.
-@Observable @MainActor
-private final class CardPointer {
-    var state = BreakCardPointer()
-    /// Where the card draws each button, measured from its top-left corner. Only the banner's view reads them: for
-    /// the button at the pointer, and for where the snooze button's menu opens. So a change redraws nothing.
-    @ObservationIgnored var frames: [BreakCardPointer.Button: CGRect] = [:]
-}
-
 /// What the banner's buttons show, including the choices they offer VoiceOver. Observed separately from the time
 /// so that a tick only redraws the buttons when one changes, such as when a minute can no longer be taken away.
 struct BannerButtons: Equatable {
@@ -945,412 +972,42 @@ final class BreakCountdown {
     }
 }
 
-private struct ScreenGlow: View {
-    @AppStorage(DefaultsKey.accentColor) private var accent = BreakAccent.mistBlue
-    let intensity: BorderGlowIntensity
+/// A line along the edge of the display, blurred. It's the shadow of a layer that draws nothing itself, so the window
+/// server draws it, without a picture as large as the display.
+private final class GlowView: NSView {
+    private let intensity: BorderGlowIntensity
+    /// A layer of its own, as AppKit sets the shadow of a view's.
+    private let glow = CALayer()
 
-    var body: some View {
-        RoundedRectangle(cornerRadius: 18, style: .continuous)
-            .stroke(accent.glow.opacity(intensity.opacity), lineWidth: intensity.lineWidth)
-            .blur(radius: intensity.blurRadius)
-            .ignoresSafeArea()
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
-    }
-}
-
-/// The glow's panel is left out for VoiceOver, but a hosting view is an element even when all it shows is hidden. It
-/// would take the panel's place among bradipo's windows, as an empty group as large as the screen. A hosting view
-/// ignores `setAccessibilityElement(false)`, so this overrides `isAccessibilityElement()` instead.
-private final class GlowHostingView: NSHostingView<ScreenGlow> {
-    override func isAccessibilityElement() -> Bool { false }
-}
-
-private struct BreakCard: View {
-    let countdown: BreakCountdown
-    let pointer: CardPointer
-    /// What the card's buttons do, pressed by VoiceOver here or clicked, which the banner's view tracks and hands on to
-    /// it, as each length of the snooze arrow's menu does.
-    let act: (BreakOverlay.BannerAction) -> Void
-    /// What the card and its parts measure at its natural size. Nil until they're measured, for the card to have that
-    /// size then.
-    var parts: BreakCardLayout.Parts?
-    /// For `measure`, which needs the size of the buttons alone. They read the card's environment, which it only has as
-    /// a view of its own.
-    var showsOnlyButtons = false
-
-    private static let sloth = NSImage(named: "Sloth.svg")
-    /// The coordinate space that buttons are measured in: the whole card's, whatever scale the label is drawn at.
-    /// It's read where the buttons are measured, which isn't on the main actor.
-    private nonisolated static let space = "card"
-    /// The widest the phrase can be at the banner's natural size. A phrase can be any length. Left alone, the banner
-    /// would grow to the display's width and then shrink its text to fit. So a phrase wider than this goes on to a
-    /// second line, which the banner is tall enough for, and ends in an ellipsis if it's longer still. A line takes
-    /// about 60 Latin letters, and fewer of wider characters.
-    private static let phraseLimit: CGFloat = 480
-    @AppStorage(DefaultsKey.accentColor) private var accent = BreakAccent.mistBlue
-    @Environment(\.colorSchemeContrast) private var contrast
-    private let cream = Color.cream
-    private let shape = RoundedRectangle(cornerRadius: 29)
-
-    var body: some View {
-        Group {
-            if let parts {
-                let naturalSize = parts.card
-                GeometryReader { area in
-                    let widthScale = area.size.width / naturalSize.width
-                    let heightScale = area.size.height / naturalSize.height
-                    let scale = min(widthScale, heightScale)
-                    // In a banner stretched wider than its height scales it, a phrase that needs more room takes
-                    // it, with the label growing up to the banner's width, so the banner shows more of a long
-                    // phrase, on fewer lines. Any other banner keeps the phrase within its limit, scaled, so that
-                    // its lines break where they do at the natural size. The row is a little wider than that, as
-                    // the natural width is rounded up to a whole point, and scaled up, that's room enough to move
-                    // a word up a line.
-                    let stretched = widthScale > heightScale
-                    let phraseWidth = stretched ? .infinity : Self.phraseLimit * scale
-                    // The label is at least its natural width scaled, so the sloth, the divider and the time stay
-                    // where scaling puts them, also where the label would like to be narrower, as it can: font
-                    // widths needn't change in proportion to their point size, and the natural width is rounded
-                    // up, so even at the natural size it would like a fraction of a point less. With a short
-                    // phrase, the sloth and the time would then sit a quarter of a point in from their places.
-                    // Unstretched, that's the banner's width, given as such: the natural width scaled can come
-                    // out a rounding error short of it, which would have the label measured at every tick.
-                    // A banner with room for the phrase and the buttons at once has a width worked out for its label.
-                    let both = BreakCardLayout(of: parts, in: area.size)
-                    PreferredWidth(minimum: both?.width ?? (stretched ? naturalSize.width * scale : area.size.width)) {
-                        label(scale: both?.scale ?? scale, phraseWidth: both == nil ? phraseWidth : .infinity,
-                              both: both)
-                    }
-                    .frame(width: both?.width)
-                    .frame(width: area.size.width, height: area.size.height)
-                }
-            } else if showsOnlyButtons {
-                buttons(scale: 1, areShown: true).fixedSize()
-            } else {
-                label(scale: 1, phraseWidth: Self.phraseLimit).fixedSize()
-            }
-        }
-        .background {
-            Tide(countdown: countdown, tint: accent.tide)
-                // Drains towards the right in a right-to-left interface, as the banner's other contents are mirrored.
-                .flipsForRightToLeftLayoutDirection(true)
-                // The time left says what the shade shows, so VoiceOver has no reason to stop on its view.
-                .accessibilityHidden(true)
-                .clipShape(shape)
-                .allowsHitTesting(false)
-        }
-        .background(accent.background, in: shape)
-        .overlay { shape.strokeBorder(cream.opacity(0.24), lineWidth: 1) }
-        // Give the window server a hit target even at the transparent-looking corners.
-        .background(Color.black.opacity(0.01))
-        .contentShape(Rectangle())
-        .coordinateSpace(.named(Self.space))
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(countdown.buttons.breakKind.title())
+    init(intensity: BorderGlowIntensity) {
+        self.intensity = intensity
+        super.init(frame: .zero)
+        wantsLayer = true
+        glow.shadowOffset = .zero
+        layer?.addSublayer(glow)
     }
 
-    /// Draws text and symbols at their displayed size so they stay sharp as the banner grows.
-    /// - Parameters:
-    ///   - scale: The displayed size as a multiple of the label's natural size.
-    ///   - phraseWidth: The widest the phrase can be.
-    ///   - both: Where the phrase and the buttons go in a banner that has room for both at once.
-    private func label(scale: CGFloat, phraseWidth: CGFloat, both: BreakCardLayout? = nil) -> some View {
-        // One layout for the phrase and the buttons, whichever it is, so that they stay the same views as the banner
-        // is resized. New buttons would say where they are before the old ones go, which forgets it.
-        let arrangement = switch both?.place {
-        case nil: AnyLayout(ZStackLayout(alignment: .leading))
-        case .besidePhrase: AnyLayout(HStackLayout(spacing: both?.spacing))
-        case .belowPhrase: AnyLayout(VStackLayout(alignment: .leading, spacing: both?.spacing))
-        }
-        return HStack(spacing: 12 * scale) {
-            if let sloth = Self.sloth {
-                Image(nsImage: sloth)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 36 * scale, height: 36 * scale)
-                    .frame(width: 42 * scale, height: 42 * scale)
-                    .background(Color.sky, in: Circle())
-                    .accessibilityHidden(true)
-            }
-            // The buttons take the phrase's place once the pointer has moved onto the banner. The banner is as wide
-            // as the wider of the two needs, so that it's the same size with either. They fade in place: the banner's
-            // view finds the button at the pointer by where each is drawn, which mustn't move meanwhile. In a banner
-            // with room for both, they're always there, beside the phrase or below it.
-            arrangement {
-                WidthLimit(width: phraseWidth) {
-                    phrase(scale: both?.phraseScale ?? scale).lineLimit(2)
-                }
-                // Text that's offered a fraction of a point less than the height of its lines drops one.
-                .fixedSize(horizontal: false, vertical: both != nil)
-                .frame(maxWidth: both == nil ? nil : .infinity, alignment: .leading)
-                .opacity(both == nil && pointer.state.isOver ? 0 : 1)
-                .accessibilityHidden(true)
-                buttons(scale: both?.buttonScale ?? scale, areShown: both != nil || pointer.state.isOver)
-                    .frame(width: both?.buttonsWidth)
-            }
-            // The phrase's line has some space of its own above it, so the two look centered with as much below them.
-            .padding(.bottom, both?.place == .belowPhrase ? both?.spacing ?? 0 : 0)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .animation(.easeOut(duration: 0.18), value: pointer.state.isOver)
-            Rectangle()
-                .fill(accent.divider.opacity(0.40))
-                .frame(width: scale, height: 18 * scale)
-            // Adding minutes can take a break under 10:00 past it, which takes another digit. The banner is measured
-            // once, so it keeps room for one from the start, beside the divider, and the buttons don't shrink or move
-            // as the digit comes.
-            BannerTime(countdown: countdown, scale: scale, color: accent.countdown)
-        }
-        .padding(.leading, (Self.sloth == nil ? 20 : 8) * scale)
-        .padding(.trailing, 20 * scale)
-        .frame(height: both?.place == .belowPhrase ? nil : 58 * scale)
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
     }
 
-    private func phrase(scale: CGFloat) -> some View {
-        Text(verbatim: countdown.phrase)
-            .font(.system(size: 16 * scale, weight: .semibold, design: .rounded))
-            .foregroundStyle(cream)
+    override func layout() {
+        super.layout()
+        restyle()
     }
 
-    /// Whether a card of `size` has room for the phrase and the buttons at once, so that both always show.
-    func showsPhraseAndButtons(in size: CGSize) -> Bool {
-        parts.flatMap { BreakCardLayout(of: $0, in: size) } != nil
-    }
-
-    /// Measures the parts of a card whose natural size is `size`. It's only done as its banner is made, so the banner
-    /// has the same layout for as long as it keeps its size.
-    func measure(card size: CGSize) -> BreakCardLayout.Parts {
-        // The buttons measured here say where they are too, so it takes a pointer that no banner's view reads.
-        let buttons = BreakCard(countdown: countdown, pointer: CardPointer(), act: act, showsOnlyButtons: true)
-        func measured(_ view: some View) -> CGSize { NSHostingView(rootView: view.fixedSize()).fittingSize }
-        let line = measured(phrase(scale: 1).lineLimit(1))
-        let shown = measured(WidthLimit(width: Self.phraseLimit) { phrase(scale: 1).lineLimit(2) })
-        let whole = shown.width < line.width
-            ? max(shown.width, measured(TwoLineWidth(text: countdown.phrase)
-                .font(.system(size: 16, weight: .semibold, design: .rounded))).width)
-            : line.width
-        return BreakCardLayout.Parts(card: size, phraseLine: line, phraseWidth: shown.width, wholePhraseWidth: whole,
-                                     buttons: measured(buttons))
-    }
-
-    /// - Parameter areShown: Whether they're drawn. VoiceOver finds them either way.
-    private func buttons(scale: CGFloat, areShown: Bool) -> some View {
-        let buttons = countdown.buttons
-        let snooze = String(bradipo: "Snooze")
-        let timedSnooze = buttons.snoozeLength.map { StatusText.snoozeTitle(lasting: $0) }
-        let spokenSnooze = buttons.snoozeLength.map(snoozeDescription) ?? String(bradipo: "Snooze until working hours")
-        let stop = String(bradipo: "Stop")
-        let end = buttons.breakKind == .short ? String(bradipo: "End short break") : String(bradipo: "End long break")
-        let restart = String(bradipo: "Restart Timer")
-        let restartArrow = "arrow.counterclockwise"
-        return HStack(spacing: 6 * scale) {
-            if buttons.canStopBreak {
-                capsule(scale: scale, isShown: areShown) {
-                    button(.snooze, scale: scale) {
-                        HStack(spacing: 6 * scale) {
-                            Image(systemName: "zzz").font(.system(size: 11 * scale, weight: .bold))
-                            // Outside working hours, a snoozed break waits for them, however long that is.
-                            Text(verbatim: timedSnooze ?? snooze)
-                        }
-                        .padding(.horizontal, 13 * scale)
-                    }
-                    // The arrow's menu is for another length than the button's own, so it needs one to offer.
-                    if buttons.hasSnoozeChoice {
-                        capsuleDivider(scale: scale)
-                        button(.snoozeFor, scale: scale) {
-                            Image(systemName: "chevron.down").font(.system(size: 10 * scale, weight: .bold))
-                                .padding(.leading, 8 * scale)
-                                .padding(.trailing, 10 * scale)
-                        }
-                        .help(String(bradipo: "Snooze for another length"))
-                    }
-                }
-                // Expose the controls even with the pointer away, when the phrase is visible in their place.
-                .accessibilityRepresentation {
-                    Button(spokenSnooze) { act(.snooze(for: nil)) }
-                        .accessibilityInputLabels([timedSnooze, snooze, spokenSnooze].compactMap { $0 }
-                            .map(Text.init(verbatim:)))
-                        .accessibilityActions {
-                            ForEach(buttons.otherSnoozeLengths, id: \.self) { length in
-                                Button(snoozeDescription(length)) {
-                                    act(.snooze(for: length))
-                                }
-                            }
-                        }
-                }
-                button(.stop, scale: scale) { Text(verbatim: stop).padding(.horizontal, 13 * scale) }
-                    .clipShape(Capsule())
-                    .overlay { Capsule().strokeBorder(cream.opacity(increasesContrast ? 1 : 0.26), lineWidth: scale) }
-                    .opacity(areShown ? 1 : 0)
-                    .accessibilityRepresentation {
-                        Button(end) { act(.stop) }
-                            .accessibilityInputLabels([Text(verbatim: stop), Text(verbatim: end)])
-                    }
-            } else {
-                // A strict break has nothing to put there, so the banner says why.
-                Text(verbatim: StatusText.strictBreakNote())
-                    .foregroundStyle(cream)
-                    .padding(.leading, 6 * scale)
-                    .opacity(areShown ? 1 : 0)
-                    .accessibilityRepresentation { Text(verbatim: StatusText.strictBreakNote()) }
-            }
-            // After Stop, as the parts of one capsule like Snooze and its arrow: − and +, then restart, which sets the
-            // countdown too, back to the break's full length. As in the menu, the capsule is beside the time it sets,
-            // so any room the buttons don't need, such as in a long phrase's place, goes between Stop and it.
-            capsule(scale: scale, isShown: areShown) {
-                minuteButton(.removeMinute, scale: scale)
-                capsuleDivider(scale: scale)
-                minuteButton(.addMinute, scale: scale)
-                capsuleDivider(scale: scale)
-                button(.restart, scale: scale) { capsuleSymbol(restartArrow, scale: scale) }
-                    .help(restart)
-            }
-            // Like Snooze and Stop, they're there for VoiceOver with the pointer away too. They're laid out as they're
-            // drawn, so that VoiceOver outlines each where it is.
-            .accessibilityRepresentation {
-                HStack(spacing: scale) {
-                    spokenMinuteButton(.removeMinute, scale: scale)
-                    spokenMinuteButton(.addMinute, scale: scale)
-                    spokenCapsuleButton(restart, symbol: restartArrow, scale: scale) { act(.restart) }
-                }
-            }
-            // Laid out after Snooze and Stop, the frame takes only the room they leave, so their text doesn't shrink to
-            // share it, and it doesn't widen the banner. A spacer would, as the stack puts its spacing on both sides.
-            .frame(maxWidth: .infinity, alignment: .trailing)
-            .layoutPriority(-1)
-        }
-        .font(.system(size: 13 * scale, weight: .semibold, design: .rounded))
-        .lineLimit(1)
-        .minimumScaleFactor(0.75)
-    }
-
-    /// Buttons that are the parts of one control, on the capsule they share.
-    private func capsule(scale: CGFloat, isShown: Bool, @ViewBuilder parts: () -> some View) -> some View {
-        HStack(spacing: 0, content: parts)
-            .background(cream.opacity(0.11))
-            .clipShape(Capsule())
-            // With Increase Contrast, the edges are solid cream, as faint ones don't stand out from the banner.
-            .overlay { if increasesContrast { Capsule().strokeBorder(cream, lineWidth: scale) } }
-            .opacity(isShown ? 1 : 0)
-    }
-
-    /// The hairline between two parts of a capsule.
-    private func capsuleDivider(scale: CGFloat) -> some View {
-        Rectangle().fill(cream.opacity(increasesContrast ? 1 : 0.17))
-            .frame(width: scale, height: 34 * scale)
-    }
-
-    /// The button that takes a minute from the break, or the one that adds a minute to it. It's dimmed while the timer
-    /// won't move the countdown its way, such as with a minute or less left to take from, or for − during a strict
-    /// break that no minute was added to.
-    @ViewBuilder
-    private func minuteButton(_ button: BreakCardPointer.Button, scale: CGFloat) -> some View {
-        if let step = button.countdownStep {
-            self.button(button, scale: scale, isEnabled: countdown.buttons.minuteButtonEnabled(button)) {
-                capsuleSymbol(minuteSymbol(step), scale: scale)
-            }
-            .help(minuteTitle(step))
-        }
-    }
-
-    /// A minute button as VoiceOver reads and presses it.
-    @ViewBuilder
-    private func spokenMinuteButton(_ button: BreakCardPointer.Button, scale: CGFloat) -> some View {
-        if let step = button.countdownStep {
-            spokenCapsuleButton(minuteTitle(step), symbol: minuteSymbol(step),
-                                isEnabled: countdown.buttons.minuteButtonEnabled(button), scale: scale) {
-                act(.moveCountdown(by: step))
-            }
-        }
-    }
-
-    /// A button of the capsule with − and + as VoiceOver reads and presses it, as large as it's drawn.
-    private func spokenCapsuleButton(_ title: String, symbol: String, isEnabled: Bool = true, scale: CGFloat,
-                                     action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            capsuleSymbol(symbol, scale: scale)
-                .frame(height: 34 * scale)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(title)
-        .disabled(!isEnabled)
-    }
-
-    /// The symbol on a button of the capsule with − and +, as wide as the button. The three are the same size, so that
-    /// they look even.
-    private func capsuleSymbol(_ systemName: String, scale: CGFloat) -> some View {
-        Image(systemName: systemName).font(.system(size: 11 * scale, weight: .bold))
-            .padding(.horizontal, 11 * scale)
-    }
-
-    /// The minus or the plus, for the button that moves the countdown by `step`.
-    private func minuteSymbol(_ step: TimeInterval) -> String {
-        step > 0 ? "plus" : "minus"
-    }
-
-    private func minuteTitle(_ step: TimeInterval) -> String {
-        step > 0 ? String(bradipo: "Add a minute") : String(bradipo: "Remove a minute")
-    }
-
-    private func snoozeDescription(_ length: TimeInterval) -> String {
-        String(bradipo: "Snooze for \(BreakTimer.spoken(seconds: Int(length)))")
-    }
-
-    /// Increase Contrast adds solid edges around the controls and between the snooze choices.
-    private var increasesContrast: Bool { contrast == .increased }
-
-    /// Draws a button and says where it is. The banner's view takes every click, so that a press can also move the
-    /// banner, and finds the button at one by these frames.
-    ///
-    /// The button at the pointer turns cream with a dark label, and dims a little while pressed. Keeping the label
-    /// cream would make it hard to read as the button lights up. A button that isn't enabled has a faint label and
-    /// doesn't light up.
-    private func button(_ button: BreakCardPointer.Button, scale: CGFloat, isEnabled: Bool = true,
-                        @ViewBuilder label: () -> some View) -> some View {
-        let highlight: Double = if !isEnabled {
-            0
-        } else if pointer.state.pressed == button {
-            0.8
-        } else if pointer.state.hovered == button {
-            1
-        } else {
-            0
-        }
-        return label()
-            .frame(height: 34 * scale)
-            .foregroundStyle(highlight > 0 ? accent.background : cream.opacity(isEnabled ? 1 : 0.35))
-            .background(cream.opacity(highlight), in: Rectangle())
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.space)) } action: {
-                pointer.frames[button] = $0
-            }
-            .onDisappear { pointer.frames[button] = nil }
-    }
-}
-
-/// Only the digits and the tide need to follow every tick.
-private struct BannerTime: View {
-    let countdown: BreakCountdown
-    let scale: CGFloat
-    let color: Color
-
-    var body: some View {
-        ZStack(alignment: .trailing) {
-            Text(verbatim: "00:00").hidden()
-            Text(verbatim: countdown.timer.formattedBreakTime)
-        }
-        .font(.system(size: 14 * scale, weight: .medium, design: .monospaced))
-        .foregroundStyle(color)
-        .fixedSize()
-        .accessibilityRepresentation { Text(verbatim: spokenValue) }
-        // VoiceOver reads what the break is about, and how long it has left, before the buttons drawn ahead of it.
-        .accessibilitySortPriority(1)
-    }
-
-    /// The group names the break, so it only needs to read a phrase that says something else.
-    private var spokenValue: String {
-        let remaining = countdown.timer.spokenRemainingTime()
-        return countdown.phrase == countdown.timer.breakKind.title() ? remaining : "\(countdown.phrase), \(remaining)"
+    /// Draws the glow in the accent color, and as intense, as set by now.
+    func restyle() {
+        let edge = RoundedRectangle(cornerRadius: 18, style: .continuous).path(in: bounds).cgPath
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        glow.shadowPath = edge.copy(strokingWithWidth: intensity.lineWidth, lineCap: .butt, lineJoin: .miter,
+                                    miterLimit: 10)
+        glow.shadowRadius = intensity.blurRadius
+        glow.shadowOpacity = Float(intensity.opacity)
+        glow.shadowColor = BreakAccent.saved.color.cgColor
+        CATransaction.commit()
     }
 }
 
@@ -1363,32 +1020,13 @@ private struct BannerTime: View {
 /// banner that's resized and for a break that starts over or gets longer or shorter, and it runs on when a tick comes
 /// late. With Reduce Motion, the edge only moves as the countdown is updated, and steps along with it.
 ///
-/// Redrawing the tide in SwiftUI instead, even only as often as its edge moved a pixel, woke the app for every frame of
-/// each display with a banner whenever the next drawing was less than about a quarter of a second away. That's the case
-/// for a 2-minute break on a banner 446 points wide on a Retina display, whose edge moves a pixel every 0.13 s.
-private struct Tide: NSViewRepresentable {
-    let countdown: BreakCountdown
-    let tint: Color
-
-    func makeNSView(context: Context) -> TideView {
-        TideView()
-    }
-
-    /// SwiftUI calls this again as the countdown's timer changes, since it's read here, and as the environment changes.
-    /// A moving tide is worked out from the timer at that moment either way, so a change of appearance doesn't send its
-    /// edge back to where it was at the last update.
-    func updateNSView(_ view: TideView, context: Context) {
-        view.show(timer: countdown.timer, moving: !context.environment.accessibilityReduceMotion,
-                  scale: context.environment.displayScale, tint: tint.resolve(in: context.environment).cgColor)
-    }
-}
-
-/// Draws the tide's shade on a layer of its own, whose edge Core Animation can move without the app.
+/// Redrawing the tide in the app instead, even only as often as its edge moved a pixel, would wake the app for every
+/// frame: every 0.13 s for a 2-minute break on a banner 446 points wide on a Retina display.
 ///
 /// The shade is as wide as the banner, and its anchor point is on the banner's left edge. The anchor point's x is how
 /// much of the shade has gone past that edge, as a fraction of its width, so a move of it keeps its place across a
 /// banner that's resized.
-private final class TideView: NSView {
+final class TideView: NSView {
     private let shade = CAGradientLayer()
     private var timer: BreakTimer?
     /// Whether the edge moves between updates, which it doesn't with Reduce Motion.
@@ -1425,7 +1063,10 @@ private final class TideView: NSView {
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         shade.bounds = CGRect(origin: .zero, size: bounds.size)
-        shade.position = CGPoint(x: 0, y: bounds.height / 2)
+        // It drains towards the right in a right-to-left interface, as the banner's other contents are mirrored.
+        let isRightToLeft = userInterfaceLayoutDirection == .rightToLeft
+        shade.position = CGPoint(x: isRightToLeft ? bounds.width : 0, y: bounds.height / 2)
+        shade.transform = CATransform3DMakeScale(isRightToLeft ? -1 : 1, 1, 1)
         // The tide ends in a soft edge, 22 points wide on a banner of its natural height.
         let edge = min(1, 22 * bounds.height / 58 / max(bounds.width, 1))
         shade.locations = [0, NSNumber(value: 1 - edge), 1]
@@ -1463,43 +1104,5 @@ private final class TideView: NSView {
             shade.anchorPoint.x = 1 - left
         }
         CATransaction.commit()
-    }
-}
-
-/// Offers its view no more than a width, also when the view is asked for the size it would like best. Text
-/// that's asked for that measures itself as one line, however long. A phrase would then get the width of its
-/// two lines with the height of one, which is room for one line only.
-private struct WidthLimit: Layout {
-    let width: CGFloat
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        subviews.first?.sizeThatFits(limited(proposal)) ?? .zero
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        subviews.first?.place(at: bounds.origin, proposal: limited(proposal))
-    }
-
-    private func limited(_ proposal: ProposedViewSize) -> ProposedViewSize {
-        ProposedViewSize(width: min(proposal.width ?? width, width), height: proposal.height)
-    }
-}
-
-/// Lays its view out as wide as the view would like to be, but no narrower than `minimum` and no wider than it's
-/// offered.
-private struct PreferredWidth: Layout {
-    let minimum: CGFloat
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        guard let view = subviews.first else { return .zero }
-        // Offered no more than its minimum, the view takes all it's offered, however wide it would like to be. That
-        // spares measuring it again at each tick of the countdown, as in a banner that isn't stretched.
-        if let width = proposal.width, width <= minimum { return view.sizeThatFits(proposal) }
-        let ideal = max(minimum, view.sizeThatFits(.unspecified).width)
-        return view.sizeThatFits(ProposedViewSize(width: min(ideal, proposal.width ?? ideal), height: proposal.height))
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        subviews.first?.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
     }
 }

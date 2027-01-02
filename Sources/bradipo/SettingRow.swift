@@ -1804,13 +1804,33 @@ struct TwoLineWidth: View {
     /// The text's words, each on a line of its own, so that together they're as wide as the widest of them. A word
     /// keeps the punctuation after it, as in "Sluttede,", since a line can't start with that. A language that doesn't
     /// put spaces between its words, such as Thai or Japanese, has them found by its dictionary.
-    private var words: String {
+    fileprivate var words: String {
         var words: [Substring] = []
         text.enumerateSubstrings(in: text.startIndex..<text.endIndex,
                                  options: [.byWords, .substringNotRequired]) { _, word, enclosing, _ in
             words.append(text[word.lowerBound..<enclosing.upperBound].prefix { !$0.isWhitespace })
         }
         return words.joined(separator: "\n")
+    }
+
+    /// The same width for the banner's phrase.
+    @MainActor static func narrowest(for text: BannerText) -> CGFloat {
+        let words = BannerText(TwoLineWidth(text: text.string).words, font: text.font)
+        return narrowest(line: text.size(), widestWord: words.size().width) { text.size(within: $0).height }
+    }
+
+    /// The narrowest width at which a text takes no more than two lines. `line` is its size on one, and `height` gives
+    /// its height at a width.
+    private nonisolated static func narrowest(line: CGSize, widestWord: CGFloat,
+                                              height: (CGFloat) -> CGFloat) -> CGFloat {
+        var tooNarrow = widestWord.rounded(.up) - 1
+        var wide = line.width.rounded(.up)
+        while wide - tooNarrow > 1 {
+            let width = ((tooNarrow + wide) / 2).rounded()
+            // A third line makes the text at least half as tall again as two lines.
+            if height(width) > line.height * 2.5 { tooNarrow = width } else { wide = width }
+        }
+        return wide
     }
 
     /// Lays out the text, its first subview, at the narrowest width at which it takes no more than two lines, but no
@@ -1820,19 +1840,11 @@ struct TwoLineWidth: View {
         func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
             guard let text = subviews.first, let words = subviews.last else { return .zero }
             guard proposal.width == nil else { return text.sizeThatFits(proposal) }
-            let line = text.sizeThatFits(.unspecified)
-            var tooNarrow = words.sizeThatFits(.unspecified).width.rounded(.up) - 1
-            var wide = line.width.rounded(.up)
-            while wide - tooNarrow > 1 {
-                let width = ((tooNarrow + wide) / 2).rounded()
-                // A third line makes the text at least half as tall again as two lines.
-                if text.sizeThatFits(ProposedViewSize(width: width, height: nil)).height > line.height * 2.5 {
-                    tooNarrow = width
-                } else {
-                    wide = width
-                }
+            let width = narrowest(line: text.sizeThatFits(.unspecified),
+                                  widestWord: words.sizeThatFits(.unspecified).width) { width in
+                text.sizeThatFits(ProposedViewSize(width: width, height: nil)).height
             }
-            return text.sizeThatFits(ProposedViewSize(width: wide, height: nil))
+            return text.sizeThatFits(ProposedViewSize(width: width, height: nil))
         }
 
         func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {

@@ -6,10 +6,15 @@ extension Color {
     /// The blue behind the sloth in the app icon, as in scripts/make-icon.swift. The sloth's face is cream, so it would
     /// fade into a cream circle.
     static let sky = Color(red: 142 / 255, green: 210 / 255, blue: 253 / 255)
+
+    /// The color for AppKit, which draws the banner. It's the same in light and dark mode.
+    var fixed: NSColor { NSColor(cgColor: resolve(in: EnvironmentValues()).cgColor) ?? .clear }
 }
 
 struct BreakAccent: RawRepresentable, Equatable {
     static let mistBlue = Self(rawValue: 0x92B4CA)
+    /// The one chosen in the app's settings.
+    static var saved: Self { Self(rawValue: UserDefaults.standard.integer(forKey: DefaultsKey.accentColor)) }
     let rawValue: Int
 
     init(rawValue: Int) {
